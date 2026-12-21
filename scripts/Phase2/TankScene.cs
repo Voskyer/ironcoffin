@@ -147,6 +147,7 @@ public partial class TankScene : Node2D
             // outside planning, posts are taken by the shift schedule (TankRoutine), not by arriving
             if (c.StepMove(dt) && c.AssignedStation != null && Planning) c.OnStation = true;
         }
+        Animate((float)dt);
         if (Cycle.Phase == DayPhase.GameOver) _over = true;
     }
 

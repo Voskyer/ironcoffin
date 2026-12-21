@@ -68,7 +68,7 @@ public static class SaveGame
             ["trust"] = c.Trust, ["resentment"] = c.Resentment, ["food"] = (int)c.Food, ["water"] = (int)c.Water,
             ["shift"] = (int)c.Shift, ["activity"] = (int)c.Activity, ["showered"] = c.ShoweredToday,
             ["battery"] = c.Battery, ["oil"] = c.Oil, ["dormant"] = c.Dormant, ["deactivated"] = c.Deactivated,
-            ["x"] = c.Pos.X, ["y"] = c.Pos.Y, ["deck"] = c.Deck, ["face_left"] = c.FaceLeft,
+            ["x"] = c.Pos.X, ["y"] = c.Pos.Y, ["deck"] = c.Deck, ["facing"] = (int)c.Facing,
         };
         if (c.Post is { } p) d["post"] = Sv.Pos(p);
         if (c.Destination is { } to) d["dest"] = Sv.Pos(to);
@@ -89,7 +89,7 @@ public static class SaveGame
         c.Stop();
         c.Deck = Sv.I(d, "deck");
         c.Pos = new Vector2(Sv.F(d, "x"), Sv.F(d, "y"));
-        c.FaceLeft = Sv.B(d, "face_left");
+        c.Facing = (Facing)Mathf.Clamp(Sv.I(d, "facing"), 0, 3); // older saves have no facing: front view
         c.Post = d.ContainsKey("post") ? Sv.Pos(d["post"]) : null;
     }
 

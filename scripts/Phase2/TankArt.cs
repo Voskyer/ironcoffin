@@ -49,7 +49,7 @@ public static class TankArt
         (1, 4, 1, "bunk_head_brandt bunk_head_reyes"), (1, 4, 2, "bunk_foot_brandt bunk_foot_reyes"),
         (1, 7, 1, "bunk_head_tanaka bunk_head_volkova"), (1, 7, 2, "bunk_foot_tanaka bunk_foot_volkova"),
         (1, 10, 1, "cab_galley replicator stove sink"),
-        (1, 1, 4, "cab_vent shower"), (1, 1, 5, "cab_valves basin"),
+        (1, 1, 4, "cab_vent shower_tray"), (1, 1, 5, "cab_valves basin"),
         (1, 1, 7, "cab_med cot"), (1, 1, 8, "cab_gauges cot_tools"),
         (1, 13, 4, "tapes cab_tape"), (1, 13, 5, "table_cards couch"), (1, 13, 6, "mess_mugs cab_tools"),
         (1, 7, 5, "dining_mugs dining_trays_b table_lamp"), (1, 7, 6, "dining_trays mess_mugs dining_mugs_b"),
@@ -75,6 +75,7 @@ public static class TankArt
 
     public static float PropHeight(Station s) => s.Id switch
     {
-        "scope" => 92f, "reactor" => 60f, "wartable" or "bunks" or "dining" or "medbay" or "entertainment" or "hullhatch" => 20f, _ => 32f,
+        "scope" => 92f, "reactor" => 60f, "dining" or "entertainment" or "washroom" or "coolant" => 74f, // clear of the heads of the people behind or in them
+        "wartable" or "bunks" or "medbay" or "hullhatch" => 20f, _ => 32f,
     };
 }

@@ -146,4 +146,72 @@ for x in range(20, 44):                                          # turntable rin
         if 0.7 < d < 1.05:
             peri.putpixel((x, y), rgb("a86a1c" if d < 0.95 else INK))
 save(peri, "periscope")
+
+# ---- seats: 32x32, ground centre at (16, 22), pad 10px up. A different one at every place (no clones); the first six are personal ----
+def seat(name, shape, pad, pad_dark):
+    im = Image.new("RGBA", (32, 32))
+    inside = {"stool": lambda dx, dy: (dx / 10) ** 2 + (dy / 5) ** 2, "crate": lambda dx, dy: abs(dx) / 13 + abs(dy) / 6.5,
+              "drum": lambda dx, dy: (dx / 9) ** 2 + (dy / 4.5) ** 2}[shape]
+    side = [S3, S2] if shape != "crate" else ["5e2f1c", "3a1d14"]
+    put = lambda x, y, c: im.putpixel((x, y), rgb(c))
+    def slab(cy, height, light, dark, k=1.0):  # a cap centred on row cy with `height` px of side below it
+        for x in range(32):
+            rows = [y for y in range(32) if inside((x - 15.5) / k, (y - cy) / k) <= 1]
+            if not rows:
+                continue
+            edge = not any(inside((x + d - 15.5) / k, (y - cy) / k) <= 1 for d in (-1, 1) for y in rows if d * (x - 15.5) > 0)
+            for y in range(rows[0], rows[-1] + height + 1):
+                cap = y <= rows[-1]
+                put(x, y, INK if edge or y in (rows[0], rows[-1] + height) else light if cap else dark if x > 15 else side[0])
+    if shape == "stool":
+        slab(22, 1, S2, S1, 0.75)                     # bolted base plate
+        for y in range(14, 23):
+            for x in range(13, 19):
+                put(x, y, INK if x in (13, 18) else S4 if x < 16 else S2)
+        slab(12, 3, pad, pad_dark)
+    else:
+        slab(12, 9, pad, side[1])
+        for x in range(8, 24):                        # hoop or plank line half way down
+            for y in (17,) if shape == "drum" else (16,):
+                y += round(3 * (1 - abs(x - 15.5) / 9)) if shape == "drum" else round(5 * (1 - abs(x - 15.5) / 13))
+                if im.getpixel((x, y))[3] and im.getpixel((x, y)) != rgb(INK):
+                    put(x, y, S4 if shape == "drum" else "8a4726")
+    for x, y in ((11, 11), (12, 11), (13, 10)):       # worn highlight on the pad
+        put(x, y, S6 if pad == S4 else "a9aca0")
+    save(im, "seat_" + name)
+
+
+for name, shape, pad, dark in [("hale", "stool", "8a7443", "5a4a2c"), ("okafor", "crate", "4b5235", "2f3423"), ("brandt", "drum", "8a4726", "5e2f1c"),
+                               ("reyes", "stool", "46586a", "2b3a48"), ("tanaka", "stool", "cdbf9c", "8a7443"), ("volkova", "crate", "666c6a", "363b3d"),
+                               ("spare_a", "drum", "6f7750", "4b5235"), ("spare_b", "stool", "6e1718", "3a0d0e"),
+                               ("down_a", "drum", "6b4414", "5a4a2c"), ("down_b", "stool", "5e2f1c", "3a1d14"), ("down_c", "crate", "8a7443", "5a4a2c")]:
+    seat(name, shape, pad, dark)
+
+# ---- shower: a low tray to stand in, and a curtain on the two camera sides (open or drawn) ----
+box = load("props/shower")
+tray = Image.new("RGBA", (64, 40))
+for x in range(64):
+    for y in range(40):
+        if y <= bottom(x, 0) + 1:
+            tray.putpixel((x, y), box.getpixel((x, y)))
+        elif y <= bottom(x, 8):
+            tray.putpixel((x, y), rgb(INK) if y >= bottom(x, 8) - 1 else box.getpixel((x, y)))
+save(tray, "shower_tray")
+FOLD = ["4b5235", "6f7750", "6f7750", "8a8a62", "6f7750", "4b5235", "2f3423"]
+for name, drawn in (("shower_open", False), ("shower_drawn", True)):
+    im = Image.new("RGBA", (64, 100))                 # ground centre at (32, 84), like a wall block
+    for x in range(64):
+        g = 84 + 15 - (x if x > 31 else 63 - x) // 2 + 16   # ground line of the two near edges
+        rail, hem = g - 66, g - 16
+        cloth = drawn or x < 9 or x > 54
+        if cloth:
+            for y in range(rail + 2, hem + (x % 7 == 3)):
+                im.putpixel((x, y), rgb(FOLD[x % 7], 226))
+            im.putpixel((x, hem), rgb(INK))
+        for y, c in ((rail - 1, INK), (rail, S5), (rail + 1, S3), (rail + 2, INK)):
+            im.putpixel((x, y), rgb(c))
+        if x in (0, 1, 2, 61, 62, 63):
+            for y in range(rail, min(100, g - 7)):
+                im.putpixel((x, y), rgb(INK if x in (0, 2, 61, 63) else S4))
+    save(im, name)
 print("fixtures written")

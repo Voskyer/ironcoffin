@@ -13,7 +13,7 @@ public sealed partial class DayCycle
     public GameEvent Current { get; private set; }
     public string LastOutcome = "";
     /// <summary>Seconds each watch is shown during resolution (presentation only; 0 = instant).</summary>
-    public float WatchDelay = 1.6f;
+    public float WatchDelay = 2.4f;
     public float BroadcastChance = 0.5f;
     public event Action<string> Lost;
     public event Action MorningStarted, BriefingStarted, PlanningStarted, ResolutionStarted;

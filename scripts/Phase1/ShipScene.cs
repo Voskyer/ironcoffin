@@ -37,8 +37,7 @@ public partial class ShipScene : Node2D
     IReadOnlyList<DeckGrid> _decks;
     Camera2D _cam;
     ShipHud _hud;
-    float _pulseTimer, _anim, _lastMove = -1f;
-    public bool CommanderMoving => _anim - _lastMove < 0.1f;
+    float _pulseTimer, _anim;
     int _hatchSlot;
 
     public override void _Ready()
@@ -76,6 +75,10 @@ public partial class ShipScene : Node2D
 
         MoveCommander(fdt);
         UpdateCrew(dt);
+        // only actual ground covered plays the run: pushing against a wall stands still
+        Cmdr.Anim.Tick(new CrewPose(CrewAction.Walk, Cmdr.Facing, Cmdr.Pos), 0, fdt);
+        foreach (var c in State.Crew)
+            c.Anim.Tick(new CrewPose(c.IsMoving ? CrewAction.Walk : CrewAction.Idle, c.Facing, c.Pos), 0, fdt);
         if (InHatch(Cmdr.Cell) && Carry.UsedSlots > 0) BankCarried();
         UpdatePrompt();
         PulseAudio(fdt);
@@ -104,7 +107,6 @@ public partial class ShipScene : Node2D
         var dir = ReadMove();
         if (dir == Vector2.Zero) return;
         Cmdr.Face(dir);
-        _lastMove = _anim;
         var step = dir * Cmdr.Speed * dt;
         var p = Cmdr.Pos;
         if (Free(new Vector2(p.X + step.X, p.Y))) p.X += step.X;

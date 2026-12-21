@@ -195,6 +195,7 @@ public static class TankSmokeTests
         Check("broadcast: abandoned crew can interrupt a watch", t.Aegis.MaybeBroadcast(1f)?.Title == "ABANDONED CREW BROADCAST");
 
         ToPlanning(t);
+        CrewAnimTests.InTank(t);
         SceneStoryTests.Run(t);
         DailyLifeTests.Run(t);
         BalanceProbe.Run(t);

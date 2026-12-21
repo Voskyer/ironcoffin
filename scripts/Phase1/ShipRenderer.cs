@@ -104,7 +104,7 @@ public static class ShipRenderer
             {
                 // sleepers lie in the pod just behind the cell they are woken from
                 if (inPod) Art.Lying(s, cm.Pos + new Vector2(0.5f, -1f), Art.SpriteOf(cm), true, Art.BlockHeight("props/pod_head") + 2f);
-                else Art.Person(s, cm.Pos, Art.SpriteOf(cm), cm.FaceLeft, bob: cm.IsMoving ? 3f * Mathf.Abs(Mathf.Sin(t * 14f)) : 0f);
+                else CrewDraw.Draw(s, cm, false, t);
                 if (slumped)
                 {
                     IsoDraw.Marker(s, cm.Pos, new Color(1f, 0.85f, 0.2f), Mathf.Sin(t * 5f), inPod ? 34f : 62f);
@@ -118,7 +118,7 @@ public static class ShipRenderer
         var cmdr = st.Commander;
         list.Add((cmdr.Pos.X + cmdr.Pos.Y + 0.06f, () =>
         {
-            Art.Person(s, cmdr.Pos, Art.SpriteOf(cmdr), cmdr.FaceLeft, true, s.CommanderMoving ? 3f * Mathf.Abs(Mathf.Sin(t * 16f)) : 0f);
+            CrewDraw.Draw(s, cmdr, true, t);
             IsoDraw.Label(s, Iso.ToScreen(cmdr.Pos) + new Vector2(0, -66), "CMDR", new Color(1f, 0.85f, 0.4f), 11);
         }));
 

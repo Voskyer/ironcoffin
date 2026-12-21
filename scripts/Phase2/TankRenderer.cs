@@ -41,6 +41,15 @@ public static class TankRenderer
         var (lmin, lmax) = g.PropBounds('L');
         IsoDraw.Label(t, Iso.ToScreen(new Vector2((lmin.X + lmax.X) / 2f, (lmin.Y + lmax.Y) / 2f)) + new Vector2(0, -4), "LIFT", new Color(0.6f, 1f, 1f, 0.8f), 11);
 
+        // someone asleep on their own sheet is drawn with the bunk around them, so that bunk's two blocks step aside
+        var people = t.Crew.Where(c => c.Deck == d && t.Shown(c)).ToList();
+        var madeUp = new HashSet<Vector2I>();
+        foreach (var c in people.Where(c => !c.IsDead && c.Anim.Action == CrewAction.Sleep && CrewDraw.Animated(c, CrewAction.Sleep)))
+        {
+            madeUp.Add(Iso.Round(c.Anim.At));
+            madeUp.Add(Iso.Round(c.Anim.At) + Vector2I.Down);
+        }
+
         var list = new List<(float depth, System.Action draw)>();
         for (int y = 0; y < g.Height; y++)
         for (int x = 0; x < g.Width; x++)
@@ -52,7 +61,7 @@ public static class TankRenderer
                 string tile = TankArt.WallTile(d, cell);
                 list.Add((x + y - 0.01f, () => Art.Block(t, cell, tile)));
             }
-            else if (g.IsProp(x, y))
+            else if (g.IsProp(x, y) && !madeUp.Contains(cell))
             {
                 string tile = TankArt.PropTile(d, cell);
                 bool dead = ch is 'G' or 'Q' && t.Sim.Story.Stage == StewardStage.Offline; // no power in the bays until the Stewards wake
@@ -78,10 +87,11 @@ public static class TankRenderer
             list.Add((max.X + max.Y + 0.6f, () => StationTag(t, top, name, status, lamp)));
         }
 
-        foreach (var c in t.Crew.Where(c => c.Deck == d && t.Shown(c)))
+        if (d == 1) LivingProps(t, people, list);
+        foreach (var c in people)
         {
             var cm = c;
-            list.Add((cm.Pos.X + cm.Pos.Y + 0.05f, () => DrawCrew(t, cm, cm == t.Selected)));
+            list.Add((Depth(cm), () => DrawCrew(t, cm, cm == t.Selected)));
         }
 
         list.Sort((p, q) => p.depth.CompareTo(q.depth));
@@ -90,13 +100,14 @@ public static class TankRenderer
         // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable, then their names.
         // A name goes under the feet; if a station tag or another name is already there it moves above the head instead.
         var font = UI.CrtSkin.Mono;
-        foreach (var c in t.Crew.Where(c => c.Deck == d && t.Shown(c)))
+        foreach (var c in people)
         {
-            IsoDraw.DrawEllipseRing(t, Iso.ToScreen(c.Pos), 11f, 5.5f, new Color(c.Color, 0.6f), 1.5f);
-            if (Asleep(t, c)) continue;
+            if (!c.IsDead && c.Anim.Action == CrewAction.Sleep) continue;
+            var at = c.IsDead ? c.Pos : c.Anim.At;
+            if (!c.Anim.Seated && c.Anim.Action != CrewAction.Shower) IsoDraw.DrawEllipseRing(t, Iso.ToScreen(at), 11f, 5.5f, new Color(c.Color, 0.6f), 1.5f);
             string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
             float w = font.GetStringSize(name, HorizontalAlignment.Left, -1, 10).X;
-            var feet = Iso.ToScreen(c.Pos).Round();
+            var feet = Iso.ToScreen(at).Round();
             Rect2 Box(Vector2 at) => new Rect2(at.X - w / 2f, at.Y - 10f, w, 13f).Grow(6f);
             var spots = new[] { feet + new Vector2(0, 21), feet + new Vector2(0, -64), feet + new Vector2(0, 35), feet + new Vector2(0, -78) };
             var spot = spots.FirstOrDefault(p => !tags.Any(r => r.Intersects(Box(p))), spots[0]);
@@ -137,25 +148,53 @@ public static class TankRenderer
         t.DrawString(font, new Vector2(x + 12f, plate.Position.Y + 26f), status, HorizontalAlignment.Left, -1, 10, lamp);
     }
 
-    static bool Asleep(TankScene t, CrewMember c) =>
-        c.IsHuman && c.Activity == Activity.Sleeping && !c.IsMoving && t.StationById("bunks").Access.Contains(c.Cell) && c.Deck == 1;
+    /// <summary>Back-to-front order. Feet decide it, except that a sleeper with their own sheet stands in for the bunk's head block.</summary>
+    static float Depth(CrewMember c)
+    {
+        if (c.IsDead) return c.Pos.X + c.Pos.Y + 0.05f;
+        float at = c.Anim.At.X + c.Anim.At.Y + 0.05f;
+        return c.Anim.Action == CrewAction.Sleep && !CrewDraw.Animated(c, CrewAction.Sleep) ? at + 2f : at; // laid flat over both blocks
+    }
+
+    /// <summary>Things people use that belong to a floor cell, not a block: the stools, and the shower curtain with its steam.</summary>
+    static void LivingProps(TankScene t, List<CrewMember> people, List<(float, System.Action)> list)
+    {
+        var g = t.Decks[1];
+        foreach (var s in t.Stations.Where(s => s.Id is "dining" or "entertainment"))
+            foreach (var cell in s.Access)
+            {
+                var at = CrewPoses.SeatAt(g, s, cell);
+                string seat = "props/" + CrewPoses.Seats[cell];
+                list.Add((at.X + at.Y + 0.02f, () => t.DrawTexture(Art.Tex(seat), Iso.ToScreen(at).Round() - new Vector2(16, 22))));
+            }
+        var tray = CrewPoses.ShowerTray;
+        bool busy = people.Any(c => c.Anim.Action == CrewAction.Shower);
+        list.Add((tray.X + tray.Y + 0.3f, () =>
+        {
+            var c = Iso.ToScreen(tray);
+            t.DrawTexture(Art.Tex(busy ? "props/shower_drawn" : "props/shower_open"), c - new Vector2(32, 84));
+            for (int i = 0; busy && i < 9; i++)
+            {
+                float life = Mathf.PosMod(t.Anim * 0.45f + i * 0.377f, 1f);
+                var p = c + new Vector2(Mathf.Sin(i * 2.4f + life * 2f) * 24f, -34f - 52f * life);
+                IsoDraw.DrawEllipse(t, p.Round(), 6f + 9f * life, 4f + 6f * life, new Color(0.78f, 0.82f, 0.8f, 0.34f * (1f - life)));
+            }
+        }));
+    }
 
     static void DrawCrew(TankScene t, CrewMember c, bool selected)
     {
-        string sprite = Art.SpriteOf(c);
-        bool asleep = Asleep(t, c);
-        float bob = c.IsMoving ? 2.5f * Mathf.Abs(Mathf.Sin(t.Anim * (c.IsSteward ? 7f : 12f))) : 0f;
-        if (c.IsDead) Art.Lying(t, c.Pos, sprite, true, 0f, new Color(0.45f, 0.4f, 0.4f));
-        else if (asleep) Art.Lying(t, c.Pos + new Vector2(0, -1.5f), sprite, false, Art.BlockHeight("props/bunk_head") + 2f, new Color(0.8f, 0.8f, 0.85f));
-        else Art.Person(t, c.Pos, sprite, c.FaceLeft, selected, bob, c.Dormant || c.Deactivated ? new Color(0.4f, 0.4f, 0.42f) : null);
+        if (c.IsDead) { Art.Lying(t, c.Pos, Art.SpriteOf(c), true, 0f, new Color(0.45f, 0.4f, 0.4f)); return; }
+        Color? tint = c.Dormant || c.Deactivated ? new Color(0.4f, 0.4f, 0.42f) : c.Anim.Action == CrewAction.Shower ? new Color(0.22f, 0.24f, 0.22f) : null;
+        CrewDraw.Draw(t, c, selected, t.Anim, tint);
         if (c.IsSteward && !c.Inert && !t.Sim.StewardsCalm)
         {
             // the green eye turns amber, then red, as compliance falls
-            var eye = Iso.ToScreen(c.Pos).Round() + new Vector2(c.FaceLeft ? -3.5f : 3.5f, -48f - Mathf.Round(bob));
+            var eye = Iso.ToScreen(c.Anim.At).Round() + new Vector2(c.Anim.Facing.IsLeft() ? -3.5f : 3.5f, -48f);
             var glow = t.Sim.Story.Stage >= StewardStage.Interfering ? new Color(1f, 0.1f, 0.1f) : new Color(1f, 0.6f, 0.1f);
             t.DrawCircle(eye, 5f, new Color(glow, 0.35f));
             t.DrawCircle(eye, 2.5f, glow);
         }
-        if (asleep) IsoDraw.Label(t, Iso.ToScreen(c.Pos + new Vector2(0, -1.5f)) + new Vector2(0, -34), "Zz", new Color(0.8f, 0.85f, 0.6f), 10);
+        if (c.Anim.Action == CrewAction.Sleep) IsoDraw.Label(t, Iso.ToScreen(c.Anim.At) + new Vector2(6, -44), "Zz", new Color(0.8f, 0.85f, 0.6f), 10);
     }
 }

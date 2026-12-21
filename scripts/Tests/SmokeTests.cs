@@ -40,6 +40,7 @@ public static class SmokeTests
             TankSim.FixedSeed = 1337; // the same dice every run
             DataTests.Run();
             LayoutTests.Run();
+            CrewAnimTests.Pure();
             StoryTests.Run();
             InfraTests.Launch(main);
             CarryMath();

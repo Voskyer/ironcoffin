@@ -33,17 +33,6 @@ public static class Art
         ci.DrawTexture(t, Iso.ToScreen(cell) - new Vector2(32, t.GetHeight() - 16 + lift), tint ?? Colors.White);
     }
 
-    /// <summary>Standing or walking figure. Sprites face lower right; faceLeft mirrors them.</summary>
-    public static void Person(CanvasItem ci, Vector2 g, string sprite, bool faceLeft, bool selected = false, float bob = 0f, Color? tint = null)
-    {
-        var feet = Iso.ToScreen(g).Round();
-        IsoDraw.DrawEllipse(ci, feet, 14f, 7f, new Color(0, 0, 0, 0.5f));
-        if (selected) IsoDraw.DrawEllipseRing(ci, feet, 19f, 9.5f, new Color(1f, 0.8f, 0.2f), 2.5f);
-        ci.DrawSetTransform(feet - new Vector2(0, Mathf.Round(bob)), 0f, new Vector2(faceLeft ? -1f : 1f, 1f));
-        ci.DrawTexture(Tex(sprite), new Vector2(-32, -59), tint ?? Colors.White);
-        ci.DrawSetTransform(Vector2.Zero);
-    }
-
     /// <summary>Someone lying flat on the grid: the sprite is laid along a grid axis (head towards -x or -y), centred on g.</summary>
     public static void Lying(CanvasItem ci, Vector2 g, string sprite, bool alongX, float lift, Color? tint = null)
     {

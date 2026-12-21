@@ -42,7 +42,8 @@ public partial class TankScene
         var taken = Crew.Where(o => o != c && o.AssignedStation == s.Id).Select(o => o.Post?.Cell ?? o.Cell).ToHashSet();
         var free = s.Access.Where(a => !taken.Contains(a)).ToList();
         if (free.Count == 0) { Refuse($"{s.Name} is fully staffed."); return false; }
-        var goal = free.OrderBy(a => Mathf.Abs(a.X - c.Cell.X) + Mathf.Abs(a.Y - c.Cell.Y) + Mathf.Abs(s.Deck - c.Deck) * 20).First();
+        // their own bunk or stool if it is free, else the nearest place
+        var goal = CrewPoses.OwnPlace(c.Id, s) is { } own && free.Contains(own) ? own : free.OrderBy(a => Mathf.Abs(a.X - c.Cell.X) + Mathf.Abs(a.Y - c.Cell.Y) + Mathf.Abs(s.Deck - c.Deck) * 20).First();
         var target = GridPos.Of(s.Deck, goal);
         c.AssignedStation = s.Id;
         c.Post = target;
@@ -188,8 +189,8 @@ public partial class TankScene
     {
         // crew hit-test in screen space (capsules stand above their feet)
         var hit = Crew.Where(c => c.Deck == CurrentDeck && Shown(c))
-            .OrderBy(c => (Iso.ToScreen(c.Pos) + new Vector2(0, -16)).DistanceTo(world))
-            .FirstOrDefault(c => (Iso.ToScreen(c.Pos) + new Vector2(0, -16)).DistanceTo(world) < 22f);
+            .OrderBy(c => (Iso.ToScreen(c.Anim.At) + new Vector2(0, -16 - c.Anim.Lift)).DistanceTo(world))
+            .FirstOrDefault(c => (Iso.ToScreen(c.Anim.At) + new Vector2(0, -16 - c.Anim.Lift)).DistanceTo(world) < 22f);
         if (hit is { Deactivated: true }) { if (Planning && !CareOpen) InspectBay(); return; }
         if (hit != null) { Select(hit); return; }
         if (!Planning || CareOpen) return;

@@ -8,7 +8,7 @@ namespace IronCoffin.Phase2;
 /// <summary>Where people are through the day: bunks at dawn, the table at breakfast, posts on shift, living spaces off shift.</summary>
 public partial class TankScene
 {
-    public const float WalkSpeed = 4f, ShiftChangeSpeed = 12f;
+    public const float WalkSpeed = 3f, ShiftChangeSpeed = 7f;
     const int Habitat = 1;
 
     IEnumerable<CrewMember> LivingCrew => Crew.Where(c => c.IsHuman && !c.IsDead);
@@ -18,11 +18,12 @@ public partial class TankScene
     {
         CareOpen = false;
         if (Sim.Day == 1) return;
-        var bunks = StationById("bunks").Access;
-        int i = 0;
+        var taken = new HashSet<GridPos>();
         foreach (var c in LivingCrew)
         {
-            c.PlaceAt(Habitat, bunks[i++ % bunks.Length]);
+            var bunk = Place(c, "bunks", taken);
+            taken.Add(bunk);
+            c.PlaceAt(Habitat, bunk.Cell);
             c.OnStation = false;
             c.Activity = Activity.Sleeping;
         }
@@ -33,13 +34,15 @@ public partial class TankScene
     void GatherAtTable()
     {
         var kitchen = StationById("replicator").Access;
-        var seats = StationById("dining").Access;
+        var taken = new HashSet<GridPos>();
         int i = 0;
         foreach (var c in LivingCrew)
         {
             var mug = GridPos.Of(Habitat, kitchen[i % kitchen.Length]);
             var path = Pathfinder.FindPath(Decks, c.GridPos, mug);
-            path.AddRange(Pathfinder.FindPath(Decks, mug, GridPos.Of(Habitat, seats[i % seats.Length])));
+            var seat = Place(c, "dining", taken);
+            taken.Add(seat);
+            path.AddRange(Pathfinder.FindPath(Decks, mug, seat));
             c.OnStation = false;
             c.Activity = Activity.Eating;
             c.SetPath(path);
@@ -75,7 +78,7 @@ public partial class TankScene
         {
             c.OnStation = false;
             bool onShift = Sim.OnShift(c, Sim.Watch) && c.Post != null;
-            var goal = onShift ? c.Post.Value : LivingSpot(c.Activity, taken);
+            var goal = onShift ? c.Post.Value : LivingSpot(c, taken);
             taken.Add(goal);
             c.Speed = ShiftChangeSpeed;
             c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, goal));
@@ -93,14 +96,30 @@ public partial class TankScene
         }
     }
 
-    GridPos LivingSpot(Activity a, HashSet<GridPos> taken)
+    GridPos LivingSpot(CrewMember c, HashSet<GridPos> taken) => Place(c, c.Activity switch
     {
-        string id = a switch
-        {
-            Activity.Sleeping => "bunks", Activity.Showering => "washroom", Activity.Treatment => "medbay",
-            Activity.Downtime => "entertainment", _ => "dining",
-        };
-        var spots = StationById(id).Access.Concat(StationById("dining").Access).Select(p => GridPos.Of(Habitat, p)).ToList();
+        Activity.Sleeping => "bunks", Activity.Showering => "washroom", Activity.Treatment => "medbay",
+        Activity.Downtime => "entertainment", _ => "dining",
+    }, taken);
+
+    /// <summary>A free place at a living space: this person's own bunk or stool if they have one, else the first free one, else a seat at the table.</summary>
+    GridPos Place(CrewMember c, string id, HashSet<GridPos> taken)
+    {
+        var station = StationById(id);
+        var spots = station.Access.Concat(StationById("dining").Access).Select(p => GridPos.Of(Habitat, p)).ToList();
+        if (CrewPoses.OwnPlace(c.Id, station) is { } own && !taken.Contains(GridPos.Of(Habitat, own))) return GridPos.Of(Habitat, own);
         return spots.FirstOrDefault(p => !taken.Contains(p), spots[0]);
+    }
+
+    /// <summary>Move every animation on by one tick (drawing only).</summary>
+    void Animate(float dt)
+    {
+        foreach (var c in Crew)
+        {
+            if (c.IsDead) continue;
+            var pose = CrewPoses.For(this, c);
+            c.Anim.Tick(pose, c.Deck, dt);
+            if (!c.IsMoving) c.Facing = pose.Facing; // so they set off from the way they were looking
+        }
     }
 }

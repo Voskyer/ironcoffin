@@ -43,7 +43,10 @@ public sealed class CrewMember
     // Movement
     public Vector2 Pos;
     public int Deck;
-    public bool FaceLeft; // which way the sprite looks on screen
+    public Facing Facing = Facing.SE;
+    public bool FaceLeft => Facing.IsLeft();
+    /// <summary>Drawing state only (frame, seat, facing). Never read by the simulation, never saved.</summary>
+    public readonly CrewAnimator Anim = new();
     public float Speed = 4.2f; // tiles per second
     readonly Queue<GridPos> _path = new();
 
@@ -69,11 +72,7 @@ public sealed class CrewMember
     }
 
     /// <summary>Turn to face a grid-space direction of travel.</summary>
-    public void Face(Vector2 gridDir)
-    {
-        float screenX = gridDir.X - gridDir.Y;
-        if (Mathf.Abs(screenX) > 0.05f) FaceLeft = screenX < 0f;
-    }
+    public void Face(Vector2 gridDir) => Facing = Facings.FromGrid(gridDir, Facing);
 
     public void Stop() { _path.Clear(); Destination = null; }
 
