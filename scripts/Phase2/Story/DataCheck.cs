@@ -1,0 +1,335 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Godot;
+using IronCoffin.Core;
+using Dict = Godot.Collections.Dictionary;
+
+namespace IronCoffin.Phase2;
+
+/// <summary>Reads every file under res://data/ the way a proof-reader would: valid JSON, no nulls, no missing or misspelt keys, unique ids,
+/// every scheduled id exists, every flag that is tested is set somewhere, every {token} is known. Run by the smoke tests
+/// (`-- --smoke`); `DataCheck.Run()` returns one line per problem, so an empty list means the writing is sound.</summary>
+public static class DataCheck
+{
+    sealed record Kind(string Dir, string List, string[] Need, string[] May);
+
+    static readonly string[] When = { "requires", "day_from", "day_to", "weight", "effects" };
+    static readonly Kind[] Kinds =
+    {
+        new(StoryData.AegisDir, "orders", new[] { "id", "category", "title", "text", "obey", "defy", "defer" }, new[] { "fixed_day", "follow_up", "repeat" }),
+        new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options" }),
+        new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
+        new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, Array.Empty<string>()),
+        new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost" }),
+        new(HullHatch.Dir, "openings", new[] { "id", "priority", "title", "text", "claim", "note" }, new[] { "repeat", "options" }),
+        new(HullHatch.Dir, "listen", new[] { "id", "text" }, Array.Empty<string>()),
+        new(RadioData.Dir, "transmissions", new[] { "id", "source", "kind", "title", "text", "clue" }, new[] { "freq", "strength", "width", "claim", "stress", "compliance", "cast" }),
+        new(CrewVoices.Dir, "topics", new[] { "id", "tag", "replies" }, Array.Empty<string>()),
+        new(CrewVoices.Dir, "requests", new[] { "id", "tag", "lines", "options" }, new[] { "repeat" }),
+    };
+    static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next" };
+    static readonly string[] Categories = { "rationing", "moral", "war", "reactor", "loyalty", "steward", "hatch" };
+    static readonly string[] RadioKinds = { "voice", "numbers", "beacon", "command", "distress", "music", "tone" };
+    /// <summary>Flags the code sets by itself (see data/README.md).</summary>
+    static readonly string[] CodeFlags =
+    {
+        "hatch_opened", "stewards_discovered", "stewards_activated", "steward_reaction_due", "steward_link_cut", "stewards_remote_started",
+        "used_scope", "rescued_someone", "exiled_someone",
+    };
+    /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
+    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed" };
+    static readonly Regex Token = new(@"\{([^{}]*)\}", RegexOptions.Compiled);
+
+    static List<string> _bad;
+    static readonly Dictionary<string, List<(string file, Dict entry)>> Lists = new();
+    static readonly HashSet<string> Flags = new(), Scheduled = new(), Crew = new(), Beliefs = new(), StationIds = new();
+
+    public static List<string> Run()
+    {
+        _bad = new List<string>();
+        Lists.Clear(); Flags.Clear(); Scheduled.Clear();
+        var roster = CrewRoster.Crewmates().Append(CrewRoster.Commander()).ToList();
+        Crew.UnionWith(roster.Select(c => c.Id)); Beliefs.UnionWith(roster.Select(c => c.Belief));
+        StationIds.UnionWith(TankLayout.BuildStations().Select(s => s.Id));
+
+        var roots = new List<(string file, Dict root)>();
+        foreach (string dir in Kinds.Select(k => k.Dir).Distinct()) roots.AddRange(DataFile.Files(dir, _bad));
+        foreach (var k in Kinds) Lists[k.List] = new();
+        foreach (var (file, root) in roots)
+        {
+            Nulls(file, root, "");
+            foreach (var k in Kinds.Where(k => file.StartsWith(k.Dir) && root.ContainsKey(k.List)))
+                foreach (var d in DataFile.Objects(root, k.List)) { Lists[k.List].Add((file, d)); Keys(file, k.List, d, k.Need, k.May.Concat(When)); }
+        }
+
+        foreach (var k in Kinds.Where(k => k.List != "requests")) Unique(k.List, Lists[k.List].Select(e => Sv.S(e.entry, "id")));
+        var orders = Lists["orders"]; var events = Lists["events"];
+        Unique("orders + events", orders.Concat(events).Select(e => Sv.S(e.entry, "id")));
+        var sendable = orders.Concat(events).Select(e => Sv.S(e.entry, "id")).ToHashSet();
+
+        // ---- every flag anything can set ----
+        Flags.UnionWith(CodeFlags);
+        foreach (var (_, o) in orders)
+            foreach (string verb in new[] { "obeyed_", "defied_", "deferred_" }) Flags.Add(verb + Sv.S(o, "id").ToLowerInvariant().Replace('-', '_'));
+        Flags.UnionWith(Lists["transmissions"].Select(e => "heard_" + Sv.S(e.entry, "id")));
+        Flags.UnionWith(Lists["sightings"].Select(e => "saw_" + Sv.S(e.entry, "id")));
+        Flags.UnionWith(Lists["openings"].Select(e => "hatch_" + Sv.S(e.entry, "id")));
+        Flags.UnionWith(Lists["endings"].Select(e => "end_" + Sv.S(e.entry, "id")));
+        foreach (var (file, root) in roots)
+        {
+            foreach (var r in DataFile.Objects(root, "requests")) Flags.Add($"asked_{Sv.S(root, "id")}_{Sv.S(r, "id")}");
+            Walk(root, (key, v) => { if (key == "effects" && v.VariantType == Variant.Type.Dictionary) Flags.UnionWith(Sv.Strings(v.AsGodotDictionary(), "flags")); });
+        }
+
+        // ---- every effects object, requires list and line of text ----
+        foreach (var (file, root) in roots)
+            Walk(root, (key, v) =>
+            {
+                if (key == "effects" && v.VariantType == Variant.Type.Dictionary) Effect(file, v.AsGodotDictionary(), sendable);
+                else if (key == "requires" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
+                if (v.VariantType == Variant.Type.String)
+                    foreach (Match m in Token.Matches(v.AsString()))
+                        if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
+            });
+
+        Orders(orders); Events(events, sendable); Stewards(); Outside(); Radio(); Voices(roots);
+        return _bad;
+    }
+
+    // ---------- the parts ----------
+    static void Orders(List<(string file, Dict entry)> orders)
+    {
+        if (orders.Count < 30) _bad.Add($"only {orders.Count} A.E.G.I.S. orders (30 needed)");
+        foreach (string c in Categories.Where(c => orders.All(o => Sv.S(o.entry, "category") != c))) _bad.Add($"no order in category '{c}'");
+        foreach (var (file, o) in orders)
+        {
+            string id = Sv.S(o, "id");
+            if (!Categories.Contains(Sv.S(o, "category"))) Bad(file, $"{id}: unknown category '{Sv.S(o, "category")}'");
+            foreach (string reply in new[] { "obey", "defy", "defer" })
+                if (o.ContainsKey(reply)) Keys(file, $"{id}.{reply}", Sv.D(o, reply), new[] { "text", "effects" }, Array.Empty<string>());
+            // an order must leave a mark whichever way it is answered
+            foreach (string reply in new[] { "obey", "defy" })
+            {
+                var e = Sv.D(Sv.D(o, reply), "effects");
+                if (!e.ContainsKey("compliance")) Bad(file, $"{id}.{reply}: must shift compliance");
+            }
+            if (Sv.B(o, "follow_up") && !Scheduled.Contains(id) && !SentByCode.Contains(id)) Bad(file, $"follow-up order {id} is never scheduled");
+        }
+    }
+
+    static void Events(List<(string file, Dict entry)> events, HashSet<string> sendable)
+    {
+        foreach (var (file, e) in events)
+        {
+            string id = Sv.S(e, "id"), when = Sv.S(e, "when");
+            var options = DataFile.Objects(e, "options");
+            if (when is not ("morning" or "watch" or "broadcast" or "scene")) Bad(file, $"{id}: unknown \"when\" '{when}'");
+            if (when == "morning" && options.Count > 0) Bad(file, $"{id}: a morning notice cannot have options");
+            if (when != "morning" && options.Count < 2) Bad(file, $"{id}: a decision card needs at least 2 options");
+            if (options.Count > 0 && options.All(o => o.ContainsKey("requires"))) Bad(file, $"{id}: at least one option must always be available (soft-lock)");
+            Options(file, id, options, sendable);
+            bool sent = Scheduled.Contains(id) || SentByCode.Contains(id) || Sv.B(e, "ambient") || when == "broadcast";
+            if (!sent) Bad(file, $"event {id} can never happen: nothing schedules it");
+        }
+        foreach (int day in new[] { 1, 5, 9 })
+            if (!events.Any(e => Sv.S(e.entry, "when") == "broadcast" && Sv.I(e.entry, "day_from", 1) <= day && Sv.I(e.entry, "day_to", 9999) >= day))
+                _bad.Add($"no abandoned-crew broadcast is written for day {day}");
+    }
+
+    static void Options(string file, string id, List<Dict> options, HashSet<string> sendable)
+    {
+        foreach (var o in options)
+        {
+            Keys(file, id + " option", o, OptionNeed, OptionMay);
+            if (o.ContainsKey("next") && !sendable.Contains(Sv.S(o, "next"))) Bad(file, $"{id}: next '{Sv.S(o, "next")}' does not exist");
+        }
+    }
+
+    static void Stewards()
+    {
+        foreach (var stage in new[] { StewardStage.Logging, StewardStage.Interfering, StewardStage.Lockdown })
+        {
+            var acts = Lists["steward_acts"].Where(a => string.Equals(Sv.S(a.entry, "stage"), stage.ToString(), StringComparison.OrdinalIgnoreCase)).ToList();
+            if (acts.Count < 3) _bad.Add($"fewer than 3 steward_acts for stage {stage}");
+            if (acts.All(a => a.entry.ContainsKey("requires"))) _bad.Add($"stage {stage} needs a steward_act with no \"requires\"");
+        }
+        foreach (var (file, a) in Lists["steward_acts"])
+            if (!Enum.TryParse<StewardStage>(Sv.S(a, "stage"), true, out var s) || s < StewardStage.Logging) Bad(file, $"{Sv.S(a, "id")}: bad stage");
+    }
+
+    static void Outside()
+    {
+        var sights = Lists["sightings"];
+        foreach (var (file, s) in sights)
+            if (!UI.PeriscopeView.Shapes.ContainsKey(Sv.S(s, "shape"))) Bad(file, $"{Sv.S(s, "id")}: no periscope shape '{Sv.S(s, "shape")}'");
+        if (!sights.Any(s => Sv.B(s.entry, "contact"))) _bad.Add("no periscope sighting for the radar contact");
+        if (!sights.Any(s => Sv.B(s.entry, "ghost"))) _bad.Add("no periscope sighting for a false radar return");
+        if (sights.Count(s => !Sv.B(s.entry, "contact") && !Sv.B(s.entry, "ghost")) < 12) _bad.Add("fewer than 12 ordinary periscope sightings");
+        var open = Lists["openings"];
+        foreach (var (file, o) in open) Options(file, Sv.S(o, "id"), DataFile.Objects(o, "options"), new HashSet<string>());
+        if (!open.Any(o => Sv.B(o.entry, "repeat") && !o.entry.ContainsKey("requires"))) _bad.Add("the hatch needs one repeatable opening with no \"requires\" (soft-lock)");
+        if (!Lists["listen"].Any(l => !l.entry.ContainsKey("requires"))) _bad.Add("the hatch needs a listen line with no \"requires\"");
+    }
+
+    static void Radio()
+    {
+        var all = Lists["transmissions"];
+        if (all.Count < 35) _bad.Add($"only {all.Count} radio transmissions (35 needed)");
+        float lo = RadioData.SuitBand.Values.Min() - 0.6f, hi = RadioData.SuitBand.Values.Max() + 0.6f;
+        foreach (var (file, t) in all)
+        {
+            string id = Sv.S(t, "id"), cast = Sv.S(t, "cast");
+            float f = Sv.F(t, "freq");
+            if (!RadioKinds.Contains(Sv.S(t, "kind"))) Bad(file, $"{id}: unknown kind '{Sv.S(t, "kind")}'");
+            if (cast is not ("" or "abandoned")) Bad(file, $"{id}: cast must be \"abandoned\"");
+            if (cast == "" && f is < RadioSet.Min or > RadioSet.Max) Bad(file, $"{id}: freq must be 88.0 - 148.0");
+            if (cast == "" && f > lo && f < hi) Bad(file, $"{id}: {f:0.0} MHz is inside the suit-radio band");
+        }
+        // two signals a dial's width apart must never be on the air together
+        for (int i = 0; i < all.Count; i++)
+        for (int j = i + 1; j < all.Count; j++)
+        {
+            Dict a = all[i].entry, b = all[j].entry;
+            bool both = Sv.S(a, "cast") != "" && Sv.S(b, "cast") != "";
+            if (!both && (Sv.S(a, "cast") != "" || Sv.S(b, "cast") != "" || Mathf.Abs(Sv.F(a, "freq") - Sv.F(b, "freq")) >= 1f)) continue;
+            bool apart = Sv.I(a, "day_to", 9999) < Sv.I(b, "day_from", 1) || Sv.I(b, "day_to", 9999) < Sv.I(a, "day_from", 1);
+            if (!apart && !Exclusive(DataFile.Strings(a, "requires"), DataFile.Strings(b, "requires")))
+                Bad(all[j].file, $"'{Sv.S(a, "id")}' and '{Sv.S(b, "id")}' can be on the air on the same frequency at once");
+        }
+    }
+
+    /// <summary>True if this condition is only about the speaker's belief, and that belief passes it.</summary>
+    static bool OpenTo(string c, string belief) =>
+        c.StartsWith("belief:") ? c[7..] == belief : c.StartsWith("!belief:") && c[8..] != belief;
+
+    static bool Exclusive(string[] a, string[] b) =>
+        a.Any(x => b.Contains(x.StartsWith('!') ? x[1..] : "!" + x)) ||
+        a.Where(x => x.StartsWith("track:")).Any(x => b.Any(y => y.StartsWith("track:") && y != x));
+
+    static void Voices(List<(string file, Dict root)> roots)
+    {
+        var topics = Lists["topics"].ToDictionary(t => Sv.S(t.entry, "id"), t => t.entry);
+        foreach (string id in Briefing.Raised.Where(id => !topics.ContainsKey(id))) _bad.Add($"topics.json has no topic '{id}'");
+        foreach (var (file, t) in Lists["topics"])
+        {
+            var replies = DataFile.Objects(t, "replies");
+            foreach (var r in replies) Keys(file, Sv.S(t, "id") + " reply", r, OptionNeed, OptionMay);
+            // whoever is speaking, at least two replies must be on offer
+            foreach (string belief in Beliefs)
+                if (replies.Count(r => DataFile.Strings(r, "requires").All(c => OpenTo(c, belief))) < 2)
+                    Bad(file, $"topic {Sv.S(t, "id")}: fewer than 2 replies are always available to '{belief}'");
+        }
+        var voices = roots.Where(r => r.file.StartsWith(CrewVoices.Dir) && r.root.ContainsKey("id")).ToDictionary(r => Sv.S(r.root, "id"), r => r);
+        foreach (string id in Crew.Where(id => !voices.ContainsKey(id))) _bad.Add($"data/crew has no file for '{id}'");
+        foreach (var (id, (file, root)) in voices)
+        {
+            Keys(file, id, root, new[] { "id", "manner", "lines", "requests", "abandoned" }, Array.Empty<string>());
+            if (!Crew.Contains(id)) { Bad(file, $"'{id}' is not in the roster"); continue; }
+            var lines = Sv.D(root, "lines");
+            bool boss = id == CrewRoster.Commander().Id;
+            foreach (string topic in boss ? new[] { "quiet", "golems_found" } : Briefing.Raised)
+                if (DataFile.Strings(lines, topic).Length < (boss ? 1 : 2)) Bad(file, $"{id} needs {(boss ? 1 : 2)}+ lines for '{topic}'");
+            foreach (var (topic, _) in lines)
+                if (topic.AsString() != "quiet" && !topics.ContainsKey(topic.AsString())) Bad(file, $"{id} has lines for an unknown topic '{topic}'");
+            if (boss) continue;
+            foreach (string stage in CrewVoices.Stages)
+                if (DataFile.Strings(Sv.D(root, "abandoned"), stage).Length < 3) Bad(file, $"{id} needs 3+ abandoned lines for '{stage}'");
+            var asks = DataFile.Objects(root, "requests");
+            Unique(id + " requests", asks.Select(r => Sv.S(r, "id")));
+            if (asks.Count(r => Sv.B(r, "repeat")) < 2 || asks.Count(r => !Sv.B(r, "repeat")) < 2) Bad(file, $"{id} needs 2+ everyday and 2+ one-off requests");
+            foreach (var r in asks)
+            {
+                var options = DataFile.Objects(r, "options");
+                if (DataFile.Strings(r, "lines").Length == 0 || options.Count < 2) Bad(file, $"{id}/{Sv.S(r, "id")}: needs lines and 2+ options");
+                if (options.All(o => o.ContainsKey("requires"))) Bad(file, $"{id}/{Sv.S(r, "id")}: one option must always be available");
+                foreach (var o in options) Keys(file, $"{id}/{Sv.S(r, "id")} option", o, OptionNeed, OptionMay);
+            }
+        }
+    }
+
+    // ---------- one effects object ----------
+    static void Effect(string file, Dict e, HashSet<string> sendable)
+    {
+        foreach (var (k, v) in e)
+        {
+            string key = k.AsString();
+            if (Effects.Numbers.Contains(key)) { if (v.VariantType is not (Variant.Type.Float or Variant.Type.Int)) Bad(file, $"effect '{key}' must be a number"); }
+            else if (Effects.Scopes.Contains(key)) Person(file, key, v);
+            else if (!Effects.Other.Contains(key)) Bad(file, $"unknown effect '{key}'");
+        }
+        foreach (var (id, change) in Sv.D(e, "who")) { if (!Crew.Contains(id.AsString())) Bad(file, $"who: no crewmate '{id}'"); Person(file, "who", change); }
+        foreach (var (creed, change) in Sv.D(e, "belief")) { if (!Beliefs.Contains(creed.AsString())) Bad(file, $"belief: nobody believes '{creed}'"); Person(file, "belief", change); }
+        foreach (string f in Sv.Strings(e, "clear")) if (!Flags.Contains(f)) Bad(file, $"clear: flag '{f}' is never set");
+        foreach (var s in DataFile.Objects(e, "schedule"))
+        {
+            string id = Sv.S(s, "id");
+            Scheduled.Add(id);
+            if (!sendable.Contains(id)) Bad(file, $"schedule: '{id}' does not exist");
+            if (Sv.I(s, "days") < 1) Bad(file, $"schedule '{id}': days must be 1 or more");
+        }
+        foreach (string id in Sv.Strings(e, "cancel")) if (!sendable.Contains(id)) Bad(file, $"cancel: '{id}' does not exist");
+        foreach (var (pair, _) in Sv.D(e, "friction"))
+            if (pair.AsString().Split('|') is not { Length: 2 } two || two.Any(x => x != "speaker" && !Crew.Contains(x))) Bad(file, $"friction: bad pair '{pair}'");
+        if (e.ContainsKey("stewards") && !Effects.StewardOrders.Contains(Sv.S(e, "stewards"))) Bad(file, $"stewards: unknown order '{Sv.S(e, "stewards")}'");
+        if (e.ContainsKey("promise"))
+        {
+            string[] rule = Sv.S(e, "promise").Split(':');
+            bool ok = rule[0] switch
+            {
+                "food" or "water" or "docked" or "lights" => rule.Length == 1,
+                "care" => rule.Length == 2 && Enum.TryParse<CareKind>(rule[1], out _),
+                "station" => rule.Length == 2 && StationIds.Contains(rule[1]),
+                _ => false,
+            };
+            if (!ok) Bad(file, $"promise: unknown rule '{Sv.S(e, "promise")}'");
+            if (Sv.S(e, "promise_text") == "") Bad(file, "promise needs promise_text");
+        }
+        if (e.ContainsKey("record")) Keys(file, "record", Sv.D(e, "record"), new[] { "kind", "id", "source", "title", "text", "claim", "note" }, Array.Empty<string>());
+    }
+
+    static void Person(string file, string scope, Variant v)
+    {
+        if (v.VariantType != Variant.Type.Dictionary) { Bad(file, $"effect '{scope}' must be an object"); return; }
+        foreach (var (k, value) in v.AsGodotDictionary())
+        {
+            string key = k.AsString();
+            if (!Effects.Person.Contains(key)) Bad(file, $"{scope}: unknown key '{key}'");
+            else if (key is "food" or "water_share") { if (!Enum.TryParse<Share>(value.AsString(), out _)) Bad(file, $"{scope}.{key}: '{value}' is not a share"); }
+            else if (value.VariantType is not (Variant.Type.Float or Variant.Type.Int)) Bad(file, $"{scope}.{key} must be a number");
+        }
+    }
+
+    // ---------- helpers ----------
+    static void Bad(string file, string what) => _bad.Add($"{file.Replace("res://data/", "")}: {what}");
+
+    static void Keys(string file, string what, Dict d, IEnumerable<string> need, IEnumerable<string> may)
+    {
+        string name = d.ContainsKey("id") ? Sv.S(d, "id") : what;
+        foreach (string k in need.Where(k => !d.ContainsKey(k) || (d[k].VariantType == Variant.Type.String && d[k].AsString() == ""))) Bad(file, $"{what} '{name}': missing \"{k}\"");
+        var known = need.Concat(may).ToHashSet();
+        foreach (var (k, _) in d) if (!known.Contains(k.AsString())) Bad(file, $"{what} '{name}': unknown key \"{k}\"");
+    }
+
+    static void Unique(string what, IEnumerable<string> ids)
+    {
+        foreach (var g in ids.GroupBy(i => i).Where(g => g.Count() > 1 || g.Key == "")) _bad.Add(g.Key == "" ? $"{what}: an entry has no id" : $"{what}: duplicate id '{g.Key}'");
+    }
+
+    static void Nulls(string file, Variant v, string path)
+    {
+        if (v.VariantType == Variant.Type.Nil) Bad(file, $"null at {path}");
+        else if (v.VariantType == Variant.Type.Dictionary) foreach (var (k, x) in v.AsGodotDictionary()) Nulls(file, x, $"{path}/{k}");
+        else if (v.VariantType == Variant.Type.Array) { int i = 0; foreach (var x in v.AsGodotArray()) Nulls(file, x, $"{path}[{i++}]"); }
+    }
+
+    /// <summary>Visit every key/value pair in the file, however deep.</summary>
+    static void Walk(Variant v, Action<string, Variant> visit, string key = "")
+    {
+        if (v.VariantType == Variant.Type.Dictionary)
+            foreach (var (k, x) in v.AsGodotDictionary()) { visit(k.AsString(), x); Walk(x, visit, k.AsString()); }
+        else if (v.VariantType == Variant.Type.Array)
+            foreach (var x in v.AsGodotArray()) { if (x.VariantType == Variant.Type.String) visit(key, x); Walk(x, visit, key); }
+    }
+}

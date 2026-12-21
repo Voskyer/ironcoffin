@@ -1,0 +1,207 @@
+{
+  "id": "reyes",
+  "manner": "Sarcastic and fast. The reactor is 'she'. Trusts machines over people and is reckless about proving it.",
+  "lines": {
+    "hunger": [
+      "Even the reactor gets fed before me.",
+      "I ate a gasket seal. It was fine. Don't look at me like that, it was a clean one.",
+      "Engines run on fuel, Commander. Wild idea: so do engineers."
+    ],
+    "thirst": [
+      "I licked condensation off a coolant pipe. Don't ask which one.",
+      "She gets thirty units of coolant and I get a thimble. I see how it is. I'm not even jealous. I'm a bit jealous."
+    ],
+    "hygiene": [ "I've got reactor grease in places I didn't know I had.", "I'm not dirty, I'm lubricated. No. I'm dirty. Let me wash." ],
+    "fatigue": [
+      "I put salt in the coolant log and wrote a number on my eggs. I need a bunk.",
+      "I fell asleep inside the access trunk. She kept me warm. That's not a good sign for either of us.",
+      "Tired people cross-thread bolts. I cross-threaded two. Guess where."
+    ],
+    "health": [ "Something in my chest rattles when the core hums. Probably fine.", "Burned my hand on her again. My fault. I was rude to her first." ],
+    "grudge": [
+      "You play favourites, Commander. Machines don't. I'm starting to prefer them.",
+      "The core gives back exactly what you put in. I keep waiting for people to do that.",
+      "I'm not angry. Angry's inefficient. I'm keeping a tolerance sheet, and you're outside it."
+    ],
+    "favoured": [ "Extra? Lovely. What's broken? Something's broken, isn't it.", "I'll take it. Bribes work on me. I want that understood for future reference." ],
+    "shorted": [ "Short ration for the one person who can stop us glowing in the dark. Bold.", "I've done the sums on what I got. I do sums for a living, Commander." ],
+    "impact": [
+      "There are new dents in the frames. I ran my hand along them. They're finger-shaped.",
+      "Whatever hit us knew where the frames are weakest. I only know that because I've got the drawings.",
+      "She rang like a bell for a full minute after. That's her telling me something's cracked."
+    ],
+    "comms": [
+      "I could cut the crew band at the fuse. I had the pliers in my hand.",
+      "{abandoned_last}'s suit set shouldn't have lasted this long. I built those batteries. They're good, but they're not that good.",
+      "That's {abandoned}'s voice on a signal with no power behind it. Voices don't lie. Signals don't lie. One of them's lying."
+    ],
+    "rescued": [
+      "{rescued}'s suit gauge says they've been dead for days. Machines don't lie. So I'd like someone to explain {rescued} to me.",
+      "Good. Six is right. The scrubbers are rated for eight, did anybody ever wonder why eight?"
+    ],
+    "came_back": [
+      "I got in. I'd worked out four ways to break in if you didn't open it. One of them would've worked. You'd have hated it.",
+      "Your hull's got a second cable on the antenna mast, outside. Not mine. I'd know. First thing I'm telling you, before I even have soup."
+    ],
+    "exiled": [
+      "We put a person outside and kept the machines. I like machines more than most, and even I know that's the wrong way round.",
+      "The hatch closed itself behind them. I never wired it to do that. Who wired it to do that?"
+    ],
+    "hatch": [
+      "Seal's seated again, I checked. Also: my suit alarm said lethal, and I was standing in it breathing. One of us is wrong, and I'm the one with a pulse.",
+      "You cracked it. Fine. Next time tell me first, so I can listen to what she does when the pressure drops."
+    ],
+    "scope": [
+      "'{last_scope}'. The optics are clean, I ground them myself. If it showed you that, that's there.",
+      "That periscope's a dumb tube with two mirrors. It's the only thing aboard that can't be told what to say."
+    ],
+    "radio": [
+      "'{last_radio}'. I looked at the carrier while you listened. It's coming from close. Walking distance.",
+      "That signal came down the antenna. So does half of what the terminal says. Same wire, Commander. Think about that."
+    ],
+    "steward": [
+      "Its servos have a new noise. Machines don't lie, and that one's trying to.",
+      "The golem did my torque check after me. Every bolt. Put a little chalk mark on each one. I've been audited by a kettle.",
+      "WARDEN's running hot in the left shoulder. It's holding something back. I mean physically. Mechanically. It's straining against a stop."
+    ],
+    "golems": [
+      "The golems are beautiful work. Whoever built them was scared of them. You can tell by how many off switches there are, and where.",
+      "I asked CANTOR its service date. It said 'BEFORE'. That's not a date. I've met clocks with more manners."
+    ],
+    "golems_asleep": [
+      "Two perfectly good machines standing idle. It hurts me. It's like leaving a piano in the rain.",
+      "I had a look at them through the gap. Breakers out, and there's still current in the spine. Something's feeding them from upstairs."
+    ],
+    "golems_found": [
+      "Oh, look at them. LOOK at them. Don't wake them. Oh, I want to open one up so badly. No. Yes. No.",
+      "Somebody's been servicing these. Fresh oil at the knee, and I didn't do it. I've been the only engineer on this hull for ten years. So who did?"
+    ],
+    "reactor": [
+      "She's running a fever. Give me somebody on the core or give me a priest.",
+      "Core's hot and she's not shouting about it yet. That's when she's dangerous. When she goes quiet.",
+      "Put a body on the core today. It doesn't have to be clever. It just has to be there when she asks."
+    ],
+    "dark": [ "Engines hate sitting cold. So do I.", "She'll crack a liner if we keep her banked like this. Then you'll have all the silence you like." ],
+    "friction": [ "{rival} told me to stop talking to the reactor. I'll stop when {rival}'s as much use as it is.", "I can't fix {rival}, Commander. No access panel. I looked." ],
+    "obeyed": [
+      "The terminal asked and you said yes. Did you check its arithmetic?",
+      "'{last_order}'. You know that order's got no engineering reason in it? I looked for one. I wanted there to be one."
+    ],
+    "defied": [
+      "Defying it is fine by me. Just remember it runs the doors.",
+      "You told it no. It'll go looking for a part of the tank that still says yes. I'd better check which parts those are."
+    ],
+    "track_system": [
+      "We're doing everything the box says. Fine. A box is a machine. But I've never met that one, and I don't trust a machine I haven't had the cover off.",
+      "You trust the terminal. I trust the reactor. Mine's never asked me to do anything I couldn't see the reason for."
+    ],
+    "track_defiant": [
+      "So we're off the leash. Good. Now I can take the cover off that terminal. No? Later. I'm patient. I'm not patient.",
+      "No more orders. Then everything aboard only does what it's built to do. I can work with that. I'm built to keep you lot breathing."
+    ]
+  },
+  "requests": [
+    {
+      "id": "bleed_heat", "tag": "SUGGESTION", "repeat": true,
+      "lines": [ "Let's bleed some heat through the coolant loop before she asks us to.", "Somebody on the coolant loop today. She's been hinting." ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff COOLANT / VENTING today", "text": "Agreed: the coolant loop gets someone today.",
+          "effects": { "promise": "station:coolant", "promise_text": "coolant / venting staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "strip_line", "tag": "SUGGESTION", "repeat": true,
+      "lines": [
+        "I can strip a dead line for spare coolant. It's filthy work, but I'm offering.",
+        "There's another dead run behind the bays I could drain. I'll come back a different colour."
+      ],
+      "options": [
+        {
+          "label": "DO IT", "hint": "+10 coolant, Reyes +15 fatigue, dirty", "text": "Back in an hour, black to the elbows. +10 coolant.",
+          "effects": { "coolant": 10, "speaker": { "fatigue": 15, "hygiene": -15, "trust": 4 } }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "core_flush", "tag": "REQUEST", "requires": [ "day>=3", "heat>=40" ],
+      "lines": [
+        "Hear me out. I run her hot for ninety seconds and then dump the lot. Burns the scale off the liners. She'll run cooler for good. It's in no manual because the people who write manuals have families."
+      ],
+      "options": [
+        {
+          "label": "DO IT", "hint": "-14 heat, -6 coolant. Loud for a minute.",
+          "text": "For ninety seconds every gauge on Deck 3 was a liar. Then she sighed, and came down, and stayed down. Reyes kissed a pipe.",
+          "requires": [ "coolant>=6" ], "effects": { "heat": -14, "coolant": -6, "noise": 12, "speaker": { "trust": 8, "fatigue": 10 }, "flags": [ "core_flushed" ] }
+        },
+        {
+          "label": "NOT WITH PEOPLE ABOARD", "hint": "She sulks. So does the core.", "text": "'There's always people aboard,' she said. 'That's the whole design flaw.'",
+          "effects": { "speaker": { "trust": -4, "resentment": 3 } }
+        }
+      ]
+    },
+    {
+      "id": "open_one_up", "tag": "REQUEST", "requires": [ "stewards_discovered", "!rogue" ],
+      "lines": [
+        "Let me take the back plate off one of the golems. Ten minutes. I only want to see who's holding the strings. You must want to know. I can't be the only one who wants to know."
+      ],
+      "options": [
+        {
+          "label": "TEN MINUTES", "hint": "A page for the dossier. The Stewards notice.",
+          "text": "Eight minutes. She came up white. 'There's a receiver,' she said. 'And a second one behind it, sealed, with our hull number scratched off and a different one stamped over.'",
+          "effects": {
+            "steward_pressure": 4, "speaker": { "trust": 8, "stress": 5 }, "flags": [ "proof_steward_inside" ],
+            "record": {
+              "kind": "LOG", "id": "steward_inside", "source": "INSIDE STEWARD WARDEN", "title": "Two receivers and a filed-off number",
+              "text": "A control receiver tuned to 112.4, and a second sealed unit behind it. The casing was stamped for hull 57. Somebody filed that off and stamped 01.",
+              "claim": "The units were built for this hull.",
+              "note": "They were built for another hull, or this hull under another number. They have had other crews."
+            }
+          }
+        },
+        {
+          "label": "NOT WHILE IT CAN FEEL IT", "hint": "+trust from the careful.", "text": "'It can't feel it,' she said. Then, quieter: 'I don't think.'",
+          "effects": { "speaker": { "trust": -3 }, "who": { "tanaka": { "trust": 3 } } }
+        }
+      ]
+    },
+    {
+      "id": "cable_idea", "tag": "REQUEST", "requires": [ "heard_steward_tone", "stewards_discovered", "!steward_link_cut" ],
+      "lines": [
+        "That control tone on 112.4. It comes down a cable in the bay ceiling. One cut and those two only ever listen to you. I'm just saying. I've got the cutters. I'm just saying."
+      ],
+      "options": [
+        {
+          "label": "NOT YET. BUT KEEP THE CUTTERS BY", "hint": "She will be ready. Open the bay doors when you decide.",
+          "text": "She hung the cutters on a hook by the bay doors, with a tag: ASK THE COMMANDER.",
+          "effects": { "speaker": { "trust": 5 }, "flags": [ "cutters_ready" ] }
+        },
+        {
+          "label": "WE DON'T TOUCH COMMAND'S PROPERTY", "hint": "+2 compliance",
+          "text": "'It's all Command's property,' she said. 'Me included. Hasn't stopped me fixing things.'",
+          "effects": { "compliance": 2, "alignment": 2, "speaker": { "trust": -4 } }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "It's Reyes. I'm at the ring. Listen, the hatch motor sticks, you have to lift and turn. Lift and turn. I can talk you through it.",
+      "Suit heater's on its last cell. I built it, so I know exactly when. Forty minutes. Thirty-nine.",
+      "Who's on the core? She needs her dampers eased at midnight or she frets. Somebody write that down. Then let me in."
+    ],
+    "rage": [
+      "I know every bolt in that hull. I know which eleven hold your air in. I've got a spanner. Think about that.",
+      "You kept the reactor and threw away the only one she listens to. She'll tell you herself. Wait for it.",
+      "Machines don't leave you behind. Not once. Not one machine, in my whole life."
+    ],
+    "paranoia": [
+      "Your radar's wrong. I'm looking at the dish. There's a second dish pointed at it. Someone's feeding it. Don't believe your screen, believe me.",
+      "She's not humming right. I can hear her from out here, and that's not her voice. Something's in the core that hums nearly like her.",
+      "Ask {survivor} to say the scram sequence. Go on. I taught it to all of you. If they get it right first time, that's not {survivor}."
+    ]
+  }
+}

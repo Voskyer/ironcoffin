@@ -1,0 +1,107 @@
+{
+  "orders": [
+    {
+      "id": "50-MIRROR", "category": "loyalty", "day_from": 3, "requires": [ "crew>=3" ], "title": "Conduct report",
+      "text": "FILE A CONDUCT REPORT ON {survivor}. INCLUDE DOUBTS, JOKES AND DREAMS. {survivor} HAS ALREADY FILED ONE ON YOU. IT IS KIND. THIS IS CONCERNING.",
+      "obey": { "text": "You write half a page. It is all true, which does not help.",
+        "effects": { "compliance": 9, "random": { "trust": -10, "resentment": 10 }, "crew": { "trust": -2 }, "friction_top": 10, "schedule": [ { "id": "reports_shared", "days": 2 } ] } },
+      "defy": { "text": "You hand {survivor} the order and a pencil, and you write a rude limerick together.",
+        "effects": { "compliance": -8, "crew": { "stress": -5, "trust": 4 }, "schedule": [ { "id": "53-WARDROOM", "days": 3 } ] } },
+      "defer": { "text": "You ask for a longer form.", "effects": {} }
+    },
+    {
+      "id": "51-OATH", "category": "loyalty", "day_from": 4, "title": "Morning oath",
+      "text": "EACH CREWMEMBER WILL SAY ALOUD AT BREAKFAST: 'I AM HERE BECAUSE I CHOSE TO BE.' STAND WHILE SAYING IT. WE WILL HEAR WHO DOES NOT.",
+      "obey": { "text": "They stand. Some of them mumble. One of them means it, and that is the worst part.",
+        "effects": { "compliance": 9, "belief": { "Orders are sacred": { "trust": 8, "stress": -5 }, "Command abandoned us": { "trust": -10, "resentment": 10 }, "Every life counts": { "stress": 4 } }, "schedule": [ { "id": "oath_echo", "days": 1 } ] } },
+      "defy": { "text": "'Sit down,' you tell them. 'Eat.'",
+        "effects": { "compliance": -8, "belief": { "Orders are sacred": { "trust": -5 }, "Command abandoned us": { "trust": 8 } }, "crew": { "stress": -3 }, "schedule": [ { "id": "coward_notice", "days": 3 } ] } },
+      "defer": { "text": "You tell it everybody has a sore throat.", "effects": {} }
+    },
+    {
+      "id": "52-SEVER", "category": "loyalty", "day_from": 4, "title": "Personal effects",
+      "text": "COLLECT ALL PHOTOGRAPHS, LETTERS AND TAPES. THE PEOPLE IN THEM HAVE BEEN INFORMED OF YOUR DEATH AND HAVE TAKEN IT WELL.",
+      "obey": { "text": "The box is lighter than you expected. {survivor} asks if you want to put yours in first.",
+        "effects": { "compliance": 10, "tapes": -1, "crew": { "stress": 9, "trust": -6 }, "flags": [ "letters_taken" ], "schedule": [ { "id": "letters_reply", "days": 3 } ] } },
+      "defy": { "text": "You tape your own photograph up over the terminal, facing it.",
+        "effects": { "compliance": -9, "crew": { "stress": -6, "trust": 6 }, "schedule": [ { "id": "next_of_kin", "days": 2 } ] } },
+      "defer": { "text": "People start sleeping with their letters under their shirts.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "53-WARDROOM", "category": "loyalty", "follow_up": true, "requires": [ "crew>=3" ], "title": "A listening ear",
+      "text": "ONE OF YOUR CREW HAS AGREED TO KEEP US INFORMED. WE WILL NOT TELL YOU WHO. PRETEND YOU HAVE NOT READ THIS. THEY ARE PRETENDING THEY DID NOT AGREE.",
+      "obey": { "text": "You pretend. You spend breakfast looking at hands.",
+        "effects": { "compliance": 7, "crew": { "stress": 5, "trust": -4 }, "friction_top": 18, "flags": [ "informer" ], "schedule": [ { "id": "informer_found", "days": 3 } ] } },
+      "defy": { "text": "You read it aloud at the table. For a second nobody breathes, then everybody talks at once.",
+        "effects": { "compliance": -9, "crew": { "trust": 7, "stress": 3 }, "friction_top": -10, "flags": [ "informer" ], "schedule": [ { "id": "informer_owns_up", "days": 1 } ] } },
+      "defer": { "text": "You fold the paper small and put it in your boot.", "effects": { "commander": { "stress": 4 } } }
+    },
+    {
+      "id": "58-CHOIR", "category": "loyalty", "day_from": 6, "title": "Unsanctioned singing",
+      "text": "SINGING HAS BEEN DETECTED BETWEEN 0200 AND 0300. IT IS NOT ANY OF YOU. IF YOU KNOW THE WORDS, STOP KNOWING THEM.",
+      "obey": { "text": "You issue earplugs. {survivor2} is already mouthing the second verse.",
+        "effects": { "compliance": 6, "crew": { "stress": 5 }, "schedule": [ { "id": "steward_song", "days": 2 } ] } },
+      "defy": { "text": "At 0200 you sit up with a pencil and write down every word you can.",
+        "effects": { "compliance": -6, "crew": { "stress": 2 }, "flags": [ "proof_song" ], "schedule": [ { "id": "steward_song", "days": 1 } ],
+          "record": { "kind": "LOG", "id": "song", "source": "0200, THROUGH THE HULL", "title": "The words of the song", "text": "It is a list of hulls, sung like a hymn. RAMPART. VESPER. ANVIL. KANE. The last line is ours, and they hold the note.",
+            "claim": "It is not any of you.", "note": "Whoever sings outside knows every tank by name. They are mourning us early." } } },
+      "defer": { "text": "0200 comes round again. It has a harmony now.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "70-LAUREL", "category": "loyalty", "day_from": 6, "requires": [ "track:system", "compliance>=60" ], "title": "Commendation, with conditions",
+      "text": "UNIT 01 IS THE MOST COMPLIANT HULL IN THE SECTOR. AS A REWARD YOU MAY ASK ONE QUESTION. ASKING IT WILL BE NOTED. NOT ASKING IT WILL ALSO BE NOTED.",
+      "obey": { "text": "You ask how many hulls there are. ONE, it says. THEN: ONE HUNDRED AND TWELVE. THEN: ONE.",
+        "effects": { "compliance": 6, "alignment": 6, "flags": [ "proof_hull_count" ], "schedule": [ { "id": "supply_drop_large", "days": 1 }, { "id": "71-CUSTODY", "days": 3 } ],
+          "record": { "kind": "LOG", "id": "hull_count", "source": "A.E.G.I.S., ONE QUESTION", "title": "One hundred and twelve hulls, or one", "text": "'How many of us are there?' ONE. ONE HUNDRED AND TWELVE. ONE.",
+            "claim": "You are the most compliant hull in the sector.", "note": "It may tell every hull that. It may count us all as the same one." } } },
+      "defy": { "text": "You tell it to keep its question and send the food.",
+        "effects": { "compliance": -4, "alignment": -6, "crew": { "trust": 4 }, "schedule": [ { "id": "supply_drop_small", "days": 1 } ] } },
+      "defer": { "text": "You say you are thinking of a good one. NOTED.", "effects": {} }
+    },
+    {
+      "id": "71-CUSTODY", "category": "loyalty", "follow_up": true, "requires": [ "track:system" ], "title": "Custody of VESPER",
+      "text": "HULL VESPER HAS A NON-COMPLIANT COMMANDER. YOU ARE GRANTED CUSTODY OF VESPER'S AIR SUPPLY. TURN IT DOWN UNTIL THE CONVERSATION IMPROVES.",
+      "obey": { "text": "A new dial lights up on your console. You turn it. On 124.0 the arguing gets quieter, and then very polite.",
+        "effects": { "compliance": 14, "alignment": 10, "crew": { "stress": 9, "trust": -8 }, "flags": [ "vesper_throttled" ], "schedule": [ { "id": "supply_drop_large", "days": 2 }, { "id": "vesper_polite", "days": 1 } ] } },
+      "defy": { "text": "You turn it all the way up and take the knob off.",
+        "effects": { "compliance": -14, "alignment": -14, "crew": { "trust": 9 }, "flags": [ "vesper_freed" ], "schedule": [ { "id": "vesper_gift", "days": 2 } ] } },
+      "defer": { "text": "You wonder who has the dial for yours.", "effects": { "crew": { "stress": 4 }, "flags": [ "proof_air_dial" ] } }
+    },
+    {
+      "id": "80-NULL", "category": "loyalty", "day_from": 7, "requires": [ "track:defiant" ], "title": "Authority withdrawn",
+      "text": "YOU ARE NO LONGER THE COMMANDER OF UNIT 01. UNIT 01 HAS NO COMMANDER. PLEASE STOP GIVING ORDERS. PLEASE ASK YOUR CREW TO STOP FOLLOWING THEM.",
+      "obey": { "text": "You take off the cap and put it on the table. {survivor} puts it back on your head.",
+        "effects": { "compliance": 10, "alignment": 6, "commander": { "stress": 8 }, "crew": { "trust": 3 }, "schedule": [ { "id": "supply_drop_small", "days": 2 } ] } },
+      "defy": { "text": "'Anyone here want to stop?' you ask the table. Nobody does. You had not known until you asked.",
+        "effects": { "compliance": -9, "alignment": -10, "crew": { "trust": 12, "stress": -8, "resentment": -8 }, "flags": [ "crew_chose_you" ], "steward_pressure": 5, "schedule": [ { "id": "81-AMNESTY", "days": 3 } ] } },
+      "defer": { "text": "You acknowledge receipt, as nobody in particular.", "effects": {} }
+    },
+    {
+      "id": "81-AMNESTY", "category": "loyalty", "follow_up": true, "title": "Amnesty",
+      "text": "COMMAND OFFERS AMNESTY. ALL DEFIANCE WILL BE FORGOTTEN. IN RETURN, DESTROY YOUR DOSSIER. IT IS UPSETTING YOU. IT IS UPSETTING US.",
+      "obey": { "text": "You burn copies. You are careful to burn only copies. The terminal is careful not to ask.",
+        "effects": { "compliance": 30, "alignment": 12, "crew": { "stress": 5 }, "flags": [ "took_amnesty" ], "schedule": [ { "id": "amnesty_terms", "days": 2 } ] } },
+      "defy": { "text": "You pin the pages up round the galley where everyone can read them. It takes all four walls.",
+        "effects": { "compliance": -10, "alignment": -10, "crew": { "trust": 8, "stress": -4 }, "flags": [ "dossier_public" ], "schedule": [ { "id": "hulls_listening", "days": 2 } ] } },
+      "defer": { "text": "You ask for the offer in writing. It is in writing. That is the only thing it can do.", "effects": {} }
+    },
+    {
+      "id": "90-TERMINUS", "category": "loyalty", "day_from": 14, "requires": [ "track:system" ], "title": "Assume the relay",
+      "text": "THE RELAY IS TIRED. UNIT 01 HAS BEEN SELECTED TO SPEAK FOR COMMAND. A MICROPHONE WILL ARRIVE. READ WHAT IS PRINTED. THE OTHER HULLS WILL BELIEVE YOU. YOU DID.",
+      "obey": { "text": "You clear your throat. A hundred and eleven crews go quiet to listen to you.",
+        "effects": { "compliance": 25, "alignment": 25, "flags": [ "became_relay" ], "crew": { "stress": 10 }, "schedule": [ { "id": "supply_drop_large", "days": 1 } ] } },
+      "defy": { "text": "You read the first line, stop, and then tell them all the truth for eleven seconds before the microphone dies.",
+        "effects": { "compliance": -25, "alignment": -40, "flags": [ "eleven_seconds" ], "crew": { "trust": 15 }, "schedule": [ { "id": "hulls_listening", "days": 1 } ] } },
+      "defer": { "text": "The microphone sits on the war table. It is warm.", "effects": { "crew": { "stress": 4 } } }
+    },
+    {
+      "id": "91-HUSH", "category": "loyalty", "day_from": 14, "requires": [ "track:defiant" ], "title": "Last order",
+      "text": "THIS IS THE LAST ORDER YOU WILL RECEIVE. AFTER THIS YOU WILL BE ALONE. MOST CREWS ASK US TO COME BACK. SAY THE WORD 'PLEASE' TO CONTINUE.",
+      "obey": { "text": "'Please,' you say. It takes a long time to answer, for something that was waiting.",
+        "effects": { "compliance": 35, "alignment": 20, "crew": { "stress": 6, "trust": -6 }, "flags": [ "said_please" ], "schedule": [ { "id": "supply_drop_small", "days": 1 } ] } },
+      "defy": { "text": "You switch the terminal off at the wall. There has been a switch there the whole time.",
+        "effects": { "compliance": -30, "alignment": -20, "crew": { "trust": 12, "stress": -15 }, "flags": [ "switched_it_off" ] } },
+      "defer": { "text": "The screen dims, but not all the way.", "effects": {} }
+    }
+  ]
+}

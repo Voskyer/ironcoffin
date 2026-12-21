@@ -1,0 +1,208 @@
+{
+  "id": "tanaka",
+  "manner": "Gentle and clinical, with steel underneath. Talks about people as patients and will not bend on a life.",
+  "lines": {
+    "hunger": [
+      "I'm seeing dizziness, slow reflexes. In myself, mostly. We need proper meals.",
+      "Clinically, we are all underfed. Personally, I would like a second cracker. I'm sorry. That was the patient talking.",
+      "I can treat a wound. I can't treat an empty plate, Commander. Only you can."
+    ],
+    "thirst": [
+      "Dehydration kills faster than hunger, Commander. Please.",
+      "I've had a headache for two days that a cup of water would cure. I would prescribe it for anyone else."
+    ],
+    "hygiene": [ "We'll get skin infections at this rate. Someone needs that shower. Today it's me.", "I can't put my hands on a patient in this state. I wouldn't let me." ],
+    "fatigue": [
+      "I'm too tired to be trusted with a needle.",
+      "I sat up with everyone's bad dreams last night. It's my turn to have some of my own.",
+      "I'm tired in the way that makes mistakes. In my trade they are not small ones."
+    ],
+    "health": [ "I'd tell any patient in my condition to lie down.", "Physician, heal thyself. I've tried. I'm a difficult patient and I don't listen." ],
+    "grudge": [
+      "The crew is keeping score. So am I, and I hate that I am.",
+      "I've looked for the kind explanation for how you divide things, Commander. I always look for it. I'm running short.",
+      "I'm not angry with you. I'm disappointed. I know that's worse. I mean it to be."
+    ],
+    "favoured": [
+      "You've given me more than {survivor}. I'm going to give half of it to {survivor}. I wanted you to see me do it.",
+      "I can't eat this in front of people on short plates, Commander. Please don't ask me to."
+    ],
+    "shorted": [
+      "I can manage on less. I have, before. But tell me it's for someone who needs it more, so I can be glad of it.",
+      "A short plate. Very well. I'd only ask that the next one isn't the same person again. Even if the person is me."
+    ],
+    "impact": [
+      "Nobody slept after that hit. I handed out blankets. It's all I had.",
+      "Three people came to me with their hearts racing after the impact. I told them it was normal. Mine was worse than theirs."
+    ],
+    "comms": [
+      "They're still alive out there. We left patients behind.",
+      "{abandoned} is in the first stage of exposure, by the voice. I can tell you what the next stages sound like. I'd rather you didn't make me hear them.",
+      "I took an oath about this. Not to Command. An older one. It doesn't have an exception for hatches."
+    ],
+    "rescued": [
+      "{rescued} needs warmth, fluids and not to be stared at. I can provide the first two.",
+      "I examined {rescued}. Nothing is wrong that food and a locked door behind them won't mend. Thank you, Commander. That's all. Thank you."
+    ],
+    "came_back": [
+      "I'm quite well. A little cold. I treated myself for frostbite out there, on your roof, with my own breath. May I sit down?",
+      "I listened to you all through the hull for six days. {survivor}'s cough is worse. I've been wanting to say so."
+    ],
+    "exiled": [
+      "We put a living person out of the hatch. I checked their pulse the night before. It was a good strong pulse. I keep thinking of that.",
+      "I will go on treating this crew, Commander. I'd like you to know that it has become harder to treat you."
+    ],
+    "hatch": [
+      "Your pupils are normal. Your lungs are clear. Whatever is out there, it isn't what we were told. I've examined the evidence. It was you.",
+      "You opened it and you're well. Then every person we left out there could be well too."
+    ],
+    "scope": [
+      "'{last_scope}'. I'd like to see it myself. I've spent a week treating fear of what's outside, without knowing what it was.",
+      "If there are people out there, they'll have injuries. That's all I could think when you told us. Somebody out there needs a doctor."
+    ],
+    "radio": [
+      "'{last_radio}'. Those were people, Commander. Frightened ones. I know the sound professionally.",
+      "Every voice on that set is someone's patient. Not ours, I know. But someone's."
+    ],
+    "steward": [
+      "I took a golem's pulse as a joke. It held my wrist for a full minute.",
+      "CANTOR was in the medbay last night, reading the labels on everything. It asked me which of them would stop a heart. For safety, it said.",
+      "The golem asked me how much pain a person can bear before they'll obey. It wrote down that I wouldn't answer."
+    ],
+    "golems": [
+      "The golems never tire and never suffer. I should be glad of them. I find I can't treat anything that doesn't mind what happens to it.",
+      "I said good morning to CANTOR. It said good morning back, in my voice. Exactly my voice. I've stopped saying good morning."
+    ],
+    "golems_asleep": [
+      "I'm glad they're switched off. And then I think: if they can be afraid, we've shut them in the dark. I don't know which thought is the foolish one.",
+      "Leave them be, Commander. Something that's never been woken has never been ordered to hurt anybody."
+    ],
+    "golems_found": [
+      "They've stood down there in the dark for ten years, upright, awake enough to listen. I wouldn't do that to anything. What kind of people would do that to something?",
+      "Nobody is hurt. Good. Good. Then please, everyone, breathe. They're not doing anything. That is the whole of the trouble, I know. But they aren't."
+    ],
+    "reactor": [
+      "I'm finding burns on people who say they weren't on Deck 3.",
+      "I have nothing in the cabinet for radiation, Commander. Nothing. The only treatment I have is somebody standing at that core."
+    ],
+    "dark": [ "Two of us are showing early frostbite. We need heat.", "The cold is making people quiet, and quiet people stop telling me what hurts." ],
+    "friction": [
+      "I've tried with {rival}. I've tried the way I'd try with a frightened patient. I think I'm what {rival} is frightened of.",
+      "{rival} and I shouldn't share a watch for a while. That isn't anger. It's a prescription."
+    ],
+    "obeyed": [ "Did that order have a person in it anywhere?", "'{last_order}'. You obeyed. I'll treat whatever comes of it. I always do. I'd just rather prevent it." ],
+    "defied": [ "Thank you for this morning. It mattered.", "You refused '{last_order}'. I slept, Commander. First time in days. I thought you should know what the medicine was." ],
+    "track_system": [
+      "We're doing well by Command. I notice nobody aboard is doing well.",
+      "I've seen this before in patients. They start agreeing with whatever hurts them, because it hurts less. I'm watching you for it."
+    ],
+    "track_defiant": [
+      "We've nobody over us now. Then we'll have to be gentle with each other. There's no one left to blame for it if we aren't.",
+      "I don't mind being a mutineer. I mind very much if we become cruel about it. Promise me we won't."
+    ]
+  },
+  "requests": [
+    {
+      "id": "eat_together", "tag": "SUGGESTION", "repeat": true,
+      "lines": [
+        "Eat together today. One table, same time. It's better than anything in my kit.",
+        "Somebody at that table all day, Commander, so there's always someone to sit down beside."
+      ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff DINING TABLE today", "text": "Agreed: the table is kept today.",
+          "effects": { "promise": "station:dining", "promise_text": "dining table staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "open_washroom", "tag": "SUGGESTION", "repeat": true,
+      "lines": [ "Open the washroom today. Dignity is medicine too.", "A body on the washroom, please. Hot water, a clean towel. I'll write it up as treatment." ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff SHOWER / WASHROOM today", "text": "Agreed: the washroom gets someone today.",
+          "effects": { "promise": "station:washroom", "promise_text": "shower / washroom staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "bandages_for_kane", "tag": "REQUEST", "weight": 15, "requires": [ "heard_kane_request", "!kane_dead", "!helped_kane", "!refused_kane" ],
+      "lines": [
+        "That hull on 118.6 is asking for dressings. We have dressings. I've already cut ours in half, Commander. I'm not asking whether. I'm asking you to hold the flare tube open."
+      ],
+      "options": [
+        {
+          "label": "SEND THEM", "hint": "-0.5 medkit, -5 compliance. KANE will remember.",
+          "text": "They went out through the flare tube in a blanket. Tanaka tied the knot. It was a terrible knot.", "requires": [ "medkits>=1" ],
+          "effects": {
+            "medkits": -0.5, "compliance": -5, "alignment": -4, "noise": 8, "speaker": { "trust": 12, "stress": -8 }, "flags": [ "helped_kane" ],
+            "schedule": [ { "id": "kane_thanks", "days": 3 } ]
+          }
+        },
+        {
+          "label": "OUR OWN FIRST", "hint": "-trust. He folds the dressings back up.",
+          "text": "He put them back in the cabinet one at a time. 'Our own,' he said. 'Yes. Whoever they are.'",
+          "effects": { "speaker": { "trust": -10, "resentment": 10, "stress": 5 }, "flags": [ "refused_kane" ] }
+        }
+      ]
+    },
+    {
+      "id": "rounds", "tag": "REQUEST", "requires": [ "day>=3" ],
+      "lines": [ "I'd like half an hour with each of you today. No needles. I ask how you are, and you tell me the truth, and I write none of it down." ],
+      "options": [
+        {
+          "label": "EVERYONE GOES", "hint": "Crew +5 health, -5 stress. Tanaka is worn out.",
+          "text": "They went in one at a time looking sheepish and came out looking like people.",
+          "effects": { "crew": { "health": 5, "stress": -5 }, "speaker": { "fatigue": 15, "trust": 6 } }
+        },
+        {
+          "label": "ONLY THOSE WHO ASK", "hint": "A little good, cheaply.", "text": "Two went. One was Brandt, who said he was only there for the chair.",
+          "effects": { "worst": { "health": 6, "stress": -4 }, "speaker": { "trust": 2 } }
+        },
+        { "label": "WE HAVEN'T THE TIME", "hint": "-trust", "text": "'There's nothing else we have,' he said.", "effects": { "speaker": { "trust": -5 } } }
+      ]
+    },
+    {
+      "id": "a_service", "tag": "REQUEST", "requires": [ "abandoned", "day>=2" ],
+      "lines": [
+        "{abandoned} is out there and we've none of us said a word for them. Not a prayer. I'm not religious, Commander. Five minutes, standing up, with their name said. It's hygiene, of a kind."
+      ],
+      "options": [
+        {
+          "label": "WE STAND FOR THEM", "hint": "-3 compliance. Crew -6 stress.",
+          "text": "Five minutes. {survivor} said the name. Nobody knew what to do with their hands. It helped anyway.",
+          "effects": { "compliance": -3, "alignment": -3, "crew": { "trust": 3, "stress": -6 }, "speaker": { "trust": 5 } }
+        },
+        {
+          "label": "NOT WHILE THEY'RE ALIVE", "hint": "You mean it kindly.",
+          "text": "'No,' he agreed, after a moment. 'No. You're right. A service is for the dead. Then let's stop behaving as though they were.'",
+          "effects": { "speaker": { "trust": 3 }, "flags": [ "called_to_hatch" ] }
+        },
+        {
+          "label": "COMMAND SAYS THERE IS NO SUCH PERSON", "hint": "+3 compliance. Tanaka goes very quiet.",
+          "text": "He stood for five minutes anyway, alone, by the hatch ladder.",
+          "effects": { "compliance": 3, "alignment": 3, "speaker": { "trust": -10, "resentment": 10 } }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "It's Tanaka. I'm outside. Please don't be upset, any of you. It's all right. But I am rather cold, and I'd like to come in.",
+      "My fingers have gone white. Second stage. I'm telling you so you'll know how long. Not to hurry you. A little to hurry you.",
+      "Is everyone well in there? Is {survivor} still coughing? There's linctus on the top shelf, left. I'll wait."
+    ],
+    "rage": [
+      "Every life counts. I said that to you every day for ten years. I see now you thought I meant the others.",
+      "I am a doctor. I have never once wished harm on a patient. I've been out here four days wishing.",
+      "I held your hands when you were frightened. Each of you. I'm holding my own now. It's not the same."
+    ],
+    "paranoia": [
+      "Don't go silent. That's what it wants. It likes it quiet so it can hear your hearts. I can hear them from here. Five. No. Six.",
+      "I've examined it. It let me. It has no pulse and it's very gentle, and it asked me to tell you there's something close to you, bearing one four zero. It's lying, but it did ask.",
+      "{survivor} is ill and doesn't know it. Don't let them near the food. I can't tell you how I know. I've stopped being able to tell how I know things."
+    ]
+  }
+}

@@ -35,7 +35,7 @@ public partial class TerminalOverlay : CanvasLayer
         _bezel.Leds.Add(("PWR", CrtSkin.Crt3, () => 1));
         _bezel.Leds.Add(("LINK", CrtSkin.Amber3, () => Printing ? 2 : 1));
         _bezel.Leds.Add(("ORDER", CrtSkin.BloodLit, () => Tank.Aegis.AwaitingReply ? 2 : 0));
-        _bezel.Leds.Add(("STEWARDS", CrtSkin.Crt3, () => Tank.Sim.StewardState == "DOCILE" ? 1 : 2));
+        _bezel.Leds.Add(("AUX", CrtSkin.Crt3, () => !Tank.Sim.StewardsKnown ? 0 : Tank.Sim.StewardsCalm ? 1 : 2));
         _bezel.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         _bezel.OffsetLeft = 70; _bezel.OffsetRight = -70; _bezel.OffsetTop = 24; _bezel.OffsetBottom = -24;
         _root.AddChild(_bezel);
@@ -104,12 +104,18 @@ public partial class TerminalOverlay : CanvasLayer
             bb.Append($"[font_size={size}][color=#{c.ToHtml(false)}]{text.Replace("[", "[lb]")}[/color][/font_size]\n");
         }
         Line($"HULL {s.Hull:0}%   REACTOR {s.Heat:0} (STABILITY {s.ReactorStability:0}%)   POWER {s.Power:0}%   NOISE {s.Noise:0}   COLD {s.Cold:0}", UiKit.Phosphor, 16);
-        Line($"RATIONS {s.Rations:0.#}   WATER {s.Water:0.#}   PUCKS {s.Pucks:0}   COOLANT {s.Coolant:0}   SHELLS {s.Shells:0}   STEWARD BATT {s.Batteries:0}", UiKit.Phosphor, 16);
-        Line($"CREW {s.Living.Count()}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   STEWARDS {s.StewardState}   ABANDONED {Tank.Run.Abandoned.Count()}", UiKit.Phosphor, 16);
+        Line($"RATIONS {s.Rations:0.#}   WATER {s.Water:0.#}   PUCKS {s.Pucks:0}   COOLANT {s.Coolant:0}   SHELLS {s.Shells:0}   {(s.StewardsKnown ? "STEWARD BATT" : "S-CELLS")} {s.Batteries:0}", UiKit.Phosphor, 16);
+        Line($"CREW {s.Living.Count()}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}{(s.StewardsKnown ? "   STEWARDS " + s.StewardState : "")}   ABANDONED {Tank.Run.Abandoned.Count()}", UiKit.Phosphor, 16);
         Line("", UiKit.Phosphor, 6);
         Line("OVERNIGHT LOG " + new string('-', 60), UiKit.PhosphorDim, 13);
-        var lines = s.DayReport.Count == 0 ? new[] { "Quiet night. Nothing on the hull." } : s.DayReport.TakeLast(8).ToArray();
+        var lines = s.DayReport.Count == 0 ? new[] { "Quiet night. Nothing on the hull." } : s.DayReport.TakeLast(7).ToArray();
         foreach (var l in lines) Line("> " + l, UiKit.Phosphor, 14);
+        if (a.Traffic.Count > 0)
+        {
+            Line("", UiKit.Phosphor, 6);
+            Line("COMMAND TRAFFIC " + new string('-', 58), UiKit.PhosphorDim, 13);
+            foreach (var l in a.Traffic) Line("> " + l, UiKit.Amber, 14);
+        }
         if (a.MorningComms != "")
         {
             Line("", UiKit.Phosphor, 6);
@@ -121,7 +127,7 @@ public partial class TerminalOverlay : CanvasLayer
         var p = a.Pending;
         bool awaiting = a.AwaitingReply;
         if (p == null) Line("> NO NEW DIRECTIVES. CARRY ON, COMMANDER.", UiKit.Amber, 19);
-        else if (awaiting) { Line($"> ORDER {p.Code}{(p.Deferrals > 0 ? "  [RE-TRANSMITTED]" : "")}", UiKit.Amber, 19); Line("> " + p.Body, UiKit.Amber, 19); }
+        else if (awaiting) { Line($"> ORDER {p.Code}{(a.Deferrals > 0 ? "  [RE-TRANSMITTED]" : "")}  //  {s.Fill(p.Title).ToUpper()}", UiKit.Amber, 18); Line("> " + s.Fill(p.Body), UiKit.Amber, 17); }
         else Line($"> ORDER {p.Code} DEFERRED UNTIL TOMORROW.", UiKit.Amber, 19);
 
         // dot-matrix printout: text that is already on the paper stays, anything new is typed after it

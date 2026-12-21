@@ -12,7 +12,7 @@ public partial class TankScene
     {
         ["deck"] = CurrentDeck,
         ["stewards"] = new Godot.Collections.Array(Crew.Where(c => c.IsSteward).Select(c => (Variant)SaveGame.CaptureCrew(c))),
-        ["sim"] = Sim.Capture(), ["aegis"] = Aegis.Capture(), ["cycle"] = Cycle.Capture(), ["radio"] = Radio.Capture(),
+        ["sim"] = Sim.Capture(), ["aegis"] = Aegis.Capture(), ["cycle"] = Cycle.Capture(), ["radio"] = Radio.Capture(), ["scope"] = Scope.Capture(), ["hatch"] = Hatch.Capture(),
     };
 
     /// <summary>Called from _Ready instead of the new-run arrival. The humans were already restored with the run state.</summary>
@@ -28,12 +28,14 @@ public partial class TankScene
         Aegis.Restore(Sv.D(tank, "aegis"));
         Cycle.Restore(Sv.D(tank, "cycle"), Who);
         Radio.Restore(Sv.D(tank, "radio"));
+        Scope.Restore(Sv.D(tank, "scope"));
+        Hatch.Restore(Sv.D(tank, "hatch"));
 
         // anyone caught mid-walk carries on to where they were going
         records.Add(Sv.D(run, "commander"));
         records.AddRange(run["crew"].AsGodotArray().Select(v => v.AsGodotDictionary()));
         foreach (var rec in records.Where(r => r.ContainsKey("dest")))
-            if (Who(Sv.S(rec, "id")) is { IsDead: false, Dormant: false } c)
+            if (Who(Sv.S(rec, "id")) is { Inert: false } c)
                 c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, Sv.Pos(rec["dest"])));
 
         CareOpen = RadioOpen = false;

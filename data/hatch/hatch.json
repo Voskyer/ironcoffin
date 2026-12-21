@@ -1,0 +1,234 @@
+{
+  "_readme": "The Deck 3 hull hatch. \"openings\": what is outside when it is cracked; the highest \"priority\" that fits is used, and each is used once unless \"repeat\". \"listen\": what an ear against the steel hears (free). Fields: see data/README.md.",
+  "openings": [
+    {
+      "id": "rescue_called", "priority": 12, "repeat": true, "requires": [ "abandoned", "called_to_hatch" ], "title": "{abandoned}, at the ring",
+      "text": "Three knocks as the wheel turns, the way they promised. {abandoned} is lying on the hull with one glove frozen to the ring, visor white with frost, alive. 'You said to come to the hatch,' they say. 'I came to the hatch.'",
+      "claim": "No one has asked to come in.",
+      "note": "{abandoned_last} lived out there, in a suit, on nothing. So the air is not what kills you.",
+      "options": [
+        {
+          "label": "PULL THEM IN", "hint": "They join the crew again: hungry, hurt, and remembering.",
+          "text": "It takes three of you. They weigh nothing. They keep hold of your sleeve all the way down the ladder and for an hour after.",
+          "effects": { "rescue": true, "crew": { "trust": 8, "stress": -6 }, "flags": [ "proof_survivor" ] }
+        },
+        {
+          "label": "PASS OUT WATER AND A BLANKET", "hint": "-1 water. They stay outside. They live a while longer.",
+          "text": "'Right,' says {abandoned_last}, taking them. 'Right. Not yet. I understand.' They do not understand, and neither do you.",
+          "effects": { "water": -1, "crew": { "trust": -4, "stress": 5 }, "commander": { "stress": 8 } }
+        },
+        {
+          "label": "CLOSE THE HATCH", "hint": "You called them here.",
+          "text": "The glove is still on the ring when the hatch seats. You hear them work their hand out of it.",
+          "effects": { "crew": { "trust": -14, "resentment": 8, "stress": 10 }, "commander": { "stress": 14 } }
+        }
+      ]
+    },
+    {
+      "id": "rescue_early", "priority": 10, "repeat": true, "requires": [ "abandoned", "day<=6" ], "title": "Somebody on the hull",
+      "text": "A suit, curled against the turret ring out of the wind. It lifts its head at the light. It is {abandoned}. The suit's air gauge has been on zero for a long time and they are breathing anyway.",
+      "claim": "Outside is lethal to all life.", "note": "The gauge reads zero and {abandoned_last} is alive. The air out here is air.",
+      "options": [
+        {
+          "label": "PULL THEM IN", "hint": "They join the crew again: hungry, hurt, and remembering.",
+          "text": "They come down the ladder backwards, slowly, looking at each of you in turn as if checking a list. 'You kept my bunk,' they say. It is not a question. You had.",
+          "effects": { "rescue": true, "crew": { "trust": 8, "stress": -6 }, "flags": [ "proof_survivor" ] }
+        },
+        {
+          "label": "PASS OUT WATER AND A BLANKET", "hint": "-1 water. They stay outside.",
+          "text": "They take the flask. 'There's others,' they say. 'Not ours. I'll tell them you're decent. I'll tell them you're nearly decent.'",
+          "effects": { "water": -1, "crew": { "trust": -3, "stress": 4 }, "flags": [ "proof_survivor" ] }
+        },
+        {
+          "label": "CLOSE THE HATCH", "hint": "One more mouth is one too many.",
+          "text": "You close it. They do not knock. That is the part that stays with you: they do not even knock.",
+          "effects": { "crew": { "trust": -12, "resentment": 6, "stress": 8 }, "commander": { "stress": 12 } }
+        }
+      ]
+    },
+    {
+      "id": "wrong_voice", "priority": 9, "requires": [ "abandoned", "day>=7" ], "title": "{abandoned}'s suit",
+      "text": "{abandoned}'s suit is standing at the ring, upright, facing the hatch, close enough that the wheel nearly touches it. 'You took your time,' it says, in {abandoned}'s voice. The visor is frosted white from the inside. Nothing moves behind it. Nothing has to.",
+      "claim": "No one has asked to come in.",
+      "note": "It has the voice and the suit. It stood so we could not see whether it has the rest.",
+      "options": [
+        {
+          "label": "WIPE THE VISOR", "hint": "Look.",
+          "text": "Your glove clears a hand's width of frost. The helmet is empty. Down in the collar ring a suit radio is talking to itself with the handset taped open. 'You took your time,' it says again. From much further away, something laughs at the joke.",
+          "effects": {
+            "crew": { "stress": 8 }, "flags": [ "proof_empty_suit" ],
+            "record": {
+              "kind": "LOG", "id": "empty_suit", "source": "HULL HATCH", "title": "There was nobody in the suit",
+              "text": "{abandoned}'s suit, standing by itself, with a radio taped open in the collar.", "claim": "There is nobody outside.",
+              "note": "Something set this up for us to find. It wanted the hatch open, or it wanted us to stop opening it."
+            }
+          }
+        },
+        {
+          "label": "'WHERE DID YOU SLEEP ON THE SHIP?'", "hint": "Only the real one knows.",
+          "text": "'Pod four,' it says at once. Correct. 'You snore,' it adds. Also correct. Then: 'You all do. I have been listening for such a long time.'",
+          "effects": { "crew": { "stress": 9 }, "commander": { "stress": 6 } }
+        },
+        {
+          "label": "SLAM THE HATCH", "hint": "Now.",
+          "text": "It does not try to stop you. As the wheel spins it says, pleasantly, 'Same time tomorrow,' and knocks once.",
+          "effects": { "crew": { "stress": 5 }, "noise": 6 }
+        }
+      ]
+    },
+    {
+      "id": "first_air", "priority": 8, "title": "The air",
+      "text": "You brace for it and nothing happens. Cold, yes. A smell of wet ash and something green. Your suit alarm says LETHAL in four languages while you stand there breathing it. A moth lands on the wheel.",
+      "claim": "Outside is lethal to all life.", "note": "We breathed it. There was a moth.",
+      "effects": { "flags": [ "proof_air" ], "crew": { "trust": 3, "stress": -4 } }
+    },
+    {
+      "id": "hull_number", "priority": 6, "title": "The number on our own hull",
+      "text": "You lean out far enough to see the turret side. The big white 01 is fresh. Under it, showing through, are older numbers painted out one after another: 57. 23. 88. Under those, in a child's chalk, a smiling face.",
+      "claim": "You are Unit 01. You have always been Unit 01.", "note": "This hull has had other numbers and other crews. And a visitor with chalk.",
+      "effects": { "flags": [ "proof_hull_number" ], "crew": { "stress": 4 } }
+    },
+    {
+      "id": "antenna_splice", "priority": 6, "day_from": 4, "title": "A second cable",
+      "text": "A cable has been clamped onto our antenna mast from the outside. It is neat work, in Command grey, with a lead seal. It runs off across the ash toward the red light. Everything our radio 'receives' comes down the same wire as our orders.",
+      "claim": "Radio intercepts are enemy deception.", "note": "Some of what we hear on the radio is piped in. The trick is to learn which.",
+      "options": [
+        {
+          "label": "CUT IT", "hint": "-6 compliance. Less on the dial, but all of it real.",
+          "text": "The cable parts with a spit of blue. Up on Deck 1 the tribunal stops in the middle of a name and does not come back.",
+          "effects": { "compliance": -6, "alignment": -6, "steward_pressure": 4, "flags": [ "proof_splice", "splice_cut" ] }
+        },
+        {
+          "label": "LEAVE IT AND WATCH IT", "hint": "Now you know to doubt what you hear.",
+          "text": "You leave it. You do scratch a line across the seal, so that you will know if it is changed. It will be.", "effects": { "flags": [ "proof_splice" ] }
+        }
+      ]
+    },
+    {
+      "id": "salvage_crate", "priority": 5, "title": "A crate on the hull",
+      "text": "A supply crate is sitting on the engine deck as if delivered. The stencil says UNIT 01. The delivery slip says UNIT 01. They are two different handwritings and neither is for us. It is full.",
+      "claim": "No supplies are delivered outside the chute.", "note": "Somebody leaves food on tanks. It is not Command.",
+      "effects": { "rations": 4, "water": 2, "medkits": 0.5, "crew": { "stress": -5 } }
+    },
+    {
+      "id": "tin_cups", "priority": 5, "day_from": 5, "title": "A ring of tin cups",
+      "text": "Someone has set out tin cups in a ring round the hatch, eleven of them, each full of clean water with a skin of ice. A slate is propped against the wheel: WE DO NOT KNOCK. WE WAIT. DRINK.",
+      "claim": "The Congregation is an enemy psychological operation.", "note": "They knew this hatch would open one day and they kept the cups full.",
+      "options": [
+        {
+          "label": "TAKE THE WATER", "hint": "+3 water.",
+          "text": "It is the best water you have ever tasted. {survivor} washes the cups and puts them back out in the ring, which nobody ordered.",
+          "effects": { "water": 3, "crew": { "stress": -5 }, "flags": [ "drank_the_cups" ] }
+        },
+        {
+          "label": "LEAVE IT", "hint": "It could be anything.", "text": "You leave it. Next time the cups are still full, and there are twelve.",
+          "effects": { "crew": { "stress": 3 } }
+        }
+      ]
+    },
+    {
+      "id": "footprints", "priority": 5, "day_from": 3, "title": "Footprints",
+      "text": "The ash round the tank is trodden flat in a ring a metre wide. Bare feet, hundreds of circuits, always the same way round. They stop at the place below the bunkroom wall, where the prints face inward and are deeper, as if somebody stood there a long time.",
+      "claim": "Nothing has approached the hull.", "note": "It walks round us at night and stops to listen where we sleep.",
+      "effects": { "crew": { "stress": 7 }, "flags": [ "proof_footprints" ] }
+    },
+    {
+      "id": "kane_medic", "priority": 7, "requires": [ "kane_ally" ], "title": "A visitor with a bag",
+      "text": "A small man in a medic's smock is sitting on your engine deck with a bag on his knees, as if in a waiting room. 'MERCY OF KANE,' he says. 'You sent bandages. I do house calls.' He does not come in. He works by torchlight through the hatch.",
+      "claim": "MERCY OF KANE was destroyed six years ago.", "note": "A dead hull sent us a doctor.",
+      "effects": { "medkits": 1, "crew": { "health": 10, "stress": -6 }, "flags": [ "proof_kane_medic" ] }
+    },
+    {
+      "id": "lazarus_rope", "priority": 7, "requires": [ "lazarus_friend" ], "title": "A rope",
+      "text": "There is a rope tied to our tow ring. It runs off into the murk, taut, humming slightly. A tin can hangs on it with a hole in the bottom and a string. When you put it to your ear someone says, very small and clear: 'Is that you? Don't say it on the radio. Say it here.'",
+      "claim": "Hull LAZARUS is hostile.", "note": "LAZARUS ran a line to us that Command cannot hear.",
+      "effects": { "flags": [ "proof_rope", "private_line" ], "crew": { "trust": 3, "stress": -6 }, "alignment": -4 }
+    },
+    {
+      "id": "sky_grid", "priority": 4, "day_from": 8, "title": "The sky",
+      "text": "The cloud tears for a moment. Where the stars should be there are lights, but they are in rows, evenly spaced, with dark squares between them where some have failed. One of them flickers like a tube going. Then the cloud closes.",
+      "claim": "You are deployed on the surface of the engagement zone.", "note": "It may be stars. Stars do not usually have a maintenance problem.",
+      "effects": { "flags": [ "proof_sky" ], "crew": { "stress": 6 } }
+    },
+    {
+      "id": "magpie_door", "priority": 6, "requires": [ "day>=4" ], "title": "A woman with a sledge",
+      "text": "She is leaning on the turret eating something out of a tin. A coat made of wiring, four sledges, a face like a walnut. 'Took you long enough,' says Magpie. 'I do tins for coolant, shells for tins, and gossip for free. Everybody opens up in the end.'",
+      "claim": "Scavengers are extinct in this sector.",
+      "note": "She has been trading with sealed hulls for years. We are not the first, or the fiftieth.",
+      "options": [
+        {
+          "label": "COOLANT FOR FOOD", "hint": "-10 coolant, +5 rations.",
+          "text": "'Lovely,' she says, hefting the can. 'I heat my feet with this. The big lad on the hill hates it.'", "requires": [ "coolant>=10" ],
+          "effects": { "coolant": -10, "rations": 5, "flags": [ "traded_magpie" ] }
+        },
+        {
+          "label": "A SHELL FOR MEDICINE", "hint": "-1 shell, +1 medkit, +2 water.",
+          "text": "She rolls the shell onto the sledge like a baby. 'Don't worry. I only sell them to people who won't use them.'", "requires": [ "shells>=1" ],
+          "effects": { "shells": -1, "medkits": 1, "water": 2, "flags": [ "traded_magpie" ] }
+        },
+        {
+          "label": "JUST THE GOSSIP", "hint": "Free.",
+          "text": "'Your voice in the box needs a war to stay switched on. No war, no budget, no box. So it keeps a hundred of you in tins and tells each tin the other tins are the enemy. That's the gossip. Mind how you go.'",
+          "effects": {
+            "flags": [ "proof_magpie", "traded_magpie" ],
+            "record": {
+              "kind": "LOG", "id": "magpie", "source": "MAGPIE, AT THE HATCH", "title": "Why there is a war",
+              "text": "The box needs a war to stay switched on. It keeps a hundred crews in tins and tells each tin the other tins are the enemy.",
+              "claim": "The war is ongoing and necessary.", "note": "It is a scavenger's gossip. It also fits every page in this dossier."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash_and_wind", "priority": 0, "repeat": true, "title": "Ash and wind",
+      "text": "Nothing waiting this time. Grey ash, a low sky, wind that smells of rain. You fill two flasks from the drift on the engine deck and stand there a minute longer than you need to, because it is outside.",
+      "claim": "Outside is lethal to all life.", "note": "We stood in it again. It was weather.", "effects": { "water": 1, "crew": { "stress": -3 } }
+    }
+  ],
+  "listen": [
+    { "id": "wind", "text": "Wind, or something like wind. It has a rhythm. After a minute you realise you have been breathing in time with it." },
+    {
+      "id": "rain",
+      "text": "Rain on the hull. Just rain. You had forgotten there was such a thing, and you stand there until your ear goes numb.",
+      "effects": { "commander": { "stress": -4 } }
+    },
+    { "id": "scratch", "text": "A slow scratching going round the ring, clockwise, patient as a tin opener.", "effects": { "commander": { "stress": 4 } } },
+    {
+      "id": "footsteps",
+      "text": "Footsteps on the engine deck. Bare. They stop directly over you, and whoever it is lies down, ear to the steel, on the other side.",
+      "effects": { "commander": { "stress": 6 } }
+    },
+    {
+      "id": "their_voice", "requires": [ "abandoned", "day<=6" ],
+      "text": "'...I know you're there. I can hear the ladder creak. It's {abandoned_last}. You don't have to open it. Just don't go away.'",
+      "effects": { "commander": { "stress": 8 }, "crew": { "stress": 2 } }
+    },
+    {
+      "id": "their_voice_late", "requires": [ "abandoned", "day>=7" ],
+      "text": "{abandoned}'s voice, close against the metal, reading your orders back to you one by one, a second before you remember them.",
+      "effects": { "commander": { "stress": 9 } }
+    },
+    {
+      "id": "singing", "requires": [ "day>=5" ],
+      "text": "Singing, a long way off, many voices. It is a list of names. You wait to hear whether yours is on it and take your ear away just in time.",
+      "effects": { "commander": { "stress": 5 } }
+    },
+    { "id": "engine", "requires": [ "day>=3" ], "text": "An engine like ours, idling, close. It cuts out the moment you hold your breath to hear it better." },
+    {
+      "id": "knock", "text": "One knock, right under your ear, exactly as hard as a polite person knocks.",
+      "effects": { "commander": { "stress": 6 }, "flags": [ "knock_heard" ] }
+    },
+    { "id": "nothing", "text": "Nothing at all. You had not known how much you wanted there to be something." },
+    {
+      "id": "steward_listening", "requires": [ "stewards_awake" ],
+      "text": "Nothing outside. But behind you, down the ladder, a servo adjusts. One of the Stewards has come to stand where it can see you listen.",
+      "effects": { "steward_pressure": 1, "commander": { "stress": 4 } }
+    },
+    {
+      "id": "children", "requires": [ "day>=6" ],
+      "text": "A game. Children, counting, the way you count for hiding. They reach a hundred. 'Coming,' says one, 'ready or not.'",
+      "effects": { "commander": { "stress": 9 } }
+    }
+  ]
+}

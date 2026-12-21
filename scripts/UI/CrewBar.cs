@@ -22,7 +22,7 @@ public partial class CrewBar : PanelContainer
         foreach (var c in Tank.Crew)
         {
             var card = UiKit.Card(CrtSkin.Crt1, 3);
-            card.CustomMinimumSize = new Vector2(CardWidth, 0);
+            card.CustomMinimumSize = new Vector2(Mathf.Min(CardWidth, (1552f - 4f * Tank.Crew.Count) / Tank.Crew.Count), 0);
             var crew = c;
             card.GuiInput += e =>
             {
@@ -73,8 +73,9 @@ public partial class CrewBar : PanelContainer
     {
         foreach (var (c, card, where, a, b, extra) in _cards)
         {
+            card.Visible = Tank.Shown(c);
             string station = c.AssignedStation == null ? "IDLE" : Tank.StationById(c.AssignedStation).Name;
-            string state = c.IsDead ? "DEAD" : c.Dormant ? "DORMANT"
+            string state = c.IsDead ? "DEAD" : c.Deactivated ? "SWITCHED OFF" : c.Dormant ? "BATTERY FLAT"
                 : c.IsHuman && !Tank.Planning && !c.OnStation ? c.Activity.Label()
                 : c.IsMoving && c.AssignedStation != null ? "> " + station : station;
             where.Text = $"D{c.Deck + 1}  {state}";

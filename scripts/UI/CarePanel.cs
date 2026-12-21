@@ -99,7 +99,7 @@ public partial class CarePanel : CanvasLayer
             row.Modulate = c.IsDead ? new Color(1, 1, 1, 0.3f) : Colors.White;
             cond.Text = c.IsDead ? "DEAD"
                 : $"HUNGER {c.Hunger:0}  THIRST {c.Thirst:0}  TIRED {c.Fatigue:0}\nCLEAN {c.Hygiene:0}  STRESS {c.Stress:0}  HP {c.Health:0}\n" +
-                  (c.IsCommander ? "(you)" : $"TRUST {c.Trust:0}  RESENTMENT {c.Resentment:0}");
+                  (c.IsCommander ? "(you)" : $"TRUST {c.Trust:0}  RESENTMENT {c.Resentment:0}" + (Tank.Sim.RivalOf(c) is { } foe ? "  VS " + TankSim.Last(foe).ToUpper() : ""));
             bool bad = c.Hunger > 60 || c.Thirst > 60 || c.Fatigue > 75 || c.Hygiene < 25 || c.Health < 40 || c.Resentment > 60;
             cond.AddThemeColorOverride("font_color", bad ? UiKit.Alarm : UiKit.Phosphor);
         });

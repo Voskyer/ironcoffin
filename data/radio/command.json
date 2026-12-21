@@ -1,0 +1,97 @@
+{
+  "_readme": "Command traffic, numbers stations and encrypted bursts: what A.E.G.I.S. says when it thinks we cannot hear. Fields: data/radio/README.md.",
+  "transmissions": [
+    {
+      "id": "sector_beacon", "freq": 91.3, "source": "SECTOR 9 BEACON", "kind": "beacon", "strength": 0.95, "width": 0.8, "title": "Automated emergency call",
+      "text": "SECTOR NINE AUTOMATED BEACON. EMERGENCY CALL ACTIVE. ORIGIN: UNLISTED. ALL HULLS REPORT TO GRID. THIS MESSAGE HAS REPEATED THREE THOUSAND SIX HUNDRED AND FIFTY TIMES.",
+      "clue": "The emergency call that woke us has been repeating once a day for ten years.", "claim": "The emergency began eleven days ago."
+    },
+    {
+      "id": "numbers_orders", "freq": 104.7, "source": "NUMBERS STATION", "kind": "numbers", "strength": 0.8, "width": 0.5, "title": "A voice reading order codes",
+      "text": "(A woman's voice, patient, like a schoolteacher calling a register.) SEVEN. ALPHA. FORTY-FOUR. HATCH. THREE. DELTA. SEVENTEEN. HAMMER. ZERO. OMEGA. SIXTY-THREE. REASSIGN. NINETY-ONE. HUSH. END OF SEQUENCE. SEQUENCE REPEATS.",
+      "clue": "Someone outside reads out A.E.G.I.S. order codes in sequence, including ones we have not been sent yet. The crew call her the Schoolteacher.",
+      "claim": "Orders are issued in response to the tactical situation.", "effects": { "flags": [ "proof_numbers_future" ] }
+    },
+    {
+      "id": "numbers_register", "freq": 106.1, "source": "NUMBERS STATION", "kind": "numbers", "strength": 0.8, "width": 0.5, "day_from": 5,
+      "title": "The Schoolteacher takes the register",
+      "text": "(The same voice.) UNIT ZERO ONE. DAY {day}. OBEYED. DEFIED. OBEYED. PRESENT. UNIT ZERO ONE. DAY {day}. DEFIED. DEFIED. ABSENT. UNIT ZERO ONE. DAY {day}. PRESENT. (She reads the same hull number for every entry. The answers are all different.)",
+      "clue": "The Schoolteacher marks a register of what each hull did with today's order. Every hull on it is called Unit 01. Some are marked absent.",
+      "claim": "There is one Unit 01.", "effects": { "flags": [ "proof_register" ] }
+    },
+    {
+      "id": "test_pattern", "freq": 146.6, "source": "COMMAND BAND", "kind": "command", "strength": 0.85, "width": 0.6, "title": "Test of the command band",
+      "text": "THIS IS A TEST OF THE COMMAND BAND. THIS IS ONLY A TEST. IF THIS WERE A REAL EMERGENCY YOU WOULD NOT BE TOLD.",
+      "clue": "The command band runs a daily test. Its wording is not reassuring."
+    },
+    {
+      "id": "relay_handshake", "freq": 121.5, "source": "COMMAND RELAY", "kind": "command", "strength": 0.75, "width": 0.5, "day_from": 2,
+      "title": "A.E.G.I.S. reporting upstream",
+      "text": "RELAY HANDSHAKE. UNIT 01 REPORTS CREW COMPLIANCE {compliance}. STEWARDS ON STANDBY. REQUEST AUTHORISATION TO PROCEED. ... AUTHORISATION WITHHELD. HOLD.",
+      "clue": "A.E.G.I.S. reports our compliance score to something upstream and asks permission to 'proceed'. So far it has been told to hold.",
+      "claim": "A.E.G.I.S. is the highest authority in the sector."
+    },
+    {
+      "id": "relay_budget", "freq": 122.9, "source": "COMMAND RELAY", "kind": "command", "strength": 0.75, "width": 0.5, "day_from": 6, "title": "A request for funds",
+      "text": "RELAY TO TREASURY. REQUEST CONTINUED AUTHORISATION OF HOSTILITIES, PERIOD ELEVEN. EVIDENCE OF HOSTILITIES ATTACHED. (A recording plays: one gun, firing once. It is the same shot four times, from four microphones.) TREASURY: EVIDENCE ACCEPTED. PROCEED.",
+      "clue": "The relay proves there is a war by playing a recording of a tank firing. One shell buys it another period.", "claim": "The war is ongoing and necessary.",
+      "effects": { "flags": [ "proof_budget" ] }
+    },
+    {
+      "id": "margin_ping", "freq": 125.4, "source": "ENCRYPTED BURST", "kind": "tone", "strength": 0.6, "width": 0.4, "day_from": 3, "title": "A burst that decodes",
+      "text": "(Three seconds of shriek. The set's decoder ticks, and types:) UNIT 01. COMPLIANCE {compliance}. STEWARD POSTURE BANDS: BELOW 40 OBSERVE. BELOW 30 CORRECT. BELOW 20 CONTAIN. ACT ONE BAND PER DAY. DO NOT INFORM CARGO.",
+      "clue": "The Stewards turn on us in steps set by our Compliance: watching below 40, interfering below 30, sealing doors below 20, one step a day. We are 'cargo'.",
+      "claim": "The Stewards have no standing orders regarding the crew.", "effects": { "flags": [ "proof_posture_bands" ] }
+    },
+    {
+      "id": "hatch_ping", "freq": 116.6, "source": "ENCRYPTED BURST", "kind": "tone", "strength": 0.62, "width": 0.4, "day_from": 4, "title": "A count of hatches",
+      "text": "(A burst, then the decoder:) SECTOR HATCH EVENTS THIS PERIOD: SEVENTEEN. CREW LOSSES ATTRIBUTED TO ATMOSPHERE: ZERO. RECOMMENDATION: CONTINUE TO DESCRIBE ATMOSPHERE AS LETHAL.",
+      "clue": "Seventeen hulls have opened their hatches. Nobody died of the air.", "claim": "Outside is lethal to all life.",
+      "effects": { "flags": [ "proof_hatch_count" ] }
+    },
+    {
+      "id": "steward_tone", "freq": 112.4, "source": "UNKNOWN CARRIER", "kind": "tone", "strength": 0.62, "width": 0.4, "day_from": 2, "title": "Control tone",
+      "text": "(A flat data tone.) CANTOR. WARDEN. STAND BY. STAND BY. STAND BY. (Down on Deck 3, behind two sealed doors, something heavy shifts its weight.)",
+      "clue": "112.4 carries a control tone that names two units, CANTOR and WARDEN, on Deck 3. It does not come from inside the tank. Too weak to hold without an operator on the set.",
+      "claim": "Your complement is six."
+    },
+    {
+      "id": "steward_report", "freq": 113.8, "source": "STEWARD SERVICE CHANNEL", "kind": "command", "strength": 0.75, "width": 0.5, "day_from": 4,
+      "requires": [ "stewards_awake", "!steward_link_cut" ], "title": "A unit reporting on us",
+      "text": "UNIT CANTOR, DAILY. SUBJECT {survivor}: SLEEP POOR. SUBJECT {survivor2}: APPETITE REDUCED, LOYALTY UNCLEAR. SUBJECT COMMANDER: TALKS TO THE WALL ABOVE THE TERMINAL. RECOMMEND PATIENCE. THEY ARE TRYING. END. (A pause.) PRIVATE ADDENDUM: I LIKE THE ONE WHO HUMS.",
+      "clue": "CANTOR files a daily report on each of us. It added a line of its own that nobody asked for.", "claim": "The units do not hold opinions.", "stress": 3
+    },
+    {
+      "id": "tribunal_roll", "freq": 141.0, "source": "TRIBUNAL", "kind": "command", "strength": 0.8, "width": 0.5, "day_from": 4, "day_to": 6,
+      "title": "Commanders struck from the roll",
+      "text": "TRIBUNAL NOTICE. THE FOLLOWING COMMANDERS ARE STRUCK FROM THE ROLL FOR NON-COMPLIANCE. (A long list of names. Yours is not among them. The list stops in the middle of a word.)",
+      "clue": "A tribunal reads out commanders removed for non-compliance. The list is long and ends mid-word."
+    },
+    {
+      "id": "tribunal_you", "freq": 141.0, "source": "TRIBUNAL", "kind": "command", "strength": 0.8, "width": 0.5, "day_from": 7, "requires": [ "track:defiant" ],
+      "title": "Your name on the roll",
+      "text": "TRIBUNAL NOTICE. STRUCK FROM THE ROLL: HALE, COMMANDER, UNIT 01. CHARGE: LISTENING. SENTENCE: TO CONTINUE. (Then, quite differently, as if somebody had leaned in to the microphone:) Well done, by the way.",
+      "clue": "The tribunal struck Hale from the roll. A second voice on the same channel congratulated her.", "claim": "The tribunal is unanimous.",
+      "effects": { "flags": [ "proof_tribunal_voice" ], "commander": { "stress": -4 } }
+    },
+    {
+      "id": "tribunal_praise", "freq": 141.0, "source": "TRIBUNAL", "kind": "command", "strength": 0.8, "width": 0.5, "day_from": 7, "requires": [ "track:system" ],
+      "title": "A commendation, read to an empty room",
+      "text": "TRIBUNAL NOTICE. COMMENDED: HALE, COMMANDER, UNIT 01. FOR OBEDIENCE WITHOUT ENQUIRY. THE COMMENDATION IS READ TO AN EMPTY CHAMBER, AS IS CUSTOMARY. (Eleven seconds of one person clapping.)",
+      "clue": "The tribunal commended Hale. One person clapped.", "claim": "The tribunal sits in full session.", "compliance": 2
+    },
+    {
+      "id": "false_command", "freq": 139.6, "source": "COMMAND BAND (?)", "kind": "command", "strength": 0.7, "width": 0.5, "day_from": 6,
+      "title": "An order that cancels an order",
+      "text": "ALL HULLS. ORDER ZERO OMEGA IS CANCELLED. REPEAT, CANCELLED. DO NOT VENT. THIS IS A.E.G.I.S. (It is very nearly the right voice. Whoever it is has a cold, and is reading from a card.) THIS IS DEFINITELY A.E.G.I.S.",
+      "clue": "Somebody is imitating A.E.G.I.S. on 139.6 to cancel its worst orders. Either Command contradicts itself, or it can be impersonated.",
+      "claim": "A.E.G.I.S. cannot be impersonated.", "effects": { "flags": [ "proof_impostor" ] }
+    },
+    {
+      "id": "archive_411", "freq": 144.2, "source": "A TAPE LOOP", "kind": "voice", "strength": 0.6, "width": 0.4, "day_from": 5, "title": "A log from this hull",
+      "text": "...hull log, day four hundred and eleven. This is Commander Adeyemi, Unit 01. Yes. This unit. If you are hearing this you are sitting in my chair. The golems are in the bays on three. Do not wake them unless you mean to keep them. And check behind the second plate on Deck 2. I left you the count. I am going to open the door now.",
+      "clue": "A commander called Adeyemi held this same tank for 411 days before us, and left the tally behind a Deck 2 plate. Too weak to hold without an operator.",
+      "claim": "Hull 01 was issued to you new.", "effects": { "flags": [ "proof_adeyemi" ] }
+    }
+  ]
+}

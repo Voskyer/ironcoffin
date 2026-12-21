@@ -20,6 +20,7 @@ public partial class ScreenshotTool : Node
         SaveGame.Path = "user://shots_save.json";
         Settings.Defaults();
         Settings.ApplyAll();
+        TankSim.FixedSeed = 1337;
         var menu = (MainMenu)GetTree().CurrentScene;
         await Shot("main_menu");
         menu.ShowOptions(true);
@@ -73,27 +74,12 @@ public partial class ScreenshotTool : Node
         t.Assign(t.Crew[1], t.StationById("radar"));
         t.Assign(t.Crew[0], t.StationById("reactor"));
         t.Assign(t.Crew[2], t.StationById("radio"));
-        t.Assign(t.Crew[^1], t.StationById("scope"));
+        t.Assign(t.Crew[3], t.StationById("scope"));
         for (int i = 0; i < 30 * 20; i++) t.Tick(1.0 / 30.0);
         t.Select(t.Crew[0]);
         for (int d = 0; d < 3; d++) { t.SetDeck(d); await Shot($"phase2_planning_deck{d + 1}"); }
-
-        // radio: half-tuned static, a locked carrier, then the dossier
         t.Select(null);
-        t.SetDeck(0);
-        t.ToggleRadio();
-        t.Radio.Tune(104.45f);
-        await Shot("phase2_radio_static");
-        foreach (float f in new[] { 91.3f, 96.1f, 104.7f })
-        {
-            t.Radio.Tune(f);
-            for (int i = 0; i < 60; i++) t.Radio.Tick(1f / 30f);
-        }
-        for (int i = 0; i < 200; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-        await Shot("phase2_radio_locked");
-        t.GetChildren().OfType<RadioPanel>().First().ShowDossier(true);
-        await Shot("phase2_radio_dossier");
-        t.ToggleRadio();
+        await Story(t);
 
         t.ToggleSilent();
         t.SetDeck(2);
@@ -103,8 +89,72 @@ public partial class ScreenshotTool : Node
         t.EndDay();
         for (int i = 0; i < 200 && t.Cycle.Phase != DayPhase.Event; i++) t.Tick(1.0 / 30.0);
         await Shot("phase2_event_modal");
+        // day 2: the galley has something to say about what was in the bays
+        for (int i = 0; i < 4000 && t.Cycle.Phase != DayPhase.Morning && t.Cycle.Phase != DayPhase.GameOver; i++)
+        {
+            t.Tick(1.0 / 30.0);
+            if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
+        }
+        for (int i = 0; i < 20; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        t.GetChildren().OfType<TerminalOverlay>().First().SkipPrint();
+        await Shot("phase2_day2_terminal");
+        if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Defy);
+        t.Cycle.CloseTerminal();
+        for (int i = 0; i < 30 * 12; i++) t.Tick(1.0 / 30.0);
+        await Shot("phase2_day2_briefing_stewards");
         SaveGame.Delete();
         GetTree().Quit();
+    }
+
+    /// <summary>The planning-phase story screens: radio and dossier, periscope, the hatch cards, the sealed bays.</summary>
+    async Task Story(TankScene t)
+    {
+        // radio: half-tuned static, a locked carrier, then the dossier
+        t.SetDeck(0);
+        t.ToggleRadio();
+        t.Radio.Tune(104.45f);
+        await Shot("phase2_radio_static");
+        foreach (float f in new[] { 91.3f, 98.2f, 104.7f })
+        {
+            t.Radio.Tune(f);
+            for (int i = 0; i < 60; i++) t.Radio.Tick(1f / 30f);
+        }
+        for (int i = 0; i < 200; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        await Shot("phase2_radio_locked");
+        t.ToggleRadio();
+
+        // periscope: a shape coming into focus, then resolved
+        t.ToggleScope();
+        t.Scope.Point(t.Scope.Visible().First().Bearing - 9f);
+        await Shot("phase2_periscope_search");
+        t.Scope.Point(t.Scope.Visible().First().Bearing);
+        for (int i = 0; i < 240 && !t.Sim.Story.Has("used_scope"); i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        await Shot("phase2_periscope_sighting");
+        t.ToggleScope();
+
+        // the forbidden hatch: approach, confirmation, what is outside
+        t.SetDeck(2);
+        t.Use(t.StationById("hullhatch"));
+        await Shot("phase2_hatch_approach");
+        t.Cycle.Choose(1);
+        await Shot("phase2_hatch_confirm");
+        t.Cycle.Choose(0);
+        await Shot("phase2_hatch_outside");
+        while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
+
+        // the sealed bays
+        t.InspectBay();
+        await Shot("phase2_bay_discovery");
+        t.Cycle.Choose(0);
+        await Shot("phase2_bay_activated");
+        while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled));
+        await Shot("phase2_deck3_stewards_awake");
+
+        // everything heard, seen and ordered, with A.E.G.I.S.'s version beside it
+        t.SetDeck(0);
+        t.OpenDossier();
+        await Shot("phase2_dossier");
+        t.ToggleRadio();
     }
 
     async Task Shot(string name)

@@ -1,0 +1,176 @@
+{
+  "_readme": "What the Deck 1 periscope can find. \"shape\" picks the silhouette (scripts/UI/PeriscopeView.cs). \"contact\": true sits on the bearing of the live radar contact; \"ghost\": true sits where a false return was painted. Fields: see data/README.md.",
+  "sightings": [
+    {
+      "id": "wreck_01", "shape": "wreck", "title": "A burned hull with our number on it",
+      "text": "A tank, same class as ours, burned out and half sunk in ash. The turret number is 01. The hatch is open. From the inside.",
+      "claim": "You are Unit 01. There is one Unit 01.", "note": "Either there are two of us or there has been one before.",
+      "effects": { "flags": [ "proof_scope_01" ], "crew": { "stress": 4 } }
+    },
+    {
+      "id": "sister_lit", "shape": "tank_lit", "day_from": 2, "title": "A hull with a lamp burning",
+      "text": "A hull like ours, a kilometre off, with its recovery lamp on. Nothing is coming to recover it. The lamp blinks when you blink.",
+      "claim": "A recovery crew is near.", "note": "Another crew was told to light the lamp. They are sitting inside it now, hoping.",
+      "effects": { "crew": { "stress": 3 } }
+    },
+    {
+      "id": "figure_waving", "shape": "figure", "title": "Somebody standing in the open",
+      "text": "A person, no suit, bare headed, standing in the ash with one arm raised. They hold it up for the whole time you watch. They are not waving. They are shielding their eyes to look at you.",
+      "claim": "Outside is lethal to all life.", "note": "Bare headed, and upright, for at least four minutes.",
+      "effects": { "flags": [ "proof_scope_figure" ], "crew": { "stress": 5 } }
+    },
+    {
+      "id": "crowd_still", "shape": "crowd", "day_from": 4, "title": "A line of people facing us",
+      "text": "Nine people in a row, evenly spaced, facing the tank. None of them moves. One is much too tall. When the mast turns away and back there are ten.",
+      "claim": "There is nobody outside.", "note": "Count them each time. Write the number down.", "effects": { "crew": { "stress": 6 }, "threat": 5 }
+    },
+    {
+      "id": "relay_tower", "shape": "tower", "day_from": 3, "title": "The relay",
+      "text": "A lattice mast, taller than the periscope can frame, with one red light. Cables run from its foot into the ash in every direction. One of them runs to us.",
+      "claim": "Command is seven light years away.", "note": "Command is four hundred metres away, on a pole.",
+      "effects": { "flags": [ "proof_scope_relay" ], "crew": { "stress": 4 } }
+    },
+    {
+      "id": "our_ship", "shape": "ship", "day_from": 3, "title": "The ship we came down from",
+      "text": "The drop ship. It is on the ground, canted over, its hold doors open, a few hundred metres behind us. It has been there long enough to rust through. We left it eleven days ago.",
+      "claim": "Your vessel remains on station in orbit.", "note": "The pods we slept in are down here. So how long were we asleep after the drop?",
+      "effects": { "flags": [ "proof_scope_ship" ], "crew": { "stress": 6 } }
+    },
+    {
+      "id": "city_dark", "shape": "city", "day_from": 2, "title": "A skyline",
+      "text": "Buildings. Blocks of flats, a water tower, a church, all dark, all whole. There is washing on one of the lines. It is not a battlefield. It is a town.",
+      "claim": "The sector is a designated engagement zone, uninhabited.", "note": "Somebody hung that washing out.",
+      "effects": { "flags": [ "proof_scope_city" ], "crew": { "stress": 4 } }
+    },
+    {
+      "id": "crosses", "shape": "crosses", "day_from": 5, "title": "A field of markers",
+      "text": "Crosses made of track links and pipe. Hundreds, in rows too straight to be hurried. Each has a tin plate nailed to it with a hull name. One plate at the near end is blank and new.",
+      "claim": "No losses have been recorded in this sector.", "note": "Somebody is keeping up with the graves. They have ours ready.",
+      "effects": { "flags": [ "proof_scope_graves" ], "crew": { "stress": 7 } }
+    },
+    {
+      "id": "flare_green", "shape": "flare", "title": "A green flare",
+      "text": "A green flare goes up from the south, hangs, and drifts down. Green was 'all safe, come in' on the ship. Nobody aboard fired it.",
+      "claim": "Coloured lights are an enemy lure.", "note": "Or it is somebody doing exactly what we would do.", "effects": { "crew": { "stress": -2 } }
+    },
+    {
+      "id": "convoy", "shape": "convoy", "day_from": 6, "title": "Four hulls in line",
+      "text": "Four tanks nose to tail, engines off, being hauled very slowly by something below the horizon. Their hatches are welded. You can see the bead from here.",
+      "claim": "All units are operating independently.", "note": "They are being collected. Welded ones first.", "effects": { "crew": { "stress": 5 } }
+    },
+    {
+      "id": "door_frame", "shape": "door", "day_from": 7, "title": "A door, standing by itself",
+      "text": "A door in a frame, upright in the ash, a kilometre from anything. It is open, and the light on the other side of it is daylight. Someone is standing in it with a hand on the jamb, as if deciding.",
+      "claim": "The periscope optics are subject to artefacts.", "note": "It is the door of the ship's mess. It has the dent in it.",
+      "effects": { "crew": { "stress": 6 }, "commander": { "stress": 5 } }
+    },
+    {
+      "id": "walker_far", "shape": "walker", "title": "Something with too many legs",
+      "text": "Far out, something tall is walking. It stops when an engine starts somewhere and turns its whole body toward the sound, like a dog.",
+      "claim": "The enemy fields heavy walkers.", "note": "It does hunt by sound. That part was true.", "effects": { "crew": { "stress": 5 } }
+    },
+    {
+      "id": "tracks_ours", "shape": "tracks", "day_from": 4, "title": "Our own tracks",
+      "text": "Track marks in the ash leading away from under the periscope. They are ours: the left one has the missing link. They go out in a long circle and come back to where we are sitting.",
+      "claim": "Unit 01 has held position since deployment.", "note": "We have driven a full circle and none of us remembers it.",
+      "effects": { "flags": [ "proof_scope_tracks" ], "crew": { "stress": 5 } }
+    },
+    {
+      "id": "eye_lens", "shape": "eye", "day_from": 3, "title": "Another periscope",
+      "text": "A mast, low to the ground, with a lens on top. It is looking straight down ours. When you turn left, it turns left.",
+      "claim": "You are not under observation.", "note": "Someone else has a Commander with an eye to the glass, as frightened as you are.",
+      "effects": { "crew": { "stress": 4 } }
+    },
+    {
+      "id": "sister_open", "shape": "tank", "day_from": 5, "title": "A hull with its hatch open",
+      "text": "A hull like ours with the hatch standing open and a ladder down the side. There is a table set up in the ash beside it, with chairs. Nobody is sitting there now. The mugs are still on it.",
+      "claim": "Opening the hatch is an act against the crew.", "note": "They opened it, and then they had tea.",
+      "effects": { "flags": [ "proof_scope_table" ], "crew": { "stress": -4 } }
+    },
+    {
+      "id": "lights_dancing", "shape": "lights", "title": "Lights that answer",
+      "text": "A string of yellow lights low on the horizon, going on and off. It takes Okafor's code book to read it: it is our own hull number, then a question mark, over and over.",
+      "claim": "Unidentified lights are to be reported and not answered.", "note": "They know our number. They want to know if anybody is in.",
+      "effects": { "crew": { "stress": 3 } }
+    },
+    {
+      "id": "empty_plain", "shape": "empty", "title": "Nothing at all",
+      "text": "Ash to the horizon, flat as a table. No wrecks, no craters, no shell holes. In ten years of war nobody has fired a shot at this piece of ground.",
+      "claim": "You are in the heaviest fighting of the campaign.", "note": "Not one crater.", "effects": { "flags": [ "proof_scope_no_craters" ] }
+    },
+    {
+      "id": "figure_suit", "shape": "figure", "requires": [ "abandoned" ], "title": "A suit, walking",
+      "text": "A pressure suit walking toward the tank with the stiff care of somebody very tired. It stops at the edge of the hull noise, sits down, and puts its helmet between its knees.",
+      "claim": "There is nobody outside.", "note": "It is one of ours. The patch on the shoulder is ours.", "effects": { "crew": { "stress": 6 } }
+    },
+    {
+      "id": "tower_dark", "shape": "tower", "day_from": 8, "requires": [ "proof_scope_relay", "track:defiant" ], "title": "The relay, dark",
+      "text": "The red light on the relay mast is out. For as long as it stays out, the terminal on Deck 1 prints nothing at all.", "claim": "The relay cannot fail.",
+      "note": "It can be switched off. Something out there just did it.", "effects": { "crew": { "stress": -3 }, "alignment": -3 }
+    },
+    {
+      "id": "crowd_choir", "shape": "crowd", "day_from": 6, "title": "The singers",
+      "text": "People in grey blankets kneeling in a ring round a dead hull, mouths open. Through the armour, very faintly, you can hear the note. They are singing its name to it.",
+      "claim": "Singing has been detected. It is not any of you.",
+      "note": "The Congregation. They hold a funeral for every tank, and they start before the crew is dead.",
+      "effects": { "crew": { "stress": 5 }, "flags": [ "saw_the_choir" ] }
+    },
+    {
+      "id": "ship_second", "shape": "ship", "day_from": 9, "title": "A second ship",
+      "text": "Another drop ship, newer than ours, coming down a long way off on a pillar of dust. It lands. Its hold doors open. Six hulls roll out and take station in a row.",
+      "claim": "No reinforcement is scheduled.", "note": "More crews, just woken, just told there is a war on.", "effects": { "crew": { "stress": 5 } }
+    },
+    {
+      "id": "flare_red", "shape": "flare", "day_from": 4, "title": "A red flare, very close",
+      "text": "A red flare from right beside the hull. Somebody is standing close enough to touch the armour and wants you to know exactly where.",
+      "claim": "Proximity alarms report nothing within 50 metres.", "note": "Our alarms say nothing is there. Something lit that.",
+      "effects": { "crew": { "stress": 6 }, "threat": 8 }
+    },
+    {
+      "id": "convoy_trader", "shape": "convoy", "day_from": 3, "title": "A sledge train",
+      "text": "Four sledges roped together, piled with tins and hauled by one small figure in a coat made of wiring. It stops, looks at the periscope, and holds up a tin and two fingers.",
+      "claim": "Scavengers are extinct in this sector.", "note": "She will trade. 127.8 calls her Magpie.",
+      "effects": { "crew": { "stress": -3 }, "flags": [ "saw_magpie" ] }
+    },
+    {
+      "id": "city_lit", "shape": "city", "requires": [ "saw_city_dark" ], "title": "One lit window",
+      "text": "The dark town again. Tonight one window is lit, yellow, on the third floor. A shape moves across it carrying something, and the light goes out.",
+      "claim": "The town is not there.", "note": "Somebody is living up there.", "effects": { "crew": { "stress": -2 } }
+    },
+    {
+      "id": "contact_sister", "shape": "tank", "contact": true, "title": "The 'enemy' is one of ours",
+      "text": "Where radar paints {radar}, there is a hull exactly like this one, turret trained on us, not firing. Its periscope is up. It has been told the same thing about you.",
+      "claim": "Radar profile: {radar}. Engage on sight.", "note": "{radar} is a tank with a crew in it. Range {range}.",
+      "effects": { "flags": [ "proof_contact_sister" ], "crew": { "stress": 4 }, "alignment": -3 }
+    },
+    {
+      "id": "contact_walker", "shape": "walker", "contact": true, "day_from": 3, "title": "It is exactly what radar says",
+      "text": "Where radar paints {radar} there is something on legs, tall as a mast, with its head down against the ground, listening. Every time the replicator cycles, it takes a step.",
+      "claim": "Radar profile: {radar}.", "note": "This time the screen is telling the truth. It is coming to the noise.",
+      "effects": { "crew": { "stress": 7 }, "threat": 5 }
+    },
+    {
+      "id": "contact_people", "shape": "crowd", "contact": true, "day_from": 4, "title": "The contact is people",
+      "text": "Where radar paints {radar} there are people walking, forty or fifty, in blankets, carrying a hull's track link between them like a coffin. They are singing. Radar is counting the track link.",
+      "claim": "Radar profile: {radar}. No dismounted personnel exist in this sector.", "note": "Radar sees the metal and not the people carrying it.",
+      "effects": { "flags": [ "proof_contact_people" ], "crew": { "stress": 4 } }
+    },
+    {
+      "id": "contact_nothing", "shape": "empty", "contact": true, "day_from": 2, "title": "There is nothing on that bearing",
+      "text": "Radar holds {radar} at range {range}, steady and confident. Through the glass there is flat ash and nothing else, all the way out. Then the ash dimples, in a line, toward you, like footsteps.",
+      "claim": "Radar profile: {radar}.", "note": "Radar sees it and the eye does not. Or radar has been told what to see.", "effects": { "crew": { "stress": 6 } }
+    },
+    {
+      "id": "ghost_suit", "shape": "figure", "ghost": true, "title": "What sent the bearing",
+      "text": "On the bearing the voice gave you, a pressure suit stands with its radio held up to its helmet. The visor is open. There is nobody in it. The radio is transmitting.",
+      "claim": "The bearing is clear.", "note": "The suit is {abandoned}'s. The voice is not in it.",
+      "effects": { "flags": [ "proof_ghost_suit" ], "crew": { "stress": 8 } }
+    },
+    {
+      "id": "ghost_dish", "shape": "tower", "ghost": true, "title": "A dish pointed at our radar",
+      "text": "On the false bearing: a small dish on a tripod, aimed straight at our radar head, with a cable running back toward the relay. It is painting the contact onto our screen.",
+      "claim": "Radar returns are generated by physical objects.", "note": "Command can draw whatever it likes on our radar. It has a pencil.",
+      "effects": { "flags": [ "proof_ghost_dish" ], "crew": { "stress": 4 }, "alignment": -4 }
+    }
+  ]
+}

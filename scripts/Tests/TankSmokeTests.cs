@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using IronCoffin.Phase2;
@@ -8,7 +9,22 @@ namespace IronCoffin.Tests;
 /// <summary>Phase 2 turn-based loop checks: morning terminal, paused planning, watch resolution, event pauses.</summary>
 public static class TankSmokeTests
 {
-    static void Key(TankScene t, Godot.Key k) => t._UnhandledInput(new InputEventKey { PhysicalKeycode = k, Pressed = true });
+    static void Key(TankScene t, Godot.Key k, bool shift = false) =>
+        t._UnhandledInput(new InputEventKey { PhysicalKeycode = k, Keycode = k, Pressed = true, ShiftPressed = shift });
+
+    /// <summary>Click through the card that is open (and any outcome cards after it): first the given picks, then the first option on offer.</summary>
+    internal static List<string> Answer(TankScene t, params int[] picks)
+    {
+        var shown = new List<string>();
+        int n = 0;
+        while (t.Cycle.Phase == DayPhase.Event && shown.Count < 12)
+        {
+            var now = t.Cycle.Current;
+            shown.Add(now.Title);
+            t.Cycle.Choose(n < picks.Length && now.Options.Count > 1 ? picks[n++] : now.Options.FindIndex(o => o.Enabled));
+        }
+        return shown;
+    }
 
     /// <summary>Press END DAY and resolve to the next morning, answering every event with `pick` (default: last enabled option).</summary>
     internal static int ResolveDay(TankScene t, System.Func<GameEvent, int> pick = null)
@@ -40,10 +56,13 @@ public static class TankSmokeTests
         var cyc = t.Cycle;
         cyc.WatchDelay = 0f;
         cyc.BroadcastChance = 0f;
+        cyc.StoryChance = 0f;
         sim.ContactChance = 0f;
 
         Check("phase 2: boarded crew + commander + 2 Stewards", t.Crew.Count == 5 && t.Crew.Count(c => c.IsSteward) == 2);
-        Check("phase 2: Stewards start docked in their bays", sim.Staffed("bay1") && sim.Staffed("bay2"));
+        var stewards = t.Crew.Where(c => c.IsSteward).ToList();
+        Check("phase 2: Stewards start switched off in the Deck 3 bays, hidden and unlisted", stewards.All(s => s.Deactivated && s.Deck == 2 && s.AssignedStation is "bay1" or "bay2")
+            && !sim.StewardsKnown && !stewards.Any(t.Shown) && !sim.Staffed("bay1") && t.StationName(t.StationById("bay1")).Contains("SEALED BAY"));
         Check("phase 2: banked crate became pucks", sim.Pucks >= 24);
 
         // ---- morning terminal ----
@@ -68,6 +87,25 @@ public static class TankSmokeTests
             Key(t, key);
             Check($"planning: floor toggle {key} -> deck {deck + 1}", t.CurrentDeck == deck);
         }
+        var tabbed = new List<int>();
+        foreach (bool shift in new[] { false, false, false, true, true, true, true }) { Key(t, Godot.Key.Tab, shift); tabbed.Add(t.CurrentDeck + 1); }
+        Check("planning: [Tab] cycles decks forward and wraps, [Shift+Tab] cycles back", tabbed.SequenceEqual(new[] { 3, 1, 2, 1, 3, 2, 1 }), string.Join(",", tabbed));
+        t.ToggleRadio();
+        Key(t, Godot.Key.Tab);
+        Check("planning: [Tab] still changes deck with the radio open; exactly one deck is drawn", t.RadioOpen && t.CurrentDeck == 1);
+        t.ToggleRadio();
+        Check("options: Tab, Shift+Tab, V and L are in the key list",
+            new[] { "TAB / SHIFT+TAB", "V   ", "L   ", "1 2 3 / UP DOWN" }.All(k => UI.OptionsPanel.KeyColumns.Any(col => col.Contains(k))));
+
+        // ---- the sealed bays ----
+        t.SetDeck(2);
+        t.InspectBay();
+        Check("bays: opening them is how the Stewards are found", cyc.Phase == DayPhase.Event && cyc.Current.Title == "THE SEALED BAYS" && cyc.Current.Options.Count == 3);
+        var cards = Answer(t, 1);
+        Check("bays: LEAVE DORMANT is tracked; they are now on the roster but stay off", cyc.Phase == DayPhase.Planning && cards.Count == 2 && sim.StewardsKnown
+            && sim.Story.Has("stewards_left_dormant") && sim.Story.Stage == StewardStage.Offline && stewards.All(t.Shown) && stewards.All(s => s.Deactivated)
+            && sim.Story.Dossier.Any(r => r.Id == "bay_plates") && t.StationName(t.StationById("bay1")).Contains("STEWARD BAY"));
+        Check("bays: a switched-off Steward cannot be given a post", !t.Assign(stewards[0], t.StationById("reactor")));
 
         var okafor = t.Crew.First(c => c.Id == "okafor");
         Check("planning: radar blind while unmanned", !sim.RadarOnline);
@@ -87,7 +125,14 @@ public static class TankSmokeTests
         comp = sim.Compliance;
         t.Aegis.Answer(OrderReply.Defy);
         Check("day 2: DEFY lowers compliance", sim.Compliance < comp);
-        ToPlanning(t);
+        cyc.CloseTerminal();
+        var talk = cyc.Briefing.Lines;
+        Check("day 2: breakfast is the crew reacting to what was in the bays, each differently", talk.Count == 2 && talk.All(l => l.Topic == "golems_found" && l.Options.Count >= 3)
+            && talk[0].Text != talk[1].Text && cyc.Briefing.Thought.Length > 20 && !sim.Story.Has("steward_reaction_due"));
+        cyc.EndBriefing();
+        // from here on these are checks of the machinery: no story orders or cards
+        t.Aegis.Live = false;
+        sim.Story.Due.Clear();
 
         // ---- manned reactor cools; event pause on radar contact ----
         var reyes = t.Crew.First(c => c.Id == "reyes");
@@ -113,6 +158,9 @@ public static class TankSmokeTests
 
         // ---- scope + steward, silent running ----
         var steward = t.Crew.First(c => c.IsSteward);
+        t.InspectBay();
+        Check("bays: once found, the bay card wakes them", cyc.Current?.Title == "STEWARD BAYS // DECK 3" && Answer(t, 0).Count == 2
+            && sim.Story.Stage == StewardStage.Docile && !steward.Deactivated && sim.Staffed("bay1"));
         t.Assign(steward, t.StationById("scope"));
         Step(t.Tick, 40f, () => steward.OnStation);
         Check("planning: Steward staffs the scope; gun can fire", steward.OnStation && sim.CanFire);
@@ -124,7 +172,7 @@ public static class TankSmokeTests
         ResolveDay(t);
         Check("resolution: Silent Running keeps noise at 5 and radar/guns dark", sim.Noise <= 6f && !sim.RadarOnline && !sim.CanFire);
         Check("resolution: reduced rations consumed (1/2 each)", Mathf.IsEqualApprox(sim.Rations, Mathf.Max(0f, rations - mouths * 0.5f)), $"{rations} -> {sim.Rations}");
-        ToPlanning(t); // day-4 directive 3-DELTA (obeyed) forces engines back on by itself
+        ToPlanning(t);
         bool before = sim.SilentRunning;
         Key(t, Godot.Key.Space);
         Check("planning: Silent Running toggles with [Space]", sim.SilentRunning != before);
@@ -147,12 +195,14 @@ public static class TankSmokeTests
         Check("broadcast: abandoned crew can interrupt a watch", t.Aegis.MaybeBroadcast(1f)?.Title == "ABANDONED CREW BROADCAST");
 
         ToPlanning(t);
+        SceneStoryTests.Run(t);
         DailyLifeTests.Run(t);
         BalanceProbe.Run(t);
-        sim.Compliance = 10f;
-        Check("stewards: rogue Stewards refuse the Commander", !t.Assign(t.Crew.Last(), t.StationById("reactor")));
+        ToPlanning(t);
+        sim.Story.Stage = StewardStage.Lockdown;
+        Check("stewards: rogue Stewards refuse the Commander", !t.Assign(t.Crew.Last(), t.StationById("reactor")) && t.Hint.Contains("REVOKED"));
+        sim.Story.Stage = StewardStage.Docile;
         Check("text: no M.O.T.H.E.R. left in the log", !sim.Log.Any(l => l.Contains("MOTHER") || l.Contains("M.O.T.H.E.R")));
-        sim.Compliance = 60f;
         InfraTests.Radio(main);
         InfraTests.SaveLoad(main);
     }

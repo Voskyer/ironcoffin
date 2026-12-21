@@ -48,14 +48,17 @@ public sealed partial class TankSim
     public bool CanFire => Staffed("scope") && !SilentRunning && Shells > 0;
     public float ReactorStability => Mathf.Clamp(100f - Mathf.Max(0f, Heat - 30f) * 1.25f, 0f, 100f);
     public float Morale => !Living.Any() ? 0f : 100f - Living.Average(h => h.Stress);
-    public string StewardState => Compliance >= 40f ? "DOCILE" : Compliance >= 20f ? "WATCHFUL" : "ROGUE";
-    public bool StewardsObeyCommander => StewardState != "ROGUE";
     public string DayLabel => $"DAY {Day}";
     public double Roll() => _rng.NextDouble();
 
+    /// <summary>Set by the smoke tests and the screenshot tool. Players get a different run every time.</summary>
+    public static int? FixedSeed;
+
     public static TankSim FromRun(GameState st)
     {
-        var s = new TankSim();
+        var s = new TankSim(FixedSeed ?? (int)(GD.Randi() & 0x7fffffff)) { Run = st };
+        s.Story.AddFriction("okafor", "volkova", 25f);
+        s.Story.AddFriction("brandt", "tanaka", 20f);
         s.Rations += st.BankedCount("ration") * 4;
         s.Water += st.BankedCount("water") * 4;
         s.Medkits += st.BankedCount("medstrip") + st.BankedCount("traumakit") * 3;
@@ -134,42 +137,5 @@ public sealed partial class TankSim
             Rations += 2f;
         }
         if (Staffed("hullhatch") && Hull < 100f) Hull = Mathf.Min(100f, Hull + 5f);
-    }
-
-    void ResolveStewards()
-    {
-        foreach (var s in Stewards)
-        {
-            bool docked = s.OnStation && s.AssignedStation is "bay1" or "bay2";
-            if (docked && !SilentRunning) { s.Battery += 35f; s.Oil += 10f; }
-            else { s.Battery -= s.OnStation ? 6f : 3f; s.Oil -= 2f; }
-            s.Battery = Mathf.Clamp(s.Battery, 0f, 100f);
-            s.Oil = Mathf.Clamp(s.Oil, 0f, 100f);
-            bool was = s.Dormant;
-            s.Dormant = s.Battery <= 0f;
-            if (s.Dormant && !was) { s.Stop(); s.OnStation = false; }
-            if (!was && (s.Dormant || (s.Battery < 15f && s.Battery + 6f >= 15f)))
-            {
-                Events.Enqueue(StewardAnomalyEvent(s));
-                Overnight.Add("steward");
-            }
-        }
-        if (StewardState == "ROGUE" && !_sabotagedToday && Roll() < 0.5)
-        {
-            _sabotagedToday = true;
-            var actor = Stewards.FirstOrDefault(s => !s.Dormant);
-            if (actor != null) { Events.Enqueue(SabotageEvent(actor)); Overnight.Add("steward"); }
-        }
-    }
-
-    public bool SwapStewardBattery(CrewMember s)
-    {
-        if (Batteries < 1f || !s.IsSteward) return false;
-        Batteries -= 1f;
-        s.Battery = 100f;
-        s.Oil = Mathf.Min(100f, s.Oil + 30f);
-        s.Dormant = false;
-        Say($"Fresh battery slotted into {s.Name}. Its optics flicker back on.");
-        return true;
     }
 }

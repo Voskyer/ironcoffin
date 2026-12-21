@@ -1,0 +1,225 @@
+{
+  "id": "okafor",
+  "manner": "Precise and formal. Reports instead of complaining. Believes in the chain of command and is frightened of what is at the top of it.",
+  "lines": {
+    "hunger": [
+      "I counted my crackers twice, Commander. I'm not complaining. I'm reporting.",
+      "Report: stomach audible on the headset at 0340. It masked a contact for two seconds.",
+      "Requesting one additional ration. I have the form filled in. I know there is no form."
+    ],
+    "thirst": [
+      "My mouth's so dry I can barely call a bearing.",
+      "Water state, personal: low. I mention it because I mispronounced 'starboard' twice last watch.",
+      "I am rationing my own spit, Commander. For the log."
+    ],
+    "hygiene": [ "Permission to wash, Commander? The headset is sticking to me.", "Regulation says a clean operator is an accurate operator. I am currently inaccurate." ],
+    "fatigue": [
+      "I haven't slept. Every time I close my eyes I hear a contact.",
+      "Hours awake: fifty-one. I can still do the job. I just can't stop doing it.",
+      "I logged a contact last night that turned out to be my own pulse. Requesting rest."
+    ],
+    "health": [
+      "I'm bleeding a little. It isn't affecting my duties. Much.",
+      "Medical state: below standard. I would relieve any operator in my condition. I can't relieve myself."
+    ],
+    "grudge": [
+      "I follow orders. I'd just like them to be fair ones.",
+      "I have kept a record of duty hours by person. I would rather not have needed to.",
+      "Respectfully, Commander: a chain of command pulls both ways."
+    ],
+    "favoured": [
+      "I've been issued more than {survivor}. I'd like that corrected or explained. In that order.",
+      "This plate is over the scale. I didn't ask for it. Please note that I didn't ask."
+    ],
+    "shorted": [
+      "My issue is under the scale, Commander. If that is the order, I'd like to hear it as an order.",
+      "Short plate again. I'll stand the watch regardless. I want that written down as well."
+    ],
+    "impact": [
+      "Whatever hit us came from a bearing nobody was watching.",
+      "Impact at 0212, port quarter. No prior contact logged, because nobody was on the set. That is not a complaint. It is a cause.",
+      "It struck us twice, eight seconds apart. Things that drift don't keep time."
+    ],
+    "comms": [
+      "The voice on the crew band used my call sign, Commander.",
+      "{abandoned} is transmitting on a suit set. Regulation says I log it. Regulation doesn't say what I do after that.",
+      "I logged {abandoned_last}'s transmission as 'unidentified'. I knew who it was. I'd like that off my conscience."
+    ],
+    "rescued": [
+      "{rescued} is back aboard without authorisation. I've entered it as 'complement restored'. Nobody has told me I can't.",
+      "{rescued} came in through a hatch that was ordered shut. I'm glad. I don't know where to file being glad."
+    ],
+    "came_back": [
+      "Reporting for duty, Commander. I was absent six days. I'd like the reason entered correctly.",
+      "I kept my watch out there. Bearing, range, time. Nobody collected the log. Here it is."
+    ],
+    "exiled": [
+      "You put one of the complement outside on an order. It was a lawful order. I've been saying that to myself all night.",
+      "I logged the reassignment. My hand wouldn't write 'external duties'. I wrote the name and left the rest blank."
+    ],
+    "hatch": [
+      "The hatch was opened against a standing order. I heard it on the pressure sensor before I heard it from you.",
+      "Commander. '{last_hatch}'. I have nowhere in the log for that. There's no column."
+    ],
+    "scope": [
+      "The scope shows '{last_scope}'. My screen shows nothing there. One of my instruments is lying and I maintain both of them.",
+      "I'd like to be on the radar when you next use the glass. I want to hear what it looks like."
+    ],
+    "radio": [
+      "That intercept. '{last_radio}'. It used correct procedure. Whoever they are, they were trained where I was.",
+      "I have copied '{last_radio}' into the signal log, verbatim. Command will read that log. I thought you should know before they do."
+    ],
+    "steward": [
+      "The Steward stood by my bunk last night. It said it was 'counting'.",
+      "Unit CANTOR corrected my bearing yesterday. It was right. It then entered my error in a log I'm not cleared to read.",
+      "The units have stopped acknowledging my orders in the proper form. They just say 'HEARD'."
+    ],
+    "golems": [
+      "The Stewards keep perfect logs. I checked. They also keep a second set.",
+      "For the record, I don't call them golems. They're units, with numbers. It's the only respectful way to be afraid of something."
+    ],
+    "golems_asleep": [
+      "Two units of this command are standing switched off on Deck 3. Regulation says idle assets are a failure of leadership. I'm not saying it. Regulation is.",
+      "I walked past the bays on my round. I saluted them. I don't know why. Habit."
+    ],
+    "golems_found": [
+      "They're on the manifest. They must be. I signed for this hull and I read every line. I READ every line, Commander.",
+      "Two crew I wasn't told about. Then what else is in the orders that I haven't been shown? I've been vouching for this chain of command."
+    ],
+    "reactor": [ "The core is so loud I can't separate it from the sonar.", "Core noise is up six decibels on my set. Anything listening for us has less work to do than I have." ],
+    "dark": [ "It's quiet, at least. I can hear all of us breathing.", "With the set dead I've nothing to listen to but the hull. I'd honestly rather have the contacts." ],
+    "friction": [
+      "Formal complaint, Commander. {rival} has called my log 'the snitch book'. Twice. In front of people.",
+      "I can't stand a watch with {rival}. I'll do it if ordered. I'd rather you didn't order it."
+    ],
+    "obeyed": [
+      "You acknowledged the order. Good. That's what holds us together.",
+      "'{last_order}': obeyed and logged. Thank you, Commander. It's easier to sleep under orders. If I slept."
+    ],
+    "defied": [
+      "You refused a direct order. I had to hear it from the printer.",
+      "I've logged '{last_order}' as 'not carried out'. There's a box for the reason. I've left it for you."
+    ],
+    "track_system": [
+      "We're in good standing with Command. I can hear it in how the terminal words things. Please don't waste it.",
+      "You've kept faith with the orders. I'd started to think I was the only one who meant to."
+    ],
+    "track_defiant": [
+      "We are out of the chain of command, Commander. I keep reaching for it and it isn't there.",
+      "I took an oath. You're asking me to keep it to you instead of to them. I haven't answered yet."
+    ]
+  },
+  "requests": [
+    {
+      "id": "radar_watch", "tag": "SUGGESTION", "repeat": true,
+      "lines": [
+        "Put someone on radar today. I'd sleep better knowing somebody's listening.",
+        "Request: the radar manned for the full day. I'll take it myself if nobody else will."
+      ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff RADAR today", "text": "Agreed: radar gets someone today.",
+          "effects": { "promise": "station:radar", "promise_text": "radar staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "read_log", "tag": "SUGGESTION", "repeat": true,
+      "lines": [
+        "I'd like to read the day's log aloud at breakfast. People should know where we stand.",
+        "Permission to read the log to the table. Facts steady people. They steady me."
+      ],
+      "options": [
+        {
+          "label": "READ IT OUT", "hint": "Crew -3 stress", "text": "They read the log. It was steadying.",
+          "effects": { "crew": { "stress": -3 }, "speaker": { "trust": 4 } }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "file_report", "tag": "REQUEST", "requires": [ "day>=3" ],
+      "lines": [
+        "I've drafted a full status report for Command. Everything. Stores, morale, who said what about the terminal. It is my duty to send it. I'm asking first because it's you."
+      ],
+      "options": [
+        {
+          "label": "SEND IT AS WRITTEN", "hint": "+6 compliance. Volkova will never forgive her.", "text": "She sent it. Volkova watched her do it from the ladder.",
+          "effects": { "compliance": 6, "alignment": 3, "speaker": { "trust": 6 }, "who": { "volkova": { "trust": -6, "resentment": 6 } }, "friction": { "okafor|volkova": 15 } }
+        },
+        {
+          "label": "WE WRITE IT TOGETHER", "hint": "+2 compliance. Some things get left out.",
+          "text": "You crossed out four lines. She initialled each crossing out, as regulation requires.",
+          "effects": { "compliance": 2, "speaker": { "trust": 2, "stress": 4 } }
+        },
+        {
+          "label": "NO REPORTS LEAVE THIS HULL", "hint": "-trust from Okafor, +trust from Volkova.",
+          "text": "'Aye,' she said, and filed the draft under her mattress, where reports go to be remembered.",
+          "effects": { "alignment": -3, "speaker": { "trust": -6, "resentment": 5 }, "who": { "volkova": { "trust": 4 } } }
+        }
+      ]
+    },
+    {
+      "id": "sleep_draught", "tag": "REQUEST", "requires": [ "day>=4" ],
+      "lines": [
+        "I'm asking for a sedative from the medical stores. I've not slept since the hatch closed. Tanaka says no. I'm going over his head, which I've never done to anyone."
+      ],
+      "options": [
+        {
+          "label": "ISSUE IT", "hint": "-0.5 medkit. She sleeps. Tanaka objects.",
+          "text": "She slept eleven hours with the headset on. Tanaka counted what was left in the cabinet, out loud.", "requires": [ "medkits>=1" ],
+          "effects": { "medkits": -0.5, "speaker": { "fatigue": -40, "trust": 6, "stress": -8 }, "who": { "tanaka": { "trust": -4 } }, "friction": { "okafor|tanaka": 8 } }
+        },
+        {
+          "label": "QUIET BUNK INSTEAD", "hint": "Promise. Uses the one rest slot.", "text": "Promised her the quiet bunk and somebody else on the set.",
+          "effects": { "promise": "care:Rest", "promise_text": "proper rest" }
+        },
+        {
+          "label": "TANAKA'S WORD IS FINAL", "hint": "+trust from Tanaka.",
+          "text": "'Understood,' she said. Her eyes were open in the dark at 0300. You know because yours were.",
+          "effects": { "speaker": { "trust": -4, "stress": 4 }, "who": { "tanaka": { "trust": 4 } } }
+        }
+      ]
+    },
+    {
+      "id": "verify_bearing", "tag": "REQUEST", "requires": [ "used_scope" ],
+      "lines": [
+        "Commander, my screen and that periscope disagree. One of them has to be wrong, and until I know which I can't call a bearing with a clear conscience. I want an hour on the scope with you."
+      ],
+      "options": [
+        {
+          "label": "WE'LL CHECK IT TOGETHER", "hint": "Promise: staff PERISCOPE / SCOPE today", "text": "Promised an hour at the glass.",
+          "effects": { "promise": "station:scope", "promise_text": "the scope manned", "speaker": { "trust": 4 } }
+        },
+        {
+          "label": "TRUST THE SCREEN", "hint": "+2 compliance",
+          "text": "'Aye,' she said. She tapped the glass of the radar, twice, the way you check a barometer you no longer believe.",
+          "effects": { "compliance": 2, "speaker": { "stress": 5 } }
+        },
+        {
+          "label": "TRUST YOUR EARS", "hint": "She needed someone to say it.",
+          "text": "She sat up straighter. 'Then there's something at minimum range,' she said. 'There has been for days.'",
+          "effects": { "speaker": { "trust": 6, "stress": -4 }, "ghost": true }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "I'm at the ring. Suit air nine percent. I'm reporting my position. That's all. I'm sure there's a reason.",
+      "Okafor, at the hatch. Requesting entry. I'll wait for the acknowledgement. I've always waited for the acknowledgement.",
+      "I can hear the galley fan. I'm not complaining, Commander. I'm reporting. Please log that I reported."
+    ],
+    "rage": [
+      "Four days. I have entered it. 'Abandoned by commanding officer.' I've kept the log properly, which is more than you did.",
+      "I followed every order you ever gave. Every one. Tell me which order this was.",
+      "You'll want to know who has the watch out here. Nobody. I've stood myself down. First time in my life."
+    ],
+    "paranoia": [
+      "Contact, bearing two two zero, range closing. You won't see it. I didn't until it spoke. It knows procedure, Commander. It ACKNOWLEDGES.",
+      "I have new orders. They came on no frequency. They're very clear. You're to switch off the radar. It can hear the radar.",
+      "{survivor} isn't logging the contacts. I can hear the pencil not moving. Ask yourself who told {survivor} to stop."
+    ]
+  }
+}

@@ -59,6 +59,13 @@ public partial class RadarDisplay : Control
             DrawCircle(bp, 5f + 2f * glow, new Color(1f, 0.3f, 0.2f, 0.9f));
             DrawString(font, bp + new Vector2(8, -6), $"{t.Distance:0}", HorizontalAlignment.Left, -1, 10, UiKit.Alarm);
         }
+        if (Sim.Story.GhostDay == Sim.Day && Time.GetTicksMsec() % 2600 < 1500)
+        {
+            // a return with a bearing and no range: somebody outside is feeding the set
+            var gp = c + Vector2.FromAngle(Mathf.DegToRad(Sim.Story.GhostBearing - 90f)) * r * 0.62f;
+            DrawArc(gp, 6f, 0, Mathf.Tau, 16, UiKit.Amber, 1f);
+            DrawString(font, gp + new Vector2(8, -6), "?", HorizontalAlignment.Left, -1, 12, UiKit.Amber);
+        }
         DrawString(font, new Vector2(6, 14), "SONAR/RADAR", HorizontalAlignment.Left, -1, 10, UiKit.PhosphorDim);
     }
 }

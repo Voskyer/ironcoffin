@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using IronCoffin.Core;
 
@@ -14,7 +15,14 @@ public static class TankArt
         new[] { "tread", "bolted", "grate", "tread", "plain", "bolted", "grate", "tread", "rust", "oil", "grate_amber" },
     };
 
-    public static string FloorTile(int deck, Vector2I cell) => Floors[deck][Art.Hash(cell, deck) % Floors[deck].Length];
+    public static string FloorTile(int deck, Vector2I cell) =>
+        Grates.TryGetValue((deck, cell.X, cell.Y), out var grate) ? grate : Floors[deck][Art.Hash(cell, deck) % Floors[deck].Length];
+
+    /// <summary>Open grating worked into a station's footprint.</summary>
+    static readonly Dictionary<(int deck, int x, int y), string> Grates = new()
+    {
+        [(0, 2, 6)] = "grate", [(2, 5, 4)] = "grate_amber", [(2, 7, 4)] = "grate", [(2, 5, 6)] = "grate", [(2, 7, 6)] = "grate_amber", [(2, 13, 5)] = "drain",
+    };
 
     /// <summary>Tall fixtures on the two back walls, low kerbs in front so the room stays open to the camera.</summary>
     public static string WallTile(int deck, Vector2I cell)
@@ -29,30 +37,44 @@ public static class TankArt
         };
     }
 
-    public static string PropTile(int deck, char ch, Vector2I cell, DeckGrid g)
+    /// <summary>STATION LAYOUT RULE (CLAUDE.md): each station is one hero block among DIFFERENT supporting fixtures; no tile is used twice in
+    /// a station and no two neighbours match. Listed cell by cell so that is a choice, never a fill. Tests/LayoutTests.cs enforces it.</summary>
+    static readonly Dictionary<(int deck, int x, int y), string> Props = Lay(
+        // Deck 1: periscope housing with its shell hoist, relays, gauges and shell locker
+        (0, 1, 4, "cab_relay gunnery"), (0, 1, 5, "cab_gauges periscope"), (0, 1, 6, "cab_shells"),
+        (0, 3, 1, "cab_relay sonar cab_gauges"), (0, 9, 1, "cab_vent terminal cab_tape"), (0, 13, 1, "comms tapes"),
+        (0, 6, 4, "war_map holo tapes"), (0, 6, 5, "mess_manuals war_tokens table_lamp"),
+        // Deck 2: a bunk each, one galley line, one table
+        (1, 1, 1, "bunk_head_hale bunk_head_okafor"), (1, 1, 2, "bunk_foot_hale bunk_foot_okafor"),
+        (1, 4, 1, "bunk_head_brandt bunk_head_reyes"), (1, 4, 2, "bunk_foot_brandt bunk_foot_reyes"),
+        (1, 7, 1, "bunk_head_tanaka bunk_head_volkova"), (1, 7, 2, "bunk_foot_tanaka bunk_foot_volkova"),
+        (1, 10, 1, "cab_galley replicator stove sink"),
+        (1, 1, 4, "cab_vent shower"), (1, 1, 5, "cab_valves basin"),
+        (1, 1, 7, "cab_med cot"), (1, 1, 8, "cab_gauges cot_tools"),
+        (1, 13, 4, "tapes cab_tape"), (1, 13, 5, "table_cards couch"), (1, 13, 6, "mess_mugs cab_tools"),
+        (1, 7, 5, "dining_mugs dining_trays_b table_lamp"), (1, 7, 6, "dining_trays mess_mugs dining_mugs_b"),
+        (1, 1, 10, "pantry crate_rust crate_steel"),
+        // Deck 3: one reactor tower with four different feeds, coolant plant, hatch and its tool locker, two bays
+        (2, 1, 1, "cab_tools hatch"), (2, 6, 1, "steward_bay cab_relay"), (2, 9, 1, "steward_bay cab_valves"),
+        (2, 6, 4, "cab_vent"), (2, 5, 5, "cab_gauges reactor_tower coolant_pipes"), (2, 6, 6, "cab_valves"),
+        (2, 13, 3, "cab_vent coolant_pipes"), (2, 13, 4, "coolant_tank cab_valves"), (2, 14, 5, "cab_lamp"));
+
+    static Dictionary<(int, int, int), string> Lay(params (int deck, int x, int y, string tiles)[] rows)
     {
-        bool alt = (cell.X + cell.Y) % 2 == 0;
-        bool left = g.At(cell.X - 1, cell.Y) != ch, right = g.At(cell.X + 1, cell.Y) != ch, top = g.At(cell.X, cell.Y - 1) != ch;
-        return "props/" + (deck, ch) switch
+        var map = new Dictionary<(int, int, int), string>();
+        foreach (var (deck, x, y, tiles) in rows)
         {
-            (0, 'W') => alt ? "war_map" : "war_tokens",
-            (0, 'R') => left || right ? "comms" : "sonar",
-            (0, 'M') => left || right ? "comms" : "terminal",
-            (0, 'S') => "gunnery",
-            (0, 'C') => left ? "comms" : "tapes",
-            (1, 'B') => top ? "bunk_head" : "bunk_foot",
-            (1, 'F') => left ? "replicator" : right ? "sink" : "stove",
-            (1, 'S') => top ? "shower" : "basin",
-            (1, 'T') => alt ? "dining_mugs" : "dining_trays",
-            (1, 'D') => left ? "cot" : "cot_tools",
-            (1, 'E') => right ? "couch" : "tapes",
-            (1, _) => "pantry",
-            (2, 'X') => "hatch",
-            (2, 'K') => "reactor",
-            (2, 'V') => alt ? "coolant_tank" : "coolant_pipes",
-            _ => "steward_bay",
-        };
+            var row = tiles.Split(' ');
+            for (int i = 0; i < row.Length; i++) map[(deck, x + i, y)] = "props/" + row[i];
+        }
+        return map;
     }
 
-    public static float PropHeight(Station s) => s.Prop is 'W' or 'B' or 'T' or 'D' or 'E' or 'X' ? 20f : s.Id == "reactor" ? 60f : 32f;
+    public static bool HasProp(int deck, Vector2I cell) => Props.ContainsKey((deck, cell.X, cell.Y));
+    public static string PropTile(int deck, Vector2I cell) => Props[(deck, cell.X, cell.Y)];
+
+    public static float PropHeight(Station s) => s.Id switch
+    {
+        "scope" => 92f, "reactor" => 60f, "wartable" or "bunks" or "dining" or "medbay" or "entertainment" or "hullhatch" => 20f, _ => 32f,
+    };
 }

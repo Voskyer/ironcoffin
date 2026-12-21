@@ -28,6 +28,7 @@ public sealed partial class TankSim
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind },
             ["log"] = Sv.Strings(Log), ["report"] = Sv.Strings(DayReport), ["overnight"] = Sv.Strings(Overnight),
             ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care,
+            ["story"] = Story.Capture(),
             ["promises"] = new Godot.Collections.Array(Promises.Where(p => p.Rule != "").Select(p =>
                 (Variant)new Dict { ["to"] = p.To.Id, ["text"] = p.Text, ["rule"] = p.Rule })),
         };
@@ -51,6 +52,7 @@ public sealed partial class TankSim
         Care.Clear();
         foreach (var (kind, id) in Sv.D(d, "care"))
             if (Enum.TryParse<CareKind>(kind.AsString(), out var k) && who(id.AsString()) is { } c) Care[k] = c;
+        Story.Restore(Sv.D(d, "story"));
         Promises.Clear();
         if (!d.ContainsKey("promises")) return;
         foreach (var entry in d["promises"].AsGodotArray())
@@ -65,19 +67,17 @@ public sealed partial class AegisTerminal
 {
     public Dict Capture() => new()
     {
-        ["pending"] = Pending?.Code ?? "", ["deferrals"] = Pending?.Deferrals ?? 0, ["queue"] = Sv.Strings(_queue.Select(q => q.Code)),
-        ["comms"] = MorningComms, ["comms_line"] = _commsLine, ["deferred_today"] = _deferredToday,
+        ["pending"] = Pending?.Code ?? "", ["deferrals"] = Deferrals, ["used"] = Sv.Strings(_used.OrderBy(u => u, StringComparer.Ordinal)),
+        ["comms"] = MorningComms, ["comms_line"] = _commsLine, ["deferred_today"] = _deferredToday, ["traffic"] = Sv.Strings(Traffic),
         ["obeyed"] = Obeyed, ["defied"] = Defied, ["deferred"] = Deferred, ["last_reply"] = LastReply is { } r ? (int)r : -1,
     };
 
     public void Restore(Dict d)
     {
-        var deck = Directives.All().ToDictionary(x => x.Code);
-        _queue.Clear();
-        foreach (var code in Sv.Strings(d, "queue"))
-            if (deck.TryGetValue(code, out var q)) _queue.Enqueue(q);
-        Pending = deck.GetValueOrDefault(Sv.S(d, "pending"));
-        if (Pending != null) Pending.Deferrals = Sv.I(d, "deferrals");
+        _used.Clear(); _used.UnionWith(Sv.Strings(d, "used"));
+        Pending = StoryData.Order(Sv.S(d, "pending"));
+        Deferrals = Sv.I(d, "deferrals");
+        Traffic.Clear(); Traffic.AddRange(Sv.Strings(d, "traffic"));
         MorningComms = Sv.S(d, "comms"); _commsLine = Sv.I(d, "comms_line"); _deferredToday = Sv.B(d, "deferred_today");
         Obeyed = Sv.I(d, "obeyed"); Defied = Sv.I(d, "defied"); Deferred = Sv.I(d, "deferred");
         int reply = Sv.I(d, "last_reply", -1);
@@ -108,11 +108,13 @@ public sealed partial class Briefing
     public Dict Capture()
     {
         var last = new Dict();
-        foreach (var (id, topic) in _lastTopic) last[id] = topic;
+        foreach (var (id, topic) in _lastTopic.OrderBy(k => k.Key, StringComparer.Ordinal)) last[id] = topic;
+        var said = new Dict();
+        foreach (var (key, n) in _said.OrderBy(k => k.Key, StringComparer.Ordinal)) said[key] = n;
         return new Dict
         {
-            ["last_topic"] = last,
-            ["lines"] = new Godot.Collections.Array(Lines.Select(l => (Variant)new Dict { ["who"] = l.Who.Id, ["topic"] = l.Topic, ["outcome"] = l.Outcome })),
+            ["last_topic"] = last, ["said"] = said, ["thought"] = Thought,
+            ["lines"] = new Godot.Collections.Array(Lines.Select(l => (Variant)new Dict { ["who"] = l.Who.Id, ["topic"] = l.Topic, ["text"] = l.Text, ["outcome"] = l.Outcome })),
         };
     }
 
@@ -121,13 +123,16 @@ public sealed partial class Briefing
     {
         _lastTopic.Clear();
         foreach (var (id, topic) in Sv.D(d, "last_topic")) _lastTopic[id.AsString()] = topic.AsString();
+        _said.Clear();
+        foreach (var (key, n) in Sv.D(d, "said")) _said[key.AsString()] = n.AsInt32();
+        Thought = Sv.S(d, "thought");
         Lines.Clear();
         if (!d.ContainsKey("lines")) return;
         foreach (var entry in d["lines"].AsGodotArray())
         {
             var rec = entry.AsGodotDictionary();
             if (who(Sv.S(rec, "who")) is not { } c) continue;
-            var line = Compose(c, Sv.S(rec, "topic"));
+            var line = Compose(c, Sv.S(rec, "topic"), Sv.S(rec, "text"));
             line.Outcome = Sv.S(rec, "outcome");
             Lines.Add(line);
         }
@@ -154,4 +159,27 @@ public sealed partial class RadioSet
             if (_all.FirstOrDefault(t => t.Id == Sv.S(rec, "id")) is { } tx) Log.Add(new Intercept { Tx = tx, Day = Sv.I(rec, "day"), Freq = Sv.F(rec, "freq") });
         }
     }
+}
+
+public sealed partial class Periscope
+{
+    public Dict Capture() => new()
+    {
+        ["bearing"] = Bearing, ["charge"] = Charge, ["noise_today"] = NoiseToday,
+        ["field"] = new Godot.Collections.Array(Field.Select(f => (Variant)new Dict { ["id"] = f.What.Id, ["bearing"] = f.Bearing })),
+    };
+
+    public void Restore(Dict d)
+    {
+        Bearing = Sv.F(d, "bearing"); Charge = Sv.F(d, "charge", 100f); NoiseToday = Sv.F(d, "noise_today");
+        Field.Clear();
+        foreach (var f in DataFile.Objects(d, "field"))
+            if (All.FirstOrDefault(s => s.Id == Sv.S(f, "id")) is { } what) Field.Add(new Fix { What = what, Bearing = Sv.F(f, "bearing") });
+    }
+}
+
+public sealed partial class HullHatch
+{
+    public Dict Capture() => new() { ["opened_day"] = OpenedDay, ["used"] = Sv.Strings(_used.OrderBy(u => u, StringComparer.Ordinal)) };
+    public void Restore(Dict d) { OpenedDay = Sv.I(d, "opened_day"); _used.Clear(); _used.UnionWith(Sv.Strings(d, "used")); }
 }

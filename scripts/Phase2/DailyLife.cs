@@ -100,7 +100,7 @@ public sealed partial class TankSim
             ClampNeeds(h);
         }
         foreach (var c in Humans.Concat(Stewards))
-            if (c.OnStation && c.AssignedStation != null && !c.Dormant && !c.IsDead) StaffedToday.Add(c.AssignedStation);
+            if (c.OnStation && c.AssignedStation != null && !c.Inert && !Story.Locked.Contains(c.AssignedStation)) StaffedToday.Add(c.AssignedStation);
     }
 
     bool TakeShower(CrewMember h)
@@ -142,6 +142,7 @@ public sealed partial class TankSim
         IssueShares();
         SpendCare();
         SettlePromises();
+        SettleFriction();
         var thief = Living.Where(h => !h.IsCommander && h.Resentment >= 70f).OrderByDescending(h => h.Resentment).FirstOrDefault();
         if (thief != null && Rations >= 1f)
         {
@@ -192,6 +193,10 @@ public sealed partial class TankSim
             h.Stress += stress;
             ClampNeeds(h);
         }
+        // the best-fed and the worst-fed at the same table start to dislike each other, not just you
+        var mates = crew.Where(h => !h.IsCommander).ToList();
+        if (mates.Count >= 2 && mates.MaxBy(PlateOf) is { } fed && mates.MinBy(PlateOf) is { } thin && PlateOf(fed) - PlateOf(thin) >= 0.5f)
+            Story.AddFriction(fed.Id, thin.Id, 8f);
         Say($"Issued {needF:0.#} food and {needW:0.#} water across {crew.Count} plates." +
             $"{(cutF < 1f ? " NOT ENOUGH FOOD: every plate cut." : "")}{(cutW < 1f ? " NOT ENOUGH WATER: every cup cut." : "")}");
         foreach (var h in crew.Where(h => h.Food == Share.None || h.Water == Share.None))
@@ -244,7 +249,7 @@ public sealed partial class TankSim
                 var kind = Enum.Parse<CareKind>(rule[1]);
                 return kind == CareKind.Shower ? p.To.ShoweredToday : Care.GetValueOrDefault(kind) == p.To;
             case "station": return StaffedToday.Contains(rule[1]);
-            case "docked": return Stewards.All(s => s.Dormant || s.AssignedStation is "bay1" or "bay2");
+            case "docked": return Stewards.All(s => s.Dormant || s.Deactivated || s.AssignedStation is "bay1" or "bay2");
             case "lights": return !SilentRunning;
             default: return true;
         }

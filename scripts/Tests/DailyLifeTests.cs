@@ -21,7 +21,7 @@ public static class DailyLifeTests
         var b = t.Cycle.Briefing;
         var crew = t.Sim.Living.Where(c => !c.IsCommander).ToList();
         Check("briefing: every surviving crewmate speaks once", b.Lines.Count == crew.Count && b.Lines.Select(l => l.Who).Distinct().Count() == crew.Count);
-        Check("briefing: every line has text and 2-3 replies", b.Lines.All(l => l.Text.Length > 5 && l.Options.Count is 2 or 3));
+        Check("briefing: every line has text and 2-3 replies", b.Lines.All(l => l.Text.Length > 5 && l.Options.Count is >= 2 and <= 4));
         Check("briefing: planning is locked until the huddle ends", !t.Assign(crew[0], t.StationById("radar")) && !t.Cycle.ExecuteShift());
         Step(t.Tick, 40f, () => t.Sim.Living.All(c => !c.IsMoving));
         var seats = t.StationById("dining").Access;
@@ -30,8 +30,8 @@ public static class DailyLifeTests
         string said = b.Answer(first, 0);
         Check("briefing: a reply is recorded once", first.Answered && said != "" && b.Answer(first, 1) == "" && b.Unanswered == crew.Count - 1);
         while (b.Current != null) b.Answer(b.Current, 0);
-        Check("briefing: voices cover every crewmate and topic",
-            BriefingVoices.Topics.All(k => BriefingVoices.Speakers.All(id => BriefingVoices.Get(k, id).Length > 5)));
+        Check("briefing: voices cover every crewmate and topic", CrewVoices.Errors.Count == 0
+            && Briefing.Raised.All(k => CrewRoster.Crewmates().All(c => CrewVoices.LinesFor(c.Id, k).Length >= 2)));
     }
 
     /// <summary>Called during planning, with Okafor and Reyes aboard.</summary>

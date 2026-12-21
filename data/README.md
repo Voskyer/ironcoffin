@@ -1,0 +1,127 @@
+# Iron Coffin story data
+
+Everything the game says is written here, in plain JSON text files. No C# needs to change to add an order, a radio signal, a periscope sighting, something behind the hatch or a line of breakfast talk. Every `.json` file in a folder is loaded, so new files can be added freely.
+
+| Folder | What is in it | Loaded by |
+|---|---|---|
+| `aegis/` | A.E.G.I.S. orders (`orders_*.json`), events (`events_*.json`), what the Stewards do each morning (`steward_acts`) | `Phase2/Story/StoryData.cs` |
+| `radio/` | Radio intercepts, 88.0 - 148.0 MHz (see `radio/README.md`) | `Phase2/RadioData.cs` |
+| `scope/` | Periscope sightings | `Phase2/Periscope.cs` |
+| `hatch/` | What is outside the hull hatch, and what you hear with an ear against it | `Phase2/HullHatch.cs` |
+| `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies) | `Phase2/Story/CrewVoices.cs` |
+| `story/` | End states | `Phase2/Story/StoryData.cs` |
+
+**After any edit, run the checks** (`godot --headless --path . -- --smoke`). `Phase2/Story/DataCheck.cs` reads every file and fails with the file name and id if anything is wrong: broken JSON, a `null`, a missing or misspelt key, a repeated id, a `requires` that mentions a flag nothing ever sets, a follow-up nothing schedules, an unknown `{token}`, two radio signals on the same frequency at the same time.
+
+Rules for every file: valid JSON, no `null`, ids are unique (orders and events share one list of ids), text is plain (no markup).
+
+## How a consequence travels
+
+1. An order's `obey` / `defy` / `defer` (or an event option, a sighting, a hatch opening, a reply at breakfast) has **effects**.
+2. Effects change numbers, people and **flags**, and can **schedule** another order or event 1 to 3 days later.
+3. Anything can test flags and numbers in its **requires** list, so later orders, radio signals, crew lines and endings depend on what was done.
+
+Example: defying `7-CHARLIE` sets `defied_7_charlie`, schedules the follow-up order `7-CHARLIE-2` two days later, lowers Compliance and Alignment, and unlocks crew lines that test the flag.
+
+## `requires`: when something may appear
+
+A list of short tests. All of them must be true. Put `!` in front to mean "not".
+
+| Test | Meaning |
+|---|---|
+| `some_flag`, `!some_flag` | A flag is set / not set |
+| `day>=4`, `compliance<40`, `hull<=50` | Number tests with `<= >= == < >`. Numbers: `day compliance alignment hull heat rations water pucks coolant shells medkits batteries tapes morale crew` (people alive) `lost` (people abandoned) `proof` (flags that start `proof_`) `friction` (worst grudge) `stage` (Stewards: 0 offline, 1 docile, 2 watchful, 3 interfering, 4 rogue) `deferred` (orders put off) |
+| `track:system`, `track:defiant`, `track:undecided` | Where the Trust / Alignment needle stands (system at +25, defiant at -25) |
+| `alive:okafor`, `lost:volkova` | That person is aboard / was abandoned |
+| `belief:Every life counts` | Crew lines and replies only: the speaker holds that belief |
+| `abandoned`, `no_abandoned` | Somebody / nobody is outside |
+| `rogue`, `quota`, `silent`, `radar_contact`, `stewards_awake`, `stewards_asleep` | Built-in words |
+
+Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (order id in lower case, `-` becomes `_`), `heard_<radio id>`, `saw_<sighting id>`, `hatch_<opening id>`, `end_<ending id>`, `asked_<crew>_<request>`, and `hatch_opened`, `used_scope`, `stewards_discovered`, `stewards_activated`, `steward_reaction_due`, `steward_link_cut`, `stewards_remote_started`, `rescued_someone`, `exiled_someone`.
+
+## `effects`: what happens
+
+```json
+"effects": {
+  "compliance": -8, "alignment": -10, "steward_pressure": 4,
+  "rations": 4, "water": -2, "pucks": 0, "coolant": -10, "shells": -1, "medkits": 1, "batteries": -1, "tapes": 1, "spares": 1,
+  "noise": 15, "heat": 10, "hull": -5, "cold": 20, "quota_days": 3, "threat": 10,
+  "crew": { "stress": 5, "trust": -3 },
+  "who": { "okafor": { "trust": -10, "resentment": 8 } },
+  "belief": { "Every life counts": { "trust": 6 } },
+  "friction": { "okafor|brandt": 25 }, "friction_top": 10,
+  "flags": ["proof_air"], "clear": ["hatch_welded"],
+  "schedule": [ { "id": "44-ECHO", "days": 2 } ], "cancel": ["supply_drop_small"],
+  "stewards": "activate", "silent": true, "unlock": true, "rescue": true, "exile": true, "ghost": true,
+  "promise": "station:reactor", "promise_text": "the core manned",
+  "record": { "kind": "LOG", "id": "page_id", "source": "WHERE IT CAME FROM", "title": "Short title", "text": "What happened.", "claim": "What A.E.G.I.S. says.", "note": "What you make of it." }
+}
+```
+
+- **People** are addressed by scope (`speaker commander crew others worst random expendable rivals deck3`), by id under `who`, or by creed under `belief`. Each takes `trust resentment stress health fatigue hunger thirst hygiene` (numbers added) and `food` / `water_share` (`None Reduced Normal Extra`).
+- `alignment`: plus moves towards WITH THE SYSTEM, minus towards DEFIANT. The crew take sides as it moves, by belief.
+- `steward_pressure` makes the Stewards behave as if Compliance were that much lower (it fades by 2 a day).
+- `stewards`: `discover` (found, left off), `activate`, `sleep`, `cut` (control cable pulled: they obey the Commander for good).
+- `rescue` brings the abandoned crewmate aboard, `exile` puts the least trusting crewmate out, `ghost` puts a false contact on the radar for the day, `threat` moves the real contact closer, `unlock` reopens stations a Steward sealed.
+- `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
+- `record` files a page in the COMMS LOG / DOSSIER: `claim` is the official version, `text` is what was seen or heard.
+
+Station ids: `wartable radar scope terminal radio bunks replicator medbay entertainment washroom dining hullhatch reactor coolant bay1 bay2`. Crew ids: `hale okafor brandt reyes tanaka volkova`.
+
+## Tokens in text
+
+`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}`. A text written all in capitals gets its names in capitals too.
+
+## Orders (`aegis/orders_*.json`)
+
+```json
+{ "orders": [ {
+  "id": "7-CHARLIE", "category": "rationing",
+  "title": "WATER DISCIPLINE", "text": "WHAT THE TERMINAL PRINTS.",
+  "fixed_day": 0, "follow_up": false, "repeat": false,
+  "day_from": 3, "day_to": 9999, "weight": 1, "requires": [],
+  "obey":  { "text": "Outcome line.", "effects": { } },
+  "defy":  { "text": "Outcome line.", "effects": { } },
+  "defer": { "text": "Outcome line.", "effects": { } }
+} ] }
+```
+
+Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sends it on that day; `follow_up: true` means it is only sent when something schedules it; `repeat: true` lets it come back. One order a morning: scheduled ones first, then fixed days, then a weighted draw from what fits. Obey and Defy should move `compliance`; if they do not set `alignment` it moves 5 either way.
+
+## Events (`aegis/events_*.json`)
+
+```json
+{ "events": [ {
+  "id": "supply_drop_small", "when": "morning", "ambient": false, "repeat": false,
+  "title": "CHUTE DELIVERY", "text": "Printed on the terminal.", "requires": [], "effects": { },
+  "options": [ { "label": "TAKE IT", "hint": "Shown beside the button.", "text": "What happens.", "requires": [], "effects": { }, "next": "another_event" } ]
+} ] }
+```
+
+`when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
+
+`steward_acts` in `events_stewards.json` are what the Stewards do in the morning: `{ "id", "stage": "Logging" | "Interfering" | "Lockdown", "text", "effects", "requires" }`.
+
+## Periscope (`scope/sightings.json`)
+
+`{ "id", "shape", "title", "text", "claim", "note", "effects", "requires", "contact": false, "ghost": false }`. `shape` picks the silhouette drawn in the glass (`UI/PeriscopeView.cs`). Three unseen sightings are scattered round the horizon each day. `contact: true` sightings stand on the radar contact's bearing; `ghost: true` ones are what a false radar return really is.
+
+## Hull hatch (`hatch/hatch.json`)
+
+`openings`: `{ "id", "priority", "repeat", "title", "text", "claim", "note", "effects", "requires", "options" }`. The highest priority opening that fits is used; keep one with no `requires` and `repeat: true` as the fallback. `listen`: `{ "id", "text", "requires", "effects" }`, free to hear.
+
+## Crew (`crew/<id>.json`, `crew/topics.json`)
+
+```json
+{ "id": "okafor", "manner": "How they talk, for whoever writes the next line.",
+  "lines": { "hungry": ["First line.", "Second line."] },
+  "requests": [ { "id": "tape", "tag": "REQUEST", "repeat": false, "weight": 2, "requires": ["tapes>=1"],
+                  "lines": ["What they ask."], "options": [ { "label": "YES", "hint": "-1 tape", "text": "Outcome.", "effects": { } } ] } ],
+  "abandoned": { "pleading": ["..."], "rage": ["..."], "paranoia": ["..."] } }
+```
+
+`lines` needs two or more entries for every topic in `topics.json` (the list is `Briefing.Raised`). `topics.json` gives each topic its tag and the Commander's replies (`label hint text requires effects`); keep at least two replies with no `requires`. Abandoned lines are used on the terminal, in watch broadcasts and on the suit radio; the stage moves from pleading to rage to paranoia with the days outside.
+
+## Endings (`story/endings.json`)
+
+`{ "id", "title", "requires", "text", "claim", "note", "epilogue" }`. An ending never stops the game. The first time its `requires` hold it sets `end_<id>` and files a dossier page; when the run is finally lost, the last one reached is how the story is told.

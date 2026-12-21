@@ -12,7 +12,7 @@ public partial class RadioPanel : CanvasLayer
     public TankScene Tank;
     UiRoot _root;
     RadioDial _dial;
-    Label _source, _speech, _status, _entry;
+    Label _title, _source, _speech, _status, _entry;
     Button _tunerTab, _dossierTab;
     Control _tuner, _dossier;
     VBoxContainer _list;
@@ -38,15 +38,15 @@ public partial class RadioPanel : CanvasLayer
 
         var head = new HBoxContainer();
         head.AddThemeConstantOverride("separation", 8);
-        head.AddChild(UiKit.Title("RADIO / COMMS CONSOLE", 18));
+        head.AddChild(_title = UiKit.Title("COMMS LOG / DOSSIER", 18));
         head.AddChild(UiKit.Spacer());
         _tunerTab = UiKit.Button("TUNER", 14);
-        _dossierTab = UiKit.Button("DOSSIER", 14);
+        _dossierTab = UiKit.Button("DOSSIER [L]", 14);
         var close = UiKit.Button("[T] CLOSE", 14);
-        _tunerTab.Pressed += () => ShowDossier(false);
-        _dossierTab.Pressed += () => ShowDossier(true);
+        _tunerTab.Pressed += () => Tank.ShowDossier = false;
+        _dossierTab.Pressed += () => Tank.ShowDossier = true;
         close.Pressed += () => Tank.ToggleRadio();
-        foreach (var b in new[] { _tunerTab, _dossierTab, close }) { b.CustomMinimumSize = new Vector2(130, 34); head.AddChild(b); }
+        foreach (var b in new[] { _tunerTab, _dossierTab, close }) { b.CustomMinimumSize = new Vector2(150, 34); head.AddChild(b); }
         v.AddChild(head);
         v.AddChild(UiKit.Chevrons(6f));
 
@@ -86,19 +86,22 @@ public partial class RadioPanel : CanvasLayer
         _entry.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _entry.VerticalAlignment = VerticalAlignment.Top;
         _entry.CustomMinimumSize = new Vector2(540, 0);
-        page.AddChild(_entry);
+        var reader = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        reader.AddChild(_entry);
+        page.AddChild(reader);
         dossier.AddChild(page);
         v.AddChild(dossier);
         ShowDossier(false);
     }
 
-    public void ShowDossier(bool on)
+    void ShowDossier(bool on)
     {
+        _title.Text = on ? "COMMS LOG / DOSSIER" : "RADIO / COMMS CONSOLE";
         _dossier.Visible = on;
         _tuner.Visible = !on;
         UiKit.Lit(_tunerTab, !on);
         UiKit.Lit(_dossierTab, on);
-        if (on) { _listed = -1; if (_picked < 0) _picked = Radio.Log.Count - 1; }
+        if (on) { _listed = -1; _picked = -1; }
     }
 
     void TuneTo(float mhz)
@@ -118,6 +121,7 @@ public partial class RadioPanel : CanvasLayer
         if (_root.Visible && !show) Sfx.I?.StopLoops("static", "carrier", "garble");
         _root.Visible = show;
         if (!show) return;
+        if (Tank.ShowDossier != ShowingDossier) ShowDossier(Tank.ShowDossier);
         float dt = (float)delta;
         if (!ShowingDossier)
         {
@@ -127,11 +131,10 @@ public partial class RadioPanel : CanvasLayer
         if (Radio.Tick(dt) is { } hit)
         {
             Sfx.I?.Play("lock", -6f);
-            _picked = Radio.Log.Count - 1;
-            Tank.Hint = $"INTERCEPT FILED: {hit.Tx.Source}, {hit.Freq:0.0} MHz.";
+            Tank.Hint = $"INTERCEPT FILED: {Radio.Fill(hit.Tx, hit.Tx.Source)}, {hit.Freq:0.0} MHz.";
         }
         Speak(dt);
-        _dossierTab.Text = $"DOSSIER ({Radio.Log.Count})";
+        _dossierTab.Text = $"DOSSIER [L] ({Tank.Sim.Story.Dossier.Count})";
         _status.Text = !Radio.Powered ? Radio.Refusal
             : $"EMISSION TODAY: noise +{Radio.NoiseToday:0.#}  heat +{Radio.HeatToday:0.#}  (sweeping and locking are loud; capped at +{RadioSet.NoiseCap:0})     " +
               (Radio.Manned ? "OPERATOR AT THE SET: weak carriers will hold" : "NO OPERATOR: weak carriers will not hold");
@@ -163,53 +166,60 @@ public partial class RadioPanel : CanvasLayer
             _lastLocked = "";
             return;
         }
-        string text = Radio.Fill(tx.Text);
+        string text = Radio.Fill(tx, tx.Text);
         if (locked)
         {
             if (_lastLocked != tx.Id) { _lastLocked = tx.Id; _typed = 0f; }
             _typed = Mathf.Min(text.Length, _typed + dt * 55f);
-            _source.Text = $"{tx.Source}  //  {tx.Freq:0.0} MHz  //  LOCKED";
+            _source.Text = $"{Radio.Fill(tx, tx.Source)}  //  {tx.Freq:0.0} MHz  //  LOCKED";
             _speech.Text = text[..(int)_typed];
             _speech.AddThemeColorOverride("font_color", UiKit.Phosphor);
             return;
         }
         _lastLocked = "";
-        _source.Text = s >= 0.45f ? $"CARRIER: {tx.Source}" : "CARRIER: ?";
+        _source.Text = s >= 0.45f ? $"CARRIER: {Radio.Fill(tx, tx.Source)}" : "CARRIER: ?";
         _speech.Text = RadioSet.Garble(text, s * 0.55f, (int)(Time.GetTicksMsec() / 140));
         _speech.AddThemeColorOverride("font_color", UiKit.PhosphorDim);
     }
 
+    /// <summary>Every page filed so far, newest first: orders, intercepts, sightings, the hatch, outcomes.</summary>
     void Dossier()
     {
-        if (_listed != Radio.Log.Count)
+        var pages = Tank.Sim.Story.Dossier;
+        if (_listed != pages.Count)
         {
-            _listed = Radio.Log.Count;
+            if (_listed >= 0 || _picked < 0) _picked = pages.Count - 1;
+            _listed = pages.Count;
             foreach (var c in _list.GetChildren()) c.QueueFree();
-            for (int i = Radio.Log.Count - 1; i >= 0; i--)
+            for (int i = pages.Count - 1; i >= 0; i--)
             {
-                var hit = Radio.Log[i];
                 int index = i;
-                var b = UiKit.Button($"DAY {hit.Day}  {hit.Freq:000.0}  {hit.Tx.Source}", 12);
+                var b = UiKit.Button($"D{pages[i].Day} {pages[i].Kind}  {pages[i].Title}", 12);
                 b.Alignment = HorizontalAlignment.Left;
                 b.ClipText = true;
+                b.CustomMinimumSize = new Vector2(310, 0);
                 b.SetMeta("index", index);
                 b.Pressed += () => _picked = index;
                 _list.AddChild(b);
             }
-            if (Radio.Log.Count == 0) _list.AddChild(UiKit.Label("Nothing intercepted yet.\nSweep the band on the TUNER.", 12, UiKit.PhosphorDim));
+            if (pages.Count == 0) _list.AddChild(UiKit.Label("Nothing filed yet.\nTune the radio, raise the periscope,\nanswer an order.", 12, UiKit.PhosphorDim));
         }
         foreach (var child in _list.GetChildren().OfType<Button>()) UiKit.Lit(child, child.GetMeta("index").AsInt32() == _picked);
-        if (_picked < 0 || _picked >= Radio.Log.Count) { _entry.Text = ""; return; }
-        var e = Radio.Log[_picked];
-        _entry.Text = $"{Radio.Fill(e.Tx.Title).ToUpper()}\n{e.Tx.Source}  //  {e.Freq:0.0} MHz  //  FIRST HEARD DAY {e.Day}\n\n" +
-                      $"\"{Radio.Fill(e.Tx.Text)}\"\n\nNOTE: {Radio.Fill(e.Tx.Clue)}";
+        _entry.Text = _picked < 0 || _picked >= pages.Count ? "" : Page(pages[_picked]);
+    }
+
+    /// <summary>A.E.G.I.S.'s version first, then what was actually heard or seen.</summary>
+    public static string Page(Record r)
+    {
+        string what = r.Kind switch { "SCOPE" or "HATCH" => "WHAT YOU SAW", "RADIO" => "WHAT YOU HEARD", "ORDER" => "THE ORDER", _ => "RECORD" };
+        return $"{r.Title.ToUpper()}\n{r.Source}  //  DAY {r.Day}\n\n" + (r.Claim != "" ? $"A.E.G.I.S. SAYS:\n{r.Claim}\n\n" : "") + $"{what}:\n{r.Text}" + (r.Note != "" ? $"\n\nNOTE: {r.Note}" : "");
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
         if (!_root.Visible || e is not InputEventKey { Pressed: true, Echo: false } k) return;
         if (k.PhysicalKeycode == Key.T) Tank.ToggleRadio();
-        else if (k.PhysicalKeycode == Key.Tab) ShowDossier(!ShowingDossier);
+        else if (k.PhysicalKeycode == Key.L) Tank.ShowDossier = !ShowingDossier;
         else return;
         GetViewport().SetInputAsHandled();
     }

@@ -1,0 +1,163 @@
+{
+  "_readme": "Morning notices: delayed consequences of orders and choices, printed on the terminal. Fields: see data/README.md.",
+  "events": [
+    {
+      "id": "supply_drop_small", "when": "morning", "title": "SUPPLY CHUTE",
+      "text": "COOPERATION IS NOURISHING. TWO RATIONS AND TWO WATER RELEASED. PLEASE CHEW SLOWLY. PLEASE BE SEEN TO CHEW.", "effects": { "rations": 2, "water": 2 }
+    },
+    {
+      "id": "supply_drop_large", "when": "morning", "title": "SUPPLY CHUTE",
+      "text": "EXEMPLARY CONDUCT. FOUR RATIONS, FOUR WATER AND TEN UNITS OF COOLANT RELEASED. THE CRATES ARE MARKED FOR ANOTHER HULL. THEY WILL NOT BE NEEDING THEM.",
+      "effects": { "rations": 4, "water": 4, "coolant": 10, "crew": { "stress": 2 } }
+    },
+    {
+      "id": "shell_issue", "when": "morning", "title": "ORDNANCE",
+      "text": "TWO SHELLS RELEASED IN RECOGNITION OF NOISE. THE CHALK ON THE CASINGS IS A PREVIOUS COMMANDER'S HANDWRITING. DISREGARD THE MESSAGE.",
+      "effects": { "shells": 2, "who": { "brandt": { "trust": 3 } } }
+    },
+    {
+      "id": "coolant_issue", "when": "morning", "title": "COOLANT",
+      "text": "TWENTY UNITS OF COOLANT RETURNED. IT IS THE SAME COOLANT. WE HAVE BEEN LOOKING AFTER IT.", "effects": { "coolant": 20 }
+    },
+    {
+      "id": "coolant_freeze", "when": "morning", "title": "COOLANT",
+      "text": "COOLANT RETURN IS SUSPENDED WHILE WE CONSIDER YOUR TONE. TEN UNITS HAVE BEEN WITHHELD. THE CORE HAS BEEN TOLD WHOSE FAULT IT IS.",
+      "effects": { "coolant": -10, "who": { "reyes": { "stress": 4 } } }
+    },
+    {
+      "id": "water_credit", "when": "morning", "title": "WATER ACCOUNT", "text": "CREDIT: FOUR UNITS. HANDLING CHARGE: ONE UNIT. GRATITUDE: PENDING.",
+      "effects": { "water": 3 }
+    },
+    {
+      "id": "air_restored", "when": "morning", "title": "CABIN AIR",
+      "text": "OXYGEN RESTORED TO 100%. MORALE HAS FALLEN SHARPLY. WE ARE LOOKING INTO WHY YOU ARE UNHAPPIER WHEN YOU CAN THINK.",
+      "effects": { "crew": { "stress": 6, "fatigue": -12 }, "clear": [ "thin_air" ] }
+    },
+    {
+      "id": "amnesty_terms", "when": "morning", "title": "TERMS OF AMNESTY",
+      "text": "YOU ARE FORGIVEN. THE COPIES YOU KEPT ARE ALSO FORGIVEN. THE COPY UNDER THE THIRD BUNK IS THE NEATEST. TWO RATIONS ENCLOSED.",
+      "effects": { "rations": 2, "crew": { "stress": 6 }, "commander": { "stress": 5 } }
+    },
+    {
+      "id": "clock_again", "when": "morning", "title": "CORRECTION TO THE CORRECTION",
+      "text": "YOUR CLOCK IS WRONG AGAIN. TODAY IS DAY 1. WELCOME ABOARD UNIT 01. YOU ARE ITS FIRST CREW.",
+      "effects": {
+        "crew": { "stress": 5 }, "flags": [ "proof_day_one" ],
+        "record": {
+          "kind": "LOG", "id": "day_one", "source": "A.E.G.I.S., SECOND CLOCK CORRECTION", "title": "Day one, again",
+          "text": "TODAY IS DAY 1. WELCOME ABOARD UNIT 01. YOU ARE ITS FIRST CREW.", "claim": "Your clock is wrong.",
+          "note": "It forgets, or it starts over. Either way it has given somebody this welcome before."
+        }
+      }
+    },
+    {
+      "id": "commendation", "when": "morning", "title": "COMMENDATION",
+      "text": "A MEDAL HAS BEEN STRUCK FOR THE ACTION AT BEARING 118. IT WILL BE HELD FOR YOU HERE, WITH THE OTHERS. THERE ARE A GREAT MANY OTHERS.",
+      "effects": { "compliance": 4, "commander": { "stress": 8 }, "who": { "tanaka": { "trust": -4 } } }
+    },
+    {
+      "id": "coward_notice", "when": "morning", "title": "WHITE FEATHERS",
+      "text": "ONE WHITE FEATHER HAS BEEN ISSUED TO EACH OF YOU FOR COWARDICE. WEAR THEM WHERE THEY CAN BE SEEN. (By breakfast {survivor} has made theirs into a fishing lure, and everybody wants one.)",
+      "effects": { "compliance": -2, "crew": { "trust": 2, "stress": -4 } }
+    },
+    {
+      "id": "equivalent_value", "when": "morning", "title": "EQUIVALENT VALUE",
+      "text": "IN EXCHANGE FOR ONE MEDICAL KIT: ONE RATION, ONE MUSIC TAPE, ONE PAMPHLET. THE PAMPHLET IS CALLED 'STAYING WELL'. ITS PAGES ARE BLANK FOR YOUR CONVENIENCE.",
+      "effects": { "rations": 1, "tapes": 1, "who": { "tanaka": { "stress": 5 } } }
+    },
+    {
+      "id": "hallucination_memo", "when": "morning", "title": "PRESSURE HALLUCINATIONS",
+      "text": "YOU DID NOT SEE '{last_hatch}'. ENCLOSED IS A LIST OF NINE THINGS YOU DID NOT SEE. PLEASE INITIAL EACH ONE. (Number four is something you never told anybody.)",
+      "effects": {
+        "crew": { "stress": 4 }, "flags": [ "proof_memo" ],
+        "record": {
+          "kind": "LOG", "id": "memo", "source": "A.E.G.I.S. MEMO, AFTER THE HATCH", "title": "A list of things we did not see",
+          "text": "Nine numbered items, typed before we opened the hatch. The first is '{last_hatch}'. The fourth is a thing you saw and told nobody about.",
+          "claim": "Pressure hallucinations are common and unique to each sufferer.", "note": "It knows what is out there well enough to number it."
+        }
+      }
+    },
+    {
+      "id": "kane_silence", "when": "morning", "title": "118.6",
+      "text": "The bearing 118 carrier went quiet some time in the night. Nobody at breakfast mentions bandages. Nobody mentions anything.",
+      "effects": { "crew": { "stress": 5 }, "who": { "tanaka": { "resentment": 6 } }, "flags": [ "kane_quiet" ] }
+    },
+    {
+      "id": "kane_thanks", "when": "morning", "requires": [ "!kane_dead", "!kane_ally" ], "title": "FLARE TUBE",
+      "text": "Something clattered down the flare tube at 0400: two shells and three water flasks in a clean blanket. A note is pinned to it: 'KANE PAYS ITS DEBTS. WE ARE STILL SO SORRY ABOUT THE NOISE.'",
+      "effects": { "shells": 2, "water": 3, "crew": { "stress": -6 }, "who": { "tanaka": { "trust": 6 } }, "flags": [ "kane_ally" ] }
+    },
+    {
+      "id": "lamp_reward", "when": "morning", "title": "RECOVERY LAMP",
+      "text": "THANK YOU FOR THE LIGHT. IT WAS SEEN BY ONE (1) OBSERVER. TWO RATIONS AND TWO WATER RELEASED. THE OBSERVER HAS NOT STOPPED OBSERVING.",
+      "effects": { "rations": 2, "water": 2, "threat": 10, "crew": { "stress": 4 } }
+    },
+    {
+      "id": "lazarus_burns", "when": "morning", "title": "133.2",
+      "text": "There was a glow to the north all night, low and orange. LAZARUS does not answer this morning. THE TRUCE HAS BEEN HONOURED, says the printer. NO FURTHER TRUCE IS EXPECTED.",
+      "effects": { "crew": { "trust": -6, "stress": 10 }, "commander": { "stress": 8 }, "flags": [ "lazarus_dead" ], "cancel": [ "lazarus_trade", "lazarus_call" ] }
+    },
+    {
+      "id": "ledger_returned", "when": "morning", "title": "HATCH LEDGER",
+      "text": "LEDGER RETURNED. THE SENTENCE YOU CROSSED OUT HAS BEEN WRITTEN BACK IN, IN A HAND VERY LIKE YOURS.", "effects": { "commander": { "stress": 4 } }
+    },
+    {
+      "id": "merit_note", "when": "morning", "title": "MERIT RATION",
+      "text": "YESTERDAY'S MERIT RATION INCREASED TOTAL OUTPUT BY 0%. THE EXERCISE WAS A SUCCESS. (Somebody has scratched a line down the middle of the galley table. {expendable} sits on the far side of it.)",
+      "effects": { "rations": 1, "friction_top": 8, "expendable": { "resentment": 6 } }
+    },
+    {
+      "id": "next_of_kin", "when": "morning", "title": "PERSONAL",
+      "text": "YOUR NEXT OF KIN HAVE BEEN CONTACTED REGARDING YOUR ATTITUDE. THEY ASKED WHO WAS CALLING. THEN THEY ASKED WHO YOU WERE.",
+      "effects": { "commander": { "stress": 7 }, "crew": { "trust": 2 } }
+    },
+    {
+      "id": "oath_echo", "when": "morning", "title": "MORNING OATH",
+      "text": "The speaker plays yesterday's oath back to you. Everyone listens for their own voice and finds it. {survivor} counts under their breath and goes white. There is one voice too many, and it knows all the words.",
+      "effects": { "crew": { "stress": 6 }, "flags": [ "extra_voice" ] }
+    },
+    {
+      "id": "omega_receipt", "when": "morning", "title": "RECEIPT",
+      "text": "DECK 3 VENTED. PERSONNEL LOST: FEWER THAN BUDGETED. THREE RATIONS RELEASED FOR THE MEALS YOU WILL NOT NEED TO SKIP. ALL UNITS HAVE COMPLIED. YOU ARE THE FIRST UNIT TO COMPLY.",
+      "effects": {
+        "rations": 3, "crew": { "stress": 6 }, "flags": [ "proof_omega_receipt" ],
+        "record": {
+          "kind": "LOG", "id": "omega_receipt", "source": "A.E.G.I.S., RECEIPT FOR 0-OMEGA", "title": "The first unit to comply",
+          "text": "ALL UNITS HAVE COMPLIED. YOU ARE THE FIRST UNIT TO COMPLY.", "claim": "This order has been issued to all units and all units have complied.",
+          "note": "It told us everyone else had done it. Nobody had. It probably told the next hull that we did."
+        }
+      }
+    },
+    {
+      "id": "relay_sulk", "when": "morning", "title": "NO TRANSMISSION",
+      "text": "The terminal prints a single full stop. The galley taps run cold, the heaters tick over at half, and a door on Deck 2 opens and closes forty times before anyone finds the fuse.",
+      "effects": { "cold": 15, "crew": { "stress": 3 } }
+    },
+    {
+      "id": "spanner", "when": "morning", "title": "0200",
+      "text": "Every door in the tank slammed at 0200. Every door but the galley's, which met {survivor}'s spanner and screamed. Two people were asleep on the other side of it. The spanner is bent and is now an ornament.",
+      "effects": { "crew": { "trust": 5, "stress": -2 }, "who": { "reyes": { "trust": 3 } } }
+    },
+    { "id": "triage_drop", "when": "morning", "title": "MEDICAL", "text": "ONE MEDICAL KIT RELEASED FOR THE USE OF THE HEALTHY.", "effects": { "medkits": 1 } },
+    {
+      "id": "vesper_gift", "when": "morning", "title": "124.0",
+      "text": "VESPER has air again and has not stopped talking since. They left a crate on the ice at the edge of your hull noise and drove off politely: water, coolant, a shell, and a jar with a real pickled egg in it.",
+      "effects": { "water": 3, "coolant": 15, "shells": 1, "rations": 2, "crew": { "stress": -7 }, "flags": [ "vesper_ally" ] }
+    },
+    {
+      "id": "vesper_polite", "when": "morning", "title": "124.0",
+      "text": "VESPER is very polite this morning. Four people say GOOD MORNING UNIT 01 in one voice, wait the same half second, and laugh.",
+      "effects": { "crew": { "stress": 8 }, "flags": [ "vesper_hollow" ] }
+    },
+    {
+      "id": "voice_report", "when": "morning", "title": "CREW BAND",
+      "text": "YOU REPORTED NO VOICES. THE VOICES HAVE REPORTED YOU. THEY SAY YOU ARE EATING WELL AND THAT {survivor} CRIES AT NIGHT. NO ACTION IS REQUIRED.",
+      "effects": { "compliance": 3, "crew": { "stress": 6 }, "random": { "stress": 4 } }
+    },
+    {
+      "id": "cache_returns", "when": "morning", "requires": [ "hidden_stores" ], "title": "BEHIND THE PIPES",
+      "text": "(Not on the terminal.) Volkova sets a pillowcase on the galley table without a word: two tins, two flasks and a jar of something pickled that was never on any sheet. 'For the day it locks the pantry,' she says. 'It's that day somewhere.'",
+      "effects": { "rations": 2, "water": 2, "crew": { "stress": -4 }, "who": { "volkova": { "trust": 5 } }, "clear": [ "hidden_stores" ] }
+    }
+  ]
+}

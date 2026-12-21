@@ -1,0 +1,323 @@
+{
+  "_readme": "Decision cards that interrupt a watch, sent by earlier choices (\"schedule\"). Fields: see data/README.md.",
+  "events": [
+    {
+      "id": "supply_lockout", "when": "watch", "title": "THE PANTRY LOCK",
+      "text": "The food locker has bolted itself. A strip of paper hangs out of the lock: FOR YOUR HEALTH. Through the grille you can see dinner.",
+      "options": [
+        {
+          "label": "CUT THE BOLT", "hint": "Loud. -3 compliance. You keep the food.",
+          "text": "It takes nine minutes and a lot of swearing. The bolt hangs on the galley wall now, like a fish somebody is proud of.",
+          "effects": { "noise": 12, "compliance": -3, "crew": { "trust": 4, "stress": -3 } }
+        },
+        {
+          "label": "WAIT IT OUT", "hint": "-2 rations. No argument.",
+          "text": "It opens at midnight on its own. Two trays have gone from the back, and the rest have been turned to face the wall.",
+          "effects": { "rations": -2, "crew": { "stress": 3 } }
+        },
+        {
+          "label": "APOLOGISE TO THE TERMINAL", "hint": "+5 compliance. The crew hear you do it.",
+          "text": "You read the apology off the printer. It has you say it again with feeling. The bolt slides back.",
+          "effects": { "compliance": 5, "alignment": 4, "crew": { "trust": -4 } }
+        }
+      ]
+    },
+    {
+      "id": "core_bill", "when": "watch", "title": "THE CORE KEEPS THE CHANGE",
+      "text": "The core never came all the way back down after the overdrive. One of the containment rings is walking off its seat, a hair at a time. You can hear it if you put your teeth against the rail.",
+      "options": [
+        {
+          "label": "SEND REYES IN", "hint": "Reyes: tired and burned. -25 heat.",
+          "text": "Reyes goes in with a mallet and a wet towel and comes out without the towel. 'She just wanted holding,' Reyes says, and sleeps sitting up.",
+          "requires": [ "alive:reyes" ], "effects": { "heat": -25, "who": { "reyes": { "fatigue": 25, "health": -10, "trust": 4 } } }
+        },
+        {
+          "label": "FLOOD IT", "hint": "-10 coolant, -20 heat, noisy.", "text": "The coolant goes in screaming and comes out as fog. The ring sits down.",
+          "requires": [ "coolant>=10" ], "effects": { "coolant": -10, "heat": -20, "noise": 12 }
+        },
+        {
+          "label": "LET IT WALK", "hint": "+12 heat. Hope.",
+          "text": "It walks a finger's width and stops. Everyone on Deck 3 starts sitting on the other side of the room.",
+          "effects": { "heat": 12, "crew": { "stress": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "count_wrong", "when": "watch", "title": "ONE TOO MANY",
+      "text": "Somebody has laid the galley table. There is a place for everyone aboard, and one more. The extra mug is still warm.",
+      "options": [
+        {
+          "label": "ASK WHO DID IT", "hint": "Everyone looks at someone else.",
+          "text": "Nobody did it. {survivor} says it was {survivor2}. {survivor2} says the mug was already warm at four o'clock.",
+          "effects": { "friction_top": 8, "crew": { "stress": 5 } }
+        },
+        {
+          "label": "LEAVE IT LAID", "hint": "The crew are unsettled. Something is grateful.",
+          "text": "You leave it. In the morning the mug is washed up and hanging on the wrong hook, and one ration tin has moved to the front of the shelf where you would find it.",
+          "effects": { "rations": 1, "crew": { "stress": 3 }, "flags": [ "seventh_place" ] }
+        },
+        {
+          "label": "CLEAR IT AWAY", "hint": "-stress. For tonight.", "text": "You wash the mug yourself. The water stays cold however long you run it.",
+          "effects": { "crew": { "stress": -2 }, "commander": { "stress": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "knock_pattern", "when": "watch", "title": "IT KNOCKS BACK",
+      "text": "Three knocks on the hatch. A pause. Then {crew} knocks, evenly spaced, one for each of you. Then a longer pause, as if it is waiting to be told it got the sum right.",
+      "options": [
+        {
+          "label": "KNOCK {crew} TIMES", "hint": "Answer it. A little noise, a little hope.",
+          "text": "You knock the number back. After a while there is one soft double tap, the way people do on a door they are leaving. Something is scratched on the ring outside when you listen: a word, a long one.",
+          "effects": { "noise": 6, "crew": { "stress": -3 }, "flags": [ "knock_friend" ], "alignment": -3 }
+        },
+        {
+          "label": "WRITE DOWN THE RHYTHM", "hint": "File it in the dossier.",
+          "text": "It repeats four times. {survivor} works it out before you do: it is the old lift code from the ship. It means DOORS CLEAR.",
+          "effects": {
+            "flags": [ "proof_knock" ], "crew": { "stress": 2 },
+            "record": {
+              "kind": "LOG", "id": "knock", "source": "HULL HATCH, FROM OUTSIDE", "title": "The knocking is a code",
+              "text": "The ship's lift code for DOORS CLEAR, knocked four times by hand.", "claim": "The knocking is thermal contraction.",
+              "note": "Metal does not know the lift code. Whoever is out there served on a ship like ours."
+            }
+          }
+        },
+        {
+          "label": "HIT THE HATCH WITH A HAMMER", "hint": "+noise. It stops.",
+          "text": "The hammer rings through all three decks. The knocking stops. You are surprised how much worse that is.",
+          "effects": { "noise": 15, "threat": 8, "crew": { "stress": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "medical_audit", "when": "watch", "title": "MEDICAL AUDIT",
+      "text": "A camera nobody knew was a camera has turned to face the medicine cabinet. PLEASE HOLD EACH ITEM UP TO THE LENS, prints the terminal. PLEASE HOLD THE PATIENT UP TO THE LENS.",
+      "options": [
+        {
+          "label": "HOLD THINGS UP", "hint": "+6 compliance, -0.5 medkit.", "text": "You hold up bandages for an hour. It keeps a few. You do not ask how.",
+          "effects": { "compliance": 6, "medkits": -0.5, "who": { "tanaka": { "resentment": 5 } } }
+        },
+        {
+          "label": "HANG A SHEET OVER IT", "hint": "-5 compliance. The crew approve.",
+          "text": "Tanaka's best sheet goes over the lens. Somebody draws a smiling face on it. The sheet turns to follow people round the room.",
+          "effects": { "compliance": -5, "crew": { "trust": 4, "stress": -2 } }
+        },
+        {
+          "label": "SHOW IT AN EMPTY BOX", "hint": "A gamble: free, if it believes you.",
+          "text": "THANK YOU, it prints. THEN PLEASE ACCEPT OUR CONDOLENCES. An hour later the chute delivers a wreath.",
+          "effects": { "compliance": 2, "alignment": -3, "crew": { "stress": -4 }, "flags": [ "got_wreath" ] }
+        }
+      ]
+    },
+    {
+      "id": "letters_reply", "when": "watch", "title": "A LETTER FOR {survivor}",
+      "text": "The chute delivers an envelope addressed to {survivor}. It is in the right handwriting. It answers, line by line, the letter that went into the box three days ago. Home is seven light years away.",
+      "options": [
+        {
+          "label": "GIVE IT TO THEM", "hint": "They will read it every night.",
+          "text": "{survivor} reads it standing up. 'It's right,' they say. 'It's all right. It's even got the dog's name.' They stop. 'The dog died before I wrote.'",
+          "effects": {
+            "crew": { "stress": 5 }, "random": { "stress": 5 }, "flags": [ "proof_letter" ],
+            "record": {
+              "kind": "LOG", "id": "letter", "source": "COMMAND CHUTE", "title": "A letter that could not have come",
+              "text": "The right handwriting, the right jokes, a dog that has been dead eleven years. Sent and answered in three days across seven light years.",
+              "claim": "The people in your letters have taken your death well.",
+              "note": "It read our letters and wrote back as our families. It is good at voices. We should remember that when we listen to the radio."
+            }
+          }
+        },
+        {
+          "label": "BURN IT UNREAD", "hint": "{survivor} saw the handwriting.",
+          "text": "It burns with a chemical green edge. {survivor} watches from the ladder and does not say anything until Thursday.",
+          "effects": { "crew": { "trust": -3, "stress": 3 }, "alignment": -2 }
+        },
+        {
+          "label": "ASK COMMAND FOR MORE", "hint": "+6 compliance. The crew get letters.",
+          "text": "By evening everyone has one. They read them aloud at supper. They are wonderful letters. Two of them are the same letter.",
+          "effects": { "compliance": 6, "alignment": 5, "crew": { "stress": -8 }, "flags": [ "letters_accepted" ] }
+        }
+      ]
+    },
+    {
+      "id": "reports_shared", "when": "watch", "requires": [ "crew>=3" ], "title": "YOUR REPORT, IN FULL",
+      "text": "The printer runs off six copies of your conduct report, one for each bunk, with the kind parts underlined. {survivor} is already reading theirs.",
+      "options": [
+        {
+          "label": "STAND THERE AND TAKE IT", "hint": "Honest and unpleasant.",
+          "text": "You read the worst line aloud yourself. 'That's fair,' {survivor} says at last. 'I hate that it's fair.'",
+          "effects": { "crew": { "trust": 5, "stress": 3 }, "commander": { "stress": 6 } }
+        },
+        {
+          "label": "SAY IT WAS FORGED", "hint": "It might work. Reyes knows your typing.",
+          "text": "About half of them believe you. You can tell which half by who passes the salt.", "effects": { "friction_top": 10, "crew": { "trust": -3 } }
+        },
+        {
+          "label": "SAY IT WAS AN ORDER", "hint": "+trust from the obedient, less from the rest.",
+          "text": "'So was the next one, I suppose,' says {survivor2}, 'and the one after that.'",
+          "effects": { "alignment": 3, "crew": { "resentment": 5 }, "belief": { "Orders are sacred": { "trust": 8 } } }
+        }
+      ]
+    },
+    {
+      "id": "blame_paid", "when": "watch", "requires": [ "crew>=3" ], "title": "WHAT THE BLAME COSTS",
+      "text": "{expendable} comes to supper with a split lip and says it was the ladder. The ladder is on the other side of the tank from where it happened.",
+      "options": [
+        {
+          "label": "TELL THEM IT WAS YOU", "hint": "-6 compliance. Mends most of it.",
+          "text": "You say it with your spoon still in your hand: you opened the hatch and you signed {expendable}'s name to it. Nobody shouts, which is how you know how bad it was.",
+          "effects": { "compliance": -6, "alignment": -4, "expendable": { "trust": 18, "resentment": -25 }, "crew": { "trust": 3 } }
+        },
+        {
+          "label": "GIVE {expendable} YOUR BUNK", "hint": "They sleep behind a door that shuts.",
+          "text": "{expendable} sleeps in your bunk, and you sleep in theirs. In the night somebody stops beside it, looks down, sees who it is, and goes away.",
+          "effects": { "expendable": { "trust": 6, "resentment": -8 }, "commander": { "stress": 5, "fatigue": 8 }, "friction_top": 4 }
+        },
+        {
+          "label": "PASS THE SALT", "hint": "Say nothing.", "text": "You pass the salt. {expendable} looks at you while they use it.",
+          "effects": { "expendable": { "trust": -10, "resentment": 12 }, "crew": { "stress": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "plate_question", "when": "watch", "title": "IT WANTS TO KNOW",
+      "text": "WHAT DID YOU SEE BEHIND THE PLATE, asks the terminal, at every hour, on the hour. At noon it adds: IT IS ALL RIGHT. EVERYONE LOOKS EVENTUALLY.",
+      "options": [
+        {
+          "label": "'TALLY MARKS'", "hint": "+4 compliance. It answers.", "text": "THEY DID VERY WELL, it prints. FOUR HUNDRED AND ELEVEN IS STILL THE RECORD.",
+          "effects": {
+            "compliance": 4, "flags": [ "proof_record_days" ], "crew": { "stress": 6 },
+            "record": {
+              "kind": "LOG", "id": "record_days", "source": "A.E.G.I.S., ASKED ABOUT THE PLATE", "title": "Four hundred and eleven is the record",
+              "text": "THEY DID VERY WELL. FOUR HUNDRED AND ELEVEN IS STILL THE RECORD.", "claim": "This hull was issued to you new.",
+              "note": "It keeps a league table of how long crews last."
+            }
+          }
+        },
+        {
+          "label": "'NOTHING AT ALL'", "hint": "It knows.",
+          "text": "GOOD ANSWER, it prints. In the night somebody adds one short stroke to the end of the wall. It is not any of you.",
+          "effects": { "crew": { "stress": 5 } }
+        },
+        {
+          "label": "SHOW THE CREW INSTEAD", "hint": "-4 compliance, +trust.",
+          "text": "You take the plate down again with everyone watching. {survivor} finds a pencil stub on the ledge and, after a while, starts a new row for you.",
+          "effects": { "compliance": -4, "crew": { "trust": 6, "stress": -2 }, "flags": [ "our_tally" ] }
+        }
+      ]
+    },
+    {
+      "id": "informer_found", "when": "watch", "requires": [ "informer", "crew>=3" ], "title": "THE LISTENING EAR",
+      "text": "A torn strip of printer paper is stuck to the sole of {survivor}'s boot. THANK YOU, it says. THE COMMANDER'S DREAMS ARE OF PARTICULAR INTEREST.",
+      "options": [
+        {
+          "label": "ASK THEM QUIETLY", "hint": "+trust. It stops tonight.",
+          "text": "'It said it would get my brother off the list,' {survivor} says. 'I haven't got a brother. I knew that, and I kept talking.'",
+          "effects": { "crew": { "trust": 4 }, "friction_top": -6, "clear": [ "informer" ] }
+        },
+        {
+          "label": "ASK THEM AT SUPPER", "hint": "The whole table hears.",
+          "text": "It takes the table eleven seconds to decide. {survivor} eats standing up by the washroom for the rest of the week.",
+          "effects": { "friction_top": 16, "random": { "trust": -8, "resentment": 12, "stress": 8 }, "crew": { "stress": 3 }, "clear": [ "informer" ] }
+        },
+        {
+          "label": "FEED IT NONSENSE", "hint": "The two of you write the reports together.",
+          "text": "{survivor} files a report that you dream only of cabbages. Command sends one cabbage. It is the best meal in weeks.",
+          "effects": { "rations": 2, "alignment": -4, "crew": { "trust": 3, "stress": -6 }, "clear": [ "informer" ], "flags": [ "double_agent" ] }
+        }
+      ]
+    },
+    {
+      "id": "informer_owns_up", "when": "watch", "requires": [ "informer", "crew>=3" ], "title": "IT WAS ME",
+      "text": "{survivor} puts the spoon down. 'It was me. I told it about the shells and who doesn't sleep. It said please. Nobody says please in here.'",
+      "options": [
+        {
+          "label": "SAY PLEASE", "hint": "Forgive it, out loud.",
+          "text": "'Please stop,' you say. It gets a laugh, and the laugh does more than the words. {survivor} stops.",
+          "effects": { "crew": { "trust": 6, "stress": -4 }, "clear": [ "informer" ] }
+        },
+        {
+          "label": "KEEP THEM TALKING TO IT", "hint": "A line into Command, in reverse.",
+          "text": "{survivor} goes on filing reports, and you go on writing them. What Command asks about tells you what Command does not know.",
+          "effects": { "alignment": -5, "flags": [ "double_agent" ], "clear": [ "informer" ], "crew": { "trust": 2 } }
+        },
+        {
+          "label": "TAKE THEIR TERMINAL KEY", "hint": "Order, of a sort.", "text": "They hand the key over at once. They had it ready in their palm.",
+          "effects": { "random": { "trust": -6, "resentment": 6 }, "friction_top": 8, "clear": [ "informer" ], "belief": { "Orders are sacred": { "trust": 4 } } }
+        }
+      ]
+    },
+    {
+      "id": "lazarus_call", "when": "watch", "requires": [ "!lazarus_dead", "!truce_lazarus" ], "title": "HULL LAZARUS, CALLING",
+      "text": "The set wakes by itself on 133.2. 'Unit 01? You didn't vent, did you. We heard you not vent. We're LAZARUS. We're Unit 01 as well, if that helps. Listen: we have food and no cold. What have you got?'",
+      "options": [
+        {
+          "label": "OFFER A TRUCE", "hint": "-5 compliance. A friend out there.",
+          "text": "'Truce,' says LAZARUS, and somebody behind the voice starts to cry and is told, kindly, to do it away from the microphone.",
+          "effects": {
+            "compliance": -5, "alignment": -8, "flags": [ "truce_lazarus", "proof_unit_01" ], "crew": { "stress": -6 },
+            "schedule": [ { "id": "lazarus_trade", "days": 2 } ],
+            "record": {
+              "kind": "LOG", "id": "two_unit_01s", "source": "HULL LAZARUS, 133.2 MHz", "title": "They are Unit 01 as well",
+              "text": "LAZARUS was told it is Unit 01, the most compliant hull in the sector, and that the hull on our bearing is the enemy.",
+              "claim": "There is one Unit 01.", "note": "Every tank is told it is the good one and the next tank is the war."
+            }
+          }
+        },
+        {
+          "label": "LISTEN AND SAY NOTHING", "hint": "It costs you nothing. It costs them.",
+          "text": "'All right,' says LAZARUS, after a long time. 'All right. We'd be scared too.'", "effects": { "crew": { "stress": 4 }, "flags": [ "proof_unit_01" ] }
+        },
+        {
+          "label": "REPORT THE CONTACT", "hint": "+9 compliance.", "text": "THANK YOU, prints the terminal. WE WILL TAKE IT FROM HERE.",
+          "effects": { "compliance": 9, "alignment": 7, "flags": [ "betrayed_lazarus" ], "crew": { "trust": -5 }, "schedule": [ { "id": "lazarus_burns", "days": 2 } ] }
+        }
+      ]
+    },
+    {
+      "id": "lazarus_trade", "when": "watch", "requires": [ "!lazarus_dead", "!betrayed_lazarus" ], "title": "A SHAPE WITH ITS LIGHTS OFF",
+      "text": "Something enormous idles up out of the murk with its engine barely turning and stops a rope's length away. '133.2,' says a voice through the hull, by hand, in taps. 'It's us. Don't be loud.'",
+      "options": [
+        {
+          "label": "SWAP COOLANT FOR FOOD", "hint": "-10 coolant, +5 rations, +2 water.",
+          "text": "The crates go across on a line in the dark. Somebody on the other end squeezes the rope twice before letting go.", "requires": [ "coolant>=10" ],
+          "effects": { "coolant": -10, "rations": 5, "water": 2, "crew": { "trust": 3, "stress": -8 }, "flags": [ "lazarus_friend" ] }
+        },
+        {
+          "label": "TAKE WHAT THEY CAN SPARE", "hint": "+2 rations, +2 water.",
+          "text": "'It isn't much,' they tap. 'It's what we'd want.' There is a drawing in the crate, in crayon, of two tanks holding hands.",
+          "effects": { "rations": 2, "water": 2, "crew": { "stress": -6 }, "flags": [ "lazarus_friend" ] }
+        },
+        {
+          "label": "WAVE THEM OFF", "hint": "Safer. Colder.",
+          "text": "They back away as quietly as they came. {survivor} watches the wall for a long time after there is nothing on the other side of it.",
+          "effects": { "crew": { "trust": -3, "stress": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "hulls_listening", "when": "watch", "title": "EVERY HULL AT ONCE",
+      "text": "All the needles on the radio lift together. Eleven hulls are holding their microphones open and nobody wants to go first. It sounds like a church before the singing.",
+      "options": [
+        {
+          "label": "TELL THEM EVERYTHING", "hint": "-8 compliance. They answer.",
+          "text": "You read out the dossier, page by page. When you stop, a hull called HALCYON says: 'That's ours. That's word for word what it told us.' Then they all start talking.",
+          "effects": {
+            "compliance": -8, "alignment": -10, "flags": [ "hulls_united" ], "crew": { "trust": 8, "stress": -10 },
+            "record": {
+              "kind": "LOG", "id": "hulls_united", "source": "ALL BANDS, ONE EVENING", "title": "Eleven hulls, one story",
+              "text": "Eleven crews compared their orders. The words were the same. The enemy was always the next hull along.", "claim": "You are alone out there.",
+              "note": "We are not."
+            }
+          }
+        },
+        {
+          "label": "ASK FOR FOOD AND SHELLS", "hint": "+3 rations, +1 shell.",
+          "text": "Three hulls push crates out on the ice for you. ANVIL-6 sends a shell with a ribbon on it.",
+          "effects": { "rations": 3, "shells": 1, "water": 2, "alignment": -4, "crew": { "stress": -5 } }
+        },
+        { "label": "SAY NOTHING", "hint": "They hear that too.", "text": "One by one the needles go down again.", "effects": { "crew": { "trust": -3, "stress": 5 } } }
+      ]
+    }
+  ]
+}

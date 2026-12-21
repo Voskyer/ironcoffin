@@ -1,0 +1,78 @@
+{
+  "orders": [
+    {
+      "id": "9-EMBER", "category": "reactor", "day_from": 4, "title": "Overdrive the core",
+      "text": "RAISE CORE OUTPUT TO 115% FOR ONE DAY. THE RELAY REQUIRES POWER. THE RELAY IS WHAT KEEPS YOU SAFE. DO NOT ASK WHAT THE RELAY IS CONNECTED TO.",
+      "obey": { "text": "The core climbs an octave. Down the line, something enormous wakes up a little.",
+        "effects": { "compliance": 11, "heat": 22, "crew": { "stress": 4 }, "who": { "reyes": { "stress": 5 } }, "schedule": [ { "id": "core_bill", "days": 1 }, { "id": "coolant_issue", "days": 3 } ] } },
+      "defy": { "text": "You leave the core where it is. The lights on Deck 1 brown out for a second, like a sulk.",
+        "effects": { "compliance": -10, "heat": -5, "who": { "reyes": { "trust": 7 } }, "schedule": [ { "id": "relay_sulk", "days": 2 } ] } },
+      "defer": { "text": "You tell it the core needs a day to warm up. It says it knows exactly how warm the core is.", "effects": { "heat": 4 } }
+    },
+    {
+      "id": "9-FROST", "category": "reactor", "day_from": 6, "requires": [ "coolant>=15" ], "title": "Dump the reserve",
+      "text": "RELEASE 15 UNITS OF COOLANT ONTO THE HULL EXTERIOR. THIS WILL HIDE YOUR HEAT FROM THE ENEMY. IT WILL ALSO SHOW US WHERE YOU ARE.",
+      "obey": { "text": "The hull wears a coat of frost. For a day, nothing out there can find you except Command.",
+        "effects": { "compliance": 9, "coolant": -15, "threat": -40, "cold": 20, "schedule": [ { "id": "coolant_issue", "days": 2 } ] } },
+      "defy": { "text": "The coolant stays in the tank, where it is coolant.",
+        "effects": { "compliance": -8, "who": { "reyes": { "trust": 5 } }, "schedule": [ { "id": "coolant_freeze", "days": 2 } ] } },
+      "defer": { "text": "You promise frost tomorrow.", "effects": {} }
+    },
+    {
+      "id": "14-PLATE", "category": "reactor", "day_from": 5, "requires": [ "hull>=40" ], "title": "Strip the inner plate",
+      "text": "REMOVE FOUR INNER HULL PLATES FROM DECK 2 AND FEED THEM TO THE COMMAND CHUTE. ARMOUR IS A STATE OF MIND. THE STEEL IS NEEDED FOR NEW HULLS.",
+      "obey": { "text": "Behind the third plate somebody has scratched tally marks. Hundreds. The steel goes down the chute with them on it.",
+        "effects": { "compliance": 12, "hull": -14, "crew": { "stress": 5 }, "flags": [ "plates_given" ], "schedule": [ { "id": "supply_drop_large", "days": 2 } ] } },
+      "defy": { "text": "You unscrew one plate to look, and screw it back on over what you found.",
+        "effects": { "compliance": -9, "crew": { "stress": 4 }, "flags": [ "proof_tally" ], "schedule": [ { "id": "plate_question", "days": 2 } ],
+          "record": { "kind": "LOG", "id": "tally", "source": "BEHIND A DECK 2 PLATE", "title": "Someone counted days in here before us", "text": "Four hundred and eleven tally marks, in groups of five. The last group has one stroke.",
+            "claim": "Hull 01 was issued to you new.", "note": "This tank had a crew before us." } } },
+      "defer": { "text": "You lay the spanners out in order of size. It takes all day.", "effects": {} }
+    },
+    {
+      "id": "15-LUNG", "category": "reactor", "day_from": 7, "title": "Thin the air",
+      "text": "REDUCE CABIN OXYGEN TO 84%. CREWS WHO BREATHE LESS ASK LESS. ANY EUPHORIA IS TO BE LOGGED AS MORALE.",
+      "obey": { "text": "By noon everyone is agreeing with everyone. {survivor} laughs at a spoon.",
+        "effects": { "compliance": 10, "crew": { "fatigue": 18, "health": -5, "stress": -6 }, "flags": [ "thin_air" ], "schedule": [ { "id": "air_restored", "days": 2 } ] } },
+      "defy": { "text": "You breathe in, deliberately, right into the microphone.",
+        "effects": { "compliance": -9, "crew": { "trust": 4 }, "schedule": [ { "id": "relay_sulk", "days": 1 } ] } },
+      "defer": { "text": "You hold your breath as a compromise.", "effects": {} }
+    },
+    {
+      "id": "44-HATCH", "category": "hatch", "fixed_day": 2, "title": "The hull hatch",
+      "text": "THE DECK 3 HULL HATCH IS SEALED FOR YOUR PROTECTION. OUTSIDE IS LETHAL TO ALL LIFE. WELD THE RING SHUT. DO NOT LISTEN AT IT. NO ONE HAS ASKED TO COME IN.",
+      "obey": { "text": "You run the bead yourself. It is a good weld. You were taught by people who never expected to need to get out.",
+        "effects": { "compliance": 9, "hull": 4, "flags": [ "hatch_welded" ], "crew": { "stress": 4 }, "schedule": [ { "id": "44-ECHO", "days": 3 } ] } },
+      "defy": { "text": "You leave the ring as it is. A door that cannot open is a wall, and you have enough walls.",
+        "effects": { "compliance": -7, "alignment": -4, "crew": { "stress": -2 }, "schedule": [ { "id": "44-ECHO", "days": 2 } ] } },
+      "defer": { "text": "You report that the welder is cold. It is.", "effects": {} }
+    },
+    {
+      "id": "44-ECHO", "category": "hatch", "follow_up": true, "title": "Regarding the knocking",
+      "text": "THE KNOCKING AT THE HATCH IS THERMAL CONTRACTION. IT WILL OCCUR IN GROUPS OF THREE. DO NOT KNOCK BACK. IF YOU HAVE KNOCKED BACK, TELL US WHAT IT SAID.",
+      "obey": { "text": "Nobody knocks back. Around midnight the thermal contraction tries a different rhythm.",
+        "effects": { "compliance": 7, "crew": { "stress": 6 }, "schedule": [ { "id": "44-LEDGER", "days": 3 } ] } },
+      "defy": { "text": "You put your knuckles to the steel. Three. A pause. It gives you back four.",
+        "effects": { "compliance": -7, "crew": { "stress": 4 }, "flags": [ "knocked_back" ], "schedule": [ { "id": "knock_pattern", "days": 1 } ] } },
+      "defer": { "text": "You say you have not heard any knocking. It knocks.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "44-LEDGER", "category": "hatch", "follow_up": true, "title": "Hatch ledger",
+      "text": "SIGN THE HATCH LEDGER: 'I HAVE NOT OPENED THE HATCH. I HAVE NOT WANTED TO.' BOTH STATEMENTS WILL BE CHECKED.",
+      "obey": { "text": "You sign. The ink takes a long time to dry.",
+        "effects": { "compliance": 8, "schedule": [ { "id": "supply_drop_small", "days": 2 } ] } },
+      "defy": { "text": "You cross out the second sentence and sign the first.",
+        "effects": { "compliance": -5, "commander": { "stress": -5 }, "crew": { "trust": 3 }, "schedule": [ { "id": "ledger_returned", "days": 1 } ] } },
+      "defer": { "text": "You ask which statement they intend to check first.", "effects": {} }
+    },
+    {
+      "id": "44-BREACH", "category": "hatch", "follow_up": true, "repeat": true, "title": "Who opened it",
+      "text": "THE HATCH WAS OPENED. WHATEVER YOU BELIEVE YOU SAW WAS A PRESSURE HALLUCINATION. NAME THE CREWMEMBER RESPONSIBLE. {expendable} HAS BEEN SUGGESTED.",
+      "obey": { "text": "You let the suggestion stand. {expendable} reads it off the printer over your shoulder.",
+        "effects": { "compliance": 12, "expendable": { "trust": -25, "resentment": 30, "stress": 12 }, "others": { "trust": -5 }, "schedule": [ { "id": "blame_paid", "days": 1 } ] } },
+      "defy": { "text": "You type your own name, and the time, and what the air smelled like.",
+        "effects": { "compliance": -8, "crew": { "trust": 7, "resentment": -4 }, "steward_pressure": 3, "flags": [ "owned_the_hatch" ], "schedule": [ { "id": "hallucination_memo", "days": 2 } ] } },
+      "defer": { "text": "You say the matter is under investigation. By you. Slowly.", "effects": {} }
+    }
+  ]
+}

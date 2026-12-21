@@ -31,7 +31,7 @@ public static class TankLayout
         "#..............#",
         "#SS...WWW......#",
         "#SS...WWW......#",
-        "#SS............#",
+        "#S.............#",
         "#..............#",
         "#..............#",
         "#..........LL..#",
@@ -61,9 +61,9 @@ public static class TankLayout
         "#XX...GG.QQ....#",
         "#..............#",
         "#............VV#",
-        "#....KKK.....VV#",
-        "#....KKK.....VV#",
-        "#....KKK.......#",
+        "#.....K......VV#",
+        "#....KKK......V#",
+        "#.....K........#",
         "#..............#",
         "#..............#",
         "#..........LL..#",
@@ -71,9 +71,13 @@ public static class TankLayout
         "################",
     };
 
-    /// <summary>Wall-built fixtures per deck: back wall by x (16), left wall by y (12). See TankArt.WallTile for the letters.</summary>
-    public static readonly string[] BackWall = { "RLPCFCHGPCHCFTTR", "RLAHLVHLATKKGKPR", "RVVPAFCPCFCPVVPR" };
-    public static readonly string[] LeftWall = { "RHLFSGSCLHAR", "RLFHWWAMMCLR", "RVHFCVHFGVHR" };
+    /// <summary>Wall-built fixtures per deck: back wall by x (16), left wall by y (12). See TankArt.WallTile for the letters.
+    /// No letter may sit next to itself (station layout rule, CLAUDE.md).</summary>
+    public static readonly string[] BackWall = { "RLPCFCHGPCHCFTGR", "RLAHLVHLATKFGKPR", "RVHPAFCPCFCPVGPR" };
+    public static readonly string[] LeftWall = { "RHLFSGSCLHAR", "RLFHWPAMGCLR", "RVHFCVHFGVHR" };
+
+    static List<Station> _named;
+    public static string NameOf(string id) => (_named ??= BuildStations()).FirstOrDefault(s => s.Id == id)?.Name ?? id;
 
     public static List<DeckGrid> BuildDecks() => new()
     {
@@ -87,8 +91,8 @@ public static class TankLayout
             Color = new(0.38f, 0.40f, 0.30f), Height = 14f, Effect = "Plans engagements: better firing odds" },
         new() { Id = "radar", Name = "RADAR / SONAR", Deck = 0, Prop = 'R', Access = new[] { new Vector2I(4, 2) },
             Color = new(0.25f, 0.45f, 0.32f), Height = 26f, Effect = "Unmanned = blind (no blips, only hull thuds)" },
-        new() { Id = "scope", Name = "GUNNER'S SCOPE", Deck = 0, Prop = 'S', Access = new[] { new Vector2I(3, 5) },
-            Color = new(0.45f, 0.36f, 0.28f), Height = 24f, Effect = "Unmanned = cannot fire" },
+        new() { Id = "scope", Name = "PERISCOPE / SCOPE", Deck = 0, Prop = 'S', Access = new[] { new Vector2I(3, 5) },
+            Color = new(0.45f, 0.36f, 0.28f), Height = 24f, Effect = "The only eye outside [V]. Unmanned = cannot fire" },
         new() { Id = "terminal", Name = "A.E.G.I.S. TERMINAL", Deck = 0, Prop = 'M', Access = new[] { new Vector2I(10, 2) },
             Color = new(0.20f, 0.36f, 0.24f), Height = 30f, Effect = "Command terminal: orders & dilemmas" },
         new() { Id = "radio", Name = "RADIO / COMMS", Deck = 0, Prop = 'C', Access = new[] { new Vector2I(13, 2), new Vector2I(14, 2) },
@@ -111,7 +115,7 @@ public static class TankLayout
             Color = new(0.46f, 0.38f, 0.28f), Height = 13f, Effect = "Eat and talk: lowers stress" },
         // Deck 3 - Engineering & Containment
         new() { Id = "hullhatch", Name = "HULL HATCH", Deck = 2, Prop = 'X', Access = new[] { new Vector2I(2, 2) },
-            Color = new(0.42f, 0.40f, 0.36f), Height = 12f, Effect = "Patch the hull from inside" },
+            Color = new(0.42f, 0.40f, 0.36f), Height = 12f, Effect = "FORBIDDEN to open. Click it with nobody selected. Manned = patch the hull" },
         new() { Id = "reactor", Name = "CONTAINMENT CORE", Deck = 2, Prop = 'K',
             Access = new[] { new Vector2I(8, 5), new Vector2I(6, 7) },
             Color = new(0.30f, 0.55f, 0.30f), Height = 40f, Effect = "Unmanned = heat/instability climbs" },

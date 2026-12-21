@@ -24,6 +24,7 @@ public partial class EventModal : CanvasLayer
         var card = UiKit.Panel(UiKit.Alarm, 18);
         card.SetAnchorsPreset(Control.LayoutPreset.Center);
         card.OffsetLeft = -330; card.OffsetRight = 330; card.OffsetTop = -210; card.OffsetBottom = 210;
+        card.GrowVertical = Control.GrowDirection.Both; card.GrowHorizontal = Control.GrowDirection.Both;
         _root.AddChild(card);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 10);
@@ -45,9 +46,9 @@ public partial class EventModal : CanvasLayer
         _root.Visible = ev != null;
         if (ev == null || ev == _shown) return;
         _shown = ev;
-        Tank.Sfx?.Play(ev.Kind == "impact" ? "thud" : "klaxon", -6f);
-        _watch.Text = $"{Tank.Sim.DayLabel}  //  {Tank.Cycle.WatchLabel}  //  RESOLUTION PAUSED";
-        _title.Text = ev.Title;
+        Tank.Sfx?.Play(ev.Kind == "impact" ? "thud" : ev.Kind.EndsWith("_after") ? "click" : ev.Kind is "hatch" or "story" or "broadcast" ? "groan" : "klaxon", -6f);
+        _watch.Text = $"{Tank.Sim.DayLabel}  //  {Tank.Cycle.WatchLabel}  //  THE DAY WAITS FOR YOU";
+        _title.Text = ev.Title.ToUpper();
         _body.Text = ev.Body;
         foreach (var child in _options.GetChildren()) child.QueueFree();
         for (int i = 0; i < ev.Options.Count; i++)
@@ -58,6 +59,7 @@ public partial class EventModal : CanvasLayer
             b.Alignment = HorizontalAlignment.Left;
             b.Disabled = !o.Enabled;
             b.CustomMinimumSize = new Vector2(620, 38);
+            b.AutowrapMode = TextServer.AutowrapMode.WordSmart;
             b.Pressed += () => Tank.Cycle.Choose(idx);
             _options.AddChild(b);
         }
@@ -67,6 +69,7 @@ public partial class EventModal : CanvasLayer
     {
         if (!_root.Visible || e is not InputEventKey { Pressed: true, Echo: false } k) return;
         int n = (int)(k.PhysicalKeycode - Key.Key1);
+        if (k.PhysicalKeycode is Key.Enter or Key.KpEnter && _shown?.Options.Count == 1) n = 0;
         if (n >= 0 && n < 9 && _shown != null && n < _shown.Options.Count)
         {
             Tank.Cycle.Choose(n);

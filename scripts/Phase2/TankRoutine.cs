@@ -54,10 +54,12 @@ public partial class TankScene
         Hint = "PLANNING: set crew care [C], then click a crewmate and a station. END DAY when ready.";
         SetDeck(CurrentDeck);
         CareOpen = true;
+        if (Sim.Story.Locked.FirstOrDefault() is { } sealed_) Sim.Say($"{TankLayout.NameOf(sealed_)} is SEALED by a Steward today.");
         foreach (var c in LivingCrew)
         {
             c.FinishPath();
             c.Activity = Activity.Idle;
+            if (c.AssignedStation is { } old && Sim.Story.Locked.Contains(old)) { c.AssignedStation = null; c.Post = null; }
             // yesterday's job carries over until you change it
             if (c.AssignedStation != null) Assign(c, StationById(c.AssignedStation));
         }

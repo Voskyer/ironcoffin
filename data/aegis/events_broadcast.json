@@ -1,0 +1,165 @@
+{
+  "_readme": "Crew left outside breaking in on the crew band during a watch. {personal} is that crewmate's own line (data/crew/<id>.json, \"abandoned\") for the stage they have reached: days 1-3 pleading, 4-6 rage, 7+ paranoia.",
+  "events": [
+    {
+      "id": "bc_plead_answer", "when": "broadcast", "day_from": 1, "day_to": 3, "title": "ABANDONED CREW BROADCAST",
+      "text": "The crew band crackles open on its own.\n\n\"{personal}\"\n\nIt is {abandoned}. Everyone at their posts has stopped moving.",
+      "options": [
+        {
+          "label": "ANSWER: 'WE HEAR YOU'", "hint": "+noise, -4 compliance. It helps them. It helps you.",
+          "text": "'Oh,' says {abandoned_last}. 'Oh, thank God. All right. I can wait. I'm good at waiting. Tell me when.'",
+          "effects": { "noise": 8, "compliance": -4, "alignment": -3, "crew": { "trust": 3, "stress": -4 }, "flags": [ "answered_abandoned" ] }
+        },
+        {
+          "label": "TELL THEM TO GET TO THE HATCH", "hint": "You would have to open it. A.E.G.I.S. hears this.",
+          "text": "'The hatch. Right. I can see it from here. I'll knock. Three, so you know it's me.'",
+          "effects": { "noise": 8, "compliance": -6, "alignment": -4, "crew": { "stress": 2 }, "flags": [ "called_to_hatch", "answered_abandoned" ] }
+        },
+        {
+          "label": "KILL THE CREW BAND", "hint": "+3 compliance. Nobody looks at you.",
+          "text": "You pull the fuse yourself. The last thing through the speaker is your own name with a question mark on it.",
+          "effects": { "compliance": 3, "alignment": 3, "crew": { "trust": -5, "stress": 5 }, "commander": { "stress": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "bc_plead_count", "when": "broadcast", "day_from": 1, "day_to": 3, "title": "ABANDONED CREW BROADCAST",
+      "text": "A suit radio, very close, breathing hard.\n\n\"{personal}\"\n\nThen, quieter: \"I can hear the galley fan. Is {survivor} there? Put {survivor} on.\"",
+      "options": [
+        {
+          "label": "PUT {survivor} ON", "hint": "They talk for a minute. It costs noise.",
+          "text": "{survivor} takes the handset in both hands. 'I've got your mug,' is all they manage. 'I've kept your mug.'",
+          "effects": { "noise": 8, "compliance": -4, "crew": { "stress": -3 }, "random": { "trust": 4, "stress": 8 }, "flags": [ "answered_abandoned" ] }
+        },
+        {
+          "label": "ANSWER IT YOURSELF", "hint": "It is your job.",
+          "text": "'It's Hale.' A long silence. 'Yes,' says {abandoned_last}. 'I thought it would be.'",
+          "effects": { "noise": 6, "compliance": -3, "commander": { "stress": 8 }, "crew": { "trust": 2 }, "flags": [ "answered_abandoned" ] }
+        },
+        {
+          "label": "STAY OFF THE AIR", "hint": "Nothing sent, nothing heard.", "text": "The breathing goes on for an hour. Then it says 'all right' and stops.",
+          "effects": { "crew": { "trust": -3, "stress": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "bc_rage_names", "when": "broadcast", "day_from": 4, "day_to": 6, "title": "ABANDONED CREW BROADCAST",
+      "text": "The crew band opens with a bang, like a fist on a microphone.\n\n\"{personal}\"\n\n{abandoned} goes through you all by name. {abandoned_last} knows who took the last seat down.",
+      "options": [
+        {
+          "label": "LET THEM SAY IT", "hint": "Everyone hears all of it.",
+          "text": "It takes a quarter of an hour. Most of it is true. At the end {abandoned_last} says: 'I'm still here tomorrow. Are you?'",
+          "effects": { "crew": { "stress": 7 }, "commander": { "stress": 8 }, "flags": [ "answered_abandoned" ] }
+        },
+        {
+          "label": "SAY YOU ARE SORRY", "hint": "-4 compliance. It will not be accepted.",
+          "text": "'Sorry,' says {abandoned_last}. 'Sorry is what you say when you tread on someone's foot.' But the shouting stops.",
+          "effects": { "noise": 6, "compliance": -4, "alignment": -3, "crew": { "trust": 4, "stress": -2 }, "flags": [ "answered_abandoned" ] }
+        },
+        {
+          "label": "CUT THEM OFF", "hint": "+3 compliance.",
+          "text": "The fuse again. {survivor} holds out a hand for it, and puts it in a pocket, and does not give it back.",
+          "effects": { "compliance": 3, "alignment": 3, "crew": { "trust": -6, "stress": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "bc_rage_hull", "when": "broadcast", "day_from": 4, "day_to": 6, "title": "ABANDONED CREW BROADCAST",
+      "text": "Something metal is being dragged along the outside of the hull, slowly, the whole length of Deck 2.\n\n\"{personal}\"\n\n\"That's a wrench,\" {abandoned} adds. \"I found a wrench. I'm going to find your antenna next.\"",
+      "options": [
+        {
+          "label": "TALK THEM DOWN", "hint": "A long, loud conversation.",
+          "text": "You talk for an hour about nothing: the mess, the coffee, the card game. The dragging stops somewhere near the galley. 'I can smell it,' says {abandoned_last}. 'The coffee. Through the vent.'",
+          "effects": { "noise": 12, "compliance": -4, "crew": { "stress": -2 }, "flags": [ "answered_abandoned" ] }
+        },
+        {
+          "label": "GO SILENT", "hint": "Lights out. Let them tire.",
+          "text": "In the dark the dragging gets slower, and stops, and something sits down heavily against the hull right behind your head.",
+          "effects": { "silent": true, "crew": { "stress": 6 } }
+        },
+        {
+          "label": "WARN THEM ABOUT THE NOISE", "hint": "True. They are calling it down on themselves.",
+          "text": "'Then it can have us both,' says {abandoned_last}. But the dragging stops.", "effects": { "noise": 5, "threat": 6, "crew": { "stress": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "bc_paranoia_bearing", "when": "broadcast", "day_from": 7, "title": "ABANDONED CREW BROADCAST",
+      "text": "The voice on the crew band is calm now. That is new.\n\n\"{personal}\"\n\n\"Listen. Your radar is lying to you. There is something right on top of you and your screen will not show it. I am looking straight at it.\"",
+      "options": [
+        {
+          "label": "ASK FOR THE BEARING", "hint": "Marks it on the radar. Check it with the periscope before you believe it.",
+          "text": "{abandoned_last} gives you a bearing to the degree, at once, without having to look. Okafor's screen paints something there a moment later, as if it had been asked.",
+          "effects": { "ghost": true, "crew": { "stress": 6 }, "flags": [ "took_a_bearing" ] }
+        },
+        {
+          "label": "GO SILENT ON THEIR WORD", "hint": "Lights out, on the say-so of a voice.",
+          "text": "You sit in the dark for six hours. Nothing comes. When the lights go back on there is one new word scratched on the outside of the scope glass: GOOD.",
+          "effects": { "silent": true, "crew": { "trust": -3, "stress": 8 } }
+        },
+        {
+          "label": "'WHAT DID WE CALL THE SHIP'S CAT?'", "hint": "A question only the real one could answer.",
+          "text": "A pause. 'There was no cat,' says the voice. That is correct. It laughs, and the laugh is not {abandoned_last}'s, and then it is.",
+          "effects": {
+            "crew": { "stress": 7 }, "flags": [ "proof_voice_test" ],
+            "record": {
+              "kind": "LOG", "id": "voice_test", "source": "CREW BAND, AFTER DAY SEVEN", "title": "It passed the test and failed the laugh",
+              "text": "Asked a trick question, the voice of {abandoned} answered correctly. Then it laughed in somebody else's voice, and corrected itself.",
+              "claim": "There is nobody outside.",
+              "note": "Either {abandoned_last} is not alone in there, or that is not {abandoned_last} at all."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bc_paranoia_inside", "when": "broadcast", "day_from": 7, "title": "ABANDONED CREW BROADCAST",
+      "text": "\"{personal}\"\n\nThe voice drops to a whisper. \"Don't react. It's in there with you. Count the people at the table. Now count the shadows. {survivor} hasn't blinked since the hatch closed. I've been watching through the vent.\"",
+      "options": [
+        {
+          "label": "COUNT THE SHADOWS", "hint": "You know it is nonsense. You count.",
+          "text": "The number is right. You count again. {survivor} looks up and asks what you are doing, and blinks, twice, a little too carefully.",
+          "effects": { "crew": { "stress": 5 }, "random": { "trust": -4, "stress": 8 }, "friction_top": 8 }
+        },
+        {
+          "label": "READ IT OUT TO EVERYONE", "hint": "Take its power away.",
+          "text": "You repeat every word to the table. {survivor} blinks theatrically for a full minute. It is the first time anyone has laughed at the crew band.",
+          "effects": { "crew": { "trust": 4, "stress": -6 }, "friction_top": -6 }
+        },
+        {
+          "label": "ASK WHAT IT WANTS", "hint": "It has been waiting for that.",
+          "text": "'Open up,' it says. 'That's all. I'll tell you which one it is when I'm inside.'",
+          "effects": { "crew": { "stress": 6 }, "flags": [ "voice_wants_in" ] }
+        }
+      ]
+    },
+    {
+      "id": "bc_paranoia_orders", "when": "broadcast", "day_from": 7, "title": "ABANDONED CREW BROADCAST",
+      "text": "It is {abandoned}'s voice, and it is reading.\n\n\"{personal}\"\n\n\"...ORDER 44, DO NOT LISTEN AT IT. ORDER 63, EXTERNAL DUTIES. I've got them all out here. They're printed on the hull. They were printed before we ever launched.\"",
+      "options": [
+        {
+          "label": "WRITE DOWN THE NUMBERS", "hint": "Compare them with what you have been sent.",
+          "text": "Eleven of the numbers match orders in your log. Four are orders you have not been sent yet. One is dated tomorrow.",
+          "effects": {
+            "crew": { "stress": 5 }, "flags": [ "proof_orders_on_hull" ],
+            "record": {
+              "kind": "LOG", "id": "orders_on_hull", "source": "CREW BAND, {abandoned}", "title": "The orders are written on the outside",
+              "text": "{abandoned} read order numbers off the hull plating, including orders we had not yet received.",
+              "claim": "Orders are issued in response to the tactical situation.", "note": "They were issued before there was a situation. 104.7 reads the same list."
+            }
+          }
+        },
+        {
+          "label": "ASK THEM TO READ THE LAST ONE", "hint": "You want to know how it ends.",
+          "text": "'It just says HUSH,' says {abandoned_last}. 'And then there's a blank bit. I think the blank bit is for you.'",
+          "effects": { "crew": { "stress": 6 }, "commander": { "stress": 6 } }
+        },
+        {
+          "label": "SWITCH IT OFF", "hint": "+2 compliance.",
+          "text": "You switch it off. Up on Deck 1 the terminal prints THANK YOU without being asked anything.",
+          "effects": { "compliance": 2, "alignment": 2, "crew": { "stress": 3 } }
+        }
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@ public static class Items
         ["rifle"] = new("rifle", "Rifle", ItemSize.Medium, Gun),
         ["coolant"] = new("coolant", "Coolant Canister", ItemSize.Medium, Tech),
         ["pucks"] = new("pucks", "Replicator Puck Bundle", ItemSize.Medium, Food),
-        ["battery"] = new("battery", "Steward Battery", ItemSize.Medium, new Color(0.85f, 0.75f, 0.25f)),
+        ["battery"] = new("battery", "S-Cell Battery", ItemSize.Medium, new Color(0.85f, 0.75f, 0.25f)),
         // Large (3 slots)
         ["puckcrate"] = new("puckcrate", "Bulk Puck Crate", ItemSize.Large, Food),
         ["shells"] = new("shells", "Heavy Cannon Shell Box", ItemSize.Large, Gun),

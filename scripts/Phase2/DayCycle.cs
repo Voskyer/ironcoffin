@@ -24,12 +24,16 @@ public sealed partial class DayCycle
     readonly TankSim _sim;
     readonly AegisTerminal _aegis;
     float _timer;
-    int _broadcastWatch = -1;
+    int _broadcastWatch = -1, _storyWatch = -1;
+    GameEvent _story;
     bool _watchOpen;
+    DayPhase _back = DayPhase.Resolving; // where the day carries on once the open card is answered
+    /// <summary>Chance per day of an unscheduled story card during the watches.</summary>
+    public float StoryChance = 0.45f;
 
     public DayCycle(TankSim sim, AegisTerminal aegis) { _sim = sim; _aegis = aegis; Briefing = new Briefing(sim, aegis); }
 
-    public string WatchLabel => Phase == DayPhase.Event
+    public string WatchLabel => Phase == DayPhase.Event && _back == DayPhase.Planning ? "BEFORE THE SHIFT" : Phase == DayPhase.Event
         ? TankSim.WatchNames[Math.Max(0, _sim.Watch - 1)] // the watch that raised the event
         : _sim.Watch < _sim.WatchesPerDay ? TankSim.WatchNames[_sim.Watch] : "LIGHTS OUT";
     public float Progress => _sim.Watch / (float)_sim.WatchesPerDay;
@@ -71,6 +75,8 @@ public sealed partial class DayCycle
         _timer = 0f;
         _watchOpen = false;
         _broadcastWatch = _sim.Roll() < BroadcastChance ? (int)(_sim.Roll() * _sim.WatchesPerDay) : -1;
+        _story = _aegis.WatchStory(StoryChance);
+        _storyWatch = _story == null ? -1 : (int)(_sim.Roll() * _sim.WatchesPerDay) % _sim.WatchesPerDay;
         _sim.Say($"--- {_sim.DayLabel}: SHIFT ORDERS LOCKED. Food {_sim.FoodIssue:0.#}, water {_sim.WaterIssue:0.#}." +
                  $"{(_sim.SilentRunning ? " Silent running." : "")} ---");
         ResolutionStarted?.Invoke();
@@ -80,7 +86,7 @@ public sealed partial class DayCycle
     public void Tick(double dt)
     {
         if (Phase != DayPhase.Resolving) return;
-        if (_sim.Events.Count > 0) { Current = _sim.Events.Dequeue(); Phase = DayPhase.Event; return; }
+        if (_sim.Events.Count > 0) { Current = _sim.Events.Dequeue(); _back = DayPhase.Resolving; Phase = DayPhase.Event; return; }
         _timer -= (float)dt;
         if (_timer > 0f) return;
 
@@ -104,21 +110,34 @@ public sealed partial class DayCycle
         int w = _sim.Watch;
         _sim.ResolveWatch();
         if (w == _broadcastWatch && _aegis.MaybeBroadcast(1f) is { } b) _sim.Events.Enqueue(b);
+        if (w == _storyWatch) _sim.Events.Enqueue(_story);
         CheckLoss();
     }
 
-    /// <summary>Pick an option on the open event modal; resolution continues afterwards.</summary>
+    /// <summary>Open a decision card during planning (hatch, Steward bay, sealed bulkhead). Planning resumes once it is answered.</summary>
+    public bool Interrupt(GameEvent card)
+    {
+        if (Phase != DayPhase.Planning || card == null) return false;
+        Current = card;
+        _back = DayPhase.Planning;
+        Phase = DayPhase.Event;
+        return true;
+    }
+
+    /// <summary>Pick an option on the open event modal; the day carries on afterwards.</summary>
     public void Choose(int index)
     {
-        if (Phase != DayPhase.Event || Current == null) return;
-        var opt = Current.Options[index];
+        if (Phase != DayPhase.Event || Current == null || index < 0 || index >= Current.Options.Count) return;
+        var card = Current;
+        var opt = card.Options[index];
         if (!opt.Enabled) return;
         LastOutcome = opt.Apply();
-        _sim.Say($"{Current.Title} -> {opt.Label}: {LastOutcome}");
-        Current = null;
-        Phase = DayPhase.Resolving;
+        if (LastOutcome != "") _sim.Say($"{card.Title} -> {opt.Label}: {LastOutcome}");
+        if (CheckLoss()) return;
+        Current = card.ShowOutcome && LastOutcome != "" ? GameEvent.Outcome(card, LastOutcome) : card.Then;
+        if (Current != null) return;
+        Phase = _back;
         _timer = WatchDelay * 0.5f;
-        CheckLoss();
     }
 
     bool CheckLoss()
@@ -128,6 +147,8 @@ public sealed partial class DayCycle
             : null;
         if (why == null) return false;
         Phase = DayPhase.GameOver;
+        Current = null;
+        if (_aegis.Epilogue() is { Length: > 0 } end) why += "\n\n" + end;
         Lost?.Invoke(why);
         return true;
     }

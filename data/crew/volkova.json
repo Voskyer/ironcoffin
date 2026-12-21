@@ -1,0 +1,198 @@
+{
+  "id": "volkova",
+  "manner": "Lists, inventories and suspicion. Certain Command abandoned them, hoards against the day she is proved right, and counts everything.",
+  "lines": {
+    "hunger": [
+      "I know exactly how much food is in that locker. And I know how much I got.",
+      "Item: one plate, mine. Contents: less than yesterday. I notice. I always notice.",
+      "There were forty-one crackers at lights out and thirty-eight at reveille. I had none of them."
+    ],
+    "thirst": [
+      "Somebody's cup is fuller than mine. I can see it from here.",
+      "Water: six units on the sheet. Five and a half in the tank. I measured with a string. Where's the half?"
+    ],
+    "hygiene": [ "They're moving away from me at the table. I notice these things.", "Soap: one bar, a third used. Not by me. I'd know." ],
+    "fatigue": [
+      "I can't watch everything if I can't keep my eyes open.",
+      "I slept two hours. Something moved in the stores while I did. I'm not saying what. I'm saying two hours."
+    ],
+    "health": [
+      "If I drop, you'll divide up my things, won't you? I've seen you looking.",
+      "I've listed what's wrong with me. Four items. I've also listed who'd benefit. Six items."
+    ],
+    "grudge": [
+      "I've written it all down. Who gets what. Every single day.",
+      "One: you decide the plates. Two: I count the plates. Three: we both know what the count says.",
+      "Command left us to rot, and now you're doing their sums for them. I can read a ledger, Commander."
+    ],
+    "favoured": [ "Extra, for me. Why? What do you think I know? ...What do I know?", "I'll take it. I'm putting it on the list as 'unexplained'. That column's getting long." ],
+    "shorted": [ "Short. Again. Item one on today's list, underlined.", "You shorted the quartermaster. The one person who knows precisely what you had to give." ],
+    "impact": [ "It knows where we are. It was TESTING the wall.", "It hit the hull exactly where the food locker is. Exactly. Don't tell me that's nothing." ],
+    "comms": [
+      "They're telling us where they are. Or something is, using their mouths.",
+      "That's {abandoned}'s voice. It knew the locker combination. I changed the combination. It knew the new one.",
+      "Item: one crewmate outside. Item: one hatch. Item: one order saying don't. I know which of those three I trust least."
+    ],
+    "rescued": [
+      "{rescued} is in. Good. Six mouths, and I've counted for five. I'll redo the sheets. I want it noted that I'm glad first and counting second.",
+      "Check {rescued}'s pockets. Not because I don't trust them. Because whatever was out there with them had six days to put something in."
+    ],
+    "came_back": [
+      "I counted every tin through the hull, by sound. You opened fourteen. I'm owed for six days. I've got it itemised.",
+      "You came back for me. That isn't on any of my lists. I had you all down as the kind that don't."
+    ],
+    "exiled": [
+      "So that's what happens to the least popular. Item one for tomorrow's list: don't be the least popular.",
+      "Command said put one out and we put one out. Ten years I've been telling you what they are. Now you've shown me what we are."
+    ],
+    "hatch": [
+      "You opened it. Finally. And? No, don't tell the terminal. Tell ME. What did they lie about?",
+      "'{last_hatch}'. Write it down, sign it, and give me a copy. They'll say it never happened. They always do."
+    ],
+    "scope": [
+      "'{last_scope}'. I knew it. I didn't know it was that, but I knew it was something.",
+      "What you saw through the glass and what the terminal says: write them side by side, Commander. Two columns. That's all proof is."
+    ],
+    "radio": [
+      "'{last_radio}'. One more for the file. They're lying to that lot too. Same lies. I'm cross-referencing.",
+      "Keep listening. Every one of those voices is a witness. Command can't strike them all off."
+    ],
+    "steward": [
+      "The puppets whisper to the terminal after lights out. I've got the times written down.",
+      "One of the puppets was in the stores. It wasn't taking. It was COUNTING. It's checking my count against somebody else's.",
+      "The puppet knew how many tins I've put by. Said the number aloud at breakfast. Nobody knows that number. I barely know it."
+    ],
+    "golems": [
+      "Puppets. I call them what they are. I want to know who's got the other end of the string.",
+      "They don't eat. So they're not on my sheets. Anything aboard that I can't put on a sheet, I don't like."
+    ],
+    "golems_asleep": [
+      "Leave them off. Every hour they're off is an hour Command's got two fewer pairs of hands in here.",
+      "I've put a hair across the bay doors. If it's broken in the morning, we'll know they walk."
+    ],
+    "golems_found": [
+      "I TOLD you. I told you there was mass we couldn't account for. Four hundred kilos on the manifest marked 'ballast'. Ballast with eyes.",
+      "They're not ours. Listen to me. Nothing Command hides from you is for you. Those are the jailers. We've been sleeping over the jailers."
+    ],
+    "reactor": [
+      "That reactor's going to go, and the only hatch is on the same deck.",
+      "Heat's up. Coolant: thirty on the sheet, less in the tank. Somebody's using it and not writing it down."
+    ],
+    "dark": [ "In the dark, you don't know who's at the lockers.", "Lights out, and three things moved on my shelves. I'd chalked round them. I'm not imagining chalk." ],
+    "friction": [ "{rival} has been going through my lists. Things are folded differently.", "I won't share a watch with {rival}. I've got reasons. Nine of them. Numbered." ],
+    "obeyed": [ "You're feeding the thing that left us out here for ten years.", "'{last_order}': obeyed. Item: one more thing it knows we'll do if it asks." ],
+    "defied": [ "It'll make us pay for that. Command always sends a bill.", "You told it no. Good. Now count the stores twice a day, because that's where it'll hit back." ],
+    "track_system": [
+      "You're its favourite now. Ask the last favourite how that went. Oh, you can't. Nobody can.",
+      "Every yes you give it goes in a file. It isn't a file about how loyal you are. It's a file about how far you'll go."
+    ],
+    "track_defiant": [
+      "Ten years I've said they'd abandoned us. Nobody listened. Now you're saying it. I'm not gloating. I'm gloating slightly.",
+      "We're on our own. We always were. The difference is the stores are ours now, and I know to the gram what's in them."
+    ]
+  },
+  "requests": [
+    {
+      "id": "run_replicator", "tag": "SUGGESTION", "repeat": true,
+      "lines": [ "Run the replicator today. An empty shelf makes people creative.", "Somebody on the replicator. Pucks don't turn into food by being looked at. I've tried." ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff KITCHEN / REPLICATOR today", "text": "Agreed: the replicator gets someone today.",
+          "effects": { "promise": "station:replicator", "promise_text": "kitchen / replicator staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "count_galley", "tag": "SUGGESTION", "repeat": true,
+      "lines": [ "Let me do a full count of the galley. I bet I find something.", "Stocktake. Top to bottom, behind the pipes as well. An hour. Things turn up." ],
+      "options": [
+        {
+          "label": "COUNT IT", "hint": "A little food turns up. The others are uneasy.",
+          "text": "She found half a tin behind the pipes. Nobody asked how she knew to look there.",
+          "effects": { "rations": 0.5, "speaker": { "trust": 5 }, "others": { "resentment": 2 } }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "locker_key", "tag": "REQUEST", "requires": [ "day>=2" ],
+      "lines": [
+        "One key to the food locker. Mine. Round my neck. Not because I'll take anything. Because then when something goes missing, there's only one person to blame and I'll make sure it never is."
+      ],
+      "options": [
+        {
+          "label": "THE KEY IS YOURS", "hint": "Stores are safe. The others resent it. Okafor objects.",
+          "text": "She put it on a bootlace round her neck. The thefts stopped. So did the jokes at her end of the table.",
+          "effects": {
+            "rations": 1, "speaker": { "trust": 12, "resentment": -10, "stress": -8 }, "others": { "resentment": 3 }, "friction": { "okafor|volkova": 10 },
+            "flags": [ "volkova_key" ]
+          }
+        },
+        {
+          "label": "TWO KEYS: YOU AND OKAFOR", "hint": "Fair on paper. They hate it.",
+          "text": "Two keys, two signatures for every tin. It takes eleven minutes to get a cracker out now.", "requires": [ "alive:okafor" ],
+          "effects": { "speaker": { "trust": 2, "stress": 4 }, "who": { "okafor": { "trust": 3 } }, "friction": { "okafor|volkova": 15 } }
+        },
+        {
+          "label": "THE LOCKER STAYS OPEN", "hint": "Trust everyone. She can't.", "text": "'Then I'll count it hourly,' she said. She does.",
+          "effects": { "speaker": { "resentment": 6, "fatigue": 8 }, "others": { "trust": 2 } }
+        }
+      ]
+    },
+    {
+      "id": "hide_stores", "tag": "REQUEST", "requires": [ "day>=3", "rations>=3", "water>=3" ],
+      "lines": [
+        "The terminal audits the locker. It doesn't audit behind the Deck 2 pipes. I want to move a little out of its sight. Not for me. For the day it locks the pantry. It will, you know."
+      ],
+      "options": [
+        {
+          "label": "DO IT QUIETLY", "hint": "-1 ration now. It comes back when it is needed.",
+          "text": "A tin and a flask went behind the pipes, wrapped in a pillowcase. She drew you a map and then ate the map.",
+          "effects": {
+            "rations": -1, "water": -1, "compliance": -2, "alignment": -3, "speaker": { "trust": 8 }, "flags": [ "hidden_stores" ],
+            "schedule": [ { "id": "cache_returns", "days": 3 } ]
+          }
+        },
+        {
+          "label": "WE HIDE NOTHING FROM COMMAND", "hint": "+3 compliance", "text": "'We don't,' she said. 'It hides plenty from us.'",
+          "effects": { "compliance": 3, "alignment": 3, "speaker": { "trust": -6, "resentment": 5 } }
+        }
+      ]
+    },
+    {
+      "id": "puppets_out_of_stores", "tag": "REQUEST", "requires": [ "stewards_awake" ],
+      "lines": [
+        "I want the puppets kept out of the galley and the stores. They count what we eat. Somebody is being told that count. Whoever knows what we've got knows how long we can say no."
+      ],
+      "options": [
+        {
+          "label": "GALLEY IS OFF LIMITS TO THEM", "hint": "The Stewards take it as an insult. Volkova breathes.",
+          "text": "CANTOR stopped at the galley door and looked at the line Volkova had chalked there. It did not cross it. It stood at it.",
+          "effects": { "steward_pressure": 3, "speaker": { "trust": 10, "stress": -8 } }
+        },
+        {
+          "label": "THEY GO WHERE THEY'RE NEEDED", "hint": "She starts weighing the tins.", "text": "'Then I'll count them counting,' she said.",
+          "effects": { "speaker": { "trust": -5, "stress": 5 } }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "It's Volkova. I'm at the hatch. I've got my suit, a flask, and eleven crackers. I can make that last four days. Don't make me make it last four days.",
+      "I never took anything that wasn't going spare. You know that. Tell them you know that. Let me in and I'll show you where everything is.",
+      "Item: one quartermaster, outside. Item: one hatch, shut. I've checked the list twice. There's been a mistake."
+    ],
+    "rage": [
+      "Ten years I said Command would abandon us. I had the wrong name on the list. I had the wrong NAME.",
+      "I know what's in every locker in that hull. I know what you've got and how long it lasts, and I know which of you will crack first. I've got it written down.",
+      "You'll run out of water on a Thursday. I'm not going to tell you which one."
+    ],
+    "paranoia": [
+      "There's nothing out here. That's what I've found. I've counted it. No war. No craters. Check for yourself, and check your radar while you're at it, because it's showing you something it was told to.",
+      "Something's been leaving tins on the hull. I've been eating them. I've been feeling much better about everything, and that isn't like me. Don't eat the tins.",
+      "Count the crew. Then count the plates. Then ask {survivor} why the numbers have been different since Tuesday."
+    ]
+  }
+}

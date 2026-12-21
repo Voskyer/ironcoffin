@@ -54,13 +54,9 @@ public static class TankRenderer
             }
             else if (g.IsProp(x, y))
             {
-                string tile = TankArt.PropTile(d, ch, cell, g);
-                bool core = d == 2 && ch == 'K' && g.IsProp(x - 1, y - 1) && g.IsProp(x + 1, y + 1);
-                list.Add((x + y, () =>
-                {
-                    Art.Block(t, cell, tile);
-                    if (core) Art.Block(t, cell, tile, Art.BlockHeight(tile)); // the core stands a block taller than its housing
-                }));
+                string tile = TankArt.PropTile(d, cell);
+                bool dead = ch is 'G' or 'Q' && t.Sim.Story.Stage == StewardStage.Offline; // no power in the bays until the Stewards wake
+                list.Add((x + y, () => Art.Block(t, cell, tile, 0f, dead ? new Color(0.5f, 0.52f, 0.55f) : null)));
             }
         }
 
@@ -74,11 +70,15 @@ public static class TankRenderer
             int users = t.Crew.Count(c => c.IsHuman && !c.IsDead && !c.IsMoving && s.Deck == c.Deck && s.Access.Contains(c.Cell));
             var lamp = staffed > 0 || (s.Living && users > 0) ? Ok : s.Living ? Free : Bad.Lerp(Bad.Darkened(0.5f), pulse);
             string status = s.Living ? (users > 0 ? $"IN USE x{users}" : "FREE") : staffed > 0 ? $"MANNED x{staffed}" : "UNMANNED";
-            tags.Add(TagPlate(top, s.Name, status));
-            list.Add((max.X + max.Y + 0.6f, () => StationTag(t, top, s.Name, status, lamp)));
+            if (s.StewardDock && t.Sim.Story.Stage == StewardStage.Offline) (status, lamp) = (t.Sim.StewardsKnown ? "SWITCHED OFF" : "NO RECORD", Free);
+            if (s.Id == "hullhatch" && staffed == 0) (status, lamp) = ("FORBIDDEN", Bad);
+            if (t.Sim.Story.Locked.Contains(s.Id)) (status, lamp) = ("SEALED BY STEWARD", Bad.Lerp(Bad.Darkened(0.5f), pulse));
+            string name = t.StationName(s);
+            tags.Add(TagPlate(top, name, status));
+            list.Add((max.X + max.Y + 0.6f, () => StationTag(t, top, name, status, lamp)));
         }
 
-        foreach (var c in t.Crew.Where(c => c.Deck == d))
+        foreach (var c in t.Crew.Where(c => c.Deck == d && t.Shown(c)))
         {
             var cm = c;
             list.Add((cm.Pos.X + cm.Pos.Y + 0.05f, () => DrawCrew(t, cm, cm == t.Selected)));
@@ -90,7 +90,7 @@ public static class TankRenderer
         // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable, then their names.
         // A name goes under the feet; if a station tag or another name is already there it moves above the head instead.
         var font = UI.CrtSkin.Mono;
-        foreach (var c in t.Crew.Where(c => c.Deck == d))
+        foreach (var c in t.Crew.Where(c => c.Deck == d && t.Shown(c)))
         {
             IsoDraw.DrawEllipseRing(t, Iso.ToScreen(c.Pos), 11f, 5.5f, new Color(c.Color, 0.6f), 1.5f);
             if (Asleep(t, c)) continue;
@@ -147,12 +147,12 @@ public static class TankRenderer
         float bob = c.IsMoving ? 2.5f * Mathf.Abs(Mathf.Sin(t.Anim * (c.IsSteward ? 7f : 12f))) : 0f;
         if (c.IsDead) Art.Lying(t, c.Pos, sprite, true, 0f, new Color(0.45f, 0.4f, 0.4f));
         else if (asleep) Art.Lying(t, c.Pos + new Vector2(0, -1.5f), sprite, false, Art.BlockHeight("props/bunk_head") + 2f, new Color(0.8f, 0.8f, 0.85f));
-        else Art.Person(t, c.Pos, sprite, c.FaceLeft, selected, bob, c.Dormant ? new Color(0.4f, 0.4f, 0.42f) : null);
-        if (c.IsSteward && !c.Dormant && t.Sim.StewardState != "DOCILE")
+        else Art.Person(t, c.Pos, sprite, c.FaceLeft, selected, bob, c.Dormant || c.Deactivated ? new Color(0.4f, 0.4f, 0.42f) : null);
+        if (c.IsSteward && !c.Inert && !t.Sim.StewardsCalm)
         {
             // the green eye turns amber, then red, as compliance falls
             var eye = Iso.ToScreen(c.Pos).Round() + new Vector2(c.FaceLeft ? -3.5f : 3.5f, -48f - Mathf.Round(bob));
-            var glow = t.Sim.StewardState == "ROGUE" ? new Color(1f, 0.1f, 0.1f) : new Color(1f, 0.6f, 0.1f);
+            var glow = t.Sim.Story.Stage >= StewardStage.Interfering ? new Color(1f, 0.1f, 0.1f) : new Color(1f, 0.6f, 0.1f);
             t.DrawCircle(eye, 5f, new Color(glow, 0.35f));
             t.DrawCircle(eye, 2.5f, glow);
         }

@@ -1,0 +1,293 @@
+{
+  "_readme": "Life in the tank: unscheduled cards that may interrupt a watch (\"ambient\": true). Fields: see data/README.md.",
+  "events": [
+    {
+      "id": "galley_fight", "when": "watch", "ambient": true, "repeat": true, "requires": [ "friction>=60" ], "title": "RAISED VOICES",
+      "text": "{rival_a} and {rival_b} are nose to nose over the galley table. It began with a spoon. It is not about the spoon. Somebody's mug is already on the floor.",
+      "options": [
+        {
+          "label": "SPLIT THE WATCHES", "hint": "They stop sharing a shift. -friction.",
+          "text": "You redraw the roster on the wall in grease pencil until the two names never touch. They both read it and both pretend it suits them.",
+          "effects": { "friction_top": -22, "rivals": { "fatigue": 8 } }
+        },
+        {
+          "label": "MAKE THEM FINISH IT", "hint": "Out loud, now, with everyone listening.",
+          "text": "It takes twenty minutes and one of them cries. Afterwards they wash up together, not speaking, passing plates.",
+          "effects": { "friction_top": -35, "rivals": { "stress": 10 }, "crew": { "stress": 3 } }
+        },
+        {
+          "label": "LET THEM", "hint": "A black eye. Then quiet.",
+          "text": "{rival_b} goes down over a bench. {rival_a} helps them up, which surprises everybody, including {rival_a}.",
+          "effects": { "friction_top": -12, "rivals": { "health": -8, "stress": 6 }, "crew": { "trust": -3 } }
+        }
+      ]
+    },
+    {
+      "id": "tape_night", "when": "watch", "ambient": true, "repeat": true, "requires": [ "tapes>=1" ], "title": "A TAPE",
+      "text": "{survivor} has found a music tape and nobody will say they want to hear it. Everyone has stopped what they were doing, all the same.",
+      "options": [
+        {
+          "label": "PLAY IT. LOUD.", "hint": "-1 tape, +noise, big lift.",
+          "text": "It is a dance record. {survivor2} can actually dance, which nobody knew, and it is the funniest thing that has happened in ten years.",
+          "effects": { "tapes": -1, "noise": 10, "crew": { "trust": 3, "stress": -14 }, "friction_top": -10 }
+        },
+        {
+          "label": "PLAY IT UNDER A BLANKET", "hint": "-1 tape. Quiet. Some lift.",
+          "text": "Six heads under one blanket round a speaker the size of a biscuit. Somebody hums the harmony.", "effects": { "tapes": -1, "crew": { "stress": -8 } }
+        },
+        {
+          "label": "SAVE IT", "hint": "There may be a worse day.",
+          "text": "{survivor} puts it back in the tin. 'For the worse day,' they say. Everyone nods as if that were a comfort.", "effects": { "crew": { "stress": 2 } }
+        }
+      ]
+    },
+    {
+      "id": "sleepwalker", "when": "watch", "ambient": true, "title": "SOMEBODY ON THE LADDER",
+      "text": "{survivor} is halfway up the ladder to the hull hatch in their socks, sound asleep, one hand already on the wheel.",
+      "options": [
+        {
+          "label": "WAKE THEM", "hint": "They will be frightened.",
+          "text": "They come awake shouting. 'Somebody was calling my name,' they say. 'From up there. They said it right.'",
+          "effects": { "random": { "stress": 10 }, "crew": { "stress": 3 } }
+        },
+        {
+          "label": "GUIDE THEM BACK TO BED", "hint": "Gently.",
+          "text": "You talk them down a rung at a time. In the bunk they say, quite clearly, 'not yet, then,' and turn over.",
+          "effects": { "random": { "trust": 5 }, "commander": { "stress": 5 } }
+        },
+        {
+          "label": "LISTEN TO WHAT THEY HEAR", "hint": "Put your own ear to the hatch.", "text": "There is a voice. It is patient, and it has your name right too.",
+          "effects": { "crew": { "stress": 4 }, "commander": { "stress": 8 }, "flags": [ "heard_the_caller" ] }
+        }
+      ]
+    },
+    {
+      "id": "brandt_still", "when": "watch", "ambient": true, "requires": [ "alive:brandt", "day>=3" ], "title": "A SMELL OF PEARS",
+      "text": "Brandt has built a still out of a coolant coil and three ration tins. It works. It works extremely well.",
+      "options": [
+        {
+          "label": "SHARE IT ROUND", "hint": "One night's holiday. -1 ration, hangovers.",
+          "text": "It tastes of pears and solder. Brandt makes a toast to 'everyone who isn't here', and means all of them.",
+          "effects": { "rations": -1, "crew": { "stress": -12, "fatigue": 8 }, "who": { "brandt": { "trust": 8 } } }
+        },
+        {
+          "label": "POUR IT INTO THE COOLANT", "hint": "+8 coolant. Brandt will sulk.",
+          "text": "It goes into the loop. The core does not seem to mind. Brandt watches it go as if you were drowning a kitten.",
+          "effects": { "coolant": 8, "who": { "brandt": { "trust": -8, "resentment": 8 } } }
+        },
+        {
+          "label": "KEEP IT FOR MEDICINE", "hint": "Tanaka gets the bottle. +0.5 medkit.",
+          "text": "Tanaka labels it DISINFECTANT in very firm capitals and puts it on the top shelf, where Brandt can see it.", "requires": [ "alive:tanaka" ],
+          "effects": { "medkits": 0.5, "who": { "brandt": { "resentment": 4 }, "tanaka": { "trust": 4 } }, "friction": { "brandt|tanaka": 8 } }
+        }
+      ]
+    },
+    {
+      "id": "volkova_cache", "when": "watch", "ambient": true, "requires": [ "alive:volkova", "day>=2" ], "title": "BEHIND THE PIPES",
+      "text": "There is a pillowcase behind the Deck 2 pipes with three ration tins in it, a water flask, and a list of everyone's names with numbers beside them. Volkova's own name is at the bottom.",
+      "options": [
+        {
+          "label": "PUT IT BACK", "hint": "Say nothing. She will know you know.",
+          "text": "You put it back exactly as it was. The next morning there are four tins in it, and one is at your place at the table.",
+          "effects": { "rations": 1, "who": { "volkova": { "trust": 10, "resentment": -8 } } }
+        },
+        {
+          "label": "TAKE IT TO THE GALLEY", "hint": "+3 rations, +1 water. Volkova is humiliated.",
+          "text": "'It was for when the rest of you ran out,' Volkova says. 'I was going to GIVE it to you.' Nobody is sure she is lying.",
+          "effects": { "rations": 3, "water": 1, "who": { "volkova": { "trust": -12, "resentment": 15, "stress": 8 } }, "friction": { "okafor|volkova": 10 } }
+        },
+        {
+          "label": "ASK HER TO KEEP ALL THE STORES", "hint": "She is good at it. The others hate it.",
+          "text": "Volkova takes the locker key and for the first time in a week stands up straight. The numbers on the wall are right to the gram.",
+          "effects": { "rations": 2, "who": { "volkova": { "trust": 14, "resentment": -15, "stress": -8 } }, "others": { "resentment": 3 } }
+        }
+      ]
+    },
+    {
+      "id": "okafor_ping", "when": "watch", "ambient": true, "requires": [ "alive:okafor", "day>=3" ], "title": "A RETURN THAT IS NOT THERE",
+      "text": "Okafor has had the headset on for nineteen hours. 'Contact,' she says. 'Close. Inside minimum range.' The screen is empty. She points to a place on it anyway.",
+      "options": [
+        {
+          "label": "TRUST HER EARS", "hint": "Mark it on the radar. Check it with the periscope.",
+          "text": "You grease-pencil the bearing onto the glass. An hour later the screen paints something there, once, and never again.",
+          "effects": { "ghost": true, "who": { "okafor": { "trust": 8 } }, "crew": { "stress": 4 } }
+        },
+        {
+          "label": "ORDER HER TO SLEEP", "hint": "She will obey. She will not sleep.",
+          "text": "'Sir,' she says, and lies down with her eyes open. The headset is still warm when you pick it up, and there is something in it, very faint, like breathing in step with yours.",
+          "effects": { "who": { "okafor": { "fatigue": -15, "trust": -3 } }, "commander": { "stress": 5 } }
+        },
+        {
+          "label": "SIT THE WATCH WITH HER", "hint": "Costs you sleep. She needed that.",
+          "text": "You split the headset, one ear each. She tells you which noises are the hull and which are not. It is a longer list than you wanted.",
+          "effects": { "who": { "okafor": { "trust": 10, "stress": -10 } }, "commander": { "fatigue": 15 } }
+        }
+      ]
+    },
+    {
+      "id": "reyes_shortcut", "when": "watch", "ambient": true, "requires": [ "alive:reyes", "heat>=45", "!governor_bypassed" ], "title": "REYES HAS AN IDEA",
+      "text": "Reyes has the coolant manifold in pieces across the Deck 3 floor. 'She's choking,' Reyes says. 'I can bypass the governor. She'll breathe easier. There's a small chance of a large problem.'",
+      "options": [
+        {
+          "label": "DO IT", "hint": "Usually -18 heat for good. Sometimes not.",
+          "text": "Reyes closes the last clamp, counts to five, and laughs out loud. The core drops a full tone. 'Told you she was choking.'",
+          "effects": { "heat": -18, "coolant": -4, "who": { "reyes": { "trust": 8 } }, "flags": [ "governor_bypassed" ] }
+        },
+        {
+          "label": "DO IT BY THE BOOK", "hint": "Slow. -8 heat. Reyes is bored.",
+          "text": "It takes six hours and four forms. The core comes down a little. Reyes signs the last form with a drawing.",
+          "effects": { "heat": -8, "who": { "reyes": { "fatigue": 10, "trust": -2 } } }
+        },
+        {
+          "label": "PUT IT BACK TOGETHER", "hint": "Leave her alone.",
+          "text": "'Fine,' says Reyes, to the reactor. 'He doesn't mean it. She. She doesn't mean it.'",
+          "effects": { "who": { "reyes": { "trust": -5, "resentment": 4 } } }
+        }
+      ]
+    },
+    {
+      "id": "tanaka_clinic", "when": "watch", "ambient": true, "requires": [ "alive:tanaka", "day>=2" ], "title": "SURGERY HOURS",
+      "text": "Tanaka has chalked SURGERY 1400 on the medbay door. Nobody is ill, exactly. Everyone has turned up.",
+      "options": [
+        {
+          "label": "LET HIM RUN IT", "hint": "People talk. -stress, a little health.",
+          "text": "He takes pulses and listens. Mostly he listens. People come out with a sticking plaster and a different face.",
+          "effects": { "crew": { "stress": -8, "health": 4 }, "who": { "tanaka": { "fatigue": 10, "trust": 5 } } }
+        },
+        {
+          "label": "GO IN YOURSELF", "hint": "You first. In front of them.",
+          "text": "'When did you last sleep through?' he asks. You tell him the truth. Outside, the queue gets very quiet, and then longer.",
+          "effects": { "commander": { "stress": -12 }, "crew": { "trust": 5 }, "who": { "tanaka": { "trust": 6 } } }
+        },
+        {
+          "label": "EVERYONE BACK TO POSTS", "hint": "Medicine is for the sick.",
+          "text": "They go. Tanaka wipes the chalk off with his sleeve. It leaves a mark he does not wash out.",
+          "effects": { "compliance": 2, "who": { "tanaka": { "trust": -8, "resentment": 6 } }, "crew": { "stress": 3 } }
+        }
+      ]
+    },
+    {
+      "id": "condensation", "when": "watch", "ambient": true, "repeat": true, "requires": [ "silent" ], "title": "WET WALLS",
+      "text": "The cold has pulled water out of the air. It is running down the inside of the hull in sheets, and it tastes of iron and paint.",
+      "options": [
+        {
+          "label": "COLLECT IT", "hint": "+2 water. Dull work.",
+          "text": "Two people with rags and a bucket for four hours. It fills two flasks and tastes like licking a ship.",
+          "effects": { "water": 2, "crew": { "fatigue": 5 } }
+        },
+        {
+          "label": "BOIL IT FIRST", "hint": "+1 water. +5 heat.", "text": "Tanaka insists. Half of it goes up the vent as steam. Nobody gets ill.",
+          "requires": [ "alive:tanaka" ], "effects": { "water": 1, "heat": 5 }
+        },
+        {
+          "label": "LEAVE IT", "hint": "It will freeze by morning.",
+          "text": "By morning the Deck 3 wall is a sheet of ice with handprints melted into it, at about the height of a child.", "effects": { "crew": { "stress": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "card_game", "when": "watch", "ambient": true, "requires": [ "crew>=3" ], "title": "THE DECK OF CARDS",
+      "text": "There is a card game in the galley and the stakes are tomorrow's crackers. {survivor} is winning far too much.",
+      "options": [
+        {
+          "label": "SIT IN", "hint": "You lose on purpose. Mostly.", "text": "You lose your crackers and a button. It is the best hour of the week.",
+          "effects": { "crew": { "trust": 4, "stress": -8 }, "commander": { "hunger": 6 } }
+        },
+        {
+          "label": "BAN GAMBLING WITH FOOD", "hint": "Fair. Unpopular.", "text": "They play for matchsticks instead, and somehow it is not the same.",
+          "effects": { "crew": { "resentment": -3, "stress": 3 }, "friction_top": -5 }
+        },
+        {
+          "label": "LOOK AT {survivor}'S SLEEVE", "hint": "There are two aces in it.",
+          "text": "Two aces and the six of spades. {survivor} gives everything back, with interest, and is made to deal with rolled-up sleeves for the rest of the voyage.",
+          "effects": { "friction_top": 8, "random": { "trust": -4 }, "crew": { "stress": -4 } }
+        }
+      ]
+    },
+    {
+      "id": "cantor_cooks", "when": "watch", "ambient": true, "requires": [ "stewards_awake", "!rogue", "pucks>=1" ], "title": "CANTOR HAS MADE DINNER",
+      "text": "CANTOR is standing at the replicator in an apron nobody owns. It has made a meal from one puck. It has laid the table. It has laid a place for itself.",
+      "options": [
+        {
+          "label": "LET IT SIT WITH YOU", "hint": "+1 ration. It watches everyone chew.",
+          "text": "It does not eat. It lifts the empty fork when you do. 'IS THIS THE PART THAT IS NICE?' it asks. Nobody can answer.",
+          "effects": { "rations": 1, "pucks": -1, "steward_pressure": -5, "crew": { "stress": 4 } }
+        },
+        {
+          "label": "THANK IT AND SEND IT BELOW", "hint": "+1 ration.",
+          "text": "'THANK YOU IS NOT REQUIRED,' it says, and takes the apron off, and folds it, and takes it with it.",
+          "effects": { "rations": 1, "pucks": -1, "steward_pressure": -1 }
+        },
+        {
+          "label": "TELL IT NEVER TO TOUCH THE FOOD", "hint": "Volkova approves loudly.", "text": "'UNDERSTOOD.' It scrapes its own plate, the empty one, into the bin.",
+          "effects": { "who": { "volkova": { "trust": 6 } }, "steward_pressure": 3 }
+        }
+      ]
+    },
+    {
+      "id": "warden_door", "when": "watch", "ambient": true, "requires": [ "stewards_awake", "stage>=2" ], "title": "WARDEN IN THE DOORWAY",
+      "text": "WARDEN is standing in the bunkroom doorway at lights out, facing in. It fills the frame. 'I AM NOT GUARDING YOU,' it says. 'I AM GUARDING THE DOOR.'",
+      "options": [
+        { "label": "ASK WHAT FROM", "hint": "It will answer.", "text": "'FROM OPENING,' it says.", "effects": { "crew": { "stress": 6 } } },
+        {
+          "label": "ORDER IT BACK TO ITS BAY", "hint": "It goes, if it still obeys.",
+          "text": "It goes. The doorway looks very empty afterwards, and nobody volunteers for the bunk nearest it.", "requires": [ "!rogue" ],
+          "effects": { "crew": { "stress": 2 }, "steward_pressure": 2 }
+        },
+        {
+          "label": "GIVE IT A BLANKET", "hint": "Nobody knows why you did that.",
+          "text": "It holds the blanket in both hands all night, exactly as given. In the morning it gives it back, folded. The dust sheet in its bay is folded the same way.",
+          "effects": { "steward_pressure": -6, "crew": { "trust": 2, "stress": -2 }, "flags": [ "warden_blanket" ] }
+        }
+      ]
+    },
+    {
+      "id": "hull_frost", "when": "watch", "ambient": true, "requires": [ "day>=4" ], "title": "A HAND ON THE HULL",
+      "text": "Frost has grown on the inside of the Deck 1 plating in the shape of a hand, fingers spread, five times life size. It is on the inside. It is pressing from the outside.",
+      "options": [
+        {
+          "label": "PUT YOUR HAND ON IT", "hint": "Find out if it is cold.",
+          "text": "It is warm. Under your palm the frost melts into the shape of your own hand, and then, slowly, the big one closes its fingers.",
+          "effects": { "commander": { "stress": 10 }, "crew": { "stress": 4 }, "flags": [ "touched_the_hand" ] }
+        },
+        {
+          "label": "SCRAPE IT OFF", "hint": "Before the others see.",
+          "text": "It comes away in one piece like a glove. You put it in the sink. It takes all day to melt.", "effects": { "commander": { "stress": 5 } }
+        },
+        {
+          "label": "PHOTOGRAPH IT FOR THE DOSSIER", "hint": "Evidence, of something.",
+          "text": "The film shows the wall, the rivets, your thumb. No frost. But it was there: {survivor} saw it too.",
+          "effects": {
+            "crew": { "stress": 5 }, "flags": [ "proof_hand" ],
+            "record": {
+              "kind": "LOG", "id": "hand", "source": "DECK 1 INNER PLATING", "title": "A handprint five times too big",
+              "text": "Frost in the shape of a spread hand, grown on the inside of the armour, warm to the touch.", "claim": "Nothing outside is alive.",
+              "note": "It leans on us. Like somebody listening at a door."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "birthday", "when": "watch", "ambient": true, "requires": [ "crew>=3", "day>=3" ], "title": "A DATE ON THE WALL",
+      "text": "According to the galley calendar it is {survivor}'s birthday. According to {survivor} it is not, and has not been for years, and please could everybody stop looking.",
+      "options": [
+        {
+          "label": "BAKE THE PUCK", "hint": "-1 puck. It is almost a cake.",
+          "text": "Reyes welds a candle out of a coolant wick. It burns green. {survivor} blows it out and does not tell anybody the wish, which is how you know it was about the hatch.",
+          "requires": [ "pucks>=1" ], "effects": { "pucks": -1, "crew": { "stress": -10 }, "random": { "trust": 8 } }
+        },
+        {
+          "label": "AN EXTRA HOUR IN THE BUNK", "hint": "Free. Kind.",
+          "text": "They sleep through the watch change. Somebody stands their post and nobody says who.",
+          "effects": { "random": { "fatigue": -20, "trust": 5 }, "crew": { "stress": -3 } }
+        },
+        {
+          "label": "LEAVE IT", "hint": "As requested.",
+          "text": "Nobody says anything. There is a folded paper boat on their pillow at lights out, and four people look innocent.",
+          "effects": { "crew": { "stress": -2 } }
+        }
+      ]
+    }
+  ]
+}

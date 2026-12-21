@@ -58,7 +58,7 @@ public static class InfraTests
         Check("radio: tuned to 104.7, a strong carrier", Mathf.IsEqualApprox(r.Frequency, 104.7f) && r.Signal > RadioSet.LockThreshold, $"{r.Signal:0.00}");
         r.Tune(104.9f);
         float off = r.Signal;
-        r.Tune(106f);
+        r.Tune(105.4f);
         Check("radio: signal fades into static off the carrier", off > 0f && off < 0.8f && r.Signal == 0f, $"{off:0.00}");
         r.Tune(104.7f);
         int before = r.Log.Count;
@@ -70,6 +70,21 @@ public static class InfraTests
         Check("radio: locking on is loud (noise risk)", sim.NoiseSpike >= spike + RadioSet.LockNoise - 0.01f);
         for (int i = 0; i < 60; i++) r.Tick(1f / 30f);
         Check("radio: the same transmission is only filed once", r.Log.Count == before + 1);
+        var page = sim.Story.Dossier.LastOrDefault(d => d.Kind == "RADIO");
+        Check("radio: the intercept is a dossier page: what was heard against what A.E.G.I.S. claims, and it sets a flag", page?.Id == "numbers_orders"
+            && page.Source.Contains("104.7") && page.Text.Contains("SEVEN") && page.Claim != "" && page.Note != "" && sim.Story.Has("heard_numbers_orders") && sim.Story.Has("proof_numbers_future"));
+
+        // the crew left outside, each on their own suit frequency
+        float suit = RadioData.SuitBand["brandt"];
+        r.Tune(suit);
+        var (onSuit, strength) = r.Best();
+        for (int i = 0; i < 90; i++) r.Tick(1f / 30f);
+        var call = sim.Story.Dossier.LastOrDefault(d => d.Kind == "RADIO");
+        Check("radio: an abandoned crewmate broadcasts on their own suit frequency, by name, in the words of the stage they have reached",
+            onSuit?.Cast == "brandt" && strength >= RadioSet.LockThreshold && call != null && call.Title.Contains("Viktor Brandt") && !call.Text.Contains('{')
+            && call.Text.Contains(CrewVoices.Abandoned("brandt", sim.Day, onSuit.DayFrom)[..20]) && CrewVoices.StageOn(sim.Day) == "paranoia", $"{onSuit?.Id} {strength:0.00} day {sim.Day}");
+        r.Tune(RadioData.SuitBand["okafor"]);
+        Check("radio: nobody broadcasts for a crewmate who is aboard", r.Signal == 0f);
 
         // weak carrier: needs an operator on the set
         var weak = RadioData.All.First(x => x.Id == "steward_tone");
@@ -93,7 +108,7 @@ public static class InfraTests
         for (int i = 0; i < 90; i++) r.Tick(1f / 30f);
         int filed = r.Log.Count;
         TankSmokeTests.ResolveDay(t);
-        Check("radio: the dossier is kept across days; the emission tally resets", r.Log.Count == filed && filed >= 3 && r.NoiseToday == 0f && r.Log.Any(i => i.Day < sim.Day));
+        Check("radio: the dossier is kept across days; the emission tally resets", r.Log.Count == filed && filed >= 4 && sim.Story.Dossier.Count(d => d.Kind == "RADIO") == filed && r.NoiseToday == 0f && r.Log.Any(i => i.Day < sim.Day));
         Check("radio: static eats text until the carrier is clean",
             RadioSet.Garble("HELLO OUT THERE", 1f, 3) == "HELLO OUT THERE" && RadioSet.Garble("HELLO OUT THERE", 0.2f, 3) != "HELLO OUT THERE");
     }
@@ -102,6 +117,8 @@ public static class InfraTests
     public static void SaveLoad(Main main)
     {
         var t = main.Tank;
+        t.Aegis.Live = true; // a loaded run always has the story switched on, so the control run must too
+        t.Cycle.StoryChance = 0.45f;
         var saved = SaveGame.Read();
         Check("save: autosave written at the start of the day", saved != null && Sv.I(saved, "day") == t.Sim.Day && Sv.S(saved, "phase") == "Morning", SaveGame.LastError);
         string order = t.Aegis.Pending?.Code ?? "";
@@ -144,6 +161,20 @@ public static class InfraTests
         sim.Compliance = 37.5f; sim.Hull = 81f; sim.Pucks = 9f; sim.Batteries = 2f; sim.QuotaDays = 2;
         sim.Threat.Active = true; sim.Threat.Distance = 77f; sim.Threat.Kind = "UNKNOWN MASS";
         t.Radio.SetFrequency(121.5f);
+        // the story so far
+        sim.ShiftAlignment(-40f);
+        sim.Story.Flags.Add("proof_air"); sim.Story.Pressure = 7.5f; sim.Story.Stage = StewardStage.Logging;
+        sim.Story.Schedule("supply_drop_small", sim.Day + 1); sim.Story.Schedule("44-ECHO", sim.Day + 2);
+        sim.Story.AddFriction("okafor", "reyes", 44f);
+        sim.FileRecord("LOG", "test_page", "SOURCE", "Title", "Text", "Claim", "Note");
+        t.ToggleScope();
+        var fix = t.Scope.Visible().First();
+        t.Scope.Point(fix.Bearing);
+        for (int i = 0; i < 90; i++) t.Scope.Tick(1f / 30f);
+        t.CloseScope();
+        TankSmokeTests.Answer(t); // nothing open
+        t.Use(t.StationById("hullhatch"));
+        TankSmokeTests.Answer(t, 1, 0);
         Check("save: written during planning", SaveGame.Write(t), SaveGame.LastError);
         string want = Print(t);
         main.ContinueRun();
@@ -160,21 +191,31 @@ public static class InfraTests
         Check("save/load: Steward battery, oil and post", nSteward.Battery == t.Crew.First(c => c.IsSteward).Battery && nSteward.AssignedStation == "scope" && ns.Staffed("scope"));
         Check("save/load: inventory", ns.Pucks == 9f && ns.Batteries == 2f && ns.Rations == sim.Rations && ns.Water == sim.Water && ns.Coolant == sim.Coolant
             && n.Run.BankedCount("puckcrate") == 1);
-        Check("save/load: A.E.G.I.S. flags and Compliance", ns.Compliance == 37.5f && ns.QuotaDays == 2 && n.Aegis.Obeyed == t.Aegis.Obeyed
+        Check("save/load: A.E.G.I.S. flags and Compliance", ns.Compliance == sim.Compliance && sim.Compliance < 37.5f && ns.QuotaDays == 2 && n.Aegis.Obeyed == t.Aegis.Obeyed
             && n.Aegis.Defied == t.Aegis.Defied && n.Aegis.Deferred == t.Aegis.Deferred && (n.Aegis.Pending?.Code ?? "") == (t.Aegis.Pending?.Code ?? ""));
         Check("save/load: radio intercepts and dial", n.Radio.Log.Count == t.Radio.Log.Count && n.Radio.Heard("numbers_orders") && Mathf.IsEqualApprox(n.Radio.Frequency, 121.5f)
             && n.Radio.Log.Select(i => i.Day).SequenceEqual(t.Radio.Log.Select(i => i.Day)));
         Check("save/load: abandoned crew are still abandoned", n.Run.Abandoned.Select(c => c.Id).OrderBy(x => x).SequenceEqual(new[] { "brandt", "tanaka", "volkova" }));
+        Check("save/load: alignment, flags, Steward stance, grudges and scheduled consequences", ns.Story.Alignment == sim.Story.Alignment && ns.Story.Track == Track.Defiant
+            && ns.Story.Has("proof_air") && ns.Story.Has("hatch_opened") && ns.Story.Flags.SetEquals(sim.Story.Flags) && ns.Story.Stage == StewardStage.Logging
+            && ns.Story.Pressure == sim.Story.Pressure && ns.Story.FrictionOf("okafor", "reyes") == 44f && ns.Story.Due.SequenceEqual(sim.Story.Due)
+            && ns.Story.Due.Any(d => d.id == "44-BREACH"));
+        Check("save/load: the dossier (orders, radio, periscope, hatch), periscope battery and the day's hatch use", ns.Story.Dossier.Count == sim.Story.Dossier.Count
+            && ns.Story.Dossier.Select(d => d.Kind + d.Id + d.Text).SequenceEqual(sim.Story.Dossier.Select(d => d.Kind + d.Id + d.Text))
+            && new[] { "RADIO", "SCOPE", "HATCH", "LOG" }.All(k => ns.Story.Dossier.Any(d => d.Kind == k))
+            && n.Scope.Charge == t.Scope.Charge && n.Scope.Charge < 100f && n.Hatch.OpenedDay == sim.Day && n.Hatch.Refusal != "");
         Check("save/load: care slots, promises and the tracked contact", ns.Care.GetValueOrDefault(CareKind.Shower)?.Id == "okafor" && ns.Promises.Count == 1
             && ns.Promises[0].To == nReyes && ns.Threat.Active && ns.Threat.Distance == 77f && ns.Threat.Kind == "UNKNOWN MASS");
 
         // ---- the loaded run and the run that was never interrupted play out the same day ----
-        foreach (var scene in new[] { t, n }) { scene.Cycle.WatchDelay = 0f; scene.Cycle.BroadcastChance = 0.5f; scene.Sim.ContactChance = 0.3f; }
+        foreach (var scene in new[] { t, n }) { scene.Cycle.WatchDelay = 0f; scene.Cycle.BroadcastChance = 0.5f; scene.Cycle.StoryChance = 0.45f; scene.Sim.ContactChance = 0.3f; }
         TankSmokeTests.ResolveDay(t);
         TankSmokeTests.ResolveDay(n);
         want = Print(t); got = Print(n);
         Check("save/load: the loaded run resolves the next day identically (same dice)", want == got && ns.Day == sim.Day && n.Cycle.Phase == DayPhase.Morning,
             FirstDifference(want, got));
+        Check("save/load: both runs are sent the same order and the same delivery the next morning", (n.Aegis.Pending?.Id ?? "-") == (t.Aegis.Pending?.Id ?? "-")
+            && n.Aegis.Pending != null && n.Aegis.Traffic.SequenceEqual(t.Aegis.Traffic) && n.Aegis.Traffic.Any(l => l.StartsWith("SUPPLY CHUTE")), n.Aegis.Pending?.Id ?? "none");
         Check("save: refused while a watch is resolving", !Refused(n));
 
         // ---- the menu ----
@@ -182,7 +223,7 @@ public static class InfraTests
         main.AddChild(menu);
         Check("menu: CONTINUE is enabled once a valid save exists", !menu.ContinueKey.Disabled && SaveGame.HasValidSave);
         menu.Free();
-        using (var f = FileAccess.Open(SaveGame.Path, FileAccess.ModeFlags.Write)) f.StoreString("{ \"version\": 1, \"run\": {");
+        using (var f = FileAccess.Open(SaveGame.Path, FileAccess.ModeFlags.Write)) f.StoreString("{ \"version\": 2, \"run\": {");
         Check("save: a damaged file is rejected, CONTINUE stays off", !SaveGame.HasValidSave && !main.ContinueRun() && main.Tank == n);
         using (var f = FileAccess.Open(SaveGame.Path, FileAccess.ModeFlags.Write)) f.StoreString("{ \"version\": 99, \"run\": {}, \"tank\": {} }");
         Check("save: a file from another version is rejected", !SaveGame.HasValidSave);

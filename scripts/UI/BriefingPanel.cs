@@ -24,7 +24,7 @@ public partial class BriefingPanel : CanvasLayer
         AddChild(_root);
         var panel = UiKit.Panel(UiKit.Amber, 12);
         panel.SetAnchorsPreset(Control.LayoutPreset.RightWide);
-        panel.OffsetLeft = -Width - 8; panel.OffsetRight = -8; panel.OffsetTop = 104; panel.OffsetBottom = -112;
+        panel.OffsetLeft = -Width - 8; panel.OffsetRight = -8; panel.OffsetTop = 96; panel.OffsetBottom = -164; // ends above the crew strip
         _root.AddChild(panel);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 7);
@@ -66,6 +66,7 @@ public partial class BriefingPanel : CanvasLayer
         _title.Text = $"{Tank.Sim.DayLabel}  0630  -  BREAKFAST IN THE GALLEY";
         foreach (var c in _cards.GetChildren().Concat(_replies.GetChildren())) c.QueueFree();
         var active = Active;
+        if (b.Thought != "") _cards.AddChild(Wrapped($"(You, over the rim of the mug: {b.Thought})", 12, UiKit.AmberDim, Width - 60));
         foreach (var line in b.Lines) _cards.AddChild(Card(line, line == active));
         if (b.Lines.Count == 0)
             _cards.AddChild(Wrapped("You pour one coffee and sit down at a table built for eight. Nobody else made it aboard.", 14, UiKit.Phosphor));
@@ -75,8 +76,10 @@ public partial class BriefingPanel : CanvasLayer
         {
             var o = active.Options[i];
             int idx = i;
-            var btn = UiKit.Button($"{i + 1}. {o.Label}\n     {o.Hint}", 13);
+            // short answers sit on one line, like the event cards; long ones keep the hint underneath
+            var btn = UiKit.Button(o.Label.Length + o.Hint.Length <= 58 ? $"{i + 1}. {o.Label}   -   {o.Hint}" : $"{i + 1}. {o.Label}\n     {o.Hint}", 13);
             btn.Alignment = HorizontalAlignment.Left;
+            btn.AutowrapMode = TextServer.AutowrapMode.WordSmart;
             btn.Pressed += () => Reply(idx);
             _replies.AddChild(btn);
         }
@@ -87,15 +90,31 @@ public partial class BriefingPanel : CanvasLayer
     Control Card(BriefingLine line, bool active)
     {
         var c = line.Who;
-        var card = UiKit.Card(active ? UiKit.Amber : CrtSkin.Crt1, 5);
+        var card = UiKit.Card(active ? UiKit.Amber : CrtSkin.Crt1, active ? 5 : 3);
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 8);
-        row.AddChild(UiKit.Portrait(c, 64));
-        var v = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
-        v.AddThemeConstantOverride("separation", 1);
-        v.AddChild(UiKit.Label($"{c.Name}, {c.Role}   [{line.Tag}]   trust {c.Trust:0}  resentment {c.Resentment:0}", 11, active ? UiKit.Amber : UiKit.PhosphorDim));
-        v.AddChild(Wrapped($"\"{line.Text}\"", 14, line.Answered ? UiKit.PhosphorDim : UiKit.Phosphor));
-        if (line.Answered) v.AddChild(Wrapped("> " + line.Outcome, 12, UiKit.Amber));
+        // the speaker gets the room; everyone waiting (or answered) is one line you can click open
+        row.AddChild(UiKit.Portrait(c, active ? 64 : 24));
+        Control v;
+        if (active)
+        {
+            v = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
+            v.AddThemeConstantOverride("separation", 1);
+            v.AddChild(UiKit.Label($"{c.Name}, {c.Role}   [{line.Tag}]   trust {c.Trust:0}  resentment {c.Resentment:0}", 11, UiKit.Amber));
+            v.AddChild(Wrapped($"\"{line.Text}\"", 14, UiKit.Phosphor));
+        }
+        else
+        {
+            v = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
+            v.AddThemeConstantOverride("separation", 8);
+            v.AddChild(UiKit.Label($"{c.Name.Split(' ').Last().ToUpper()} [{line.Tag}]", 11, UiKit.PhosphorDim));
+            var peek = UiKit.Label(line.Answered ? "> " + line.Outcome : $"\"{line.Text}\"", 12, line.Answered ? UiKit.Amber : UiKit.Phosphor);
+            peek.ClipText = true;
+            peek.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+            peek.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            peek.TooltipText = line.Answered ? line.Outcome : "";
+            v.AddChild(peek);
+        }
         row.AddChild(v);
         card.AddChild(row);
         card.GuiInput += e =>
@@ -105,11 +124,11 @@ public partial class BriefingPanel : CanvasLayer
         return card;
     }
 
-    static Label Wrapped(string text, int size, Color color)
+    static Label Wrapped(string text, int size, Color color, float width = Width - 164)
     {
         var l = UiKit.Label(text, size, color);
         l.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        l.CustomMinimumSize = new Vector2(Width - 164, 0);
+        l.CustomMinimumSize = new Vector2(width, 0);
         return l;
     }
 
@@ -122,7 +141,7 @@ public partial class BriefingPanel : CanvasLayer
     {
         if (Tank.Cycle.Phase != DayPhase.Briefing || e is not InputEventKey { Pressed: true, Echo: false } k) return;
         int n = (int)(k.PhysicalKeycode - Key.Key1);
-        if (n is >= 0 and < 3) Reply(n);
+        if (n is >= 0 and < 4) Reply(n);
         else if (k.PhysicalKeycode is Key.Enter or Key.KpEnter && Tank.Cycle.Briefing.Unanswered == 0) Tank.Cycle.EndBriefing();
         else return;
         GetViewport().SetInputAsHandled();

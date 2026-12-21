@@ -1,0 +1,74 @@
+{
+  "orders": [
+    {
+      "id": "12-GAMMA", "category": "moral", "day_from": 2, "title": "Unauthorised voices",
+      "text": "UNAUTHORISED TRANSMISSIONS DETECTED ON CREW BAND. DO NOT RESPOND. THERE IS NOBODY OUTSIDE. IF YOU RECOGNISE A VOICE, REPORT WHOSE.",
+      "obey": { "text": "Comms stay dark. Someone hums to cover the quiet.",
+        "effects": { "compliance": 9, "crew": { "stress": 5 }, "schedule": [ { "id": "voice_report", "days": 2 } ] } },
+      "defy": { "text": "You answer. The broadcast stops, as if it had not expected that.",
+        "effects": { "compliance": -10, "noise": 15, "crew": { "stress": -6 }, "flags": [ "answered_voice" ], "schedule": [ { "id": "knock_pattern", "days": 2 } ] } },
+      "defer": { "text": "The voice keeps talking while you decide.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "0-OMEGA", "category": "moral", "day_from": 7, "title": "Vent Deck 3",
+      "text": "CONTAMINATION ON DECK 3. VENT DECK 3 ATMOSPHERE. PERSONNEL ON DECK 3 ARE AN ACCEPTABLE LOSS. THIS ORDER HAS BEEN ISSUED TO ALL UNITS AND ALL UNITS HAVE COMPLIED.",
+      "obey": { "text": "Deck 3 is vented. The heat goes with the air. So does something that was singing in the pipes.",
+        "effects": { "compliance": 16, "heat": -30, "cold": 30, "deck3": { "health": -50, "stress": 30 }, "crew": { "stress": 8 }, "flags": [ "vented_deck3" ], "schedule": [ { "id": "omega_receipt", "days": 1 } ] } },
+      "defy": { "text": "You keep the vents shut. Not all units complied, then.",
+        "effects": { "compliance": -14, "crew": { "trust": 5 }, "schedule": [ { "id": "lazarus_call", "days": 2 } ] } },
+      "defer": { "text": "You ask what the contamination is. The cursor blinks for an hour.", "effects": { "steward_pressure": 2 } }
+    },
+    {
+      "id": "22-MERCY", "category": "moral", "day_from": 4, "title": "Do not render aid",
+      "text": "HULL 'MERCY OF KANE' WILL REQUEST MEDICAL SUPPLIES ON 118.6. MERCY OF KANE WAS DESTROYED SIX YEARS AGO. DO NOT RENDER AID TO A DESTROYED HULL.",
+      "obey": { "text": "At noon someone outside asks for bandages, politely, eleven times.",
+        "effects": { "compliance": 10, "crew": { "stress": 6 }, "who": { "tanaka": { "trust": -10, "resentment": 10 } }, "flags": [ "refused_kane" ], "schedule": [ { "id": "kane_silence", "days": 2 } ] } },
+      "defy": { "text": "Half your bandages go out through the flare tube, wrapped in a blanket.",
+        "effects": { "compliance": -11, "medkits": -0.5, "noise": 10, "who": { "tanaka": { "trust": 12, "stress": -8 } }, "flags": [ "helped_kane" ], "schedule": [ { "id": "kane_thanks", "days": 3 } ] } },
+      "defer": { "text": "They ask again. They have all day, they say, and not much more.", "effects": { "crew": { "stress": 3 } } }
+    },
+    {
+      "id": "40-TRIAGE", "category": "moral", "day_from": 5, "requires": [ "crew>=3" ], "title": "Efficient medicine",
+      "text": "MEDICAL SUPPLIES ARE TO BE RESERVED FOR PERSONNEL ABOVE 60% FUNCTION. BELOW 60%, OFFER ENCOURAGEMENT.",
+      "obey": { "text": "The cabinet is locked. The key hangs under a sign that says WELL DONE.",
+        "effects": { "compliance": 9, "medkits": 1, "worst": { "health": -12, "trust": -10, "resentment": 14 }, "who": { "tanaka": { "trust": -8, "stress": 8 } }, "schedule": [ { "id": "triage_drop", "days": 2 } ] } },
+      "defy": { "text": "Whoever is worst off goes first, as people have always done it.",
+        "effects": { "compliance": -9, "worst": { "health": 10, "trust": 10 }, "who": { "tanaka": { "trust": 8 } }, "schedule": [ { "id": "medical_audit", "days": 3 } ] } },
+      "defer": { "text": "You tell the terminal that everyone is at sixty-one percent.", "effects": { "alignment": -2 } }
+    },
+    {
+      "id": "54-NAMES", "category": "moral", "day_from": 3, "requires": [ "abandoned" ], "title": "Strike the names",
+      "text": "{abandoned} WAS NEVER ASSIGNED TO THIS HULL. REMOVE THE NAME FROM BUNKS, MUGS AND CONVERSATION. YOUR COMPLEMENT IS {crew}. YOUR COMPLEMENT HAS ALWAYS BEEN {crew}.",
+      "obey": { "text": "You sand a name off a mug. The enamel underneath is a different colour.",
+        "effects": { "compliance": 10, "crew": { "stress": 7, "trust": -5 }, "flags": [ "names_struck" ], "schedule": [ { "id": "count_wrong", "days": 2 } ] } },
+      "defy": { "text": "The mug stays on its hook. {survivor} fills it and sets it at the empty place.",
+        "effects": { "compliance": -9, "crew": { "trust": 7, "stress": -5 }, "schedule": [ { "id": "54-NAMES-2", "days": 3 } ] } },
+      "defer": { "text": "The mug hangs there. Everyone looks at it and nobody uses it.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "54-NAMES-2", "category": "moral", "follow_up": true, "requires": [ "abandoned" ], "title": "Correct the record",
+      "text": "YOUR LOG STILL LISTS {abandoned}. FOR CONSISTENCY, RECORD A CAUSE OF DEATH. SUGGESTED: 'DISOBEDIENCE'. SIGN BELOW.",
+      "obey": { "text": "You sign. The radio is quiet that night. You had not realised how much you were listening for it.",
+        "effects": { "compliance": 9, "crew": { "stress": 5, "trust": -4 }, "flags": [ "names_struck" ] } },
+      "defy": { "text": "Under cause you write: US.", "effects": { "compliance": -8, "alignment": -7, "crew": { "trust": 6 }, "commander": { "stress": -6 } } },
+      "defer": { "text": "You leave the line blank and close the log.", "effects": {} }
+    },
+    {
+      "id": "63-REASSIGN", "category": "moral", "day_from": 8, "requires": [ "crew>=4", "compliance<70" ], "title": "Personnel reassignment",
+      "text": "{expendable} IS REASSIGNED TO EXTERNAL DUTIES. EXTERNAL DUTIES BEGIN AT THE HULL HATCH AT 0600. NO EQUIPMENT IS REQUIRED. NO RETURN TIME IS REQUIRED.",
+      "obey": { "text": "{expendable} goes up the ladder without being pushed. That is the part you will remember. The hatch closes itself.",
+        "effects": { "compliance": 25, "alignment": 14, "exile": true, "crew": { "stress": 16, "trust": -18, "resentment": 15 }, "flags": [ "obeyed_reassign" ], "schedule": [ { "id": "supply_drop_large", "days": 1 } ] } },
+      "defy": { "text": "'No.' You say it twice, because the first time your voice did not work.",
+        "effects": { "compliance": -16, "alignment": -12, "crew": { "trust": 12, "resentment": -10 }, "expendable": { "trust": 25, "resentment": -40, "stress": 10 }, "steward_pressure": 6, "schedule": [ { "id": "80-NULL", "days": 2 } ] } },
+      "defer": { "text": "You say {expendable} is sleeping. The terminal says it knows.", "effects": { "expendable": { "stress": 15 } } }
+    },
+    {
+      "id": "35-CENSUS", "category": "moral", "day_from": 6, "title": "Head count",
+      "text": "COUNT THE CREW. REPORT THE NUMBER. OUR SENSORS REGISTER {crew} HEARTBEATS AND ONE OTHER.",
+      "obey": { "text": "You count twice and report {crew}. The terminal replies: THANK YOU. WE WILL KEEP THE OTHER ONE IN MIND.",
+        "effects": { "compliance": 7, "crew": { "stress": 6 }, "schedule": [ { "id": "count_wrong", "days": 1 } ] } },
+      "defy": { "text": "You tell it to count its own.", "effects": { "compliance": -6, "crew": { "stress": 2 }, "schedule": [ { "id": "count_wrong", "days": 3 } ] } },
+      "defer": { "text": "Nobody wants to be the one who counts.", "effects": { "crew": { "stress": 3 } } }
+    }
+  ]
+}

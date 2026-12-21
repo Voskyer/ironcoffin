@@ -29,28 +29,18 @@ public sealed partial class RadioSet
     public float Swept; // MHz covered since the last emission tick
 
     readonly TankSim _sim;
-    readonly GameState _run;
     readonly IReadOnlyList<Transmission> _all;
 
-    public RadioSet(TankSim sim, GameState run, IReadOnlyList<Transmission> all = null)
+    public RadioSet(TankSim sim, IReadOnlyList<Transmission> all = null)
     {
-        _sim = sim; _run = run; _all = all ?? RadioData.All;
+        _sim = sim; _all = all ?? RadioData.All;
     }
 
     public bool Powered => !_sim.SilentRunning;
     public bool Manned => _sim.Staffed("radio");
     public string Refusal => Powered ? "" : "SILENT RUNNING: the set is dark. Restore power to tune.";
 
-    public IEnumerable<Transmission> OnAir => _all.Where(t => _sim.Day >= t.DayFrom && _sim.Day <= t.DayTo && t.Requires.All(Meets));
-
-    bool Meets(string need) => need switch
-    {
-        "abandoned" => _run.Abandoned.Any(),
-        "no_abandoned" => !_run.Abandoned.Any(),
-        "rogue" => _sim.StewardState == "ROGUE",
-        "quota" => _sim.QuotaDays > 0,
-        _ => true,
-    };
+    public IEnumerable<Transmission> OnAir => _all.Where(t => t.Fits(_sim) && (t.Cast == "" || _sim.Lost.Any(c => c.Id == t.Cast)));
 
     public float StrengthOf(Transmission t, float mhz)
     {
@@ -112,22 +102,31 @@ public sealed partial class RadioSet
         var hit = new Intercept { Tx = tx, Day = _sim.Day, Freq = tx.Freq };
         Log.Add(hit);
         Emit(LockNoise, LockHeat);
-        foreach (var h in _sim.Living)
-        {
-            h.Stress += tx.Stress;
-            TankSim.ClampNeeds(h);
-        }
+        foreach (var h in _sim.Living) TankSim.Mood(h, stress: tx.Stress);
         _sim.Compliance = Mathf.Clamp(_sim.Compliance + tx.Compliance, 0f, 100f);
-        _sim.Say($"RADIO: {tx.Source} intercepted on {tx.Freq:0.0} MHz. Filed in the dossier.", false);
+        _sim.Story.File(new Record
+        {
+            Kind = "RADIO", Id = tx.Id, Day = _sim.Day, Source = $"{Fill(tx, tx.Source)}, {tx.Freq:0.0} MHz", Title = Fill(tx, tx.Title),
+            Text = $"\"{Fill(tx, tx.Text)}\"", Claim = Fill(tx, tx.Claim), Note = Fill(tx, tx.Clue),
+        });
+        _sim.Story.Flags.Add("heard_" + tx.Id.Split('@')[0]);
+        Effects.Apply(_sim, tx.Effects);
+        _sim.Overnight.Add("radio");
+        _sim.Say($"RADIO: {Fill(tx, tx.Source)} intercepted on {tx.Freq:0.0} MHz. Filed in the dossier.", false);
         return hit;
     }
 
     public void NewDay() { NoiseToday = HeatToday = 0f; Swept = 0f; LockProgress = 0f; }
 
-    public string Fill(string text)
+    /// <summary>Names filled in; a suit radio always speaks as the crewmate who is wearing it.</summary>
+    public string Fill(Transmission t, string text)
     {
-        var lost = _run.Abandoned.FirstOrDefault();
-        return text.Replace("{abandoned}", lost?.Name ?? "Somebody").Replace("{compliance}", $"{_sim.Compliance:0}").Replace("{day}", _sim.Day.ToString());
+        if (t.Cast == "" || !text.Contains('{')) return _sim.Fill(text);
+        string keep = _sim.Story.LostId;
+        _sim.Story.LostId = t.Cast;
+        string said = _sim.Fill(text, null, CrewVoices.Abandoned(t.Cast, _sim.Day, t.DayFrom));
+        _sim.Story.LostId = keep;
+        return said;
     }
 
     /// <summary>What comes out of the speaker: the more static, the more of the text is eaten.</summary>

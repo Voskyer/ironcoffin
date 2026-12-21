@@ -36,7 +36,9 @@ public sealed class CrewMember
 
     // Steward upkeep
     public float Battery = 100f, Oil = 100f;
-    public bool Dormant;
+    public bool Dormant;            // battery flat
+    public bool Deactivated;        // never switched on, or put back to sleep
+    public bool Inert => Dormant || Deactivated || IsDead;
 
     // Movement
     public Vector2 Pos;

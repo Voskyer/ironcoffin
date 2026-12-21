@@ -37,6 +37,10 @@ public static class SmokeTests
         GD.Print("=== IRON COFFIN SMOKE TESTS ===");
         try
         {
+            TankSim.FixedSeed = 1337; // the same dice every run
+            DataTests.Run();
+            LayoutTests.Run();
+            StoryTests.Run();
             InfraTests.Launch(main);
             CarryMath();
             Layouts();

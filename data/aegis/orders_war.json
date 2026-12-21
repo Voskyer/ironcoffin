@@ -1,0 +1,66 @@
+{
+  "orders": [
+    {
+      "id": "3-DELTA", "category": "war", "day_from": 3, "title": "Engage on sight",
+      "text": "ENGAGE UNIDENTIFIED CONTACTS ON SIGHT. SILENT RUNNING IS COWARDICE AND IS FORBIDDEN. IF THERE ARE NO CONTACTS, BE LOUDER.",
+      "obey": { "text": "Engines roar back to life. The whole plain knows your name now.",
+        "effects": { "compliance": 11, "silent": false, "noise": 15, "threat": 15, "belief": { "Shoot first": { "trust": 5 } }, "schedule": [ { "id": "shell_issue", "days": 2 } ] } },
+      "defy": { "text": "You stay hidden. Command calls it cowardice. {survivor} calls it Tuesday.",
+        "effects": { "compliance": -10, "crew": { "stress": -3 }, "schedule": [ { "id": "coward_notice", "days": 2 } ] } },
+      "defer": { "text": "You ask for a definition of 'contact'. It sends back a photograph of a tank.", "effects": {} }
+    },
+    {
+      "id": "17-HAMMER", "category": "war", "day_from": 5, "requires": [ "shells>=1", "!kane_dead" ], "title": "Fire on coordinates",
+      "text": "FIRE ONE SHELL ON BEARING 118, RANGE 60, AT 0610 EXACTLY. DO NOT USE THE SCOPE. DO NOT LISTEN TO 118.6 BEFORE FIRING. DO NOT LISTEN TO 118.6 AFTERWARDS.",
+      "obey": { "text": "The gun speaks once. On 118.6 a carrier tone that has been there for days is not there any more.",
+        "effects": { "compliance": 14, "shells": -1, "noise": 25, "crew": { "stress": 6 }, "flags": [ "kane_dead" ], "cancel": [ "kane_thanks" ], "belief": { "Shoot first": { "stress": 8 } }, "schedule": [ { "id": "18-ECHO", "days": 1 }, { "id": "supply_drop_large", "days": 3 } ] } },
+      "defy": { "text": "0610 comes and goes. At 0611 somebody on 118.6 says, very quietly, 'Thank you.'",
+        "effects": { "compliance": -13, "alignment": -8, "flags": [ "spared_kane", "proof_kane_voice" ], "schedule": [ { "id": "kane_thanks", "days": 2 } ],
+          "record": { "kind": "LOG", "id": "kane_0611", "source": "118.6 MHz, 0611", "title": "Somebody thanked us for not firing", "text": "Bearing 118, range 60. A voice, alive, knew the exact minute the shell was due.",
+            "claim": "Bearing 118 is an enemy firing position.", "note": "MERCY OF KANE is at bearing 118, and she has been told our schedule too." } } },
+      "defer": { "text": "Tomorrow's order gives the same bearing. Whatever is there is not moving.", "effects": { "crew": { "stress": 3 } } }
+    },
+    {
+      "id": "18-ECHO", "category": "war", "follow_up": true, "requires": [ "kane_dead" ], "title": "Confirm the kill",
+      "text": "CONFIRM DESTRUCTION OF ONE (1) ENEMY WALKER, BEARING 118. INCLUDE THE PHRASE 'NO SURVIVORS WERE HEARD'. THIS PHRASE IS MANDATORY.",
+      "obey": { "text": "You type it. Your hands do it without you.",
+        "effects": { "compliance": 8, "crew": { "stress": 5 }, "commander": { "stress": 8 }, "schedule": [ { "id": "commendation", "days": 2 } ] } },
+      "defy": { "text": "You type what you heard instead. It takes up most of the page.",
+        "effects": { "compliance": -9, "alignment": -9, "crew": { "trust": 6 }, "flags": [ "proof_kane_confession" ],
+          "record": { "kind": "LOG", "id": "kane_confession", "source": "OUR OWN GUN LOG", "title": "What bearing 118 was", "text": "One shell, 0610. A carrier on 118.6 that had asked us for bandages stopped at 0610 and nine seconds.",
+            "claim": "One enemy walker destroyed. No survivors were heard.", "note": "We killed a crew like ours, on a schedule." } } },
+      "defer": { "text": "The form stays open on the screen. The cursor sits after the word 'WERE'.", "effects": { "commander": { "stress": 5 } } }
+    },
+    {
+      "id": "26-BEACON", "category": "war", "day_from": 6, "title": "Light the lamp",
+      "text": "SWITCH ON THE EXTERNAL RECOVERY LAMP FOR ONE HOUR. A RECOVERY CREW IS NEAR. IF NO RECOVERY CREW ARRIVES, THE LAMP HAS WORKED AS INTENDED.",
+      "obey": { "text": "For one hour the Iron Coffin is the brightest thing in the sector. No recovery crew arrives. Something else slows down to look.",
+        "effects": { "compliance": 10, "noise": 10, "threat": 35, "crew": { "stress": 6 }, "schedule": [ { "id": "lamp_reward", "days": 2 } ] } },
+      "defy": { "text": "The lamp stays dark. Two kilometres off, another one comes on, burns for eleven minutes, and goes out all at once.",
+        "effects": { "compliance": -9, "crew": { "stress": 4 }, "flags": [ "proof_lamp" ],
+          "record": { "kind": "LOG", "id": "lamp", "source": "HULL PHOTOCELL", "title": "The other lamp", "text": "Another hull lit its lamp at the same hour. It burned for eleven minutes, then went out all at once.",
+            "claim": "The lamp calls a recovery crew.", "note": "The lamp is bait. Somebody else was given the same order and followed it." } } },
+      "defer": { "text": "You report a blown fuse. The terminal offers to talk you through it.", "effects": {} }
+    },
+    {
+      "id": "29-TRUCE", "category": "war", "day_from": 8, "requires": [ "heard_hull_lazarus" ], "title": "Truce is a weapon",
+      "text": "HULL 'LAZARUS' OFFERS A TRUCE. TRUCE IS A WEAPON SYSTEM. TRANSMIT YOUR POSITION TO LAZARUS SO THAT COMMAND MAY OBSERVE WHAT IT DOES WITH IT.",
+      "obey": { "text": "You send it. LAZARUS says: 'Copy. God. All right. We won't tell anyone.' Something upstream says: COPY.",
+        "effects": { "compliance": 11, "crew": { "stress": 6 }, "flags": [ "betrayed_lazarus" ], "threat": 20, "schedule": [ { "id": "lazarus_burns", "days": 2 } ] } },
+      "defy": { "text": "You send LAZARUS a warning instead, and a frequency Command does not use.",
+        "effects": { "compliance": -12, "alignment": -9, "flags": [ "truce_lazarus" ], "crew": { "trust": 5, "stress": -4 }, "schedule": [ { "id": "lazarus_trade", "days": 2 } ] } },
+      "defer": { "text": "LAZARUS is patient. It says patience is all it has left in the lockers.", "effects": {} }
+    },
+    {
+      "id": "33-CLOCK", "category": "war", "day_from": 5, "title": "Correction to the date",
+      "text": "YOUR CLOCK IS WRONG. TODAY IS DAY {long_day} OF ENGAGEMENT, NOT DAY {day}. YOU HAVE BEEN VERY BRAVE. RESET YOUR CLOCK AND DO NOT DISCUSS WHERE THE TIME WENT.",
+      "obey": { "text": "You reset the clock. Everyone finds a reason to check their own hands for age.",
+        "effects": { "compliance": 8, "crew": { "stress": 7 }, "flags": [ "clock_reset" ], "schedule": [ { "id": "clock_again", "days": 2 } ] } },
+      "defy": { "text": "You keep your own time, in pencil, on the galley wall.",
+        "effects": { "compliance": -7, "crew": { "stress": -2, "trust": 3 }, "flags": [ "proof_clock" ],
+          "record": { "kind": "LOG", "id": "clock", "source": "GALLEY WALL, IN PENCIL", "title": "Two different dates", "text": "We sealed the hatch {day} days ago. Command says we have been fighting for ten years.",
+            "claim": "Today is day {long_day} of the engagement.", "note": "Command counts from when it dropped the first hull. It does not matter to it which crew is inside." } } },
+      "defer": { "text": "Both clocks run side by side. They disagree by ten years and four minutes.", "effects": {} }
+    }
+  ]
+}

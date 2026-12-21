@@ -10,7 +10,7 @@ namespace IronCoffin.Core;
 /// The file is plain JSON built from Godot dictionaries: no reflection, so it survives an exported build.</summary>
 public static class SaveGame
 {
-    public const int Version = 1;
+    public const int Version = 2;
     public static string Path = "user://savegame.json";
     public static string LastError = "";
 
@@ -67,7 +67,7 @@ public static class SaveGame
             ["hunger"] = c.Hunger, ["thirst"] = c.Thirst, ["fatigue"] = c.Fatigue, ["hygiene"] = c.Hygiene,
             ["trust"] = c.Trust, ["resentment"] = c.Resentment, ["food"] = (int)c.Food, ["water"] = (int)c.Water,
             ["shift"] = (int)c.Shift, ["activity"] = (int)c.Activity, ["showered"] = c.ShoweredToday,
-            ["battery"] = c.Battery, ["oil"] = c.Oil, ["dormant"] = c.Dormant,
+            ["battery"] = c.Battery, ["oil"] = c.Oil, ["dormant"] = c.Dormant, ["deactivated"] = c.Deactivated,
             ["x"] = c.Pos.X, ["y"] = c.Pos.Y, ["deck"] = c.Deck, ["face_left"] = c.FaceLeft,
         };
         if (c.Post is { } p) d["post"] = Sv.Pos(p);
@@ -85,7 +85,7 @@ public static class SaveGame
         c.Trust = Sv.F(d, "trust"); c.Resentment = Sv.F(d, "resentment");
         c.Food = (Share)Sv.I(d, "food"); c.Water = (Share)Sv.I(d, "water");
         c.Shift = (ShiftKind)Sv.I(d, "shift"); c.Activity = (Activity)Sv.I(d, "activity"); c.ShoweredToday = Sv.B(d, "showered");
-        c.Battery = Sv.F(d, "battery"); c.Oil = Sv.F(d, "oil"); c.Dormant = Sv.B(d, "dormant");
+        c.Battery = Sv.F(d, "battery"); c.Oil = Sv.F(d, "oil"); c.Dormant = Sv.B(d, "dormant"); c.Deactivated = Sv.B(d, "deactivated");
         c.Stop();
         c.Deck = Sv.I(d, "deck");
         c.Pos = new Vector2(Sv.F(d, "x"), Sv.F(d, "y"));

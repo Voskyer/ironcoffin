@@ -16,12 +16,26 @@ public static class ShipRenderer
 
     static string Pick(string[] set, Vector2I cell, int salt = 0) => set[Art.Hash(cell, salt) % set.Length];
 
-    static string PropTile(char ch, Vector2I cell, DeckGrid g) => "props/" + ch switch
+    // one hero block among different neighbours, read left to right, top row first (see the Station layout rule in CLAUDE.md)
+    static readonly Dictionary<char, string[]> Stations = new()
     {
-        'P' => g.At(cell.X - 1, cell.Y) == 'P' ? "pod_foot" : "pod_head",
-        'T' => (cell.X + cell.Y) % 2 == 0 ? "mess_mugs" : "mess_manuals",
-        'A' => "comms", 'B' => "holo", _ => Art.Hash(cell) % 2 == 0 ? "crate_rust" : "crate_steel",
+        ['A'] = new[] { "cab_crt", "cab_tape", "terminal", "comms" },
+        ['B'] = new[] { "war_map", "mess_manuals", "holo", "tapes" },
+        ['T'] = new[] { "mess_mugs", "table_cards", "dining_trays", "mess_manuals_b", "table_lamp", "dining_mugs",
+                        "mess_manuals", "dining_mugs_b", "mess_mugs_b", "table_lamp_b", "dining_trays_b", "table_cards_b" },
     };
+
+    /// <summary>Tall fixtures on the two back walls, walking the list so neighbours never repeat; low kerbs elsewhere.</summary>
+    public static string WallTile(Vector2I cell) =>
+        cell.X == 0 || cell.Y == 0 ? "ship_wall/" + Walls[(cell.X + cell.Y * 5 + 3) % Walls.Length] : "ship_wall/low";
+
+    public static string PropTile(char ch, Vector2I cell, DeckGrid g)
+    {
+        if (ch == 'P') return "props/" + (g.At(cell.X - 1, cell.Y) == 'P' ? "pod_foot" : "pod_head");
+        if (!Stations.TryGetValue(ch, out var tiles)) return "props/" + (g.At(cell.X - 1, cell.Y) == ch ? "crate_rust" : "crate_steel");
+        var (min, max) = g.PropBounds(ch);
+        return "props/" + tiles[(cell.Y - min.Y) * (max.X - min.X + 1) + cell.X - min.X];
+    }
 
     public static void Draw(ShipScene s, GameState st, float t)
     {
@@ -51,9 +65,7 @@ public static class ShipRenderer
             var cell = new Vector2I(x, y);
             if (ch == '#')
             {
-                bool back = x == 0 || y == 0;
-                // walk the list along the wall so neighbours never repeat
-                string tile = back ? "ship_wall/" + Walls[(x + y * 5 + 3) % Walls.Length] : "ship_wall/low";
+                string tile = WallTile(cell);
                 list.Add((x + y - 0.01f, () => Art.Block(s, cell, tile)));
             }
             else if (g.IsProp(x, y))

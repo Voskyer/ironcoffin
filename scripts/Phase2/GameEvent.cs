@@ -10,16 +10,31 @@ public sealed class EventOption
     public Func<string> Apply; // returns the outcome line for the log
 }
 
-/// <summary>A resolution-phase interruption (radar contact, hull impact, reactor spike, broadcast, Steward anomaly).
-/// Resolution pauses until the player picks an option. No clock is running while it is open.</summary>
+/// <summary>A decision card: a resolution-phase interruption (contact, impact, spike, broadcast, story event) or something the
+/// Commander started during planning (hatch, Steward bay, sealed bulkhead). The day waits until an option is picked.</summary>
 public sealed class GameEvent
 {
     public string Kind, Title, Body;
     public readonly List<EventOption> Options = new();
+    /// <summary>Show the outcome on a card of its own instead of only in the log.</summary>
+    public bool ShowOutcome;
+    /// <summary>Opens straight after this card is answered. Usually set by an option.</summary>
+    public GameEvent Then;
 
     public GameEvent Add(string label, Func<string> apply, string hint = "", bool enabled = true)
     {
         Options.Add(new EventOption { Label = label, Apply = apply, Hint = hint, Enabled = enabled });
         return this;
     }
+
+    /// <summary>Also do something to this card when the given option is picked (usually: decide what opens next).</summary>
+    public GameEvent With(int option, Action<GameEvent> also)
+    {
+        var inner = Options[option].Apply;
+        Options[option].Apply = () => { also(this); return inner(); };
+        return this;
+    }
+
+    public static GameEvent Outcome(GameEvent of, string text) =>
+        new GameEvent { Kind = of.Kind == "impact" ? "story" : of.Kind + "_after", Title = of.Title, Body = text, Then = of.Then }.Add("CONTINUE", () => "");
 }

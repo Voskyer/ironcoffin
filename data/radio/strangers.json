@@ -1,0 +1,70 @@
+{
+  "_readme": "Civilians, scavengers, the Congregation, and people who walked out. Fields: data/radio/README.md.",
+  "transmissions": [
+    {
+      "id": "dance_band", "freq": 88.9, "source": "UNATTENDED STATION", "kind": "music", "strength": 0.9, "width": 0.7, "title": "A record nobody is turning over",
+      "text": "(A dance-band record, warped by heat. The same eleven bars, over and over. Somebody put the needle down a long time ago and never came back.)",
+      "clue": "88.9 plays one looping record. Nobody is tending the station.", "stress": -2
+    },
+    {
+      "id": "weather_man", "freq": 92.7, "source": "CIVIL BROADCAST", "kind": "voice", "strength": 0.75, "width": 0.5, "day_from": 3, "title": "A weather forecast",
+      "text": "...and a dry night to follow, with ash on high ground clearing from the west. Frost in the hollows. Farmers in the lower field are reminded that the vehicles are not to be approached or fed. Tomorrow: brighter.",
+      "clue": "Somebody broadcasts a weather forecast to farmers and calls us 'the vehicles in the lower field'.", "claim": "The sector is uninhabited.",
+      "effects": { "flags": [ "proof_forecast" ] }
+    },
+    {
+      "id": "child_counting", "freq": 99.6, "source": "UNKNOWN", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 5, "title": "A child counting",
+      "text": "(A child, close to the microphone, bored.) ...ninety-seven, ninety-eight, ninety-nine, a hundred. Coming, ready or not. (Footsteps going away. The microphone is left on. After a long while a door opens, and an adult says: 'Who left this on?')",
+      "clue": "A child is playing hide and seek near a live transmitter.", "claim": "There are no non-combatants in the sector.", "stress": 3
+    },
+    {
+      "id": "town_notice", "freq": 100.9, "source": "PARISH NOTICES", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 7, "title": "Parish notices",
+      "text": "Parish notices. The whist drive is Thursday. Would whoever is leaving tins on the tanks please stop, as it only encourages them. The committee reminds residents that the people inside believe there is a war on, and that it is not kind to knock.",
+      "clue": "A town nearby treats the tanks as a sad nuisance and thinks it unkind to knock on us.", "claim": "You are in the heaviest fighting of the campaign.",
+      "effects": { "flags": [ "proof_parish" ] }
+    },
+    {
+      "id": "magpie_prices", "freq": 102.4, "source": "'MAGPIE'", "kind": "voice", "strength": 0.75, "width": 0.5, "day_from": 3, "title": "A price list",
+      "text": "Magpie's prices, same as ever. Tin of food, one can of coolant. Shell, four tins, no questions. Gossip is free. Stick a rag on your mast if you are buying. And if your box has told you not to open the lid: I have a sledge full of rags from hulls whose box said the same.",
+      "clue": "A trader called Magpie sells food for coolant to sealed hulls, at the hatch.", "claim": "Scavengers are extinct in this sector."
+    },
+    {
+      "id": "scavenger_chatter", "freq": 127.8, "source": "OPEN CHANNEL", "kind": "voice", "strength": 0.8, "width": 0.5, "day_from": 5,
+      "title": "It goes for the loud ones",
+      "text": "...it goes for the loud ones. Kill your engines and it walks right past you. We lost RAMPART because the cook would not shut the replicator off...",
+      "clue": "Whatever is outside hunts by sound. A running replicator was loud enough to get a hull called RAMPART killed.", "claim": 0.7
+    },
+    {
+      "id": "hunter_note", "freq": 131.0, "source": "LISTENING POST", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 3, "requires": [ "radar_contact" ],
+      "title": "People who track it",
+      "text": "Post Four. The big lad is up and walking. He has turned toward the lower field. One of the tins is being noisy again. If any tin can hear this: he is slow, he is not angry, he only wants it quiet. Stop humming and he will sit down.",
+      "clue": "People outside track the thing that hunts us. They say it only wants quiet.", "claim": "{radar}: hostile, engage on sight."
+    },
+    {
+      "id": "sermon", "freq": 107.4, "source": "THE CONGREGATION OF THE QUIET", "kind": "voice", "strength": 0.75, "width": 0.5, "day_from": 4,
+      "title": "A sermon for the sealed",
+      "text": "Brothers and sisters in iron. You were told to be afraid of the door. We do not knock. We do not ask. We leave water at the ring and we sing your hull its name, so that it is not forgotten when it goes quiet. They all go quiet.",
+      "clue": "A sect outside leaves water at the hatches of sealed tanks and sings to them.", "claim": "The singing is not any of you. Stop knowing the words.",
+      "stress": 3
+    },
+    {
+      "id": "choir_0200", "freq": 109.5, "source": "THE CONGREGATION OF THE QUIET", "kind": "music", "strength": 0.7, "width": 0.5, "day_from": 6,
+      "title": "The names of the hulls",
+      "text": "(Many voices, unaccompanied, slow.) RAMPART... VESPER... ANVIL... KANE... HALCYON... LAZARUS... (A breath.) ...and the one that calls itself the First, which is the hundred and twelfth. (They hold the last note a long time.)",
+      "clue": "The Choir sings a list of hulls at 0200. We are on it, as the hundred and twelfth.", "claim": "There is one hull.", "stress": 4,
+      "effects": { "flags": [ "proof_choir_count" ] }
+    },
+    {
+      "id": "cups_invite", "freq": 110.9, "source": "THE CONGREGATION OF THE QUIET", "kind": "voice", "strength": 0.75, "width": 0.5, "requires": [ "drank_the_cups" ],
+      "title": "To the hull that drank",
+      "text": "To the hull that drank the water: thank you. It is the only prayer we have that anyone has ever answered. There is a town past the red mast. There are beds. Nobody will make you come out. The cups will be full either way.",
+      "clue": "The Congregation say there is a town with beds beyond the relay mast.", "claim": "The Congregation is an enemy psychological operation.", "stress": -4
+    },
+    {
+      "id": "deserter", "freq": 143.0, "source": "A KITCHEN", "kind": "voice", "strength": 0.6, "width": 0.4, "day_from": 8, "title": "A commander who walked out",
+      "text": "...Hale, is it? They read your name on the tribunal. Mine was Oduya, VESPER before the one there now. I opened it on day thirty. I am standing in a kitchen. There is a kettle on. I am not telling you to do anything. I am telling you there is a kettle.",
+      "clue": "A former commander says she opened her hatch on day 30 and is alive in somebody's kitchen.",
+      "claim": "Commanders struck from the roll have been dealt with.", "stress": -3, "effects": { "flags": [ "proof_kettle" ] }
+    }
+  ]
+}

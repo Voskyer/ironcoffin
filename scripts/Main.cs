@@ -123,7 +123,8 @@ public partial class Main : Node
         v.AddChild(UiKit.Chevrons(10f, restart ? CrtSkin.Blood2 : CrtSkin.Amber2));
         var label = UiKit.Label(msg + (restart ? "\n\n[R] NEW RUN     [ESC] MENU" : ""), 24, restart ? UiKit.Alarm : UiKit.Phosphor);
         label.HorizontalAlignment = HorizontalAlignment.Center;
-        label.CustomMinimumSize = new Vector2(760, 0);
+        label.CustomMinimumSize = new Vector2(900, 0);
+        label.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         v.AddChild(label);
         v.AddChild(UiKit.Chevrons(10f, restart ? CrtSkin.Blood2 : CrtSkin.Amber2));
         AddChild(_overlay);

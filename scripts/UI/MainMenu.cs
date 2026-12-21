@@ -10,7 +10,7 @@ namespace IronCoffin.UI;
 public partial class MainMenu : Control
 {
     public const string Ticker = "SECTOR: UNKNOWN  //  HULL SEALED  //  A.E.G.I.S. STANDBY  //  CREW: 6 IN HYPERSLEEP ROTATION  //  " +
-                                 "STEWARDS: 2 DOCKED  //  REACTOR: IDLE 3,650 DAYS  //  LAST ORDER RECEIVED: NONE  //  ";
+                                 "DECK 3 BAYS A / B: SEALED, NO RECORD  //  REACTOR: IDLE 3,650 DAYS  //  LAST ORDER RECEIVED: NONE  //  ";
     public Button NewRunKey { get; private set; }
     public Button ContinueKey { get; private set; }
     public Button OptionsKey { get; private set; }

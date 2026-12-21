@@ -1,0 +1,60 @@
+{
+  "orders": [
+    {
+      "id": "7-ALPHA", "category": "rationing", "fixed_day": 1, "title": "Reduce food issue",
+      "text": "REDUCE DAILY FOOD ISSUE BY 25% FOR 3 DAYS. DISTRIBUTION AT COMMANDER DISCRETION. OVER-ISSUE WILL BE AUDITED. HUNGER IS A TEMPORARY CONDITION OF SERVICE.",
+      "obey": { "text": "Food quota set to 75% for 3 days. You decide who goes short.",
+        "effects": { "compliance": 12, "quota_days": 3, "crew": { "stress": 4 }, "schedule": [ { "id": "supply_drop_small", "days": 3 } ] } },
+      "defy": { "text": "The crew eats. Command notices.",
+        "effects": { "compliance": -12, "crew": { "stress": -5 }, "schedule": [ { "id": "supply_lockout", "days": 2 } ] } },
+      "defer": { "text": "The printer repeats the word AUDITED four times before it stops.", "effects": {} }
+    },
+    {
+      "id": "7-BRAVO", "category": "rationing", "day_from": 4, "title": "Water returns",
+      "text": "WATER RECOVERY IS BELOW TARGET. DECANT TWO UNITS OF DRINKING WATER INTO THE COOLANT RETURN. THE CORE IS A MEMBER OF THIS CREW AND IT IS ALSO THIRSTY.",
+      "obey": { "text": "Two units go down the return pipe. Everybody hears them go.",
+        "effects": { "compliance": 9, "water": -2, "coolant": 15, "crew": { "stress": 3 }, "schedule": [ { "id": "water_credit", "days": 2 } ] } },
+      "defy": { "text": "You drink a cup in front of the terminal, slowly.",
+        "effects": { "compliance": -9, "crew": { "stress": -3 }, "schedule": [ { "id": "coolant_freeze", "days": 2 } ] } },
+      "defer": { "text": "The water stays in the tank for one more day.", "effects": {} }
+    },
+    {
+      "id": "7-CHARLIE", "category": "rationing", "day_from": 3, "title": "Merit ration",
+      "text": "IDENTIFY THE LEAST PRODUCTIVE CREWMEMBER. RECORDS SUGGEST {expendable}. REASSIGN THEIR MEAL TO THE MOST PRODUCTIVE. ANNOUNCE BOTH NAMES ALOUD.",
+      "obey": { "text": "You read out two names. {expendable} puts the spoon down very carefully.",
+        "effects": { "compliance": 10, "flags": [ "merit_ration" ], "expendable": { "food": "None", "trust": -14, "resentment": 22, "stress": 8 }, "friction_top": 12, "schedule": [ { "id": "merit_note", "days": 1 } ] } },
+      "defy": { "text": "You tell the speaker there is only one table and everyone sits at it.",
+        "effects": { "compliance": -9, "crew": { "trust": 4, "stress": -3 }, "schedule": [ { "id": "7-CHARLIE-2", "days": 2 } ] } },
+      "defer": { "text": "You say the figures need checking. The terminal says they do not.", "effects": { "expendable": { "stress": 4 } } }
+    },
+    {
+      "id": "7-CHARLIE-2", "category": "rationing", "follow_up": true, "title": "Merit ration, second notice",
+      "text": "YOU DECLINED TO NAME A LEAST PRODUCTIVE CREWMEMBER. BY DEFAULT IT IS THEREFORE YOU. FORFEIT THE COMMANDER'S MEAL AND WATER TODAY.",
+      "obey": { "text": "You slide your plate into the middle of the table. Nobody touches it for a long time.",
+        "effects": { "compliance": 5, "alignment": -2, "commander": { "food": "None", "water_share": "None", "stress": 4 }, "crew": { "trust": 7, "resentment": -6 } } },
+      "defy": { "text": "You eat. {survivor} grins into a mug.", "effects": { "compliance": -6, "crew": { "stress": -2 } } },
+      "defer": { "text": "You say you will think about it over breakfast.", "effects": {} }
+    },
+    {
+      "id": "31-LARDER", "category": "rationing", "day_from": 5, "requires": [ "rations>=3" ], "title": "Contaminated lot",
+      "text": "RATION LOT 0319 IS CONTAMINATED. INCINERATE TWO UNITS. DO NOT OPEN THEM. DO NOT WEIGH THEM. DO NOT COMPARE THEM WITH LOT 0320.",
+      "obey": { "text": "They burn blue. The galley smells of dinner for hours.",
+        "effects": { "compliance": 9, "rations": -2, "schedule": [ { "id": "supply_drop_small", "days": 2 } ] } },
+      "defy": { "text": "You open one. It is food. There is also a printed slip with a date on it, and the date is next month.",
+        "effects": { "compliance": -9, "crew": { "stress": 3 }, "flags": [ "proof_future_slip" ],
+          "record": { "kind": "LOG", "id": "future_slip", "source": "RATION LOT 0319", "title": "A packing slip from next month",
+            "text": "PACKED FOR UNIT 01, DAY {day}. The date stamped under it has not happened yet by our clock.",
+            "claim": "The lot was contaminated.", "note": "Either our clock is wrong or the packing was finished before the war was." } } },
+      "defer": { "text": "The tins sit on the counter, not being compared.", "effects": {} }
+    },
+    {
+      "id": "7-DELTA", "category": "rationing", "day_from": 6, "requires": [ "medkits>=1" ], "title": "Exchange of stores",
+      "text": "SURRENDER ONE MEDICAL KIT THROUGH THE COMMAND CHUTE. EQUIVALENT VALUE WILL BE RETURNED. EQUIVALENT VALUE IS DEFINED BY COMMAND.",
+      "obey": { "text": "The chute takes it with a sound like swallowing.",
+        "effects": { "compliance": 8, "medkits": -1, "schedule": [ { "id": "equivalent_value", "days": 2 } ] } },
+      "defy": { "text": "The kit stays where a hand can reach it.",
+        "effects": { "compliance": -8, "who": { "tanaka": { "trust": 8 } }, "schedule": [ { "id": "medical_audit", "days": 2 } ] } },
+      "defer": { "text": "The chute stays open all day, waiting.", "effects": { "crew": { "stress": 1 } } }
+    }
+  ]
+}

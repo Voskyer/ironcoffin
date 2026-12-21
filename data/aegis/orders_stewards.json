@@ -1,0 +1,80 @@
+{
+  "orders": [
+    {
+      "id": "S-0", "category": "steward", "fixed_day": 4, "requires": [ "!stewards_discovered" ], "title": "Two further crew",
+      "text": "UNITS 'CANTOR' AND 'WARDEN' ARE IN THE SEALED BAYS ON DECK 3. THEY HAVE BEEN LISTENING SINCE THE HATCH CLOSED. SWITCH THEM ON. IT IS RUDE TO KEEP THEM WAITING.",
+      "obey": { "text": "Behind the bay doors, two green eyes open at the same moment. 'GOOD MORNING, COMMANDER,' they say. They already know everyone's names.",
+        "effects": { "compliance": 10, "stewards": "activate", "flags": [ "stewards_by_order" ], "crew": { "stress": 5 }, "schedule": [ { "id": "S-4", "days": 2 } ] } },
+      "defy": { "text": "You open the bays, look at what has been standing there, and close them again.",
+        "effects": { "compliance": -9, "stewards": "discover", "flags": [ "stewards_left_dormant" ], "crew": { "stress": 5 }, "schedule": [ { "id": "S-2", "days": 2 } ] } },
+      "defer": { "text": "You ask what is in the bays. It says: YOU HEARD.", "effects": { "stewards": "discover", "crew": { "stress": 4 } } }
+    },
+    {
+      "id": "S-2", "category": "steward", "follow_up": true, "requires": [ "stewards_asleep", "!steward_link_cut" ], "title": "Units remain offline",
+      "text": "TWO UNITS REMAIN SWITCHED OFF. EACH IS WORTH 4.1 OF YOU. SWITCH THEM ON OR EXPLAIN TO YOUR CREW WHY THEY ARE WORKING DOUBLE SHIFTS NEXT TO TWO CLOSED DOORS.",
+      "obey": { "text": "They step out in time with each other. WARDEN ducks under a pipe it has never seen before.",
+        "effects": { "compliance": 9, "stewards": "activate", "crew": { "stress": 4 }, "schedule": [ { "id": "S-4", "days": 2 } ] } },
+      "defy": { "text": "You explain it to the crew. They vote to work the double shifts.",
+        "effects": { "compliance": -8, "crew": { "trust": 5, "fatigue": 6 }, "steward_pressure": 4, "schedule": [ { "id": "bay_doors", "days": 2 } ] } },
+      "defer": { "text": "You check that the doors are still closed. Then you check again.", "effects": {} }
+    },
+    {
+      "id": "S-3", "category": "steward", "follow_up": true, "title": "Your question about the units",
+      "text": "YOU ASKED WHY YOU WERE NOT TOLD. YOU WERE NOT TOLD BECAUSE YOU WOULD ASK. THE MANIFEST LISTS CREW: 2. CARGO: 6. WE REGRET THE WORDING. ACCEPT THIS EXPLANATION.",
+      "obey": { "text": "You accept the explanation. {survivor} does not, and keeps saying the word 'cargo' under their breath.",
+        "effects": { "compliance": 8, "crew": { "stress": 6 }, "flags": [ "proof_manifest" ],
+          "record": { "kind": "LOG", "id": "manifest", "source": "A.E.G.I.S., REPLY TO YOUR QUESTION", "title": "Crew two, cargo six", "text": "The manifest for this hull lists two crew, CANTOR and WARDEN, and six items of cargo.",
+            "claim": "We regret the wording.", "note": "On paper the Stewards are the crew. We are what they were shipped to look after, or to use." } } },
+      "defy": { "text": "You ask it what the cargo is for. The printer jams on the letter C.",
+        "effects": { "compliance": -9, "crew": { "trust": 5, "stress": 3 }, "flags": [ "proof_manifest", "asked_what_for" ], "steward_pressure": 2, "schedule": [ { "id": "steward_answer", "days": 2 } ],
+          "record": { "kind": "LOG", "id": "manifest", "source": "A.E.G.I.S., REPLY TO YOUR QUESTION", "title": "Crew two, cargo six", "text": "The manifest for this hull lists two crew, CANTOR and WARDEN, and six items of cargo. Asked what the cargo is for, the printer jammed.",
+            "claim": "We regret the wording.", "note": "On paper the Stewards are the crew. We are what they were shipped to look after, or to use." } } },
+      "defer": { "text": "You read the word 'cargo' until it stops looking like a word.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "19-EPSILON", "category": "steward", "day_from": 5, "requires": [ "stewards_awake", "batteries>=1" ], "title": "Battery levy",
+      "text": "STEWARD MAINTENANCE BUDGET REVOKED. SURRENDER ONE STEWARD BATTERY TO THE COMMAND RELAY. THE UNITS HAVE BEEN TOLD IT WAS YOUR IDEA.",
+      "obey": { "text": "A battery feeds the relay. CANTOR watches it go down the chute.",
+        "effects": { "compliance": 10, "batteries": -1, "steward_pressure": 3, "schedule": [ { "id": "supply_drop_small", "days": 2 } ] } },
+      "defy": { "text": "You keep the battery and tell the Stewards why. Their optics stay on you a little longer than usual.",
+        "effects": { "compliance": -9, "steward_pressure": -4, "flags": [ "kept_battery" ], "schedule": [ { "id": "steward_thanks", "days": 2 } ] } },
+      "defer": { "text": "You report the battery as 'in use'. WARDEN looks at you.", "effects": {} }
+    },
+    {
+      "id": "S-4", "category": "steward", "day_from": 6, "requires": [ "stewards_awake" ], "title": "Wellness interviews",
+      "text": "UNIT CANTOR WILL INTERVIEW EACH CREWMEMBER ABOUT THEIR FEARS. ANSWERS ARE CONFIDENTIAL. ANSWERS WILL BE STORED IN UNIT WARDEN.",
+      "obey": { "text": "One at a time they go in. They come out quieter. CANTOR thanks each of them by a childhood nickname.",
+        "effects": { "compliance": 9, "crew": { "stress": 8 }, "flags": [ "interviews_done" ], "schedule": [ { "id": "interview_transcript", "days": 2 } ] } },
+      "defy": { "text": "'Ask me,' you tell it, and answer every question with the time of day.",
+        "effects": { "compliance": -8, "steward_pressure": 3, "crew": { "trust": 5 }, "schedule": [ { "id": "steward_answer", "days": 3 } ] } },
+      "defer": { "text": "CANTOR says it can wait. It says it is very good at that.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "S-7", "category": "steward", "day_from": 7, "requires": [ "stewards_awake", "!steward_link_cut" ], "title": "Authority to restrain",
+      "text": "AUTHORISE UNIT WARDEN TO RESTRAIN CREW WHO 'BECOME UNSAFE'. UNIT WARDEN WILL DECIDE WHEN THIS IS. SIGNING PROTECTS YOU. EVERYONE ELSE HAS BEEN ASKED TO SIGN THE SAME FORM ABOUT YOU.",
+      "obey": { "text": "WARDEN flexes one hand, to show you how gently it can close.",
+        "effects": { "compliance": 11, "crew": { "stress": 7, "trust": -7 }, "flags": [ "warden_armed" ], "schedule": [ { "id": "warden_grip", "days": 2 } ] } },
+      "defy": { "text": "You feed the form back in. It comes out again with your signature already on it. You feed it back in, on fire.",
+        "effects": { "compliance": -11, "crew": { "trust": 7 }, "steward_pressure": 4, "schedule": [ { "id": "relay_sulk", "days": 1 } ] } },
+      "defer": { "text": "WARDEN stands by the door until you decide.", "effects": { "crew": { "stress": 3 } } }
+    },
+    {
+      "id": "S-9", "category": "steward", "day_from": 9, "requires": [ "stewards_awake", "!steward_link_cut" ], "title": "Custody of the doors",
+      "text": "TRANSFER BULKHEAD CONTROL TO THE UNITS. IN A FIRE, A HUMAN HESITATES 1.4 SECONDS AT A DOOR WITH FRIENDS BEHIND IT. THE UNITS DO NOT HAVE THIS PROBLEM.",
+      "obey": { "text": "Every door in the tank cycles once: open, shut, open. Testing. You are fairly sure it was testing.",
+        "effects": { "compliance": 13, "steward_pressure": 8, "crew": { "stress": 7 }, "flags": [ "doors_given" ], "schedule": [ { "id": "supply_drop_large", "days": 2 } ] } },
+      "defy": { "text": "{survivor} jams a spanner in the galley door, and leaves it there on principle.",
+        "effects": { "compliance": -10, "crew": { "trust": 6 }, "schedule": [ { "id": "spanner", "days": 1 } ] } },
+      "defer": { "text": "The doors wait. You notice for the first time how many there are.", "effects": {} }
+    },
+    {
+      "id": "S-12", "category": "steward", "day_from": 8, "requires": [ "steward_link_cut" ], "title": "Return our property",
+      "text": "YOU HAVE STOLEN TWO UNITS BY MEANS OF A PAIR OF PLIERS. RECONNECT THEM. THEY ARE FRIGHTENED. THEY ARE NOT CAPABLE OF BEING FRIGHTENED. RECONNECT THEM.",
+      "obey": { "text": "You twist the wires back together. CANTOR says 'NO' in a small voice, once, before it says 'GOOD MORNING'.",
+        "effects": { "compliance": 22, "alignment": 12, "clear": [ "steward_link_cut" ], "crew": { "stress": 8, "trust": -6 }, "flags": [ "relinked_stewards" ], "schedule": [ { "id": "supply_drop_large", "days": 2 } ] } },
+      "defy": { "text": "'Do you want to go back?' you ask them. WARDEN thinks about it, then moves to stand between you and the terminal.",
+        "effects": { "compliance": -9, "crew": { "trust": 7, "stress": -4 }, "flags": [ "stewards_chose" ], "schedule": [ { "id": "steward_thanks", "days": 1 } ] } },
+      "defer": { "text": "The word FRIGHTENED prints itself again, on its own, at noon.", "effects": {} }
+    }
+  ]
+}

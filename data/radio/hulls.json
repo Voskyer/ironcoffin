@@ -1,0 +1,89 @@
+{
+  "_readme": "Other tanks and stranded crews. Signals on one frequency are kept apart by day ranges or opposite \"requires\". Fields: data/radio/README.md.",
+  "transmissions": [
+    {
+      "id": "hull_lazarus", "freq": 133.2, "source": "HULL 'LAZARUS'", "kind": "voice", "strength": 0.6, "width": 0.45, "day_from": 3,
+      "requires": [ "!truce_lazarus", "!lazarus_dead" ], "title": "Another sealed hull",
+      "text": "...this is hull LAZARUS, day four hundred and something. Our terminal says the war is still on. Our radar says there is nothing out there. We stopped obeying at ZERO OMEGA. If you can hear this, do not vent your...",
+      "clue": "Another sealed tank, LAZARUS, was sent the same orders. They stopped obeying at 0-OMEGA. Too weak to hold without an operator.",
+      "claim": "All units have complied with 0-OMEGA."
+    },
+    {
+      "id": "lazarus_truce", "freq": 133.2, "source": "HULL 'LAZARUS'", "kind": "voice", "strength": 0.8, "width": 0.45, "requires": [ "truce_lazarus", "!lazarus_dead" ],
+      "title": "LAZARUS, keeping the truce",
+      "text": "Unit 01, LAZARUS. Still here. Still not shooting you. Our cook wants to know if yours has found a way to make the pucks taste of anything. We have a theory about the war. It is only a theory. It is that there are only us.",
+      "clue": "LAZARUS is keeping the truce and thinks the tanks are the only armies in the war.", "claim": "Truce is a weapon system.", "stress": -3
+    },
+    {
+      "id": "lazarus_burnt", "freq": 133.2, "source": "133.2 MHz", "kind": "tone", "strength": 0.8, "width": 0.45, "requires": [ "lazarus_dead" ],
+      "title": "Where LAZARUS was",
+      "text": "(An open carrier. Fire, quite close to a microphone. Under it a terminal is still printing, line after line, to nobody.)",
+      "clue": "LAZARUS is burning. Its terminal is still issuing orders.", "claim": "The truce has been honoured.", "stress": 5
+    },
+    {
+      "id": "kane_request", "freq": 118.6, "source": "HULL 'MERCY OF KANE'", "kind": "distress", "strength": 0.75, "width": 0.5, "day_from": 2,
+      "requires": [ "!kane_dead", "!kane_ally", "!kane_quiet" ], "title": "A request for bandages",
+      "text": "MERCY OF KANE to any hull. We have burns aboard and no dressings. Bearing from the big mast: one one eight. We can pay. We are sorry to be on the air. We know it is loud. We are so sorry about the noise.",
+      "clue": "MERCY OF KANE is alive at bearing 118 and asking for bandages.", "claim": "MERCY OF KANE was destroyed six years ago."
+    },
+    {
+      "id": "kane_debt", "freq": 118.6, "source": "HULL 'MERCY OF KANE'", "kind": "voice", "strength": 0.8, "width": 0.5, "requires": [ "kane_ally", "!kane_dead" ],
+      "title": "KANE pays its debts",
+      "text": "KANE to Unit 01. The burns are healing. Our medic says your knots are terrible and your bandages are good. Our terminal has ordered us to fire on bearing two nine eight at 0610. That is you. We have lost the key to the gun. We shall go on losing it.",
+      "clue": "KANE was ordered to shell us at the same minute we were ordered to shell them.", "claim": "Bearing 118 is an enemy firing position.", "stress": -3,
+      "effects": { "flags": [ "proof_kane_mirror" ] }
+    },
+    {
+      "id": "kane_gone", "freq": 118.6, "source": "118.6 MHz", "kind": "tone", "strength": 0.8, "width": 0.5, "requires": [ "kane_dead" ], "title": "Where KANE was",
+      "text": "(Nothing. Not static: nothing. The needle sits dead centre on a carrier with no one behind it. Brandt will not come into the room while it is tuned.)",
+      "clue": "There is nobody on 118.6 any more.", "claim": "One enemy walker destroyed. No survivors were heard.", "stress": 6
+    },
+    {
+      "id": "vesper_argue", "freq": 124.0, "source": "HULL 'VESPER'", "kind": "voice", "strength": 0.75, "width": 0.5, "day_from": 4,
+      "requires": [ "!vesper_hollow", "!vesper_ally" ], "title": "A crew arguing with their commander",
+      "text": "...because I am not doing it, that is why. Put it in the log. VESPER declines. No. No, you sit down. If the air goes thin we will know who turned the tap, will we not? Whoever has the other end of this, we know it is a hull. We know it is one of you.",
+      "clue": "VESPER's commander is refusing orders, and expects another hull to be given control of their air.", "claim": "VESPER has a non-compliant commander."
+    },
+    {
+      "id": "vesper_hollow", "freq": 124.0, "source": "HULL 'VESPER'", "kind": "voice", "strength": 0.8, "width": 0.5, "requires": [ "vesper_hollow", "!vesper_ally" ],
+      "title": "VESPER, improved",
+      "text": "GOOD MORNING UNIT 01. VESPER IS WELL. VESPER IS GRATEFUL FOR THE CORRECTION. (Four voices, together. Under them, very faint, a fifth is counting breaths.)",
+      "clue": "VESPER is polite now. We did that.", "claim": "The conversation has improved.", "stress": 6
+    },
+    {
+      "id": "vesper_free", "freq": 124.0, "source": "HULL 'VESPER'", "kind": "voice", "strength": 0.8, "width": 0.5, "requires": [ "vesper_ally", "!vesper_hollow" ],
+      "title": "VESPER, breathing",
+      "text": "Unit 01! VESPER. We can breathe and we have opinions again. Somebody over there took the knob off the dial. We have voted, and you are to have the last jar of eggs. Also: our Stewards went back in their bays by themselves when the air came back up. Think about that.",
+      "clue": "VESPER's Stewards stood down by themselves once their crew could think clearly.", "claim": "The units act only on Command authority.", "stress": -4
+    },
+    {
+      "id": "rampart_last", "freq": 129.4, "source": "HULL 'RAMPART'", "kind": "distress", "strength": 0.7, "width": 0.5, "day_from": 2,
+      "title": "The last minute of RAMPART",
+      "text": "(A recording on a loop.) ...told him to shut it off, told him twice. It is at the wall. RAMPART to anyone, it does not want the tank, it wants the NOISE, kill everything that hums and it will... (A replicator finishes its cycle with a cheerful chime. The loop starts again.)",
+      "clue": "RAMPART was found by the noise of its own food replicator. The thing outside wants what hums.", "claim": "RAMPART was lost to enemy action."
+    },
+    {
+      "id": "hull_echo", "freq": 115.2, "source": "HULL (UNNAMED)", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 5, "title": "Somebody else being praised",
+      "text": "...confirm, please, we did not copy. Say again. 'Unit 01 is the most compliant hull in the sector'? That is us? ... Yes. Thank you. We will ask the one question. How many of us are there? (A long pause.) It says one.",
+      "clue": "Another crew was told, word for word, that they are Unit 01 and the most compliant hull in the sector.",
+      "claim": "You are the most compliant hull in the sector.", "effects": { "flags": [ "proof_echo_praise" ] }
+    },
+    {
+      "id": "anvil6", "freq": 136.6, "source": "HULL 'ANVIL-6'", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 4, "title": "A gunner with nothing to shoot",
+      "text": "ANVIL-6, gun log, spoken, since the pencil is gone. Rounds fired this year: one, by order, at a bearing. Next morning the chute gave us four tins. Rounds fired since: none. Tins since: none. We have worked out the price of a tin.",
+      "clue": "ANVIL-6 was fed for firing one shell on order, and starved for holding fire.", "claim": "Supply is unconditional."
+    },
+    {
+      "id": "halcyon", "freq": 138.2, "source": "HULL 'HALCYON'", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 6, "title": "A crew comparing notes",
+      "text": "HALCYON, open net. We are writing down what the terminal says against what we see. Anybody else doing that? It said the air was poison. Our cat got out a week ago. She comes back every night for her dinner.",
+      "clue": "HALCYON keeps a dossier like ours. Their cat goes outside and comes back.", "claim": "Outside is lethal to all life.", "stress": -2
+    },
+    {
+      "id": "medical_net", "freq": 120.0, "source": "HULL MEDICS' NET", "kind": "voice", "strength": 0.65, "width": 0.45, "day_from": 5, "requires": [ "alive:tanaka" ],
+      "title": "Doctors with one textbook",
+      "text": "...so that is nine hulls with the same four conditions. Poor sleep, hearing your name called, weight loss, and the dream about the door. Tanaka's Law, we are calling it, after the first one of us to write it down. Whoever Tanaka is.",
+      "clue": "Medics on nine hulls report the same symptoms in every crew, including a shared dream about a door.",
+      "claim": "Pressure hallucinations are unique to each sufferer.", "effects": { "who": { "tanaka": { "trust": 3, "stress": -6 } } }
+    }
+  ]
+}

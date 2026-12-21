@@ -105,6 +105,35 @@ public partial class OptionsPanel : PanelContainer
         return p;
     }
 
+    /// <summary>The key list shown on the Controls page, one string per column. New keys go here so the page and the checks stay in step.</summary>
+    public static readonly string[] KeyColumns =
+    {
+            "SCRAMBLE (PHASE 1)\n" +
+            "WASD / ARROWS   sprint\n" +
+            "E / CLICK       grab, bark orders\n" +
+            "ENTER           seal hatch early\n\n" +
+            "ANYWHERE\n" +
+            "ESC             pause menu\n" +
+            "F11             window / borderless",
+            "TANK (PHASE 2)\n" +
+            "1 2 3 / UP DOWN deck select\n" +
+            "TAB / SHIFT+TAB next / previous deck\n" +
+            "CLICK crew, then station\n" +
+            "C               crew care sheet\n" +
+            "T               radio console\n" +
+            "V               periscope\n" +
+            "L               comms log / dossier\n" +
+            "SPACE           silent running\n" +
+            "ENTER           end day / confirm",
+            "\n" +
+            "WASD            pan camera\n" +
+            "WHEEL           zoom\n" +
+            "RIGHT CLICK     deselect\n" +
+            "1 2 3           answers\n" +
+            "A D             tune radio, turn scope\n" +
+            "R               restart (lost)",
+    };
+
     Control Controls()
     {
         var p = Page();
@@ -114,30 +143,7 @@ public partial class OptionsPanel : PanelContainer
         p.AddChild(new HSeparator());
         var keys = new HBoxContainer();
         keys.AddThemeConstantOverride("separation", 28);
-        keys.AddChild(UiKit.Label(
-            "SCRAMBLE (PHASE 1)\n" +
-            "WASD / ARROWS   sprint\n" +
-            "E / CLICK       grab, bark orders\n" +
-            "ENTER           seal hatch early\n\n" +
-            "ANYWHERE\n" +
-            "ESC             pause menu\n" +
-            "F11             window / borderless", 12, UiKit.Phosphor));
-        keys.AddChild(UiKit.Label(
-            "TANK (PHASE 2)\n" +
-            "1 2 3 / UP DOWN deck select\n" +
-            "CLICK crew, then station\n" +
-            "C               crew care sheet\n" +
-            "T               radio console\n" +
-            "SPACE           silent running\n" +
-            "ENTER           end day / confirm", 12, UiKit.Phosphor));
-        keys.AddChild(UiKit.Label(
-            "\n" +
-            "WASD            pan camera\n" +
-            "WHEEL           zoom\n" +
-            "RIGHT CLICK     deselect\n" +
-            "1 2 3           answers\n" +
-            "A D / WHEEL     tune radio\n" +
-            "R               restart (lost)", 12, UiKit.Phosphor));
+        foreach (var column in KeyColumns) keys.AddChild(UiKit.Label(column, 12, UiKit.Phosphor));
         p.AddChild(keys);
         return p;
     }
