@@ -46,7 +46,21 @@ xvfb-run -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 --
 godot --headless --path . --export-release "Windows Desktop" build/windows/IronCoffin.exe          # only when asked
 ```
 **Testing workflow (updated 2026-12-21): the user tests directly in the Godot editor from `main`. Do NOT compile or package Windows `.exe` / `.zip` builds unless explicitly requested.** If one is requested, ship the exe with its `data_IronCoffin_windows_x86_64` folder (C# needs it). `build/` is git-ignored.
-Opening in the editor needs Godot 4.8 **.NET** edition + the **.NET 10 SDK**.
+
+### Play from the Godot editor (Windows)
+Needs **both**, or C# scripts cannot load:
+- **Godot 4.8 .NET edition**: `Godot_v4.8-stable_mono_win64.zip` (https://github.com/godotengine/godot/releases/tag/4.8-stable). Extract the whole zip and keep the `GodotSharp` folder beside the exe. The standard `Godot_v4.8-stable_win64.exe` cannot run C#.
+- **.NET 10 SDK x64** (https://dotnet.microsoft.com/download/dotnet/10.0). The *Runtime* alone cannot compile. Check: `dotnet --list-sdks` prints a `10.0.x` line. Restart Godot after installing.
+
+Launch:
+1. Get the latest `main` (GitHub > Code > Download ZIP, then extract; or `git pull`).
+2. Run `Godot_v4.8-stable_mono_win64.exe` > Import > pick the `project.godot` that sits beside `IronCoffin.csproj` > Import & Edit.
+3. Press **F5** (Play). Godot compiles the C# itself, then runs `res://scenes/Main.tscn` -> `res://scripts/Main.cs` -> Phase 1. Standing in the DROP HATCH at 00:00 (or pressing `Enter` there) leads to Phase 2.
+
+| Error | Cause |
+|---|---|
+| `No loader found for resource: res://scripts/Main.cs` / `referenced non-existent resource` | Standard Godot opened; use the .NET edition. The file is NOT missing or miscased. |
+| `Cannot instantiate C# script because the associated class could not be found` | C# not compiled: install the .NET 10 SDK, restart Godot, press F5, read the MSBuild tab. |
 
 ## Controls
 Phase 1: WASD/Arrows sprint · `E`/click grab or bark orders · step into DROP HATCH to bank · `Enter` in hatch seals early.
@@ -60,3 +74,4 @@ Phase 2: `1`/`2`/`3` or Up/Down decks · click crew/card, then click station (an
 ## Status
 - 2026-12-21: greybox prototype v0.1 — both phases playable, 61/61 smoke checks pass, Windows x86_64 build exported.
 - 2026-12-21: v0.2 — Phase 2 pivoted to turn-based daily cycle (morning terminal, paused planning, watch resolution with event modals); M.O.T.H.E.R. renamed A.E.G.I.S.; Deck 3 framing fixed (right panel narrowed to 300px, zoom 1.12). 75/75 smoke checks. No exe built (editor testing).
+- 2026-12-21: "missing `res://scripts/Main.cs`" report: repo paths/casing were correct; reproduced by opening the project in non-.NET Godot. Clean clone + .NET editor + F5 verified through Phase 1 -> Phase 2. Added editor launch steps; no code changes.
