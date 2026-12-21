@@ -28,6 +28,8 @@ public static class CrewDraw
     {
         int size = s.FrameSize;
         var pivot = s.Clip.Pivot(a.Facing);
+        // pivots are measured on the right-hand sheets; a left-hand sheet drawn for real (not flipped) has them on the other side
+        if (s.Clip.Faced && !s.Mirrored && (a.Facing is Facing.SW or Facing.NW)) pivot.X = size - pivot.X;
         var src = new Rect2(a.Frame(s, seed) * size, 0, size, size);
         ci.DrawSetTransform(ground - new Vector2(0, s.Clip.Faced ? a.Lift : 0f), 0f, new Vector2(s.Mirrored ? -1f : 1f, 1f));
         ci.DrawTextureRectRegion(s.Tex, new Rect2(-pivot, new Vector2(size, size)), src, tint ?? Colors.White);
