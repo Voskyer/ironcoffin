@@ -6,8 +6,6 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-public enum RationLevel { None, Half, Full }
-
 /// <summary>Turn-based tank simulation. A day is resolved as 4 discrete watches; nothing runs on a live clock.
 /// The scene supplies station staffing; interruptions are queued as GameEvents for the player to decide.</summary>
 public sealed partial class TankSim
@@ -20,7 +18,6 @@ public sealed partial class TankSim
     // Stores
     public float Rations = 6, Water = 6, Pucks = 4, Coolant = 30, Shells = 2, Medkits = 1, Batteries, Tapes, Ammo, Rifles, SpareParts;
     public bool SilentRunning { get; private set; }
-    public RationLevel Rationing = RationLevel.Full;
     public int Day = 1, Watch;
     public float NoiseSpike;
     public readonly Threat Threat = new();
@@ -37,13 +34,16 @@ public sealed partial class TankSim
     readonly Random _rng;
     bool _sabotagedToday;
 
+    /// <summary>Things the crew will talk about tomorrow morning (impact, spike, steward, broadcast, theft).</summary>
+    public readonly HashSet<string> Overnight = new();
+
     public TankSim(int seed = 1337) { _rng = new Random(seed); }
 
     public bool Staffed(string id) => StaffCount(id) > 0;
     public bool RadarOnline => Staffed("radar") && !SilentRunning;
     public bool CanFire => Staffed("scope") && !SilentRunning && Shells > 0;
     public float ReactorStability => Mathf.Clamp(100f - Mathf.Max(0f, Heat - 30f) * 1.25f, 0f, 100f);
-    public float Morale => Humans.Count == 0 ? 0f : 100f - Humans.Average(h => h.Stress);
+    public float Morale => !Living.Any() ? 0f : 100f - Living.Average(h => h.Stress);
     public string StewardState => Compliance >= 40f ? "DOCILE" : Compliance >= 20f ? "WATCHFUL" : "ROGUE";
     public bool StewardsObeyCommander => StewardState != "ROGUE";
     public string DayLabel => $"DAY {Day}";
@@ -96,7 +96,7 @@ public sealed partial class TankSim
         ResolveCrew();
         ResolveStewards();
         ResolveThreat();
-        if (heatBefore < 85f && Heat >= 85f) Events.Enqueue(ReactorSpikeEvent());
+        if (heatBefore < 85f && Heat >= 85f) { Events.Enqueue(ReactorSpikeEvent()); Overnight.Add("spike"); }
         Watch++;
     }
 
@@ -132,26 +132,6 @@ public sealed partial class TankSim
         if (Staffed("hullhatch") && Hull < 100f) Hull = Mathf.Min(100f, Hull + 5f);
     }
 
-    void ResolveCrew()
-    {
-        foreach (var h in Humans)
-        {
-            float ds = 1f;
-            if (SilentRunning) ds += 5f;
-            if (Cold > 50f) ds += 4f;
-            if (Heat > 85f && h.Deck == 2) { ds += 8f; h.Health -= 15f; }
-            if (h.OnStation && h.AssignedStation == "bunks") { ds -= 15f; h.Health += 6f; }
-            if (h.OnStation && h.AssignedStation == "entertainment") ds -= Tapes > 0 ? 20f : 12f;
-            if (h.Deck == 1 && Staffed("medbay") && h.Health < 100f && Medkits > 0f)
-            {
-                h.Health += 15f;
-                Medkits = Mathf.Max(0f, Medkits - 0.25f);
-            }
-            h.Stress = Mathf.Clamp(h.Stress + ds, 0f, 100f);
-            h.Health = Mathf.Clamp(h.Health, 0f, 100f);
-        }
-    }
-
     void ResolveStewards()
     {
         foreach (var s in Stewards)
@@ -165,13 +145,16 @@ public sealed partial class TankSim
             s.Dormant = s.Battery <= 0f;
             if (s.Dormant && !was) { s.Stop(); s.OnStation = false; }
             if (!was && (s.Dormant || (s.Battery < 15f && s.Battery + 6f >= 15f)))
+            {
                 Events.Enqueue(StewardAnomalyEvent(s));
+                Overnight.Add("steward");
+            }
         }
         if (StewardState == "ROGUE" && !_sabotagedToday && Roll() < 0.5)
         {
             _sabotagedToday = true;
             var actor = Stewards.FirstOrDefault(s => !s.Dormant);
-            if (actor != null) Events.Enqueue(SabotageEvent(actor));
+            if (actor != null) { Events.Enqueue(SabotageEvent(actor)); Overnight.Add("steward"); }
         }
     }
 
@@ -184,25 +167,5 @@ public sealed partial class TankSim
         s.Dormant = false;
         Say($"Fresh battery slotted into {s.Name}. Its optics flicker back on.");
         return true;
-    }
-
-    /// <summary>End of the day: issue rations/water by the chosen level, then roll the calendar.</summary>
-    public void CloseDay()
-    {
-        int mouths = Humans.Count;
-        float per = Rationing switch { RationLevel.Full => 1f, RationLevel.Half => 0.5f, _ => 0f };
-        float need = mouths * per;
-        bool hungry = Rations < need, thirsty = Water < need;
-        Rations = Mathf.Max(0f, Rations - need);
-        Water = Mathf.Max(0f, Water - need);
-        float stress = Rationing switch { RationLevel.Half => 6f, RationLevel.None => 12f, _ => 0f };
-        float hurt = Rationing == RationLevel.None ? 10f : 0f;
-        if (hungry || thirsty) { stress += 12f; hurt += 8f; }
-        foreach (var h in Humans) { h.Stress = Mathf.Clamp(h.Stress + stress, 0f, 100f); h.Health = Mathf.Clamp(h.Health - hurt, 0f, 100f); }
-        Say($"Rations issued: {Rationing.ToString().ToUpper()} ({need:0.#} each of food/water)." +
-            $"{(hungry ? " NOT ENOUGH FOOD." : "")}{(thirsty ? " NOT ENOUGH WATER." : "")}");
-        Day++;
-        Watch = 0;
-        _sabotagedToday = false;
     }
 }

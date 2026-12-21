@@ -14,6 +14,7 @@ public sealed class Station
     public Color Color;
     public float Height = 22f;
     public bool StewardDock;
+    public bool Living; // a facility people live in, not a post that must be manned
 }
 
 /// <summary>The Iron Coffin: three stacked, windowless iso decks linked by a lift shaft ('L', same cells on every deck).</summary>
@@ -21,16 +22,17 @@ public static class TankLayout
 {
     public static readonly string[] DeckNames = { "DECK 1 - COMMAND & GUNNERY", "DECK 2 - HABITAT & GALLEY", "DECK 3 - ENGINEERING & CONTAINMENT" };
 
+    // Stations are built INTO the back (y=0) and left (x=0) bulkheads. Only the war table, dining table and core are islands.
     static readonly string[] Deck1 =
     {
         "################",
+        "#..RRR...MMM...#",
         "#..............#",
-        "#.WWW....RR....#",
-        "#.WWW....RR....#",
         "#..............#",
-        "#...........MM.#",
-        "#.SS........MM.#",
-        "#.SS...........#",
+        "#SS...WWW......#",
+        "#SS...WWW......#",
+        "#SS............#",
+        "#..............#",
         "#..............#",
         "#..........LL..#",
         "#..........LL..#",
@@ -40,34 +42,39 @@ public static class TankLayout
     static readonly string[] Deck2 =
     {
         "################",
-        "#..............#",
-        "#.BB.BB...FF...#",
-        "#.BB.BB...FF...#",
+        "#BB.BB.BB.FFFF.#",
         "#..............#",
         "#..............#",
-        "#.DD.......EE..#",
-        "#.DD.......EE..#",
-        "#..............#",
+        "#SS..........EE#",
+        "#SS....TTT...EE#",
+        "#......TTT...EE#",
+        "#DD............#",
+        "#DD............#",
         "#..........LL..#",
-        "#..........LL..#",
+        "#PPP.......LL..#",
         "################",
     };
 
     static readonly string[] Deck3 =
     {
         "################",
+        "#XX...GG.QQ....#",
         "#..............#",
-        "#.XX....KKK....#",
-        "#.XX....KKK..VV#",
-        "#.......KKK..VV#",
         "#............VV#",
+        "#....KKK.....VV#",
+        "#....KKK.....VV#",
+        "#....KKK.......#",
         "#..............#",
-        "#.GG..QQ.......#",
-        "#.GG..QQ.......#",
+        "#..............#",
         "#..........LL..#",
         "#..........LL..#",
         "################",
     };
+
+    /// <summary>Wall-built fixtures per deck: back wall by x (16), left wall by y (12).
+    /// L locker, F fuse panel, V valve, P pipes, C CRT sub-screen, A amber lamp, R ribs.</summary>
+    public static readonly string[] BackWall = { "RLPFCPCFPCLCFPLR", "RALPALPALFCPCFAR", "RVVPAFCPCFCPVVPR" };
+    public static readonly string[] LeftWall = { "RPLFCPCLFPAR", "RLFPVPALCPLR", "RVPFCVPFLVPR" };
 
     public static List<DeckGrid> BuildDecks() => new()
     {
@@ -77,43 +84,48 @@ public static class TankLayout
     public static List<Station> BuildStations() => new()
     {
         // Deck 1 - Command & Gunnery
-        new() { Id = "wartable", Name = "WAR TABLE", Deck = 0, Prop = 'W', Access = new[] { new Vector2I(3, 4) },
+        new() { Id = "wartable", Name = "WAR TABLE", Deck = 0, Prop = 'W', Access = new[] { new Vector2I(7, 6) },
             Color = new(0.38f, 0.40f, 0.30f), Height = 14f, Effect = "Plans engagements: better firing odds" },
-        new() { Id = "radar", Name = "RADAR / SONAR", Deck = 0, Prop = 'R', Access = new[] { new Vector2I(9, 4) },
+        new() { Id = "radar", Name = "RADAR / SONAR", Deck = 0, Prop = 'R', Access = new[] { new Vector2I(4, 2) },
             Color = new(0.25f, 0.45f, 0.32f), Height = 26f, Effect = "Unmanned = blind (no blips, only hull thuds)" },
-        new() { Id = "scope", Name = "GUNNER'S SCOPE", Deck = 0, Prop = 'S', Access = new[] { new Vector2I(4, 7) },
+        new() { Id = "scope", Name = "GUNNER'S SCOPE", Deck = 0, Prop = 'S', Access = new[] { new Vector2I(3, 5) },
             Color = new(0.45f, 0.36f, 0.28f), Height = 24f, Effect = "Unmanned = cannot fire" },
-        new() { Id = "terminal", Name = "A.E.G.I.S. TERMINAL", Deck = 0, Prop = 'M', Access = new[] { new Vector2I(11, 6) },
+        new() { Id = "terminal", Name = "A.E.G.I.S. TERMINAL", Deck = 0, Prop = 'M', Access = new[] { new Vector2I(10, 2) },
             Color = new(0.20f, 0.36f, 0.24f), Height = 30f, Effect = "Command terminal: orders & dilemmas" },
         // Deck 2 - Habitat & Galley
-        new() { Id = "bunks", Name = "BUNKS", Deck = 1, Prop = 'B',
-            Access = new[] { new Vector2I(2, 4), new Vector2I(3, 4), new Vector2I(5, 4), new Vector2I(6, 4) },
-            Color = new(0.36f, 0.36f, 0.42f), Height = 16f, Effect = "Rest: stress and health recover" },
-        new() { Id = "replicator", Name = "FOOD REPLICATOR", Deck = 1, Prop = 'F', Access = new[] { new Vector2I(10, 4) },
+        new() { Id = "bunks", Name = "SLEEPING QUARTERS", Living = true, Deck = 1, Prop = 'B',
+            Access = new[] { new Vector2I(1, 2), new Vector2I(2, 2), new Vector2I(4, 2), new Vector2I(5, 2), new Vector2I(7, 2), new Vector2I(8, 2) },
+            Color = new(0.36f, 0.36f, 0.42f), Height = 16f, Effect = "Rest day: fatigue, stress and health recover" },
+        new() { Id = "replicator", Name = "KITCHEN / REPLICATOR", Deck = 1, Prop = 'F', Access = new[] { new Vector2I(11, 2), new Vector2I(12, 2) },
             Color = new(0.55f, 0.45f, 0.25f), Height = 26f, Effect = "Unmanned = pucks don't convert to rations" },
-        new() { Id = "medbay", Name = "MEDBAY", Deck = 1, Prop = 'D', Access = new[] { new Vector2I(4, 6) },
-            Color = new(0.60f, 0.30f, 0.28f), Height = 14f, Effect = "Heals crew on this deck (uses medkits)" },
-        new() { Id = "entertainment", Name = "ENTERTAINMENT", Deck = 1, Prop = 'E',
-            Access = new[] { new Vector2I(10, 6), new Vector2I(11, 8) },
+        new() { Id = "medbay", Name = "MEDBAY", Deck = 1, Prop = 'D', Access = new[] { new Vector2I(3, 7), new Vector2I(3, 8) },
+            Color = new(0.60f, 0.30f, 0.28f), Height = 14f, Effect = "Medic treats whoever is worst off (uses medkits)" },
+        new() { Id = "entertainment", Name = "DOWNTIME CORNER", Living = true, Deck = 1, Prop = 'E',
+            Access = new[] { new Vector2I(12, 4), new Vector2I(12, 5), new Vector2I(12, 6) },
             Color = new(0.50f, 0.35f, 0.55f), Height = 18f, Effect = "Tapes: lowers stress, adds noise" },
+        new() { Id = "washroom", Name = "SHOWER / WASHROOM", Deck = 1, Prop = 'S', Living = true, Access = new[] { new Vector2I(3, 4), new Vector2I(3, 5) },
+            Color = new(0.34f, 0.46f, 0.48f), Height = 30f, Effect = "Wash: +hygiene, uses 0.5 water each" },
+        new() { Id = "dining", Name = "DINING TABLE", Deck = 1, Prop = 'T', Living = true,
+            Access = new[] { new Vector2I(7, 4), new Vector2I(8, 4), new Vector2I(9, 4), new Vector2I(6, 5), new Vector2I(10, 5), new Vector2I(6, 6), new Vector2I(10, 6), new Vector2I(8, 7) },
+            Color = new(0.46f, 0.38f, 0.28f), Height = 13f, Effect = "Eat and talk: lowers stress" },
         // Deck 3 - Engineering & Containment
-        new() { Id = "hullhatch", Name = "HULL HATCH", Deck = 2, Prop = 'X', Access = new[] { new Vector2I(4, 2) },
+        new() { Id = "hullhatch", Name = "HULL HATCH", Deck = 2, Prop = 'X', Access = new[] { new Vector2I(2, 2) },
             Color = new(0.42f, 0.40f, 0.36f), Height = 12f, Effect = "Patch the hull from inside" },
         new() { Id = "reactor", Name = "CONTAINMENT CORE", Deck = 2, Prop = 'K',
-            Access = new[] { new Vector2I(9, 5), new Vector2I(7, 3) },
+            Access = new[] { new Vector2I(8, 5), new Vector2I(6, 7) },
             Color = new(0.30f, 0.55f, 0.30f), Height = 40f, Effect = "Unmanned = heat/instability climbs" },
         new() { Id = "coolant", Name = "COOLANT / VENTING", Deck = 2, Prop = 'V', Access = new[] { new Vector2I(12, 4) },
             Color = new(0.30f, 0.48f, 0.58f), Height = 34f, Effect = "Bleeds reactor heat (uses coolant)" },
-        new() { Id = "bay1", Name = "STEWARD BAY A", Deck = 2, Prop = 'G', Access = new[] { new Vector2I(4, 8) },
+        new() { Id = "bay1", Name = "STEWARD BAY A", Deck = 2, Prop = 'G', Access = new[] { new Vector2I(6, 2) },
             Color = new(0.40f, 0.42f, 0.46f), Height = 36f, StewardDock = true, Effect = "Steward dock: recharge & oil" },
-        new() { Id = "bay2", Name = "STEWARD BAY B", Deck = 2, Prop = 'Q', Access = new[] { new Vector2I(8, 8) },
+        new() { Id = "bay2", Name = "STEWARD BAY B", Deck = 2, Prop = 'Q', Access = new[] { new Vector2I(9, 2) },
             Color = new(0.40f, 0.42f, 0.46f), Height = 36f, StewardDock = true, Effect = "Steward dock: recharge & oil" },
     };
 
     /// <summary>Arrival cells on Deck 3 next to the hull hatch, where the boarding party drops in.</summary>
     public static readonly Vector2I[] ArrivalCells =
     {
-        new(4, 1), new(5, 1), new(5, 2), new(6, 1), new(6, 2), new(5, 3), new(6, 3),
+        new(3, 2), new(4, 2), new(3, 3), new(4, 3), new(5, 3), new(3, 4), new(3, 5),
     };
 
     public static Station StationAt(IEnumerable<Station> stations, int deck, Vector2I cell, DeckGrid grid) =>

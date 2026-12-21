@@ -11,7 +11,7 @@ public static class TankSmokeTests
     static void Key(TankScene t, Godot.Key k) => t._UnhandledInput(new InputEventKey { PhysicalKeycode = k, Pressed = true });
 
     /// <summary>Press END DAY and resolve to the next morning, answering every event with `pick` (default: last enabled option).</summary>
-    static int ResolveDay(TankScene t, System.Func<GameEvent, int> pick = null)
+    internal static int ResolveDay(TankScene t, System.Func<GameEvent, int> pick = null)
     {
         int events = 0;
         t.EndDay();
@@ -30,6 +30,7 @@ public static class TankSmokeTests
     {
         if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Obey);
         t.Cycle.CloseTerminal();
+        t.Cycle.EndBriefing();
     }
 
     public static void Run(Main main)
@@ -51,7 +52,11 @@ public static class TankSmokeTests
         Check("day 1: terminal can't close before the directive is answered", !cyc.CloseTerminal());
         float comp = sim.Compliance;
         t.Aegis.Answer(OrderReply.Defer);
-        Check("day 1: DEFER costs compliance and closes the terminal", sim.Compliance < comp && cyc.CloseTerminal() && cyc.Phase == DayPhase.Planning);
+        Check("day 1: DEFER costs compliance and closes the terminal", sim.Compliance < comp && cyc.CloseTerminal() && cyc.Phase == DayPhase.Briefing);
+        DailyLifeTests.Breakfast(t);
+        Check("day 1: breaking the huddle starts planning", cyc.EndBriefing() && cyc.Phase == DayPhase.Planning);
+        foreach (var h in sim.Living) { h.Food = Core.Share.Normal; h.Water = Core.Share.Normal; }
+        sim.Promises.Clear();
 
         // ---- planning is paused ----
         float heat = sim.Heat, hull = sim.Hull;
@@ -82,11 +87,12 @@ public static class TankSmokeTests
         comp = sim.Compliance;
         t.Aegis.Answer(OrderReply.Defy);
         Check("day 2: DEFY lowers compliance", sim.Compliance < comp);
-        cyc.CloseTerminal();
+        ToPlanning(t);
 
         // ---- manned reactor cools; event pause on radar contact ----
         var reyes = t.Crew.First(c => c.Id == "reyes");
         t.Assign(reyes, t.StationById("reactor"));
+        reyes.Shift = Core.ShiftKind.Double;
         sim.Heat = 70f;
         sim.ContactChance = 1f;
         t.EndDay();
@@ -101,7 +107,7 @@ public static class TankSmokeTests
         cyc.Choose(ev.Options.FindIndex(o => o.Label == "HOLD POSITION"));
         sim.ContactChance = 0f;
         int more = ResolveDay(t, e => e.Options.FindLastIndex(o => o.Enabled));
-        Check("resolution: manned reactor cools", reyes.OnStation && sim.Heat < 70f, $"heat {sim.Heat:0}");
+        Check("resolution: manned reactor cools", sim.Heat < 70f, $"heat {sim.Heat:0}");
         Check("resolution: contact closes in and pauses again on hull impact or loses track", more >= 0);
         ToPlanning(t);
 
@@ -112,11 +118,12 @@ public static class TankSmokeTests
         Check("planning: Steward staffs the scope; gun can fire", steward.OnStation && sim.CanFire);
         Key(t, Godot.Key.Space);
         Check("planning: Silent Running toggles on", sim.SilentRunning && sim.Power <= 20f);
-        sim.Rationing = RationLevel.Half;
+        foreach (var h in sim.Living) h.Food = Core.Share.Reduced;
+        sim.Heat = 40f;
         rations = sim.Rations = 10f;
         ResolveDay(t);
         Check("resolution: Silent Running keeps noise at 5 and radar/guns dark", sim.Noise <= 6f && !sim.RadarOnline && !sim.CanFire);
-        Check("resolution: half rations consumed", Mathf.IsEqualApprox(sim.Rations, Mathf.Max(0f, rations - mouths * 0.5f)), $"{rations} -> {sim.Rations}");
+        Check("resolution: reduced rations consumed (1/2 each)", Mathf.IsEqualApprox(sim.Rations, Mathf.Max(0f, rations - mouths * 0.5f)), $"{rations} -> {sim.Rations}");
         ToPlanning(t); // day-4 directive 3-DELTA (obeyed) forces engines back on by itself
         bool before = sim.SilentRunning;
         Key(t, Godot.Key.Space);
@@ -132,12 +139,16 @@ public static class TankSmokeTests
         ToPlanning(t);
         t.Assign(reyes, t.StationById("bunks"));
         sim.Heat = 75f;
+        sim.Hull = 100f;
+        sim.Threat.Active = false;
         seen = "";
         ResolveDay(t, e => { seen += e.Title + ";"; return e.Options.FindLastIndex(o => o.Enabled); });
         Check("resolution: reactor spike pauses with a decision", seen.Contains("REACTOR SPIKE"), seen);
         Check("broadcast: abandoned crew can interrupt a watch", t.Aegis.MaybeBroadcast(1f)?.Title == "ABANDONED CREW BROADCAST");
 
         ToPlanning(t);
+        DailyLifeTests.Run(t);
+        BalanceProbe.Run(t);
         sim.Compliance = 10f;
         Check("stewards: rogue Stewards refuse the Commander", !t.Assign(t.Crew.Last(), t.StationById("reactor")));
         Check("text: no M.O.T.H.E.R. left in the log", !sim.Log.Any(l => l.Contains("MOTHER") || l.Contains("M.O.T.H.E.R")));

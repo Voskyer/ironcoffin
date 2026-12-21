@@ -25,6 +25,8 @@ public sealed class AegisTerminal
     readonly TankSim _sim;
     readonly GameState _run;
     readonly Queue<Directive> _queue;
+    /// <summary>How today's directive was answered (null until answered). The crew react to it at breakfast.</summary>
+    public OrderReply? LastReply { get; private set; }
     int _commsLine;
     bool _deferredToday;
 
@@ -47,12 +49,13 @@ public sealed class AegisTerminal
     public void BeginDay()
     {
         if (Pending == null && _queue.Count > 0) Pending = _queue.Dequeue();
+        LastReply = null;
         var lost = _run.Abandoned.ToList();
         MorningComms = lost.Count == 0 ? "" :
             $"[{lost[_commsLine % lost.Count].Name.ToUpper()} // ABANDONED] {Distort(Lines[_commsLine % Lines.Length])}";
         if (lost.Count > 0)
         {
-            foreach (var h in _sim.Humans) h.Stress = Mathf.Min(100f, h.Stress + 3f);
+            foreach (var h in _sim.Living) h.Stress = Mathf.Min(100f, h.Stress + 3f);
             _commsLine++;
         }
     }
@@ -63,6 +66,7 @@ public sealed class AegisTerminal
     {
         if (Pending == null) return;
         var d = Pending;
+        LastReply = reply;
         switch (reply)
         {
             case OrderReply.Defer when d.Deferrals == 0:
@@ -83,7 +87,7 @@ public sealed class AegisTerminal
                 break;
         }
         _sim.Compliance = Mathf.Clamp(_sim.Compliance, 0f, 100f);
-        foreach (var h in _sim.Humans) h.Stress = Mathf.Clamp(h.Stress, 0f, 100f);
+        foreach (var h in _sim.Living) h.Stress = Mathf.Clamp(h.Stress, 0f, 100f);
     }
 
     /// <summary>True while today's directive still needs an answer at the morning terminal.</summary>
@@ -96,16 +100,17 @@ public sealed class AegisTerminal
         var lost = _run.Abandoned.ToList();
         if (lost.Count == 0 || _sim.Roll() >= chance) return null;
         var who = lost[(int)(_sim.Roll() * lost.Count) % lost.Count];
+        _sim.Overnight.Add("broadcast");
         return new GameEvent
         {
             Kind = "broadcast", Title = "ABANDONED CREW BROADCAST",
             Body = $"The comms speaker crackles on its own.\n\"{Distort(Lines[(int)(_sim.Roll() * Lines.Length) % Lines.Length])}\"\nIt's {who.Name}. The crew look at you.",
         }
-        .Add("ANSWER", () => { _sim.NoiseSpike += 20f; _sim.Compliance -= 8f; foreach (var h in _sim.Humans) h.Stress -= 8f;
+        .Add("ANSWER", () => { _sim.NoiseSpike += 20f; _sim.Compliance -= 8f; foreach (var h in _sim.Living) h.Stress -= 8f;
             return $"You talk to {who.Name}. The crew needed that. A.E.G.I.S. logged the transmission."; }, "-stress, +noise, -8 compliance")
-        .Add("JAM THE BAND", () => { _sim.Compliance += 3f; foreach (var h in _sim.Humans) h.Stress += 6f;
+        .Add("JAM THE BAND", () => { _sim.Compliance += 3f; foreach (var h in _sim.Living) h.Stress += 6f;
             return $"{who.Name}'s voice dissolves into static."; }, "+stress, +3 compliance")
-        .Add("LET IT PLAY", () => { foreach (var h in _sim.Humans) h.Stress += 3f; return "Nobody sleeps well."; }, "+stress");
+        .Add("LET IT PLAY", () => { foreach (var h in _sim.Living) h.Stress += 3f; return "Nobody sleeps well."; }, "+stress");
     }
 
     static string Distort(string s)

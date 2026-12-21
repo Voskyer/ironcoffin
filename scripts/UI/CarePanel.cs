@@ -1,0 +1,133 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using IronCoffin.Core;
+using IronCoffin.Phase2;
+
+namespace IronCoffin.UI;
+
+/// <summary>Commander's crew sheet (planning, [C]): each person's needs, food and water share, shift, and the day's single
+/// shower / rest / med slots.</summary>
+public partial class CarePanel : CanvasLayer
+{
+    public TankScene Tank;
+    static readonly Share[] Shares = { Share.None, Share.Reduced, Share.Normal, Share.Extra };
+    static readonly string[] ShareText = { "NONE", "LOW", "NORM", "XTRA" };
+    static readonly int[] ColW = { 145, 200, 195, 195, 165, 200 };
+    Control _root;
+    Label _totals, _quota;
+    readonly List<Action> _refresh = new();
+
+    public override void _Ready()
+    {
+        Layer = 13;
+        _root = UiKit.FullRect(new Control());
+        AddChild(_root);
+        var panel = UiKit.Panel(UiKit.Phosphor, 14);
+        panel.AddThemeStyleboxOverride("panel", UiKit.Box(new Color(0.03f, 0.05f, 0.035f, 0.98f), UiKit.Phosphor, 3, 14));
+        panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
+        panel.OffsetLeft = -590; panel.OffsetRight = 590; panel.OffsetTop = 112;
+        _root.AddChild(panel);
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 8);
+        panel.AddChild(v);
+        v.AddChild(UiKit.Label("CREW CARE & RATIONS  -  who gets what today. Everyone sees everyone's plate.", 18, UiKit.Amber));
+        var head = Row();
+        string[] titles = { "CREW", "CONDITION", "FOOD", "WATER", "SHIFT", "TODAY'S ONE SLOT EACH" };
+        for (int i = 0; i < titles.Length; i++) head.AddChild(Cell(UiKit.Label(titles[i], 12, UiKit.PhosphorDim), ColW[i]));
+        v.AddChild(head);
+        foreach (var c in Tank.Crew.Where(c => c.IsHuman)) v.AddChild(CrewRow(c));
+
+        var all = Row();
+        all.AddChild(Cell(UiKit.Label("SET EVERYONE", 12, UiKit.PhosphorDim), ColW[0] + ColW[1] + 6));
+        all.AddChild(Cell(Group(ShareText, i => { foreach (var c in Tank.Sim.Living) c.Food = Shares[i]; }, null), ColW[2]));
+        all.AddChild(Cell(Group(ShareText, i => { foreach (var c in Tank.Sim.Living) c.Water = Shares[i]; }, null), ColW[3]));
+        v.AddChild(all);
+        _totals = UiKit.Label("", 15);
+        _quota = UiKit.Label("", 14, UiKit.Amber);
+        v.AddChild(_totals); v.AddChild(_quota);
+        v.AddChild(UiKit.Label("DAY works 0600+1200, NIGHT works 1800+0000, DOUBLE works all four and is exhausting. Off-shift crew eat, wash, relax and sleep.\n" +
+                               "A double shift gives up its last watch if you grant that person a slot. Stewards work all four watches.", 12, UiKit.PhosphorDim));
+        var close = UiKit.Button("[ENTER] DONE, ASSIGN STATIONS >", 16);
+        close.CustomMinimumSize = new Vector2(0, 40);
+        close.Pressed += () => Tank.CareOpen = false;
+        v.AddChild(close);
+    }
+
+    static HBoxContainer Row()
+    {
+        var r = new HBoxContainer();
+        r.AddThemeConstantOverride("separation", 6);
+        return r;
+    }
+
+    static Control Cell(Control inner, float width)
+    {
+        inner.CustomMinimumSize = new Vector2(width, inner.CustomMinimumSize.Y);
+        return inner;
+    }
+
+    Control CrewRow(CrewMember c)
+    {
+        var row = Row();
+        var name = UiKit.Label($"{c.Name}\n{c.Role}", 13);
+        var cond = UiKit.Label("", 11);
+        row.AddChild(Cell(name, ColW[0]));
+        row.AddChild(Cell(cond, ColW[1]));
+        row.AddChild(Cell(Group(ShareText, i => c.Food = Shares[i], () => (int)c.Food), ColW[2]));
+        row.AddChild(Cell(Group(ShareText, i => c.Water = Shares[i], () => (int)c.Water), ColW[3]));
+        row.AddChild(Cell(Group(new[] { "DAY", "NIGHT", "DBL" }, i => c.Shift = (ShiftKind)i, () => (int)c.Shift), ColW[4]));
+        var care = Row();
+        foreach (var kind in new[] { CareKind.Shower, CareKind.Rest, CareKind.Med })
+        {
+            var b = UiKit.Button(kind.ToString().ToUpper(), 12);
+            b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            b.Pressed += () => { if (Tank.Planning) Tank.Sim.SetCare(kind, c); };
+            care.AddChild(b);
+            _refresh.Add(() => b.AddThemeColorOverride("font_color", Tank.Sim.Care.GetValueOrDefault(kind) == c ? UiKit.Amber : UiKit.PhosphorDim));
+        }
+        row.AddChild(Cell(care, ColW[5]));
+        _refresh.Add(() =>
+        {
+            row.Modulate = c.IsDead ? new Color(1, 1, 1, 0.3f) : Colors.White;
+            cond.Text = c.IsDead ? "DEAD"
+                : $"HUNGER {c.Hunger:0}  THIRST {c.Thirst:0}  TIRED {c.Fatigue:0}\nCLEAN {c.Hygiene:0}  STRESS {c.Stress:0}  HP {c.Health:0}\n" +
+                  (c.IsCommander ? "(you)" : $"TRUST {c.Trust:0}  RESENTMENT {c.Resentment:0}");
+            bool bad = c.Hunger > 60 || c.Thirst > 60 || c.Fatigue > 75 || c.Hygiene < 25 || c.Health < 40 || c.Resentment > 60;
+            cond.AddThemeColorOverride("font_color", bad ? UiKit.Alarm : UiKit.Phosphor);
+        });
+        return row;
+    }
+
+    HBoxContainer Group(string[] labels, Action<int> pick, Func<int> current)
+    {
+        var row = Row();
+        row.AddThemeConstantOverride("separation", 2);
+        for (int i = 0; i < labels.Length; i++)
+        {
+            int idx = i;
+            var b = UiKit.Button(labels[i], 11);
+            b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            b.Pressed += () => { if (Tank.Planning) pick(idx); };
+            row.AddChild(b);
+            if (current != null) _refresh.Add(() => b.AddThemeColorOverride("font_color", current() == idx ? UiKit.Amber : UiKit.PhosphorDim));
+        }
+        return row;
+    }
+
+    public override void _Process(double delta)
+    {
+        bool show = Tank.Planning && Tank.CareOpen;
+        _root.Visible = show;
+        if (!show) return;
+        foreach (var r in _refresh) r();
+        var s = Tank.Sim;
+        bool shortage = s.FoodIssue > s.Rations || s.WaterIssue > s.Water;
+        _totals.Text = $"TODAY'S ISSUE:  FOOD {s.FoodIssue:0.#} of {s.Rations:0.#} in store     WATER {s.WaterIssue:0.#} of {s.Water:0.#} in store" +
+                       (shortage ? "     NOT ENOUGH: every share will be cut" : "");
+        _totals.AddThemeColorOverride("font_color", shortage ? UiKit.Alarm : UiKit.Phosphor);
+        _quota.Text = s.QuotaDays <= 0 ? "" :
+            $"A.E.G.I.S. QUOTA: food {s.FoodQuota:0.##} max, {s.QuotaDays} day(s) left.  " + (s.OverQuota ? "OVER QUOTA: -8 compliance at audit." : "Within quota.");
+    }
+}

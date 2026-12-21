@@ -4,26 +4,30 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-public enum DayPhase { Morning, Planning, Resolving, Event, GameOver }
+public enum DayPhase { Morning, Briefing, Planning, Resolving, Event, GameOver }
 
-/// <summary>Turn-based daily loop: Morning terminal -> Planning (paused) -> Resolution (4 watches, pausing on every event).</summary>
+/// <summary>Turn-based daily loop: Morning terminal -> Briefing (galley breakfast) -> Planning (paused) -> Resolution (4 watches, pausing on every event).</summary>
 public sealed class DayCycle
 {
     public DayPhase Phase { get; private set; } = DayPhase.Morning;
     public GameEvent Current { get; private set; }
     public string LastOutcome = "";
     /// <summary>Seconds each watch is shown during resolution (presentation only; 0 = instant).</summary>
-    public float WatchDelay = 0.8f;
+    public float WatchDelay = 1.6f;
     public float BroadcastChance = 0.5f;
     public event Action<string> Lost;
-    public event Action PlanningStarted, ResolutionStarted;
+    public event Action MorningStarted, BriefingStarted, PlanningStarted, ResolutionStarted;
+    /// <summary>A watch begins (crew set off to post or bunk) / ends (everyone is where they should be, just before it resolves).</summary>
+    public event Action WatchStarted, WatchSettled;
+    public Briefing Briefing { get; }
 
     readonly TankSim _sim;
     readonly AegisTerminal _aegis;
     float _timer;
     int _broadcastWatch = -1;
+    bool _watchOpen;
 
-    public DayCycle(TankSim sim, AegisTerminal aegis) { _sim = sim; _aegis = aegis; }
+    public DayCycle(TankSim sim, AegisTerminal aegis) { _sim = sim; _aegis = aegis; Briefing = new Briefing(sim, aegis); }
 
     public string WatchLabel => Phase == DayPhase.Event
         ? TankSim.WatchNames[Math.Max(0, _sim.Watch - 1)] // the watch that raised the event
@@ -34,6 +38,7 @@ public sealed class DayCycle
     {
         Phase = DayPhase.Morning;
         _aegis.BeginDay();
+        MorningStarted?.Invoke();
     }
 
     /// <summary>Close the morning terminal. Refused while today's directive still needs Obey / Defy / Defer.</summary>
@@ -42,6 +47,17 @@ public sealed class DayCycle
         if (Phase != DayPhase.Morning || _aegis.AwaitingReply) return false;
         _aegis.EndMorning();
         _sim.DayReport.Clear();
+        Briefing.Build();
+        Phase = DayPhase.Briefing;
+        BriefingStarted?.Invoke();
+        return true;
+    }
+
+    /// <summary>Break up the breakfast huddle. Unanswered crew take it badly.</summary>
+    public bool EndBriefing()
+    {
+        if (Phase != DayPhase.Briefing) return false;
+        Briefing.Finish();
         Phase = DayPhase.Planning;
         PlanningStarted?.Invoke();
         return true;
@@ -52,9 +68,10 @@ public sealed class DayCycle
     {
         if (Phase != DayPhase.Planning) return false;
         Phase = DayPhase.Resolving;
-        _timer = WatchDelay * 0.5f;
+        _timer = 0f;
+        _watchOpen = false;
         _broadcastWatch = _sim.Roll() < BroadcastChance ? (int)(_sim.Roll() * _sim.WatchesPerDay) : -1;
-        _sim.Say($"--- {_sim.DayLabel}: SHIFT ORDERS LOCKED. Rations {_sim.Rationing.ToString().ToUpper()}." +
+        _sim.Say($"--- {_sim.DayLabel}: SHIFT ORDERS LOCKED. Food {_sim.FoodIssue:0.#}, water {_sim.WaterIssue:0.#}." +
                  $"{(_sim.SilentRunning ? " Silent running." : "")} ---");
         ResolutionStarted?.Invoke();
         return true;
@@ -66,15 +83,24 @@ public sealed class DayCycle
         if (_sim.Events.Count > 0) { Current = _sim.Events.Dequeue(); Phase = DayPhase.Event; return; }
         _timer -= (float)dt;
         if (_timer > 0f) return;
-        _timer = WatchDelay;
 
-        if (_sim.Watch >= _sim.WatchesPerDay)
+        if (!_watchOpen)
         {
-            _sim.CloseDay();
-            if (CheckLoss()) return;
-            StartMorning();
+            if (_sim.Watch >= _sim.WatchesPerDay)
+            {
+                _sim.CloseDay();
+                if (CheckLoss()) return;
+                StartMorning();
+                return;
+            }
+            _sim.BeginWatch();
+            WatchStarted?.Invoke();
+            _watchOpen = true;
+            _timer = WatchDelay;
             return;
         }
+        _watchOpen = false;
+        WatchSettled?.Invoke();
         int w = _sim.Watch;
         _sim.ResolveWatch();
         if (w == _broadcastWatch && _aegis.MaybeBroadcast(1f) is { } b) _sim.Events.Enqueue(b);

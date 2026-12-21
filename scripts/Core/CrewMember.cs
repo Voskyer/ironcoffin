@@ -22,6 +22,18 @@ public sealed class CrewMember
     public string AssignedStation; // station id or null
     public bool OnStation;          // arrived at the assigned station's access cell
 
+    // Living needs (0-100). Hunger/Thirst/Fatigue: high is bad. Hygiene: high is good.
+    public float Hunger = 25f, Thirst = 20f, Fatigue = 25f, Hygiene = 75f;
+    // How this person feels about the Commander
+    public float Trust = 50f, Resentment;
+    // The Commander's daily choices for this person
+    public Share Food = Share.Normal, Water = Share.Normal;
+    public ShiftKind Shift = ShiftKind.Day;
+    public Activity Activity = Activity.Idle;
+    public GridPos? Post;           // the access cell held at the assigned station
+    public bool ShoweredToday;
+    public bool IsDead => IsHuman && Health <= 0f;
+
     // Steward upkeep
     public float Battery = 100f, Oil = 100f;
     public bool Dormant;

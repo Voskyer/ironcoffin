@@ -14,7 +14,7 @@ public static class TankRenderer
     };
     static readonly Color Wall = new(0.28f, 0.28f, 0.25f);
     static readonly Color Lift = new(0.25f, 0.40f, 0.42f);
-    static readonly Color Ok = new(0.4f, 1f, 0.5f), Bad = new(1f, 0.3f, 0.25f);
+    static readonly Color Ok = new(0.4f, 1f, 0.5f), Bad = new(1f, 0.3f, 0.25f), Free = new(0.6f, 0.6f, 0.5f);
 
     public static void Draw(TankScene t)
     {
@@ -41,7 +41,7 @@ public static class TankRenderer
         if (stations.Any(s => s.Id == "reactor"))
         {
             float heat = Mathf.Clamp((t.Sim.Heat - 20f) / 80f, 0f, 1f);
-            IsoDraw.Glow(t, new Vector2(9, 3), new Color(0.3f, 1f, 0.3f).Lerp(new Color(1f, 0.25f, 0.1f), heat), 110f + 30f * pulse * heat);
+            IsoDraw.Glow(t, new Vector2(6, 5), new Color(0.3f, 1f, 0.3f).Lerp(new Color(1f, 0.25f, 0.1f), heat), 110f + 30f * pulse * heat);
         }
         var (lmin, lmax) = g.PropBounds('L');
         IsoDraw.Label(t, Iso.ToScreen(new Vector2((lmin.X + lmax.X) / 2f, (lmin.Y + lmax.Y) / 2f)) + new Vector2(0, -4), "LIFT", new Color(0.6f, 1f, 1f, 0.8f), 11);
@@ -58,7 +58,7 @@ public static class TankRenderer
                 list.Add((x + y - 0.01f, () =>
                 {
                     IsoDraw.Block(t, cell, back ? 56f : 10f, Wall);
-                    if (back && (x + y) % 3 == 0) Rivets(t, cell);
+                    if (back) WallFixtures.Draw(t, d, cell, 56f, a, t.Sim.SilentRunning);
                 }));
             }
             else if (g.IsProp(x, y))
@@ -66,7 +66,11 @@ public static class TankRenderer
                 var st = stations.FirstOrDefault(s => s.Prop == ch);
                 var col = st?.Color ?? new Color(0.4f, 0.4f, 0.4f);
                 float h = st?.Height ?? 16f;
-                list.Add((x + y, () => IsoDraw.Block(t, cell, h, col)));
+                list.Add((x + y, () =>
+                {
+                    IsoDraw.Block(t, cell, h, col);
+                    if (d == 1) WallFixtures.PropDetail(t, ch, cell, h, a, t.Sim.SilentRunning);
+                }));
             }
         }
 
@@ -79,9 +83,10 @@ public static class TankRenderer
             list.Add((max.X + max.Y + 0.6f, () =>
             {
                 IsoDraw.Label(t, top, s.Name, new Color(0.9f, 0.9f, 0.8f), 11);
-                var lamp = staffed > 0 ? Ok : Bad.Lerp(Bad.Darkened(0.5f), pulse);
+                int users = t.Crew.Count(c => c.IsHuman && !c.IsDead && !c.IsMoving && s.Deck == c.Deck && s.Access.Contains(c.Cell));
+                var lamp = staffed > 0 || (s.Living && users > 0) ? Ok : s.Living ? Free : Bad.Lerp(Bad.Darkened(0.5f), pulse);
                 t.DrawCircle(top + new Vector2(0, -16), 4f, lamp);
-                IsoDraw.Label(t, top + new Vector2(0, 14), staffed > 0 ? $"MANNED x{staffed}" : "UNMANNED", lamp, 9);
+                IsoDraw.Label(t, top + new Vector2(0, 14), s.Living ? (users > 0 ? $"IN USE x{users}" : "FREE") : staffed > 0 ? $"MANNED x{staffed}" : "UNMANNED", lamp, 9);
             }));
         }
 
@@ -122,16 +127,10 @@ public static class TankRenderer
             if (!c.Dormant) t.DrawRect(new Rect2(feet.X - 6, feet.Y - 38, 12, 4), optic);
         }
         else
-            IsoDraw.Capsule(t, c.Pos, body, c.IsCommander ? 38f : 34f, selected);
+            IsoDraw.Capsule(t, c.Pos, c.IsDead ? body.Darkened(0.7f) : body, c.IsCommander ? 38f : 34f, selected,
+                slumped: c.IsDead || (c.Activity == Activity.Sleeping && !c.IsMoving));
         string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
         IsoDraw.Label(t, Iso.ToScreen(c.Pos) + new Vector2(0, c.IsSteward ? -52 : -46), name,
             selected ? new Color(1f, 0.85f, 0.3f) : new Color(0.85f, 0.85f, 0.8f), 10);
-    }
-
-    static void Rivets(CanvasItem ci, Vector2I cell)
-    {
-        var c = Iso.ToScreen(cell);
-        for (int i = 0; i < 3; i++)
-            ci.DrawCircle(c + new Vector2(0, -14 - i * 14), 1.6f, new Color(0.5f, 0.48f, 0.4f));
     }
 }

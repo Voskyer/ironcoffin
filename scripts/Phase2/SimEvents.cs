@@ -30,7 +30,7 @@ public sealed partial class TankSim
     }
     .Add("FIRE MAIN GUN", Fire, RadarOnline ? "Point-blank shot." : "Blind fire at point-blank range.", CanFire)
     .Add("GO SILENT", () => { SetSilentRunning(true); NoiseSpike = 0f; return "Silent running. Pray it loses interest."; }, "Starve it of noise.", !SilentRunning)
-    .Add("BRACE", () => { foreach (var h in Humans) h.Stress = Mathf.Min(100f, h.Stress + 4f); return "Crew braced against the bulkheads."; }, "Take it. +stress.");
+    .Add("BRACE", () => { foreach (var h in Living) h.Stress = Mathf.Min(100f, h.Stress + 4f); return "Crew braced against the bulkheads."; }, "Take it. +stress.");
 
     GameEvent ReactorSpikeEvent() => new GameEvent
     {
@@ -62,7 +62,7 @@ public sealed partial class TankSim
     .Add("SUBMIT", () => { Heat += 10f; Compliance += 5f; return $"{s.Name} opened the bleed valve. A.E.G.I.S. logs your cooperation."; }, "+10 heat, +5 compliance")
     .Add("WRESTLE IT DOWN", () =>
     {
-        var h = Humans.OrderBy(x => x.Stress).FirstOrDefault();
+        var h = Living.OrderBy(x => x.Stress).FirstOrDefault();
         if (h != null) { h.Health = Mathf.Max(0f, h.Health - 30f); h.Stress = Mathf.Min(100f, h.Stress + 15f); }
         Compliance -= 5f;
         return $"{h?.Name ?? "Someone"} got hurt stopping {s.Name}. The valve stays shut.";

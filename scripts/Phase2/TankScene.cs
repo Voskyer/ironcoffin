@@ -26,6 +26,7 @@ public partial class TankScene : Node2D
     public CrewMember Selected { get; private set; }
     public readonly List<CrewMember> Crew = new(); // humans first, then stewards
     public string Hint = "";
+    public bool CareOpen; // crew care & rations sheet (planning)
     public float Anim => _anim;
 
     Camera2D _cam;
@@ -42,14 +43,18 @@ public partial class TankScene : Node2D
         Cycle = new DayCycle(Sim, Aegis);
         Cycle.Lost += msg => Lost?.Invoke(msg);
         Cycle.ResolutionStarted += LockInPlan;
-        Cycle.PlanningStarted += () => { Hint = "PLANNING: click a crewmate or Steward, then a station. END DAY when ready."; SetDeck(CurrentDeck); };
+        Cycle.MorningStarted += PutCrewInBunks;
+        Cycle.BriefingStarted += GatherAtTable;
+        Cycle.WatchStarted += SendToWatch;
+        Cycle.WatchSettled += SettleWatch;
+        Cycle.PlanningStarted += BeginPlanning;
 
         var humans = new List<CrewMember> { Run.Commander };
         humans.AddRange(Run.Survivors);
         for (int i = 0; i < humans.Count; i++)
         {
             humans[i].PlaceAt(2, TankLayout.ArrivalCells[i % TankLayout.ArrivalCells.Length]);
-            humans[i].Speed = 4f;
+            humans[i].Speed = WalkSpeed;
             humans[i].AssignedStation = null;
             humans[i].OnStation = false;
         }
@@ -60,12 +65,13 @@ public partial class TankScene : Node2D
             stewards[i].PlaceAt(bay.Deck, bay.Access[0]);
             stewards[i].AssignedStation = bay.Id;
             stewards[i].OnStation = true;
+            stewards[i].Post = GridPos.Of(bay.Deck, bay.Access[0]);
         }
         Crew.AddRange(humans);
         Crew.AddRange(stewards);
         Sim.Humans.AddRange(humans);
         Sim.Stewards.AddRange(stewards);
-        Sim.StaffCount = id => Crew.Count(c => c.AssignedStation == id && c.OnStation && !c.Dormant);
+        Sim.StaffCount = id => Crew.Count(c => c.AssignedStation == id && c.OnStation && !c.Dormant && !c.IsDead);
         Sim.Thud += () => { _shake = 12f; Sfx?.Play("thud", 2f); };
         Sim.Ping += () => Sfx?.Play("ping", -16f);
         Sim.Logged += _ => Sfx?.Play("print", -18f);
@@ -76,6 +82,8 @@ public partial class TankScene : Node2D
         AddChild(_cam);
         _cam.MakeCurrent();
         AddChild(new TankHud { Tank = this });
+        AddChild(new BriefingPanel { Tank = this });
+        AddChild(new CarePanel { Tank = this });
         AddChild(new TerminalOverlay { Tank = this });
         AddChild(new EventModal { Tank = this });
         SetDeck(2);
@@ -107,8 +115,9 @@ public partial class TankScene : Node2D
         Cycle.Tick(dt);
         foreach (var c in Crew)
         {
-            if (c.Dormant) continue;
-            if (c.StepMove(dt) && c.AssignedStation != null) c.OnStation = true;
+            if (c.Dormant || c.IsDead) continue;
+            // outside planning, posts are taken by the shift schedule (TankRoutine), not by arriving
+            if (c.StepMove(dt) && c.AssignedStation != null && Planning) c.OnStation = true;
         }
         if (Cycle.Phase == DayPhase.GameOver) _over = true;
     }
@@ -119,6 +128,7 @@ public partial class TankScene : Node2D
         foreach (var c in Crew.Where(c => !c.Dormant))
             if (c.FinishPath() && c.AssignedStation != null) c.OnStation = true;
         Hint = "";
+        CareOpen = false;
     }
 
     public void EndDay()
@@ -134,6 +144,10 @@ public partial class TankScene : Node2D
         var g = Decks[CurrentDeck];
         // nudge right/down so the left floor panel and right terminal panel frame the deck
         _cam.Position = Iso.ToScreen(new Vector2((g.Width - 1) / 2f, (g.Height - 1) / 2f)) + new Vector2(0, 30);
+        // at breakfast the right side of the screen is the conversation, so frame the deck to the left of it
+        bool talk = Cycle.Phase == DayPhase.Briefing;
+        _cam.Zoom = Vector2.One * (talk ? 1f : 1.12f);
+        if (talk) _cam.Position += new Vector2(285, 0);
         Sfx?.Play("click");
     }
 
@@ -154,17 +168,21 @@ public partial class TankScene : Node2D
         if (!Planning) { Refuse("Orders are given during PLANNING."); return false; }
         if (c.IsSteward && !Sim.StewardsObeyCommander) { Refuse($"{c.Name}: 'COMMANDER AUTHORITY REVOKED BY A.E.G.I.S.'"); return false; }
         if (c.Dormant) { Refuse($"{c.Name} is dormant. Swap in a battery."); return false; }
+        if (c.IsDead) { Refuse($"{c.Name} is dead."); return false; }
+        if (c.IsSteward && s.Living) { Refuse("Stewards don't sleep, wash or eat."); return false; }
+        if (c.Resentment >= 85f && !s.Living) { Refuse($"{c.Name}: 'Find someone else.' (resentment {c.Resentment:0})"); return false; }
         if (s.StewardDock && !c.IsSteward) { Refuse("Steward bays only fit Stewards."); return false; }
-        var taken = Crew.Where(o => o != c && o.AssignedStation == s.Id).Select(o => o.Destination?.Cell ?? o.Cell).ToHashSet();
+        var taken = Crew.Where(o => o != c && o.AssignedStation == s.Id).Select(o => o.Post?.Cell ?? o.Cell).ToHashSet();
         var free = s.Access.Where(a => !taken.Contains(a)).ToList();
         if (free.Count == 0) { Refuse($"{s.Name} is fully staffed."); return false; }
         var goal = free.OrderBy(a => Mathf.Abs(a.X - c.Cell.X) + Mathf.Abs(a.Y - c.Cell.Y) + Mathf.Abs(s.Deck - c.Deck) * 20).First();
         var target = GridPos.Of(s.Deck, goal);
         c.AssignedStation = s.Id;
+        c.Post = target;
         c.OnStation = false;
         if (c.GridPos == target) { c.Stop(); c.OnStation = true; return true; }
         var path = Pathfinder.FindPath(Decks, c.GridPos, target);
-        if (path.Count == 0) { c.AssignedStation = null; Refuse("No path to that station."); return false; }
+        if (path.Count == 0) { c.AssignedStation = null; c.Post = null; Refuse("No path to that station."); return false; }
         c.SetPath(path);
         Sfx?.Play("bark", -10f, 1.3f);
         Hint = $"{c.Name.ToUpper()} -> {s.Name} (deck {s.Deck + 1}).";
@@ -173,10 +191,11 @@ public partial class TankScene : Node2D
 
     public bool MoveTo(CrewMember c, GridPos target)
     {
-        if (c == null || !Planning || c.Dormant || (c.IsSteward && !Sim.StewardsObeyCommander)) return false;
+        if (c == null || !Planning || c.Dormant || c.IsDead || (c.IsSteward && !Sim.StewardsObeyCommander)) return false;
         var path = Pathfinder.FindPath(Decks, c.GridPos, target);
         if (path.Count == 0) return false;
         c.AssignedStation = null;
+        c.Post = null;
         c.OnStation = false;
         c.SetPath(path);
         return true;
@@ -190,8 +209,12 @@ public partial class TankScene : Node2D
         if (_over || Cycle.Phase == DayPhase.Event) return;
         if (e is InputEventKey { Pressed: true, Echo: false } k)
         {
+            // at the table 1-3 are answers (BriefingPanel handles them)
+            if (Cycle.Phase == DayPhase.Briefing && k.PhysicalKeycode is >= Key.Key1 and <= Key.Key3) return;
             switch (k.PhysicalKeycode)
             {
+                case Key.C when Planning: CareOpen = !CareOpen; Sfx?.Play("click"); break;
+                case Key.Enter or Key.KpEnter or Key.Escape when CareOpen: CareOpen = false; break;
                 case Key.Key1: case Key.Kp1: SetDeck(0); break;
                 case Key.Key2: case Key.Kp2: SetDeck(1); break;
                 case Key.Key3: case Key.Kp3: SetDeck(2); break;
@@ -219,7 +242,7 @@ public partial class TankScene : Node2D
             .OrderBy(c => (Iso.ToScreen(c.Pos) + new Vector2(0, -16)).DistanceTo(world))
             .FirstOrDefault(c => (Iso.ToScreen(c.Pos) + new Vector2(0, -16)).DistanceTo(world) < 22f);
         if (hit != null) { Select(hit); return; }
-        if (Selected == null || !Planning) return;
+        if (Selected == null || !Planning || CareOpen) return;
         var cell = Iso.ToCell(world);
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)

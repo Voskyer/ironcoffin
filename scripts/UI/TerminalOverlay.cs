@@ -55,7 +55,7 @@ public partial class TerminalOverlay : CanvasLayer
         _obey = UiKit.Button("OBEY", 18);
         _defy = UiKit.Button("DEFY", 18);
         _defer = UiKit.Button("DEFER (once)", 18);
-        _close = UiKit.Button("[ENTER] BEGIN PLANNING >", 18);
+        _close = UiKit.Button("[ENTER] WAKE THE CREW >", 18);
         _obey.Pressed += () => Reply(OrderReply.Obey);
         _defy.Pressed += () => Reply(OrderReply.Defy);
         _defer.Pressed += () => Reply(OrderReply.Defer);
@@ -87,8 +87,8 @@ public partial class TerminalOverlay : CanvasLayer
         _head.Text = $"{AegisTerminal.Name} // COMMAND TERMINAL        {s.DayLabel}  0600  {(Mathf.PosMod(Tank.Anim, 1f) < 0.5f ? "_" : " ")}";
         _status.Text =
             $"HULL {s.Hull:0}%   REACTOR {s.Heat:0} (STABILITY {s.ReactorStability:0}%)   POWER {s.Power:0}%   NOISE {s.Noise:0}   COLD {s.Cold:0}\n" +
-            $"RATIONS {s.Rations:0}   WATER {s.Water:0}   PUCKS {s.Pucks:0}   COOLANT {s.Coolant:0}   SHELLS {s.Shells:0}   STEWARD BATT {s.Batteries:0}\n" +
-            $"CREW {s.Humans.Count}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   STEWARDS {s.StewardState}   " +
+            $"RATIONS {s.Rations:0.#}   WATER {s.Water:0.#}   PUCKS {s.Pucks:0}   COOLANT {s.Coolant:0}   SHELLS {s.Shells:0}   STEWARD BATT {s.Batteries:0}\n" +
+            $"CREW {s.Living.Count()}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   STEWARDS {s.StewardState}   " +
             $"ABANDONED {Tank.Run.Abandoned.Count()}";
         var lines = s.DayReport.Count == 0 ? new[] { "Quiet night. Nothing on the hull." } : s.DayReport.TakeLast(9).ToArray();
         _report.Text = string.Join("\n", lines.Select(l => "> " + l));
@@ -101,7 +101,7 @@ public partial class TerminalOverlay : CanvasLayer
         _obey.Visible = _defy.Visible = _defer.Visible = awaiting;
         _defer.Disabled = !a.CanDefer;
         _close.Disabled = awaiting;
-        _close.Text = awaiting ? "ANSWER THE DIRECTIVE FIRST" : "[ENTER] BEGIN PLANNING >";
+        _close.Text = awaiting ? "ANSWER THE DIRECTIVE FIRST" : "[ENTER] WAKE THE CREW >";
         _scan.Color = new Color(0.4f, 1f, 0.5f, 0.02f + 0.015f * Mathf.Sin(Tank.Anim * 9f));
     }
 }

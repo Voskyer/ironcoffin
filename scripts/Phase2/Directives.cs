@@ -7,16 +7,16 @@ namespace IronCoffin.Phase2;
 /// <summary>A.E.G.I.S. directive deck: bureaucratic orders with moral costs.</summary>
 public static class Directives
 {
-    static void Stress(TankSim s, float d) { foreach (var h in s.Humans) h.Stress += d; }
+    static void Stress(TankSim s, float d) { foreach (var h in s.Living) h.Stress += d; }
 
     public static IEnumerable<Directive> All()
     {
         yield return new Directive
         {
             Code = "7-ALPHA",
-            Body = "RATION ALLOCATION REDUCED 25%. SURPLUS TO BE SEALED FOR COMMAND RESERVE. ACKNOWLEDGE.",
-            ObeyLabel = "Rations sealed away. The crew goes hungry.", DefyLabel = "The crew eats. Command notices.",
-            Obey = s => { s.Compliance += 15f; s.Rations = Mathf.Floor(s.Rations * 0.75f); Stress(s, 8f); },
+            Body = "REDUCE DAILY FOOD ISSUE BY 25% FOR 3 DAYS. DISTRIBUTION AT COMMANDER DISCRETION. OVER-ISSUE WILL BE AUDITED.",
+            ObeyLabel = "Food quota set to 75% for 3 days. You decide who goes short.", DefyLabel = "The crew eats. Command notices.",
+            Obey = s => { s.Compliance += 15f; s.QuotaDays = 3; Stress(s, 4f); },
             Defy = s => { s.Compliance -= 15f; Stress(s, -5f); },
         };
         yield return new Directive
@@ -52,7 +52,7 @@ public static class Directives
             {
                 s.Compliance += 25f;
                 s.Heat = Mathf.Max(20f, s.Heat - 30f);
-                foreach (var h in s.Humans.Where(h => h.Deck == 2)) { h.Health -= 50f; h.Stress += 30f; }
+                foreach (var h in s.Living.Where(h => h.Deck == 2)) { h.Health -= 50f; h.Stress += 30f; }
                 Stress(s, 10f);
             },
             Defy = s => { s.Compliance -= 25f; },

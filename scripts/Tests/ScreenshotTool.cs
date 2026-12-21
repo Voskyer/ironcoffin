@@ -28,13 +28,24 @@ public partial class ScreenshotTool : Node
 
         Main.InstantTransitions = true;
         st.Commander.PlaceAt(0, new Vector2I(27, 8));
+        foreach (var c in st.Crew.Where(c => c.Id != "volkova")) c.Status = CrewStatus.Boarded;
         ship.Seal();
         var t = Main.Tank;
         t.Cycle.WatchDelay = 0.05f;
         t.SetDeck(2);
         await Shot("phase2_morning_terminal");
-        t.Aegis.Answer(OrderReply.Defer);
+        t.Aegis.Answer(OrderReply.Obey);
+        // show a fuller table than one woken crewmate
         t.Cycle.CloseTerminal();
+        for (int i = 0; i < 30 * 12; i++) t.Tick(1.0 / 30.0);
+        t.Cycle.Briefing.Answer(t.Cycle.Briefing.Current, 0);
+        await Shot("phase2_briefing");
+        t.Cycle.EndBriefing();
+        t.Crew[1].Food = Share.Extra;
+        t.Crew[0].Food = Share.Reduced;
+        t.Sim.SetCare(CareKind.Shower, t.Crew[1], toggle: false);
+        await Shot("phase2_crew_care");
+        t.CareOpen = false;
         t.Assign(t.Crew[1], t.StationById("radar"));
         t.Assign(t.Crew[0], t.StationById("reactor"));
         t.Assign(t.Crew[^1], t.StationById("scope"));

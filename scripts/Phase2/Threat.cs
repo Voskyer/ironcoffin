@@ -46,7 +46,8 @@ public sealed partial class TankSim
             return;
         }
         Hull = Mathf.Max(0f, Hull - 12f);
-        foreach (var h in Humans) h.Stress = Mathf.Min(100f, h.Stress + 5f);
+        foreach (var h in Living) h.Stress = Mathf.Min(100f, h.Stress + 5f);
+        Overnight.Add("impact");
         Thud?.Invoke();
         Say($"HULL IMPACT during the {WatchNames[Watch]}. Hull {Hull:0}%.");
         Events.Enqueue(HullImpactEvent());

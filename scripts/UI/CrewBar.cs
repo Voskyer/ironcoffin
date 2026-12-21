@@ -63,7 +63,7 @@ public partial class CrewBar : PanelContainer
         foreach (var (c, card, _, where, a, b, extra) in _cards)
         {
             string station = c.AssignedStation == null ? "idle" : Tank.StationById(c.AssignedStation).Name;
-            string state = c.Dormant ? "DORMANT" : c.IsMoving ? "moving to " + station : c.OnStation ? station : station;
+            string state = c.IsDead ? "DEAD" : c.Dormant ? "DORMANT" : c.IsHuman && !Tank.Planning && !c.OnStation ? c.Activity.Label() : c.IsMoving ? "moving to " + station : c.OnStation ? station : station;
             where.Text = $"D{c.Deck + 1} | {state}";
             if (c.IsSteward)
             {
@@ -73,7 +73,7 @@ public partial class CrewBar : PanelContainer
             else
             {
                 a.Value = c.Stress; b.Value = c.Health;
-                extra.Text = $"STRESS {c.Stress:0}  HP {c.Health:0}  {c.Trait}";
+                extra.Text = $"STR {c.Stress:0} HP {c.Health:0} HUN {c.Hunger:0} TIRED {c.Fatigue:0}\n{c.Shift.ToString().ToUpper()} SHIFT" + (c.IsCommander ? "" : $"  TRUST {c.Trust:0}");
             }
             bool sel = c == Tank.Selected;
             card.AddThemeStyleboxOverride("panel", UiKit.Box(sel ? new Color(0.12f, 0.12f, 0.04f) : UiKit.Soot,
