@@ -31,14 +31,14 @@ public partial class CrewBar : PanelContainer
                 }
             };
             var h = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-            var portrait = new ColorRect { Color = c.Color, CustomMinimumSize = new Vector2(26, 44), MouseFilter = MouseFilterEnum.Ignore };
+            var portrait = UiKit.Portrait(c, 64);
             h.AddChild(portrait);
             var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
             v.AddThemeConstantOverride("separation", 1);
             var name = UiKit.Label(c.Name, 12, c.IsSteward ? UiKit.Amber : UiKit.Phosphor);
             var where = UiKit.Label("", 10, UiKit.PhosphorDim);
-            var a = UiKit.Bar(c.IsSteward ? new Color(0.85f, 0.75f, 0.25f) : new Color(0.85f, 0.35f, 0.3f), 120, 6);
-            var b = UiKit.Bar(c.IsSteward ? new Color(0.5f, 0.45f, 0.3f) : new Color(0.35f, 0.75f, 0.4f), 120, 6);
+            var a = UiKit.Bar(c.IsSteward ? new Color(0.85f, 0.75f, 0.25f) : new Color(0.85f, 0.35f, 0.3f), 100, 6);
+            var b = UiKit.Bar(c.IsSteward ? new Color(0.5f, 0.45f, 0.3f) : new Color(0.35f, 0.75f, 0.4f), 100, 6);
             var extra = UiKit.Label("", 9, UiKit.PhosphorDim);
             v.AddChild(name); v.AddChild(where); v.AddChild(a); v.AddChild(b); v.AddChild(extra);
             if (c.IsSteward)
@@ -68,12 +68,12 @@ public partial class CrewBar : PanelContainer
             if (c.IsSteward)
             {
                 a.Value = c.Battery; b.Value = c.Oil;
-                extra.Text = $"BATT {c.Battery:0}  OIL {c.Oil:0}  {Tank.Sim.StewardState}";
+                extra.Text = $"BATT {c.Battery:0}  OIL {c.Oil:0}\n{Tank.Sim.StewardState}";
             }
             else
             {
                 a.Value = c.Stress; b.Value = c.Health;
-                extra.Text = $"STR {c.Stress:0} HP {c.Health:0} HUN {c.Hunger:0} TIRED {c.Fatigue:0}\n{c.Shift.ToString().ToUpper()} SHIFT" + (c.IsCommander ? "" : $"  TRUST {c.Trust:0}");
+                extra.Text = $"STR {c.Stress:0}  HP {c.Health:0}\nHUN {c.Hunger:0}  TIRED {c.Fatigue:0}\n{c.Shift.ToString().ToUpper()}" + (c.IsCommander ? "" : $"  TRUST {c.Trust:0}");
             }
             bool sel = c == Tank.Selected;
             card.AddThemeStyleboxOverride("panel", UiKit.Box(sel ? new Color(0.12f, 0.12f, 0.04f) : UiKit.Soot,

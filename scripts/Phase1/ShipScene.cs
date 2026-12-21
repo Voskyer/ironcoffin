@@ -37,18 +37,20 @@ public partial class ShipScene : Node2D
     IReadOnlyList<DeckGrid> _decks;
     Camera2D _cam;
     ShipHud _hud;
-    float _pulseTimer, _anim;
+    float _pulseTimer, _anim, _lastMove = -1f;
+    public bool CommanderMoving => _anim - _lastMove < 0.1f;
     int _hatchSlot;
 
     public override void _Ready()
     {
+        TextureFilter = TextureFilterEnum.Nearest;
         Grid = ShipLayout.Build();
         _decks = new[] { Grid };
         Cmdr.PlaceAt(0, ShipLayout.CommanderSpawn);
         foreach (var c in State.Crew) c.PlaceAt(0, ShipLayout.CrewSpawn(c.Id));
         foreach (var (id, cell) in ShipLayout.Loot) Loot.Add(new WorldItem { Def = Items.Get(id), Cell = cell });
 
-        _cam = new Camera2D { Zoom = new Vector2(1.35f, 1.35f), PositionSmoothingEnabled = true, PositionSmoothingSpeed = 8f };
+        _cam = new Camera2D { Zoom = new Vector2(1.5f, 1.5f), PositionSmoothingEnabled = true, PositionSmoothingSpeed = 8f };
         AddChild(_cam);
         _cam.MakeCurrent();
         _cam.Position = Iso.ToScreen(Cmdr.Pos);
@@ -101,6 +103,8 @@ public partial class ShipScene : Node2D
     {
         var dir = ReadMove();
         if (dir == Vector2.Zero) return;
+        Cmdr.Face(dir);
+        _lastMove = _anim;
         var step = dir * Cmdr.Speed * dt;
         var p = Cmdr.Pos;
         if (Free(new Vector2(p.X + step.X, p.Y))) p.X += step.X;

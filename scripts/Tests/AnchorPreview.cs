@@ -9,7 +9,7 @@ namespace IronCoffin.Tests;
 /// so angle, outlines and wall seams can be judged in-engine. Not part of the game.</summary>
 public partial class AnchorPreview : Node2D
 {
-    const string Dir = "res://assets/anchors/";
+    const string Dir = "res://assets/art/";
     const int Size = 6;
     static readonly string[] ShipBack = { "padded_rolls", "locker_open", "octagon_panel", "crt", "notes_photos", "galley_shelf", "lockers" };
     static readonly string[] ShipLeft = { "pressure_door", "padded_rolls", "fuse_cables", "amber_lamp", "crates", "pipes_vent", "cassette_drawers" };
@@ -23,7 +23,7 @@ public partial class AnchorPreview : Node2D
         var ui = new CanvasLayer();
         AddChild(ui);
         void Text(string s, Vector2 p, int size, Color c) { var l = UiKit.Label(s, size, c); l.Position = p; ui.AddChild(l); }
-        Text("ANCHOR REVIEW - not in the game until approved", new Vector2(24, 860), 16, UiKit.Amber);
+        Text("APPROVED STYLE ANCHORS (2026-12-21)", new Vector2(24, 860), 16, UiKit.Amber);
         Text("1. SHIP DECK (Phase 1)", new Vector2(320, 530), 18, UiKit.Phosphor);
         Text("2. TANK DECK (Phase 2)", new Vector2(1080, 530), 18, UiKit.Phosphor);
         Text("3. PORTRAIT: LUPE REYES", new Vector2(565, 860), 16, UiKit.Phosphor);
@@ -31,16 +31,16 @@ public partial class AnchorPreview : Node2D
         frame.Position = new Vector2(560, 640);
         frame.AddChild(new TextureRect
         {
-            Texture = Tex("sprites/portrait_reyes"), TextureFilter = TextureFilterEnum.Nearest, CustomMinimumSize = new Vector2(192, 192),
+            Texture = Tex("people/portrait_reyes"), TextureFilter = TextureFilterEnum.Nearest, CustomMinimumSize = new Vector2(192, 192),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
         });
         ui.AddChild(frame);
         int px = 800;
-        foreach (var (name, label) in new[] { ("crew_reyes_se", "4. CREW SPRITE"), ("steward_se", "5. STEWARD") })
+        foreach (var (name, label) in new[] { ("reyes", "4. CREW SPRITE"), ("steward", "5. STEWARD") })
         {
             ui.AddChild(new TextureRect
             {
-                Texture = Tex("sprites/" + name), TextureFilter = TextureFilterEnum.Nearest, Position = new Vector2(px, 650), Size = new Vector2(192, 192),
+                Texture = Tex("people/" + name), TextureFilter = TextureFilterEnum.Nearest, Position = new Vector2(px, 650), Size = new Vector2(192, 192),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
             });
             Text(label, new Vector2(px + 25, 860), 16, UiKit.Phosphor);
@@ -80,8 +80,8 @@ public partial class AnchorPreview : Node2D
             Wall(origin, new Vector2I(i, -1), set, back[i]);
             Wall(origin, new Vector2I(-1, i), set, left[i]);
         }
-        Sprite(origin, new Vector2I(4, 2), "steward_se");
-        Sprite(origin, new Vector2I(2, 4), "crew_reyes_se");
+        Sprite(origin, new Vector2I(4, 2), "steward");
+        Sprite(origin, new Vector2I(2, 4), "reyes");
     }
 
     void Wall(Vector2 origin, Vector2I cell, string set, string name) =>
@@ -91,6 +91,6 @@ public partial class AnchorPreview : Node2D
     {
         var feet = origin + Iso.ToScreen(cell);
         IsoDraw.DrawEllipse(this, feet, 16f, 8f, new Color(0, 0, 0, 0.5f));
-        DrawTexture(Tex("sprites/" + name), feet - new Vector2(32, 58));
+        DrawTexture(Tex("people/" + name), feet - new Vector2(32, 58));
     }
 }

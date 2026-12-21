@@ -90,7 +90,7 @@ public partial class TankHud : CanvasLayer
 
         _hint = UiKit.Label("", 15, UiKit.Amber);
         _hint.SetAnchorsPreset(Control.LayoutPreset.CenterBottom);
-        _hint.OffsetLeft = -400; _hint.OffsetRight = 400; _hint.OffsetTop = -140; _hint.OffsetBottom = -116;
+        _hint.OffsetLeft = -400; _hint.OffsetRight = 400; _hint.OffsetTop = -156; _hint.OffsetBottom = -132;
         _hint.HorizontalAlignment = HorizontalAlignment.Center;
         root.AddChild(_hint);
         var bar = new CrewBar { Tank = Tank };

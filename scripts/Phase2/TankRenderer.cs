@@ -8,12 +8,6 @@ namespace IronCoffin.Phase2;
 /// <summary>Draws ONLY the current deck in 2:1 iso (no lower-deck occlusion). Bolted bulkheads, no windows.</summary>
 public static class TankRenderer
 {
-    static readonly Color[] DeckFloor =
-    {
-        new(0.20f, 0.22f, 0.19f), new(0.23f, 0.21f, 0.18f), new(0.19f, 0.20f, 0.21f),
-    };
-    static readonly Color Wall = new(0.28f, 0.28f, 0.25f);
-    static readonly Color Lift = new(0.25f, 0.40f, 0.42f);
     static readonly Color Ok = new(0.4f, 1f, 0.5f), Bad = new(1f, 0.3f, 0.25f), Free = new(0.6f, 0.6f, 0.5f);
 
     public static void Draw(TankScene t)
@@ -31,7 +25,8 @@ public static class TankRenderer
             char ch = g.At(x, y);
             if (!DeckGrid.IsWalkableChar(ch)) continue;
             var cell = new Vector2I(x, y);
-            IsoDraw.Tile(t, cell, ch == 'L' ? Lift.Lerp(Lift.Lightened(0.3f), pulse) : DeckFloor[d], ch == 'L' || (x + y) % 5 == 0);
+            if (ch == 'L') Art.Floor(t, cell, "tank_floor/hazard", new Color(0.7f, 1f, 1f).Lerp(new Color(1.1f, 1.4f, 1.4f), pulse));
+            else Art.Floor(t, cell, "tank_floor/" + TankArt.FloorTile(d, cell));
             if (access.Contains(cell))
             {
                 var dm = Iso.Diamond(Iso.ToScreen(cell), 0, 0.7f);
@@ -54,22 +49,17 @@ public static class TankRenderer
             var cell = new Vector2I(x, y);
             if (ch == '#')
             {
-                bool back = x == 0 || y == 0;
-                list.Add((x + y - 0.01f, () =>
-                {
-                    IsoDraw.Block(t, cell, back ? 56f : 10f, Wall);
-                    if (back) WallFixtures.Draw(t, d, cell, 56f, a, t.Sim.SilentRunning);
-                }));
+                string tile = TankArt.WallTile(d, cell);
+                list.Add((x + y - 0.01f, () => Art.Block(t, cell, tile)));
             }
             else if (g.IsProp(x, y))
             {
-                var st = stations.FirstOrDefault(s => s.Prop == ch);
-                var col = st?.Color ?? new Color(0.4f, 0.4f, 0.4f);
-                float h = st?.Height ?? 16f;
+                string tile = TankArt.PropTile(d, ch, cell, g);
+                bool core = d == 2 && ch == 'K' && g.IsProp(x - 1, y - 1) && g.IsProp(x + 1, y + 1);
                 list.Add((x + y, () =>
                 {
-                    IsoDraw.Block(t, cell, h, col);
-                    if (d == 1) WallFixtures.PropDetail(t, ch, cell, h, a, t.Sim.SilentRunning);
+                    Art.Block(t, cell, tile);
+                    if (core) Art.Block(t, cell, tile, Art.BlockHeight(tile)); // the core stands a block taller than its housing
                 }));
             }
         }
@@ -78,7 +68,7 @@ public static class TankRenderer
         {
             var s = st;
             var (min, max) = g.PropBounds(s.Prop);
-            var top = Iso.ToScreen(new Vector2((min.X + max.X) / 2f, (min.Y + max.Y) / 2f)) + new Vector2(0, -s.Height - 10);
+            var top = Iso.ToScreen(new Vector2((min.X + max.X) / 2f, (min.Y + max.Y) / 2f)) + new Vector2(0, -TankArt.PropHeight(s) - 10);
             int staffed = t.Sim.StaffCount(s.Id);
             list.Add((max.X + max.Y + 0.6f, () =>
             {
@@ -113,24 +103,23 @@ public static class TankRenderer
 
     static void DrawCrew(TankScene t, CrewMember c, bool selected)
     {
-        var body = c.Dormant ? c.Color.Darkened(0.6f) : c.Color;
-        if (c.IsSteward)
+        string sprite = Art.SpriteOf(c);
+        bool asleep = c.IsHuman && c.Activity == Activity.Sleeping && !c.IsMoving && t.StationById("bunks").Access.Contains(c.Cell) && c.Deck == 1;
+        float bob = c.IsMoving ? 2.5f * Mathf.Abs(Mathf.Sin(t.Anim * (c.IsSteward ? 7f : 12f))) : 0f;
+        if (c.IsDead) Art.Lying(t, c.Pos, sprite, true, 0f, new Color(0.45f, 0.4f, 0.4f));
+        else if (asleep) Art.Lying(t, c.Pos + new Vector2(0, -1.5f), sprite, false, Art.BlockHeight("props/bunk_head") + 2f, new Color(0.8f, 0.8f, 0.85f));
+        else Art.Person(t, c.Pos, sprite, c.FaceLeft, selected, bob, c.Dormant ? new Color(0.4f, 0.4f, 0.42f) : null);
+        if (c.IsSteward && !c.Dormant && t.Sim.StewardState != "DOCILE")
         {
-            // Stewards: taller, boxy silhouette with a red optic
-            var feet = Iso.ToScreen(c.Pos);
-            IsoDraw.DrawEllipse(t, feet, 13f, 6.5f, new Color(0, 0, 0, 0.45f));
-            if (selected) IsoDraw.DrawEllipseRing(t, feet, 18f, 9f, new Color(1f, 0.8f, 0.2f), 2.5f);
-            var r = new Rect2(feet.X - 9, feet.Y - 44, 18, 42);
-            t.DrawRect(r, body);
-            t.DrawRect(r, IsoDraw.Ink, false, 2f);
-            var optic = t.Sim.StewardState == "ROGUE" ? new Color(1f, 0.1f, 0.1f) : t.Sim.StewardState == "WATCHFUL" ? new Color(1f, 0.6f, 0.1f) : new Color(0.5f, 0.9f, 1f);
-            if (!c.Dormant) t.DrawRect(new Rect2(feet.X - 6, feet.Y - 38, 12, 4), optic);
+            // the green eye turns amber, then red, as compliance falls
+            var eye = Iso.ToScreen(c.Pos).Round() + new Vector2(c.FaceLeft ? -3.5f : 3.5f, -48f - Mathf.Round(bob));
+            var glow = t.Sim.StewardState == "ROGUE" ? new Color(1f, 0.1f, 0.1f) : new Color(1f, 0.6f, 0.1f);
+            t.DrawCircle(eye, 5f, new Color(glow, 0.35f));
+            t.DrawCircle(eye, 2.5f, glow);
         }
-        else
-            IsoDraw.Capsule(t, c.Pos, c.IsDead ? body.Darkened(0.7f) : body, c.IsCommander ? 38f : 34f, selected,
-                slumped: c.IsDead || (c.Activity == Activity.Sleeping && !c.IsMoving));
+        if (asleep) { IsoDraw.Label(t, Iso.ToScreen(c.Pos + new Vector2(0, -1.5f)) + new Vector2(0, -34), "Zz", new Color(0.8f, 0.85f, 0.6f), 10); return; }
         string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
-        IsoDraw.Label(t, Iso.ToScreen(c.Pos) + new Vector2(0, c.IsSteward ? -52 : -46), name,
+        IsoDraw.Label(t, Iso.ToScreen(c.Pos) + new Vector2(0, -64), name,
             selected ? new Color(1f, 0.85f, 0.3f) : new Color(0.85f, 0.85f, 0.8f), 10);
     }
 }

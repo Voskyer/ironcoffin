@@ -36,6 +36,7 @@ public partial class TankScene : Node2D
 
     public override void _Ready()
     {
+        TextureFilter = TextureFilterEnum.Nearest;
         Decks = TankLayout.BuildDecks();
         Stations = TankLayout.BuildStations();
         Sim = TankSim.FromRun(Run);
@@ -78,7 +79,7 @@ public partial class TankScene : Node2D
 
         _dark = new CanvasModulate { Color = Colors.White };
         AddChild(_dark);
-        _cam = new Camera2D { Zoom = new Vector2(1.12f, 1.12f) };
+        _cam = new Camera2D { Zoom = Vector2.One };
         AddChild(_cam);
         _cam.MakeCurrent();
         AddChild(new TankHud { Tank = this });
@@ -146,7 +147,7 @@ public partial class TankScene : Node2D
         _cam.Position = Iso.ToScreen(new Vector2((g.Width - 1) / 2f, (g.Height - 1) / 2f)) + new Vector2(0, 30);
         // at breakfast the right side of the screen is the conversation, so frame the deck to the left of it
         bool talk = Cycle.Phase == DayPhase.Briefing;
-        _cam.Zoom = Vector2.One * (talk ? 1f : 1.12f);
+        _cam.Zoom = Vector2.One; // 1:1 keeps the pixel art crisp
         if (talk) _cam.Position += new Vector2(285, 0);
         Sfx?.Play("click");
     }

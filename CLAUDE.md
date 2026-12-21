@@ -7,7 +7,7 @@ Godot **4.8 (C# / .NET 10)** project. Fresh repo: nothing here comes from the ea
    - Tiles are 64x32 diamonds (`scripts/Core/Iso.cs`). All props/stations are extruded iso blocks anchored to grid cells.
    - NO flat front-facing/orthographic props, NO side-scroller cutaways, NO floating unanchored furniture.
 2. **Stacked floor toggle:** the tank renders **one deck at a time** (`1`/`2`/`3`, Up/Down, PageUp/PageDown, or the UI floor tabs). Lower decks are never drawn under/over the current deck.
-3. **Game scenes stay greybox until the anchors are approved.** Crisp coloured diamond tiles, capsule/silhouette crew, CRT placeholder UI; audio is synthesised in code (`scripts/Audio/Sfx.cs`). The art phase has begun with ONE anchor batch (2026-12-21, `assets/anchors/`, viewed in `scenes/ArtAnchors.tscn`). Do not generate more PixelLab art, or swap anchors into the game, until the user approves them.
+3. **The approved art is in the game (anchors approved by the user 2026-12-21).** Floors, walls, stations, furniture, crew, Stewards and portraits are drawn from `assets/art/` through `Core/Art.cs`; never fall back to flat colour blocks for these. Still greybox on purpose: Phase 1 loot pickups (glowing coloured blocks), all UI panels (CRT placeholder) and audio (synthesised in `scripts/Audio/Sfx.cs`). New art must match the Art contract and be logged below. Sprites exist in ONE facing (lower right, mirrored for left); there are no back views or walk frames yet.
 4. **Zero windows** in the Phase 2 tank. External threats exist ONLY as radar blips (when Radar is manned and powered), hull thuds (camera shake + sound) and log text.
 5. **Stewards** (official name; crew slang "golems"): two synthetic units that start **docked in their own bolted bays on Deck 3**, need battery + oil upkeep, and obey the **A.E.G.I.S. Command Terminal above the Commander** (Compliance < 20 = ROGUE: they refuse the Commander and sabotage).
    - The Command AI is named **A.E.G.I.S.** everywhere (code, UI, logs, Steward lore). The old name "M.O.T.H.E.R." is retired — never reintroduce it.
@@ -20,14 +20,14 @@ Godot **4.8 (C# / .NET 10)** project. Fresh repo: nothing here comes from the ea
 | Area | Files |
 |---|---|
 | Root / scene flow | `scripts/Main.cs` (Phase 1 -> Phase 2 swap, game-over/restart, `--smoke`, `--shots=`) |
-| Iso + drawing | `Core/Iso.cs`, `Core/IsoDraw.cs` |
+| Iso + drawing | `Core/Iso.cs`, `Core/IsoDraw.cs` (shapes, labels, glows), `Core/Art.cs` (loads `assets/art/`, draws floor tiles, blocks, standing and lying people, portraits) |
 | Grid + A* | `Core/DeckGrid.cs` (ASCII decks), `Core/Pathfinder.cs` (multi-deck A*, lift `L` cells link decks) |
 | Items / carry | `Core/Items.cs` (Small 1 / Medium 2 / Large 3), `Core/CarryInventory.cs` (6 slots) |
 | Crew | `Core/CrewMember.cs`, `Core/Needs.cs` (Share, CareKind, ShiftKind, Activity), `Core/CrewRoster.cs` (Commander + 5 crew + 2 Stewards), `Core/GameState.cs` (banked loot, ABANDONED flags) |
 | Phase 1 | `Phase1/ShipLayout.cs`, `ShipScene.cs` (60s timer, movement, [E] wake/grab, hatch banking), `ShipRenderer.cs`, `ShipHud.cs` |
-| Phase 2 | `Phase2/TankLayout.cs` (3 decks + stations), `TankScene.cs` (deck toggle, click-assign, END DAY), `TankRenderer.cs`, `DayCycle.cs` (Morning -> Planning -> Resolving/Event state machine), `TankSim.cs` (per-watch power/noise/heat/hull/stores/stewards), `DailyLife.cs` (shifts, needs, plates, care slots, quota audit, promises, theft), `TankRoutine.cs` (where people physically go each watch), `Briefing.cs` (who says what + replies), `BriefingVoices.cs` (all breakfast lines), `WallFixtures.cs` (greybox wall-built fixtures + prop details), `Threat.cs` (contacts, thuds, firing), `SimEvents.cs` (decision modals), `GameEvent.cs`, `AegisTerminal.cs` (daily directive Obey/Defy/Defer + abandoned-crew comms), `Directives.cs` (order deck) |
+| Phase 2 | `Phase2/TankLayout.cs` (3 decks + stations, `BackWall`/`LeftWall` fixture letters), `TankScene.cs` (deck toggle, click-assign, END DAY), `TankRenderer.cs`, `DayCycle.cs` (Morning -> Planning -> Resolving/Event state machine), `TankSim.cs` (per-watch power/noise/heat/hull/stores/stewards), `DailyLife.cs` (shifts, needs, plates, care slots, quota audit, promises, theft), `TankRoutine.cs` (where people physically go each watch), `Briefing.cs` (who says what + replies), `BriefingVoices.cs` (all breakfast lines), `TankArt.cs` (which art tile goes on which floor, wall and station cell), `Threat.cs` (contacts, thuds, firing), `SimEvents.cs` (decision modals), `GameEvent.cs`, `AegisTerminal.cs` (daily directive Obey/Defy/Defer + abandoned-crew comms), `Directives.cs` (order deck) |
 | UI | `UI/UiKit.cs`, `UI/TankHud.cs` (planning controls), `UI/TerminalOverlay.cs` (full-screen morning CRT), `UI/BriefingPanel.cs` (breakfast), `UI/CarePanel.cs` (crew care sheet), `UI/EventModal.cs`, `UI/CrewBar.cs` (U-boat crew strip), `UI/RadarDisplay.cs` |
-| Tests | `Tests/SmokeTests.cs` (carry/layout/Phase 1), `Tests/TankSmokeTests.cs` (day loop), `Tests/DailyLifeTests.cs` (briefing, plates, care, shifts, promises), `Tests/BalanceProbe.cs` (plays a sensible week), `Tests/AnchorPreview.cs` (art review room), `Tests/ScreenshotTool.cs` |
+| Tests | `Tests/SmokeTests.cs` (carry/layout/Phase 1), `Tests/TankSmokeTests.cs` (day loop), `Tests/DailyLifeTests.cs` (briefing, plates, care, shifts, promises), `Tests/BalanceProbe.cs` (plays a sensible week), `Tests/AnchorPreview.cs` (style reference room, `scenes/ArtAnchors.tscn`), `Tests/ScreenshotTool.cs` |
 
 ## Phase 2 day loop
 1. **Morning terminal** (full-screen): status, overnight log, distorted abandoned-crew comms, today's directive -> OBEY / DEFY / DEFER (defer once: -4 compliance, re-transmitted). Must be answered.
@@ -94,7 +94,9 @@ Paste the blocks verbatim, then add the subject.
 - **[STEWARD]** Hulking industrial synthetic worker, bolted heavy frame of muted brass and dull steel, boxy riveted torso, clamp hands, oil leaking at the joints, small cylinder head that is one round glowing CRT phosphor green eye, battery pack and cables on its back, standing too still.
 - **[NEGATIVES]** Not front-facing, not orthographic, no side view, no side-scroller cutaway, no perspective distortion, no clean white sci-fi minimalism, no floating or ungrounded props, no bare perimeter walls, no windows, not chibi, not cute, no text, no logo.
 
-Rejection rules learned from this batch: stencil/warning-sign prompts come back as garbled lettering (ask for icons only); crew without "adult realistic proportions, not chibi" come back big-headed; pass an approved sprite as `style_image_url` (outline, detail, shading) for every new character.
+**Asset layout (`assets/art/`):** `ship_floor/`, `tank_floor/` (64x64, diamond centred), `ship_wall/`, `tank_wall/` (64x96 blocks; `low.png` is the 12px kerb used on the two camera-side walls so rooms stay open), `props/` (64x64 full-height machines, 64x52 low furniture cut down from 64x64 blocks), `people/<id>.png` (64x64) and `people/portrait_<id>.png` (128x128, shown at 64). Multi-cell furniture is one block per cell (`bunk_head`/`bunk_foot`, `pod_head`/`pod_foot`).
+
+Rejection rules learned so far: for a new portrait pass the Reyes portrait as the style image and the person's sprite as the reference image; stencil/warning-sign prompts come back as garbled lettering (ask for icons only); crew without "adult realistic proportions, not chibi" come back big-headed; pass an approved sprite as `style_image_url` (outline, detail, shading) for every new character.
 
 ## PixelLab log
 Plan: 5,000 generations per month, resets 2027-01-20. Tools charge per call, not per candidate.
@@ -109,11 +111,16 @@ Plan: 5,000 generations per month, resets 2027-01-20. Tools charge per call, not
 | 2026-12-21 | Tank wall, 16 blocks | tiles_pro `ebee546b` seed 4106 | 15 | 4264 | Anchor, 15 kept (garbled stencil dropped) |
 | 2026-12-21 | Crew sprite v2, 16 options | image_pro `d8ba24c9` seed 4113 | 10 | 4254 | Anchor, option 15 (Lupe Reyes) |
 | 2026-12-21 | Crew portrait 128px, 4 options | image_pro `b205c838` seed 4107 | 10 | **4244** | Anchor, option 2 (Lupe Reyes) |
+| 2026-12-21 | Station machines, 16 blocks 64x64 | tiles_pro `c3f7505b` seed 4201 | 15 | 4229 | All kept (`props/`) |
+| 2026-12-21 | Furniture, 16 blocks 64x64 | tiles_pro `b7c51996` seed 4202 | 15 | 4214 | All kept, 14 cut down to low height |
+| 2026-12-21 | Crew sprites: Hale, Okafor, Brandt, Tanaka, Volkova (16 options each) | image_pro `f206de9b` `845b477c` `971ef15d` `5d4dc9d2` `4ebfdc98` seeds 4211-4215 | 50 | 4164 | Options 0, 3, 8, 1, 9 |
+| 2026-12-21 | Crew portraits 128px, same five (4 options each) | image_pro `6f511269` `cfba82fe` `e66c7cee` `5605d6df` `0b9cb222` seeds 4221-4225 | 50 | **4114** | Options 0, 2, 2, 1, 1 |
 
-Batch total 105. **Awaiting user approval before any further generation.**
+Anchor batch 105 (approved 2026-12-21) + integration batch 130. Free, made by cropping or cutting existing art: `low.png` kerbs, `portrait_steward.png`.
 
 ## Status
 - 2026-12-21: greybox prototype v0.1 — both phases playable, 61/61 smoke checks pass, Windows x86_64 build exported.
 - 2026-12-21: v0.2 — Phase 2 pivoted to turn-based daily cycle (morning terminal, paused planning, watch resolution with event modals); M.O.T.H.E.R. renamed A.E.G.I.S.; Deck 3 framing fixed (right panel narrowed to 300px, zoom 1.12). 75/75 smoke checks. No exe built (editor testing).
 - 2026-12-21: "missing `res://scripts/Main.cs`" report: repo paths/casing were correct; reproduced by opening the project in non-.NET Godot. Clean clone + .NET editor + F5 verified through Phase 1 -> Phase 2. Added editor launch steps; no code changes.
 - 2026-12-21: v0.3 — living-tank loop: breakfast briefing, per-crew plates, shower/rest/med slots, shifts, promises, trust/resentment, quota audits; Deck 2 rebuilt as a home; stations moved into the bulkheads on all decks; art contract locked and first anchor batch generated (review scene `scenes/ArtAnchors.tscn`, F6). 112/112 smoke checks. No exe built.
+- 2026-12-21: v0.4 — approved art integrated in both phases: art floors and fixture walls, station machines and furniture, six crew sprites and portraits, Stewards (eye turns amber then red as compliance falls), portraits in the crew strip and breakfast panel. `assets/anchors` moved to `assets/art`; greybox `WallFixtures.cs` removed. Loot pickups and UI panels still placeholder. 112/112 smoke checks. No exe built.

@@ -7,11 +7,21 @@ namespace IronCoffin.Phase1;
 /// <summary>Draws the ship deck in strict 2:1 iso: floors first, then depth-sorted walls, props, loot and crew.</summary>
 public static class ShipRenderer
 {
-    static readonly Color Floor = new(0.22f, 0.23f, 0.21f);
-    static readonly Color Grate = new(0.26f, 0.25f, 0.20f);
-    static readonly Color Wall = new(0.30f, 0.30f, 0.27f);
-    static readonly Color HatchA = new(0.55f, 0.36f, 0.10f);
-    static readonly Color HatchB = new(0.75f, 0.18f, 0.12f);
+    static readonly Color HatchA = new(1f, 0.85f, 0.5f), HatchB = new(1f, 0.4f, 0.3f);
+
+    // repeats set the odds: mostly clean, with ten years of mess here and there
+    static readonly string[] Grates = { "grate", "grate_clean", "grate", "grate_clean", "grate", "grate_clean", "grate_bright", "grate_rust", "grate_cable", "grate_note", "grate_amber", "grate_pipes" };
+    static readonly string[] Plates = { "plate_clean", "plate_scuffed", "plate_clean", "plate_worn", "plate_clean", "plate_scuffed", "plate_clean", "plate_oil", "plate_hatch", "plate_drain", "plate_litter" };
+    static readonly string[] Walls = { "padded_rolls", "ribbed", "octagon_panel", "locker_open", "crt", "ribbed", "pipes_vent", "notes_photos", "padded_rolls", "lockers", "fuse_cables", "galley_shelf", "amber_lamp", "cassette_drawers", "crates", "intercom", "valves" };
+
+    static string Pick(string[] set, Vector2I cell, int salt = 0) => set[Art.Hash(cell, salt) % set.Length];
+
+    static string PropTile(char ch, Vector2I cell, DeckGrid g) => "props/" + ch switch
+    {
+        'P' => g.At(cell.X - 1, cell.Y) == 'P' ? "pod_foot" : "pod_head",
+        'T' => (cell.X + cell.Y) % 2 == 0 ? "mess_mugs" : "mess_manuals",
+        'A' => "comms", 'B' => "holo", _ => Art.Hash(cell) % 2 == 0 ? "crate_rust" : "crate_steel",
+    };
 
     public static void Draw(ShipScene s, GameState st, float t)
     {
@@ -24,8 +34,8 @@ public static class ShipRenderer
             char ch = g.At(x, y);
             if (ch == ' ' || ch == '#') continue;
             var cell = new Vector2I(x, y);
-            if (ch == 'H') IsoDraw.Tile(s, cell, HatchA.Lerp(HatchB, pulse), true);
-            else IsoDraw.Tile(s, cell, ch == ',' ? Grate : Floor, ch == ',');
+            if (ch == 'H') Art.Floor(s, cell, "ship_floor/plate_hazard", HatchA.Lerp(HatchB, pulse));
+            else Art.Floor(s, cell, "ship_floor/" + Pick(ch == ',' ? Grates : Plates, cell));
         }
         foreach (var (label, at) in ShipLayout.Rooms)
             IsoDraw.Label(s, Iso.ToScreen(at), label, new Color(0.7f, 0.7f, 0.6f, 0.55f), 11);
@@ -42,15 +52,16 @@ public static class ShipRenderer
             if (ch == '#')
             {
                 bool back = x == 0 || y == 0;
-                float h = back ? 46f : 12f;
-                list.Add((x + y - 0.01f, () => IsoDraw.Block(s, cell, h, Wall)));
+                // walk the list along the wall so neighbours never repeat
+                string tile = back ? "ship_wall/" + Walls[(x + y * 5 + 3) % Walls.Length] : "ship_wall/low";
+                list.Add((x + y - 0.01f, () => Art.Block(s, cell, tile)));
             }
             else if (g.IsProp(x, y))
             {
                 // per-cell blocks keep depth sorting correct against crew; seams read as bolted panels
-                var (lbl, col, hgt) = ShipLayout.Prop(ch);
-                float inset = ch switch { 'P' => 0.06f, 'c' => 0.1f, _ => 0f };
-                list.Add((x + y, () => IsoDraw.Block(s, cell, hgt, col, inset)));
+                string lbl = ShipLayout.PropLabel(ch), tile = PropTile(ch, cell, g);
+                float hgt = Art.BlockHeight(tile);
+                list.Add((x + y, () => Art.Block(s, cell, tile)));
                 if (lbl != "" && ch != 'P' && propDone.Add(ch))
                 {
                     var (min, max) = g.PropBounds(ch);
@@ -76,25 +87,27 @@ public static class ShipRenderer
         {
             if (c.Status == CrewStatus.Boarded) continue;
             var cm = c;
-            bool slumped = cm.Status is CrewStatus.Asleep or CrewStatus.Lax;
+            bool slumped = cm.Status is CrewStatus.Asleep or CrewStatus.Lax, inPod = cm.Status == CrewStatus.Asleep;
             list.Add((cm.Pos.X + cm.Pos.Y + 0.05f, () =>
             {
-                IsoDraw.Capsule(s, cm.Pos, cm.Color, 34f, false, slumped);
+                // sleepers lie in the pod just behind the cell they are woken from
+                if (inPod) Art.Lying(s, cm.Pos + new Vector2(0.5f, -1f), Art.SpriteOf(cm), true, Art.BlockHeight("props/pod_head") + 2f);
+                else Art.Person(s, cm.Pos, Art.SpriteOf(cm), cm.FaceLeft, bob: cm.IsMoving ? 3f * Mathf.Abs(Mathf.Sin(t * 14f)) : 0f);
                 if (slumped)
                 {
-                    IsoDraw.Marker(s, cm.Pos, new Color(1f, 0.85f, 0.2f), Mathf.Sin(t * 5f), 30f);
-                    IsoDraw.Label(s, Iso.ToScreen(cm.Pos) + new Vector2(0, -52), "Zz " + cm.Name.Split(' ')[0], new Color(1f, 0.9f, 0.5f), 11);
+                    IsoDraw.Marker(s, cm.Pos, new Color(1f, 0.85f, 0.2f), Mathf.Sin(t * 5f), inPod ? 34f : 62f);
+                    IsoDraw.Label(s, Iso.ToScreen(cm.Pos) + new Vector2(0, inPod ? -52 : -80), "Zz " + cm.Name.Split(' ')[0], new Color(1f, 0.9f, 0.5f), 11);
                 }
                 else if (cm.Status == CrewStatus.Abandoned)
-                    IsoDraw.Label(s, Iso.ToScreen(cm.Pos) + new Vector2(0, -46), "ABANDONED", new Color(1f, 0.3f, 0.3f), 11);
+                    IsoDraw.Label(s, Iso.ToScreen(cm.Pos) + new Vector2(0, -64), "ABANDONED", new Color(1f, 0.3f, 0.3f), 11);
             }));
         }
 
         var cmdr = st.Commander;
         list.Add((cmdr.Pos.X + cmdr.Pos.Y + 0.06f, () =>
         {
-            IsoDraw.Capsule(s, cmdr.Pos, cmdr.Color, 38f, true);
-            IsoDraw.Label(s, Iso.ToScreen(cmdr.Pos) + new Vector2(0, -50), "CMDR", new Color(1f, 0.85f, 0.4f), 11);
+            Art.Person(s, cmdr.Pos, Art.SpriteOf(cmdr), cmdr.FaceLeft, true, s.CommanderMoving ? 3f * Mathf.Abs(Mathf.Sin(t * 16f)) : 0f);
+            IsoDraw.Label(s, Iso.ToScreen(cmdr.Pos) + new Vector2(0, -66), "CMDR", new Color(1f, 0.85f, 0.4f), 11);
         }));
 
         list.Sort((a, b) => a.depth.CompareTo(b.depth));

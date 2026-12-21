@@ -1,8 +1,9 @@
 using Godot;
+using IronCoffin.Core;
 
 namespace IronCoffin.UI;
 
-/// <summary>Placeholder diegetic CRT styling helpers (phosphor green on soot black).</summary>
+/// <summary>Diegetic CRT styling helpers (phosphor green on soot black).</summary>
 public static class UiKit
 {
     public static readonly Color Phosphor = new(0.45f, 1f, 0.55f);
@@ -71,5 +72,22 @@ public static class UiKit
         c.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         c.MouseFilter = Control.MouseFilterEnum.Ignore;
         return c;
+    }
+
+    /// <summary>Framed crew portrait. The 128px source is shown at 128 or 64 so each shown pixel averages an even 2x2.</summary>
+    public static Control Portrait(CrewMember c, int size)
+    {
+        var frame = new PanelContainer
+        {
+            CustomMinimumSize = new Vector2(size, size), MouseFilter = Control.MouseFilterEnum.Ignore,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkBegin, TextureFilter = CanvasItem.TextureFilterEnum.Linear,
+        };
+        frame.AddThemeStyleboxOverride("panel", Box(c.Color.Darkened(0.78f), c.Color.Darkened(0.35f), 1, 0));
+        frame.AddChild(new TextureRect
+        {
+            Texture = Art.Tex(Art.PortraitOf(c)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = Control.MouseFilterEnum.Ignore,
+        });
+        return frame;
     }
 }

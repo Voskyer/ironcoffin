@@ -43,7 +43,7 @@ public static class TankLayout
     {
         "################",
         "#BB.BB.BB.FFFF.#",
-        "#..............#",
+        "#BB.BB.BB......#",
         "#..............#",
         "#SS..........EE#",
         "#SS....TTT...EE#",
@@ -71,10 +71,9 @@ public static class TankLayout
         "################",
     };
 
-    /// <summary>Wall-built fixtures per deck: back wall by x (16), left wall by y (12).
-    /// L locker, F fuse panel, V valve, P pipes, C CRT sub-screen, A amber lamp, R ribs.</summary>
-    public static readonly string[] BackWall = { "RLPFCPCFPCLCFPLR", "RALPALPALFCPCFAR", "RVVPAFCPCFCPVVPR" };
-    public static readonly string[] LeftWall = { "RPLFCPCLFPAR", "RLFPVPALCPLR", "RVPFCVPFLVPR" };
+    /// <summary>Wall-built fixtures per deck: back wall by x (16), left wall by y (12). See TankArt.WallTile for the letters.</summary>
+    public static readonly string[] BackWall = { "RLPCFCHGPCHCFPLR", "RLAHLVHLATKKGKPR", "RVVPAFCPCFCPVVPR" };
+    public static readonly string[] LeftWall = { "RHLFSGSCLHAR", "RLFHWWAMMCLR", "RVHFCVHFGVHR" };
 
     public static List<DeckGrid> BuildDecks() => new()
     {
@@ -94,7 +93,7 @@ public static class TankLayout
             Color = new(0.20f, 0.36f, 0.24f), Height = 30f, Effect = "Command terminal: orders & dilemmas" },
         // Deck 2 - Habitat & Galley
         new() { Id = "bunks", Name = "SLEEPING QUARTERS", Living = true, Deck = 1, Prop = 'B',
-            Access = new[] { new Vector2I(1, 2), new Vector2I(2, 2), new Vector2I(4, 2), new Vector2I(5, 2), new Vector2I(7, 2), new Vector2I(8, 2) },
+            Access = new[] { new Vector2I(1, 3), new Vector2I(2, 3), new Vector2I(4, 3), new Vector2I(5, 3), new Vector2I(7, 3), new Vector2I(8, 3) },
             Color = new(0.36f, 0.36f, 0.42f), Height = 16f, Effect = "Rest day: fatigue, stress and health recover" },
         new() { Id = "replicator", Name = "KITCHEN / REPLICATOR", Deck = 1, Prop = 'F', Access = new[] { new Vector2I(11, 2), new Vector2I(12, 2) },
             Color = new(0.55f, 0.45f, 0.25f), Height = 26f, Effect = "Unmanned = pucks don't convert to rations" },

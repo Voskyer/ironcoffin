@@ -41,6 +41,7 @@ public sealed class CrewMember
     // Movement
     public Vector2 Pos;
     public int Deck;
+    public bool FaceLeft; // which way the sprite looks on screen
     public float Speed = 4.2f; // tiles per second
     readonly Queue<GridPos> _path = new();
 
@@ -63,6 +64,13 @@ public sealed class CrewMember
         _path.Clear();
         foreach (var p in path) _path.Enqueue(p);
         Destination = path.Count > 0 ? path[^1] : null;
+    }
+
+    /// <summary>Turn to face a grid-space direction of travel.</summary>
+    public void Face(Vector2 gridDir)
+    {
+        float screenX = gridDir.X - gridDir.Y;
+        if (Mathf.Abs(screenX) > 0.05f) FaceLeft = screenX < 0f;
     }
 
     public void Stop() { _path.Clear(); Destination = null; }
@@ -97,6 +105,7 @@ public sealed class CrewMember
             var target = new Vector2(next.X, next.Y);
             var delta = target - Pos;
             float dist = delta.Length();
+            Face(delta);
             if (dist <= budget)
             {
                 Pos = target;

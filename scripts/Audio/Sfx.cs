@@ -4,7 +4,7 @@ using Godot;
 
 namespace IronCoffin.Audio;
 
-/// <summary>Procedurally synthesised placeholder sounds (no audio assets during greybox).</summary>
+/// <summary>Procedurally synthesised placeholder sounds (no audio assets yet).</summary>
 public partial class Sfx : Node
 {
     const int Rate = 22050;

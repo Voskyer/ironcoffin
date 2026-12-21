@@ -89,7 +89,7 @@ public partial class BriefingPanel : CanvasLayer
         var card = UiKit.Panel(active ? UiKit.Amber : new Color(0.2f, 0.28f, 0.2f), 6);
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 8);
-        row.AddChild(new ColorRect { Color = c.Color, CustomMinimumSize = new Vector2(34, 40), SizeFlagsVertical = Control.SizeFlags.ShrinkBegin, MouseFilter = Control.MouseFilterEnum.Ignore });
+        row.AddChild(UiKit.Portrait(c, 64));
         var v = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
         v.AddThemeConstantOverride("separation", 1);
         v.AddChild(UiKit.Label($"{c.Name}, {c.Role}   [{line.Tag}]   trust {c.Trust:0}  resentment {c.Resentment:0}", 11, active ? UiKit.Amber : UiKit.PhosphorDim));
@@ -108,7 +108,7 @@ public partial class BriefingPanel : CanvasLayer
     {
         var l = UiKit.Label(text, size, color);
         l.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        l.CustomMinimumSize = new Vector2(Width - 100, 0);
+        l.CustomMinimumSize = new Vector2(Width - 130, 0);
         return l;
     }
 

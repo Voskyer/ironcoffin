@@ -41,16 +41,7 @@ public static class ShipLayout
         ("GRATED SPINE", new(12f, 8f)),
     };
 
-    /// <summary>Prop chars -> (label, colour, height).</summary>
-    public static (string label, Color color, float height) Prop(char ch) => ch switch
-    {
-        'P' => ("POD", new Color(0.55f, 0.62f, 0.58f), 18f),
-        'T' => ("MESS TABLE", new Color(0.45f, 0.40f, 0.32f), 14f),
-        'A' => ("COMMS", new Color(0.30f, 0.42f, 0.36f), 26f),
-        'B' => ("HOLO TABLE", new Color(0.32f, 0.38f, 0.40f), 16f),
-        'c' => ("", new Color(0.50f, 0.44f, 0.30f), 20f),
-        _ => ("", new Color(0.4f, 0.4f, 0.4f), 16f),
-    };
+    public static string PropLabel(char ch) => ch switch { 'T' => "MESS TABLE", 'A' => "COMMS", 'B' => "HOLO TABLE", _ => "" };
 
     public static readonly (string id, Vector2I cell)[] Loot =
     {
