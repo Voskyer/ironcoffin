@@ -15,28 +15,34 @@ public partial class CarePanel : CanvasLayer
     static readonly Share[] Shares = { Share.None, Share.Reduced, Share.Normal, Share.Extra };
     static readonly string[] ShareText = { "NONE", "LOW", "NORM", "XTRA" };
     static readonly int[] ColW = { 145, 200, 195, 195, 165, 200 };
-    Control _root;
+    UiRoot _root;
     Label _totals, _quota;
     readonly List<Action> _refresh = new();
 
     public override void _Ready()
     {
         Layer = 13;
-        _root = UiKit.FullRect(new Control());
+        _root = new UiRoot();
         AddChild(_root);
-        var panel = UiKit.Panel(UiKit.Phosphor, 14);
-        panel.AddThemeStyleboxOverride("panel", UiKit.Box(new Color(0.03f, 0.05f, 0.035f, 0.98f), UiKit.Phosphor, 3, 14));
+        var panel = UiKit.Panel(UiKit.Phosphor, 12);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
         panel.OffsetLeft = -590; panel.OffsetRight = 590; panel.OffsetTop = 112;
         _root.AddChild(panel);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 8);
         panel.AddChild(v);
-        v.AddChild(UiKit.Label("CREW CARE & RATIONS  -  who gets what today. Everyone sees everyone's plate.", 18, UiKit.Amber));
-        var head = Row();
+        var titleRow = new HBoxContainer();
+        titleRow.AddThemeConstantOverride("separation", 16);
+        titleRow.AddChild(UiKit.Title("CREW CARE & RATIONS", 17));
+        var sub = UiKit.Label("who gets what today. Everyone sees everyone's plate.", 14, UiKit.AmberDim);
+        sub.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+        titleRow.AddChild(sub);
+        v.AddChild(titleRow);
+        v.AddChild(UiKit.Chevrons(6f));
+        var heads = Row();
         string[] titles = { "CREW", "CONDITION", "FOOD", "WATER", "SHIFT", "TODAY'S ONE SLOT EACH" };
-        for (int i = 0; i < titles.Length; i++) head.AddChild(Cell(UiKit.Label(titles[i], 12, UiKit.PhosphorDim), ColW[i]));
-        v.AddChild(head);
+        for (int i = 0; i < titles.Length; i++) heads.AddChild(Cell(UiKit.Label(titles[i], 12, UiKit.PhosphorDim), ColW[i]));
+        v.AddChild(heads);
         foreach (var c in Tank.Crew.Where(c => c.IsHuman)) v.AddChild(CrewRow(c));
 
         var all = Row();
@@ -49,7 +55,7 @@ public partial class CarePanel : CanvasLayer
         v.AddChild(_totals); v.AddChild(_quota);
         v.AddChild(UiKit.Label("DAY works 0600+1200, NIGHT works 1800+0000, DOUBLE works all four and is exhausting. Off-shift crew eat, wash, relax and sleep.\n" +
                                "A double shift gives up its last watch if you grant that person a slot. Stewards work all four watches.", 12, UiKit.PhosphorDim));
-        var close = UiKit.Button("[ENTER] DONE, ASSIGN STATIONS >", 16);
+        var close = UiKit.Button("[ENTER] DONE, ASSIGN STATIONS >", 16, heavy: true);
         close.CustomMinimumSize = new Vector2(0, 40);
         close.Pressed += () => Tank.CareOpen = false;
         v.AddChild(close);
@@ -85,7 +91,7 @@ public partial class CarePanel : CanvasLayer
             b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             b.Pressed += () => { if (Tank.Planning) Tank.Sim.SetCare(kind, c); };
             care.AddChild(b);
-            _refresh.Add(() => b.AddThemeColorOverride("font_color", Tank.Sim.Care.GetValueOrDefault(kind) == c ? UiKit.Amber : UiKit.PhosphorDim));
+            _refresh.Add(() => UiKit.Lit(b, Tank.Sim.Care.GetValueOrDefault(kind) == c));
         }
         row.AddChild(Cell(care, ColW[5]));
         _refresh.Add(() =>
@@ -111,7 +117,7 @@ public partial class CarePanel : CanvasLayer
             b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             b.Pressed += () => { if (Tank.Planning) pick(idx); };
             row.AddChild(b);
-            if (current != null) _refresh.Add(() => b.AddThemeColorOverride("font_color", current() == idx ? UiKit.Amber : UiKit.PhosphorDim));
+            if (current != null) _refresh.Add(() => UiKit.Lit(b, current() == idx));
         }
         return row;
     }

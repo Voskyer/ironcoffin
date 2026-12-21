@@ -29,7 +29,7 @@ public partial class RadarDisplay : Control
         DrawLine(c + new Vector2(-r, 0), c + new Vector2(r, 0), ring, 1f);
         DrawLine(c + new Vector2(0, -r), c + new Vector2(0, r), ring, 1f);
         DrawCircle(c, 3f, UiKit.Phosphor); // us
-        var font = ThemeDB.FallbackFont;
+        var font = CrtSkin.Mono;
 
         if (!Sim.RadarOnline)
         {

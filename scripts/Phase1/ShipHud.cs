@@ -16,22 +16,24 @@ public partial class ShipHud : CanvasLayer
 
     public override void _Ready()
     {
-        var root = UiKit.FullRect(new Control());
+        var root = new UiRoot();
         AddChild(root);
         _strobe = new ColorRect { Color = new Color(1f, 0f, 0f, 0f) };
         root.AddChild(UiKit.FullRect(_strobe));
 
-        _timer = UiKit.Label("00:60", 56, UiKit.Alarm);
+        _timer = UiKit.Title("00:60", 48, UiKit.Alarm);
+        _timer.AddThemeColorOverride("font_outline_color", CrtSkin.Ink);
+        _timer.AddThemeConstantOverride("outline_size", 8);
         _timer.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
         _timer.HorizontalAlignment = HorizontalAlignment.Center;
-        _timer.OffsetLeft = -90; _timer.OffsetRight = 90; _timer.OffsetTop = 8; _timer.OffsetBottom = 78;
+        _timer.OffsetLeft = -130; _timer.OffsetRight = 130; _timer.OffsetTop = 8; _timer.OffsetBottom = 78;
         root.AddChild(_timer);
 
         var obj = UiKit.Panel(UiKit.Amber);
         obj.Position = new Vector2(12, 12);
         obj.AddChild(UiKit.Label("ORDERS: Grab supplies, bank them at the DROP HATCH (right).\n" +
                                  "Wake the crew with [E] - they run to the hatch themselves.\n" +
-                                 "WASD/Arrows sprint  |  [E]/click grab or bark  |  [Enter] seal early", 13, UiKit.Amber));
+                                 "WASD/Arrows sprint  |  [E]/click grab or bark  |  [Enter] seal early  |  [Esc] pause", 13, UiKit.Amber));
         root.AddChild(obj);
 
         var rollPanel = UiKit.Panel();
@@ -57,10 +59,10 @@ public partial class ShipHud : CanvasLayer
         bottom.OffsetLeft = -330; bottom.OffsetRight = 330; bottom.OffsetTop = -140; bottom.OffsetBottom = -12;
         root.AddChild(bottom);
 
-        _flash = UiKit.Label("", 16, UiKit.Amber);
+        _flash = UiKit.Label("", 16, UiKit.Amber, outline: 4);
         _flash.HorizontalAlignment = HorizontalAlignment.Center;
         bottom.AddChild(_flash);
-        _prompt = UiKit.Label("", 18, Colors.White);
+        _prompt = UiKit.Label("", 18, Colors.White, outline: 4);
         _prompt.HorizontalAlignment = HorizontalAlignment.Center;
         bottom.AddChild(_prompt);
 
@@ -69,7 +71,7 @@ public partial class ShipHud : CanvasLayer
         bottom.AddChild(bar);
         for (int i = 0; i < _slots.Length; i++)
         {
-            var p = UiKit.Panel(UiKit.PhosphorDim, 2);
+            var p = UiKit.Card(UiKit.PhosphorDim, 2);
             p.CustomMinimumSize = new Vector2(104, 52);
             _slotLabels[i] = UiKit.Label("", 11);
             _slotLabels[i].HorizontalAlignment = HorizontalAlignment.Center;
@@ -101,7 +103,7 @@ public partial class ShipHud : CanvasLayer
             _slotLabels[i].Text = it == null ? $"[{i + 1}]" : first ? it.Def().ToUpper() : "...";
             var col = it?.Color ?? new Color(0.06f, 0.09f, 0.07f);
             _slots[i].AddThemeStyleboxOverride("panel",
-                UiKit.Box(it == null ? new Color(0.05f, 0.07f, 0.06f, 0.9f) : col.Darkened(0.45f), it == null ? UiKit.PhosphorDim : col, 2, 2));
+                CrtSkin.Card(it == null ? CrtSkin.Crt1 : col, 2, it == null ? CrtSkin.Glass : new Color(col.Darkened(0.6f), 0.96f)));
         }
 
         var st = Ship.State;

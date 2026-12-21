@@ -26,7 +26,7 @@ public static class TankLayout
     static readonly string[] Deck1 =
     {
         "################",
-        "#..RRR...MMM...#",
+        "#..RRR...MMM.CC#",
         "#..............#",
         "#..............#",
         "#SS...WWW......#",
@@ -72,7 +72,7 @@ public static class TankLayout
     };
 
     /// <summary>Wall-built fixtures per deck: back wall by x (16), left wall by y (12). See TankArt.WallTile for the letters.</summary>
-    public static readonly string[] BackWall = { "RLPCFCHGPCHCFPLR", "RLAHLVHLATKKGKPR", "RVVPAFCPCFCPVVPR" };
+    public static readonly string[] BackWall = { "RLPCFCHGPCHCFTTR", "RLAHLVHLATKKGKPR", "RVVPAFCPCFCPVVPR" };
     public static readonly string[] LeftWall = { "RHLFSGSCLHAR", "RLFHWWAMMCLR", "RVHFCVHFGVHR" };
 
     public static List<DeckGrid> BuildDecks() => new()
@@ -91,6 +91,8 @@ public static class TankLayout
             Color = new(0.45f, 0.36f, 0.28f), Height = 24f, Effect = "Unmanned = cannot fire" },
         new() { Id = "terminal", Name = "A.E.G.I.S. TERMINAL", Deck = 0, Prop = 'M', Access = new[] { new Vector2I(10, 2) },
             Color = new(0.20f, 0.36f, 0.24f), Height = 30f, Effect = "Command terminal: orders & dilemmas" },
+        new() { Id = "radio", Name = "RADIO / COMMS", Deck = 0, Prop = 'C', Access = new[] { new Vector2I(13, 2), new Vector2I(14, 2) },
+            Color = new(0.30f, 0.40f, 0.44f), Height = 26f, Effect = "Tune 88-148 MHz while planning [T]. Manned = weak signals lock" },
         // Deck 2 - Habitat & Galley
         new() { Id = "bunks", Name = "SLEEPING QUARTERS", Living = true, Deck = 1, Prop = 'B',
             Access = new[] { new Vector2I(1, 3), new Vector2I(2, 3), new Vector2I(4, 3), new Vector2I(5, 3), new Vector2I(7, 3), new Vector2I(8, 3) },

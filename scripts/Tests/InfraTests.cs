@@ -1,0 +1,212 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using IronCoffin.Core;
+using IronCoffin.Phase2;
+using IronCoffin.UI;
+using static IronCoffin.Tests.SmokeTests;
+
+namespace IronCoffin.Tests;
+
+/// <summary>Menu launch, pause, radio and save/load checks (the stages after MenuTests).</summary>
+public static class InfraTests
+{
+    static void Esc(Main main) => main.Pause._Input(new InputEventKey { PhysicalKeycode = Key.Escape, Pressed = true });
+    static string Print(TankScene t) => Json.Stringify(SaveGame.CaptureRun(t.Run)) + Json.Stringify(t.Capture());
+
+    public static void Launch(Main main)
+    {
+        Check("menu -> phase 1: NEW RUN boots straight into the 60-second scramble",
+            CameFromMenu && main.SceneFilePath == App.GameScene && main.Ship != null && main.Tank == null && main.State.Phase == GamePhase.Scramble
+            && Mathf.IsEqualApprox(main.Ship.TimeLeft, 60f));
+        var tree = main.GetTree();
+        Esc(main);
+        Check("pause: [Esc] opens the pause menu and stops the clock", main.Pause.IsOpen && tree.Paused);
+        Check("pause: nothing to save during the scramble", !main.Pause.SaveNow());
+        Esc(main);
+        Check("pause: [Esc] again resumes", !main.Pause.IsOpen && !tree.Paused);
+        Esc(main);
+        main.Pause.Options.Steppers["fps"](-1);
+        Check("pause: Options work in game too", Engine.MaxFps == 30);
+        main.Pause.Options.ResetDefaults();
+        Esc(main);
+    }
+
+    /// <summary>Called at a morning terminal with Okafor and Reyes aboard.</summary>
+    public static void Radio(Main main)
+    {
+        var t = main.Tank;
+        var sim = t.Sim;
+        var r = t.Radio;
+        if (sim.SilentRunning) sim.SetSilentRunning(false);
+        TankSmokeTests.ToPlanning(t);
+        foreach (var c in t.Crew.Where(c => c.AssignedStation == "radio")) { c.AssignedStation = null; c.OnStation = false; }
+
+        Check("radio: transmissions load from res://data/radio/*.json", RadioData.All.Count >= 8 && RadioData.Errors.Count == 0
+            && RadioData.All.All(x => x.Freq >= RadioSet.Min && x.Freq <= RadioSet.Max && x.Text.Length > 10), string.Join("; ", RadioData.Errors));
+        var set = t.StationById("radio");
+        Check("radio: the comms console is built into Deck 1", set.Deck == 0 && t.Decks[0].PropBounds(set.Prop).min.Y == 1);
+        t.ToggleRadio();
+        Check("radio: console opens during planning [T]", t.RadioOpen && !t.CareOpen);
+        t.ToggleRadio();
+
+        Check("radio: dial clamps to 88.0 - 148.0 MHz", r.Tune(10f) && Mathf.IsEqualApprox(r.Frequency, 88f) && r.Tune(500f) && Mathf.IsEqualApprox(r.Frequency, 148f));
+        float spike = sim.NoiseSpike, heat = sim.Heat;
+        r.NewDay();
+        r.Tune(104.7f);
+        Check("radio: sweeping the band costs a little noise and heat", sim.NoiseSpike > spike && sim.Heat > heat && r.NoiseToday > 0f, $"+{r.NoiseToday} noise");
+        Check("radio: tuned to 104.7, a strong carrier", Mathf.IsEqualApprox(r.Frequency, 104.7f) && r.Signal > RadioSet.LockThreshold, $"{r.Signal:0.00}");
+        r.Tune(104.9f);
+        float off = r.Signal;
+        r.Tune(106f);
+        Check("radio: signal fades into static off the carrier", off > 0f && off < 0.8f && r.Signal == 0f, $"{off:0.00}");
+        r.Tune(104.7f);
+        int before = r.Log.Count;
+        spike = sim.NoiseSpike;
+        Intercept hit = null;
+        for (int i = 0; i < 90 && hit == null; i++) hit = r.Tick(1f / 30f);
+        Check("radio: holding the carrier locks on and files the intercept in the dossier",
+            hit?.Tx.Id == "numbers_orders" && r.LockProgress >= 1f && r.Log.Count == before + 1 && r.Log[^1].Day == sim.Day && r.Heard("numbers_orders"));
+        Check("radio: locking on is loud (noise risk)", sim.NoiseSpike >= spike + RadioSet.LockNoise - 0.01f);
+        for (int i = 0; i < 60; i++) r.Tick(1f / 30f);
+        Check("radio: the same transmission is only filed once", r.Log.Count == before + 1);
+
+        // weak carrier: needs an operator on the set
+        var weak = RadioData.All.First(x => x.Id == "steward_tone");
+        r.Tune(weak.Freq);
+        for (int i = 0; i < 90; i++) r.Tick(1f / 30f);
+        Check("radio: a weak carrier will not hold with nobody at the set", !r.Manned && r.Signal < RadioSet.LockThreshold && !r.Heard(weak.Id), $"{r.Signal:0.00}");
+        var okafor = t.Crew.First(c => c.Id == "okafor");
+        okafor.Resentment = 0f; okafor.Health = 100f;
+        t.Assign(okafor, set);
+        Step(t.Tick, 40f, () => okafor.OnStation);
+        for (int i = 0; i < 90; i++) r.Tick(1f / 30f);
+        Check("radio: with an operator posted the weak carrier locks", r.Manned && r.Heard(weak.Id), $"{r.Signal:0.00}");
+
+        // silent running
+        sim.SetSilentRunning(true);
+        float f = r.Frequency;
+        Check("radio: dead during Silent Running", !r.Powered && !r.Tune(91.3f) && r.Frequency == f && r.Signal == 0f && r.Tick(1f) == null && r.Refusal != "");
+        sim.SetSilentRunning(false);
+
+        r.Tune(91.3f);
+        for (int i = 0; i < 90; i++) r.Tick(1f / 30f);
+        int filed = r.Log.Count;
+        TankSmokeTests.ResolveDay(t);
+        Check("radio: the dossier is kept across days; the emission tally resets", r.Log.Count == filed && filed >= 3 && r.NoiseToday == 0f && r.Log.Any(i => i.Day < sim.Day));
+        Check("radio: static eats text until the carrier is clean",
+            RadioSet.Garble("HELLO OUT THERE", 1f, 3) == "HELLO OUT THERE" && RadioSet.Garble("HELLO OUT THERE", 0.2f, 3) != "HELLO OUT THERE");
+    }
+
+    /// <summary>Called at a morning terminal, straight after Radio().</summary>
+    public static void SaveLoad(Main main)
+    {
+        var t = main.Tank;
+        var saved = SaveGame.Read();
+        Check("save: autosave written at the start of the day", saved != null && Sv.I(saved, "day") == t.Sim.Day && Sv.S(saved, "phase") == "Morning", SaveGame.LastError);
+        string order = t.Aegis.Pending?.Code ?? "";
+        string comms = t.Aegis.MorningComms;
+        Check("continue: resumes at the morning terminal with the day's order unanswered",
+            main.ContinueRun() && main.Continued && main.Tank != t && main.Tank.Cycle.Phase == DayPhase.Morning && (main.Tank.Aegis.Pending?.Code ?? "") == order
+            && main.Tank.Aegis.AwaitingReply == t.Aegis.AwaitingReply && main.Tank.Aegis.MorningComms == comms);
+        t = main.Tank;
+
+        // ---- mid-breakfast ----
+        if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Defy);
+        t.Cycle.CloseTerminal();
+        Step(t.Tick, 40f, () => t.Sim.Living.All(c => !c.IsMoving));
+        var b = t.Cycle.Briefing;
+        b.Answer(b.Current, 0);
+        string table = string.Join("|", b.Lines.Select(l => $"{l.Who.Id}:{l.Topic}:{l.Outcome}"));
+        Esc(main);
+        Check("save: manual Save from the pause menu", main.Pause.SaveNow() && main.Pause.Status.Contains("SAVED"), main.Pause.Status);
+        Esc(main);
+        main.ContinueRun();
+        var t2 = main.Tank;
+        Check("continue: resumes mid-breakfast with the same lines and answers", t2.Cycle.Phase == DayPhase.Briefing
+            && string.Join("|", t2.Cycle.Briefing.Lines.Select(l => $"{l.Who.Id}:{l.Topic}:{l.Outcome}")) == table && t2.Cycle.Briefing.Unanswered == b.Unanswered, table);
+        t = t2;
+        while (t.Cycle.Briefing.Current is { } line) t.Cycle.Briefing.Answer(line, 0);
+        t.Cycle.EndBriefing();
+
+        // ---- planning: a busy state ----
+        var sim = t.Sim;
+        var okafor = t.Crew.First(c => c.Id == "okafor");
+        var reyes = t.Crew.First(c => c.Id == "reyes");
+        t.CareOpen = false;
+        t.SetDeck(0);
+        reyes.Resentment = 20f; reyes.Health = 100f; reyes.Food = Share.Extra; reyes.Shift = ShiftKind.Night; reyes.Hygiene = 33.25f;
+        t.Assign(reyes, t.StationById("reactor"));
+        t.Assign(t.Crew.First(c => c.IsSteward), t.StationById("scope"));
+        Step(t.Tick, 60f, () => t.Crew.All(c => !c.IsMoving));
+        sim.SetCare(CareKind.Shower, okafor, toggle: false);
+        sim.Promises.Add(new Promise { To = reyes, Text = "the core manned", Rule = "station:reactor" });
+        sim.Compliance = 37.5f; sim.Hull = 81f; sim.Pucks = 9f; sim.Batteries = 2f; sim.QuotaDays = 2;
+        sim.Threat.Active = true; sim.Threat.Distance = 77f; sim.Threat.Kind = "UNKNOWN MASS";
+        t.Radio.SetFrequency(121.5f);
+        Check("save: written during planning", SaveGame.Write(t), SaveGame.LastError);
+        string want = Print(t);
+        main.ContinueRun();
+        var n = main.Tank;
+        t.DayStarted = () => t.Capture(); // the old scene runs on below as the control: same autosave re-seed, but only the loaded one writes the file
+        string got = Print(n);
+        Check("save/load: round trip restores the whole Phase 2 state exactly", got == want, FirstDifference(want, got));
+        var ns = n.Sim;
+        Check("save/load: day, phase and deck toggle", ns.Day == sim.Day && n.Cycle.Phase == DayPhase.Planning && n.CurrentDeck == 0);
+        var nReyes = n.Crew.First(c => c.Id == "reyes");
+        Check("save/load: crew stats, plates, shifts and posts", n.Crew.Count == t.Crew.Count && nReyes != reyes && nReyes.Food == Share.Extra && nReyes.Shift == ShiftKind.Night
+            && nReyes.Hygiene == 33.25f && nReyes.AssignedStation == "reactor" && nReyes.OnStation && nReyes.Deck == 2 && ns.Staffed("reactor"));
+        var nSteward = n.Crew.First(c => c.IsSteward);
+        Check("save/load: Steward battery, oil and post", nSteward.Battery == t.Crew.First(c => c.IsSteward).Battery && nSteward.AssignedStation == "scope" && ns.Staffed("scope"));
+        Check("save/load: inventory", ns.Pucks == 9f && ns.Batteries == 2f && ns.Rations == sim.Rations && ns.Water == sim.Water && ns.Coolant == sim.Coolant
+            && n.Run.BankedCount("puckcrate") == 1);
+        Check("save/load: A.E.G.I.S. flags and Compliance", ns.Compliance == 37.5f && ns.QuotaDays == 2 && n.Aegis.Obeyed == t.Aegis.Obeyed
+            && n.Aegis.Defied == t.Aegis.Defied && n.Aegis.Deferred == t.Aegis.Deferred && (n.Aegis.Pending?.Code ?? "") == (t.Aegis.Pending?.Code ?? ""));
+        Check("save/load: radio intercepts and dial", n.Radio.Log.Count == t.Radio.Log.Count && n.Radio.Heard("numbers_orders") && Mathf.IsEqualApprox(n.Radio.Frequency, 121.5f)
+            && n.Radio.Log.Select(i => i.Day).SequenceEqual(t.Radio.Log.Select(i => i.Day)));
+        Check("save/load: abandoned crew are still abandoned", n.Run.Abandoned.Select(c => c.Id).OrderBy(x => x).SequenceEqual(new[] { "brandt", "tanaka", "volkova" }));
+        Check("save/load: care slots, promises and the tracked contact", ns.Care.GetValueOrDefault(CareKind.Shower)?.Id == "okafor" && ns.Promises.Count == 1
+            && ns.Promises[0].To == nReyes && ns.Threat.Active && ns.Threat.Distance == 77f && ns.Threat.Kind == "UNKNOWN MASS");
+
+        // ---- the loaded run and the run that was never interrupted play out the same day ----
+        foreach (var scene in new[] { t, n }) { scene.Cycle.WatchDelay = 0f; scene.Cycle.BroadcastChance = 0.5f; scene.Sim.ContactChance = 0.3f; }
+        TankSmokeTests.ResolveDay(t);
+        TankSmokeTests.ResolveDay(n);
+        want = Print(t); got = Print(n);
+        Check("save/load: the loaded run resolves the next day identically (same dice)", want == got && ns.Day == sim.Day && n.Cycle.Phase == DayPhase.Morning,
+            FirstDifference(want, got));
+        Check("save: refused while a watch is resolving", !Refused(n));
+
+        // ---- the menu ----
+        var menu = new MainMenu();
+        main.AddChild(menu);
+        Check("menu: CONTINUE is enabled once a valid save exists", !menu.ContinueKey.Disabled && SaveGame.HasValidSave);
+        menu.Free();
+        using (var f = FileAccess.Open(SaveGame.Path, FileAccess.ModeFlags.Write)) f.StoreString("{ \"version\": 1, \"run\": {");
+        Check("save: a damaged file is rejected, CONTINUE stays off", !SaveGame.HasValidSave && !main.ContinueRun() && main.Tank == n);
+        using (var f = FileAccess.Open(SaveGame.Path, FileAccess.ModeFlags.Write)) f.StoreString("{ \"version\": 99, \"run\": {}, \"tank\": {} }");
+        Check("save: a file from another version is rejected", !SaveGame.HasValidSave);
+        SaveGame.Delete();
+    }
+
+    /// <summary>Start resolving a day and try to save in the middle of it; then finish the day.</summary>
+    static bool Refused(TankScene t)
+    {
+        TankSmokeTests.ToPlanning(t);
+        t.Cycle.WatchDelay = 5f;
+        t.EndDay();
+        t.Tick(0.1);
+        bool wrote = SaveGame.Write(t);
+        t.Cycle.WatchDelay = 0f;
+        return wrote;
+    }
+
+    static string FirstDifference(string a, string b)
+    {
+        if (a == b) return "";
+        int i = 0;
+        while (i < a.Length && i < b.Length && a[i] == b[i]) i++;
+        int from = Mathf.Max(0, i - 60);
+        return $"at {i}: ...{a[from..Mathf.Min(a.Length, i + 40)]}  VS  ...{b[from..Mathf.Min(b.Length, i + 40)]}";
+    }
+}

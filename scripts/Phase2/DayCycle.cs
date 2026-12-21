@@ -7,7 +7,7 @@ namespace IronCoffin.Phase2;
 public enum DayPhase { Morning, Briefing, Planning, Resolving, Event, GameOver }
 
 /// <summary>Turn-based daily loop: Morning terminal -> Briefing (galley breakfast) -> Planning (paused) -> Resolution (4 watches, pausing on every event).</summary>
-public sealed class DayCycle
+public sealed partial class DayCycle
 {
     public DayPhase Phase { get; private set; } = DayPhase.Morning;
     public GameEvent Current { get; private set; }

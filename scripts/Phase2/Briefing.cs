@@ -22,7 +22,7 @@ public sealed class BriefingLine
 
 /// <summary>Breakfast at the galley table. Every surviving crewmate says one thing, picked from how they are doing,
 /// what they believe and what happened overnight. Replies move trust and can become promises checked at lights out.</summary>
-public sealed class Briefing
+public sealed partial class Briefing
 {
     public readonly List<BriefingLine> Lines = new();
     readonly TankSim _sim;
@@ -90,12 +90,12 @@ public sealed class Briefing
         }
     }
 
-    void Promise(CrewMember to, string text, Func<bool> kept) => _sim.Promises.Add(new Promise { To = to, Text = text, Kept = kept });
-    void PromiseStation(CrewMember to, string id, string text) => Promise(to, text, () => _sim.StaffedToday.Contains(id));
+    void Promise(CrewMember to, string text, string rule) => _sim.Promises.Add(new Promise { To = to, Text = text, Rule = rule });
+    void PromiseStation(CrewMember to, string id, string text) => Promise(to, text, "station:" + id);
     void PromiseCare(CrewMember to, CareKind kind, string text)
     {
         _sim.SetCare(kind, to, toggle: false);
-        Promise(to, text, () => kind == CareKind.Shower ? to.ShoweredToday : _sim.Care.GetValueOrDefault(kind) == to);
+        Promise(to, text, "care:" + kind);
     }
 
     BriefingLine Compose(CrewMember c, string topic)
@@ -111,14 +111,14 @@ public sealed class Briefing
                 bool food = topic == "hunger";
                 void Give() { if (food) c.Food = Share.Extra; else c.Water = Share.Extra; }
                 string what = food ? "extra food" : "extra water";
-                bool Got() => (food ? c.Food : c.Water) == Share.Extra;
-                l.Add($"YOU GET {what.ToUpper()} TODAY", "Promise. Others will see the plate.", () => { Give(); Promise(c, what, Got); return $"Promised {what}."; });
+                string got = food ? "food" : "water";
+                l.Add($"YOU GET {what.ToUpper()} TODAY", "Promise. Others will see the plate.", () => { Give(); Promise(c, what, got); return $"Promised {what}."; });
                 l.Add("TAKE IT FROM MINE", "Promise. You go on a reduced share.", () =>
                 {
                     Give();
                     if (food) boss.Food = Share.Reduced; else boss.Water = Share.Reduced;
                     Mood(c, trust: 6f, resentment: -5f);
-                    Promise(c, what, Got);
+                    Promise(c, what, got);
                     return $"You pushed your own {(food ? "plate" : "cup")} across the table.";
                 });
                 l.Add("WE'RE ALL SHORT", "+stress, +resentment", () => { Mood(c, stress: 4f, resentment: 4f); return "Nobody said anything for a while."; });
@@ -152,7 +152,7 @@ public sealed class Briefing
             case "steward":
                 l.Add("BOTH GOLEMS STAY DOCKED", "Promise: leave both in their bays today", () =>
                 {
-                    Promise(c, "the golems kept in their bays", () => _sim.Stewards.All(s => s.Dormant || s.AssignedStation is "bay1" or "bay2"));
+                    Promise(c, "the golems kept in their bays", "docked");
                     return "Promised the golems stay bolted in.";
                 });
                 l.Add("THEY KEEP US ALIVE", "+resentment", () => { Mood(c, resentment: 4f, stress: 2f); return "'Us,' they said. 'Or it?'"; });
@@ -162,7 +162,7 @@ public sealed class Briefing
                 l.Add("IT'LL HOLD", "+stress", () => { Mood(c, stress: 5f); return "The deck hummed under the table."; });
                 break;
             case "dark":
-                l.Add("POWER COMES BACK TODAY", "Promise: end Silent Running", () => { Promise(c, "the lights back on", () => !_sim.SilentRunning); return "Promised light and heat."; });
+                l.Add("POWER COMES BACK TODAY", "Promise: end Silent Running", () => { Promise(c, "the lights back on", "lights"); return "Promised light and heat."; });
                 l.Add("THE DARK KEEPS US ALIVE", "+stress", () => { Mood(c, stress: 3f); return "They pulled the blanket tighter."; });
                 break;
             case "obeyed":

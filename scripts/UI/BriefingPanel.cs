@@ -10,7 +10,7 @@ public partial class BriefingPanel : CanvasLayer
 {
     public const float Width = 560f;
     public TankScene Tank;
-    Control _root;
+    UiRoot _root;
     VBoxContainer _cards, _replies;
     Label _title, _prompt;
     Button _done;
@@ -20,7 +20,7 @@ public partial class BriefingPanel : CanvasLayer
     public override void _Ready()
     {
         Layer = 12;
-        _root = UiKit.FullRect(new Control());
+        _root = new UiRoot();
         AddChild(_root);
         var panel = UiKit.Panel(UiKit.Amber, 12);
         panel.SetAnchorsPreset(Control.LayoutPreset.RightWide);
@@ -29,8 +29,9 @@ public partial class BriefingPanel : CanvasLayer
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 7);
         panel.AddChild(v);
-        _title = UiKit.Label("", 19, UiKit.Amber);
+        _title = UiKit.Title("", 15);
         v.AddChild(_title);
+        v.AddChild(UiKit.Chevrons(6f));
         _cards = new VBoxContainer();
         _cards.AddThemeConstantOverride("separation", 5);
         v.AddChild(_cards);
@@ -40,7 +41,7 @@ public partial class BriefingPanel : CanvasLayer
         _replies.AddThemeConstantOverride("separation", 5);
         v.AddChild(_replies);
         v.AddChild(new Control { SizeFlagsVertical = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore });
-        _done = UiKit.Button("", 15);
+        _done = UiKit.Button("", 15, heavy: true);
         _done.CustomMinimumSize = new Vector2(0, 40);
         _done.Pressed += () => Tank.Cycle.EndBriefing();
         v.AddChild(_done);
@@ -86,7 +87,7 @@ public partial class BriefingPanel : CanvasLayer
     Control Card(BriefingLine line, bool active)
     {
         var c = line.Who;
-        var card = UiKit.Panel(active ? UiKit.Amber : new Color(0.2f, 0.28f, 0.2f), 6);
+        var card = UiKit.Card(active ? UiKit.Amber : CrtSkin.Crt1, 5);
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 8);
         row.AddChild(UiKit.Portrait(c, 64));
@@ -108,14 +109,13 @@ public partial class BriefingPanel : CanvasLayer
     {
         var l = UiKit.Label(text, size, color);
         l.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        l.CustomMinimumSize = new Vector2(Width - 130, 0);
+        l.CustomMinimumSize = new Vector2(Width - 164, 0);
         return l;
     }
 
     void Reply(int index)
     {
         Tank.Cycle.Briefing.Answer(Active, index);
-        Tank.Sfx?.Play("click");
     }
 
     public override void _UnhandledInput(InputEvent e)

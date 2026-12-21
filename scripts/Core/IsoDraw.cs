@@ -88,7 +88,7 @@ public static class IsoDraw
 
     public static void Label(CanvasItem ci, Vector2 screen, string text, Color color, int size = 12)
     {
-        var font = ThemeDB.FallbackFont;
+        var font = UI.CrtSkin.Mono;
         var w = font.GetStringSize(text, HorizontalAlignment.Left, -1, size).X;
         var pos = screen - new Vector2(w / 2f, 0);
         ci.DrawString(font, pos + new Vector2(1, 1), text, HorizontalAlignment.Left, -1, size, Ink);

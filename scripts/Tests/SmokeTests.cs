@@ -11,6 +11,10 @@ namespace IronCoffin.Tests;
 public static class SmokeTests
 {
     static int _fail, _pass;
+    /// <summary>`-- --smoke` on the command line. The run starts at the main menu like a player's does.</summary>
+    public static readonly bool Requested = OS.GetCmdlineUserArgs().Contains("--smoke");
+    /// <summary>Set by MenuTests once NEW RUN has been pressed on the real menu.</summary>
+    public static bool CameFromMenu;
 
     internal static void Check(string name, bool ok, string detail = "")
     {
@@ -33,6 +37,7 @@ public static class SmokeTests
         GD.Print("=== IRON COFFIN SMOKE TESTS ===");
         try
         {
+            InfraTests.Launch(main);
             CarryMath();
             Layouts();
             Scramble(main);

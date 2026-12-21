@@ -11,6 +11,9 @@ public sealed class Promise
 {
     public CrewMember To;
     public string Text;
+    /// <summary>What must be true at lights out: food, water, care:Shower|Rest|Med, station:<id>, docked, lights.</summary>
+    public string Rule = "";
+    /// <summary>Optional custom check (tests). Rules are what get saved.</summary>
     public Func<bool> Kept;
 }
 
@@ -229,11 +232,29 @@ public sealed partial class TankSim
         CareKind.Shower => 100f - c.Hygiene, CareKind.Rest => c.Fatigue, _ => 100f - c.Health,
     };
 
+    public bool IsKept(Promise p)
+    {
+        if (p.Kept != null) return p.Kept();
+        var rule = p.Rule.Split(':');
+        switch (rule[0])
+        {
+            case "food": return p.To.Food == Share.Extra;
+            case "water": return p.To.Water == Share.Extra;
+            case "care":
+                var kind = Enum.Parse<CareKind>(rule[1]);
+                return kind == CareKind.Shower ? p.To.ShoweredToday : Care.GetValueOrDefault(kind) == p.To;
+            case "station": return StaffedToday.Contains(rule[1]);
+            case "docked": return Stewards.All(s => s.Dormant || s.AssignedStation is "bay1" or "bay2");
+            case "lights": return !SilentRunning;
+            default: return true;
+        }
+    }
+
     void SettlePromises()
     {
         foreach (var p in Promises.Where(p => !p.To.IsDead))
         {
-            bool kept = p.Kept();
+            bool kept = IsKept(p);
             if (kept) Mood(p.To, trust: 8f, resentment: -6f, stress: -4f);
             else Mood(p.To, trust: -12f, resentment: 10f, stress: 3f);
             Say(kept ? $"You kept your word to {p.To.Name}: {p.Text}." : $"You BROKE your word to {p.To.Name}: {p.Text}.");

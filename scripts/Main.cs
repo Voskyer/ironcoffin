@@ -8,44 +8,63 @@ using IronCoffin.UI;
 
 namespace IronCoffin;
 
-/// <summary>Root: owns the run state, swaps Phase 1 (ship scramble) -> Phase 2 (tank), and runs smoke tests with `-- --smoke`.</summary>
+/// <summary>The game scene (scenes/Main.tscn), entered from the main menu. NEW RUN starts Phase 1 (ship scramble) and swaps
+/// to Phase 2 (tank) when the hatch seals; CONTINUE loads the save straight into Phase 2. Owns the pause menu and autosave.</summary>
 public partial class Main : Node
 {
     public GameState State { get; private set; }
     public ShipScene Ship { get; private set; }
     public TankScene Tank { get; private set; }
-    public Sfx Sfx { get; private set; }
+    public PauseMenu Pause { get; private set; }
+    public Sfx Sfx => App.I?.Sfx;
     public bool InstantTransitions;
+    /// <summary>True when this run began from the save file.</summary>
+    public bool Continued { get; private set; }
     CanvasLayer _overlay;
     bool _awaitRestart;
 
     public override void _Ready()
     {
-        Sfx = new Sfx();
-        AddChild(Sfx);
-        if (OS.GetCmdlineUserArgs().Contains("--smoke"))
+        Pause = new PauseMenu { Main = this, Name = "PauseMenu" };
+        AddChild(Pause);
+        if (Tests.SmokeTests.Requested)
         {
             InstantTransitions = true;
+            Begin();
             int failures = Tests.SmokeTests.Run(this);
             GetTree().Quit(failures == 0 ? 0 : 1);
             return;
         }
-        var shots = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--shots="));
-        if (shots != null)
-        {
-            AddChild(new Tests.ScreenshotTool { Main = this, Dir = shots["--shots=".Length..] });
-            return;
-        }
+        Begin();
+    }
+
+    void Begin()
+    {
+        if (App.Launch == LaunchMode.Continue && ContinueRun()) return;
         StartScramble();
     }
 
     public void StartScramble()
     {
         ClearScenes();
+        Continued = false;
         State = GameState.NewRun();
+        if (App.I != null) App.I.Ambience.Mood = AmbienceMood.Ship;
         Ship = new ShipScene { State = State, Sfx = Sfx, Name = "ShipScene" };
         Ship.Finished += OnScrambleFinished;
         AddChild(Ship);
+    }
+
+    /// <summary>Load the save into Phase 2. False (and nothing changes) if there is no valid save.</summary>
+    public bool ContinueRun()
+    {
+        var data = SaveGame.Read();
+        if (data == null) return false;
+        ClearScenes();
+        State = SaveGame.RestoreRun(data);
+        Continued = true;
+        StartTank(data);
+        return true;
     }
 
     void OnScrambleFinished(bool commanderAboard)
@@ -59,17 +78,25 @@ public partial class Main : Node
         int aboard = State.Survivors.Count(), lost = State.Abandoned.Count();
         if (InstantTransitions) { StartTank(); return; }
         ShowOverlay($"HATCH SEALED.\n{aboard} crew aboard. {lost} ABANDONED.\nDropping into the Iron Coffin...", false);
-        GetTree().CreateTimer(2.6).Timeout += StartTank;
+        GetTree().CreateTimer(2.6, false).Timeout += () => { if (Ship != null) StartTank(); };
     }
 
-    public void StartTank()
+    public void StartTank(Godot.Collections.Dictionary loaded = null)
     {
         HideOverlay();
         if (Ship != null) { Ship.QueueFree(); Ship = null; }
         State.Phase = GamePhase.Tank;
-        Tank = new TankScene { Run = State, Sfx = Sfx, Name = "TankScene" };
+        if (App.I != null) App.I.Ambience.Mood = AmbienceMood.Tank;
+        Tank = new TankScene { Run = State, Sfx = Sfx, Name = "TankScene", Loaded = loaded, DayStarted = AutoSave };
         Tank.Lost += msg => { State.Phase = GamePhase.GameOver; ShowOverlay(msg, true); };
         AddChild(Tank);
+    }
+
+    /// <summary>Start of every day, once the morning terminal is up: write the save.</summary>
+    void AutoSave()
+    {
+        if (Tank == null) return;
+        if (!SaveGame.Write(Tank)) GD.PushWarning("autosave failed: " + SaveGame.LastError);
     }
 
     void ClearScenes()
@@ -83,13 +110,22 @@ public partial class Main : Node
     {
         HideOverlay();
         _overlay = new CanvasLayer { Layer = 50 };
-        var bg = UiKit.FullRect(new ColorRect { Color = new Color(0, 0, 0, 0.88f) });
-        _overlay.AddChild(bg);
-        var label = UiKit.Label(msg + (restart ? "\n\n[R] RESTART" : ""), 28, restart ? UiKit.Alarm : UiKit.Phosphor);
-        UiKit.FullRect(label);
+        var root = new UiRoot();
+        _overlay.AddChild(root);
+        root.AddChild(UiKit.FullRect(new ColorRect { Color = new Color(0, 0, 0, 0.88f) }));
+        var centre = UiKit.FullRect(new CenterContainer());
+        root.AddChild(centre);
+        var card = UiKit.Panel(restart ? UiKit.Alarm : UiKit.PhosphorDim, 22);
+        centre.AddChild(card);
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 14);
+        card.AddChild(v);
+        v.AddChild(UiKit.Chevrons(10f, restart ? CrtSkin.Blood2 : CrtSkin.Amber2));
+        var label = UiKit.Label(msg + (restart ? "\n\n[R] NEW RUN     [ESC] MENU" : ""), 24, restart ? UiKit.Alarm : UiKit.Phosphor);
         label.HorizontalAlignment = HorizontalAlignment.Center;
-        label.VerticalAlignment = VerticalAlignment.Center;
-        _overlay.AddChild(label);
+        label.CustomMinimumSize = new Vector2(760, 0);
+        v.AddChild(label);
+        v.AddChild(UiKit.Chevrons(10f, restart ? CrtSkin.Blood2 : CrtSkin.Amber2));
         AddChild(_overlay);
         _awaitRestart = restart;
     }
@@ -103,11 +139,6 @@ public partial class Main : Node
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (e is not InputEventKey { Pressed: true, Echo: false } k) return;
-        if (k.PhysicalKeycode == Key.F11)
-            DisplayServer.WindowSetMode(DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Fullscreen
-                ? DisplayServer.WindowMode.Windowed : DisplayServer.WindowMode.Fullscreen);
-        else if (k.PhysicalKeycode == Key.R && _awaitRestart)
-            StartScramble();
+        if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.R } && _awaitRestart) StartScramble();
     }
 }

@@ -3,9 +3,13 @@ config_version=5
 
 [application]
 config/name="Iron Coffin"
-config/description="Isometric greybox prototype: 60-second ship scramble into a 3-deck windowless war-tank."
-run/main_scene="res://scenes/Main.tscn"
+config/description="60-second ship scramble into a 3-deck windowless war-tank."
+run/main_scene="res://scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
+
+[autoload]
+
+App="*res://scripts/App.cs"
 
 [display]
 window/size/viewport_width=1600

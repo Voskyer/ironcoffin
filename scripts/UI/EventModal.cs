@@ -8,7 +8,7 @@ namespace IronCoffin.UI;
 public partial class EventModal : CanvasLayer
 {
     public TankScene Tank;
-    Control _root;
+    UiRoot _root;
     Label _title, _body, _watch;
     VBoxContainer _options;
     GameEvent _shown;
@@ -16,26 +16,26 @@ public partial class EventModal : CanvasLayer
     public override void _Ready()
     {
         Layer = 21;
-        _root = UiKit.FullRect(new Control());
-        _root.MouseFilter = Control.MouseFilterEnum.Stop;
+        _root = new UiRoot();
         AddChild(_root);
+        _root.MouseFilter = Control.MouseFilterEnum.Stop;
         _root.AddChild(UiKit.FullRect(new ColorRect { Color = new Color(0, 0, 0, 0.55f) }));
 
         var card = UiKit.Panel(UiKit.Alarm, 18);
         card.SetAnchorsPreset(Control.LayoutPreset.Center);
-        card.OffsetLeft = -330; card.OffsetRight = 330; card.OffsetTop = -190; card.OffsetBottom = 190;
-        card.AddThemeStyleboxOverride("panel", UiKit.Box(new Color(0.04f, 0.05f, 0.04f, 0.98f), UiKit.Alarm, 3, 18));
+        card.OffsetLeft = -330; card.OffsetRight = 330; card.OffsetTop = -210; card.OffsetBottom = 210;
         _root.AddChild(card);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 10);
         card.AddChild(v);
         _watch = UiKit.Label("", 12, UiKit.PhosphorDim);
-        _title = UiKit.Label("", 26, UiKit.Alarm);
+        _title = UiKit.Title("", 22, UiKit.Alarm);
         _body = UiKit.Label("", 15);
         _body.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         _body.CustomMinimumSize = new Vector2(620, 90);
         _options = new VBoxContainer();
         _options.AddThemeConstantOverride("separation", 6);
+        v.AddChild(UiKit.Chevrons(8f, CrtSkin.Blood2));
         v.AddChild(_watch); v.AddChild(_title); v.AddChild(_body); v.AddChild(_options);
     }
 
@@ -54,7 +54,7 @@ public partial class EventModal : CanvasLayer
         {
             var o = ev.Options[i];
             int idx = i;
-            var b = UiKit.Button($"{i + 1}. {o.Label}{(o.Hint != "" ? "   -  " + o.Hint : "")}", 15);
+            var b = UiKit.Button($"{i + 1}. {o.Label}{(o.Hint != "" ? "   -  " + o.Hint : "")}", 14, heavy: true);
             b.Alignment = HorizontalAlignment.Left;
             b.Disabled = !o.Enabled;
             b.CustomMinimumSize = new Vector2(620, 38);

@@ -1,74 +1,81 @@
 using System.Linq;
+using System.Text;
 using Godot;
+using IronCoffin.Audio;
 using IronCoffin.Phase2;
 
 namespace IronCoffin.UI;
 
-/// <summary>Morning event: full-screen A.E.G.I.S. CRT terminal. World is paused until it closes.
-/// Shows status summary, overnight incidents, abandoned-crew distortion and today's directive (Obey / Defy / Defer).</summary>
+/// <summary>Morning event: the A.E.G.I.S. command terminal, a full-screen CRT monitor. The world is paused until it closes.
+/// The day's status, overnight log, abandoned-crew distortion and directive print out dot-matrix style; the directive is
+/// answered on three hardware keys (OBEY / DEFY / DEFER).</summary>
 public partial class TerminalOverlay : CanvasLayer
 {
+    public const float CharsPerSecond = 300f;
     public TankScene Tank;
     Control _root;
-    Label _head, _status, _report, _comms, _order;
+    CrtBezel _bezel;
+    Label _head, _clock;
+    RichTextLabel _print;
     Button _obey, _defy, _defer, _close;
-    ColorRect _scan;
+    string _plain = "";
+    float _shown;
+
+    public bool Printing => _shown < _plain.Length;
 
     public override void _Ready()
     {
         Layer = 20;
-        _root = UiKit.FullRect(new Control());
-        _root.MouseFilter = Control.MouseFilterEnum.Stop;
+        _root = new UiRoot();
         AddChild(_root);
-        var bg = UiKit.FullRect(new ColorRect { Color = new Color(0.01f, 0.03f, 0.015f, 0.97f) });
-        _root.AddChild(bg);
+        _root.MouseFilter = Control.MouseFilterEnum.Stop;
+        _root.AddChild(UiKit.FullRect(new ColorRect { Color = new Color(0.008f, 0.012f, 0.010f, 0.985f) }));
 
-        var frame = UiKit.Panel(UiKit.Phosphor, 24);
-        frame.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        frame.OffsetLeft = 120; frame.OffsetRight = -120; frame.OffsetTop = 50; frame.OffsetBottom = -50;
-        frame.AddThemeStyleboxOverride("panel", UiKit.Box(new Color(0.02f, 0.07f, 0.035f), UiKit.Phosphor, 3, 24));
-        _root.AddChild(frame);
+        _bezel = new CrtBezel { Nameplate = "A.E.G.I.S.  COMMAND TERMINAL  //  UNIT 01", Rim = 40f, Lip = 62f };
+        _bezel.Leds.Add(("PWR", CrtSkin.Crt3, () => 1));
+        _bezel.Leds.Add(("LINK", CrtSkin.Amber3, () => Printing ? 2 : 1));
+        _bezel.Leds.Add(("ORDER", CrtSkin.BloodLit, () => Tank.Aegis.AwaitingReply ? 2 : 0));
+        _bezel.Leds.Add(("STEWARDS", CrtSkin.Crt3, () => Tank.Sim.StewardState == "DOCILE" ? 1 : 2));
+        _bezel.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _bezel.OffsetLeft = 70; _bezel.OffsetRight = -70; _bezel.OffsetTop = 24; _bezel.OffsetBottom = -24;
+        _root.AddChild(_bezel);
+        _bezel.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true }) SkipPrint(); };
 
-        var v = new VBoxContainer();
-        v.AddThemeConstantOverride("separation", 10);
-        frame.AddChild(v);
-        _head = UiKit.Label("", 26);
-        v.AddChild(_head);
-        _status = UiKit.Label("", 16);
-        v.AddChild(_status);
-        v.AddChild(UiKit.Label("OVERNIGHT LOG ---------------------------------------------", 14, UiKit.PhosphorDim));
-        _report = UiKit.Label("", 14);
-        _report.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _report.CustomMinimumSize = new Vector2(0, 150);
-        v.AddChild(_report);
-        _comms = UiKit.Label("", 15, UiKit.Alarm);
-        _comms.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        v.AddChild(_comms);
-        v.AddChild(UiKit.Label("COMMAND DIRECTIVE -----------------------------------------", 14, UiKit.PhosphorDim));
-        _order = UiKit.Label("", 18, UiKit.Amber);
-        _order.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _order.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
-        v.AddChild(_order);
+        var v = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        v.AddThemeConstantOverride("separation", 8);
+        _bezel.Body.AddChild(v);
+        var top = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        _head = UiKit.Title($"{AegisTerminal.Name} // COMMAND TERMINAL", 22, UiKit.Phosphor);
+        _clock = UiKit.Label("", 22, UiKit.Phosphor);
+        top.AddChild(_head); top.AddChild(UiKit.Spacer()); top.AddChild(_clock);
+        v.AddChild(top);
+        v.AddChild(new HSeparator { MouseFilter = Control.MouseFilterEnum.Ignore });
 
+        _print = new RichTextLabel
+        {
+            BbcodeEnabled = true, ScrollActive = false, MouseFilter = Control.MouseFilterEnum.Ignore,
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart,
+        };
+        _print.AddThemeFontSizeOverride("normal_font_size", 15);
+        _print.AddThemeConstantOverride("line_separation", 3);
+        v.AddChild(_print);
+
+        v.AddChild(UiKit.Chevrons(6f, CrtSkin.Amber1));
         var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 12);
-        _obey = UiKit.Button("OBEY", 18);
-        _defy = UiKit.Button("DEFY", 18);
-        _defer = UiKit.Button("DEFER (once)", 18);
-        _close = UiKit.Button("[ENTER] WAKE THE CREW >", 18);
+        row.AddThemeConstantOverride("separation", 14);
+        _obey = UiKit.HardKey("OBEY", CrtSkin.Crt3);
+        _defy = UiKit.HardKey("DEFY", CrtSkin.BloodLit);
+        _defer = UiKit.HardKey("DEFER (ONCE)", CrtSkin.Amber3);
+        _close = UiKit.Button("[ENTER] WAKE THE CREW >", 18, heavy: true);
         _obey.Pressed += () => Reply(OrderReply.Obey);
         _defy.Pressed += () => Reply(OrderReply.Defy);
         _defer.Pressed += () => Reply(OrderReply.Defer);
         _close.Pressed += () => Tank.Cycle.CloseTerminal();
-        foreach (var b in new[] { _obey, _defy, _defer }) { b.CustomMinimumSize = new Vector2(160, 44); row.AddChild(b); }
-        var spacer = new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
-        row.AddChild(spacer);
-        _close.CustomMinimumSize = new Vector2(300, 44);
+        foreach (var b in new[] { _obey, _defy, _defer }) { b.CustomMinimumSize = new Vector2(190, 52); row.AddChild(b); }
+        row.AddChild(UiKit.Spacer());
+        _close.CustomMinimumSize = new Vector2(340, 52);
         row.AddChild(_close);
         v.AddChild(row);
-
-        _scan = UiKit.FullRect(new ColorRect { Color = new Color(0.4f, 1f, 0.5f, 0.03f) });
-        _root.AddChild(_scan);
     }
 
     void Reply(OrderReply r)
@@ -77,31 +84,66 @@ public partial class TerminalOverlay : CanvasLayer
         Tank.Sfx?.Play(r == OrderReply.Obey ? "bank" : "denied");
     }
 
+    public void SkipPrint() => _shown = _plain.Length;
+
     public override void _Process(double delta)
     {
         bool show = Tank.Cycle.Phase == DayPhase.Morning;
+        if (_root.Visible && !show) Sfx.I?.Loop("printloop", 0f);
         _root.Visible = show;
-        if (!show) return;
+        if (!show) { _plain = ""; _shown = 0f; return; }
         var s = Tank.Sim;
         var a = Tank.Aegis;
-        _head.Text = $"{AegisTerminal.Name} // COMMAND TERMINAL        {s.DayLabel}  0600  {(Mathf.PosMod(Tank.Anim, 1f) < 0.5f ? "_" : " ")}";
-        _status.Text =
-            $"HULL {s.Hull:0}%   REACTOR {s.Heat:0} (STABILITY {s.ReactorStability:0}%)   POWER {s.Power:0}%   NOISE {s.Noise:0}   COLD {s.Cold:0}\n" +
-            $"RATIONS {s.Rations:0.#}   WATER {s.Water:0.#}   PUCKS {s.Pucks:0}   COOLANT {s.Coolant:0}   SHELLS {s.Shells:0}   STEWARD BATT {s.Batteries:0}\n" +
-            $"CREW {s.Living.Count()}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   STEWARDS {s.StewardState}   " +
-            $"ABANDONED {Tank.Run.Abandoned.Count()}";
-        var lines = s.DayReport.Count == 0 ? new[] { "Quiet night. Nothing on the hull." } : s.DayReport.TakeLast(9).ToArray();
-        _report.Text = string.Join("\n", lines.Select(l => "> " + l));
-        _comms.Text = a.MorningComms == "" ? "" : "INCOMING ON CREW BAND (DISTORTED):\n" + a.MorningComms;
+        _clock.Text = $"{s.DayLabel}  0600 {(Mathf.PosMod(Tank.Anim, 1f) < 0.5f ? "_" : " ")}";
+
+        var bb = new StringBuilder();
+        var plain = new StringBuilder();
+        void Line(string text, Color c, int size = 15)
+        {
+            plain.Append(text).Append('\n');
+            bb.Append($"[font_size={size}][color=#{c.ToHtml(false)}]{text.Replace("[", "[lb]")}[/color][/font_size]\n");
+        }
+        Line($"HULL {s.Hull:0}%   REACTOR {s.Heat:0} (STABILITY {s.ReactorStability:0}%)   POWER {s.Power:0}%   NOISE {s.Noise:0}   COLD {s.Cold:0}", UiKit.Phosphor, 16);
+        Line($"RATIONS {s.Rations:0.#}   WATER {s.Water:0.#}   PUCKS {s.Pucks:0}   COOLANT {s.Coolant:0}   SHELLS {s.Shells:0}   STEWARD BATT {s.Batteries:0}", UiKit.Phosphor, 16);
+        Line($"CREW {s.Living.Count()}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   STEWARDS {s.StewardState}   ABANDONED {Tank.Run.Abandoned.Count()}", UiKit.Phosphor, 16);
+        Line("", UiKit.Phosphor, 6);
+        Line("OVERNIGHT LOG " + new string('-', 60), UiKit.PhosphorDim, 13);
+        var lines = s.DayReport.Count == 0 ? new[] { "Quiet night. Nothing on the hull." } : s.DayReport.TakeLast(8).ToArray();
+        foreach (var l in lines) Line("> " + l, UiKit.Phosphor, 14);
+        if (a.MorningComms != "")
+        {
+            Line("", UiKit.Phosphor, 6);
+            Line("INCOMING ON CREW BAND (DISTORTED):", UiKit.Alarm);
+            Line(a.MorningComms, UiKit.Alarm);
+        }
+        Line("", UiKit.Phosphor, 6);
+        Line("COMMAND DIRECTIVE " + new string('-', 56), UiKit.PhosphorDim, 13);
         var p = a.Pending;
         bool awaiting = a.AwaitingReply;
-        _order.Text = p == null ? "> NO NEW DIRECTIVES. CARRY ON, COMMANDER."
-            : awaiting ? $"> ORDER {p.Code}{(p.Deferrals > 0 ? "  [RE-TRANSMITTED]" : "")}\n> {p.Body}"
-            : $"> ORDER {p.Code} DEFERRED UNTIL TOMORROW.";
+        if (p == null) Line("> NO NEW DIRECTIVES. CARRY ON, COMMANDER.", UiKit.Amber, 19);
+        else if (awaiting) { Line($"> ORDER {p.Code}{(p.Deferrals > 0 ? "  [RE-TRANSMITTED]" : "")}", UiKit.Amber, 19); Line("> " + p.Body, UiKit.Amber, 19); }
+        else Line($"> ORDER {p.Code} DEFERRED UNTIL TOMORROW.", UiKit.Amber, 19);
+
+        // dot-matrix printout: text that is already on the paper stays, anything new is typed after it
+        string now = plain.ToString();
+        if (now != _plain)
+        {
+            int same = 0;
+            while (same < now.Length && same < _plain.Length && now[same] == _plain[same]) same++;
+            _shown = Mathf.Min(_shown, same);
+            _plain = now;
+            _print.Text = bb.ToString();
+        }
+        bool printing = Printing;
+        if (printing) _shown = Mathf.Min(_plain.Length, _shown + CharsPerSecond * (float)delta);
+        _print.VisibleCharacters = Printing ? (int)_shown : -1;
+        Sfx.I?.Loop("printloop", printing ? 0.4f : 0f);
+
         _obey.Visible = _defy.Visible = _defer.Visible = awaiting;
         _defer.Disabled = !a.CanDefer;
         _close.Disabled = awaiting;
         _close.Text = awaiting ? "ANSWER THE DIRECTIVE FIRST" : "[ENTER] WAKE THE CREW >";
-        _scan.Color = new Color(0.4f, 1f, 0.5f, 0.02f + 0.015f * Mathf.Sin(Tank.Anim * 9f));
     }
+
+    public override void _ExitTree() => Sfx.I?.Loop("printloop", 0f);
 }

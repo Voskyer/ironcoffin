@@ -5,22 +5,24 @@ using IronCoffin.Phase2;
 
 namespace IronCoffin.UI;
 
-/// <summary>U-boat style bottom strip: one card per crewmate and Steward. Click a card to select (and jump to their deck).</summary>
+/// <summary>U-boat style bottom strip: one card per crewmate and Steward. Click a card to select (and jump to their deck).
+/// Each card's bottom line is a full-width readout of where that person is, so long station names are never cut off.</summary>
 public partial class CrewBar : PanelContainer
 {
+    public const float CardWidth = 214f;
     public TankScene Tank;
-    readonly List<(CrewMember c, PanelContainer card, Label name, Label where, ProgressBar a, ProgressBar b, Label extra)> _cards = new();
+    readonly List<(CrewMember c, PanelContainer card, Label where, ProgressBar a, ProgressBar b, Label extra)> _cards = new();
 
     public override void _Ready()
     {
-        AddThemeStyleboxOverride("panel", UiKit.Box(new Color(0.03f, 0.04f, 0.03f, 0.95f), UiKit.PhosphorDim, 2, 4));
-        var row = new HBoxContainer();
+        AddThemeStyleboxOverride("panel", CrtSkin.Frame(UiKit.PhosphorDim, 2));
+        var row = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         row.AddThemeConstantOverride("separation", 4);
         AddChild(row);
         foreach (var c in Tank.Crew)
         {
-            var card = UiKit.Panel(UiKit.PhosphorDim, 4);
-            card.CustomMinimumSize = new Vector2(180, 0);
+            var card = UiKit.Card(CrtSkin.Crt1, 3);
+            card.CustomMinimumSize = new Vector2(CardWidth, 0);
             var crew = c;
             card.GuiInput += e =>
             {
@@ -30,20 +32,22 @@ public partial class CrewBar : PanelContainer
                     if (crew.Deck != Tank.CurrentDeck) Tank.SetDeck(crew.Deck);
                 }
             };
+            var col = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
+            col.AddThemeConstantOverride("separation", 2);
             var h = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-            var portrait = UiKit.Portrait(c, 64);
-            h.AddChild(portrait);
-            var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-            v.AddThemeConstantOverride("separation", 1);
+            h.AddThemeConstantOverride("separation", 6);
+            h.AddChild(UiKit.Portrait(c, 64));
+            var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+            v.AddThemeConstantOverride("separation", 2);
             var name = UiKit.Label(c.Name, 12, c.IsSteward ? UiKit.Amber : UiKit.Phosphor);
-            var where = UiKit.Label("", 10, UiKit.PhosphorDim);
-            var a = UiKit.Bar(c.IsSteward ? new Color(0.85f, 0.75f, 0.25f) : new Color(0.85f, 0.35f, 0.3f), 100, 6);
-            var b = UiKit.Bar(c.IsSteward ? new Color(0.5f, 0.45f, 0.3f) : new Color(0.35f, 0.75f, 0.4f), 100, 6);
-            var extra = UiKit.Label("", 9, UiKit.PhosphorDim);
-            v.AddChild(name); v.AddChild(where); v.AddChild(a); v.AddChild(b); v.AddChild(extra);
+            name.ClipText = true;
+            var a = UiKit.Bar(c.IsSteward ? CrtSkin.Amber2 : CrtSkin.Blood2, 100, 6);
+            var b = UiKit.Bar(c.IsSteward ? CrtSkin.Steel4 : CrtSkin.Crt2, 100, 6);
+            var extra = UiKit.Label("", 10, UiKit.PhosphorDim);
+            v.AddChild(name); v.AddChild(a); v.AddChild(b); v.AddChild(extra);
             if (c.IsSteward)
             {
-                var swap = UiKit.Button("SWAP BATTERY", 9);
+                var swap = UiKit.Button("SWAP BATTERY", 10);
                 swap.Pressed += () =>
                 {
                     if (!Tank.Planning) Tank.Hint = "Maintenance happens during PLANNING.";
@@ -52,19 +56,28 @@ public partial class CrewBar : PanelContainer
                 v.AddChild(swap);
             }
             h.AddChild(v);
-            card.AddChild(h);
+            col.AddChild(h);
+            var where = UiKit.Label("", 11, UiKit.Amber);
+            where.ClipText = true;
+            var strip = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
+            strip.AddThemeStyleboxOverride("panel", UiKit.Box(CrtSkin.Ink, CrtSkin.Steel1, 1, 2));
+            strip.AddChild(where);
+            col.AddChild(strip);
+            card.AddChild(col);
             row.AddChild(card);
-            _cards.Add((c, card, name, where, a, b, extra));
+            _cards.Add((c, card, where, a, b, extra));
         }
     }
 
     public override void _Process(double delta)
     {
-        foreach (var (c, card, _, where, a, b, extra) in _cards)
+        foreach (var (c, card, where, a, b, extra) in _cards)
         {
-            string station = c.AssignedStation == null ? "idle" : Tank.StationById(c.AssignedStation).Name;
-            string state = c.IsDead ? "DEAD" : c.Dormant ? "DORMANT" : c.IsHuman && !Tank.Planning && !c.OnStation ? c.Activity.Label() : c.IsMoving ? "moving to " + station : c.OnStation ? station : station;
-            where.Text = $"D{c.Deck + 1} | {state}";
+            string station = c.AssignedStation == null ? "IDLE" : Tank.StationById(c.AssignedStation).Name;
+            string state = c.IsDead ? "DEAD" : c.Dormant ? "DORMANT"
+                : c.IsHuman && !Tank.Planning && !c.OnStation ? c.Activity.Label()
+                : c.IsMoving && c.AssignedStation != null ? "> " + station : station;
+            where.Text = $"D{c.Deck + 1}  {state}";
             if (c.IsSteward)
             {
                 a.Value = c.Battery; b.Value = c.Oil;
@@ -76,8 +89,9 @@ public partial class CrewBar : PanelContainer
                 extra.Text = $"STR {c.Stress:0}  HP {c.Health:0}\nHUN {c.Hunger:0}  TIRED {c.Fatigue:0}\n{c.Shift.ToString().ToUpper()}" + (c.IsCommander ? "" : $"  TRUST {c.Trust:0}");
             }
             bool sel = c == Tank.Selected;
-            card.AddThemeStyleboxOverride("panel", UiKit.Box(sel ? new Color(0.12f, 0.12f, 0.04f) : UiKit.Soot,
-                sel ? UiKit.Amber : c.Deck == Tank.CurrentDeck ? UiKit.PhosphorDim : new Color(0.15f, 0.2f, 0.16f), 2, 4));
+            card.AddThemeStyleboxOverride("panel", sel
+                ? CrtSkin.Card(UiKit.Amber, 3, new Color(0.13f, 0.10f, 0.03f, 0.97f))
+                : CrtSkin.Card(c.Deck == Tank.CurrentDeck ? CrtSkin.Crt2 : CrtSkin.Crt0, 3));
         }
     }
 }

@@ -39,6 +39,7 @@ public static class TankArt
             (0, 'R') => left || right ? "comms" : "sonar",
             (0, 'M') => left || right ? "comms" : "terminal",
             (0, 'S') => "gunnery",
+            (0, 'C') => left ? "comms" : "tapes",
             (1, 'B') => top ? "bunk_head" : "bunk_foot",
             (1, 'F') => left ? "replicator" : right ? "sink" : "stove",
             (1, 'S') => top ? "shower" : "basin",

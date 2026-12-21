@@ -31,13 +31,17 @@ public sealed partial class TankSim
     public readonly List<string> DayReport = new();   // everything that happened since the last morning
     public readonly Queue<GameEvent> Events = new();  // pending decisions for the resolution phase
 
-    readonly Random _rng;
+    Random _rng;
     bool _sabotagedToday;
 
     /// <summary>Things the crew will talk about tomorrow morning (impact, spike, steward, broadcast, theft).</summary>
     public readonly HashSet<string> Overnight = new();
 
     public TankSim(int seed = 1337) { _rng = new Random(seed); }
+
+    /// <summary>Restart the dice from a known seed. A save stores the seed, so a loaded day rolls exactly as it would have.</summary>
+    public void Reseed(int seed) => _rng = new Random(seed);
+    public int NextSeed() => _rng.Next();
 
     public bool Staffed(string id) => StaffCount(id) > 0;
     public bool RadarOnline => Staffed("radar") && !SilentRunning;

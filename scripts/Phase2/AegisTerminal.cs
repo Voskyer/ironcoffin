@@ -16,7 +16,7 @@ public sealed class Directive
 
 /// <summary>A.E.G.I.S. — the Command terminal. Prints one directive each morning (Obey / Defy / Defer)
 /// and carries distorted broadcasts from crew abandoned at the hatch. Stewards obey it over the Commander.</summary>
-public sealed class AegisTerminal
+public sealed partial class AegisTerminal
 {
     public const string Name = "A.E.G.I.S.";
     public Directive Pending { get; private set; }

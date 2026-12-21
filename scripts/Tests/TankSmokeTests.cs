@@ -26,7 +26,7 @@ public static class TankSmokeTests
         return events;
     }
 
-    static void ToPlanning(TankScene t)
+    internal static void ToPlanning(TankScene t)
     {
         if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Obey);
         t.Cycle.CloseTerminal();
@@ -152,5 +152,8 @@ public static class TankSmokeTests
         sim.Compliance = 10f;
         Check("stewards: rogue Stewards refuse the Commander", !t.Assign(t.Crew.Last(), t.StationById("reactor")));
         Check("text: no M.O.T.H.E.R. left in the log", !sim.Log.Any(l => l.Contains("MOTHER") || l.Contains("M.O.T.H.E.R")));
+        sim.Compliance = 60f;
+        InfraTests.Radio(main);
+        InfraTests.SaveLoad(main);
     }
 }

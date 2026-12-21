@@ -64,20 +64,18 @@ public static class TankRenderer
             }
         }
 
+        var tags = new List<Rect2>();
         foreach (var st in stations)
         {
             var s = st;
             var (min, max) = g.PropBounds(s.Prop);
             var top = Iso.ToScreen(new Vector2((min.X + max.X) / 2f, (min.Y + max.Y) / 2f)) + new Vector2(0, -TankArt.PropHeight(s) - 10);
             int staffed = t.Sim.StaffCount(s.Id);
-            list.Add((max.X + max.Y + 0.6f, () =>
-            {
-                IsoDraw.Label(t, top, s.Name, new Color(0.9f, 0.9f, 0.8f), 11);
-                int users = t.Crew.Count(c => c.IsHuman && !c.IsDead && !c.IsMoving && s.Deck == c.Deck && s.Access.Contains(c.Cell));
-                var lamp = staffed > 0 || (s.Living && users > 0) ? Ok : s.Living ? Free : Bad.Lerp(Bad.Darkened(0.5f), pulse);
-                t.DrawCircle(top + new Vector2(0, -16), 4f, lamp);
-                IsoDraw.Label(t, top + new Vector2(0, 14), s.Living ? (users > 0 ? $"IN USE x{users}" : "FREE") : staffed > 0 ? $"MANNED x{staffed}" : "UNMANNED", lamp, 9);
-            }));
+            int users = t.Crew.Count(c => c.IsHuman && !c.IsDead && !c.IsMoving && s.Deck == c.Deck && s.Access.Contains(c.Cell));
+            var lamp = staffed > 0 || (s.Living && users > 0) ? Ok : s.Living ? Free : Bad.Lerp(Bad.Darkened(0.5f), pulse);
+            string status = s.Living ? (users > 0 ? $"IN USE x{users}" : "FREE") : staffed > 0 ? $"MANNED x{staffed}" : "UNMANNED";
+            tags.Add(TagPlate(top, s.Name, status));
+            list.Add((max.X + max.Y + 0.6f, () => StationTag(t, top, s.Name, status, lamp)));
         }
 
         foreach (var c in t.Crew.Where(c => c.Deck == d))
@@ -89,9 +87,22 @@ public static class TankRenderer
         list.Sort((p, q) => p.depth.CompareTo(q.depth));
         foreach (var (_, draw) in list) draw();
 
-        // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable
+        // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable, then their names.
+        // A name goes under the feet; if a station tag or another name is already there it moves above the head instead.
+        var font = UI.CrtSkin.Mono;
         foreach (var c in t.Crew.Where(c => c.Deck == d))
+        {
             IsoDraw.DrawEllipseRing(t, Iso.ToScreen(c.Pos), 11f, 5.5f, new Color(c.Color, 0.6f), 1.5f);
+            if (Asleep(t, c)) continue;
+            string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
+            float w = font.GetStringSize(name, HorizontalAlignment.Left, -1, 10).X;
+            var feet = Iso.ToScreen(c.Pos).Round();
+            Rect2 Box(Vector2 at) => new Rect2(at.X - w / 2f, at.Y - 10f, w, 13f).Grow(6f);
+            var spots = new[] { feet + new Vector2(0, 21), feet + new Vector2(0, -64), feet + new Vector2(0, 35), feet + new Vector2(0, -78) };
+            var spot = spots.FirstOrDefault(p => !tags.Any(r => r.Intersects(Box(p))), spots[0]);
+            tags.Add(Box(spot));
+            IsoDraw.Label(t, spot, name, c == t.Selected ? new Color(1f, 0.85f, 0.3f) : new Color(0.85f, 0.85f, 0.8f), 10);
+        }
 
         if (t.Selected is { IsMoving: true } sel && sel.Destination is { } dest)
         {
@@ -101,10 +112,38 @@ public static class TankRenderer
         }
     }
 
+    /// <summary>A station's floating tag: its name on one line, a lamp and its state on the line below, on a dark plate
+    /// sized to the longer of the two so neither line can run into the other.</summary>
+    static Rect2 TagPlate(Vector2 at, string name, string status)
+    {
+        var font = UI.CrtSkin.Mono;
+        float w1 = font.GetStringSize(name, HorizontalAlignment.Left, -1, 11).X;
+        float w2 = font.GetStringSize(status, HorizontalAlignment.Left, -1, 10).X + 12f;
+        float w = Mathf.Ceil(Mathf.Max(w1, w2)) + 12f;
+        return new Rect2(Mathf.Round(at.X - w / 2f), Mathf.Round(at.Y - 34f), w, 31f);
+    }
+
+    static void StationTag(TankScene t, Vector2 at, string name, string status, Color lamp)
+    {
+        var font = UI.CrtSkin.Mono;
+        float w1 = font.GetStringSize(name, HorizontalAlignment.Left, -1, 11).X;
+        float w2 = font.GetStringSize(status, HorizontalAlignment.Left, -1, 10).X + 12f;
+        var plate = TagPlate(at, name, status);
+        t.DrawRect(plate, new Color(0.02f, 0.03f, 0.025f, 0.82f));
+        t.DrawRect(plate, new Color(lamp, 0.55f), false, 1f);
+        t.DrawString(font, new Vector2(Mathf.Round(at.X - w1 / 2f), plate.Position.Y + 12f), name, HorizontalAlignment.Left, -1, 11, new Color(0.9f, 0.9f, 0.8f));
+        float x = Mathf.Round(at.X - w2 / 2f);
+        t.DrawCircle(new Vector2(x + 4f, plate.Position.Y + 22f), 3.5f, lamp);
+        t.DrawString(font, new Vector2(x + 12f, plate.Position.Y + 26f), status, HorizontalAlignment.Left, -1, 10, lamp);
+    }
+
+    static bool Asleep(TankScene t, CrewMember c) =>
+        c.IsHuman && c.Activity == Activity.Sleeping && !c.IsMoving && t.StationById("bunks").Access.Contains(c.Cell) && c.Deck == 1;
+
     static void DrawCrew(TankScene t, CrewMember c, bool selected)
     {
         string sprite = Art.SpriteOf(c);
-        bool asleep = c.IsHuman && c.Activity == Activity.Sleeping && !c.IsMoving && t.StationById("bunks").Access.Contains(c.Cell) && c.Deck == 1;
+        bool asleep = Asleep(t, c);
         float bob = c.IsMoving ? 2.5f * Mathf.Abs(Mathf.Sin(t.Anim * (c.IsSteward ? 7f : 12f))) : 0f;
         if (c.IsDead) Art.Lying(t, c.Pos, sprite, true, 0f, new Color(0.45f, 0.4f, 0.4f));
         else if (asleep) Art.Lying(t, c.Pos + new Vector2(0, -1.5f), sprite, false, Art.BlockHeight("props/bunk_head") + 2f, new Color(0.8f, 0.8f, 0.85f));
@@ -117,9 +156,6 @@ public static class TankRenderer
             t.DrawCircle(eye, 5f, new Color(glow, 0.35f));
             t.DrawCircle(eye, 2.5f, glow);
         }
-        if (asleep) { IsoDraw.Label(t, Iso.ToScreen(c.Pos + new Vector2(0, -1.5f)) + new Vector2(0, -34), "Zz", new Color(0.8f, 0.85f, 0.6f), 10); return; }
-        string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
-        IsoDraw.Label(t, Iso.ToScreen(c.Pos) + new Vector2(0, -64), name,
-            selected ? new Color(1f, 0.85f, 0.3f) : new Color(0.85f, 0.85f, 0.8f), 10);
+        if (asleep) IsoDraw.Label(t, Iso.ToScreen(c.Pos + new Vector2(0, -1.5f)) + new Vector2(0, -34), "Zz", new Color(0.8f, 0.85f, 0.6f), 10);
     }
 }

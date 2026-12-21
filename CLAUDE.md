@@ -7,27 +7,31 @@ Godot **4.8 (C# / .NET 10)** project. Fresh repo: nothing here comes from the ea
    - Tiles are 64x32 diamonds (`scripts/Core/Iso.cs`). All props/stations are extruded iso blocks anchored to grid cells.
    - NO flat front-facing/orthographic props, NO side-scroller cutaways, NO floating unanchored furniture.
 2. **Stacked floor toggle:** the tank renders **one deck at a time** (`1`/`2`/`3`, Up/Down, PageUp/PageDown, or the UI floor tabs). Lower decks are never drawn under/over the current deck.
-3. **The approved art is in the game (anchors approved by the user 2026-12-21).** Floors, walls, stations, furniture, crew, Stewards and portraits are drawn from `assets/art/` through `Core/Art.cs`; never fall back to flat colour blocks for these. Still greybox on purpose: Phase 1 loot pickups (glowing coloured blocks), all UI panels (CRT placeholder) and audio (synthesised in `scripts/Audio/Sfx.cs`). New art must match the Art contract and be logged below. Sprites exist in ONE facing (lower right, mirrored for left); there are no back views or walk frames yet.
+3. **The approved art is in the game (anchors approved by the user 2026-12-21).** Floors, walls, stations, furniture, crew, Stewards and portraits are drawn from `assets/art/` through `Core/Art.cs`; never fall back to flat colour blocks for these. Still greybox on purpose: Phase 1 loot pickups (glowing coloured blocks). UI is the code-drawn CRT hardware skin (`UI/CrtSkin.cs`, no image files) and all audio is synthesised (`Audio/Synth.cs`); neither uses PixelLab. New art must match the Art contract and be logged below. Sprites exist in ONE facing (lower right, mirrored for left); there are no back views or walk frames yet.
 4. **Zero windows** in the Phase 2 tank. External threats exist ONLY as radar blips (when Radar is manned and powered), hull thuds (camera shake + sound) and log text.
 5. **Stewards** (official name; crew slang "golems"): two synthetic units that start **docked in their own bolted bays on Deck 3**, need battery + oil upkeep, and obey the **A.E.G.I.S. Command Terminal above the Commander** (Compliance < 20 = ROGUE: they refuse the Commander and sabotage).
    - The Command AI is named **A.E.G.I.S.** everywhere (code, UI, logs, Steward lore). The old name "M.O.T.H.E.R." is retired — never reintroduce it.
 8. **Phase 2 is turn-based, Phase 1 stays real-time.** Phase 1 keeps its live 60-second scramble. Phase 2 has NO live clock: Morning A.E.G.I.S. terminal -> Breakfast briefing in the galley -> paused Planning -> END DAY / EXECUTE SHIFT resolves 4 watches, pausing on every event with a decision modal.
 9. **The tank is a home, not a row of posts.** People wake in bunks, eat at the table, wash, relax and sleep in real places on Deck 2. The Commander's daily choices are about people (plates, showers, rest, promises) as much as stations. Every perimeter wall carries built-in fixtures; only the war table, dining table and core are islands. Lit wall fixtures must never read as windows.
+10. **One UI language.** Every panel, button, slider and label comes from `UI/UiKit.cs` + `UI/CrtSkin.cs` (riveted steel frames, phosphor green text, amber for the thing you act on, blood red for alarms). Every screen-space UI tree hangs under a `UiRoot` (it carries the theme and the UI Scale; themes do NOT inherit through a `CanvasLayer`). Side panels stay 286-300px so they never cover the deck.
+11. **Radio content is data.** Transmissions live in `data/radio/*.json` (schema in `data/radio/README.md`); never hard-code a broadcast in C#.
 6. **Scripts stay modular, ~300–400 lines max.** Split by system (see map below) rather than growing a file.
 7. Art follows the **Art contract** below, word for word.
 
 ## Script map
 | Area | Files |
 |---|---|
-| Root / scene flow | `scripts/Main.cs` (Phase 1 -> Phase 2 swap, game-over/restart, `--smoke`, `--shots=`) |
+| Root / scene flow | `scripts/App.cs` (autoload: settings, theme, audio, CRT overlay, `App.Launch` NewRun/Continue, `GoTo(scene)`, F11), `scenes/MainMenu.tscn` + `UI/MainMenu.cs` (**the main scene**), `scripts/Main.cs` (`scenes/Main.tscn`: Phase 1 -> Phase 2 swap, continue from save, autosave, pause menu, game-over/restart) |
+| Settings / saves | `Core/Settings.cs` (`user://settings.cfg`, applies display/FPS/audio/CRT at once), `Core/SaveGame.cs` (`user://savegame.json`, versioned), `Phase2/TankSave.cs` (Capture/Restore for sim, terminal, day cycle, briefing, radio), `Phase2/TankPersist.cs` (whole-tank Capture/RestoreFrom) |
+| Audio | `Audio/AudioBuses.cs` (Master > SFX / Ambience / UI, made at runtime), `Audio/Synth.cs` (every sound, generated), `Audio/Sfx.cs` (`Play`, `Loop`, bus per sound), `Audio/Ambience.cs` (reactor hum + random hull groans per mood) |
 | Iso + drawing | `Core/Iso.cs`, `Core/IsoDraw.cs` (shapes, labels, glows), `Core/Art.cs` (loads `assets/art/`, draws floor tiles, blocks, standing and lying people, portraits) |
 | Grid + A* | `Core/DeckGrid.cs` (ASCII decks), `Core/Pathfinder.cs` (multi-deck A*, lift `L` cells link decks) |
 | Items / carry | `Core/Items.cs` (Small 1 / Medium 2 / Large 3), `Core/CarryInventory.cs` (6 slots) |
 | Crew | `Core/CrewMember.cs`, `Core/Needs.cs` (Share, CareKind, ShiftKind, Activity), `Core/CrewRoster.cs` (Commander + 5 crew + 2 Stewards), `Core/GameState.cs` (banked loot, ABANDONED flags) |
 | Phase 1 | `Phase1/ShipLayout.cs`, `ShipScene.cs` (60s timer, movement, [E] wake/grab, hatch banking), `ShipRenderer.cs`, `ShipHud.cs` |
-| Phase 2 | `Phase2/TankLayout.cs` (3 decks + stations, `BackWall`/`LeftWall` fixture letters), `TankScene.cs` (deck toggle, click-assign, END DAY), `TankRenderer.cs`, `DayCycle.cs` (Morning -> Planning -> Resolving/Event state machine), `TankSim.cs` (per-watch power/noise/heat/hull/stores/stewards), `DailyLife.cs` (shifts, needs, plates, care slots, quota audit, promises, theft), `TankRoutine.cs` (where people physically go each watch), `Briefing.cs` (who says what + replies), `BriefingVoices.cs` (all breakfast lines), `TankArt.cs` (which art tile goes on which floor, wall and station cell), `Threat.cs` (contacts, thuds, firing), `SimEvents.cs` (decision modals), `GameEvent.cs`, `AegisTerminal.cs` (daily directive Obey/Defy/Defer + abandoned-crew comms), `Directives.cs` (order deck) |
-| UI | `UI/UiKit.cs`, `UI/TankHud.cs` (planning controls), `UI/TerminalOverlay.cs` (full-screen morning CRT), `UI/BriefingPanel.cs` (breakfast), `UI/CarePanel.cs` (crew care sheet), `UI/EventModal.cs`, `UI/CrewBar.cs` (U-boat crew strip), `UI/RadarDisplay.cs` |
-| Tests | `Tests/SmokeTests.cs` (carry/layout/Phase 1), `Tests/TankSmokeTests.cs` (day loop), `Tests/DailyLifeTests.cs` (briefing, plates, care, shifts, promises), `Tests/BalanceProbe.cs` (plays a sensible week), `Tests/AnchorPreview.cs` (style reference room, `scenes/ArtAnchors.tscn`), `Tests/ScreenshotTool.cs` |
+| Phase 2 | `Phase2/TankLayout.cs` (3 decks + stations, `BackWall`/`LeftWall` fixture letters), `TankScene.cs` (deck toggle, click-assign, END DAY), `TankRenderer.cs`, `DayCycle.cs` (Morning -> Planning -> Resolving/Event state machine), `TankSim.cs` (per-watch power/noise/heat/hull/stores/stewards), `DailyLife.cs` (shifts, needs, plates, care slots, quota audit, promises, theft), `TankRoutine.cs` (where people physically go each watch), `Briefing.cs` (who says what + replies), `BriefingVoices.cs` (all breakfast lines), `TankArt.cs` (which art tile goes on which floor, wall and station cell), `Threat.cs` (contacts, thuds, firing), `RadioSet.cs` (tuning, lock-on, dossier, emission cost), `RadioData.cs` (loads `data/radio/*.json`), `SimEvents.cs` (decision modals), `GameEvent.cs`, `AegisTerminal.cs` (daily directive Obey/Defy/Defer + abandoned-crew comms), `Directives.cs` (order deck) |
+| UI | `UI/CrtSkin.cs` (palette, fonts, procedural frames/keys, shared `Theme`), `UI/UiKit.cs` (Panel, Card, Label, Button, HardKey, Slider, Bar, `UiRoot`, `Lamp`), `UI/CrtOverlay.cs` + `shaders/crt_overlay.gdshader` (scanlines/flicker over everything), `UI/CrtBezel.cs` (terminal casing: rivets, LEDs, grille), `UI/MainMenu.cs`, `UI/OptionsPanel.cs` (Display / Audio / Controls), `UI/PauseMenu.cs` (Esc), `UI/DeckSchematic.cs`, `UI/TankHud.cs` (planning controls), `UI/TerminalOverlay.cs` (A.E.G.I.S. dot-matrix printout + OBEY/DEFY/DEFER hardware keys), `UI/RadioPanel.cs` + `UI/RadioDial.cs` (tuner and dossier), `UI/BriefingPanel.cs` (breakfast), `UI/CarePanel.cs` (crew care sheet), `UI/EventModal.cs`, `UI/CrewBar.cs` (U-boat crew strip), `UI/RadarDisplay.cs` |
+| Tests | `Tests/SmokeTests.cs` (carry/layout/Phase 1), `Tests/TankSmokeTests.cs` (day loop), `Tests/DailyLifeTests.cs` (briefing, plates, care, shifts, promises), `Tests/MenuTests.cs` (settings, display, audio buses, menu -> Phase 1; runs on the real menu first), `Tests/InfraTests.cs` (pause, radio, save/load round trips), `Tests/BalanceProbe.cs` (plays a sensible week), `Tests/AnchorPreview.cs` (style reference room, `scenes/ArtAnchors.tscn`), `Tests/ScreenshotTool.cs` |
 
 ## Phase 2 day loop
 1. **Morning terminal** (full-screen): status, overnight log, distorted abandoned-crew comms, today's directive -> OBEY / DEFY / DEFER (defer once: -4 compliance, re-transmitted). Must be answered.
@@ -44,6 +48,16 @@ Godot **4.8 (C# / .NET 10)** project. Fresh repo: nothing here comes from the ea
 - A.E.G.I.S. 7-ALPHA obeyed = food quota 75% for 3 days: the Commander chooses who goes short. Over quota -8 compliance per day, within +2.
 - 0 health = dead: no plate, no post, no voice.
 
+## Menu, options, saves
+- **Flow:** `MainMenu` (NEW RUN / CONTINUE / OPTIONS / QUIT) -> `App.Launch` -> `Main.tscn`. NEW RUN goes straight to Phase 1. CONTINUE is lit only when `SaveGame.HasValidSave` (right version, parses, has a tank).
+- **Options** (same panel from the menu and from Pause): resolution, window mode (Fullscreen / Borderless / Windowed), VSync, FPS lock (30/60/120/144/Uncapped), CRT on/off + scanline and flicker sliders, Master/SFX/Ambience/UI volumes, key list, camera pan and zoom speed, UI Scale, RESET TO DEFAULTS. Every change applies and writes `user://settings.cfg` at once. Fullscreen modes use the monitor's own resolution; the resolution list sizes the window.
+- **Saves are Phase 2 only.** Autosave at the start of every day; SAVE GAME in the Pause menu during morning, breakfast or planning (refused while a watch is resolving). The file holds day, phase, deck shown, crew and Steward stats and posts, stores, A.E.G.I.S. flags and compliance, promises, radio dossier, abandoned crew, contacts and the RNG seed, so a loaded run rolls the same dice as an uninterrupted one. Game over deletes nothing; NEW RUN overwrites at the first morning.
+- **Adding state?** Put it in the matching `Capture`/`Restore` in `TankSave.cs` and extend the round-trip check in `InfraTests.SaveLoad`. Promises are stored as rule strings (`food`, `water`, `care:<Kind>`, `station:<id>`, `docked`, `lights`), never closures. Bump `SaveGame.Version` when the shape changes.
+- **Sounds:** add to `Synth.cs` with a bus; UI clicks/printer/radio -> UI, world events -> SFX, hum/groans -> Ambience.
+
+## Radio / comms console (Deck 1, right of the radar)
+Open with `T` or the RADIO button during planning, or click the console with nobody selected. Dial 88.0-148.0 MHz (A/D or arrows, Shift = fine, wheel, drag). Static fades into the carrier as the signal meter rises; holding a signal >= 0.7 for about a second **locks** it, prints the message and files it in the dossier (`Tab`), which persists across days. Weak signals (< 0.7) only lock with someone posted at the radio (x1.25 gain). Each lock adds noise +3 / heat +1 and sweeping adds a little (capped at +15 noise per day): heat lands at once, the noise carries into that day's watches. Dead in Silent Running. Transmissions can be gated by day and by flags (`abandoned`, `no_abandoned`, `rogue`, `quota`) and may shift stress or compliance once.
+
 ## Station rules (per watch)
 Radar unmanned/silent = blind (blind contacts are just hull scrapes) · Scope unmanned = cannot fire · Kitchen/replicator manned = 1 puck -> 2 rations · Reactor unmanned = +12 heat (+5 silent), manned -12, coolant station -12 more (-5 coolant); crossing 85 raises REACTOR SPIKE · Hull hatch manned = +5 hull · Silent Running = power 15, noise 5, radar/guns dead, cold +25 · Medbay manned = worst-off person +15 health (0.25 medkit) · Bunks / washroom / dining / downtime corner can be assigned as a rest day · Contacts close in by noise; within 15 range = HULL IMPACT (-12 hull).
 
@@ -52,7 +66,7 @@ Radar unmanned/silent = blind (blind contacts are just hull scrapes) · Scope un
 # one-time toolchain: Godot 4.8 mono at /opt/godot (symlink `godot`), dotnet-sdk-10.0, export templates in ~/.local/share/godot/export_templates/4.8.stable.mono
 dotnet build                                            # compile C#
 godot --headless --path . --import                      # first run only
-godot --headless --path . -- --smoke                    # smoke tests, exit code 0 = pass
+godot --headless --path . -- --smoke                    # smoke tests (menu checks, then presses NEW RUN and runs the rest), exit code 0 = pass; uses user://smoke_* files, never the real settings or save
 xvfb-run -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -- --shots=/tmp/shots   # screenshots
 godot --headless --path . --export-release "Windows Desktop" build/windows/IronCoffin.exe          # only when asked
 ```
@@ -66,7 +80,7 @@ Needs **both**, or C# scripts cannot load:
 Launch:
 1. Get the latest `main` (GitHub > Code > Download ZIP, then extract; or `git pull`).
 2. Run `Godot_v4.8-stable_mono_win64.exe` > Import > pick the `project.godot` that sits beside `IronCoffin.csproj` > Import & Edit.
-3. Press **F5** (Play). Godot compiles the C# itself, then runs `res://scenes/Main.tscn` -> `res://scripts/Main.cs` -> Phase 1. Standing in the DROP HATCH at 00:00 (or pressing `Enter` there) leads to Phase 2.
+3. Press **F5** (Play). Godot compiles the C# itself, then opens the main menu (`res://scenes/MainMenu.tscn`); NEW RUN -> Phase 1. Standing in the DROP HATCH at 00:00 (or pressing `Enter` there) leads to Phase 2.
 
 | Error | Cause |
 |---|---|
@@ -74,8 +88,9 @@ Launch:
 | `Cannot instantiate C# script because the associated class could not be found` | C# not compiled: install the .NET 10 SDK, restart Godot, press F5, read the MSBuild tab. |
 
 ## Controls
+Everywhere: `Esc` pause menu (resume, save, options, quit to menu) · `F11` fullscreen.
 Phase 1: WASD/Arrows sprint · `E`/click grab or bark orders · step into DROP HATCH to bank · `Enter` in hatch seals early.
-Phase 2: breakfast `1`-`3` reply, `Enter` when all answered · `C` crew care sheet · `1`/`2`/`3` or Up/Down decks · click crew/card, then click station (any deck, routes via lift) · `Space` Silent Running (planning) · `Enter` close terminal / END DAY · `1`-`3` pick event options · WASD pan · wheel zoom · RMB/Esc deselect · `F11` fullscreen · `R` restart after game over. Firing happens through event choices.
+Phase 2: breakfast `1`-`3` reply, `Enter` when all answered · `C` crew care sheet · `T` radio (A/D tune, Shift fine, `Tab` dossier) · `1`/`2`/`3` or Up/Down decks · click crew/card, then click station (any deck, routes via lift) · `Space` Silent Running (planning) · `Enter` close terminal / END DAY · `1`-`3` pick event options · WASD pan · wheel zoom · RMB deselect · `R` restart after game over. Firing happens through event choices.
 
 ## Art contract (LOCKED)
 References: Ron Cobb / *Alien* Nostromo (padded roll corridors, octagonal pressure doors, concentric relief panels, dense switch and cassette boards, louvred light strips, amber MOTHER room, cluttered mess table), hypersleep pods, reactor piping, Fallout-style riveted HUD frames. Take shapes and mood, never copy logos or film props one to one.
@@ -95,6 +110,8 @@ Paste the blocks verbatim, then add the subject.
 - **[NEGATIVES]** Not front-facing, not orthographic, no side view, no side-scroller cutaway, no perspective distortion, no clean white sci-fi minimalism, no floating or ungrounded props, no bare perimeter walls, no windows, not chibi, not cute, no text, no logo.
 
 **Asset layout (`assets/art/`):** `ship_floor/`, `tank_floor/` (64x64, diamond centred), `ship_wall/`, `tank_wall/` (64x96 blocks; `low.png` is the 12px kerb used on the two camera-side walls so rooms stay open), `props/` (64x64 full-height machines, 64x52 low furniture cut down from 64x64 blocks), `people/<id>.png` (64x64) and `people/portrait_<id>.png` (128x128, shown at 64). Multi-cell furniture is one block per cell (`bunk_head`/`bunk_foot`, `pod_head`/`pod_foot`).
+
+**Fonts (free, SIL OFL, licences beside them in `assets/fonts/`):** Share Tech Mono for all text, Michroma for big titles. UI frames, keys, rivets and LEDs are painted in code from the palette above.
 
 Rejection rules learned so far: for a new portrait pass the Reyes portrait as the style image and the person's sprite as the reference image; stencil/warning-sign prompts come back as garbled lettering (ask for icons only); crew without "adult realistic proportions, not chibi" come back big-headed; pass an approved sprite as `style_image_url` (outline, detail, shading) for every new character.
 
@@ -124,3 +141,4 @@ Anchor batch 105 (approved 2026-12-21) + integration batch 130. Free, made by cr
 - 2026-12-21: "missing `res://scripts/Main.cs`" report: repo paths/casing were correct; reproduced by opening the project in non-.NET Godot. Clean clone + .NET editor + F5 verified through Phase 1 -> Phase 2. Added editor launch steps; no code changes.
 - 2026-12-21: v0.3 — living-tank loop: breakfast briefing, per-crew plates, shower/rest/med slots, shifts, promises, trust/resentment, quota audits; Deck 2 rebuilt as a home; stations moved into the bulkheads on all decks; art contract locked and first anchor batch generated (review scene `scenes/ArtAnchors.tscn`, F6). 112/112 smoke checks. No exe built.
 - 2026-12-21: v0.4 — approved art integrated in both phases: art floors and fixture walls, station machines and furniture, six crew sprites and portraits, Stewards (eye turns amber then red as compliance falls), portraits in the crew strip and breakfast panel. `assets/anchors` moved to `assets/art`; greybox `WallFixtures.cs` removed. Loot pickups and UI panels still placeholder. 112/112 smoke checks. No exe built.
+- 2026-12-21: v0.5 — main menu is the entry scene; Options (display, audio buses, CRT, controls, UI scale) saved to `user://settings.cfg`; Esc pause menu; one CRT hardware skin across every panel, A.E.G.I.S. terminal in a bezel with printout and hardware keys; Deck 1 radio console driven by `data/radio/*.json` (10 starter transmissions); all sound synthesised and routed through SFX / Ambience / UI buses; Phase 2 save / CONTINUE with daily autosave. Station tags are plates with separate name and status lines; crew-strip cards show the post on its own full-width line. 175/175 smoke checks. PixelLab spend 0 (still 4,114 left). No exe built.
