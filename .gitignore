@@ -1,0 +1,7 @@
+.godot/
+.mono/
+bin/
+obj/
+build/
+*.tmp
+export_credentials.cfg

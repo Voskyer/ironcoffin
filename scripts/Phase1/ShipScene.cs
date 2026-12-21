@@ -1,0 +1,275 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using IronCoffin.Audio;
+using IronCoffin.Core;
+
+namespace IronCoffin.Phase1;
+
+public sealed class WorldItem
+{
+    public ItemDef Def;
+    public Vector2I Cell;
+}
+
+/// <summary>Phase 1: the 60-second scramble across the isometric ship deck.</summary>
+public partial class ShipScene : Node2D
+{
+    public const float Duration = 60f;
+    const float Reach = 1.6f;
+
+    public GameState State;
+    public Sfx Sfx;
+    public event Action<bool> Finished; // arg: commander made it aboard
+
+    public DeckGrid Grid { get; private set; }
+    public readonly CarryInventory Carry = new();
+    public readonly List<WorldItem> Loot = new();
+    public float TimeLeft { get; private set; } = Duration;
+    public bool Done { get; private set; }
+    public string Prompt { get; private set; } = "";
+    public string Flash { get; private set; } = "";
+    public float FlashTime;
+    public Vector2? DebugMove; // smoke tests drive the Commander with this
+
+    CrewMember Cmdr => State.Commander;
+    IReadOnlyList<DeckGrid> _decks;
+    Camera2D _cam;
+    ShipHud _hud;
+    float _pulseTimer, _anim;
+    int _hatchSlot;
+
+    public override void _Ready()
+    {
+        Grid = ShipLayout.Build();
+        _decks = new[] { Grid };
+        Cmdr.PlaceAt(0, ShipLayout.CommanderSpawn);
+        foreach (var c in State.Crew) c.PlaceAt(0, ShipLayout.CrewSpawn(c.Id));
+        foreach (var (id, cell) in ShipLayout.Loot) Loot.Add(new WorldItem { Def = Items.Get(id), Cell = cell });
+
+        _cam = new Camera2D { Zoom = new Vector2(1.35f, 1.35f), PositionSmoothingEnabled = true, PositionSmoothingSpeed = 8f };
+        AddChild(_cam);
+        _cam.MakeCurrent();
+        _cam.Position = Iso.ToScreen(Cmdr.Pos);
+        _hud = new ShipHud { Ship = this };
+        AddChild(_hud);
+        Say("EMERGENCY CALL - SECTOR 9. ALL HANDS TO THE DROP HATCH.");
+        Sfx?.Play("klaxon", -4f);
+    }
+
+    public override void _Process(double delta)
+    {
+        Tick(delta);
+        QueueRedraw();
+    }
+
+    public void Tick(double dt)
+    {
+        if (Done) return;
+        float fdt = (float)dt;
+        _anim += fdt;
+        TimeLeft = Mathf.Max(0f, TimeLeft - fdt);
+        FlashTime = Mathf.Max(0f, FlashTime - fdt);
+
+        MoveCommander(fdt);
+        UpdateCrew(dt);
+        if (InHatch(Cmdr.Cell) && Carry.UsedSlots > 0) BankCarried();
+        UpdatePrompt();
+        PulseAudio(fdt);
+        if (_cam != null) _cam.Position = Iso.ToScreen(Cmdr.Pos);
+
+        if (TimeLeft <= 0f) Seal();
+    }
+
+    // ---------- Commander ----------
+    Vector2 ReadMove()
+    {
+        if (DebugMove.HasValue) return DebugMove.Value;
+        float up = KeyAxis(Godot.Key.W, Godot.Key.Up), down = KeyAxis(Godot.Key.S, Godot.Key.Down);
+        float left = KeyAxis(Godot.Key.A, Godot.Key.Left), right = KeyAxis(Godot.Key.D, Godot.Key.Right);
+        var screen = new Vector2(right - left, down - up);
+        if (screen == Vector2.Zero) return Vector2.Zero;
+        // screen-space intent -> grid-space direction (2:1 iso)
+        var g = Iso.ToGrid(new Vector2(screen.X * Iso.TileW / 2f, screen.Y * Iso.TileH));
+        return g.Normalized();
+    }
+
+    static float KeyAxis(Godot.Key a, Godot.Key b) => Input.IsPhysicalKeyPressed(a) || Input.IsPhysicalKeyPressed(b) ? 1f : 0f;
+
+    void MoveCommander(float dt)
+    {
+        var dir = ReadMove();
+        if (dir == Vector2.Zero) return;
+        var step = dir * Cmdr.Speed * dt;
+        var p = Cmdr.Pos;
+        if (Free(new Vector2(p.X + step.X, p.Y))) p.X += step.X;
+        if (Free(new Vector2(p.X, p.Y + step.Y))) p.Y += step.Y;
+        Cmdr.Pos = p;
+    }
+
+    bool Free(Vector2 g)
+    {
+        const float r = 0.28f;
+        foreach (var o in new[] { new Vector2(-r, -r), new Vector2(r, -r), new Vector2(-r, r), new Vector2(r, r) })
+            if (!Grid.Walkable(Iso.Round(g + o))) return false;
+        return true;
+    }
+
+    public bool InHatch(Vector2I cell) => Grid.At(cell) == 'H';
+
+    // ---------- Crew ----------
+    void UpdateCrew(double dt)
+    {
+        foreach (var c in State.Crew)
+        {
+            switch (c.Status)
+            {
+                case CrewStatus.Waking:
+                    c.WakeDelay -= (float)dt;
+                    if (c.WakeDelay <= 0f) SendToHatch(c);
+                    break;
+                case CrewStatus.Running:
+                    if (c.StepMove(dt) || (!c.IsMoving && InHatch(c.Cell)))
+                    {
+                        c.Status = CrewStatus.Boarded;
+                        Say($"{c.Name.ToUpper()} IS ABOARD.");
+                        Sfx?.Play("bank", -8f, 0.8f);
+                    }
+                    break;
+            }
+        }
+    }
+
+    void SendToHatch(CrewMember c)
+    {
+        var slot = ShipLayout.HatchSlots[_hatchSlot++ % ShipLayout.HatchSlots.Length];
+        var path = Pathfinder.FindPath(_decks, c.GridPos, GridPos.Of(0, slot));
+        c.SetPath(path);
+        c.Status = CrewStatus.Running;
+        c.Speed = 3.6f;
+    }
+
+    public void Wake(CrewMember c)
+    {
+        if (c.Status is not (CrewStatus.Asleep or CrewStatus.Lax)) return;
+        c.Status = CrewStatus.Waking;
+        c.WakeDelay = c.Idle.Contains("asleep") || c.Idle.Contains("snoring") ? 0.8f : 0.4f;
+        Say($"\"{c.Name.Split(' ')[0].ToUpper()}! ON YOUR FEET - HATCH, NOW!\"");
+        Sfx?.Play("bark", -2f);
+    }
+
+    // ---------- Interaction ----------
+    public object NearestInteractable()
+    {
+        object best = null;
+        float bestD = Reach;
+        foreach (var c in State.Crew.Where(c => c.Status is CrewStatus.Asleep or CrewStatus.Lax))
+        {
+            float d = c.Pos.DistanceTo(Cmdr.Pos);
+            if (d < bestD) { bestD = d; best = c; }
+        }
+        foreach (var it in Loot)
+        {
+            float d = new Vector2(it.Cell.X, it.Cell.Y).DistanceTo(Cmdr.Pos);
+            if (d < bestD - 0.2f) { bestD = d; best = it; }
+        }
+        return best;
+    }
+
+    public void Interact() => Use(NearestInteractable());
+
+    void Use(object target)
+    {
+        switch (target)
+        {
+            case CrewMember c: Wake(c); break;
+            case WorldItem it: TryPickUp(it); break;
+        }
+    }
+
+    public bool TryPickUp(WorldItem it)
+    {
+        if (!Carry.TryAdd(it.Def))
+        {
+            Say($"NO ROOM: {it.Def.Name.ToUpper()} NEEDS {it.Def.Slots} SLOTS ({Carry.FreeSlots} FREE).");
+            Sfx?.Play("denied");
+            return false;
+        }
+        Loot.Remove(it);
+        Sfx?.Play("pickup");
+        return true;
+    }
+
+    void BankCarried()
+    {
+        var items = Carry.TakeAll();
+        foreach (var it in items) State.Bank(it);
+        Say($"BANKED {items.Count} ITEM(S) THROUGH THE HATCH.");
+        Sfx?.Play("bank");
+    }
+
+    void UpdatePrompt()
+    {
+        Prompt = NearestInteractable() switch
+        {
+            CrewMember c => $"[E] BARK ORDERS AT {c.Name.ToUpper()} ({c.Idle})",
+            WorldItem it => Carry.CanAdd(it.Def)
+                ? $"[E] GRAB {it.Def.Name.ToUpper()}  ({it.Def.Slots} SLOT{(it.Def.Slots > 1 ? "S" : "")})"
+                : $"{it.Def.Name.ToUpper()} - NEEDS {it.Def.Slots} SLOTS, {Carry.FreeSlots} FREE",
+            _ => InHatch(Cmdr.Cell) ? "[ENTER] SEAL THE HATCH EARLY" : "",
+        };
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (Done) return;
+        if (e is InputEventKey { Pressed: true, Echo: false } k)
+        {
+            if (k.PhysicalKeycode == Godot.Key.E) Interact();
+            else if (k.PhysicalKeycode is Godot.Key.Enter or Godot.Key.KpEnter && InHatch(Cmdr.Cell)) Seal();
+        }
+        else if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+        {
+            var g = Iso.ToGrid(GetGlobalMousePosition());
+            object hit = State.Crew.FirstOrDefault(c => c.Status is CrewStatus.Asleep or CrewStatus.Lax && c.Pos.DistanceTo(g) < 0.8f);
+            hit ??= Loot.FirstOrDefault(i => new Vector2(i.Cell.X, i.Cell.Y).DistanceTo(g) < 0.7f);
+            if (hit != null)
+            {
+                var at = hit is CrewMember cm ? cm.Pos : new Vector2(((WorldItem)hit).Cell.X, ((WorldItem)hit).Cell.Y);
+                if (at.DistanceTo(Cmdr.Pos) <= Reach) Use(hit);
+                else Say("TOO FAR - GET CLOSER.");
+            }
+        }
+    }
+
+    public void Seal()
+    {
+        if (Done) return;
+        Done = true;
+        bool aboard = InHatch(Cmdr.Cell);
+        if (aboard && Carry.UsedSlots > 0) BankCarried();
+        State.SealHatch();
+        Sfx?.Play("slam", 0f);
+        Finished?.Invoke(aboard);
+    }
+
+    void PulseAudio(float dt)
+    {
+        _pulseTimer -= dt;
+        float interval = Mathf.Lerp(0.18f, 1.0f, TimeLeft / Duration);
+        if (_pulseTimer <= 0f)
+        {
+            _pulseTimer = interval;
+            Sfx?.Play(TimeLeft < 10f ? "beephi" : "beep", TimeLeft < 15f ? -6f : -12f);
+        }
+    }
+
+    /// <summary>0..1 strobe intensity; frequency accelerates as the clock runs down.</summary>
+    public float Strobe => Mathf.Pow(Mathf.Max(0f, Mathf.Sin(_anim * Mathf.Lerp(16f, 3f, TimeLeft / Duration))), 4f)
+                           * Mathf.Lerp(0.85f, 0.3f, TimeLeft / Duration);
+
+    public void Say(string msg) { Flash = msg; FlashTime = 3f; }
+
+    public override void _Draw() => ShipRenderer.Draw(this, State, _anim);
+}

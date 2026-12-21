@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using Godot;
+
+namespace IronCoffin.Core;
+
+public enum CrewStatus { Asleep, Lax, Waking, Running, Boarded, Abandoned, Commander }
+
+/// <summary>A human crewmate, the Commander, or a Steward. Holds personality, vitals and grid movement.</summary>
+public sealed class CrewMember
+{
+    public string Id, Name, Role, Gender, Trait, Flaw, Belief;
+    public Color Color;
+    public bool IsSteward, IsCommander;
+
+    // Phase 1
+    public CrewStatus Status = CrewStatus.Asleep;
+    public float WakeDelay;
+    public string Idle = "asleep"; // flavour text shown when lax
+
+    // Phase 2 vitals
+    public float Stress = 20f, Health = 100f;
+    public string AssignedStation; // station id or null
+    public bool OnStation;          // arrived at the assigned station's access cell
+
+    // Steward upkeep
+    public float Battery = 100f, Oil = 100f;
+    public bool Dormant;
+
+    // Movement
+    public Vector2 Pos;
+    public int Deck;
+    public float Speed = 4.2f; // tiles per second
+    readonly Queue<GridPos> _path = new();
+
+    public Vector2I Cell => Iso.Round(Pos);
+    public GridPos GridPos => GridPos.Of(Deck, Cell);
+    public bool IsMoving => _path.Count > 0;
+    public GridPos? Destination { get; private set; }
+    public bool IsHuman => !IsSteward;
+
+    public void PlaceAt(int deck, Vector2I cell)
+    {
+        Deck = deck;
+        Pos = new Vector2(cell.X, cell.Y);
+        _path.Clear();
+        Destination = null;
+    }
+
+    public void SetPath(List<GridPos> path)
+    {
+        _path.Clear();
+        foreach (var p in path) _path.Enqueue(p);
+        Destination = path.Count > 0 ? path[^1] : null;
+    }
+
+    public void Stop() { _path.Clear(); Destination = null; }
+
+    /// <summary>Advance along the path. Returns true on the frame the final node is reached.</summary>
+    public bool StepMove(double dt)
+    {
+        if (_path.Count == 0) return false;
+        float budget = Speed * (float)dt;
+        while (budget > 0f && _path.Count > 0)
+        {
+            var next = _path.Peek();
+            if (next.Deck != Deck)
+            {
+                // lift ride: snap to the matching lift cell on the next deck
+                Deck = next.Deck;
+                Pos = new Vector2(next.X, next.Y);
+                _path.Dequeue();
+                budget -= 1f;
+                continue;
+            }
+            var target = new Vector2(next.X, next.Y);
+            var delta = target - Pos;
+            float dist = delta.Length();
+            if (dist <= budget)
+            {
+                Pos = target;
+                budget -= dist;
+                _path.Dequeue();
+            }
+            else
+            {
+                Pos += delta / dist * budget;
+                budget = 0f;
+            }
+        }
+        if (_path.Count == 0)
+        {
+            Destination = null;
+            return true;
+        }
+        return false;
+    }
+
+    public string StatusLabel => Status switch
+    {
+        CrewStatus.Asleep => "ASLEEP",
+        CrewStatus.Lax => "LAX",
+        CrewStatus.Waking => "WAKING",
+        CrewStatus.Running => "RUNNING",
+        CrewStatus.Boarded => "ABOARD",
+        CrewStatus.Abandoned => "ABANDONED",
+        _ => "COMMANDER",
+    };
+}
