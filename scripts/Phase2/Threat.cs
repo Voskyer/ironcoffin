@@ -1,5 +1,4 @@
 using Godot;
-using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
@@ -7,50 +6,50 @@ namespace IronCoffin.Phase2;
 public sealed class Threat
 {
     public bool Active;
-    public float Distance = 100f, Bearing, AttackTimer, SpawnTimer = 25f;
+    public float Distance = 100f, Bearing;
     public string Kind = "";
     public static readonly string[] Kinds = { "HUNTER-KILLER", "SCAVENGER SWARM", "UNKNOWN MASS", "ENEMY WALKER" };
 }
 
 public sealed partial class TankSim
 {
-    void TickThreat(float dt)
+    /// <summary>Spawn chance per watch while no contact is tracked.</summary>
+    public float ContactChance = 0.3f;
+
+    void ResolveThreat()
     {
         var t = Threat;
-        _pingTimer -= dt;
-        if (RadarOnline && _pingTimer <= 0f) { _pingTimer = 2.5f; Ping?.Invoke(); }
-
+        if (RadarOnline) Ping?.Invoke();
         if (!t.Active)
         {
-            t.SpawnTimer -= dt;
-            if (t.SpawnTimer > 0f) return;
+            if (Roll() >= ContactChance) return;
             t.Active = true;
-            t.Distance = 100f;
+            t.Distance = 80f + (float)Roll() * 20f;
             t.Bearing = (float)(Roll() * 360.0);
             t.Kind = Threat.Kinds[(int)(Roll() * Threat.Kinds.Length) % Threat.Kinds.Length];
-            Say(RadarOnline ? $"RADAR: new contact, bearing {t.Bearing:000}. Profile: {t.Kind}." : "Something scrapes the outer hull far aft. Radar is dark.");
+            Events.Enqueue(ContactEvent());
             return;
         }
 
         // noise draws it in; silence makes it lose the scent
-        float approach = (Noise - 15f) * 0.06f;
-        t.Distance = Mathf.Clamp(t.Distance - approach * dt, 0f, 130f);
-        t.Bearing = Mathf.PosMod(t.Bearing + 4f * dt, 360f);
+        t.Distance = Mathf.Clamp(t.Distance - (Noise - 15f) * 2.2f, 0f, 130f);
+        t.Bearing = Mathf.PosMod(t.Bearing + 25f, 360f);
         if (t.Distance >= 120f)
         {
             t.Active = false;
-            t.SpawnTimer = 40f + (float)Roll() * 30f;
-            Say(RadarOnline ? "RADAR: contact lost. It's moving away." : "The scraping has stopped. For now.");
+            Say(RadarOnline ? "RADAR: contact lost. It moved away." : "The scraping stopped during the watch.");
             return;
         }
-        if (t.Distance > 12f) return;
-        t.AttackTimer -= dt;
-        if (t.AttackTimer > 0f) return;
-        t.AttackTimer = 4f;
-        Hull = Mathf.Max(0f, Hull - 6f);
-        foreach (var h in Humans) h.Stress = Mathf.Min(100f, h.Stress + 3f);
+        if (t.Distance > 15f)
+        {
+            if (RadarOnline) Say($"RADAR: {t.Kind} holding at range {t.Distance:0}, bearing {t.Bearing:000}.", false);
+            return;
+        }
+        Hull = Mathf.Max(0f, Hull - 12f);
+        foreach (var h in Humans) h.Stress = Mathf.Min(100f, h.Stress + 5f);
         Thud?.Invoke();
-        Say(RadarOnline ? $"THUD. {t.Kind} on the hull! Hull {Hull:0}%." : $"THUD... THUD... something is on the hull. Hull {Hull:0}%.");
+        Say($"HULL IMPACT during the {WatchNames[Watch]}. Hull {Hull:0}%.");
+        Events.Enqueue(HullImpactEvent());
     }
 
     /// <summary>Fire the main gun. Requires a staffed scope, power and shells.</summary>
@@ -72,7 +71,6 @@ public sealed partial class TankSim
         if (Roll() < chance)
         {
             t.Active = false;
-            t.SpawnTimer = 45f + (float)Roll() * 30f;
             Compliance = Mathf.Min(100f, Compliance + 3f);
             return $"DIRECT HIT. {t.Kind} destroyed.";
         }

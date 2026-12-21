@@ -83,7 +83,7 @@ public static class TankLayout
             Color = new(0.25f, 0.45f, 0.32f), Height = 26f, Effect = "Unmanned = blind (no blips, only hull thuds)" },
         new() { Id = "scope", Name = "GUNNER'S SCOPE", Deck = 0, Prop = 'S', Access = new[] { new Vector2I(4, 7) },
             Color = new(0.45f, 0.36f, 0.28f), Height = 24f, Effect = "Unmanned = cannot fire" },
-        new() { Id = "terminal", Name = "M.O.T.H.E.R.", Deck = 0, Prop = 'M', Access = new[] { new Vector2I(11, 6) },
+        new() { Id = "terminal", Name = "A.E.G.I.S. TERMINAL", Deck = 0, Prop = 'M', Access = new[] { new Vector2I(11, 6) },
             Color = new(0.20f, 0.36f, 0.24f), Height = 30f, Effect = "Command terminal: orders & dilemmas" },
         // Deck 2 - Habitat & Galley
         new() { Id = "bunks", Name = "BUNKS", Deck = 1, Prop = 'B',

@@ -1,6 +1,7 @@
 using System.Linq;
 using Godot;
 using IronCoffin.Core;
+using IronCoffin.Phase2;
 
 namespace IronCoffin.Tests;
 
@@ -29,16 +30,22 @@ public partial class ScreenshotTool : Node
         st.Commander.PlaceAt(0, new Vector2I(27, 8));
         ship.Seal();
         var t = Main.Tank;
+        t.Cycle.WatchDelay = 0.05f;
+        t.SetDeck(2);
+        await Shot("phase2_morning_terminal");
+        t.Aegis.Answer(OrderReply.Defer);
+        t.Cycle.CloseTerminal();
         t.Assign(t.Crew[1], t.StationById("radar"));
         t.Assign(t.Crew[0], t.StationById("reactor"));
         t.Assign(t.Crew[^1], t.StationById("scope"));
-        for (int i = 0; i < 30 * 30; i++) t.Tick(1.0 / 30.0);
-        t.Mother.NextOrderIn = 0; t.Tick(0.1);
+        for (int i = 0; i < 30 * 20; i++) t.Tick(1.0 / 30.0);
         t.Select(t.Crew[0]);
-        for (int d = 0; d < 3; d++) { t.SetDeck(d); await Shot($"phase2_deck{d + 1}"); }
-        t.Sim.SetSilentRunning(true);
+        for (int d = 0; d < 3; d++) { t.SetDeck(d); await Shot($"phase2_planning_deck{d + 1}"); }
+        t.Sim.ContactChance = 1f;
         t.SetDeck(2);
-        await Shot("phase2_silent_running");
+        t.EndDay();
+        for (int i = 0; i < 200 && t.Cycle.Phase != DayPhase.Event; i++) t.Tick(1.0 / 30.0);
+        await Shot("phase2_event_modal");
         GetTree().Quit();
     }
 

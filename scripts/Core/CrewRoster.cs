@@ -35,10 +35,10 @@ public static class CrewRoster
     public static List<CrewMember> Stewards() => new()
     {
         new() { Id = "steward1", Name = "Steward CANTOR", Role = "Steward", Gender = "-", IsSteward = true,
-            Trait = "Tireless", Flaw = "Hard-wired to Command", Belief = "M.O.T.H.E.R. is law",
+            Trait = "Tireless", Flaw = "Hard-wired to Command", Belief = "A.E.G.I.S. is law",
             Color = new Color(0.55f, 0.58f, 0.60f), Speed = 3.4f, Stress = 0f, Status = CrewStatus.Boarded },
         new() { Id = "steward2", Name = "Steward WARDEN", Role = "Steward", Gender = "-", IsSteward = true,
-            Trait = "Radiation-proof", Flaw = "Hard-wired to Command", Belief = "M.O.T.H.E.R. is law",
+            Trait = "Radiation-proof", Flaw = "Hard-wired to Command", Belief = "A.E.G.I.S. is law",
             Color = new Color(0.50f, 0.54f, 0.50f), Speed = 3.4f, Stress = 0f, Status = CrewStatus.Boarded },
     };
 }

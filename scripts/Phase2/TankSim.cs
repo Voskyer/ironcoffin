@@ -6,19 +6,23 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>Resource / shift simulation for the tank. Pure logic: the scene supplies station staffing.</summary>
+public enum RationLevel { None, Half, Full }
+
+/// <summary>Turn-based tank simulation. A day is resolved as 4 discrete watches; nothing runs on a live clock.
+/// The scene supplies station staffing; interruptions are queued as GameEvents for the player to decide.</summary>
 public sealed partial class TankSim
 {
-    public const float ShiftLength = 90f;
-    public static readonly string[] ShiftNames = { "ALPHA", "BETA", "GAMMA" };
+    public static readonly string[] WatchNames = { "0600 MORNING WATCH", "1200 AFTERNOON WATCH", "1800 DOG WATCH", "0000 NIGHT WATCH" };
+    public int WatchesPerDay => WatchNames.Length;
 
-    // Vital stats (0-100 unless noted)
+    // Vital stats (0-100)
     public float Power = 100f, Noise = 25f, Heat = 35f, Hull = 100f, Compliance = 60f, Cold;
-    // Stores (counts)
+    // Stores
     public float Rations = 6, Water = 6, Pucks = 4, Coolant = 30, Shells = 2, Medkits = 1, Batteries, Tapes, Ammo, Rifles, SpareParts;
     public bool SilentRunning { get; private set; }
-    public int Day = 1, Shift;
-    public float ShiftClock, NoiseSpike;
+    public RationLevel Rationing = RationLevel.Full;
+    public int Day = 1, Watch;
+    public float NoiseSpike;
     public readonly Threat Threat = new();
 
     public readonly List<CrewMember> Humans = new();
@@ -27,9 +31,13 @@ public sealed partial class TankSim
     public event Action<string> Logged;
     public event Action Thud, Ping;
     public readonly List<string> Log = new();
+    public readonly List<string> DayReport = new();   // everything that happened since the last morning
+    public readonly Queue<GameEvent> Events = new();  // pending decisions for the resolution phase
 
-    readonly Random _rng = new(1337);
-    float _replicatorProgress, _pingTimer, _sabotageTimer = 20f;
+    readonly Random _rng;
+    bool _sabotagedToday;
+
+    public TankSim(int seed = 1337) { _rng = new Random(seed); }
 
     public bool Staffed(string id) => StaffCount(id) > 0;
     public bool RadarOnline => Staffed("radar") && !SilentRunning;
@@ -38,7 +46,8 @@ public sealed partial class TankSim
     public float Morale => Humans.Count == 0 ? 0f : 100f - Humans.Average(h => h.Stress);
     public string StewardState => Compliance >= 40f ? "DOCILE" : Compliance >= 20f ? "WATCHFUL" : "ROGUE";
     public bool StewardsObeyCommander => StewardState != "ROGUE";
-    public string ShiftLabel => $"DAY {Day} - SHIFT {ShiftNames[Shift]}";
+    public string DayLabel => $"DAY {Day}";
+    public double Roll() => _rng.NextDouble();
 
     public static TankSim FromRun(GameState st)
     {
@@ -57,10 +66,11 @@ public sealed partial class TankSim
         return s;
     }
 
-    public void Say(string msg)
+    public void Say(string msg, bool report = true)
     {
         Log.Add(msg);
-        if (Log.Count > 60) Log.RemoveAt(0);
+        if (Log.Count > 80) Log.RemoveAt(0);
+        if (report) DayReport.Add(msg);
         Logged?.Invoke(msg);
     }
 
@@ -68,108 +78,101 @@ public sealed partial class TankSim
     {
         if (SilentRunning == on) return;
         SilentRunning = on;
+        Power = on ? 15f : Heat > 90f ? 60f : 100f;
+        Noise = on ? 5f : Mathf.Max(Noise, 25f);
         Say(on ? "SILENT RUNNING: power, lights and engines cut. Radar dark. It's getting cold."
-               : "Power restored. Engines turning. Radar warming up.");
+               : "Power restored. Engines turning. Radar warming up.", false);
     }
 
     public void ToggleSilentRunning() => SetSilentRunning(!SilentRunning);
 
-    public void Tick(float dt)
+    /// <summary>Resolve one watch of the current day. May queue events; the caller pauses on them.</summary>
+    public void ResolveWatch()
     {
-        TickReactor(dt);
-        TickPowerNoise(dt);
-        TickStations(dt);
-        TickCrew(dt);
-        TickStewards(dt);
-        TickThreat(dt);
-        TickShift(dt);
+        float heatBefore = Heat;
+        ResolveReactor();
+        ResolvePowerNoise();
+        ResolveStations();
+        ResolveCrew();
+        ResolveStewards();
+        ResolveThreat();
+        if (heatBefore < 85f && Heat >= 85f) Events.Enqueue(ReactorSpikeEvent());
+        Watch++;
     }
 
-    void TickReactor(float dt)
+    void ResolveReactor()
     {
-        float rate = Staffed("reactor") ? -0.5f : SilentRunning ? 0.2f : 0.5f;
-        if (Staffed("coolant") && Coolant > 0f)
-        {
-            rate -= 0.5f;
-            Coolant = Mathf.Max(0f, Coolant - 0.25f * dt);
-        }
-        float before = Heat;
-        Heat = Mathf.Clamp(Heat + rate * dt, 20f, 120f);
-        if (before < 85f && Heat >= 85f) Say("WARNING: CONTAINMENT CORE OVERHEATING. Radiation leaking on Deck 3.");
+        float d = Staffed("reactor") ? -12f : SilentRunning ? 5f : 12f;
+        if (Staffed("coolant") && Coolant > 0f) { d -= 12f; Coolant = Mathf.Max(0f, Coolant - 5f); }
+        Heat = Mathf.Clamp(Heat + d, 20f, 120f);
         if (Heat >= 100f)
         {
-            Hull = Mathf.Max(0f, Hull - 0.6f * dt);
-            if (before < 100f) Say("CONTAINMENT BREACH. The hull is cooking from the inside.");
+            Hull = Mathf.Max(0f, Hull - 10f);
+            Say($"CONTAINMENT BREACH during the {WatchNames[Watch]}. Hull cooking: {Hull:0}%.");
         }
     }
 
-    void TickPowerNoise(float dt)
+    void ResolvePowerNoise()
     {
-        float powerTarget = SilentRunning ? 15f : Heat > 90f ? 60f : 100f;
-        Power = Mathf.MoveToward(Power, powerTarget, 30f * dt);
-        float noiseTarget = SilentRunning ? 5f
+        Power = SilentRunning ? 15f : Heat > 90f ? 60f : 100f;
+        float target = SilentRunning ? 5f
             : 25f + (Staffed("replicator") ? 8f : 0f) + (Staffed("entertainment") ? 10f : 0f) + (Heat > 85f ? 10f : 0f);
-        NoiseSpike = Mathf.Max(0f, NoiseSpike - 6f * dt);
-        Noise = Mathf.MoveToward(Noise, Mathf.Min(100f, noiseTarget + NoiseSpike), 25f * dt);
-        Cold = Mathf.Clamp(Cold + (SilentRunning ? 1.2f : -2f) * dt, 0f, 100f);
+        Noise = Mathf.Clamp(target + NoiseSpike, 0f, 100f);
+        NoiseSpike = Mathf.Max(0f, NoiseSpike * 0.4f - 5f);
+        Cold = Mathf.Clamp(Cold + (SilentRunning ? 25f : -40f), 0f, 100f);
     }
 
-    void TickStations(float dt)
+    void ResolveStations()
     {
-        if (Staffed("replicator") && !SilentRunning && Pucks > 0)
+        if (Staffed("replicator") && !SilentRunning && Pucks >= 1f)
         {
-            _replicatorProgress += dt;
-            if (_replicatorProgress >= 6f)
-            {
-                _replicatorProgress = 0f;
-                Pucks -= 1;
-                Rations += 2;
-            }
+            Pucks -= 1f;
+            Rations += 2f;
         }
-        if (Staffed("hullhatch") && Hull < 100f) Hull = Mathf.Min(100f, Hull + 0.25f * dt);
+        if (Staffed("hullhatch") && Hull < 100f) Hull = Mathf.Min(100f, Hull + 5f);
     }
 
-    void TickCrew(float dt)
+    void ResolveCrew()
     {
         foreach (var h in Humans)
         {
-            float ds = 0.05f;
-            if (SilentRunning) ds += 0.25f;
-            if (Cold > 50f) ds += 0.2f;
-            if (Heat > 85f && h.Deck == 2) { ds += 0.4f; h.Health -= 0.8f * dt; }
-            if (h.OnStation && h.AssignedStation == "bunks") { ds -= 1f; h.Health += 0.3f * dt; }
-            if (h.OnStation && h.AssignedStation == "entertainment") ds -= Tapes > 0 ? 1.8f : 1f;
-            if (h.Deck == 1 && Staffed("medbay") && h.Health < 100f && Medkits > 0)
+            float ds = 1f;
+            if (SilentRunning) ds += 5f;
+            if (Cold > 50f) ds += 4f;
+            if (Heat > 85f && h.Deck == 2) { ds += 8f; h.Health -= 15f; }
+            if (h.OnStation && h.AssignedStation == "bunks") { ds -= 15f; h.Health += 6f; }
+            if (h.OnStation && h.AssignedStation == "entertainment") ds -= Tapes > 0 ? 20f : 12f;
+            if (h.Deck == 1 && Staffed("medbay") && h.Health < 100f && Medkits > 0f)
             {
-                h.Health += 1f * dt;
-                Medkits = Mathf.Max(0f, Medkits - 0.02f * dt);
+                h.Health += 15f;
+                Medkits = Mathf.Max(0f, Medkits - 0.25f);
             }
-            h.Stress = Mathf.Clamp(h.Stress + ds * dt, 0f, 100f);
+            h.Stress = Mathf.Clamp(h.Stress + ds, 0f, 100f);
             h.Health = Mathf.Clamp(h.Health, 0f, 100f);
         }
     }
 
-    void TickStewards(float dt)
+    void ResolveStewards()
     {
         foreach (var s in Stewards)
         {
             bool docked = s.OnStation && s.AssignedStation is "bay1" or "bay2";
-            if (docked && !SilentRunning) { s.Battery += 2f * dt; s.Oil += 0.5f * dt; }
-            else { s.Battery -= (s.IsMoving || s.OnStation ? 0.15f : 0.06f) * dt; s.Oil -= 0.04f * dt; }
+            if (docked && !SilentRunning) { s.Battery += 35f; s.Oil += 10f; }
+            else { s.Battery -= s.OnStation ? 6f : 3f; s.Oil -= 2f; }
             s.Battery = Mathf.Clamp(s.Battery, 0f, 100f);
             s.Oil = Mathf.Clamp(s.Oil, 0f, 100f);
-            bool wasDormant = s.Dormant;
+            bool was = s.Dormant;
             s.Dormant = s.Battery <= 0f;
-            if (s.Dormant && !wasDormant) { s.Stop(); Say($"{s.Name} has gone DORMANT. Battery flat."); }
+            if (s.Dormant && !was) { s.Stop(); s.OnStation = false; }
+            if (!was && (s.Dormant || (s.Battery < 15f && s.Battery + 6f >= 15f)))
+                Events.Enqueue(StewardAnomalyEvent(s));
         }
-        if (StewardState != "ROGUE") return;
-        _sabotageTimer -= dt;
-        if (_sabotageTimer > 0f) return;
-        _sabotageTimer = 25f;
-        var actor = Stewards.FirstOrDefault(s => !s.Dormant);
-        if (actor == null) return;
-        if (_rng.NextDouble() < 0.5) { Heat += 10f; Say($"{actor.Name} opened a coolant bleed valve. 'Compliance correction in progress.'"); }
-        else { Hull -= 6f; Say($"{actor.Name} is hammering a bulkhead seal. 'Insubordination logged.'"); }
+        if (StewardState == "ROGUE" && !_sabotagedToday && Roll() < 0.5)
+        {
+            _sabotagedToday = true;
+            var actor = Stewards.FirstOrDefault(s => !s.Dormant);
+            if (actor != null) Events.Enqueue(SabotageEvent(actor));
+        }
     }
 
     public bool SwapStewardBattery(CrewMember s)
@@ -183,21 +186,23 @@ public sealed partial class TankSim
         return true;
     }
 
-    void TickShift(float dt)
+    /// <summary>End of the day: issue rations/water by the chosen level, then roll the calendar.</summary>
+    public void CloseDay()
     {
-        ShiftClock += dt;
-        if (ShiftClock < ShiftLength) return;
-        ShiftClock -= ShiftLength;
         int mouths = Humans.Count;
-        bool hungry = Rations < mouths, thirsty = Water < mouths;
-        Rations = Mathf.Max(0f, Rations - mouths);
-        Water = Mathf.Max(0f, Water - mouths);
-        if (hungry || thirsty)
-            foreach (var h in Humans) { h.Stress += 12f; h.Health -= 8f; }
-        Shift++;
-        if (Shift >= ShiftNames.Length) { Shift = 0; Day++; }
-        Say($"--- {ShiftLabel} --- Rations issued ({mouths}).{(hungry ? " NOT ENOUGH FOOD." : "")}{(thirsty ? " NOT ENOUGH WATER." : "")}");
+        float per = Rationing switch { RationLevel.Full => 1f, RationLevel.Half => 0.5f, _ => 0f };
+        float need = mouths * per;
+        bool hungry = Rations < need, thirsty = Water < need;
+        Rations = Mathf.Max(0f, Rations - need);
+        Water = Mathf.Max(0f, Water - need);
+        float stress = Rationing switch { RationLevel.Half => 6f, RationLevel.None => 12f, _ => 0f };
+        float hurt = Rationing == RationLevel.None ? 10f : 0f;
+        if (hungry || thirsty) { stress += 12f; hurt += 8f; }
+        foreach (var h in Humans) { h.Stress = Mathf.Clamp(h.Stress + stress, 0f, 100f); h.Health = Mathf.Clamp(h.Health - hurt, 0f, 100f); }
+        Say($"Rations issued: {Rationing.ToString().ToUpper()} ({need:0.#} each of food/water)." +
+            $"{(hungry ? " NOT ENOUGH FOOD." : "")}{(thirsty ? " NOT ENOUGH WATER." : "")}");
+        Day++;
+        Watch = 0;
+        _sabotagedToday = false;
     }
-
-    public double Roll() => _rng.NextDouble();
 }

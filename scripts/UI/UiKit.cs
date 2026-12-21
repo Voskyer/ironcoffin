@@ -66,7 +66,7 @@ public static class UiKit
         return bar;
     }
 
-    public static Control FullRect(Control c)
+    public static T FullRect<T>(T c) where T : Control
     {
         c.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         c.MouseFilter = Control.MouseFilterEnum.Ignore;

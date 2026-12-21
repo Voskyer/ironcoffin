@@ -55,6 +55,16 @@ public sealed class CrewMember
 
     public void Stop() { _path.Clear(); Destination = null; }
 
+    /// <summary>Jump straight to the end of the current path (used when a planned shift starts executing).</summary>
+    public bool FinishPath()
+    {
+        if (Destination is not { } d) return false;
+        Deck = d.Deck;
+        Pos = new Vector2(d.X, d.Y);
+        Stop();
+        return true;
+    }
+
     /// <summary>Advance along the path. Returns true on the frame the final node is reached.</summary>
     public bool StepMove(double dt)
     {

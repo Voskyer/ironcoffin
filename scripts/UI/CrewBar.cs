@@ -46,7 +46,8 @@ public partial class CrewBar : PanelContainer
                 var swap = UiKit.Button("SWAP BATTERY", 9);
                 swap.Pressed += () =>
                 {
-                    if (!Tank.Sim.SwapStewardBattery(crew)) Tank.Hint = "No spare Steward batteries banked.";
+                    if (!Tank.Planning) Tank.Hint = "Maintenance happens during PLANNING.";
+                    else if (!Tank.Sim.SwapStewardBattery(crew)) Tank.Hint = "No spare Steward batteries banked.";
                 };
                 v.AddChild(swap);
             }

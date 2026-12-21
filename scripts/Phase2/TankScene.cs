@@ -8,7 +8,8 @@ using IronCoffin.UI;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>Phase 2: the 3-deck stacked iso tank. One deck rendered at a time; click crew, then click a station.</summary>
+/// <summary>Phase 2: the 3-deck stacked iso tank, turn-based. One deck rendered at a time.
+/// Morning A.E.G.I.S. terminal -> paused Planning (click crew, then station) -> END DAY resolves 4 watches with event pauses.</summary>
 public partial class TankScene : Node2D
 {
     public GameState Run;
@@ -18,7 +19,9 @@ public partial class TankScene : Node2D
     public List<DeckGrid> Decks { get; private set; }
     public List<Station> Stations { get; private set; }
     public TankSim Sim { get; private set; }
-    public MotherTerminal Mother { get; private set; }
+    public AegisTerminal Aegis { get; private set; }
+    public DayCycle Cycle { get; private set; }
+    public bool Planning => Cycle.Phase == DayPhase.Planning;
     public int CurrentDeck { get; private set; } = 2;
     public CrewMember Selected { get; private set; }
     public readonly List<CrewMember> Crew = new(); // humans first, then stewards
@@ -35,7 +38,11 @@ public partial class TankScene : Node2D
         Decks = TankLayout.BuildDecks();
         Stations = TankLayout.BuildStations();
         Sim = TankSim.FromRun(Run);
-        Mother = new MotherTerminal(Sim, Run);
+        Aegis = new AegisTerminal(Sim, Run);
+        Cycle = new DayCycle(Sim, Aegis);
+        Cycle.Lost += msg => Lost?.Invoke(msg);
+        Cycle.ResolutionStarted += LockInPlan;
+        Cycle.PlanningStarted += () => { Hint = "PLANNING: click a crewmate or Steward, then a station. END DAY when ready."; SetDeck(CurrentDeck); };
 
         var humans = new List<CrewMember> { Run.Commander };
         humans.AddRange(Run.Survivors);
@@ -59,19 +66,22 @@ public partial class TankScene : Node2D
         Sim.Humans.AddRange(humans);
         Sim.Stewards.AddRange(stewards);
         Sim.StaffCount = id => Crew.Count(c => c.AssignedStation == id && c.OnStation && !c.Dormant);
-        Sim.Thud += () => { _shake = 10f; Sfx?.Play("thud", 2f); };
+        Sim.Thud += () => { _shake = 12f; Sfx?.Play("thud", 2f); };
         Sim.Ping += () => Sfx?.Play("ping", -16f);
         Sim.Logged += _ => Sfx?.Play("print", -18f);
 
         _dark = new CanvasModulate { Color = Colors.White };
         AddChild(_dark);
-        _cam = new Camera2D { Zoom = new Vector2(1.3f, 1.3f) };
+        _cam = new Camera2D { Zoom = new Vector2(1.12f, 1.12f) };
         AddChild(_cam);
         _cam.MakeCurrent();
         AddChild(new TankHud { Tank = this });
+        AddChild(new TerminalOverlay { Tank = this });
+        AddChild(new EventModal { Tank = this });
         SetDeck(2);
         Sim.Say("HATCH SEALED. Welcome aboard the Iron Coffin. No windows. Trust the instruments.");
-        Sim.Say($"Boarded: {humans.Count} crew (incl. Commander). Abandoned: {Run.Abandoned.Count()}.");
+        Sim.Say($"Boarded: {humans.Count} crew (incl. Commander). Abandoned at the hatch: {Run.Abandoned.Count()}.");
+        Cycle.StartMorning();
     }
 
     public override void _Process(double delta)
@@ -88,28 +98,33 @@ public partial class TankScene : Node2D
 
     static float KeyAxis(Key k) => Input.IsPhysicalKeyPressed(k) ? 1f : 0f;
 
+    /// <summary>Advances presentation only: crew walking to planned posts, and the resolution playback.
+    /// No simulation runs on a live clock; stats change only when a watch resolves.</summary>
     public void Tick(double dt)
     {
         if (_over) return;
-        float fdt = (float)dt;
-        _anim += fdt;
-        Sim.Tick(fdt);
-        Mother.Tick(fdt);
+        _anim += (float)dt;
+        Cycle.Tick(dt);
         foreach (var c in Crew)
         {
             if (c.Dormant) continue;
-            if (c.StepMove(dt) && c.AssignedStation != null)
-            {
-                c.OnStation = true;
-                var st = Stations.First(s => s.Id == c.AssignedStation);
-                Sim.Say($"{c.Name} is manning the {st.Name}.");
-            }
+            if (c.StepMove(dt) && c.AssignedStation != null) c.OnStation = true;
         }
-        if (Sim.Hull <= 0f)
-        {
-            _over = true;
-            Lost?.Invoke("THE HULL HAS FAILED.\nThe Iron Coffin lived up to its name.");
-        }
+        if (Cycle.Phase == DayPhase.GameOver) _over = true;
+    }
+
+    /// <summary>END DAY pressed: anyone still walking snaps to their planned post.</summary>
+    void LockInPlan()
+    {
+        foreach (var c in Crew.Where(c => !c.Dormant))
+            if (c.FinishPath() && c.AssignedStation != null) c.OnStation = true;
+        Hint = "";
+    }
+
+    public void EndDay()
+    {
+        if (!Cycle.ExecuteShift()) return;
+        Sfx?.Play("klaxon", -10f, 0.7f);
     }
 
     // ---------- Commands ----------
@@ -118,7 +133,7 @@ public partial class TankScene : Node2D
         CurrentDeck = Mathf.Clamp(d, 0, Decks.Count - 1);
         var g = Decks[CurrentDeck];
         // nudge right/down so the left floor panel and right terminal panel frame the deck
-        _cam.Position = Iso.ToScreen(new Vector2((g.Width - 1) / 2f, (g.Height - 1) / 2f)) + new Vector2(40, 10);
+        _cam.Position = Iso.ToScreen(new Vector2((g.Width - 1) / 2f, (g.Height - 1) / 2f)) + new Vector2(0, 30);
         Sfx?.Play("click");
     }
 
@@ -136,7 +151,8 @@ public partial class TankScene : Node2D
     public bool Assign(CrewMember c, Station s)
     {
         if (c == null || s == null) return false;
-        if (c.IsSteward && !Sim.StewardsObeyCommander) { Refuse($"{c.Name}: 'COMMANDER AUTHORITY REVOKED BY M.O.T.H.E.R.'"); return false; }
+        if (!Planning) { Refuse("Orders are given during PLANNING."); return false; }
+        if (c.IsSteward && !Sim.StewardsObeyCommander) { Refuse($"{c.Name}: 'COMMANDER AUTHORITY REVOKED BY A.E.G.I.S.'"); return false; }
         if (c.Dormant) { Refuse($"{c.Name} is dormant. Swap in a battery."); return false; }
         if (s.StewardDock && !c.IsSteward) { Refuse("Steward bays only fit Stewards."); return false; }
         var taken = Crew.Where(o => o != c && o.AssignedStation == s.Id).Select(o => o.Destination?.Cell ?? o.Cell).ToHashSet();
@@ -157,7 +173,7 @@ public partial class TankScene : Node2D
 
     public bool MoveTo(CrewMember c, GridPos target)
     {
-        if (c == null || c.Dormant || (c.IsSteward && !Sim.StewardsObeyCommander)) return false;
+        if (c == null || !Planning || c.Dormant || (c.IsSteward && !Sim.StewardsObeyCommander)) return false;
         var path = Pathfinder.FindPath(Decks, c.GridPos, target);
         if (path.Count == 0) return false;
         c.AssignedStation = null;
@@ -168,19 +184,10 @@ public partial class TankScene : Node2D
 
     void Refuse(string msg) { Hint = msg; Sfx?.Play("denied"); }
 
-    public string Fire()
-    {
-        var msg = Sim.Fire();
-        Sim.Say(msg);
-        Sfx?.Play(msg.StartsWith("SCOPE") || msg.StartsWith("GUNS") || msg.StartsWith("NO ") ? "denied" : "fire");
-        if (!msg.StartsWith("SCOPE") && !msg.StartsWith("GUNS") && !msg.StartsWith("NO ")) _shake = 6f;
-        return msg;
-    }
-
     // ---------- Input ----------
     public override void _UnhandledInput(InputEvent e)
     {
-        if (_over) return;
+        if (_over || Cycle.Phase == DayPhase.Event) return;
         if (e is InputEventKey { Pressed: true, Echo: false } k)
         {
             switch (k.PhysicalKeycode)
@@ -190,8 +197,9 @@ public partial class TankScene : Node2D
                 case Key.Key3: case Key.Kp3: SetDeck(2); break;
                 case Key.Up: case Key.Pageup: SetDeck(CurrentDeck - 1); break;
                 case Key.Down: case Key.Pagedown: SetDeck(CurrentDeck + 1); break;
-                case Key.Space: Sim.ToggleSilentRunning(); Sfx?.Play("hum"); break;
-                case Key.F: Fire(); break;
+                case Key.Space when Planning: Sim.ToggleSilentRunning(); Sfx?.Play("hum"); break;
+                case Key.Enter or Key.KpEnter when Planning: EndDay(); break;
+                case Key.Enter or Key.KpEnter when Cycle.Phase == DayPhase.Morning: Cycle.CloseTerminal(); break;
                 case Key.Escape: Select(null); break;
             }
         }
@@ -211,7 +219,7 @@ public partial class TankScene : Node2D
             .OrderBy(c => (Iso.ToScreen(c.Pos) + new Vector2(0, -16)).DistanceTo(world))
             .FirstOrDefault(c => (Iso.ToScreen(c.Pos) + new Vector2(0, -16)).DistanceTo(world) < 22f);
         if (hit != null) { Select(hit); return; }
-        if (Selected == null) return;
+        if (Selected == null || !Planning) return;
         var cell = Iso.ToCell(world);
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)

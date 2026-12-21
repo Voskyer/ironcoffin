@@ -9,7 +9,9 @@ Godot **4.8 (C# / .NET 10)** project. Fresh repo: nothing here comes from the ea
 2. **Stacked floor toggle:** the tank renders **one deck at a time** (`1`/`2`/`3`, Up/Down, PageUp/PageDown, or the UI floor tabs). Lower decks are never drawn under/over the current deck.
 3. **Greybox only — PixelLab spend = 0.** Crisp coloured diamond tiles, capsule/silhouette crew, glowing markers, CRT placeholder UI. Audio is synthesised in code (`scripts/Audio/Sfx.cs`). Do not call PixelLab until the user explicitly starts the art phase.
 4. **Zero windows** in the Phase 2 tank. External threats exist ONLY as radar blips (when Radar is manned and powered), hull thuds (camera shake + sound) and log text.
-5. **Stewards** (official name; crew slang "golems"): two synthetic units that start **docked in their own bolted bays on Deck 3**, need battery + oil upkeep, and obey the **M.O.T.H.E.R. Command Terminal above the Commander** (Compliance < 20 = ROGUE: they refuse the Commander and sabotage).
+5. **Stewards** (official name; crew slang "golems"): two synthetic units that start **docked in their own bolted bays on Deck 3**, need battery + oil upkeep, and obey the **A.E.G.I.S. Command Terminal above the Commander** (Compliance < 20 = ROGUE: they refuse the Commander and sabotage).
+   - The Command AI is named **A.E.G.I.S.** everywhere (code, UI, logs, Steward lore). The old name "M.O.T.H.E.R." is retired — never reintroduce it.
+8. **Phase 2 is turn-based, Phase 1 stays real-time.** Phase 1 keeps its live 60-second scramble. Phase 2 has NO live clock: Morning A.E.G.I.S. terminal -> paused Planning -> END DAY / EXECUTE SHIFT resolves 4 watches, pausing on every event with a decision modal.
 6. **Scripts stay modular, ~300–400 lines max.** Split by system (see map below) rather than growing a file.
 7. Art direction for later (not now): grimdark cartoon, thick black ink outlines, bolted industrial bulkheads (Nostromo + Event Horizon + Warhammer tank interiors), soot/rust/olive/amber/CRT-green palette.
 
@@ -22,12 +24,17 @@ Godot **4.8 (C# / .NET 10)** project. Fresh repo: nothing here comes from the ea
 | Items / carry | `Core/Items.cs` (Small 1 / Medium 2 / Large 3), `Core/CarryInventory.cs` (6 slots) |
 | Crew | `Core/CrewMember.cs`, `Core/CrewRoster.cs` (Commander + 5 crew + 2 Stewards), `Core/GameState.cs` (banked loot, ABANDONED flags) |
 | Phase 1 | `Phase1/ShipLayout.cs`, `ShipScene.cs` (60s timer, movement, [E] wake/grab, hatch banking), `ShipRenderer.cs`, `ShipHud.cs` |
-| Phase 2 | `Phase2/TankLayout.cs` (3 decks + stations), `TankScene.cs` (deck toggle, click-assign), `TankRenderer.cs`, `TankSim.cs` (power/noise/heat/hull/stores/stress/shift/stewards), `Threat.cs` (contacts, thuds, firing), `MotherTerminal.cs` (orders + abandoned-crew comms) |
-| UI | `UI/UiKit.cs`, `UI/TankHud.cs`, `UI/CrewBar.cs` (U-boat crew strip), `UI/RadarDisplay.cs` |
-| Tests | `Tests/SmokeTests.cs`, `Tests/ScreenshotTool.cs` |
+| Phase 2 | `Phase2/TankLayout.cs` (3 decks + stations), `TankScene.cs` (deck toggle, click-assign, END DAY), `TankRenderer.cs`, `DayCycle.cs` (Morning -> Planning -> Resolving/Event state machine), `TankSim.cs` (per-watch power/noise/heat/hull/stores/stress/stewards, rations at day end), `Threat.cs` (contacts, thuds, firing), `SimEvents.cs` (decision modals), `GameEvent.cs`, `AegisTerminal.cs` (daily directive Obey/Defy/Defer + abandoned-crew comms), `Directives.cs` (order deck) |
+| UI | `UI/UiKit.cs`, `UI/TankHud.cs` (planning controls), `UI/TerminalOverlay.cs` (full-screen morning CRT), `UI/EventModal.cs`, `UI/CrewBar.cs` (U-boat crew strip), `UI/RadarDisplay.cs` |
+| Tests | `Tests/SmokeTests.cs` (carry/layout/Phase 1), `Tests/TankSmokeTests.cs` (day loop), `Tests/ScreenshotTool.cs` |
 
-## Station rules (Phase 2)
-Radar unmanned/silent = blind · Scope unmanned = cannot fire (blind fire wastes shells + noise) · Replicator unmanned = pucks don't become rations · Reactor unmanned = heat climbs (+0.5/s, manned -0.5/s, coolant station -0.5/s more) · Silent Running = power 15%, noise 5, radar/guns dead, cold + stress climb · Shift = 90s, 3 shifts/day, rations + water issued per human at shift end.
+## Phase 2 day loop
+1. **Morning terminal** (full-screen, world paused): status summary, overnight log, distorted abandoned-crew comms, today's directive -> OBEY / DEFY / DEFER (defer once: -4 compliance, re-transmitted next morning). Must be answered before planning.
+2. **Planning** (paused): click crew/Steward -> station (crew walk there; still-walking crew snap to post at END DAY), set rations NONE/HALF/FULL, toggle Silent Running, maintain Stewards, then **END DAY / EXECUTE SHIFT** (`Enter`).
+3. **Resolution**: 4 watches (0600/1200/1800/0000). Each watch applies station outputs; any event (radar contact, hull impact, reactor spike, abandoned broadcast, Steward anomaly/sabotage) pauses on a modal (`1`-`3` or click). Rations/water issued at day end, then next morning.
+
+## Station rules (per watch)
+Radar unmanned/silent = blind (blind contacts are just hull scrapes) · Scope unmanned = cannot fire · Replicator manned = 1 puck -> 2 rations · Reactor unmanned = +12 heat (+5 silent), manned -12, coolant station -12 more (-5 coolant); crossing 85 raises REACTOR SPIKE · Hull hatch manned = +5 hull · Silent Running = power 15, noise 5, radar/guns dead, cold +25 · Contacts close in by noise; within 15 range = HULL IMPACT (-12 hull).
 
 ## Build & verify (Linux container)
 ```bash
@@ -38,11 +45,12 @@ godot --headless --path . -- --smoke                    # smoke tests, exit code
 xvfb-run -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -- --shots=/tmp/shots   # screenshots
 godot --headless --path . --export-release "Windows Desktop" build/windows/IronCoffin.exe          # only when asked
 ```
-The user tests via Windows `.exe` builds — only export/zip when explicitly requested. Ship the exe **with** its `data_IronCoffin_windows_x86_64` folder (C# needs it). `build/` is git-ignored.
+**Testing workflow (updated 2026-12-21): the user tests directly in the Godot editor from `main`. Do NOT compile or package Windows `.exe` / `.zip` builds unless explicitly requested.** If one is requested, ship the exe with its `data_IronCoffin_windows_x86_64` folder (C# needs it). `build/` is git-ignored.
+Opening in the editor needs Godot 4.8 **.NET** edition + the **.NET 10 SDK**.
 
 ## Controls
 Phase 1: WASD/Arrows sprint · `E`/click grab or bark orders · step into DROP HATCH to bank · `Enter` in hatch seals early.
-Phase 2: `1`/`2`/`3` or Up/Down decks · click crew/card, then click station (any deck, routes via lift) · `Space` Silent Running · `F` fire · WASD pan · wheel zoom · RMB/Esc deselect · `F11` fullscreen · `R` restart after game over.
+Phase 2: `1`/`2`/`3` or Up/Down decks · click crew/card, then click station (any deck, routes via lift) · `Space` Silent Running (planning) · `Enter` close terminal / END DAY · `1`-`3` pick event options · WASD pan · wheel zoom · RMB/Esc deselect · `F11` fullscreen · `R` restart after game over. Firing happens through event choices.
 
 ## PixelLab log
 | Date | Asset | Credits | Quota left |
@@ -51,3 +59,4 @@ Phase 2: `1`/`2`/`3` or Up/Down decks · click crew/card, then click station (an
 
 ## Status
 - 2026-12-21: greybox prototype v0.1 — both phases playable, 61/61 smoke checks pass, Windows x86_64 build exported.
+- 2026-12-21: v0.2 — Phase 2 pivoted to turn-based daily cycle (morning terminal, paused planning, watch resolution with event modals); M.O.T.H.E.R. renamed A.E.G.I.S.; Deck 3 framing fixed (right panel narrowed to 300px, zoom 1.12). 75/75 smoke checks. No exe built (editor testing).
