@@ -44,6 +44,6 @@ public static class Art
         ci.DrawSetTransformMatrix(Transform2D.Identity);
     }
 
-    public static string SpriteOf(CrewMember c) => "people/" + (c.IsSteward ? "steward" : c.Id);
-    public static string PortraitOf(CrewMember c) => "people/portrait_" + (c.IsSteward ? "steward" : c.Id);
+    public static string SpriteOf(CrewMember c) => "people/" + c.Id;
+    public static string PortraitOf(CrewMember c) => "people/portrait_" + c.Id;
 }

@@ -44,7 +44,7 @@ public static class CrewAnimTests
         for (int i = 0; i < 20; i++) Tick(CrewAction.Shower, Facing.SE, pos + new Vector2(-1, 0));
         Check("anim: the last step into the shower is walked, not slid", steps && a.Action == CrewAction.Shower && a.Settled);
 
-        var acts = System.Enum.GetValues<CrewAction>();
+        var acts = System.Enum.GetValues<CrewAction>().Where(x => x <= CrewAction.Shower).ToArray(); // the rest are the Stewards'
         string[] six = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova" };
         var gaps = string.Join(" ", from id in six from x in acts from f in Facings.All where CrewSheets.Find(id, x, f) == null select $"{id}:{x}/{f}");
         Check("anim: all six people have a sheet for every action in every facing", gaps == "", gaps);
@@ -57,7 +57,7 @@ public static class CrewAnimTests
         var bad = string.Join(" ", from id in six from x in acts from f in Facings.All let s = CrewSheets.Find(id, x, f)
             where s is { } v && !(v.Tex.GetWidth() % v.FrameSize == 0 && v.Clip.Loop.Concat(v.Clip.Intro).All(n => n >= 0 && n < v.Frames)) select $"{id}:{x}/{f}");
         Check("anim: every frame a clip names exists in the sheet", bad == "", bad);
-        // a missing sheet (a new recruit, a Steward) must still have the one approved sprite to fall back on
+        // a missing sheet (a new recruit) must still have the one approved sprite to fall back on
         var others = CrewRoster.Crewmates().Concat(CrewRoster.Stewards()).ToList();
         Check("anim: everyone without sheets falls back to an approved sprite", others.All(c => Art.Exists(Art.SpriteOf(c)))
             && CrewSheets.Find("nobody", CrewAction.Walk, Facing.NE) == null);

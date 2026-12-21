@@ -36,7 +36,7 @@ public partial class AnchorPreview : Node2D
         });
         ui.AddChild(frame);
         int px = 800;
-        foreach (var (name, label) in new[] { ("reyes", "4. CREW SPRITE"), ("steward", "5. STEWARD") })
+        foreach (var (name, label) in new[] { ("reyes", "4. CREW SPRITE"), ("steward1", "5. STEWARD") })
         {
             ui.AddChild(new TextureRect
             {

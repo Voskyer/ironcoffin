@@ -158,6 +158,18 @@ public static class UiKit
             Texture = Art.Tex(Art.PortraitOf(c)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = Control.MouseFilterEnum.Ignore,
         });
+        if (Art.Exists(Art.PortraitOf(c) + "_eye")) // a Steward's eye shows the same light on its card as on the deck
+        {
+            var eye = new TextureRect
+            {
+                Texture = Art.Tex(Art.PortraitOf(c) + "_eye"), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, SelfModulate = c.Anim.Eye,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = Control.MouseFilterEnum.Ignore,
+            };
+            frame.AddChild(eye);
+            frame.TreeEntered += () => frame.GetTree().ProcessFrame += Follow;
+            frame.TreeExiting += () => frame.GetTree().ProcessFrame -= Follow;
+            void Follow() => eye.SelfModulate = c.Anim.Eye;
+        }
         return frame;
     }
 }

@@ -63,9 +63,9 @@ public static class TankRenderer
             }
             else if (g.IsProp(x, y) && !madeUp.Contains(cell))
             {
-                string tile = TankArt.PropTile(d, cell);
+                string tile = TankArt.PropTile(d, cell, t.Sim.StewardsKnown);
                 bool dead = ch is 'G' or 'Q' && t.Sim.Story.Stage == StewardStage.Offline; // no power in the bays until the Stewards wake
-                list.Add((x + y, () => Art.Block(t, cell, tile, 0f, dead ? new Color(0.5f, 0.52f, 0.55f) : null)));
+                list.Add((x + y, () => Art.Block(t, cell, tile, 0f, dead ? new Color(0.72f, 0.76f, 0.82f) : null)));
             }
         }
 
@@ -104,7 +104,7 @@ public static class TankRenderer
         {
             if (!c.IsDead && c.Anim.Action == CrewAction.Sleep) continue;
             var at = c.IsDead ? c.Pos : c.Anim.At;
-            if (!c.Anim.Seated && c.Anim.Action != CrewAction.Shower) IsoDraw.DrawEllipseRing(t, Iso.ToScreen(at), 11f, 5.5f, new Color(c.Color, 0.6f), 1.5f);
+            if (!c.Deactivated && !c.Anim.Seated && c.Anim.Action != CrewAction.Shower) IsoDraw.DrawEllipseRing(t, Iso.ToScreen(at), 11f, 5.5f, new Color(c.Color, 0.6f), 1.5f);
             string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
             float w = font.GetStringSize(name, HorizontalAlignment.Left, -1, 10).X;
             var feet = Iso.ToScreen(at).Round();
@@ -151,7 +151,7 @@ public static class TankRenderer
     /// <summary>Back-to-front order. Feet decide it, except that a sleeper with their own sheet stands in for the bunk's head block.</summary>
     static float Depth(CrewMember c)
     {
-        if (c.IsDead) return c.Pos.X + c.Pos.Y + 0.05f;
+        if (c.IsDead || c.IsSteward) return c.Pos.X + c.Pos.Y + 0.05f; // backed into a bay, a Steward still stands in front of the cabinet beside it
         float at = c.Anim.At.X + c.Anim.At.Y + 0.05f;
         return c.Anim.Action == CrewAction.Sleep && !CrewDraw.Animated(c, CrewAction.Sleep) ? at + 2f : at; // laid flat over both blocks
     }
@@ -185,16 +185,9 @@ public static class TankRenderer
     static void DrawCrew(TankScene t, CrewMember c, bool selected)
     {
         if (c.IsDead) { Art.Lying(t, c.Pos, Art.SpriteOf(c), true, 0f, new Color(0.45f, 0.4f, 0.4f)); return; }
-        Color? tint = c.Dormant || c.Deactivated ? new Color(0.4f, 0.4f, 0.42f) : c.Anim.Action == CrewAction.Shower ? new Color(0.22f, 0.24f, 0.22f) : null;
+        Color? tint = c.IsSteward ? StewardLook.Tint(c) : c.Anim.Action == CrewAction.Shower ? new Color(0.22f, 0.24f, 0.22f) : null;
         CrewDraw.Draw(t, c, selected, t.Anim, tint);
-        if (c.IsSteward && !c.Inert && !t.Sim.StewardsCalm)
-        {
-            // the green eye turns amber, then red, as compliance falls
-            var eye = Iso.ToScreen(c.Anim.At).Round() + new Vector2(c.Anim.Facing.IsLeft() ? -3.5f : 3.5f, -48f);
-            var glow = t.Sim.Story.Stage >= StewardStage.Interfering ? new Color(1f, 0.1f, 0.1f) : new Color(1f, 0.6f, 0.1f);
-            t.DrawCircle(eye, 5f, new Color(glow, 0.35f));
-            t.DrawCircle(eye, 2.5f, glow);
-        }
+        if (c.IsSteward) StewardLook.Effects(t, c, t.Anim);
         if (c.Anim.Action == CrewAction.Sleep) IsoDraw.Label(t, Iso.ToScreen(c.Anim.At) + new Vector2(6, -44), "Zz", new Color(0.8f, 0.85f, 0.6f), 10);
     }
 }

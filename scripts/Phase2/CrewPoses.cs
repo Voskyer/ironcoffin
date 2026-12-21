@@ -12,7 +12,7 @@ public static class CrewPoses
     const int Habitat = 1;
     public const float SeatHeight = 10f, CotHeight = 19f, TrayHeight = 7f, BunkHeight = 22f;
     /// <summary>How far from the middle of the access cell the body moves toward the thing it uses, in tiles.</summary>
-    const float LeanIn = 0.16f, SeatIn = 0.12f;
+    public const float LeanIn = 0.16f, SeatIn = 0.12f;
     static readonly Vector2I ShowerDoor = new(3, 4);
     public static readonly Vector2I ShowerTray = new(2, 4);
 
@@ -50,6 +50,7 @@ public static class CrewPoses
 
     public static CrewPose For(TankScene t, CrewMember c)
     {
+        if (c.IsSteward) return StewardLook.Pose(t, c);
         if (c.IsMoving) return new(CrewAction.Walk, c.Facing, c.Pos);
         var cell = c.Cell;
         var s = t.Stations.FirstOrDefault(s => s.Deck == c.Deck && s.Access.Contains(cell));
@@ -58,7 +59,7 @@ public static class CrewPoses
         var facing = Toward(g, s, cell, c.Facing);
         // planning: arriving at the post you were given counts as using it. During the watches the shift schedule decides.
         bool posted = c.AssignedStation == s.Id && c.Post?.Cell == cell && (t.Planning || t.Cycle.Phase == DayPhase.Event || c.Activity != Activity.Idle);
-        if (c.IsHuman && c.Deck == Habitat)
+        if (c.Deck == Habitat)
             switch (s.Id)
             {
                 case "bunks" when c.Activity == Activity.Sleeping || posted || c.Fatigue >= 85f:
@@ -72,7 +73,7 @@ public static class CrewPoses
                 case "medbay" when c.Activity == Activity.Treatment: // the patient sits on the edge of the cot, facing out
                     return new(CrewAction.Sit, facing.Opposite(), cell + facing.Grid() * 0.62f, CotHeight);
             }
-        if (c.IsHuman && posted && !s.Living) return new(CrewAction.OperateStation, facing, cell + facing.Grid() * LeanIn);
-        return new(CrewAction.Idle, c.IsSteward && s.StewardDock ? c.Facing : facing, c.Pos);
+        if (posted && !s.Living) return new(CrewAction.OperateStation, facing, cell + facing.Grid() * LeanIn);
+        return new(CrewAction.Idle, facing, c.Pos);
     }
 }

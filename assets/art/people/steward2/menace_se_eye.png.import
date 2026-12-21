@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mjvpgt1ya74x"
-path="res://.godot/imported/steward_bay.png-ba8cac399b4b15548d9398c1ae68a39b.ctex"
+uid="uid://cw5l7r34t7u13"
+path="res://.godot/imported/menace_se_eye.png-b3cfd8c72aeccc7a18b942e6eb7ef9c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/props/steward_bay.png"
-dest_files=["res://.godot/imported/steward_bay.png-ba8cac399b4b15548d9398c1ae68a39b.ctex"]
+source_file="res://assets/art/people/steward2/menace_se_eye.png"
+dest_files=["res://.godot/imported/menace_se_eye.png-b3cfd8c72aeccc7a18b942e6eb7ef9c3.ctex"]
 
 [params]
 

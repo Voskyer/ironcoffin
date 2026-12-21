@@ -8,6 +8,8 @@ public enum ItemSize { Small = 1, Medium = 2, Large = 3 }
 public sealed record ItemDef(string Id, string Name, ItemSize Size, Color Color)
 {
     public int Slots => (int)Size;
+    /// <summary>The pickup lying on the ship deck.</summary>
+    public string Sprite => "items/" + Id;
 }
 
 public static class Items

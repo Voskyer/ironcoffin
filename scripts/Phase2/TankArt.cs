@@ -55,7 +55,7 @@ public static class TankArt
         (1, 7, 5, "dining_mugs dining_trays_b table_lamp"), (1, 7, 6, "dining_trays mess_mugs dining_mugs_b"),
         (1, 1, 10, "pantry crate_rust crate_steel"),
         // Deck 3: one reactor tower with four different feeds, coolant plant, hatch and its tool locker, two bays
-        (2, 1, 1, "cab_tools hatch"), (2, 6, 1, "steward_bay cab_relay"), (2, 9, 1, "steward_bay cab_valves"),
+        (2, 1, 1, "cab_tools hatch"), (2, 6, 1, "steward_bay_a cab_relay"), (2, 9, 1, "steward_bay_b cab_valves"),
         (2, 6, 4, "cab_vent"), (2, 5, 5, "cab_gauges reactor_tower coolant_pipes"), (2, 6, 6, "cab_valves"),
         (2, 13, 3, "cab_vent coolant_pipes"), (2, 13, 4, "coolant_tank cab_valves"), (2, 14, 5, "cab_lamp"));
 
@@ -73,9 +73,16 @@ public static class TankArt
     public static bool HasProp(int deck, Vector2I cell) => Props.ContainsKey((deck, cell.X, cell.Y));
     public static string PropTile(int deck, Vector2I cell) => Props[(deck, cell.X, cell.Y)];
 
+    /// <summary>The tile to draw now: a Steward bay keeps its door shut until somebody has opened it.</summary>
+    public static string PropTile(int deck, Vector2I cell, bool baysOpen)
+    {
+        string tile = PropTile(deck, cell);
+        return !baysOpen && tile.StartsWith("props/steward_bay_") ? tile + "_sealed" : tile;
+    }
+
     public static float PropHeight(Station s) => s.Id switch
     {
-        "scope" => 92f, "reactor" => 60f, "dining" or "entertainment" or "washroom" or "coolant" => 74f, // clear of the heads of the people behind or in them
+        "scope" => 92f, "bay1" or "bay2" => 72f, "reactor" => 60f, "dining" or "entertainment" or "washroom" or "coolant" => 74f, // clear of the heads of the people behind or in them
         "wartable" or "bunks" or "medbay" or "hullhatch" => 20f, _ => 32f,
     };
 }

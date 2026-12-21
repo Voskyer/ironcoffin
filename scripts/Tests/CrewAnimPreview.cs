@@ -1,6 +1,7 @@
 using System.Linq;
 using Godot;
 using IronCoffin.Core;
+using IronCoffin.Phase2;
 using IronCoffin.UI;
 
 namespace IronCoffin.Tests;
@@ -13,8 +14,10 @@ public partial class CrewAnimPreview : Node2D
     {
         (CrewAction.Idle, "IDLE"), (CrewAction.Walk, "WALK"), (CrewAction.OperateStation, "OPERATE"), (CrewAction.EatDrink, "SIT / EAT"),
     };
-    static readonly string[] Ids = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova" };
+    static readonly string[] Ids = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "steward1", "steward2" };
     static readonly Vector2 Origin = new(-330, -190), Step = new(130, 118);
+    bool Machine => Ids[_who].StartsWith("steward");
+    static readonly StewardStage[] Moods = { StewardStage.Docile, StewardStage.Docile, StewardStage.Logging, StewardStage.Lockdown };
     readonly CrewMember[,] _cast = new CrewMember[4, 4];
     CrewMember _sleeper;
     Label _title;
@@ -44,11 +47,21 @@ public partial class CrewAnimPreview : Node2D
     void Cast()
     {
         for (int r = 0; r < 4; r++)
-        for (int f = 0; f < 4; f++) _cast[r, f] = new CrewMember { Id = Ids[_who] };
-        _sleeper = new CrewMember { Id = Ids[_who] };
+        for (int f = 0; f < 4; f++) _cast[r, f] = Person();
+        _sleeper = Person();
         bool art = CrewDraw.Animated(_sleeper, CrewAction.Walk);
         _title.Text = $"{Ids[_who].ToUpper()}  -  {(art ? "ANIMATED" : "FALLBACK: single approved sprite")}     [LEFT / RIGHT] change person";
     }
+
+    CrewMember Person()
+    {
+        var c = new CrewMember { Id = Ids[_who], IsSteward = Machine };
+        if (Machine) c.Anim.Stride = CrewRoster.StewardStride;
+        return c;
+    }
+
+    /// <summary>The fourth row is sitting down for people and the hostile stance for the Stewards.</summary>
+    (CrewAction action, string label) Row(int r) => Machine && r == 3 ? (CrewAction.Menace, "HOSTILE") : Rows[r];
 
     public override void _UnhandledInput(InputEvent e)
     {
@@ -70,7 +83,17 @@ public partial class CrewAnimPreview : Node2D
             var facing = Facings.All[f];
             // walkers pace half a tile back and forth so the feet can be checked against the floor
             if (Rows[r].action == CrewAction.Walk) at += facing.Grid() * (Mathf.PosMod(_anim * 1.5f, 1.4f) - 0.7f);
-            _cast[r, f].Anim.Tick(new CrewPose(Rows[r].action, facing, at, r == 3 ? 10f : 0f), 0, dt);
+            _cast[r, f].Anim.Tick(new CrewPose(Row(r).action, facing, at, r == 3 && !Machine ? 10f : 0f), 0, dt);
+            if (Machine) _cast[r, f].Anim.Eye = StewardLook.EyeColor(_cast[r, f], Moods[r], _anim);
+        }
+        if (Machine)
+        {
+            // off for three seconds, then awake for five, round and round
+            _sleeper.Deactivated = _anim % 8f < 3f;
+            _sleeper.Anim.Tick(new CrewPose(_sleeper.Deactivated ? CrewAction.Dormant : CrewAction.Idle, Facing.SW, Iso.ToGrid(new Vector2(330, -60))), 0, dt);
+            _sleeper.Anim.Eye = StewardLook.EyeColor(_sleeper, StewardStage.Docile, _anim);
+            QueueRedraw();
+            return;
         }
         _sleeper.Anim.Tick(new CrewPose(CrewAction.Sleep, Facing.SE, Iso.ToGrid(new Vector2(330, -60)), 22f), 0, dt);
         QueueRedraw();
@@ -83,11 +106,18 @@ public partial class CrewAnimPreview : Node2D
         {
             var c = Iso.ToScreen(Spot(r, f));
             DrawTexture(Art.Tex("tank_floor/plain"), c - new Vector2(32, 32));
-            if (r == 3) DrawTexture(Art.Tex("props/seat_" + _cast[r, f].Id), c - new Vector2(16, 22));
+            if (r == 3 && !Machine) DrawTexture(Art.Tex("props/seat_" + _cast[r, f].Id), c - new Vector2(16, 22));
             CrewDraw.Draw(this, _cast[r, f], false, _anim);
-            IsoDraw.Label(this, c + new Vector2(0, 28), $"{Rows[r].label} {Facings.All[f]}", UiKit.Phosphor, 9);
+            IsoDraw.Label(this, c + new Vector2(0, 28), $"{Row(r).label} {Facings.All[f]}", UiKit.Phosphor, 9);
         }
         var bed = Iso.ToScreen(_sleeper.Anim.At).Round();
+        if (Machine)
+        {
+            DrawTexture(Art.Tex("tank_floor/plain"), bed - new Vector2(32, 32));
+            CrewDraw.Draw(this, _sleeper, false, _anim, StewardLook.Tint(_sleeper));
+            IsoDraw.Label(this, bed + new Vector2(0, 28), "OFF / BOOT / IDLE", UiKit.Phosphor, 9);
+            return;
+        }
         foreach (var (part, cell) in new[] { ("head", Vector2.Zero), ("foot", new Vector2(0, 1)) })
             DrawTexture(Art.Tex($"props/bunk_{part}_{_sleeper.Id}"), bed + Iso.ToScreen(cell) - new Vector2(32, 36));
         CrewDraw.Draw(this, _sleeper, false, _anim);

@@ -8,7 +8,7 @@ using IronCoffin.UI;
 namespace IronCoffin.Tests;
 
 /// <summary>Dev helper: `godot --path . -- --shots=<dir>` walks the menu, Phase 1 and the tank, saves PNGs, quits.
-/// Add `--poses-only` to stop after the crew-pose shots.
+/// Add `--poses-only` to stop after the crew-pose shots, or `--stewards-only` for Phase 1 and the Steward states alone.
 /// It hangs off the root window so it survives the menu -> game scene change.</summary>
 public partial class ScreenshotTool : Node
 {
@@ -72,6 +72,7 @@ public partial class ScreenshotTool : Node
         t.Sim.SetCare(CareKind.Shower, t.Crew[1], toggle: false);
         await Shot("phase2_crew_care");
         t.CareOpen = false;
+        if (OS.GetCmdlineUserArgs().Contains("--stewards-only")) { await StewardShots.Run(t, Shot); SaveGame.Delete(); GetTree().Quit(); return; }
         await LivingShots.Run(t, Shot);
         if (OS.GetCmdlineUserArgs().Contains("--poses-only")) { SaveGame.Delete(); GetTree().Quit(); return; }
         t.Assign(t.Crew[1], t.StationById("radar"));

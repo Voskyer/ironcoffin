@@ -32,13 +32,23 @@ public static class CrewRoster
             Color = new Color(0.62f, 0.50f, 0.70f), Idle = "dozing on crates", Status = CrewStatus.Lax },
     };
 
-    public static List<CrewMember> Stewards() => new()
+    /// <summary>Tiles per second and tiles per stomp: slower than anyone else aboard, and never in a hurry.</summary>
+    public const float StewardSpeed = 2f, StewardStride = 1.3f;
+
+    public static List<CrewMember> Stewards()
+    {
+        var two = StewardList();
+        foreach (var s in two) s.Anim.Stride = StewardStride;
+        return two;
+    }
+
+    static List<CrewMember> StewardList() => new()
     {
         new() { Id = "steward1", Name = "Steward CANTOR", Role = "Steward", Gender = "-", IsSteward = true,
             Trait = "Tireless", Flaw = "Hard-wired to Command", Belief = "A.E.G.I.S. is law",
-            Color = new Color(0.55f, 0.58f, 0.60f), Speed = 3.4f, Stress = 0f, Deactivated = true, Status = CrewStatus.Boarded },
+            Color = new Color(0.55f, 0.58f, 0.60f), Speed = StewardSpeed, Stress = 0f, Deactivated = true, Status = CrewStatus.Boarded },
         new() { Id = "steward2", Name = "Steward WARDEN", Role = "Steward", Gender = "-", IsSteward = true,
             Trait = "Radiation-proof", Flaw = "Hard-wired to Command", Belief = "A.E.G.I.S. is law",
-            Color = new Color(0.50f, 0.54f, 0.50f), Speed = 3.4f, Stress = 0f, Deactivated = true, Status = CrewStatus.Boarded },
+            Color = new Color(0.50f, 0.54f, 0.50f), Speed = StewardSpeed, Stress = 0f, Deactivated = true, Status = CrewStatus.Boarded },
     };
 }

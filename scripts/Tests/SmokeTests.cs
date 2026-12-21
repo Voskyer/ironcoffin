@@ -41,6 +41,7 @@ public static class SmokeTests
             DataTests.Run();
             LayoutTests.Run();
             CrewAnimTests.Pure();
+            StewardAnimTests.Pure();
             StoryTests.Run();
             InfraTests.Launch(main);
             CarryMath();

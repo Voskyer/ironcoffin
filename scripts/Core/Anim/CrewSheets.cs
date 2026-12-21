@@ -3,8 +3,8 @@ using Godot;
 
 namespace IronCoffin.Core;
 
-/// <summary>What a person is physically doing. Shared by the whole crew.</summary>
-public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower }
+/// <summary>What a person is physically doing. The first seven are shared by the human crew; Dormant, Boot and Menace belong to the Stewards.</summary>
+public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower, Dormant, Boot, Menace }
 
 /// <summary>How one action's sheet is played. Sheets are a single row of square frames. Pivot = the pixel inside a frame that sits on
 /// the anchor: the feet when standing, the hips when seated.</summary>
@@ -13,8 +13,8 @@ public sealed record Clip(string Sheet, float Fps, int[] Loop, int[] Intro, Vect
     public Vector2 Pivot(Facing f) => f.IsBack() ? Back : Front;
 }
 
-/// <summary>A sheet ready to draw: the texture, whether to flip it, and how to play it.</summary>
-public readonly record struct SheetRef(Texture2D Tex, bool Mirrored, Clip Clip)
+/// <summary>A sheet ready to draw: the texture, whether to flip it, and how to play it. Eye = the same frames holding only a Steward's eye, in white, to be tinted.</summary>
+public readonly record struct SheetRef(Texture2D Tex, bool Mirrored, Clip Clip, Texture2D Eye = null)
 {
     public int FrameSize => Tex.GetHeight();
     public int Frames => Tex.GetWidth() / Tex.GetHeight();
@@ -40,6 +40,10 @@ public static class CrewSheets
         // the sleeper is drawn together with their bunk: pivot = the centre of the head cell on the floor
         [CrewAction.Sleep] = new("sleep", 2.5f, new[] { 0, 1, 2, 3, 4, 3, 2, 1 }, None, new Vector2(80, 66), new Vector2(80, 66), Faced: false),
         [CrewAction.Shower] = new("idle", 5f, Eight, None, Feet, Feet),
+        // Stewards. One sheet of a machine folding up, seen from the front: played forwards it powers down, backwards it wakes.
+        [CrewAction.Dormant] = new("slump", 7f, new[] { 7 }, new[] { 0, 1, 2, 3, 4, 5, 6 }, Feet, Feet, Faced: false),
+        [CrewAction.Boot] = new("slump", 6f, new[] { 0 }, new[] { 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 3, 3, 2, 1, 1, 0 }, Feet, Feet, Faced: false),
+        [CrewAction.Menace] = new("menace", 4f, Eight, None, Feet, Feet),
     };
 
     static readonly Dictionary<(string, CrewAction, Facing), SheetRef?> Cache = new();
@@ -54,9 +58,11 @@ public static class CrewSheets
     static SheetRef? Load(string id, Clip clip, Facing facing)
     {
         string dir = $"people/{id}/{clip.Sheet}";
-        if (!clip.Faced) return Art.Exists(dir) ? new SheetRef(Art.Tex(dir), false, clip) : null;
-        if (Art.Exists($"{dir}_{facing.Suffix()}")) return new SheetRef(Art.Tex($"{dir}_{facing.Suffix()}"), false, clip);
+        if (!clip.Faced) return Art.Exists(dir) ? new SheetRef(Art.Tex(dir), false, clip, EyeOf(dir)) : null;
+        if (Art.Exists($"{dir}_{facing.Suffix()}")) return new SheetRef(Art.Tex($"{dir}_{facing.Suffix()}"), false, clip, EyeOf($"{dir}_{facing.Suffix()}"));
         string other = $"{dir}_{facing.Mirror().Suffix()}";
-        return Art.Exists(other) ? new SheetRef(Art.Tex(other), true, clip) : null;
+        return Art.Exists(other) ? new SheetRef(Art.Tex(other), true, clip, EyeOf(other)) : null;
     }
+
+    static Texture2D EyeOf(string sheet) => Art.Exists(sheet + "_eye") ? Art.Tex(sheet + "_eye") : null;
 }

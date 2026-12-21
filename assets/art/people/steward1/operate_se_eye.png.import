@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0wq6rd2ku3i5"
-path="res://.godot/imported/steward.png-5221d0e78dea8f3aa9c8763ca056eab0.ctex"
+uid="uid://xjigxp0ygohe"
+path="res://.godot/imported/operate_se_eye.png-d5c35faf0a10005d9f84048ae5c10eb1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/people/steward.png"
-dest_files=["res://.godot/imported/steward.png-5221d0e78dea8f3aa9c8763ca056eab0.ctex"]
+source_file="res://assets/art/people/steward1/operate_se_eye.png"
+dest_files=["res://.godot/imported/operate_se_eye.png-d5c35faf0a10005d9f84048ae5c10eb1.ctex"]
 
 [params]
 

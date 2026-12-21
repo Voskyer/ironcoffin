@@ -119,6 +119,7 @@ public partial class TankScene
             if (c.IsDead) continue;
             var pose = CrewPoses.For(this, c);
             c.Anim.Tick(pose, c.Deck, dt);
+            if (c.IsSteward) c.Anim.Eye = StewardLook.EyeColor(c, Sim.Story.Stage, _anim);
             if (!c.IsMoving) c.Facing = pose.Facing; // so they set off from the way they were looking
         }
     }

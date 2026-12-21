@@ -86,12 +86,15 @@ public static class ShipRenderer
         foreach (var it in s.Loot)
         {
             var item = it;
-            float inset = item.Def.Size switch { ItemSize.Small => 0.33f, ItemSize.Medium => 0.24f, _ => 0.12f };
-            float h = item.Def.Size switch { ItemSize.Small => 7f, ItemSize.Medium => 12f, _ => 18f };
+            // the sprite's footprint is a diamond half as deep as the sprite is wide; its front corner is the bottom row
+            var tex = Art.Tex(item.Def.Sprite);
+            float front = Mathf.Min(tex.GetWidth() * 0.25f, 14f);
             list.Add((item.Cell.X + item.Cell.Y + 0.02f, () =>
             {
-                IsoDraw.Glow(s, item.Cell, item.Def.Color, 26f);
-                IsoDraw.Block(s, item.Cell, h, item.Def.Color, inset);
+                var at = Iso.ToScreen(item.Cell);
+                IsoDraw.Glow(s, item.Cell, item.Def.Color, 26f + 3f * pulse);
+                IsoDraw.DrawEllipse(s, at + new Vector2(0, 1), tex.GetWidth() * 0.5f, front, new Color(0, 0, 0, 0.45f));
+                s.DrawTexture(tex, (at + new Vector2(-tex.GetWidth() / 2f, front - tex.GetHeight())).Round());
             }));
         }
 

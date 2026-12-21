@@ -99,12 +99,14 @@ public static class TankSmokeTests
 
         // ---- the sealed bays ----
         t.SetDeck(2);
+        StewardAnimTests.Sealed(t);
         t.InspectBay();
         Check("bays: opening them is how the Stewards are found", cyc.Phase == DayPhase.Event && cyc.Current.Title == "THE SEALED BAYS" && cyc.Current.Options.Count == 3);
         var cards = Answer(t, 1);
         Check("bays: LEAVE DORMANT is tracked; they are now on the roster but stay off", cyc.Phase == DayPhase.Planning && cards.Count == 2 && sim.StewardsKnown
             && sim.Story.Has("stewards_left_dormant") && sim.Story.Stage == StewardStage.Offline && stewards.All(t.Shown) && stewards.All(s => s.Deactivated)
             && sim.Story.Dossier.Any(r => r.Id == "bay_plates") && t.StationName(t.StationById("bay1")).Contains("STEWARD BAY"));
+        StewardAnimTests.Dormant(t);
         Check("bays: a switched-off Steward cannot be given a post", !t.Assign(stewards[0], t.StationById("reactor")));
 
         var okafor = t.Crew.First(c => c.Id == "okafor");
@@ -161,6 +163,7 @@ public static class TankSmokeTests
         t.InspectBay();
         Check("bays: once found, the bay card wakes them", cyc.Current?.Title == "STEWARD BAYS // DECK 3" && Answer(t, 0).Count == 2
             && sim.Story.Stage == StewardStage.Docile && !steward.Deactivated && sim.Staffed("bay1"));
+        StewardAnimTests.Woken(t);
         t.Assign(steward, t.StationById("scope"));
         Step(t.Tick, 40f, () => steward.OnStation);
         Check("planning: Steward staffs the scope; gun can fire", steward.OnStation && sim.CanFire);
@@ -196,6 +199,7 @@ public static class TankSmokeTests
 
         ToPlanning(t);
         CrewAnimTests.InTank(t);
+        StewardAnimTests.InTank(t);
         SceneStoryTests.Run(t);
         DailyLifeTests.Run(t);
         BalanceProbe.Run(t);

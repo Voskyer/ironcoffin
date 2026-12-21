@@ -215,3 +215,17 @@ for name, drawn in (("shower_open", False), ("shower_drawn", True)):
                 im.putpixel((x, y), rgb(INK if x in (0, 2, 61, 63) else S4))
     save(im, name)
 print("fixtures written")
+
+# ---- Steward bays: the same cabinet with its door shut, then open (needs the PixelLab bay blocks kept in tools/src) ----
+def halves(left, right, name):
+    """A block from two others: the left face (the bay door) of one, cap and right face (the pipes) of the other."""
+    out, src = Image.open(f"tools/src/{right}.png").convert("RGBA"), Image.open(f"tools/src/{left}.png").convert("RGBA")
+    for x in range(31):
+        for y in range(bottom(x, 0) + 1, 96):
+            out.putpixel((x, y), src.getpixel((x, y)))
+    save(out, name)
+
+
+for bay, shut, open_ in (("a", "bay_seal", "bay_lamp"), ("b", "bay_octagon", "bay_clamps")):
+    halves(shut, shut, f"steward_bay_{bay}_sealed")
+    halves(open_, shut, f"steward_bay_{bay}")
