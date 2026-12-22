@@ -63,7 +63,7 @@ public sealed class StoryRig
     }
 
     /// <summary>END DAY and answer every card (see Sensible) through to the next morning.</summary>
-    public void Night(Func<GameEvent, int> pick = null)
+    public void Night(Func<GameEvent, int?> pick = null)
     {
         Cycle.ExecuteShift();
         for (int i = 0; i < 4000 && Cycle.Phase != DayPhase.Morning && !Over; i++)

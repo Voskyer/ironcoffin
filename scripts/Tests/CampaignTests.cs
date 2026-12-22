@@ -144,7 +144,7 @@ public static class CampaignTests
             {
                 s.Hull = 95f; s.Heat = 30f; s.Shells = 6f; s.Rations = 40f; s.Water = 40f; s.Medkits = 3f; s.SpareParts = 3f; s.March.Underway = false;
                 foreach (var c in s.Living) { c.Health = 100f; c.Stress = 20f; }
-                r.Night(Pick);
+                r.Night(c => Pick(c));
                 if (!r.Over) r.Morning(o => o.Id == "41-MERCY" ? order : OrderReply.Defy);
             }
             return string.Join(" ", new[] { "ally_met", "ally_free", "ally_convoy", "ally_turned", "ally_lost", "ally_killed" }.Where(s.Story.Has));
@@ -169,7 +169,7 @@ public static class CampaignTests
         Check("codex: pages open as things are found out, and stay open", none && two && Lore.Open(s).Count == first + 2, $"{first} at the start, {Lore.Pages.Count(Lore.Earned)} to earn");
         var g = new Guide();
         var fresh = new StoryRig(71).Sim;
-        fresh.GiveMission("live_fire"); fresh.HoldStations();
+        fresh.GiveMission("live_fire"); fresh.HoldStations(); fresh.March.Take(fresh.March.Map.Shortest);
         void Wait(float t, bool covered = false) { for (int i = 0; i < t * 10; i++) g.Tick(fresh, DayPhase.Planning, covered, 0.1f); }
         Wait(3f, true);
         bool polite = g.Now == null;
@@ -178,7 +178,7 @@ public static class CampaignTests
         g.Close(fresh); Wait(3f);
         string then = g.Now?.Id ?? "";
         g.Shut(fresh); Wait(5f);
-        Check("field manual: one page at a time, never over a sheet, each once, and NO MORE OF THESE means it", polite && one == "posts" && then != one && g.Now == null && fresh.Story.Has("guide_off") && fresh.Story.Has("guide_posts"), $"{one}, {then}");
+        Check("field manual: one page at a time, never over a sheet, each once, and NO MORE OF THESE means it", polite && one == "posts" && then == "walk" && g.Now == null && fresh.Story.Has("guide_off") && fresh.Story.Has("guide_posts"), $"{one}, {then}");
     }
 
     /// <summary>The proof-reader itself notices the mistakes it is there for.</summary>
@@ -234,7 +234,63 @@ public static class CampaignTests
         }
         Check("mission 1: from the dispatch to the new course nobody eats, sleeps, washes or rests, on any road", !rested && held && runs == 3, $"{runs} of 3 runs, up to day {days}");
         Check("mission 1: no ambush and no contact on the way or at the range", !attacked);
+        Haul(main);
         SaveGame.Delete();
+    }
+
+    /// <summary>A sensible Commander plays on through the real scene from the first supper: fair plates, three showers, two rests, cards answered with
+    /// an eye on the hull. The crew find their own posts. Missions 1 to 3 have to be survivable, and the standing orders have to begin.</summary>
+    static void Haul(Main main)
+    {
+        const int Runs = 3;
+        var told = new List<string>();
+        int through = 0;
+        int? dice = TankSim.FixedSeed;
+        for (int go = 0; go < Runs; go++)
+        {
+            TankSim.FixedSeed = 900 + go;
+            var t = MissionTests.Board(main);
+            var s = t.Sim;
+            t.Cycle.WatchDelay = 0f;
+            s.Shells += 2f; s.Ammo += 6f; s.Rations += 6f; s.Water += 8f; s.Coolant += 10f; s.SpareParts += 1f; // two armfuls from the ship
+            t.Opening.Skip();
+            for (int i = 0; i < 90000 && s.March.Tour < 1 && s.Day < 26 && t.Cycle.Phase != DayPhase.GameOver; i++)
+            {
+                switch (t.Cycle.Phase)
+                {
+                    case DayPhase.Morning: if (t.Aegis.AwaitingReply) t.Aegis.Answer(s.Day % 2 == 0 ? OrderReply.Obey : OrderReply.Defy); t.Cycle.CloseTerminal(); break;
+                    case DayPhase.Briefing: while (t.Cycle.Briefing.Current is { } line) t.Cycle.Briefing.Answer(line, 0); t.Cycle.EndBriefing(); break;
+                    case DayPhase.Event: t.Cycle.Choose(Careful(s, t.Cycle.Current)); break;
+                    case DayPhase.Planning or DayPhase.Opening when s.March.HasMission && !s.March.Underway && !s.March.OnTarget:
+                        if (!t.RouteOpen) t.ToggleRoute();
+                        t.TakeRoad(true); t.CommitRoad(); break;
+                    case DayPhase.Planning:
+                        if (s.SilentRunning) s.SetSilentRunning(false); // a new day: lights back on, and walk
+                        if (!s.AtStations)
+                        {
+                            var tired = s.Living.OrderByDescending(c => c.Stress + c.Fatigue).ToList();
+                            foreach (var c in tired.Take(2)) s.SetCare(CareKind.Rest, c, false);
+                            foreach (var c in tired.Skip(2).OrderBy(c => c.Hygiene).Take(3)) s.SetCare(CareKind.Shower, c, false);
+                            if (s.Hull < 60f) t.Assign(t.Crew.First(c => c.Id == "novak"), t.StationById("hullhatch"));
+                            if (s.Living.OrderBy(c => c.Health).First() is { Health: < 80f } hurt) s.SetCare(CareKind.Med, hurt, false);
+                        }
+                        t.EndDay(); break;
+                    default: t.Tick(0.1); break;
+                }
+            }
+            if (s.March.Tour >= 1 && s.Living.Count() >= 8) through++;
+            told.Add($"day {s.Day}, {s.March.Done.Count} missions, crew {s.Living.Count()}, hull {s.Hull:0}, shells {s.Shells:0}, coolant {s.Coolant:0}, food {s.Rations:0}+{s.Pucks:0}, water {s.Water:0}, stress {s.Living.Select(c => c.Stress).DefaultIfEmpty(0f).Average():0}, health {s.Living.Select(c => c.Health).DefaultIfEmpty(0f).Min():0}");
+        }
+        TankSim.FixedSeed = dice;
+        Check("campaign: a sensible Commander brings the crew through missions 1 to 3 and into the standing orders", through >= 2, $"{through} of {Runs}. {string.Join(" / ", told)}");
+    }
+
+    static int Careful(TankSim s, GameEvent c)
+    {
+        if (c.Kind is "contact" or "impact" && c.Options[0].Enabled) return 0;
+        if (c.Options[^1].Label != "PUSH ON") return c.Options.FindIndex(o => o.Enabled);
+        string[] want = { s.Hull < 60f ? "PATCH" : "-", s.Water < 30f ? "FILL" : "-", s.Heat > 75f ? "LET THE CORE" : "-", "PUSH ON" };
+        return want.Select(w => c.Options.FindIndex(o => o.Enabled && o.Label.StartsWith(w))).First(i => i >= 0);
     }
 
     static void Supper(TankScene t)
