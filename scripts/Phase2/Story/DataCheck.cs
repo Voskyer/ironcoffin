@@ -47,10 +47,11 @@ public static partial class DataCheck
     {
         "hatch_opened", "stewards_discovered", "stewards_activated", "steward_reaction_due", "steward_link_cut", "stewards_remote_started",
         "door_open_1a", "door_open_1b", "door_open_1c", "door_open_2a", "door_open_2b", "door_open_3a", "door_open_3b", "door_open_3c",
-        "guide_care", "used_scope", "rescued_someone", "exiled_someone",
+        "guide_care", "used_scope", "rescued_someone", "exiled_someone", "mercy_log", "mercy_dragged",
+        "mercy_saved_hask", "mercy_saved_wick", "mercy_saved_renn", "mercy_saved_marrow", "mercy_saved_goat",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
-    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open" };
+    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open", "mercy_after_all", "mercy_after_some", "mercy_after_none" };
     static readonly Regex Token = new(@"\{([^{}]*)\}", RegexOptions.Compiled);
 
     static List<string> _bad;
@@ -339,6 +340,7 @@ public static partial class DataCheck
         foreach (string id in Sv.Strings(e, "cancel")) if (!sendable.Contains(id)) Bad(file, $"cancel: '{id}' does not exist");
         foreach (var (pair, _) in Sv.D(e, "friction"))
             if (pair.AsString().Split('|') is not { Length: 2 } two || two.Any(x => x != "speaker" && !Crew.Contains(x))) Bad(file, $"friction: bad pair '{pair}'");
+        Detour(file, e, sendable);
         if (e.ContainsKey("stewards") && !Effects.StewardOrders.Contains(Sv.S(e, "stewards"))) Bad(file, $"stewards: unknown order '{Sv.S(e, "stewards")}'");
         if (e.ContainsKey("promise"))
         {

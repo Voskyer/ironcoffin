@@ -137,6 +137,7 @@
       "Renn said hello to me. By name. I didn't know anyone outside knew my name.",
       "Dov does the same job as me. He's younger than me! Nobody's ever younger than me."
     ],
+    "mercy": ["We went and GOT them. We just went and got them! And then I was sick. Both of those."],
     "ally_gone": [
       "I tapped it on the pipe last night. Two short, one long. I know. I just thought, if they were near a pipe.",
       "Was somebody in charge of them? Is it... is it better if somebody was, or worse?"
@@ -465,6 +466,10 @@
     "old_crew": [
       "There was a boy in berth nine, same as me. Strand told me. She said he was good at his job. She said it twice.",
       "It was them tapping. They were checking on each other. I've asked if I can be in it. I'm third now."
+    ],
+    "mercy": [
+      "They stayed! They're here! Sorry. I know it's sad. It is sad. But they're HERE.",
+      "It walked away in the dark and I felt every step in my teeth. I've been counting to nine all day. I don't want to know why."
     ]
   }
 }

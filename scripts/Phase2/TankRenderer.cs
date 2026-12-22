@@ -74,6 +74,7 @@ public static class TankRenderer
         TankDressing.Seats(t, d, people, list);
         if (d == CrewPoses.Command) SimBay.Draw(t, people, list);
         TankSigns.Add(t, d, list);
+        Passengers.Add(t, d, list);
         if (Rooms.Is(d)) RoomArt.Live(t, d, list);
         foreach (var c in people)
         {

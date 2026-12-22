@@ -141,6 +141,7 @@
       "That Hask can lift a breech block on his own. I'm not jealous. I'd just like it known that I could too, once.",
       "I like the Mercy. Four people, one gun, no sense at all. Proper crew."
     ],
+    "mercy": ["I had both guns on it and all the lamps, and I couldn't have told you which way up it was. I don't want to talk about it. I'd like to stand near somebody, if that's all right."],
     "ally_gone": [
       "I owe Hask a drink. Bad thing to owe a man. You end up carrying it.",
       "Don't say it was the right call. Don't say it was the wrong one either. Just pass the bottle, boss."
@@ -524,6 +525,10 @@
     "old_crew": [
       "I told the old boy a joke. He said they'd had it on this hull before, same joke, same seat. Then he laughed anyway. I like him.",
       "She keeps the torch by her bed. I asked what for. She said, 'Manners.' I'm not going to ask again."
+    ],
+    "mercy": [
+      "We got people OUT, boss. Out of a burning hull, in a minute and a half. I've been a gunner for twenty years and I never once got anybody out of anything.",
+      "I looked straight at it. Down the barrel. There was nothing there. I've aimed at nothing before, but it never leaned."
     ]
   }
 }

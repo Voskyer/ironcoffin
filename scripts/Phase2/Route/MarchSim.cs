@@ -70,11 +70,14 @@ public sealed partial class TankSim
 
     // ---------- a watch on the road ----------
     /// <summary>Extra engine noise while the hull walks.</summary>
-    float WalkNoise => March.Walking(this) ? March.Leg.Terrain.Noise : 0f;
+    float WalkNoise => !March.Walking(this) ? 0f : March.Detour > 0 ? DetourNoise : March.Leg.Terrain.Noise;
+    /// <summary>Flat out, over whatever is in the way.</summary>
+    const float DetourNoise = 18f, DetourHeat = 5f, DetourWear = 1f;
 
     void ResolveMarch()
     {
         var m = March;
+        if (m.Detour > 0) { Detour(); return; }
         if (OnRange && !SilentRunning) { Sights.Wait(); return; }
         if (!m.Underway || SilentRunning || StandingDown) return;
         if (m.Delay > 0) { m.Delay--; return; }
@@ -98,6 +101,23 @@ public sealed partial class TankSim
         if (m.Calm > 0) m.Calm--;
         if (there) Arrive(); else Say($"UNDER WAY: {ground.Name}. {m.WatchesLeft} watches to {m.Mission.Target}.", false);
     }
+
+    /// <summary>A watch away from the road, at a run. The mission waits where it was left. Silent Running holds her, as it always does.</summary>
+    void Detour()
+    {
+        if (SilentRunning || StandingDown) return;
+        Sights.Walked();
+        Heat = Mathf.Clamp(Heat + DetourHeat, 20f, 120f);
+        Hull = Mathf.Max(1f, Hull - DetourWear);
+        if (--March.Detour > 0) { Say($"OFF THE ROAD, FLAT OUT. {March.Detour} watch{(March.Detour == 1 ? "" : "es")} to the dry lock.", false); return; }
+        if (Threat.Active) Say("RADAR: our contact has turned round. It is going away from the dry lock as fast as it can.");
+        Threat.Active = false;
+        _hushed = Watch; // nothing else comes near this place
+        string then = March.DetourThen;
+        March.DetourThen = "";
+        Raise(then);
+    }
+    int _hushed = -1;
 
     void Arrive()
     {

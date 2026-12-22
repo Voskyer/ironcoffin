@@ -11,6 +11,7 @@ namespace IronCoffin.Tests;
 /// Add `--poses-only` to stop after the crew-pose shots, or `--stewards-only` for Phase 1 and the Steward states alone.
 /// `--pods-only` stops after the hypersleep bay of the starting ship (v0.17).
 /// `--gunnery-only` is Mission 1 at the gunnery station, a contact, an ambush and the country in the scope (v0.19).
+/// `--mercy-only` is the Small Mercy's distress call, the 90 seconds inside her and the people aboard afterwards (v0.21).
 /// `--rooms-only` stops after the eight rooms behind the sealed doors (v0.19).
 /// `--polish-only` stops after the plates, drill pods, table and speaking portraits (v0.14).
 /// It hangs off the root window so it survives the menu -> game scene change.</summary>
@@ -124,6 +125,7 @@ public partial class ScreenshotTool : Node
         t.Cycle.Choose(0);
         await Shot("phase2_sealed_door_listen");
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
+        if (OS.GetCmdlineUserArgs().Contains("--mercy-only")) { await MercyShots.Run(main, t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--rooms-only")) { await RoomShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--polish-only")) { await PolishShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         await HullShots.Run(t, Shot);
@@ -223,6 +225,7 @@ public partial class ScreenshotTool : Node
         // a walk through one thing alone does not wait for the pictures of everything on the way to it
         if (OS.GetCmdlineUserArgs().Contains("--rooms-only") && !name.StartsWith("room")) return;
         if (OS.GetCmdlineUserArgs().Contains("--gunnery-only") && !name.StartsWith("gun_")) return;
+        if (OS.GetCmdlineUserArgs().Contains("--mercy-only") && !name.StartsWith("mercy_")) return;
         for (int i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
         var img = GetViewport().GetTexture().GetImage();

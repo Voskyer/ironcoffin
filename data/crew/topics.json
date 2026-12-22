@@ -745,6 +745,30 @@
       ]
     },
     {
+      "id": "mercy",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "YOU DID WELL",
+          "hint": "+3 trust, -3 stress",
+          "text": "It was only three words. They were carried round the ship all day, like the good lamp.",
+          "effects": { "speaker": {"trust": 3, "stress": -3} }
+        },
+        {
+          "label": "WE DO NOT SPEAK ABOUT WHAT WE SAW",
+          "hint": "+2 compliance, +2 stress",
+          "text": "'We didn't see anything,' somebody says. 'That's what's wrong with it.'",
+          "effects": { "compliance": 2, "speaker": {"stress": 2} }
+        },
+        {
+          "label": "I WOULD DO IT AGAIN",
+          "hint": "+2 trust from everybody, -2 compliance",
+          "text": "There is a pause. Then somebody passes you the jam without being asked.",
+          "effects": { "compliance": -2, "others": {"trust": 2} }
+        }
+      ]
+    },
+    {
       "id": "ally_gone",
       "tag": "REACTION",
       "replies": [

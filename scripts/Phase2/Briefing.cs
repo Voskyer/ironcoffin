@@ -86,7 +86,7 @@ public sealed partial class Briefing
         }
         if (night.Contains("mission")) yield return ("mission_over", 86f + Cares("Orders are sacred"));
         if (night.Contains("ambush")) yield return ("ambush", 76f + Cares("Shoot first"));
-        if (night.Contains("ally")) yield return (story.Has("ally_lost") || story.Has("ally_turned") ? "ally_gone" : "ally", 80f + Cares("Every life counts"));
+        if (night.Contains("ally")) yield return (story.Has("ally_lost") || story.Has("ally_turned") ? "ally_gone" : story.Has("mercy_down") ? "mercy" : "ally", 80f + Cares("Every life counts"));
         if (_sim.March.Mission is { Blind: > 0 }) yield return ("blind", 60f + Cares("Machines don't lie"));
         if (c.Hunger >= 45f) yield return ("hunger", c.Hunger + 10f);
         if (c.Thirst >= 45f) yield return ("thirst", c.Thirst + 15f);

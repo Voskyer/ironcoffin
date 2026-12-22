@@ -22,8 +22,8 @@ public sealed partial class TankSim
     public readonly System.Collections.Generic.Dictionary<string, DoorWork> Doors = new();
     /// <summary>People aboard who are on no list and hold no post (the two from Yard Access): they eat, and that is all the stores know of them.</summary>
     public int Guests => Story.Has("stow_here") ? 2 : 0;
-    /// <summary>What the guests' plates come to: full ones at the table, half ones when nobody has been told.</summary>
-    public float GuestPlates => Guests * (Story.Has("stow_hidden") ? 0.5f : 1f);
+    /// <summary>What the guests' plates come to, with whoever came off the Small Mercy: full ones at the table, half ones when nobody has been told.</summary>
+    public float GuestPlates => Guests * (Story.Has("stow_hidden") ? 0.5f : 1f) + MercyPlates;
     /// <summary>How the last order was answered (set by the terminal), for the people who have opinions about it.</summary>
     public Func<OrderReply?> LastReply;
     /// <summary>Who the Commander has talked to today, and about what.</summary>
@@ -93,7 +93,7 @@ public sealed partial class TankSim
     public static readonly string[] Tokens =
     {
         "day", "compliance", "alignment", "abandoned", "abandoned_last", "rescued", "survivor", "survivor2", "expendable", "speaker", "rival", "rival_a", "rival_b",
-        "radar", "range", "bearing", "crew", "last_radio", "last_scope", "last_hatch", "last_order", "station", "personal", "long_day", "thief", "gauge_true", "gauge_told",
+        "radar", "range", "bearing", "crew", "last_radio", "last_scope", "last_hatch", "last_order", "station", "personal", "long_day", "thief", "gauge_true", "gauge_told", "saved", "lost_line",
     };
     static readonly Regex Token = new(@"\{([a-z_0-9]+)\}", RegexOptions.Compiled);
     public static string Last(CrewMember c) => c.Name.Split(' ').Last();
@@ -116,7 +116,7 @@ public sealed partial class TankSim
             "rival_a" => TopRivals() is { } p ? Last(p.a) : "somebody", "rival_b" => TopRivals() is { } q ? Last(q.b) : "somebody else",
             "radar" => Threat.Active ? Threat.Kind : "NO CONTACT", "range" => $"{Threat.Distance:0}", "bearing" => $"{Threat.Bearing:000}",
             "last_radio" => Story.LastTitle("RADIO"), "last_scope" => Story.LastTitle("SCOPE"), "last_hatch" => Story.LastTitle("HATCH"), "last_order" => Story.LastTitle("ORDER"),
-            "station" => Story.Locked.FirstOrDefault() is { } id ? TankLayout.NameOf(id) : "a station", "personal" => Fill(personal, speaker),
+            "station" => Story.Locked.FirstOrDefault() is { } id ? TankLayout.NameOf(id) : "a station", "personal" => Fill(personal, speaker), "saved" => Mercy.MercyBook.SavedNames(this), "lost_line" => Mercy.MercyBook.LostLines(this),
             _ => m.Value,
         };
         return Token.Replace(text, m => shout ? Value(m).ToUpper() : Value(m));

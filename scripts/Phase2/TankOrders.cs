@@ -216,6 +216,7 @@ public partial class TankScene
         if (hit is { Deactivated: true }) { if (Planning && !CareOpen) InspectBay(); return; }
         if (hit != null) { Select(hit); return; }
         if (!AtInstruments || CareOpen || DutyOpen || GunsOpen || RouteOpen || IntercomOpen) return;
+        if (Selected == null && Phase2.Passengers.Under(this, world) is { } guest) { Interrupt(Phase2.Passengers.Card(Sim, guest)); return; }
         var cell = Iso.ToCell(world);
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)

@@ -1,0 +1,55 @@
+{
+  "_readme": "What is on the air after the Small Mercy has gone down (v0.21). Fields: README.md in this folder.",
+  "transmissions": [
+    {
+      "id": "nine_seconds",
+      "freq": 131.0,
+      "source": "NO SOURCE",
+      "kind": "tone",
+      "sound": "knock",
+      "strength": 0.7,
+      "width": 0.5,
+      "requires": [
+        "mercy_down",
+        "!radar_contact"
+      ],
+      "title": "Nine seconds",
+      "text": "(A knock. Nine seconds. A knock. Nine seconds. A knock. It is not a transmitter. It is something so heavy that the empty air on this band jumps every time it puts a foot down.)",
+      "clue": "You can hear it walking on 131.0, whenever the radar is clear. It is a long way off. It is not going anywhere in particular.",
+      "claim": "THERE IS NOTHING ELSE IN YOUR SECTOR.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        },
+        "flags": [
+          "proof_nothing_walks"
+        ]
+      }
+    },
+    {
+      "id": "mercy_last_log",
+      "freq": 117.6,
+      "source": "STRIDER-VII, LOG RECORDER",
+      "kind": "distress",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "mercy_down",
+        "!ally_free",
+        "!ally_lost",
+        "!ally_turned"
+      ],
+      "title": "The log box of the Small Mercy",
+      "text": "...Marrow, captain. It's been behind us for eleven days. I didn't tell the others until the sixth. It never comes closer. I think that it was waiting to see who we would call. If anybody hears this: we called somebody. I'm sorry. I'd do it again.",
+      "clue": "Her log box is still sending from the dry lock. It was following them for eleven days, and it waited until they called us.",
+      "effects": {
+        "crew": {
+          "stress": 5
+        },
+        "flags": [
+          "proof_bait"
+        ]
+      }
+    }
+  ]
+}

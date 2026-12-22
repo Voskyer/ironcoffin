@@ -66,6 +66,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
   "flags": ["proof_air"], "clear": ["hatch_welded"],
   "schedule": [ { "id": "44-ECHO", "days": 2 } ], "cancel": ["supply_drop_small"],
   "stewards": "activate", "silent": true, "unlock": true, "rescue": true, "exile": true, "ghost": true,
+  "detour": { "watches": 2, "then": "mercy_arrival" }, "board": true,
   "promise": "station:reactor", "promise_text": "the core manned",
   "record": { "kind": "LOG", "id": "page_id", "source": "WHERE IT CAME FROM", "title": "Short title", "text": "What happened.", "claim": "What A.E.G.I.S. says.", "note": "What you make of it." }
 }
@@ -78,6 +79,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `rescue` brings the abandoned crewmate aboard, `exile` puts the least trusting crewmate out, `ghost` puts a false contact on the radar for the day, `threat` moves the real contact closer, `unlock` reopens stations a Steward sealed.
 - `march_delay` keeps the hull standing for that many watches, `march_calm` makes encounters rarer for that many, `contact` puts a new contact on the radar at that range (nothing happens if there already is one). A `kind` listed under `classes` in `balance/gunnery.json` is harder or easier to hit and hits harder or softer.
 - `ping` shows an unknown blip on the radar that is no enemy, `mission` gives a mission by id (`next` = the one that follows), `overnight` marks something for the crew to talk about at the next meal.
+- `detour` takes the hull off its road for `watches` watches, flat out, and raises the event `then` when she gets there; the mission's road waits where it was left. `board` starts the 90 seconds inside the Small Mercy as soon as the card is closed (words for it: `lore/mercy.json`). Never show or describe what brought her down (CLAUDE.md lock 31).
 - `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
 - `record` files a page in the COMMS LOG / DOSSIER: `claim` is the official version, `text` is what was seen or heard.
 
@@ -85,7 +87,7 @@ Station ids: `wartable radar scope terminal radio bunks replicator medbay entert
 
 ## Tokens in text
 
-`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}` `{thief}` (whoever robbed the locker last night). A text written all in capitals gets its names in capitals too.
+`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}` `{thief}` (whoever robbed the locker last night). After the rescue: `{saved}` (the names of those brought out of the Small Mercy) and `{lost_line}` (a sentence for each one who was not). A text written all in capitals gets its names in capitals too.
 
 ## Orders (`aegis/orders_*.json`)
 

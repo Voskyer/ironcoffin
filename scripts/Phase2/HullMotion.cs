@@ -26,8 +26,8 @@ public static class HullMotion
     {
         var m = s.March;
         if (HeldSilent(s)) return HullState.Silent;
-        if (m.OnTarget) return HullState.OnTarget;
-        if (!m.Walking(s)) return m.Committed ? HullState.Halted : HullState.Standing;
+        if (m.OnTarget && m.Detour == 0) return HullState.OnTarget;
+        if (!m.Walking(s)) return m.Committed || m.Detour > 0 ? HullState.Halted : HullState.Standing;
         return c.WatchRunning ? HullState.Marching : c.UnderAttack ? HullState.Fighting : HullState.Ready;
     }
 
@@ -35,5 +35,5 @@ public static class HullMotion
     public static float Force(HullState state) => state switch { HullState.Marching => 1f, HullState.Fighting => 0.55f, _ => 0f };
 
     /// <summary>Is Silent Running the reason nothing moves? Either there is road left to walk, or the guns are waiting at the range.</summary>
-    public static bool HeldSilent(TankSim s) => s.SilentRunning && !s.StandingDown && (s.OnRange || s.March is { Underway: true, Leg: not null });
+    public static bool HeldSilent(TankSim s) => s.SilentRunning && !s.StandingDown && (s.OnRange || s.March is { Detour: > 0 } or { Underway: true, Leg: not null });
 }

@@ -18,7 +18,7 @@ public static class Effects
     public static readonly string[] Scopes = { "speaker", "commander", "crew", "others", "worst", "random", "expendable", "rivals", "deck3" };
     public static readonly string[] Person = { "trust", "resentment", "stress", "health", "fatigue", "hunger", "thirst", "hygiene", "food", "water_share" };
     public static readonly string[] Other =
-        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping" };
+        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping", "detour", "board" };
     public static readonly string[] StewardOrders = { "discover", "activate", "sleep", "cut" };
 
     public static void Apply(TankSim s, Dict e, CrewMember speaker = null)
@@ -37,6 +37,7 @@ public static class Effects
         s.Coolant = Store(s.Coolant, N("coolant")); s.Shells = Store(s.Shells, N("shells")); s.Medkits = Store(s.Medkits, N("medkits"));
         s.Batteries = Store(s.Batteries, N("batteries")); s.Tapes = Store(s.Tapes, N("tapes")); s.SpareParts = Store(s.SpareParts, N("spares")); s.Ammo = Store(s.Ammo, N("ammo")); s.Fuel = Store(s.Fuel, N("fuel"));
         s.March.Delay += Sv.I(e, "march_delay"); s.March.Calm = Mathf.Max(s.March.Calm, Sv.I(e, "march_calm"));
+        if (e.ContainsKey("detour")) { var d = Sv.D(e, "detour"); s.March.Detour = Mathf.Max(1, Sv.I(d, "watches", 1)); s.March.DetourThen = Sv.S(d, "then"); }
         s.NoiseSpike = Store(s.NoiseSpike, N("noise"));
         s.Heat = Mathf.Clamp(s.Heat + N("heat"), 20f, 120f); s.Hull = Mathf.Clamp(s.Hull + N("hull"), 0f, 100f); s.Cold = Mathf.Clamp(s.Cold + N("cold"), 0f, 100f);
         if (e.ContainsKey("quota_days")) s.QuotaDays = Sv.I(e, "quota_days");
@@ -73,6 +74,7 @@ public static class Effects
         if (Sv.B(e, "unlock")) s.Story.Locked.Clear();
         if (Sv.B(e, "rescue") && s.LostOne is { } saved) s.OnRescue?.Invoke(saved);
         if (Sv.B(e, "exile") && s.Expendable is { } gone) s.OnExile?.Invoke(gone);
+        if (Sv.B(e, "board")) s.BoardMercy();
         if (e.ContainsKey("promise") && speaker != null) s.MakePromise(speaker, Sv.S(e, "promise"), Sv.S(e, "promise_text"));
         if (e.ContainsKey("record"))
         {

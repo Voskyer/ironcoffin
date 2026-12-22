@@ -218,13 +218,13 @@
           "label": "GIVE THEM A PRIVATE CHANNEL",
           "hint": "Keep in touch. -4 compliance",
           "text": "117.6. Renn writes it on her wrist. 'Two short, one long,' says Marrow, 'so we'll know it's you.' Then she goes south, as printed. You can see the lamps for a long time. Now there is only a road to choose, and then supper.",
-          "effects": { "compliance": -4, "alignment": -6, "others": {"trust": 3}, "flags": ["ally_channel"], "schedule": [{"id": "ally_first_call", "days": 3}], "mission": "next" }
+          "effects": { "compliance": -4, "alignment": -6, "others": {"trust": 3}, "flags": ["ally_channel"], "schedule": [{"id": "ally_first_call", "days": 2}], "mission": "next" }
         },
         {
           "label": "SAY GOODBYE AND FOLLOW ORDERS",
           "hint": "+2 compliance",
           "text": "'Two short, one long,' says Marrow, 'if you ever need it.' They go south. {survivor} waves until it is silly, and then a bit longer. Now there is only a road to choose, and then supper.",
-          "effects": { "compliance": 2, "flags": ["ally_parted"], "schedule": [{"id": "ally_first_call", "days": 4}], "mission": "next" }
+          "effects": { "compliance": 2, "flags": ["ally_parted"], "schedule": [{"id": "ally_first_call", "days": 2}], "mission": "next" }
         },
         {
           "label": "REPORT THE MEETING TO ORTHO",
@@ -236,7 +236,7 @@
             "others": { "trust": -6 },
             "crew": { "stress": 3 },
             "flags": ["ally_reported"],
-            "schedule": [{"id": "ally_first_call", "days": 3}],
+            "schedule": [{"id": "ally_first_call", "days": 2}],
             "mission": "next"
           }
         }
@@ -246,7 +246,7 @@
       "id": "ally_first_call",
       "when": "watch",
       "title": "TWO SHORT, ONE LONG",
-      "text": "It comes through the plating before it comes through the radio: two short, one long, tapped on a microphone. 'Big one? It's Renn. We're not supposed to be doing this. We're about forty kilometres off your left foot and there's something you should know about the road.'",
+      "text": "It comes through the plating before it comes through the radio: two short, one long, tapped on a microphone. 'Big one? It's Renn. We're not supposed to be doing this. We're about forty kilometres off your left foot. There's something behind us. It stops when we stop. Dov says it's an echo.'",
       "voices": [
         { "who": "novak", "favours": 0, "text": "That's Renn. That's her. She's all right. Can I say hello? I won't say anything. I'll just say hello." },
         { "who": "okafor", "favours": 2, "text": "Every word she sends is a bearing. Ours as well as hers." }
@@ -256,19 +256,19 @@
           "label": "TELL THEM WHERE WE ARE AND LISTEN",
           "hint": "The road is calmer. -2 compliance",
           "text": "She reads you six grid squares, twice, spelling the numbers. In the background somebody is having an argument with a goat. 'Same time in a few days?' she says. 'If we're all still about?'",
-          "effects": { "compliance": -2, "march_calm": 4, "crew": {"stress": -4}, "overnight": ["ally"], "flags": ["ally_talking"], "schedule": [{"id": "ally_lee", "days": 3}] }
+          "effects": { "compliance": -2, "march_calm": 4, "crew": {"stress": -4}, "overnight": ["ally"], "flags": ["ally_talking"], "schedule": [{"id": "ally_distress", "days": 2}] }
         },
         {
           "label": "LISTEN WITHOUT ANSWERING",
           "hint": "The road is calmer",
           "text": "She reads the grid squares to an empty channel, twice, carefully. 'I'll just assume you got that,' she says.",
-          "effects": { "march_calm": 3, "overnight": ["ally"], "schedule": [{"id": "ally_lee", "days": 4}] }
+          "effects": { "march_calm": 3, "overnight": ["ally"], "schedule": [{"id": "ally_distress", "days": 2}] }
         },
         {
           "label": "TELL HER TO KEEP OFF THIS CHANNEL",
           "hint": "+4 compliance",
           "text": "'Oh,' says Renn. 'Right. Yes. Sorry.' The carrier stays up another second or two, the way people stand in a doorway.",
-          "effects": { "compliance": 4, "others": {"trust": -2}, "overnight": ["ally"], "flags": ["ally_cold"], "schedule": [{"id": "ally_lee", "days": 5}] }
+          "effects": { "compliance": 4, "others": {"trust": -2}, "overnight": ["ally"], "flags": ["ally_cold"], "schedule": [{"id": "ally_distress", "days": 2}] }
         }
       ]
     },
@@ -276,10 +276,10 @@
       "id": "ally_lee",
       "when": "watch",
       "title": "IN THE LEE",
-      "text": "They are waiting behind a ridge with the lamps out. The Small Mercy has a new hole in her, and Dov Wick has his arm strapped to his chest and is explaining to everybody that it does not hurt. They were two days ahead of the hunters. Now it is one.",
+      "text": "They are waiting behind a ridge with the lamps out. The Small Mercy has lost most of her back wall, and Dov Wick has his arm strapped to his chest and is explaining to everybody that it does not hurt. Whatever was behind them has not been heard since your shells. Nobody says that it has gone.",
       "voices": [
         { "who": "tanaka", "favours": 0, "text": "It hurts a great deal and it is infected. I can fix one of those in ten minutes and the other in an hour." },
-        { "who": "volkova", "favours": 2, "text": "One day behind them is one day behind us." },
+        { "who": "volkova", "favours": 2, "text": "If it was behind them, now it is behind us." },
         { "who": "brandt", "favours": 1, "text": "Give the lad something to play with. He's got the look." }
       ],
       "options": [
@@ -317,32 +317,33 @@
       "id": "ally_distress",
       "when": "watch",
       "title": "MAYDAY, SMALL MERCY",
-      "text": "No tapping this time. 'Pale Anchor, Pale Anchor, they're all over us, they've got ladders, Hask's at the hatch with a, I don't know what it is, it's a table. We're at the dry lock. Please. I know you can't. Please.'",
+      "text": "No tapping this time. 'Pale Anchor, Pale Anchor, it's Renn. We've lost the left knee and most of the back wall. We're making for the dry lock. It's still behind us. No, I don't know what. We've never seen it. We turn round and there's nothing there, and the nothing is bigger than you are. Please. I know you can't. Please.'",
       "voices": [
         { "who": "tanaka", "favours": 0, "text": "Turn round." },
         { "who": "novak", "favours": 0, "text": "She said please. She said it twice. We've got two of the biggest guns there are and she said please." },
-        { "who": "okafor", "favours": 2, "text": "It is what I would do, if I wanted to turn a Colossus round. I would use her voice." }
+        { "who": "okafor", "favours": 2, "text": "It is what I would do, if I wanted to turn a Colossus round. I would use her voice." },
+        { "who": "brandt", "favours": 1, "text": "I can reach that from here. I can't see it, but nor can they. Give me three shells and let me be rude to it." }
       ],
       "options": [
         {
           "label": "TURN ROUND AND GO",
-          "hint": "Lose two watches. It becomes a contact at range 45",
-          "text": "You have never heard the engines asked for this much. When you come over the lip of the lock the whole swarm looks up at once, and sees a Colossus, and beyond it, very small, a hatch opens and a table comes flying out.",
+          "hint": "Two watches off the road. We will be there, whatever it is. Compliance -6",
+          "text": "'Hold on,' you tell her. 'We're coming.' There is a silence, and then somebody at the other end starts to laugh, and has to stop. You have never heard the engines asked for this much.",
           "effects": {
-            "march_delay": 2,
-            "contact": { "kind": "BOARDING SWARM", "range": 45 },
+            "compliance": -6,
+            "alignment": -5,
             "others": { "trust": 5 },
             "overnight": ["ally"],
-            "flags": ["ally_saved"],
-            "schedule": [{"id": "ally_gift", "days": 3}]
+            "flags": ["ally_talking", "mercy_answered"],
+            "detour": { "watches": 2, "then": "mercy_arrival" }
           }
         },
         {
-          "label": "PUT A SHELL ON THEIR COORDINATES",
-          "hint": "-1 shell. Danger close",
-          "text": "'On your own position?' you ask. 'Forty metres left of it,' says Renn, 'and tell him to be GOOD at it.' The mortar coughs. For eleven seconds nobody breathes. '...Oh, nice,' says Renn.",
-          "requires": ["shells>=1"],
-          "effects": { "shells": -1, "noise": 16, "crew": {"stress": 4}, "overnight": ["ally"], "flags": ["ally_saved"], "schedule": [{"id": "ally_gift", "days": 3}] }
+          "label": "SHELL THE GROUND BEHIND THEM",
+          "hint": "-3 shells, very loud. They may get away without us",
+          "text": "'Behind you by how much?' 'I DON'T KNOW,' says Renn, 'THAT'S THE WHOLE PROBLEM.' Three shells, one after another, a kilometre apart. You wait. '...It's stopped,' she says. 'It's thinking about it. We're going. We're going!'",
+          "requires": ["shells>=3"],
+          "effects": { "shells": -3, "noise": 30, "crew": {"stress": 4}, "overnight": ["ally"], "flags": ["ally_talking", "ally_saved"], "schedule": [{"id": "ally_lee", "days": 3}] }
         },
         {
           "label": "STAY ON THE ROAD",
@@ -405,7 +406,7 @@
           "label": "LET THEM WALK PAST",
           "hint": "-10 compliance",
           "text": "Your guns stay where they are. They go by so close that you can read the paint. Marrow is standing in the hatch. She salutes, and she is not joking, and you return it, and nor are you.",
-          "effects": { "compliance": -10, "alignment": -8, "others": {"trust": 4}, "overnight": ["ally"], "schedule": [{"id": "ally_distress", "days": 3}] }
+          "effects": { "compliance": -10, "alignment": -8, "others": {"trust": 4}, "overnight": ["ally"], "schedule": [{"id": "ally_gift", "days": 3}] }
         }
       ]
     },
@@ -414,7 +415,7 @@
       "when": "morning",
       "effects": { "water": 6, "coolant": 15, "rations": 3, "crew": {"stress": -6}, "overnight": ["ally"], "schedule": [{"id": "ally_choice", "days": 4}] },
       "title": "LEFT BY THE FOOT",
-      "text": "At first light there is a heap under the hull's left foot, tied up in a green tarpaulin. Water, coolant, a cheese, and a note. FOR THE TABLE, it says. WE OWE YOU A TABLE. HASK SAYS HE IS SORRY ABOUT THE TABLE. There are hoof marks all round it."
+      "text": "At first light there is a heap under the hull's left foot, tied up in a green tarpaulin. Water, coolant, a cheese, and a note. FOR THE THREE SHELLS, it says. WE DID NOT HAVE ANY SHELLS. HASK SAYS CHEESE IS THE SAME SHAPE. There are hoof marks all round it."
     },
     {
       "id": "ally_choice",

@@ -141,6 +141,7 @@
       "Their engine is held together with wire and spite. Wick showed me. I nearly cried. I nearly proposed.",
       "The kid's running a Tier I plant at a hundred and thirty per cent on coolant he boils himself. I have notes. So does he."
     ],
+    "mercy": ["My hands still smell of that door. I've washed them four times. I don't really mind it."],
     "ally_gone": [
       "I keep thinking I can hear their engine. It had a tick in it. I told him how to fix the tick.",
       "Don't tell me about odds. I do odds for a living. I know what they were."
@@ -493,6 +494,10 @@
     "old_crew": [
       "Those welds are hers. All those doors! I said I'd have liked to work with whoever did it, and now she's borrowing my gloves. I'm being normal about it.",
       "She told me which pipe on Deck 3 to never answer. Not mend. Answer."
+    ],
+    "mercy": [
+      "Best cut I ever made, that lift door. Ragged as a dog's dinner. I'd frame it if it hadn't blown up.",
+      "I keep doing the sum. What weighs enough to do that with one foot? I don't like the number. I've rubbed it out."
     ]
   }
 }

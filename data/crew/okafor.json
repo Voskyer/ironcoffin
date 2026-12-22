@@ -141,6 +141,7 @@
       "The Small Mercy keeps very poor radio discipline. I find that I have started listening for it.",
       "Renn sends a clean fist. Untrained, but clean. If I were allowed to know she existed I would say she had promise."
     ],
+    "mercy": ["The Small Mercy is struck off. I have struck her off myself, in my own hand, so that it was at least done neatly."],
     "ally_gone": [
       "117.6 is quiet. I check it on the hour. There is no procedure that says I should, and none that says I should stop.",
       "I have entered them in the log. Four names and an animal. If anybody objects they will have to object in writing."
@@ -528,6 +529,10 @@
     "old_crew": [
       "They stand up when I come in. I have asked them not to. I think that they are listening for whether my steps sound like me.",
       "Berths six and eight. I sleep across from eight. I have started saying good night to it, and now somebody answers."
+    ],
+    "mercy": [
+      "There are more of us than A.E.G.I.S. will admit to. I have started leaving a space on the watch list. I have not written what it is for.",
+      "I said it was a trick. I said that somebody was using her voice. I have apologised to Renn. She said, 'It's all right, I'd have thought so too.' It isn't all right."
     ]
   }
 }

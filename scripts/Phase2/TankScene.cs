@@ -62,6 +62,7 @@ public partial class TankScene : Node2D
         Sim.OnRescue = Rescue;
         Sim.OnExile = Exile;
         Sim.DoorOpened = DoorOpened;
+        Sim.OnBoard = BoardMercy;
         Cycle.Lost += msg => Lost?.Invoke(msg);
         Cycle.ResolutionStarted += LockInPlan;
         Cycle.MorningStarted += PutCrewInBunks;
@@ -155,6 +156,8 @@ public partial class TankScene : Node2D
     {
         if (_over) return;
         _anim += (float)dt;
+        TickMercy();
+        if (Away != null) return;
         Cycle.Tick(dt);
         foreach (var c in Crew)
         {

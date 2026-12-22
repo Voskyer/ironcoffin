@@ -78,6 +78,14 @@
       "note": "The goat is on the crew list. Rank: Quartermaster. It is the only one of them that ORTHO has ever confirmed."
     },
     {
+      "id": "the_nothing",
+      "title": "WHAT WAS THERE",
+      "source": "THE DRY LOCK  //  NO TIER ON FILE",
+      "requires": ["mercy_down"],
+      "text": "Height: more than ours. Every lamp on the hull was pointed at it and lit nothing. Weight: she was on one knee when it put a foot down, and her back broke. Speed: nine seconds from one step to the next.\n\nIt answered no call. It fired no gun. It was not hit by anything we sent. When it had finished it went away, and for a while the stars came back in the shape of where it had been.",
+      "note": "The Titan tiers stop at five. Nobody has ever said why they stop."
+    },
+    {
       "id": "dumping_ground",
       "title": "THE DUMPING GROUND",
       "source": "LOST SECTOR  //  RANGE ROAD",

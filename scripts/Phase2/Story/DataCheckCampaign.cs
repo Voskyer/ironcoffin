@@ -89,6 +89,7 @@ public static partial class DataCheck
             {
                 if (key == "next") to.Add(v.AsString());
                 else if (key == "schedule" && v.VariantType == Variant.Type.Array) foreach (var s in v.AsGodotArray()) to.Add(Sv.S(s.AsGodotDictionary(), "id"));
+                else if (key == "detour") to.Add(Sv.S(v.AsGodotDictionary(), "then"));
             });
         }
         var story = Lists["orders"].Concat(Lists["events"]).ToList();
@@ -144,5 +145,14 @@ public static partial class DataCheck
             if (lo > hi) return $"'{g.Key}' cannot be both at least {lo} and at most {hi}";
         }
         return null;
+    }
+
+    /// <summary>A march off the road ends in a scene, and that scene has to exist.</summary>
+    static void Detour(string file, Dict e, HashSet<string> sendable)
+    {
+        if (!e.ContainsKey("detour")) return;
+        string then = Sv.S(Sv.D(e, "detour"), "then");
+        Scheduled.Add(then);
+        if (!sendable.Contains(then)) Bad(file, $"detour: '{then}' does not exist");
     }
 }

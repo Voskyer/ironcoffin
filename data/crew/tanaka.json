@@ -139,6 +139,7 @@
       "That arm of Wick's needs watching. So does Wick. So do they all, and there is nobody over there but them to do it.",
       "They share a cup, the four of them. I ought to disapprove."
     ],
+    "mercy": ["Everybody who came through that hatch was breathing. I wanted that on record. I shall say the other part to you later, by myself."],
     "ally_gone": [
       "I keep a list of the people I could not reach. I do not show it to anyone. It has four more on it. Five.",
       "People will want to be angry with you, Commander. Let them, for a little. It is a stage. It is not the last one."
@@ -516,6 +517,10 @@
     "old_crew": [
       "They are gaining weight. They sleep in turns, though, and never both at once. I have not suggested that they stop.",
       "I asked them what the others died of. Strand said, 'They were called.' I wrote it down. I don't know which column it goes in."
+    ],
+    "mercy": [
+      "You asked what I was for, once. That was what I was for.",
+      "They wake up at the same time every night. I sit with them. Nobody says anything about it, and in the morning it isn't mentioned, and that is correct."
     ]
   }
 }

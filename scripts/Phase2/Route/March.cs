@@ -28,6 +28,9 @@ public sealed class March
     public int Walked, Since;
     /// <summary>Watches the hull has to stand still for / during which the road is quieter than usual.</summary>
     public int Delay, Calm;
+    /// <summary>Watches still to walk away from the road, whatever road there is, and the scene that opens at the end of them (the Small Mercy's call).</summary>
+    public int Detour;
+    public string DetourThen = "";
     /// <summary>Kilometres covered on this mission, things met on it, and the day it was given.</summary>
     public int Km, Met, GivenDay;
     public bool Late, Committed;
@@ -60,10 +63,11 @@ public sealed class March
     /// <summary>Everywhere the hull will stop on the road ahead.</summary>
     public HashSet<int> Halts { get { var all = Must; all.UnionWith(Chosen.Where(Plan.Skip(1).Contains)); return all; } }
     /// <summary>Will the next watch carry the hull along the road? Whether she is moving at this moment is HullMotion's to say.</summary>
-    public bool Walking(TankSim s) => Underway && Delay == 0 && !Resting && !s.SilentRunning && Leg != null;
+    public bool Walking(TankSim s) => !Resting && !s.SilentRunning && (Detour > 0 || Underway && Delay == 0 && Leg != null);
 
     /// <summary>One line for the HUD. `moving` = a watch is running (HullMotion), else a hull with a road ahead is only standing on it.</summary>
-    public string Status(TankSim s, bool moving = false) => !HasMission ? "HALTED" : OnTarget ? "AT " + Mission.Target : !Underway ? Plan.Count > 1 && Committed ? "HALTED" : "NO ROAD SET"
+    public string Status(TankSim s, bool moving = false) => Detour > 0 ? s.SilentRunning ? "STANDING SILENT" : Resting ? "HALTED, CREW RESTING" : $"OFF THE ROAD, TO THE SMALL MERCY: {Detour} WATCH{(Detour == 1 ? "" : "ES")}"
+        : !HasMission ? "HALTED" : OnTarget ? "AT " + Mission.Target : !Underway ? Plan.Count > 1 && Committed ? "HALTED" : "NO ROAD SET"
         : s.SilentRunning ? "STANDING SILENT" : Resting ? "HALTED, CREW RESTING" : Delay > 0 ? "HALTED, WORK UNDER WAY" : $"{(moving ? "WALKING" : "WAITING")}: {Leg?.Terrain.Name}, {WatchesLeft} WATCH{(WatchesLeft == 1 ? "" : "ES")} LEFT";
 
     public void Give(string id, int day)
@@ -153,7 +157,7 @@ public sealed class March
     public Dict Capture() => new()
     {
         ["seed"] = RunSeed, ["mission"] = MissionId, ["plan"] = new Godot.Collections.Array(Plan.Select(p => (Variant)p)), ["chosen"] = new Godot.Collections.Array(Chosen.OrderBy(c => c).Select(p => (Variant)p)),
-        ["underway"] = Underway, ["on_target"] = OnTarget, ["walked"] = Walked, ["since"] = Since, ["delay"] = Delay, ["calm"] = Calm, ["km"] = Km, ["met"] = Met,
+        ["underway"] = Underway, ["on_target"] = OnTarget, ["walked"] = Walked, ["since"] = Since, ["delay"] = Delay, ["detour"] = Detour, ["detour_then"] = DetourThen, ["calm"] = Calm, ["km"] = Km, ["met"] = Met,
         ["given"] = GivenDay, ["late"] = Late, ["committed"] = Committed, ["used"] = Sv.Strings(Used.OrderBy(u => u, StringComparer.Ordinal)), ["done"] = Sv.Strings(Done), ["next_day"] = NextDay, ["steel"] = SteelUntil, ["stations"] = Stations, ["rest_from"] = RestFrom, ["vista"] = Vista, ["ground"] = Ground,
         ["trail"] = new Godot.Collections.Array(Trail.Select(p => (Variant)p)), ["rested"] = new Godot.Collections.Array(Rested.OrderBy(c => c).Select(p => (Variant)p)),
     };
@@ -170,7 +174,7 @@ public sealed class March
         Trail.Clear(); Trail.AddRange(Ints(d, "trail"));
         Rested.Clear(); Rested.UnionWith(Ints(d, "rested"));
         Underway = Sv.B(d, "underway"); OnTarget = Sv.B(d, "on_target"); Late = Sv.B(d, "late"); Committed = Sv.B(d, "committed");
-        Walked = Sv.I(d, "walked"); Since = Sv.I(d, "since"); Delay = Sv.I(d, "delay"); Calm = Sv.I(d, "calm"); Km = Sv.I(d, "km"); Met = Sv.I(d, "met");
+        Walked = Sv.I(d, "walked"); Since = Sv.I(d, "since"); Delay = Sv.I(d, "delay"); Detour = Sv.I(d, "detour"); DetourThen = Sv.S(d, "detour_then"); Calm = Sv.I(d, "calm"); Km = Sv.I(d, "km"); Met = Sv.I(d, "met");
         GivenDay = Sv.I(d, "given"); NextDay = Sv.I(d, "next_day"); SteelUntil = Sv.I(d, "steel");
         Stations = Sv.B(d, "stations"); RestFrom = Sv.I(d, "rest_from", -1); Vista = Sv.S(d, "vista"); Ground = Sv.S(d, "ground");
     }

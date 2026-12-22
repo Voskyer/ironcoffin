@@ -139,6 +139,7 @@
       "Item: they gave us water and asked for salt. Item: that is not a fair price. Item: they knew. I don't have a column for that.",
       "I counted what they've got. It's nothing. It took me four minutes. They gave us some of it."
     ],
+    "mercy": ["I timed it from the hatch. Ninety. It was exactly ninety. I have never hated a round number before."],
     "ally_gone": [
       "I have crossed them out. I did it in pencil.",
       "They were off the books. That is the only safe place there is, and it was not safe."
@@ -512,6 +513,10 @@
     "old_crew": [
       "I was rude about the tins. So I gave the girl one of mine. Don't tell anybody. It was peaches.",
       "They lasted a hundred and forty-one days behind that door on what was in the room. I've asked them to teach me."
+    ],
+    "mercy": [
+      "I said I would shut the hatch. I had my hand on it the whole time. I want you to know that I wouldn't have.",
+      "I've done the food again with them in it. It's bad. I've hidden some from myself so that I'd be pleased when I found it."
     ]
   }
 }

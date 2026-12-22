@@ -26,6 +26,7 @@ public sealed partial class TankSim
         if (RadarOnline) Ping?.Invoke();
         if (!t.Active)
         {
+            if (_hushed == Watch) { _hushed = -1; return; }
             if (AtStations || StandingDown || March.Mission is { Peaceful: true }) return; // nothing hunts them yet
             if (Roll() >= ContactChance * March.RiskFactor) return;
             t.Active = true;

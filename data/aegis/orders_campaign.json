@@ -20,7 +20,7 @@
       },
       "defy": {
         "text": "There is nothing green in our sector, you type. There is a pause of eleven minutes. THAT IS WHAT WE SAID, it prints.",
-        "effects": { "compliance": -8, "alignment": -8, "others": {"trust": 4}, "schedule": [{"id": "ally_distress", "days": 3}] }
+        "effects": { "compliance": -8, "alignment": -8, "others": {"trust": 4}, "schedule": [{"id": "ally_gift", "days": 3}] }
       },
       "defer": { "text": "You ask which shade of green.", "effects": {} }
     },

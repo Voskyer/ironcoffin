@@ -153,12 +153,16 @@ public static class CampaignTests
                 r.Night(c => Pick(c));
                 if (!r.Over) r.Morning(o => o.Id == "41-MERCY" ? order : OrderReply.Defy);
             }
-            return string.Join(" ", new[] { "ally_met", "ally_free", "ally_convoy", "ally_turned", "ally_lost", "ally_killed" }.Where(s.Story.Has));
+            return string.Join(" ", new[] { "ally_met", "ally_free", "ally_convoy", "ally_turned", "ally_lost", "ally_killed", "mercy_down", "mercy_kept" }.Where(s.Story.Has));
         }
-        string free = Fate(61, OrderReply.Defy, "TURN ROUND", "TELL THEM TO GO"), with = Fate(62, OrderReply.Defy, "TURN ROUND", "ASK THEM TO WALK"), back = Fate(63, OrderReply.Defy, "PUT A SHELL", "TELL THEM TO OBEY"),
-            left = Fate(64, OrderReply.Defy, "STAY ON THE ROAD"), shot = Fate(65, OrderReply.Obey, "FIRE");
+        const string Shell = "SHELL THE GROUND";
+        string free = Fate(61, OrderReply.Defy, Shell, "TELL THEM TO GO"), with = Fate(62, OrderReply.Defy, Shell, "ASK THEM TO WALK"), back = Fate(63, OrderReply.Defy, Shell, "TELL THEM TO OBEY"),
+            left = Fate(64, OrderReply.Defy, "STAY ON THE ROAD"), shot = Fate(65, OrderReply.Obey, Shell, "FIRE");
         Check("the Small Mercy: met after the test, and saved, taken along, handed back, left or shot, as the Commander decides", free == "ally_met ally_free" && with == "ally_met ally_convoy" && back == "ally_met ally_turned" && left == "ally_met ally_lost" && shot == "ally_met ally_lost ally_killed",
             string.Join(" | ", free, with, back, left, shot));
+        string kept = Fate(66, OrderReply.Defy, "TURN ROUND"), west = Fate(67, OrderReply.Defy, "TURN ROUND", "OPEN THE HATCH", "GIVE THEM WHAT"), shut = Fate(68, OrderReply.Defy, "TURN ROUND", "NOBODY LEAVES");
+        Check("the Small Mercy: or the Commander goes to her, and what is left of her crew is kept aboard, sent west, or never fetched",
+            kept == "ally_met mercy_down mercy_kept" && west == "ally_met ally_free mercy_down" && shut == "ally_met ally_lost mercy_down", string.Join(" | ", kept, west, shut));
     }
 
     static void Pages()
@@ -274,6 +278,7 @@ public static class CampaignTests
             var t = MissionTests.Board(main);
             var s = t.Sim;
             t.Cycle.WatchDelay = 0f;
+            t.SkipMercy = run => { var r = new IronCoffin.Mercy.MercyResult { With = run.Result.With }; r.Saved.UnionWith(new[] { "hask", "renn", "goat" }); return r; }; // a middling ninety seconds, not played here
             s.Shells += 2f; s.Ammo += 6f; s.Rations += 6f; s.Water += 8f; s.Coolant += 10f; s.SpareParts += 1f; // two armfuls from the ship
             t.Opening.Skip();
             for (int i = 0; i < 90000 && s.March.Tour < 1 && s.Day < 26 && t.Cycle.Phase != DayPhase.GameOver; i++)

@@ -49,6 +49,10 @@ public static class Synth
         One("hide_scrape", Amb, 1.9f, t => (Noise() * 0.5f + Saw(t, 520 + 90 * Mathf.Sin(t * 5f)) * 0.14f) * Swell(t, 1.9f) * (0.55f + 0.45f * Mathf.Sin(t * 21f + 3f * Mathf.Sin(t * 4f))), 1500f);
         One("hide_chain", Amb, 2.4f, t => (Saw(t, 196 + 40 * t) * 0.16f + Sin(t, 392 + 80 * t) * 0.2f) * Swell(t, 2.4f) + Sin(t, 1240) * 0.16f * Decay(t % 0.6f, 18f) * Decay(t, 1f), 1800f);
 
+        // ---- inside the Small Mercy: a cutting torch, and one foot of whatever is outside, a long way down and a long time dying ----
+        Loop("mercy_torch", Fx, 1.5f, t => Noise() * (0.26f + 0.08f * Mathf.Sin(t * 37f)) + Saw(t, 1900 + 160 * Mathf.Sin(t * 9f)) * 0.03f, 5200f, noisy: true);
+        One("mercy_step", Amb, 3.6f, t => (Sin(t, 27f - 4f * t) * 0.9f + Sin(t, 41f) * 0.3f * Decay(t, 2f) + Noise() * 0.5f * Decay(t, 6f)) * Decay(t, 1.1f) * Mathf.Min(1f, t * 40f), 140f);
+
         // ---- walking: the same foot heard from three decks, and what it sets going (Footfall.cs) ----
         foreach (var v in Footfall.Decks) s[v.Name] = new Sound(Wav(Footfall.Step(v), false), Amb);
         s[Footfall.Sub.Name] = new Sound(Wav(Footfall.Step(Footfall.Sub), false), Amb);

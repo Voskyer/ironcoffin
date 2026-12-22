@@ -74,7 +74,8 @@
         { "say": "ally_shame", "requires": ["ally_killed"], "effects": {"speaker": {"stress": 1}} },
         { "say": "ally_shame", "requires": ["ally_turned"], "effects": {"speaker": {"stress": 1}} },
         { "say": "ally_bad", "requires": ["ally_lost"], "effects": {"speaker": {"trust": 1, "stress": 1}} },
-        { "say": "ally_good", "requires": ["ally_talking"], "effects": {"speaker": {"stress": -2, "trust": 1}} },
+        { "say": "mercy", "requires": ["mercy_aboard"], "effects": {"speaker": {"stress": -2, "trust": 2}} },
+        { "say": "ally_good", "requires": ["ally_talking", "!mercy_down"], "effects": {"speaker": {"stress": -2, "trust": 1}} },
         { "say": "ally_new", "effects": {"speaker": {"trust": 1}} }
       ]
     },

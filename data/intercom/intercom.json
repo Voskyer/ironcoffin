@@ -352,7 +352,7 @@
       "deck": 1,
       "kind": "checkin",
       "who": "okafor",
-      "requires": ["ally_talking", "!ally_lost", "!ally_turned", "!ally_free"],
+      "requires": ["ally_talking", "!ally_lost", "!ally_turned", "!ally_free", "!mercy_down"],
       "weight": 4,
       "text": "Two short, one long, at ten past the hour. I have written it down as static.",
       "reply": "Very good static, that."
@@ -464,7 +464,7 @@
       "id": "bt_goat",
       "deck": 2,
       "kind": "banter",
-      "requires": ["ally_met", "!at_stations"],
+      "requires": ["ally_met", "!at_stations", "!mercy_down"],
       "weight": 2,
       "text": "There is a hoofprint on the clean tray. We are three days from the nearest goat. I am not cross. I would just like somebody to explain."
     },
@@ -473,7 +473,7 @@
       "deck": 3,
       "kind": "banter",
       "who": "novak",
-      "requires": ["ally_met", "!ally_lost", "!ally_turned", "!at_stations"],
+      "requires": ["ally_met", "!ally_lost", "!ally_turned", "!at_stations", "!mercy_down"],
       "weight": 2,
       "text": "Two short, one long. Two short, one long. Sorry. Practising. Is it coming through on the pipes?",
       "reply": "On every pipe. Carry on."
@@ -585,6 +585,11 @@
     {"id": "bt_old_names", "deck": 3, "kind": "banter", "requires": ["stow_here", "!stow_hidden"], "weight": 5, "text": "Tell people not to call Pell by his name on the pipe. He goes white. Go and fetch him. He says that's how you know it's a person."},
     {"id": "bt_doors_why", "deck": 0, "kind": "banter", "requires": ["missions>=1", "!at_stations"], "weight": 3, "text": "I keep thinking about those shut doors. If you had a hull with eight bad rooms in it, would you mend the rooms? Or would you find a crew who don't ask?", "reply": "They picked the wrong crew."},
     {"id": "bt_stow_boots", "deck": 2, "kind": "banter", "requires": ["stow_here", "!stow_hidden"], "weight": 4, "text": "Strand has mended my boots. I didn't ask. I put them down, I turned round, and they were better."},
-    {"id": "bt_hound", "deck": 1, "kind": "banter", "requires": ["hound_kept"], "weight": 4, "text": "The dog is asleep on my foot. I can't get to the breech. I'm reporting it as a mechanical fault.", "reply": "Logged. Don't move."}
+    {"id": "bt_hound", "deck": 1, "kind": "banter", "requires": ["hound_kept"], "weight": 4, "text": "The dog is asleep on my foot. I can't get to the breech. I'm reporting it as a mechanical fault.", "reply": "Logged. Don't move."},
+    {"id": "bt_mercy_goat", "deck": 2, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_goat"], "weight": 5, "text": "The Quartermaster has eaten page nine of the mission orders. I have looked at page nine. We are not worse off.", "reply": "Put it on the crew list. It works harder than Brandt."},
+    {"id": "bt_mercy_hask", "deck": 1, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_hask"], "weight": 5, "text": "Hask has carried a shell up from the magazine under one arm. He asked where we'd like it. I didn't know we had a choice.", "reply": "Tell him: at somebody else."},
+    {"id": "bt_mercy_renn", "deck": 1, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_renn"], "weight": 5, "text": "Renn has got a clock out and is timing the terminal. She won't say what for. It's nine minutes, she says. It was eleven.", "reply": "Let her count."},
+    {"id": "bt_mercy_wick", "deck": 3, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_wick"], "weight": 5, "text": "Wick is down here talking to the core. He's got one good arm and he's using it to pat things. It's running eight degrees cooler. I'm not jealous."},
+    {"id": "bt_mercy_dark", "deck": 0, "kind": "banter", "requires": ["mercy_down"], "weight": 4, "text": "I keep going over it. It was in front of us. Close as a wall. We had every lamp on. What did you see?", "reply": "Nothing. It was a very big nothing."}
   ]
 }

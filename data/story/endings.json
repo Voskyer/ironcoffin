@@ -117,6 +117,15 @@
       "claim": "ALL HULLS ARE IN GOOD ORDER.",
       "note": "It took one order, one road not taken. It did not even take a shell, or it took only one.",
       "epilogue": "They were good at it by then. They did what was printed and lost nobody who was on the list. In the drawer of the war table there was a notebook that wasn't theirs, with the times written down."
+    },
+    {
+      "id": "one_table",
+      "title": "One table",
+      "requires": ["mercy_kept", "missions>=3", "compliance<60"],
+      "text": "CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT. DO NOT COUNT THEM AGAIN.",
+      "claim": "THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
+      "note": "We counted them again. Then we laid the table for all of them.",
+      "epilogue": "They never did find out what had stood over the Small Mercy that night. But they had gone in through her hatch with ninety seconds on the clock, and they had come out with more people than they went in with, and after that nobody aboard believed that it could not be done."
     }
   ]
 }

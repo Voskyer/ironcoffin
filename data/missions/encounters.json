@@ -125,7 +125,7 @@
           "effects": { "compliance": 2, "others": {"trust": -2} }
         }
       ],
-      "requires": ["ally_met", "!ally_lost", "!ally_turned", "!ally_hunted"]
+      "requires": ["ally_met", "!ally_lost", "!ally_turned", "!ally_hunted", "!mercy_down"]
     },
     {
       "id": "toll_guild",

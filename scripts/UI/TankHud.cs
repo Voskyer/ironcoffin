@@ -180,7 +180,7 @@ public partial class TankHud : CanvasLayer
             DayPhase.Opening => "BATTLE STATIONS",
             _ => "LOST",
         };
-        _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? HullMotion.HeldSilent(s) ? "SILENT RUNNING, HULL HELD STILL" : "SILENT RUNNING" : s.March.HasMission ? s.March.Status(s, HullMotion.Force(Tank.Motion) > 0f) : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
+        _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? HullMotion.HeldSilent(s) ? "SILENT RUNNING, HULL HELD STILL" : "SILENT RUNNING" : s.March.HasMission || s.March.Detour > 0 ? s.March.Status(s, HullMotion.Force(Tank.Motion) > 0f) : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
         _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.GaugeHeat:0}  STABILITY {s.ReactorStability:0}%   " +
                        $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
         _stores.Text = $"RATIONS {s.Rations:0.#}  WATER {s.Water:0.#}  PUCKS {s.Pucks:0}  COOLANT {s.Coolant:0}  SHELLS {s.Shells:0}  " +

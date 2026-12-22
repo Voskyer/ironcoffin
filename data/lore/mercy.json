@@ -1,0 +1,105 @@
+{
+  "_readme": "The 90 seconds inside the Small Mercy (scripts/Mercy) and the people who come out. people: call = shouted through the smoke; need = what [E] does; done = when they are free; out = when they are through the hatch; lost = what is said if they are not; talk = one a day when they are clicked on Deck 2; work = what they do for us every night.",
+  "start": "SHE'S DOWN. HER CORE GOES IN NINETY SECONDS. THEY ARE BEHIND THE LIFT DOOR.",
+  "door": {
+    "cut": "\"CUTTING! STAND BACK FROM THE DOOR!\"",
+    "open": "THE LIFT DOOR IS THROUGH. GO!",
+    "held": "\"I'll hold it up. Don't be long.\""
+  },
+  "lurch": [
+    "THE HULL SETTLES. SOMETHING COMES DOWN BEHIND YOU.",
+    "THE CORE IS SCREAMING. HALF THE LAMPS ARE OUT."
+  ],
+  "last": "TWENTY SECONDS. GET OUT OF THERE.",
+  "dragged": "They carried you out by the collar. You have a cut over one eye, and you do not remember the last ten metres.",
+  "log": {
+    "name": "THE LOG BOOK",
+    "say": "THE LOG BOOK. SIX YEARS OF IT.",
+    "title": "SIX YEARS IN PENCIL",
+    "text": "The log book of the Small Mercy. Every place that was not on the map, every reply from ORTHO with the time beside it, and a drawing of a goat on nearly every page. The last eleven days say only: STILL BEHIND US.",
+    "claim": "STRIDER-VII WAS NEVER ISSUED.",
+    "note": "Somebody wrote all of this down so that somebody else would know. Now we do."
+  },
+  "people": [
+    {
+      "id": "hask",
+      "name": "TOBIN HASK",
+      "trade": "gunner",
+      "call": "\"Under here! Mind the gun, it's on my leg!\"",
+      "need": "LIFT THE GUN OFF HASK",
+      "done": "\"Right. Where's this door?\" Hask is up, and on his way to help with it.",
+      "out": "HASK IS OUT.",
+      "lost": "Tobin Hask was holding the door.",
+      "work": "Hask packed shot until midnight. Ammo +1.",
+      "talk": [
+        "'Your guns are very big,' says Hask. 'I don't mean anything by it. I just keep going to look at them.'",
+        "He has made the table legs even. It took him an hour. It had been wobbling for as long as anyone can remember.",
+        "'When it stood on us I was under the gun,' he says. 'So the gun saved me. I've been thinking about that. I never liked that gun.'"
+      ]
+    },
+    {
+      "id": "wick",
+      "name": "DOV WICK",
+      "trade": "engineer",
+      "call": "\"Don't touch me! If I let go of this valve we've got a lot less than you think!\"",
+      "need": "TELL WICK TO LET GO (THE CLOCK LOSES 12 SECONDS)",
+      "done": "\"One, two, RUN!\" The valve spins. The needle jumps.",
+      "out": "WICK IS OUT.",
+      "lost": "Dov Wick never let go of the valve.",
+      "work": "Wick sat up with the core and talked to it. Heat -6.",
+      "talk": [
+        "'It doesn't hurt,' says Wick, about the arm. Nobody asked.",
+        "'She was a good engine,' he says. 'Yours is a good engine too. I'm not comparing. I'm not ready to compare.'",
+        "He has drawn a face on your reactor in chalk. It is smiling. He says that it helps, and the gauge agrees with him."
+      ]
+    },
+    {
+      "id": "renn",
+      "name": "RENN",
+      "trade": "signals",
+      "call": "\"I'm in the radio nook! The rack's come down! I can see your lamp!\"",
+      "need": "PULL THE RACK AWAY FROM RENN",
+      "done": "\"You came,\" says Renn. \"You actually came.\"",
+      "out": "RENN IS OUT.",
+      "lost": "Renn was still tapping.",
+      "work": "Renn listened all night and marked the map. The road ahead is quieter.",
+      "talk": [
+        "'Nine minutes,' says Renn, looking at a watch. 'It used to be eleven. So it's nearer. Isn't it? That's just sums.'",
+        "'I could hear it,' she says. 'On the set. It isn't a noise. It's where the noise isn't.'",
+        "She has taught the whole of Deck 2 to knock. Two short, one long. It is now impossible to tell who is at the door."
+      ]
+    },
+    {
+      "id": "marrow",
+      "name": "CAPT. ILSE MARROW",
+      "trade": "captain",
+      "call": "(The captain is lying across the levers. She is breathing.)",
+      "need": "PICK MARROW UP. SHE IS HEAVY",
+      "done": "She weighs more than she looks. She says somebody's name, and it is not yours.",
+      "out": "MARROW IS OUT.",
+      "lost": "Ilse Marrow never let go of the levers.",
+      "work": "Marrow walked round all three decks and said good night to everybody. Stress -3.",
+      "talk": [
+        "'I'd have stayed with her,' says Marrow. 'You're supposed to. I'm not sure if I'm angry with you. Ask me next week.'",
+        "'It let you come,' she says. 'It could have finished us days ago. Think about that when you've slept. Not before.'",
+        "She has begun to call you 'Captain'. You are not a captain. You do not correct her, and she knows that you won't."
+      ]
+    },
+    {
+      "id": "goat",
+      "name": "THE QUARTERMASTER",
+      "trade": "goat",
+      "call": "(Somewhere behind the kitbags, a bell.)",
+      "need": "OPEN THE PEN",
+      "done": "The Quartermaster looks at you, looks at the fire, and leaves without you.",
+      "out": "THE GOAT IS OUT. IT DID NOT WAIT.",
+      "lost": "Nobody saw what became of the goat.",
+      "work": "The goat has eaten one regulation. Stress -1.",
+      "talk": [
+        "The Quartermaster looks at your sleeve in the way that other people look at a menu.",
+        "It has found the one warm plate on Deck 2 and is standing on it. It is prepared to share.",
+        "It rings its bell once. You find that you have saluted."
+      ]
+    }
+  ]
+}

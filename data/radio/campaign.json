@@ -8,7 +8,7 @@
       "kind": "voice",
       "strength": 0.75,
       "width": 0.5,
-      "requires": ["ally_met", "!ally_lost", "!ally_free", "!ally_turned"],
+      "requires": ["ally_met", "!ally_lost", "!ally_free", "!ally_turned", "!mercy_down"],
       "title": "Renn, talking to herself",
       "text": "...log of the Small Mercy, day two thousand and something. Tobin's mended the table. Dov says the engine's fine, which is what he says. The captain's asleep with the chart on her face. Quartermaster ate the other chart. If the big one's listening: hello, big one.",
       "clue": "The Small Mercy keeps an evening log on 117.6 and seems to think you may be listening.",

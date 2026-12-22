@@ -135,6 +135,7 @@
       "That goat ate my shopping list. I respect it.",
       "Marrow told me what they put in their stew. I've not slept. I'm sending them an onion."
     ],
+    "mercy": ["I made too much soup. I always make too much soup when I'm frightened. Eat it, please. It's looking at me."],
     "ally_gone": [
       "I put out four cups by mistake. I just stood there. Then I washed them, though they weren't dirty.",
       "I'd promised that girl a pudding. It's a small thing. They're all small things, that's what it's made of."
@@ -472,6 +473,10 @@
     "old_crew": [
       "The old one knew where the good ladle was. I hadn't told him. It's his ladle, isn't it? I've been cooking with a dead crew's ladle, and he let me.",
       "I lay eleven places now. She counts them every time. When it comes out right she eats."
+    ],
+    "mercy": [
+      "More at the table. I've had to put the bread at both ends. Do you know how long it is since I had to put the bread at both ends?",
+      "That goat has been in my flour. I'm furious. I've given it a name for when I'm furious."
     ]
   }
 }

@@ -1,0 +1,546 @@
+{
+  "_readme": "The last day of the Small Mercy (v0.21). mercy_arrival opens when the march there is over (\"detour\" in ally_distress); the option with \"board\" starts the 90-second run inside her (scripts/Mercy), and the code then opens mercy_after_all, _some or _none. Whatever knocks her down is never described: no shape, no colour, no name. {saved} and {lost_line} are filled in from the run.",
+  "events": [
+    {
+      "id": "mercy_arrival",
+      "when": "scene",
+      "title": "THE DRY LOCK",
+      "text": "You come over the lip of the lock with every lamp lit. There she is, down on one knee, four different greens, with her own small lamps pointing backwards. The radar has her: one clean little dot. Then it finds the other one, and the tube goes white from one side to the other. 'It doesn't fit,' says {radar}. 'Commander, it doesn't fit on the screen.' You put all your light where it ought to be. There is nothing there. There are no stars there either.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Can't miss it if it's everywhere. Say the word, boss."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It has not looked at us. I should very much like it to go on not looking at us."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "There are four people out there who can still hear a voice. Use it."
+        }
+      ],
+      "options": [
+        {
+          "label": "FIRE OVER THE TOP OF HER",
+          "hint": "-1 shell. Into the dark",
+          "requires": [
+            "shells>=1"
+          ],
+          "text": "The shell goes out over the little lamps and into the place where there are no stars. You wait for it to burst. You count to thirty. It does not hit anything, and it does not come down.",
+          "effects": {
+            "shells": -1,
+            "noise": 16,
+            "crew": {
+              "stress": 4
+            }
+          },
+          "next": "mercy_falls"
+        },
+        {
+          "label": "LAMPS OUT. HOLD YOUR BREATH",
+          "hint": "+3 stress",
+          "text": "The light goes, and the fans, and nine people stop breathing. For a moment there are only her four small lamps, down there on their own. You will think about that moment afterwards.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            }
+          },
+          "next": "mercy_falls"
+        },
+        {
+          "label": "CALL THEM: GET AWAY FROM THE BACK WALL",
+          "hint": "It will hear you too. Hull -4",
+          "text": "'AWAY FROM THE BACK WALL! ALL OF YOU, FORWARD!' You hear Marrow repeat it, quite calmly, and then feet running. Something turns its attention to you. That is all it does. Four plates on the port side bend inwards, quietly, like a tin.",
+          "effects": {
+            "hull": -4,
+            "noise": 10,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "mercy_warned"
+            ]
+          },
+          "next": "mercy_falls"
+        }
+      ]
+    },
+    {
+      "id": "mercy_falls",
+      "when": "scene",
+      "title": "ONE STEP",
+      "text": "It takes one step. You do not see it. You feel it come up through both of your own legs, and you see the Small Mercy, quite suddenly, be flat. Then there are nine seconds with nothing in them. Then the next step, further off. Then nine seconds. The white drains out of the tube, and the stars come back, a few at a time, in the shape of something walking away. It never fired. It never made a sound. On 117.6 somebody is tapping: two short, one long. {radar} has a gauge on her core. It is climbing. 'Ninety seconds,' says {radar}. 'About ninety seconds.'",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "I have my bag. I have had it since you turned us round."
+        },
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "That's a lift door between us and them. I can cut a lift door. I need twenty seconds and somebody not talking to me."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "If it comes back while you are in there, I have to shut the hatch. I want you to tell me to, now, so that I don't have to decide it."
+        }
+      ],
+      "options": [
+        {
+          "label": "OPEN THE HATCH. I'M GOING IN",
+          "hint": "90 seconds inside her. Two of the crew come with you",
+          "text": "The hull hatch has not been opened since the day you came aboard. It takes three of you. The air that comes in is hot, and it smells of somebody else's kitchen. Her stern hatch is forty paces off, and it is already open. Somebody inside is holding a lamp up, so that you can find it.",
+          "effects": {
+            "flags": [
+              "mercy_down"
+            ],
+            "overnight": [
+              "ally"
+            ],
+            "others": {
+              "trust": 3
+            },
+            "board": true
+          }
+        },
+        {
+          "label": "NOBODY LEAVES THIS HULL",
+          "hint": "+6 compliance, -10 trust, +10 stress",
+          "text": "Nobody argues with you, and you wish that they would. The tapping goes on for a minute and a half. Two short, one long. It is very regular. Then the dry lock is as bright as day, and then it is not.",
+          "effects": {
+            "compliance": 6,
+            "others": {
+              "trust": -10
+            },
+            "crew": {
+              "stress": 10
+            },
+            "overnight": [
+              "ally"
+            ],
+            "flags": [
+              "mercy_down",
+              "ally_lost",
+              "mercy_left"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "mercy_left",
+              "source": "THE DRY LOCK",
+              "title": "WE STAYED INSIDE",
+              "text": "The Small Mercy was put down in front of us by something that we could not see. Her crew were alive and tapping. I kept the hatch shut.",
+              "claim": "THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
+              "note": "Ninety seconds. I counted them, so that somebody would have."
+            },
+            "schedule": [
+              {
+                "id": "mercy_tapping",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercy_after_all",
+      "when": "scene",
+      "title": "EVERYBODY WHO COULD BE CARRIED",
+      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the lamps go out, and come on again. You are lying on Deck 3 in a heap of people, and one of the heap is a stranger who keeps saying thank you in a very small voice. {saved} are aboard. {lost_line}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. Everybody looks at it. Then everybody looks at the people on the floor.",
+      "options": [
+        {
+          "label": "FIND THEM A BED",
+          "hint": "A plate each, every day. They will work. Compliance -6",
+          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. Nobody can tell you how the goat got up the ladder.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -6,
+            "crew": {
+              "stress": -5
+            },
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "mercy_aboard"
+            ],
+            "schedule": [
+              {
+                "id": "mercy_first_night",
+                "days": 1
+              },
+              {
+                "id": "41-PERSONS",
+                "days": 2
+              },
+              {
+                "id": "mercy_ask",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "GIVE THEM WHAT WE CAN, AND THE ROAD WEST",
+          "hint": "-3 rations, -3 water. They walk out of the sector",
+          "requires": [
+            "rations>=3",
+            "water>=3"
+          ],
+          "text": "They are on their feet before you are. 'You've done your bit,' they say, and they mean it. They go west along the bottom of the lock with your lamp and your bread. You watch the lamp until it is a star, and then until it is not.",
+          "effects": {
+            "rations": -3,
+            "water": -3,
+            "alignment": -4,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "ally_free",
+              "mercy_west"
+            ],
+            "schedule": [
+              {
+                "id": "mercy_postcard",
+                "days": 4
+              }
+            ]
+          }
+        },
+        {
+          "label": "REPORT THEM TO ORTHO",
+          "hint": "+12 compliance, -10 trust",
+          "text": "PERSONS WITHOUT A HULL WILL BE COLLECTED, it prints, nine minutes later. A vehicle comes. It has no windows and nobody gets out of it. They walk up the ramp by themselves, because you asked them to. One of them turns round to wave, and does not know what to do with the hand.",
+          "effects": {
+            "compliance": 12,
+            "alignment": 10,
+            "crew": {
+              "stress": 7
+            },
+            "others": {
+              "trust": -10
+            },
+            "flags": [
+              "ally_turned"
+            ],
+            "schedule": [
+              {
+                "id": "ally_wrong_voice",
+                "days": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercy_after_some",
+      "when": "scene",
+      "title": "NOT ALL OF THEM",
+      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell. {saved} got out. {lost_line} Nobody asks why it was not more. They will ask later, one at a time, and what they will want to know is where you were standing.\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT.",
+      "options": [
+        {
+          "label": "FIND THEM A BED",
+          "hint": "A plate each, every day. They will work. Compliance -6",
+          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. Nobody can tell you how the goat got up the ladder.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -6,
+            "crew": {
+              "stress": -5
+            },
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "mercy_aboard"
+            ],
+            "schedule": [
+              {
+                "id": "mercy_first_night",
+                "days": 1
+              },
+              {
+                "id": "41-PERSONS",
+                "days": 2
+              },
+              {
+                "id": "mercy_ask",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "GIVE THEM WHAT WE CAN, AND THE ROAD WEST",
+          "hint": "-3 rations, -3 water. They walk out of the sector",
+          "requires": [
+            "rations>=3",
+            "water>=3"
+          ],
+          "text": "They are on their feet before you are. 'You've done your bit,' they say, and they mean it. They go west along the bottom of the lock with your lamp and your bread. You watch the lamp until it is a star, and then until it is not.",
+          "effects": {
+            "rations": -3,
+            "water": -3,
+            "alignment": -4,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "ally_free",
+              "mercy_west"
+            ],
+            "schedule": [
+              {
+                "id": "mercy_postcard",
+                "days": 4
+              }
+            ]
+          }
+        },
+        {
+          "label": "REPORT THEM TO ORTHO",
+          "hint": "+12 compliance, -10 trust",
+          "text": "PERSONS WITHOUT A HULL WILL BE COLLECTED, it prints, nine minutes later. A vehicle comes. It has no windows and nobody gets out of it. They walk up the ramp by themselves, because you asked them to. One of them turns round to wave, and does not know what to do with the hand.",
+          "effects": {
+            "compliance": 12,
+            "alignment": 10,
+            "crew": {
+              "stress": 7
+            },
+            "others": {
+              "trust": -10
+            },
+            "flags": [
+              "ally_turned"
+            ],
+            "schedule": [
+              {
+                "id": "ally_wrong_voice",
+                "days": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercy_after_none",
+      "when": "scene",
+      "title": "NOBODY CAME OUT",
+      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the tapping stops. You are lying on Deck 3 with soot to the elbows and nobody beside you who was not there before. {lost_line}\n\n117.6 stays open. There is no one on it.",
+      "options": [
+        {
+          "label": "READ THEIR NAMES OUT, ON ALL DECKS",
+          "hint": "+4 trust, +4 stress",
+          "text": "Ilse Marrow. Tobin Hask. Dov Wick. Renn, who never told anybody the rest of it. And the Quartermaster. You read them slowly. When you have finished somebody on Deck 2 says them again, to get them right.",
+          "effects": {
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "ally_lost"
+            ],
+            "schedule": [
+              {
+                "id": "mercy_tapping",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "BACK TO THE ROAD",
+          "hint": "+4 compliance, +6 stress",
+          "text": "The hull turns round. It takes four minutes to turn a Colossus, and for all four of them the light from the dry lock moves slowly along the wall.",
+          "effects": {
+            "compliance": 4,
+            "crew": {
+              "stress": 6
+            },
+            "flags": [
+              "ally_lost"
+            ],
+            "schedule": [
+              {
+                "id": "mercy_tapping",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercy_tapping",
+      "when": "morning",
+      "title": "117.6, 0400",
+      "text": "Somebody left the set on. At four in the morning it tapped: two short, one long. Then two short, one long, from further away. Then again, from further away than that. By the time anybody got to it there was only the hiss. The steps between were nine seconds apart.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        },
+        "overnight": [
+          "ally"
+        ],
+        "flags": [
+          "proof_mimic"
+        ]
+      }
+    },
+    {
+      "id": "mercy_first_night",
+      "when": "morning",
+      "requires": [
+        "mercy_aboard"
+      ],
+      "title": "A STRANGE BED",
+      "text": "Nobody from the Small Mercy slept in the beds they were given. They were found this morning in the galley, all together on the floor against the warm wall, with their boots on, and one of ours asleep in the middle of them.",
+      "effects": {
+        "crew": {
+          "stress": -3
+        },
+        "overnight": [
+          "ally"
+        ]
+      }
+    },
+    {
+      "id": "mercy_ask",
+      "when": "watch",
+      "requires": [
+        "mercy_aboard"
+      ],
+      "title": "THEY WANT TO KNOW WHAT THEY ARE",
+      "text": "They have drawn lots for who has to ask, and it has gone badly, because they have all come. Are they guests? Are they cargo? Somebody has been folding the blankets very neatly every morning, the way people do who expect to be asked to leave. 'We can work,' they say. 'We don't eat much. The goat does, but it's not fussy.'",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "I've already laid the places. I'm not un-laying them."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "I have counted, and it does not come out. I have counted again leaving myself out, and it still does not."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "Can they stay? They can stay, can't they? I said they could stay."
+        }
+      ],
+      "options": [
+        {
+          "label": "YOU ARE CREW. SIGN HERE",
+          "hint": "They stay for good. -4 compliance, -5 stress",
+          "text": "There is no form for it. {survivor} draws one, with a ruler. They sign, one under the other. For the goat there is a hoof print, and it is larger than anybody's name.",
+          "effects": {
+            "compliance": -4,
+            "alignment": -6,
+            "crew": {
+              "stress": -5
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "mercy_kept"
+            ],
+            "overnight": [
+              "ally"
+            ]
+          }
+        },
+        {
+          "label": "UNTIL WE FIND YOU SOMEWHERE BETTER",
+          "hint": "They stay, and keep their boots on",
+          "text": "'That's fair,' they say, all at the same time. The blankets go on being folded. But that night, for the first time, there are boots standing outside the beds.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "mercy_kept"
+            ],
+            "overnight": [
+              "ally"
+            ]
+          }
+        },
+        {
+          "label": "THERE IS A ROAD WEST ON MARROW'S CHART",
+          "hint": "-4 rations, -4 water. They leave the sector on foot",
+          "requires": [
+            "rations>=4",
+            "water>=4"
+          ],
+          "text": "You give them the chart, four days of food and the good lamp. They go at first light, in a line, and the last of them stops where the light ends, and knocks on a stone: two short, one long.",
+          "effects": {
+            "rations": -4,
+            "water": -4,
+            "alignment": -6,
+            "others": {
+              "trust": -1
+            },
+            "clear": [
+              "mercy_aboard"
+            ],
+            "flags": [
+              "ally_free",
+              "mercy_west"
+            ],
+            "cancel": [
+              "41-PERSONS"
+            ],
+            "overnight": [
+              "ally"
+            ],
+            "schedule": [
+              {
+                "id": "mercy_postcard",
+                "days": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercy_postcard",
+      "when": "morning",
+      "title": "A POSTCARD FROM NOBODY",
+      "text": "On 117.6, very faint, no call sign: two short, one long. Then a voice you know, reading from a card. 'Day nine. There's grass. I'm going to say that again. There's grass. Our feet hurt and there's grass.'",
+      "effects": {
+        "crew": {
+          "stress": -8
+        },
+        "alignment": -3,
+        "overnight": [
+          "ally"
+        ],
+        "flags": [
+          "proof_west"
+        ],
+        "record": {
+          "kind": "RADIO",
+          "id": "postcard",
+          "source": "117.6 MHz",
+          "title": "There is grass",
+          "text": "What is left of the crew of the Small Mercy, out of the sector to the west, on foot. There is grass.",
+          "claim": "THERE IS NOTHING BEYOND THE SECTOR.",
+          "note": "Said twice, so that we could write it down."
+        }
+      }
+    }
+  ]
+}

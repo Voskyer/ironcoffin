@@ -137,6 +137,7 @@
       "Marrow doesn't lie. It's extraordinary. I keep listening for it. She just says things.",
       "Renn times the replies. Eleven years I sat at the other end of that, and a girl with one headphone found the hole in it."
     ],
+    "mercy": ["It let us come right up to it. It let us take what we could carry. I have run enough interviews to know when I am being watched to see what I do."],
     "ally_gone": [
       "I know how that report will be worded. 'Contact ceased.' I invented that wording.",
       "Everybody at this table is composing a sentence and not saying it. I'll give you mine: I'd have lied for them."
@@ -471,6 +472,10 @@
     "old_crew": [
       "I questioned them, separately. Politely. The stories match everywhere except on how long it was before they stopped answering the pipe. He says a day. She says it was him who answered.",
       "They did the right thing. Seven people went to a voice they knew. Two sat still and hated themselves. I'd have wanted those two on my watch."
+    ],
+    "mercy": [
+      "It could have killed them any day for a week. It waited until they called somebody. Next time, ask yourself who is meant to hear.",
+      "I've questioned four hundred people. Those are the first I ever wanted to believe. It turns out I'm out of practice."
     ]
   }
 }

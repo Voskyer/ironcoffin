@@ -6,7 +6,7 @@ using IronCoffin.Phase2;
 namespace IronCoffin.UI;
 
 /// <summary>What the hologram on the sector map is doing.</summary>
-public enum HoloState { Standing, Walking, StandingBy, Halted, Silent, OnTarget }
+public enum HoloState { Standing, Walking, StandingBy, Halted, Silent, OnTarget, Away }
 
 /// <summary>Where the hologram walker is on the map. It has no clock of its own: it stands where the hull stands, and while a watch is
 /// running it covers that watch's stretch of road in step with the footfalls. Whenever the hull is not on the move (planning, a halt,
@@ -32,11 +32,12 @@ public sealed class HoloTrack
     {
         if (m?.Map == null) return;
         bool moving = HullMotion.Force(hull) > 0f;
-        Shown = Covered(m) + (hull == HullState.Marching ? Mathf.Clamp(into, 0f, 1f) : 0f);
+        Shown = Covered(m) + (hull == HullState.Marching && m.Detour == 0 ? Mathf.Clamp(into, 0f, 1f) : 0f);
         Place = Places(m).Where(p => Mathf.IsEqualApprox(p.at, Shown)).Select(p => p.node).DefaultIfEmpty(-1).First();
-        Gait = walk?.Force ?? 0f; // it settles onto both feet as the sway of the hull dies away
+        Gait = m.Detour > 0 ? 0f : walk?.Force ?? 0f; // off the road there is no road to show her on; else it settles onto both feet as the sway of the hull dies away
         Step = Gait > 0f ? walk.Stride : 0f;
-        State = moving ? HoloState.Walking
+        State = m.Detour > 0 && hull != HullState.Silent ? HoloState.Away
+            : moving ? HoloState.Walking
             : hull == HullState.Silent ? HoloState.Silent
             : hull == HullState.OnTarget ? HoloState.OnTarget
             : hull == HullState.Halted || Place >= 0 && m.Rested.Contains(Place) ? HoloState.Halted
@@ -68,6 +69,6 @@ public sealed class HoloTrack
     public string Label => State switch
     {
         HoloState.Walking => "WALKING", HoloState.StandingBy => "STANDING BY", HoloState.Halted => "HALTED",
-        HoloState.Silent => "HELD: SILENT RUNNING", HoloState.OnTarget => "ON TARGET", _ => "STANDING",
+        HoloState.Silent => "HELD: SILENT RUNNING", HoloState.OnTarget => "ON TARGET", HoloState.Away => "OFF THE ROAD", _ => "STANDING",
     };
 }
