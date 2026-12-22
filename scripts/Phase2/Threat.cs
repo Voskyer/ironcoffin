@@ -52,7 +52,7 @@ public sealed partial class TankSim
         foreach (var h in Living) h.Stress = Mathf.Min(100f, h.Stress + 5f);
         Overnight.Add("impact");
         Thud?.Invoke();
-        Say($"HULL IMPACT during the {WatchNames[Watch]}. Hull {Hull:0}%.{(damage < 12f ? " The gunner kept the worst of it off." : "")}");
+        Say($"HULL IMPACT during the {WatchNames[Watch]}. Hull {Hull:0}%.{(damage < GunTable.Hull("impact_damage") ? " The gunner kept the worst of it off." : "")}");
         Events.Enqueue(HullImpactEvent());
     }
 }

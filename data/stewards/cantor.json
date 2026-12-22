@@ -8,6 +8,16 @@
   "voice": "It told us at once that it is not on our side. It is not on any side. Mind how you word things.",
   "refusal": "I AM A MACHINE. I EXECUTE DIRECTIVES. THIS IS NOT ONE.",
   "gauge_line": "CORE {gauge_true}. WARDEN REPORTS {gauge_told}. DISCREPANCY RECORDED. NO INSTRUCTION EXISTS FOR DISCREPANCIES.",
+  "states": {
+    "off": [ "OFF", "NO DIRECTIVE. NO POWER." ],
+    "boot": [ "STARTING", "READING LIST FROM THE TOP." ],
+    "flat": [ "NO CHARGE", "TASK SUSPENDED. RESUME AT NEXT CHARGE." ],
+    "low": [ "LOW CHARGE", "CHARGE WILL NOT OUTLAST LIST. LIST CONTINUES." ],
+    "docile": [ "EXECUTING", "SCAN NORMAL. DOING WHAT IS WRITTEN." ],
+    "logging": [ "RECORDING", "SCAN EXTENDED. SUBJECT OF RECORDING: YOU." ],
+    "interfering": [ "CORRECTING", "SCAN HAS STOPPED ON YOU." ],
+    "lockdown": [ "CONTAINING", "ONE DIRECTIVE. NOT YOURS." ]
+  },
   "readouts": {
     "offline": [ "NO DIRECTIVE" ],
     "docile": [ "EXECUTING LIST", "DIRECTIVE 4 OF 9", "AWAITING WORDING" ],

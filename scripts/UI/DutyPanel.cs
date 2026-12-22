@@ -140,7 +140,7 @@ public partial class DutyPanel : CanvasLayer
         var card = UiKit.Card(CrtSkin.Crt1, 2);
         card.GuiInput += e => { if (Clicked(e)) { Tank.Select(Tank.Selected == c ? null : c); card.AcceptEvent(); } };
         var row = Row(5);
-        row.AddChild(UiKit.Portrait(c, 32));
+        row.AddChild(new MoodPortrait(Tank.Sim, c, 32));
         var text = UiKit.Label("", 11);
         text.ClipText = true;
         text.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;

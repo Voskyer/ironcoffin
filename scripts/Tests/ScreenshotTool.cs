@@ -101,6 +101,7 @@ public partial class ScreenshotTool : Node
         t.Cycle.Choose(0);
         await Shot("phase2_sealed_door_listen");
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
+        await HullShots.Run(t, Shot);
         if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); GetTree().Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--stewards-only")) { await StewardShots.Run(t, Shot); SaveGame.Delete(); GetTree().Quit(); return; }
         await LivingShots.Run(t, Shot);

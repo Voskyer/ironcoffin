@@ -62,6 +62,8 @@ public sealed partial class Briefing
             _lastTopic[boss.Id] = on;
             Thought = Words(boss, on);
         }
+        // breakfast has dealt with the news, but people carry it in their faces for the rest of the day
+        _sim.Recent.Clear(); _sim.Recent.UnionWith(_sim.Overnight);
         _sim.Overnight.Clear();
     }
 

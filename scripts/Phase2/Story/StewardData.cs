@@ -29,7 +29,7 @@ public sealed class CrossTalk : StoryEntry
 public sealed class StewardProfile
 {
     public string Id = "", Name = "", Model = "", Doctrine = "", Origin = "", Refusal = "", Voice = "", GaugeLine = "", Bio = "";
-    public Dict Readouts = new(), Logs = new(), Talk = new();
+    public Dict Readouts = new(), Logs = new(), Talk = new(), States = new();
     public List<ZoneAct> ZoneActs = new();
 
     static string Turn(Dict from, StewardStage stage, int day)
@@ -38,13 +38,15 @@ public sealed class StewardProfile
         return pool.Length == 0 ? "" : pool[day % pool.Length];
     }
     public string Readout(StewardStage stage, int day) => Turn(Readouts, stage, day);
+    /// <summary>What the unit's portrait says it is doing (UnitState, lower case), and the line under it in its file.</summary>
+    public (string label, string note) State(string state) => DataFile.Strings(States, state) is { Length: 2 } s ? (s[0], s[1]) : ("", "");
     public string LogLine(StewardStage stage, int day) => Turn(Logs, stage, day);
     public IEnumerable<ZoneAct> Acts(Zone zone, StewardStage stage) => ZoneActs.Where(a => a.Zone == zone && a.Stage == stage);
 
     public static StewardProfile From(string file, Dict d) => new()
     {
         Id = Sv.S(d, "id"), Name = Sv.S(d, "name"), Model = Sv.S(d, "model"), Doctrine = Sv.S(d, "doctrine"), Origin = Sv.S(d, "origin"),
-        Refusal = Sv.S(d, "refusal"), Voice = Sv.S(d, "voice"), GaugeLine = Sv.S(d, "gauge_line"), Readouts = Sv.D(d, "readouts"), Logs = Sv.D(d, "logs"), Bio = Sv.S(d, "bio"), Talk = Sv.D(d, "talk"),
+        Refusal = Sv.S(d, "refusal"), Voice = Sv.S(d, "voice"), GaugeLine = Sv.S(d, "gauge_line"), Readouts = Sv.D(d, "readouts"), Logs = Sv.D(d, "logs"), States = Sv.D(d, "states"), Bio = Sv.S(d, "bio"), Talk = Sv.D(d, "talk"),
         ZoneActs = DataFile.Objects(d, "zone_acts").Select(a => ZoneAct.From(file, a)).ToList(),
     };
 }

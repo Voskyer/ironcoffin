@@ -131,10 +131,13 @@ public sealed partial class DayCycle
         var card = Current;
         var opt = card.Options[index];
         if (!opt.Enabled) return;
+        _sim.Gunlog.Latest = null;
         LastOutcome = opt.Apply();
         if (LastOutcome != "") _sim.Say($"{card.Title} -> {opt.Label}: {LastOutcome}");
         if (CheckLoss()) return;
-        Current = card.ShowOutcome && LastOutcome != "" ? GameEvent.Outcome(card, LastOutcome) : card.Then;
+        // a gun was fired: the outcome gets a card of its own, with the figures under it
+        string report = _sim.Gunlog.Latest is { } shot ? "\n\n" + shot.AfterAction : "";
+        Current = (card.ShowOutcome || report != "") && LastOutcome != "" ? GameEvent.Outcome(card, LastOutcome + report) : card.Then;
         if (Current != null) return;
         Phase = _back;
         if (_back == DayPhase.Planning) PlanningResumed?.Invoke();

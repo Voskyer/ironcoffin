@@ -8,6 +8,16 @@
   "voice": "It is the nicer one. It asked how I slept, and then it told me how I slept.",
   "refusal": "I would love to, Commander. I don't think you really want me to.",
   "gauge_line": "Core steady at {gauge_told}. There is no need for anybody to go and look.",
+  "states": {
+    "off": [ "Asleep", "The iris is shut." ],
+    "boot": [ "Waking", "One moment. It is finding your face." ],
+    "flat": [ "Resting", "It says it is only resting its eye." ],
+    "low": [ "Tired", "The iris keeps drifting closed. It insists it is fine." ],
+    "docile": [ "Attentive", "The iris opens a little wider when you speak." ],
+    "logging": [ "Concerned", "The iris follows you. It says that is manners." ],
+    "interfering": [ "Protective", "The iris no longer narrows in bright light." ],
+    "lockdown": [ "Devoted", "Wide open. It does not look away." ]
+  },
   "readouts": {
     "offline": [ "resting" ],
     "docile": [ "Happy to help", "All is well", "Glad you're here" ],

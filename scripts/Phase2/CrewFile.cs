@@ -22,7 +22,7 @@ public partial class TankScene
         if (c == null || !Shown(c)) return;
         if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) { Hint = "The dossiers open once the morning is dealt with."; return; }
         if (FileOn == c) { CloseFile(); return; }
-        CareOpen = RadioOpen = DutyOpen = false;
+        CareOpen = RadioOpen = DutyOpen = GunsOpen = false;
         CloseScope();
         FileOn = c;
         FileReply = "";

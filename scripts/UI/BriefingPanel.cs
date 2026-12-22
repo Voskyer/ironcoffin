@@ -94,7 +94,7 @@ public partial class BriefingPanel : CanvasLayer
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 8);
         // the speaker gets the room; everyone waiting (or answered) is one line you can click open
-        row.AddChild(UiKit.Portrait(c, active ? 64 : 20));
+        row.AddChild(new MoodPortrait(Tank.Sim, c, active ? 64 : 20));
         Control v;
         if (active)
         {

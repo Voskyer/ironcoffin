@@ -40,7 +40,7 @@ public sealed partial class TankSim
     }
 
     /// <summary>How strongly each belief welcomes (+) or hates (-) a Commander who sides with the system.</summary>
-    static float Lean(string belief) => belief switch
+    public static float Lean(string belief) => belief switch
     {
         "Orders are sacred" => 0.6f, "Shoot first" => 0.15f, "Machines don't lie" => 0.1f, "Every life counts" => -0.35f, "Command abandoned us" => -0.6f,
         "Fair shares for all" => -0.2f, "Somebody must be in charge" => 0.3f, "Command buries its mistakes" => -0.5f, _ => 0f,

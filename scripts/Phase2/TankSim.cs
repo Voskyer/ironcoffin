@@ -36,6 +36,8 @@ public sealed partial class TankSim
 
     /// <summary>Things the crew will talk about tomorrow morning (impact, spike, steward, broadcast, theft).</summary>
     public readonly HashSet<string> Overnight = new();
+    /// <summary>What Overnight held at breakfast: still on everybody's mind today (MoodSense).</summary>
+    public readonly HashSet<string> Recent = new();
 
     public TankSim(int seed = 1337) { _rng = new Random(seed); }
 

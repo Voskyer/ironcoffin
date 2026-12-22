@@ -162,35 +162,6 @@ public static class UiKit
         c.MouseFilter = Control.MouseFilterEnum.Ignore;
         return c;
     }
-
-    /// <summary>Framed crew portrait. The 128px source is shown at 128 or 64 so each shown pixel averages an even 2x2.</summary>
-    public static Control Portrait(CrewMember c, int size)
-    {
-        var frame = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(size, size), MouseFilter = Control.MouseFilterEnum.Ignore,
-            SizeFlagsVertical = Control.SizeFlags.ShrinkBegin, TextureFilter = CanvasItem.TextureFilterEnum.Linear,
-        };
-        frame.AddThemeStyleboxOverride("panel", Box(c.Color.Darkened(0.78f), CrtSkin.Ink, 1, 0));
-        frame.AddChild(new TextureRect
-        {
-            Texture = Art.Tex(Art.PortraitOf(c)), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = Control.MouseFilterEnum.Ignore,
-        });
-        if (Art.Exists(Art.PortraitOf(c) + "_eye")) // a Steward's eye shows the same light on its card as on the deck
-        {
-            var eye = new TextureRect
-            {
-                Texture = Art.Tex(Art.PortraitOf(c) + "_eye"), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, SelfModulate = c.Anim.Eye,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = Control.MouseFilterEnum.Ignore,
-            };
-            frame.AddChild(eye);
-            frame.TreeEntered += () => frame.GetTree().ProcessFrame += Follow;
-            frame.TreeExiting += () => frame.GetTree().ProcessFrame -= Follow;
-            void Follow() => eye.SelfModulate = c.Anim.Eye;
-        }
-        return frame;
-    }
 }
 
 /// <summary>Root of a screen-space UI layer. Fills the viewport and follows the UI Scale option without scaling the deck.</summary>

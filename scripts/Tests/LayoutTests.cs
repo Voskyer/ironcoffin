@@ -24,7 +24,7 @@ public static class LayoutTests
             // the tank's walls bend: every tall fixture against every tall fixture beside it, on whichever wall
             foreach (var c in Cells(g).Where(c => g.IsWall(c.X, c.Y) && TankLayout.TallWall(g, c)))
                 foreach (var n in new[] { c + Vector2I.Right, c + Vector2I.Down })
-                    if (g.IsWall(n.X, n.Y) && TankLayout.TallWall(g, n) && TankArt.WallTile(deck, c) == TankArt.WallTile(deck, n)) bad.Add($"deck {d + 1} wall {c}+{n}: {TankArt.WallTile(deck, c)} twice in a row");
+                    if (!TankLayout.IsScreen(deck, c) && g.IsWall(n.X, n.Y) && TankLayout.TallWall(g, n) && TankArt.WallTile(deck, c) == TankArt.WallTile(deck, n)) bad.Add($"deck {d + 1} wall {c}+{n}: {TankArt.WallTile(deck, c)} twice in a row");
         }
         Check("layout: no tank station stamps the same block twice, and no two neighbouring blocks match", bad.Count == 0 && stations >= 16, string.Join("; ", bad.Take(6)));
 

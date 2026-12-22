@@ -17,6 +17,7 @@ public static class TankRenderer
         var stations = t.Stations.Where(s => s.Deck == d).ToList();
         var access = new HashSet<Vector2I>(stations.SelectMany(s => s.Access));
 
+        HullForm.Draw(t, d);
         for (int y = 0; y < g.Height; y++)
         for (int x = 0; x < g.Width; x++)
         {
@@ -67,6 +68,8 @@ public static class TankRenderer
             }
         }
 
+        // the slit is part of the bow wall: in front of its blocks, behind everything on the deck
+        if (d == TankLayout.ScreenDeck) list.Add((TankLayout.ScreenTo + TankLayout.ScreenRow + 0.4f, () => ForwardScreen.Draw(t)));
         TankDressing.Seats(t, d, people, list);
         foreach (var c in people)
         {
@@ -80,8 +83,9 @@ public static class TankRenderer
         // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable, then their names.
         // A name goes under the feet; if a station tag or another name is already there it moves above the head instead.
         var plates = TankTags.Layout(t, d);
-        TankTags.Draw(t, plates);
+        var opened = TankTags.Draw(t, plates);
         var tags = plates.Select(p => p.Plate).ToList();
+        if (opened is { } wide) tags.Add(wide);
         var font = UI.CrtSkin.Mono;
         foreach (var c in people)
         {
@@ -91,10 +95,12 @@ public static class TankRenderer
             string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
             float w = font.GetStringSize(name, HorizontalAlignment.Left, -1, 10).X;
             var feet = Iso.ToScreen(at).Round();
-            Rect2 Box(Vector2 at) => new Rect2(at.X - w / 2f, at.Y - 10f, w, 13f).Grow(6f);
+            Rect2 Box(Vector2 at, float room = 5f) => new Rect2(at.X - w / 2f, at.Y - 10f, w, 13f).Grow(room);
             var spots = new[] { feet + new Vector2(0, 21), feet + new Vector2(0, -64), feet + new Vector2(0, 35), feet + new Vector2(0, -78) };
-            var spot = spots.FirstOrDefault(p => !tags.Any(r => r.Intersects(Box(p))), spots[0]);
-            tags.Add(Box(spot));
+            // a spot with room round it if there is one; in a crowd, the spot that covers least
+            float Covered(Vector2 p) => tags.Sum(r => r.Intersection(Box(p, 0f)).Area);
+            var spot = spots.Where(p => !tags.Any(r => r.Intersects(Box(p)))).DefaultIfEmpty(spots.MinBy(Covered)).First();
+            tags.Add(Box(spot, 1f));
             IsoDraw.Label(t, spot, name, c == t.Selected ? new Color(1f, 0.85f, 0.3f) : new Color(0.85f, 0.85f, 0.8f), 10);
         }
 

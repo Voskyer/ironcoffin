@@ -27,7 +27,7 @@ public sealed partial class TankSim
             ["batteries"] = Batteries, ["tapes"] = Tapes, ["ammo"] = Ammo, ["rifles"] = Rifles, ["spares"] = SpareParts,
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind },
             ["log"] = Sv.Strings(Log), ["report"] = Sv.Strings(DayReport), ["overnight"] = Sv.Strings(Overnight),
-            ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care,
+            ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care, ["recent"] = Sv.Strings(Recent), ["gunlog"] = Gunlog.Capture(),
             ["story"] = Story.Capture(),
             ["promises"] = new Godot.Collections.Array(Promises.Where(p => p.Rule != "").Select(p =>
                 (Variant)new Dict { ["to"] = p.To.Id, ["text"] = p.Text, ["rule"] = p.Rule })),
@@ -49,6 +49,8 @@ public sealed partial class TankSim
         Log.Clear(); Log.AddRange(Sv.Strings(d, "log"));
         DayReport.Clear(); DayReport.AddRange(Sv.Strings(d, "report"));
         Overnight.Clear(); Overnight.UnionWith(Sv.Strings(d, "overnight"));
+        Recent.Clear(); Recent.UnionWith(Sv.Strings(d, "recent"));
+        Gunlog.Restore(Sv.D(d, "gunlog"));
         StaffedToday.Clear(); StaffedToday.UnionWith(Sv.Strings(d, "staffed_today"));
         Care.Clear();
         foreach (var (kind, ids) in Sv.D(d, "care"))

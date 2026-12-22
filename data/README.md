@@ -8,11 +8,12 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `radio/` | Radio intercepts, 88.0 - 148.0 MHz (see `radio/README.md`) | `Phase2/RadioData.cs` |
 | `scope/` | Periscope sightings | `Phase2/Periscope.cs` |
 | `hatch/` | What is outside the hull hatch, and what you hear with an ear against it | `Phase2/HullHatch.cs` |
-| `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies) and `talk.json` (what can be raised from the dossier) | `Phase2/Story/CrewVoices.cs` |
+| `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies), `talk.json` (what can be raised from the dossier) and `moods.json` (the words on the portraits) | `Phase2/Story/CrewVoices.cs`, `Phase2/MoodSense.cs` |
 | `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
 | `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`) | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
 | `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines | `Phase1/Prologue.cs` |
+| `balance/` | `gunnery.json`: every number the guns use (chances, costs, ranges, noise). Not story, but tuned the same way: edit, save, check | `Phase2/GunTable.cs` |
 
 **After any edit, run the checks** (`godot --headless --path . -- --smoke`). `Phase2/Story/DataCheck.cs` reads every file and fails with the file name and id if anything is wrong: broken JSON, a `null`, a missing or misspelt key, a repeated id, a `requires` that mentions a flag nothing ever sets, a follow-up nothing schedules, an unknown `{token}`, two radio signals on the same frequency at the same time.
 
@@ -142,6 +143,34 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 `bio` is the paragraph in the dossier. `flaw_unsaid` replaces their flaw there while the Stewards are a secret. `talk` holds pools of lines, two or more each: `"talk": { "holding_ok": ["..."], "holding_bad": ["..."] }`.
 
 `talk.json` lists what the Commander can raise: `{ "id", "for": "crew" | "commander" | "steward", "label", "hint", "group", "requires", "variants": [ { "say": "pool name", "requires": [], "effects": { "speaker": { "trust": 1 } } } ] }`. The first variant whose `requires` hold is used, so the last one must have none. Each subject works once a day per person; subjects with the same `group` share that one turn. Outside the `stewards_*` pools nobody may mention the Stewards, because the player may not have found them. CANTOR and WARDEN have the same two fields in `stewards/`.
+
+## Moods (`crew/moods.json`, `states` in each Steward's file)
+
+`moods`: `{ "id", "label", "calm" }`, one for each of `content steady stressed upset angry fractured` (the six states are fixed in code). `label` is the word on the crew card, `calm` the sentence in the file when nothing in particular is the cause.
+
+`causes`: `{ "id", "text" }`, the sentence in the personnel file when one thing weighs most. Ids are fixed: `nerves hunger thirst fatigue hurt dirty trust resentment obeyed defied impact spike broadcast hatch exile theft steward rival`. `{rival}` and the other tokens work. The `steward` cause can only be picked once the Stewards are known.
+
+Stewards have no moods. Each unit's file has `"states": { "off": ["LABEL", "Sentence."], ... }` for `off boot flat low docile logging interfering lockdown`: the word on its card (11 letters at most) and the line in its unit file. CANTOR's are capitals, WARDEN's are not, and the two share no label.
+
+Painted faces are `assets/art/people/moods/<id>_<mood>.png` (128x128). A missing file is not an error: that mood shows the approved portrait under the mood's lighting.
+
+## Gun numbers (`balance/gunnery.json`)
+
+One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar mines bolters mgbelly torpedo`), plus `hull` and `stores`. Chances are 0 to 1. The check fails on a missing number, an unknown one, a negative one or a chance above 1. In the game, `[G]` opens the gunnery log; RELOAD NUMBERS reads the file again without restarting (a file that fails the check is refused and the old numbers stay).
+
+| Number | Meaning |
+|---|---|
+| `chance_scope`, `chance_breech` | Main gun laid through the scope / by hand at a breech |
+| `bonus_scope_and_breech`, `bonus_wartable`, `bonus_magazine` | Added when those are manned too; `chance_cap` is the most it can reach |
+| `chance_blind`, `blind_hit_drives_off` | Firing with the radar dark |
+| `chance` | Mortar, torpedo, raking with a bolter or the belly gun |
+| `shells`, `ammo`, `noise`, `hull_cost` | What one use costs |
+| `range_min`, `range_max`, `range_sure` | Mortar cannot drop inside `range_min`; mines work between min and max; bolters reach `range_max`; the crew go to the torpedoes inside `range_sure` |
+| `miss_draws_in`, `miss_drives_off`, `drives_off`, `watch_drives_off`, `miss_leaves_at` | What happens to the contact's range |
+| `watch_noise` | Bolters holding a contact off during a watch |
+| `same_as` | Borrow every number from another weapon (the second cannon) |
+| `hull.impact_damage`, `hull.impact_damage_defended` | Hull lost to something on the plating, without and with a gunner on it |
+| `stores.ammo_per_packed_shell`, `stores.filter_days` | The loader's exchange rate; how long suit filters last |
 
 ## Endings (`story/endings.json`)
 

@@ -33,6 +33,8 @@ public static partial class DataCheck
         new(Lore.Dir, "codex", new[] { "id", "title", "source", "text" }, new[] { "note" }),
         new(Lore.Dir, "doors", new[] { "id", "look", "tag", "name", "text", "inspect", "leave", "listen", "claim", "note" }, Array.Empty<string>()),
         new(Phase1.PrologueData.Dir, "beats", new[] { "id", "header", "focus", "cast", "lines" }, new[] { "asleep", "alarm" }),
+        new(CrewVoices.Dir, "moods", new[] { "id", "label", "calm" }, Array.Empty<string>()),
+        new(CrewVoices.Dir, "causes", new[] { "id", "text" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "requests", new[] { "id", "tag", "lines", "options" }, new[] { "repeat" }),
     };
     static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next" };
@@ -101,7 +103,7 @@ public static partial class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots);
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Moods(); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 
@@ -173,7 +175,7 @@ public static partial class DataCheck
         foreach (var s in CrewRoster.Stewards().Where(s => units.Count(u => Sv.S(u.root, "id") == s.Id) != 1)) _bad.Add($"data/stewards needs exactly one file for {s.Name}");
         foreach (var (file, d) in units)
         {
-            Keys(file, "steward", d, new[] { "id", "name", "model", "doctrine", "origin", "refusal", "voice", "gauge_line", "readouts", "logs", "zone_acts", "bio", "talk" }, new[] { "_readme" });
+            Keys(file, "steward", d, new[] { "id", "name", "model", "doctrine", "origin", "refusal", "voice", "gauge_line", "readouts", "logs", "states", "zone_acts", "bio", "talk" }, new[] { "_readme" });
             foreach (string stage in StewardData.Stages)
                 if (DataFile.Strings(Sv.D(d, "readouts"), stage).Length < (stage == "offline" ? 1 : 3)) Bad(file, $"readouts.{stage}: 3+ needed");
             foreach (string stage in StewardData.Stages.Skip(1))

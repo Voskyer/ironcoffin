@@ -9,13 +9,22 @@ namespace IronCoffin.Phase2;
 public partial class TankScene
 {
     public bool DutyOpen; // the Duty Board (planning)
+    public bool GunsOpen; // the gunnery log (planning)
     const float StewardShiftSpeed = 4f;
 
     public void ToggleDuty()
     {
         if (!Planning) return;
         DutyOpen = !DutyOpen;
-        if (DutyOpen) { CloseFile(); CareOpen = RadioOpen = false; CloseScope(); }
+        if (DutyOpen) { CloseFile(); CareOpen = RadioOpen = GunsOpen = false; CloseScope(); }
+        Sfx?.Play("toggle", -8f);
+    }
+
+    public void ToggleGuns()
+    {
+        if (!Planning) return;
+        GunsOpen = !GunsOpen;
+        if (GunsOpen) { CloseFile(); CareOpen = RadioOpen = DutyOpen = false; CloseScope(); }
         Sfx?.Play("toggle", -8f);
     }
 

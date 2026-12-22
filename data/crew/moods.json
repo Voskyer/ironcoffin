@@ -1,0 +1,31 @@
+{
+  "_readme": "The words on the portraits. moods: one label per mood state (the states are fixed in code: content steady stressed upset angry fractured). causes: the reason printed in the personnel file, picked by whatever weighs most on that person. {rival} is the person they are at odds with.",
+  "moods": [
+    { "id": "content", "label": "CONTENT", "calm": "Fed, rested and nearly at ease." },
+    { "id": "steady", "label": "STEADY", "calm": "Holding up. Nothing to report." },
+    { "id": "stressed", "label": "STRESSED", "calm": "Wound tight." },
+    { "id": "upset", "label": "UPSET", "calm": "Low, and not hiding it well." },
+    { "id": "angry", "label": "ANGRY", "calm": "Angry, and it is pointed at you." },
+    { "id": "fractured", "label": "FRACTURED", "calm": "Not all here any more." }
+  ],
+  "causes": [
+    { "id": "nerves", "text": "Too many bad days in a row." },
+    { "id": "hunger", "text": "Has not eaten properly." },
+    { "id": "thirst", "text": "Mouth like dust. Short of water." },
+    { "id": "fatigue", "text": "Running on no sleep." },
+    { "id": "hurt", "text": "In pain, and hiding how much." },
+    { "id": "dirty", "text": "Has not been clean in days." },
+    { "id": "trust", "text": "Has stopped believing what you say." },
+    { "id": "resentment", "text": "Keeps count of everything you have done to them." },
+    { "id": "obeyed", "text": "You obeyed the order. They would not have." },
+    { "id": "defied", "text": "You defied the order. They think you were wrong." },
+    { "id": "impact", "text": "Still hearing the thing on the hull." },
+    { "id": "spike", "text": "Saw what the core gauge did." },
+    { "id": "broadcast", "text": "Heard the voices from outside." },
+    { "id": "hatch", "text": "You opened the hatch. They felt the cold come in." },
+    { "id": "exile", "text": "You put somebody out through the hatch." },
+    { "id": "theft", "text": "Somebody aboard is stealing food." },
+    { "id": "steward", "text": "Cannot stop watching the Stewards." },
+    { "id": "rival", "text": "Will not be in a room with {rival}." }
+  ]
+}

@@ -93,6 +93,7 @@ public partial class TankScene : Node2D
         AddChild(new BriefingPanel { Tank = this });
         AddChild(_carePanel = new CarePanel { Tank = this });
         AddChild(new DutyPanel { Tank = this });
+        AddChild(new GunneryPanel { Tank = this });
         AddChild(new RadioPanel { Tank = this });
         AddChild(new PeriscopePanel { Tank = this });
         AddChild(new DossierPanel { Tank = this });
@@ -163,7 +164,7 @@ public partial class TankScene : Node2D
         foreach (var c in Crew.Where(c => !c.Inert))
             if (c.FinishPath() && c.AssignedStation != null) c.OnStation = true;
         Hint = "";
-        CareOpen = RadioOpen = DutyOpen = false;
+        CareOpen = RadioOpen = DutyOpen = GunsOpen = false;
         CloseFile();
         CloseScope();
     }
@@ -204,9 +205,11 @@ public partial class TankScene : Node2D
             if (Cycle.Phase == DayPhase.Briefing && k.PhysicalKeycode is >= Key.Key1 and <= Key.Key4) return;
             switch (k.PhysicalKeycode)
             {
-                case Key.C when Planning: CareOpen = !CareOpen; DutyOpen = false; Sfx?.Play("toggle", -8f); break;
+                case Key.C when Planning: CareOpen = !CareOpen; DutyOpen = GunsOpen = false; Sfx?.Play("toggle", -8f); break;
                 case Key.Enter or Key.KpEnter when CareOpen: CareOpen = false; break;
                 case Key.Enter or Key.KpEnter when DutyOpen: DutyOpen = false; break;
+                case Key.Enter or Key.KpEnter when GunsOpen: GunsOpen = false; break;
+                case Key.G when Planning: ToggleGuns(); break;
                 case Key.F when Selected != null: OpenFile(Selected); break;
                 case Key.Z when Planning: ToggleDuty(); break;
                 case Key.T when Planning: ToggleRadio(); break;

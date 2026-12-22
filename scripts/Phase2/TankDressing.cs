@@ -12,23 +12,24 @@ public static class TankDressing
     /// <summary>Loose cables on the floor, as grid points. They lead from one machine to another, never nowhere.</summary>
     static readonly (int deck, float[] xy)[] Cables =
     {
-        (0, new[] { 3.4f, 2f, 3.4f, 4.3f, 6f, 4.3f, 7f, 5.6f }), (0, new[] { 10.6f, 3.3f, 9.4f, 3.3f, 9.4f, 5f, 10f, 5.6f }), (0, new[] { 4.4f, 8.4f, 6.4f, 8.4f, 6.4f, 12.4f }),
-        (0, new[] { 14.6f, 5.3f, 13.4f, 5.3f, 13.4f, 6.4f, 12.5f, 6.4f }), (1, new[] { 11f, 13f, 11f, 12.4f, 12.6f, 12.4f, 14.6f, 12.4f }), (1, new[] { 5.6f, 11.6f, 8f, 11.6f, 8f, 12.6f }),
-        (2, new[] { 13f, 4.4f, 11.6f, 4.4f, 11.6f, 6f, 12.6f, 6f }), (2, new[] { 4.4f, 12f, 4.4f, 9.4f, 5.7f, 9.4f }),
+        (0, new[] { 7.4f, 2.6f, 7.4f, 4.6f, 6.6f, 5.6f }), (0, new[] { 12f, 2.6f, 12f, 4.4f, 11.4f, 4.4f, 11.4f, 4.7f }), (0, new[] { 3.4f, 9.4f, 5.4f, 9.4f, 5.4f, 11.6f, 4.4f, 11.6f }),
+        (0, new[] { 14.6f, 10.4f, 13.4f, 10.4f, 13.4f, 11.6f }), (1, new[] { 10f, 15f, 10f, 14.4f, 12.6f, 14.4f }), (1, new[] { 4.6f, 13.6f, 7f, 13.6f, 7f, 14.6f }),
+        (2, new[] { 12.6f, 5.6f, 12.6f, 7f, 13.4f, 7.6f }), (2, new[] { 3.4f, 14f, 3.4f, 11.4f, 5.7f, 11.4f }),
     };
 
     /// <summary>Raised steel lips a boot has to step over.</summary>
     static readonly (int deck, float[] xy)[] Coamings =
     {
-        (0, new[] { 2.5f, 8.5f, 4.5f, 8.5f }), (0, new[] { 5.5f, 11.5f, 8.5f, 11.5f, 8.5f, 12.5f }), (0, new[] { 13.5f, 2.5f, 13.5f, 5.5f, 16.5f, 5.5f }), (0, new[] { 5.5f, 4.5f, 5.5f, 7.5f, 2.5f, 7.5f }),
-        (1, new[] { 3.5f, 3.5f, 3.5f, 7.5f, 4.5f, 7.5f, 4.5f, 8.5f }), (1, new[] { 13.5f, 6.5f, 13.5f, 9.5f, 15.5f, 9.5f }),
-        (2, new[] { 4.5f, 3.5f, 4.5f, 9.5f, 10.5f, 9.5f, 10.5f, 4.5f }), (2, new[] { 4.5f, 3.5f, 10.5f, 3.5f }), (2, new[] { 12.5f, 9.5f, 12.5f, 12.5f, 14.5f, 12.5f }), (2, new[] { 0.5f, 7.5f, 2.5f, 7.5f, 2.5f, 8.5f }),
+        (0, new[] { 5.5f, 4.5f, 5.5f, 1.5f }), (0, new[] { 2.5f, 4.5f, 4.5f, 4.5f, 4.5f, 6.5f }), (0, new[] { 10.5f, 15.5f, 10.5f, 13.5f, 13.5f, 13.5f }),
+        (0, new[] { 13.5f, 7.5f, 13.5f, 10.5f, 16.5f, 10.5f }), (0, new[] { 3.5f, 7.5f, 3.5f, 10.5f, 0.5f, 10.5f }),
+        (1, new[] { 3.5f, 6.5f, 3.5f, 10.5f, 4.5f, 10.5f, 4.5f, 11.5f }), (1, new[] { 11.5f, 8.5f, 11.5f, 11.5f, 13.5f, 11.5f }),
+        (2, new[] { 5.5f, 5.5f, 5.5f, 11.5f, 11.5f, 11.5f, 11.5f, 6.5f }), (2, new[] { 5.5f, 5.5f, 11.5f, 5.5f }), (2, new[] { 13.5f, 10.5f, 13.5f, 13.5f, 15.5f, 13.5f }), (2, new[] { 0.5f, 9.5f, 2.5f, 9.5f, 2.5f, 10.5f }),
     };
 
     /// <summary>Pipes under glass from the core to what it feeds. They glow, and run from green to red with the heat.</summary>
     static readonly float[][] Conduits =
     {
-        new[] { 9.6f, 7.5f, 11.4f, 7.5f, 11.4f, 7f, 13f, 7f }, new[] { 7.5f, 8.6f, 7.5f, 10.4f, 8.6f, 10.4f, 8.6f, 11.4f }, new[] { 5.6f, 6.5f, 3.6f, 6.5f, 3.6f, 3f }, new[] { 9.6f, 5.5f, 9.6f, 4f },
+        new[] { 10.6f, 9.5f, 12.4f, 9.5f, 12.4f, 9f, 13f, 9f }, new[] { 8.5f, 10.6f, 8.5f, 12.6f }, new[] { 6.6f, 8.5f, 4.6f, 8.5f, 4.6f, 5f }, new[] { 10.6f, 7.5f, 10.6f, 6f },
     };
 
     static Vector2[] Path(float[] xy) => Enumerable.Range(0, xy.Length / 2).Select(i => Iso.ToScreen(new Vector2(xy[i * 2], xy[i * 2 + 1]))).ToArray();
@@ -65,7 +66,7 @@ public static class TankDressing
     {
         var colour = CoreColour(t);
         float heat = Mathf.Clamp((t.Sim.GaugeHeat - 20f) / 80f, 0f, 1f), pulse = 0.5f + 0.5f * Mathf.Sin(t.Anim * (2f + 5f * heat));
-        var middle = Iso.ToScreen(new Vector2(7.5f, 6.5f));
+        var middle = Iso.ToScreen(new Vector2(8.5f, 8.5f));
         foreach (var xy in Conduits)
         {
             var p = Path(xy);
@@ -78,7 +79,7 @@ public static class TankDressing
                 t.DrawCircle(Along(p, Mathf.PosMod(t.Anim * (20f + 60f * heat) + k * length / 4f, length)).Round(), 2.5f, colour);
         }
         foreach (var (r, w) in new[] { (150f, 2f), (138f, 1f) }) IsoDraw.DrawEllipseRing(t, middle, r, r / 2f, new Color(colour, 0.25f + 0.35f * pulse), w);
-        IsoDraw.Glow(t, new Vector2(7.5f, 6.5f), colour, 150f + 50f * pulse * heat);
+        IsoDraw.Glow(t, new Vector2(8.5f, 8.5f), colour, 150f + 50f * pulse * heat);
     }
 
     static Vector2 Along(Vector2[] p, float at)
@@ -98,7 +99,7 @@ public static class TankDressing
         var colour = CoreColour(t);
         bool hot = t.Sim.GaugeHeat >= AutoDuty.CoolantHeat;
         float pulse = 0.5f + 0.5f * Mathf.Sin(t.Anim * (hot ? 7f : 2f));
-        var foot = Iso.ToScreen(new Vector2(8, 7)) + new Vector2(0, 16);
+        var foot = Iso.ToScreen(new Vector2(9, 9)) + new Vector2(0, 16);
         var glass = foot - new Vector2(0, 78);
         for (int i = 4; i > 0; i--) IsoDraw.DrawEllipse(t, glass, 16f + 10f * i, 12f + 8f * i, new Color(colour, 0.05f + 0.04f * pulse));
         if (!hot) return;

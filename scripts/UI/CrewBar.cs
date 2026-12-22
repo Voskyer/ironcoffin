@@ -17,7 +17,7 @@ public partial class CrewBar : PanelContainer
     /// <summary>The clickable portraits (they open the dossier) and the cards they sit on.</summary>
     public readonly Dictionary<CrewMember, Control> Pictures = new();
     public IEnumerable<Control> Cards => _cards.Where(c => c.card.Visible).Select(c => (Control)c.card);
-    readonly List<(CrewMember c, PanelContainer card, Label where, ProgressBar a, ProgressBar b, Label extra)> _cards = new();
+    readonly List<(CrewMember c, PanelContainer card, Label where, ProgressBar a, ProgressBar b, Label mood, Label extra)> _cards = new();
     readonly List<(CrewMember c, Zone zone, Button key)> _keys = new();
 
     public override void _Ready()
@@ -43,10 +43,9 @@ public partial class CrewBar : PanelContainer
             col.AddChild(NameRow(c));
             var h = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
             h.AddThemeConstantOverride("separation", 4);
-            var picture = UiKit.Portrait(c, 48);
+            var picture = new MoodPortrait(Tank.Sim, c, 48);
             picture.MouseFilter = MouseFilterEnum.Stop;
             picture.MouseDefaultCursorShape = CursorShape.PointingHand;
-            picture.TooltipText = $"{c.Name}: open their file, talk to them";
             picture.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) { Tank.OpenFile(crew); picture.AcceptEvent(); } };
             Pictures[c] = picture;
             h.AddChild(picture);
@@ -56,9 +55,10 @@ public partial class CrewBar : PanelContainer
             var b = UiKit.Bar(c.IsSteward ? CrtSkin.Steel4 : CrtSkin.Crt2, 40, 5);
             var extra = UiKit.Label("", 10, UiKit.PhosphorDim);
             extra.ClipText = true;
-            extra.CustomMinimumSize = new Vector2(0, 30);
-            if (c.IsSteward) extra.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-            v.AddChild(a); v.AddChild(b); v.AddChild(extra);
+            extra.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+            var mood = UiKit.Label("", 11);
+            mood.ClipText = true;
+            v.AddChild(a); v.AddChild(b); v.AddChild(mood); v.AddChild(extra);
             h.AddChild(v);
             col.AddChild(h);
             var where = UiKit.Label("", 11, UiKit.Amber);
@@ -70,7 +70,7 @@ public partial class CrewBar : PanelContainer
             col.AddChild(ZoneKeys(c));
             card.AddChild(col);
             row.AddChild(card);
-            _cards.Add((c, card, where, a, b, extra));
+            _cards.Add((c, card, where, a, b, mood, extra));
         }
     }
 
@@ -125,12 +125,15 @@ public partial class CrewBar : PanelContainer
         int shown = Mathf.Max(1, Tank.Crew.Count(Tank.Shown));
         float inside = Size.X - GetThemeStylebox("panel").GetMinimumSize().X;
         float width = CardFor(inside, shown);
-        foreach (var (c, card, where, a, b, extra) in _cards)
+        foreach (var (c, card, where, a, b, mood, extra) in _cards)
         {
             card.CustomMinimumSize = new Vector2(width, 0);
             card.Visible = Tank.Shown(c);
             where.Text = $"D{c.Deck + 1} {Tank.Doing(c)}";
             where.AddThemeColorOverride("font_color", c.Forced != null || c.CalledOut ? UiKit.Alarm : UiKit.Amber);
+            mood.Text = MoodSense.Label(Tank.Sim, c);
+            mood.AddThemeColorOverride("font_color", MoodPortrait.ToneOf(Tank.Sim, c));
+            Pictures[c].TooltipText = $"{c.Name}: {mood.Text}. {MoodSense.Why(Tank.Sim, c)}\nClick: open their file, talk to them";
             if (c.IsSteward)
             {
                 a.Value = c.Battery; b.Value = c.Oil;
@@ -139,7 +142,7 @@ public partial class CrewBar : PanelContainer
             else
             {
                 a.Value = c.Stress; b.Value = c.Health;
-                extra.Text = $"HP{c.Health:0} STR{c.Stress:0}\n{c.Shift.ToString().ToUpper()}";
+                extra.Text = $"HP{c.Health:0} STR{c.Stress:0}";
             }
             bool sel = c == Tank.Selected;
             card.AddThemeStyleboxOverride("panel", sel

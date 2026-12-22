@@ -14,7 +14,7 @@ public partial class DossierPanel : CanvasLayer
     const int TextWidth = 742;
     public TankScene Tank;
     UiRoot _root;
-    Label _title, _facts, _traits, _bio, _reply, _talkHead;
+    Label _title, _mood, _why, _facts, _traits, _bio, _reply, _talkHead;
     CenterContainer _picture;
     GridContainer _bars, _talk;
     readonly List<Action> _refresh = new();
@@ -59,6 +59,12 @@ public partial class DossierPanel : CanvasLayer
         body.AddChild(left);
         _picture = new CenterContainer { CustomMinimumSize = new Vector2(300, 264), MouseFilter = Control.MouseFilterEnum.Ignore };
         left.AddChild(_picture);
+        _mood = UiKit.Label("", 15, UiKit.Phosphor);
+        _mood.HorizontalAlignment = HorizontalAlignment.Center;
+        left.AddChild(_mood);
+        _why = Words(12, UiKit.Phosphor, 300);
+        _why.HorizontalAlignment = HorizontalAlignment.Center;
+        left.AddChild(_why);
         _facts = Words(13, UiKit.Phosphor, 300);
         left.AddChild(_facts);
         _traits = Words(12, UiKit.Amber, 300);
@@ -108,7 +114,7 @@ public partial class DossierPanel : CanvasLayer
         _refresh.Clear();
         TalkKeys.Clear();
         foreach (var old in _picture.GetChildren().Concat(_bars.GetChildren()).Concat(_talk.GetChildren())) { old.GetParent().RemoveChild(old); old.QueueFree(); }
-        var picture = UiKit.Portrait(c, 258); // 256 and its frame: every pixel of the 128px painting shown as a clean 2x2
+        var picture = new MoodPortrait(Tank.Sim, c, 256); // every pixel of the 128px painting shown as a clean 2x2
         picture.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
         _picture.AddChild(picture);
         _title.Text = c.IsSteward ? $"UNIT FILE: {c.Name.ToUpper()[8..]}" : $"PERSONNEL FILE: {c.Name.ToUpper()}";
@@ -183,6 +189,11 @@ public partial class DossierPanel : CanvasLayer
         if (_shown != c || deal != _dealt) { _shown = c; _dealt = deal; Deal(c); }
         foreach (var r in _refresh) r();
         var s = Tank.Sim;
+        var tone = MoodPortrait.ToneOf(s, c);
+        _mood.Text = MoodSense.Label(s, c);
+        _why.Text = MoodSense.Why(s, c);
+        _mood.AddThemeColorOverride("font_color", tone);
+        _why.AddThemeColorOverride("font_color", tone.Lerp(UiKit.PhosphorDim, 0.35f));
         string shift = c.IsSteward ? "ALL FOUR WATCHES" : c.Shift switch { ShiftKind.Day => "DAY (0600 + 1200)", ShiftKind.Night => "NIGHT (1800 + 0000)", _ => "DOUBLE (ALL FOUR)" };
         _facts.Text = $"HULL   {Lore.Designation}\nROLE   {(c.IsSteward ? StewardData.Of(c.Id)?.Model : c.Role.ToUpper())}\nZONE   {(c.IsSteward && c.Zone == Zone.OffDuty ? "IN ITS BAY" : c.Zone.Label())}\nWATCH  {shift}\nNOW    {Tank.Doing(c)}, DECK {c.Deck + 1}";
         _traits.Text = c.IsSteward ? $"METHOD  {StewardData.Of(c.Id)?.Doctrine}\nPANEL   {s.Readout(c)}"

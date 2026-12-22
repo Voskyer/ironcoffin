@@ -168,6 +168,8 @@ public static class InfraTests
         sim.Story.AddFriction("okafor", "reyes", 44f);
         sim.FileRecord("LOG", "test_page", "SOURCE", "Title", "Text", "Claim", "Note");
         sim.SuitDays = 2; sim.PackedDay = sim.Day;
+        sim.Gunlog.Add(new Shot(sim.Day, 1, "mortar", 0.6f, false, 1f, 0f, 16f, 77f, 87f, "MISS"));
+        sim.Recent.Add("impact");
         Check("save: somebody has been talked to today", sim.Talks.Ask(sim, reyes, "aegis") != null);
         t.ToggleScope();
         var fix = t.Scope.Visible().First();
@@ -190,6 +192,8 @@ public static class InfraTests
         Check("save/load: crew stats, plates, shifts and posts", n.Crew.Count == t.Crew.Count && nReyes != reyes && nReyes.Food == Share.Extra && nReyes.Shift == ShiftKind.Night
             && nReyes.Hygiene == 33.25f && nReyes.AssignedStation == "reactor" && nReyes.Forced == reyes.Forced && nReyes.Zone == reyes.Zone && nReyes.OnStation && nReyes.Deck == 2 && ns.Staffed("reactor"));
         Check("save/load: suit filters, the packed shell and who has been talked to today", ns.SuitDays == 2 && ns.PackedDay == sim.PackedDay && ns.Talks.Ask(ns, nReyes, "aegis") == null);
+        Check("save/load: the gunnery log and yesterday's news on people's faces", ns.Gunlog.Shots.Count == sim.Gunlog.Shots.Count && ns.Gunlog.Shots[^1] == sim.Gunlog.Shots[^1]
+            && ns.Gunlog.Of("mortar").Shots == 1 && ns.Recent.SetEquals(sim.Recent) && ns.Recent.Contains("impact"));
         var nSteward = n.Crew.First(c => c.IsSteward);
         Check("save/load: Steward battery, oil and post", nSteward.Battery == t.Crew.First(c => c.IsSteward).Battery && nSteward.AssignedStation == "scope" && ns.Staffed("scope"));
         Check("save/load: inventory", ns.Pucks == 9f && ns.Batteries == 2f && ns.Rations == sim.Rations && ns.Water == sim.Water && ns.Coolant == sim.Coolant

@@ -13,7 +13,7 @@ public partial class TankHud : CanvasLayer
     Label _vitals, _stores, _phase, _deckName, _hint, _log, _aegis, _progress, _issue;
     Button[] _tabs;
     PanelContainer _left, _right;
-    Button _silent, _endDay, _care, _duty, _radio, _scope;
+    Button _silent, _endDay, _care, _duty, _radio, _scope, _guns;
     CrewBar _bar;
     Control _silentStripe;
 
@@ -57,7 +57,7 @@ public partial class TankHud : CanvasLayer
         lv.AddChild(new HSeparator());
 
         _care = UiKit.Button("CREW CARE & RATIONS [C]", 13);
-        _care.Pressed += () => { if (Tank.Planning) { Tank.CareOpen = !Tank.CareOpen; Tank.RadioOpen = Tank.DutyOpen = false; } };
+        _care.Pressed += () => { if (Tank.Planning) { Tank.CareOpen = !Tank.CareOpen; Tank.RadioOpen = Tank.DutyOpen = Tank.GunsOpen = false; } };
         lv.AddChild(_care);
         _issue = UiKit.Label("", 11, UiKit.PhosphorDim);
         lv.AddChild(_issue);
@@ -67,9 +67,15 @@ public partial class TankHud : CanvasLayer
         _radio = UiKit.Button("RADIO / COMMS [T]", 13);
         _radio.Pressed += () => Tank.ToggleRadio();
         lv.AddChild(_radio);
-        _scope = UiKit.Button("PERISCOPE [V]", 13);
+        _scope = UiKit.Button("SCOPE [V]", 13);
         _scope.Pressed += () => Tank.ToggleScope();
-        lv.AddChild(_scope);
+        _guns = UiKit.Button("GUN LOG [G]", 13);
+        _guns.TooltipText = "Every shot fired, what it cost, and the numbers each weapon runs on";
+        _guns.Pressed += () => Tank.ToggleGuns();
+        var sights = new HBoxContainer();
+        sights.AddThemeConstantOverride("separation", 5);
+        foreach (var b in new[] { _scope, _guns }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; sights.AddChild(b); }
+        lv.AddChild(sights);
         var books = new HBoxContainer();
         books.AddThemeConstantOverride("separation", 5);
         var log = UiKit.Button("DOSSIER [L]", 13);
@@ -176,6 +182,8 @@ public partial class TankHud : CanvasLayer
         UiKit.Lit(_radio, plan && Tank.RadioOpen);
         _scope.Disabled = !plan;
         UiKit.Lit(_scope, plan && Tank.ScopeOpen);
+        _guns.Disabled = !plan;
+        UiKit.Lit(_guns, plan && Tank.GunsOpen);
         _silent.Disabled = !plan;
         _silent.Text = s.SilentRunning ? "RESTORE POWER [SPACE]" : "SILENT RUNNING [SPACE]";
         UiKit.Lit(_silent, s.SilentRunning, UiKit.Alarm);

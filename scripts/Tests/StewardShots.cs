@@ -42,7 +42,7 @@ public static class StewardShots
         await shot("steward_7_deck1");
         t.SetDeck(2);
         t.Assign(two[0], t.StationById("bay1"));
-        t.MoveTo(two[1], GridPos.Of(2, new Godot.Vector2I(9, 9)));
+        t.MoveTo(two[1], GridPos.Of(2, new Godot.Vector2I(12, 11)));
         Pass(30f);
         t.Sim.Story.Stage = StewardStage.Interfering;
         Pass(1.5f);
