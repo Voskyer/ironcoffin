@@ -71,12 +71,14 @@ public sealed partial class MercyRun
     int _lurch;
     bool _last;
 
-    public MercyRun(IEnumerable<string> with, MercyRoll roll = null)
+    /// <summary>`aboard` = the people as they are on the hull, so that everybody looks the same in here.</summary>
+    public MercyRun(IEnumerable<string> with, MercyRoll roll = null, IReadOnlyList<CrewMember> aboard = null)
     {
         roll ??= MercyRoll.Everyone();
         Result.Alive.IntersectWith(roll.Alive);
         var all = CrewRoster.Crewmates();
         Party = with.Select(id => all.First(c => c.Id == id)).ToList();
+        foreach (var c in Party.Prepend(Cmdr)) Wardrobe.Match(c, aboard?.FirstOrDefault(h => h.Id == c.Id));
         Result.With = Party.Select(c => c.Id).ToArray();
         Cmdr.PlaceAt(0, MercyPlan.Start);
         for (int i = 0; i < Party.Count; i++) { Party[i].PlaceAt(0, MercyPlan.Hatch[i * 2]); Party[i].Speed = 3.8f; }

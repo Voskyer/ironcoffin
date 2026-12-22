@@ -18,7 +18,7 @@ public partial class MoodPortrait
     /// <summary>The line between the lips on each 128px painting: left end, right end, row.</summary>
     static readonly Dictionary<string, (int x0, int x1, int y)> Mouths = new()
     {
-        ["hale"] = (75, 90, 73), ["okafor"] = (76, 90, 74), ["brandt"] = (76, 91, 76), ["reyes"] = (75, 89, 74), ["tanaka"] = (77, 91, 74),
+        ["hale"] = (75, 90, 73), ["hale_f"] = (76, 89, 72), ["okafor"] = (76, 90, 74), ["brandt"] = (76, 91, 76), ["reyes"] = (75, 89, 74), ["tanaka"] = (77, 91, 74),
         ["volkova"] = (74, 88, 75), ["pereira"] = (75, 91, 75), ["novak"] = (76, 89, 74), ["kessler"] = (77, 90, 74),
     };
     const int LipRows = 5;
@@ -36,7 +36,7 @@ public partial class MoodPortrait
     {
         if (Saying is not { } s) return;
         if (s.Stressed) DrawTextureRectRegion(face, new Rect2(at + (Brow.Position - Vector2.Down) * k, Brow.Size * k), Brow, light);
-        if (s.Mouth == 0 || !Mouths.TryGetValue(_who.Id, out var m)) return;
+        if (s.Mouth == 0 || !Mouths.TryGetValue(_who.BaseLook, out var m)) return;
         if (_mood == CrewMood.Content) m = (m.x0 - 3, m.x1 - 1, m.y - 1); // a smile sits higher and wider
         float open = Mathf.Max(1f, Mathf.Round(s.Mouth * k)), wide = (m.x1 - m.x0 + 1) * k;
         var lip = at + new Vector2(m.x0, m.y + 1) * k;

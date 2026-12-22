@@ -26,6 +26,8 @@ public static class Settings
     // Cold open: go on without a key, and how long a finished line stays up first
     public static bool AutoProceed;
     public static float ReadDelay;
+    /// <summary>Who the last new run was played as. Only which key is lit first; the run itself is in its save.</summary>
+    public static bool FemaleHale;
     public const float ReadDelayMin = 1f, ReadDelayMax = 8f;
 
     /// <summary>Raised after any change so open screens can follow (UI scale, CRT overlay).</summary>
@@ -43,7 +45,7 @@ public static class Settings
         Crt = true; Scanlines = 0.35f; Flicker = 0.25f;
         Master = 0.8f; Sfx = 0.8f; Ambience = 0.6f; Ui = 0.7f;
         PanSpeed = 1f; ZoomSpeed = 1f; UiScale = 1f; Rumble = 0.6f;
-        AutoProceed = false; ReadDelay = 2.5f;
+        AutoProceed = false; ReadDelay = 2.5f; FemaleHale = false;
     }
 
     public static string FpsLabel(int cap) => cap == 0 ? "UNCAPPED" : cap.ToString();
@@ -71,6 +73,7 @@ public static class Settings
         UiScale = Mathf.Clamp((float)cfg.GetValue("controls", "ui_scale", UiScale), 0.8f, 1.2f);
         Rumble = Unit(cfg, "controls", "rumble", Rumble);
         AutoProceed = (bool)cfg.GetValue("story", "auto_proceed", AutoProceed);
+        FemaleHale = (bool)cfg.GetValue("story", "female_hale", FemaleHale);
         ReadDelay = Mathf.Clamp((float)cfg.GetValue("story", "read_delay", ReadDelay), ReadDelayMin, ReadDelayMax);
     }
 
@@ -97,6 +100,7 @@ public static class Settings
         cfg.SetValue("controls", "rumble", Rumble);
         cfg.SetValue("story", "auto_proceed", AutoProceed);
         cfg.SetValue("story", "read_delay", ReadDelay);
+        cfg.SetValue("story", "female_hale", FemaleHale);
         cfg.Save(Path);
     }
 

@@ -18,7 +18,7 @@ public partial class TankScene
     /// <summary>The card said GO. The outcome card closes first; then the clock here stops and the other one starts.</summary>
     void BoardMercy()
     {
-        if (SkipMercy != null) { MercyBook.Settle(Sim, SkipMercy(new MercyRun(MercyBook.Party(Sim), MercyRoll.For(Sim)))); return; }
+        if (SkipMercy != null) { MercyBook.Settle(Sim, SkipMercy(new MercyRun(MercyBook.Party(Sim), MercyRoll.For(Sim), Sim.Humans))); return; }
         _boarding = true;
     }
     bool _boarding;
@@ -28,7 +28,7 @@ public partial class TankScene
     {
         if (!_boarding || Cycle.Phase == DayPhase.Event) return;
         _boarding = false;
-        var run = new MercyRun(MercyBook.Party(Sim), MercyRoll.For(Sim));
+        var run = new MercyRun(MercyBook.Party(Sim), MercyRoll.For(Sim), Sim.Humans);
         CloseSheets();
         Away = new MercyScene { Run = run, Sfx = Sfx, Name = "MercyScene" };
         Away.Finished += Return;

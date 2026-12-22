@@ -53,7 +53,7 @@ public partial class Main : Node
     {
         ClearScenes();
         Continued = false;
-        State = GameState.NewRun();
+        State = GameState.NewRun(App.FemaleHale);
         if (App.I != null) App.I.Ambience.Mood = AmbienceMood.Ship;
         Ship = new ShipScene { State = State, Sfx = Sfx, Name = "ShipScene", ColdOpen = coldOpen };
         Ship.Finished += OnScrambleFinished;
@@ -67,6 +67,7 @@ public partial class Main : Node
         if (data == null) return false;
         ClearScenes();
         State = SaveGame.RestoreRun(data);
+        App.FemaleHale = State.Commander.Body == Wardrobe.FemaleHale; // a restart later keeps the same Commander
         Continued = true;
         StartTank(data);
         return true;

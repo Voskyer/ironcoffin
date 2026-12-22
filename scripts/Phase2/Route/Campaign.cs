@@ -44,6 +44,17 @@ public sealed partial class TankSim
         Say("STAND DOWN. The hull is halted and the course is set. First hot meal aboard, then sleep.");
     }
 
+    /// <summary>The first ordinary morning: the ship's own clothes come out of the stores. The words, or "" on every other day.</summary>
+    public string IssueUniforms()
+    {
+        if (Day < 2 || AtStations || StandingDown || !Wardrobe.Issue(Humans)) return "";
+        if (!Story.Flags.Add("uniforms_issued")) return ""; // somebody came back aboard later and was given theirs
+        Overnight.Add("uniform");
+        if (StoryData.Event("uniform_issue") is not { } e) return "";
+        Effects.Apply(this, e.Effects);
+        return $"{Fill(e.Title)}: {Fill(e.Text)}";
+    }
+
     /// <summary>Midnight at battle stations: a mouthful from the canteens where they stand. No plates, no washing, nobody's bunk.</summary>
     public void CloseStations()
     {

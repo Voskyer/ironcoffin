@@ -14,6 +14,8 @@ public partial class App : Node
     public static App I { get; private set; }
     /// <summary>What the main menu asked the game scene to do.</summary>
     public static LaunchMode Launch = LaunchMode.NewRun;
+    /// <summary>Which Commander the menu picked for a new run. [R] after a lost run keeps it.</summary>
+    public static bool FemaleHale;
     public const string MenuScene = "res://scenes/MainMenu.tscn", GameScene = "res://scenes/Main.tscn";
 
     public Sfx Sfx { get; private set; }

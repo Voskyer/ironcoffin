@@ -42,7 +42,7 @@ public static class ShipRenderer
     /// <summary>A hypersleep pod, with its owner breathing in it until somebody wakes them.</summary>
     static void Pod(ShipScene s, GameState st, Vector2I foot, string tile, float t)
     {
-        var who = s.Opening is { Staged: true } ? null : st.Crew.FirstOrDefault(c => c.Status == CrewStatus.Asleep && ShipLayout.PodOf(c.Id) == foot + Vector2I.Left);
+        var who = s.Opening is { Staged: true, Beat.Sleepers: false } ? null : st.Crew.FirstOrDefault(c => c.Status == CrewStatus.Asleep && ShipLayout.PodOf(c.Id) == foot + Vector2I.Left);
         if (who == null) { Art.Block(s, foot, tile); return; }
         var sheet = Art.Tex($"people/{who.Id}/sleep_pod");
         int frames = sheet.GetWidth() / 128, step = (int)(t * 2.5f) % (2 * frames - 2);
@@ -129,7 +129,7 @@ public static class ShipRenderer
         if (s.Opening?.Hidden(cmdr) != true) list.Add((cmdr.Pos.X + cmdr.Pos.Y + 0.06f, () =>
         {
             CrewDraw.Draw(s, cmdr, true, t);
-            IsoDraw.Label(s, Iso.ToScreen(cmdr.Pos) + new Vector2(0, -66), "CMDR", new Color(1f, 0.85f, 0.4f), 11);
+            IsoDraw.Label(s, Iso.ToScreen(cmdr.Pos) + new Vector2(0, -66), cmdr.Surname, new Color(1f, 0.85f, 0.4f), 11);
         }));
 
         list.Sort((a, b) => a.depth.CompareTo(b.depth));

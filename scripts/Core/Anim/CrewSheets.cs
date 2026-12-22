@@ -68,6 +68,9 @@ public static class CrewSheets
         return hit;
     }
 
+    /// <summary>What this person is wearing today; an action the uniform was never painted for (asleep, under a blanket) uses their own sheet.</summary>
+    public static SheetRef? Find(CrewMember c, CrewAction action, Facing facing) => Find(c.Look, action, facing) ?? (c.Uniform ? Find(c.BaseLook, action, facing) : null);
+
     public static void Forget() => Cache.Clear();
 
     static SheetRef? Load(string id, Clip clip, Facing facing)

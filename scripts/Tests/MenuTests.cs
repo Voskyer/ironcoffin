@@ -82,8 +82,20 @@ public static class MenuTests
         o.Close();
         Check("options: BACK returns to the menu", !o.IsVisibleInTree());
 
+        // ---- who commands ----
+        menu.NewRun();
+        bool asks = menu.Picking && !menu.Pick.Female;
+        menu.Pick.FemaleKey.EmitSignal(BaseButton.SignalName.Pressed);
+        bool other = menu.Pick.Female;
+        menu.Pick.Key(Key.Key1); bool one = !menu.Pick.Female;
+        menu.Pick.Key(Key.Right); bool right = menu.Pick.Female;
+        menu.Pick.Key(Key.Escape);
+        Check("new run: asks MALE or FEMALE first, MALE lit by default, by mouse or by key, and ESC goes back", asks && other && one && right && !menu.Picking, $"{asks} {other} {one} {right}");
+        menu.NewRun();
+        Check("new run: backing out decides nothing", menu.Picking && !menu.Pick.Female && !App.FemaleHale);
+
         CameFromMenu = true;
         // pressed once the menu has finished entering the tree; the scene change lands next frame and Main carries on
-        menu.NewRunKey.CallDeferred(GodotObject.MethodName.EmitSignal, BaseButton.SignalName.Pressed);
+        menu.Pick.BeginKey.CallDeferred(GodotObject.MethodName.EmitSignal, BaseButton.SignalName.Pressed);
     }
 }

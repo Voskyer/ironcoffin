@@ -146,6 +146,10 @@
       "I tapped it on the pipe last night. Two short, one long. I know. I just thought, if they were near a pipe.",
       "Was somebody in charge of them? Is it... is it better if somebody was, or worse?"
     ],
+    "uniform": [
+      "Mine's got a harness and everything. I put it on wrong. Then I put it on right. I've, um. I've never had one that was mine from new.",
+      "It says PALE ANCHOR on the inside. Where only you can see it. I keep looking. Sorry."
+    ],
     "mission_over": [
       "Did we do it right? Did they say? They usually say if it's wrong. I think it means it was right.",
       "I kept her fed the whole way. She only coughed twice. I said sorry to her both times."
@@ -365,7 +369,7 @@
     ],
     "hull_new": [
       "Is it true it's a Colossus? A real one? I did a week on Striders. The instructor said a Tier Three was for people who'd done something right.",
-      "I keep thinking they'll realise, sir. That it was meant for another crew and we just answered first."
+      "I keep thinking they'll realise, Commander. That it was meant for another crew and we just answered first."
     ],
     "hull_known": [
       "I've been through all the crawlways. She's built for more of us. A lot more. I'd like permission to stop counting the empty lockers.",

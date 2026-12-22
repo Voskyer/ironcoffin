@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 
 ART = "assets/art/people/"
 PEOPLE = ("hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "pereira", "novak", "kessler")
+PEOPLE += tuple(p + "_u" for p in PEOPLE + ("hale_f",)) + ("hale_f",)          # and in uniform
 CHIN = 44           # first row of the shoulders in every sit sheet, give or take a pixel
 REST, LOW, CHEST, MOUTH = 8, 3, 4, 6
 

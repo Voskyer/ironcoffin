@@ -49,8 +49,9 @@ public static class SimBay
         {
             Layer(look + "_front", new Vector2(-32, -72));
             // the visor: on their face while they fly it, hung up beside the headrest when the pod is empty
-            var eyes = rider != null ? new Vector2(5f, -35f - rider.Anim.Lift) : new Vector2(2f, -62f);
-            Layer(rider != null ? "simvisor" : "simvisor_parked", eyes - new Vector2(11, 6));
+            var eyes = rider != null ? new Vector2(5f, -35f - rider.Anim.Lift) : new Vector2(5f, -66f);
+            Layer("simvisor_rig", new Vector2(-32, -84)); // the arm swings with nothing on it while somebody wears the set
+            Layer("simvisor_" + look[^1], eyes - new Vector2(12, 11));
             if (rider == null || power <= 0f) return;
             float flicker = 0.55f + 0.25f * Mathf.Sin(time * 9f + cell.X) + 0.2f * Mathf.Sin(time * 23f);
             IsoDraw.DrawEllipse(ci, ground + eyes * flip + new Vector2(3f * flip.X, 1f), 9f, 6f, new Color(0.4f, 1f, 0.5f, 0.16f * flicker));

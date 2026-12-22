@@ -211,6 +211,7 @@ public static class CampaignTests
         var halts = new List<int>();
         for (int go = 0; go < 3; go++)
         {
+            App.FemaleHale = go == 0; // the first road is walked by the other Hale
             var t = MissionTests.Board(main);
             var s = t.Sim;
             t.Cycle.WatchDelay = 0.4f; // long enough to walk somewhere they should not
@@ -254,7 +255,7 @@ public static class CampaignTests
             var back = main.Tank;
             saved = wrote && back != t && back.Sim.MustPlot && back.RouteOpen && back.Planning;
             Check("mission 1: the day cannot go on, and nobody eats, until that course is set; a save there comes back the same", refused && saved);
-            Supper(main.Tank);
+            Supper(main);
         }
         Check("mission 1: from the dispatch to the new course nobody eats, sleeps, washes or rests, on any road", !rested && held && runs == 3, $"{runs} of 3 runs, up to day {days}");
         Check("mission 1: one day, from the dispatch to the shot, with three or four stops, on any road", days == 1 && ranges == 3 && halts.All(h => h + 1 is 3 or 4), $"day {days}, stops {string.Join(" ", halts.Select(h => h + 1))}, range reached {ranges} times");
@@ -322,8 +323,9 @@ public static class CampaignTests
         return want.Select(w => c.Options.FindIndex(o => o.Enabled && o.Label.StartsWith(w))).First(i => i >= 0);
     }
 
-    static void Supper(TankScene t)
+    static void Supper(Main main)
     {
+        var t = main.Tank;
         var s = t.Sim;
         t.TakeRoad(true);
         bool set = t.CommitRoad();
@@ -335,16 +337,18 @@ public static class CampaignTests
         while (t.Cycle.Briefing.Current is { } line) t.Cycle.Briefing.Answer(line, 0);
         int km = s.March.Km, day = s.Day;
         t.Cycle.EndBriefing();
-        bool slept = false, worked = false;
+        bool slept = false, worked = false, dressed = people.Any(c => c.Uniform);
         for (int i = 0; i < 20000 && Gunner.Running(t.Cycle); i++)
         {
             t.Tick(Dt);
             t.CarryOn();
+            dressed |= s.Day == day && people.Any(c => c.Uniform);
             slept |= people.Count(c => c.Activity == Activity.Sleeping) == people.Count;
             worked |= people.Any(c => c.Activity == Activity.Duty);
             if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
         }
         Check("stand-down: they rest, everybody sleeps, the hull stands still, and the night ends at a morning terminal", slept && !worked && s.March.Km == km && !s.StandingDown && t.Cycle.Phase == DayPhase.Morning && s.Day == day + 1);
+        LookTests.FirstMorning(main, dressed);
         if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Obey);
         t.Cycle.CloseTerminal();
         bool breakfast = t.Cycle.Phase == DayPhase.Briefing;

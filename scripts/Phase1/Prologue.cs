@@ -15,6 +15,10 @@ public sealed class PrologueBeat
     public Vector2 Focus;
     /// <summary>Everybody is where the scramble will find them (pods, benches), not where the cast list puts them.</summary>
     public bool Asleep, Alarm;
+    /// <summary>Whoever starts the scramble in a pod is seen asleep in it, though the scene has a cast of its own.</summary>
+    public bool Sleepers;
+    /// <summary>Whose picture hangs beside the scene: a crew id, "commander", or "".</summary>
+    public string Portrait;
     public List<PrologueCast> Cast = new();
     public List<PrologueLine> Lines = new();
 }
@@ -29,7 +33,7 @@ public static class PrologueData
 
     static PrologueBeat Read(Godot.Collections.Dictionary d) => new()
     {
-        Id = Sv.S(d, "id"), Header = Sv.S(d, "header"), Focus = Cell(d, "focus"), Asleep = Sv.B(d, "asleep"), Alarm = Sv.B(d, "alarm"),
+        Id = Sv.S(d, "id"), Header = Sv.S(d, "header"), Focus = Cell(d, "focus"), Asleep = Sv.B(d, "asleep"), Alarm = Sv.B(d, "alarm"), Sleepers = Sv.B(d, "sleepers"), Portrait = Sv.S(d, "portrait"),
         Lines = DataFile.Objects(d, "lines").Select(l => new PrologueLine(Sv.S(l, "who"), Sv.S(l, "text"))).ToList(),
         Cast = DataFile.Objects(d, "cast").Select(c => new PrologueCast(Sv.S(c, "who"), Cell(c, "at"),
             System.Enum.TryParse<Facing>(Sv.S(c, "face"), true, out var f) ? f : Facing.SE,
@@ -122,6 +126,9 @@ public sealed class Prologue
 
     /// <summary>Not in this scene, so not drawn.</summary>
     public bool Hidden(CrewMember c) => !Done && Staged && !_cast.ContainsKey(Key(c));
+
+    /// <summary>Whose picture hangs beside the scene, or null.</summary>
+    public CrewMember Pictured => Everyone().FirstOrDefault(c => Key(c) == Beat.Portrait);
 
     public CrewPose Pose(CrewMember c) => Staged && _cast.TryGetValue(Key(c), out var mark)
         ? new CrewPose(mark.Act, mark.Face, c.Pos, mark.Act == CrewAction.Simulate ? Phase2.SimBay.SeatHeight : 0f) : new CrewPose(CrewAction.Idle, c.Facing, c.Pos);

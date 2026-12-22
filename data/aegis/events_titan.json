@@ -2,6 +2,11 @@
   "_readme": "The crew getting used to the machine they were given: nobody hands a scrap crew a Tier III Titan. Fields: see data/README.md.",
   "events": [
     {
+      "id": "uniform_issue", "when": "morning", "title": "SHIP'S STORES",
+      "text": "NINE UNIFORMS RELEASED TO THE CREW OF COLOSSUS-IV, PALE ANCHOR. SLATE BLUE, ANCHOR AT THE COLLAR, EACH CUT FOR THE WEARER'S POST. THE CREW HAVE COMPLETED ONE MISSION AND ARE NOW A CREW. BOARDING CLOTHES MAY BE KEPT.",
+      "effects": { "crew": { "stress": -3 } }
+    },
+    {
       "id": "builders_plate", "when": "watch", "ambient": true, "day_from": 2, "title": "THE BUILDER'S PLATE",
       "text": "{survivor} has been polishing the brass plate by the hull hatch for an hour and has found the price. It is stamped small, under UNIT COST, and it has too many noughts to say aloud. {survivor2} says it anyway. Then everybody looks at their own hands.",
       "options": [

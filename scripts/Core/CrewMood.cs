@@ -11,7 +11,7 @@ public static class MoodArt
     /// <summary>The painted face for a mood, or the approved portrait when that face has not been painted.</summary>
     public static string FaceOf(CrewMember c, CrewMood mood)
     {
-        string path = $"people/moods/{c.Id}_{mood.ToString().ToLowerInvariant()}";
+        string path = $"people/moods/{c.Look}_{mood.ToString().ToLowerInvariant()}";
         return mood != CrewMood.Steady && Art.Exists(path) ? path : Art.PortraitOf(c);
     }
 }

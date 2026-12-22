@@ -68,7 +68,7 @@ public static class SaveGame
             ["trust"] = c.Trust, ["resentment"] = c.Resentment, ["food"] = (int)c.Food, ["water"] = (int)c.Water,
             ["shift"] = (int)c.Shift, ["activity"] = (int)c.Activity, ["showered"] = c.ShoweredToday,
             ["battery"] = c.Battery, ["oil"] = c.Oil, ["dormant"] = c.Dormant, ["deactivated"] = c.Deactivated,
-            ["x"] = c.Pos.X, ["y"] = c.Pos.Y, ["deck"] = c.Deck, ["facing"] = (int)c.Facing,
+            ["x"] = c.Pos.X, ["y"] = c.Pos.Y, ["deck"] = c.Deck, ["facing"] = (int)c.Facing, ["uniform"] = c.Uniform,
         };
         if (c.Post is { } p) d["post"] = Sv.Pos(p);
         if (c.Destination is { } to) d["dest"] = Sv.Pos(to);
@@ -92,6 +92,7 @@ public static class SaveGame
         c.Deck = Sv.I(d, "deck");
         c.Pos = new Vector2(Sv.F(d, "x"), Sv.F(d, "y"));
         c.Facing = (Facing)Mathf.Clamp(Sv.I(d, "facing"), 0, 3); // older saves have no facing: front view
+        c.Uniform = Sv.B(d, "uniform"); // older saves have no such line: they change at the next breakfast
         c.Post = d.ContainsKey("post") ? Sv.Pos(d["post"]) : null;
     }
 
@@ -101,7 +102,7 @@ public static class SaveGame
         foreach (var (id, n) in s.Banked) banked[id] = n;
         return new Dictionary
         {
-            ["commander"] = CaptureCrew(s.Commander), ["banked"] = banked,
+            ["commander"] = CaptureCrew(s.Commander), ["hale"] = s.Commander.Gender, ["banked"] = banked,
             ["crew"] = new Array(s.Crew.Select(c => (Variant)CaptureCrew(c))),
         };
     }
@@ -109,7 +110,7 @@ public static class SaveGame
     public static GameState RestoreRun(Dictionary root)
     {
         var d = Sv.D(root, "run");
-        var s = GameState.NewRun();
+        var s = GameState.NewRun(Sv.S(d, "hale") == "F"); // a save from before the choice has no such line: the Hale it was played with
         s.Phase = GamePhase.Tank;
         ApplyCrew(s.Commander, Sv.D(d, "commander"));
         foreach (var entry in d["crew"].AsGodotArray())

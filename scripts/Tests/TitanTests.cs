@@ -252,15 +252,18 @@ public static class TitanTests
         var ship = Ship(true);
         var st = ship.State;
         var pereira = st.Crew.First(c => c.Id == "pereira");
-        Check("cold open: a new run opens on the ship's ordinary day, people up and about, the clock standing at 90",
-            ship.Opening is { Index: 0, Staged: true } && plain.Opening == null && ship.TimeLeft == ShipScene.Duration && pereira.Cell == PrologueData.Beats[0].Cast.First(c => c.Who == "pereira").At
+        Check("cold open: a new run opens on Hale alone: the portrait, the name, the pods with everybody asleep in them, and nobody else on deck",
+            ship.Opening.Beat is { Id: "hale", Sleepers: true } first && ship.Opening.Pictured == st.Commander && st.Commander.Name == "Hale" && first.Lines.Count is >= 3 and <= 5 && st.Crew.All(ship.Opening.Hidden) && !ship.Opening.Hidden(st.Commander));
+        while (ship.Opening.Index == 0) ship.Opening.Advance();
+        Check("cold open: then the ship's ordinary day, people up and about, the clock standing at 90",
+            ship.Opening is { Index: 1, Staged: true } && plain.Opening == null && ship.TimeLeft == ShipScene.Duration && pereira.Cell == PrologueData.Beats[1].Cast.First(c => c.Who == "pereira").At
             && ship.Opening.Hidden(st.Crew.First(c => c.Id == "okafor")) && !ship.Opening.Hidden(st.Commander));
         int loot = ship.Loot.Count;
         ship.DebugMove = Vector2.Right;
         for (int i = 0; i < 30 * 3; i++) ship.Tick(Dt);
         ship.Interact();
         Check("cold open: nothing runs down and nothing can be done while it plays", ship.TimeLeft == ShipScene.Duration && ship.Loot.Count == loot && ship.Carry.UsedSlots == 0 && st.Crew.All(c => c.Status is CrewStatus.Asleep or CrewStatus.Lax)
-            && ship.Opening.Index == 0 && ship.Opening.Shown == 1 && ship.Opening.Typed >= 1f);
+            && ship.Opening.Index == 1 && ship.Opening.Shown == 1 && ship.Opening.Typed >= 1f);
         ship.DebugMove = null;
         int at = ship.Opening.Index;
         ship.Opening.Advance();
@@ -273,7 +276,7 @@ public static class TitanTests
         var delay = Settings.ReadDelay;
         Settings.ReadDelay = 1f;
         ship.ToggleAuto();
-        var seen = new HashSet<string> { PrologueData.Beats[0].Id };
+        var seen = new HashSet<string> { PrologueData.Beats[0].Id, PrologueData.Beats[1].Id };
         for (int i = 0; i < 30 * 120 && ship.Opening != null; i++) { seen.Add(ship.Opening.Beat.Id); ship.Tick(Dt); }
         bool home = st.Commander.Cell == plain.State.Commander.Cell && st.Crew.All(c => c.Cell == plain.State.Crew.First(o => o.Id == c.Id).Cell && c.Status == plain.State.Crew.First(o => o.Id == c.Id).Status);
         Check("cold open: with Auto-Proceed on it plays through every scene by itself and hands over to the alarm with everybody where the scramble expects them",

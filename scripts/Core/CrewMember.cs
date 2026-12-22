@@ -10,6 +10,13 @@ public sealed class CrewMember
 {
     public string Id, Name, Role, Gender, Trait, Flaw, Belief;
     public Color Color;
+    /// <summary>Whose pictures to use when they are not filed under the id ("hale_f"), and whether the ship's uniform is on. Drawing only: see Core/Wardrobe.cs.</summary>
+    public string Body;
+    public bool Uniform;
+    public string BaseLook => Body ?? Id;
+    public string Look => Uniform ? BaseLook + Wardrobe.Suffix : BaseLook;
+    /// <summary>The short name on cards, tags and callouts.</summary>
+    public string Surname => Name[(Name.LastIndexOf(' ') + 1)..];
     public bool IsSteward, IsCommander;
 
     // Phase 1

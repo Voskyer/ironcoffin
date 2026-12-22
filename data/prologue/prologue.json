@@ -1,6 +1,16 @@
 {
-  "_readme": "The cold open before the 90 seconds: beats played in order on the Phase 1 ship deck. \"header\" is the place and time; \"focus\" the cell the camera looks at; \"cast\" puts people on the deck (\"who\" is a crew id or \"commander\", \"at\" a floor cell, \"face\" se / sw / nw / ne, \"act\" idle / work / drink / sim, the last only in one of the two drill pods at 14,11 and 15,11); anyone not in the cast is out of sight. \"asleep\": true puts everybody where the scramble will find them. \"lines\" are spoken in order; \"who\" is a crew id, \"commander\", \"ORTHO\" or \"\" for a plain caption. Nothing here may mention the Stewards.",
+  "_readme": "The cold open before the 90 seconds: beats played in order on the Phase 1 ship deck. \"header\" is the place and time; \"focus\" the cell the camera looks at; \"cast\" puts people on the deck (\"who\" is a crew id or \"commander\", \"at\" a floor cell, \"face\" se / sw / nw / ne, \"act\" idle / work / drink / sim, the last only in one of the two drill pods at 14,11 and 15,11); anyone not in the cast is out of sight. \"asleep\": true puts everybody where the scramble will find them. \"lines\" are spoken in order; \"who\" is a crew id, \"commander\", \"ORTHO\" or \"\" for a plain caption. \"sleepers\": true shows whoever is in a pod asleep in it, and \"portrait\" hangs one person's picture beside the scene. Never he or she of the Commander: the player chose. Nothing here may mention the Stewards.",
   "beats": [
+    {
+      "id": "hale", "header": "COMMANDER HALE  //  HYPERSLEEP BAY  //  0455 SHIP TIME", "focus": [ 7, 4 ], "sleepers": true, "portrait": "commander",
+      "cast": [ { "who": "commander", "at": [ 7, 3 ], "face": "sw", "act": "idle" } ],
+      "lines": [
+        { "who": "", "text": "Somebody has to stay awake. For ten years it has mostly been Hale." },
+        { "who": "commander", "text": "Okafor. Brandt. Both breathing. Novak's asleep against a pipe again." },
+        { "who": "", "text": "Hale obeyed an order once, and eleven people were left behind. Hale has counted heads every night since." },
+        { "who": "commander", "text": "Eight of them, and me. Good. Nobody gets left behind." }
+      ]
+    },
     {
       "id": "galley", "header": "ORBITAL ROUTE 7-C  //  DAY 3,650  //  0540 SHIP TIME", "focus": [ 6, 12 ],
       "cast": [

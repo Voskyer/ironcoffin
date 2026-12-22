@@ -12,7 +12,7 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
 | `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers, and pages earned in play). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded`, `door_chained` or `door_barred`; where each door stands is `TankLayout.Doors`). `rooms.json`: the rooms behind them. `debates.json`: what the crew say before a door may be opened, and the ways to do it. `hideout.json`: who or what has shut itself into Yard Access, 3-C | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
-| `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines | `Phase1/Prologue.cs` |
+| `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines; `sleepers` shows who is asleep in the pods, `portrait` hangs a face beside the scene | `Phase1/Prologue.cs` |
 | `missions/` | `missions.json` (dispatch, pep talk, target, arrival), `terrain.json` (ground, stopping places, what a halt offers), `encounters*.json` (what happens on the road: hails and breakdowns, `_intrigue`, `_ambush`), `halt_events.json` (choices at a halt), `guide.json` (the field manual of Mission 1), `opinions.json` (what the crew say about a road) | `Phase2/Route/RouteData.cs` |
 | `intercom/` | `intercom.json`: everything said over the voice pipes between decks | `Phase2/Intercom.cs` |
 | `balance/` | `gunnery.json`: every number the guns use (chances, costs, ranges, noise). Not story, but tuned the same way: edit, save, check | `Phase2/GunTable.cs` |
@@ -171,6 +171,8 @@ One entry for each door: `{ "id", "title", "text", "voices", "ways" }`.
 ```
 
 `lines` needs two or more entries for every topic in `topics.json` (the list is `Briefing.Raised`). `topics.json` gives each topic its tag and the Commander's replies (`label hint text requires effects`); keep at least two replies with no `requires`. Abandoned lines are used on the terminal, in watch broadcasts and on the suit radio; the stage moves from pleading to rage to paranoia with the days outside.
+
+**The Commander is never he or she.** The player picks a male or a female Hale when a run starts, and every line has to be true of both: say Hale, the Commander or you.
 
 ### Bios and talk (`bio` and `talk` in each person's file, `crew/talk.json`)
 

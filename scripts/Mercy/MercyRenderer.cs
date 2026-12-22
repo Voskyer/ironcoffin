@@ -100,7 +100,7 @@ public static class MercyRenderer
         list.Add((r.Cmdr.Pos.X + r.Cmdr.Pos.Y + 0.06f, () =>
         {
             CrewDraw.Draw(s, r.Cmdr, true, t);
-            IsoDraw.Label(s, Iso.ToScreen(r.Cmdr.Pos) + new Vector2(0, -66), "CMDR", new Color(1f, 0.85f, 0.4f), 11);
+            IsoDraw.Label(s, Iso.ToScreen(r.Cmdr.Pos) + new Vector2(0, -66), r.Cmdr.Surname, new Color(1f, 0.85f, 0.4f), 11);
             if (r.Working != null && r.Working != "door" && r.Near is { } job) Bar(s, Iso.ToScreen(r.Cmdr.Pos) + new Vector2(0, -84), job.Part);
         }));
 

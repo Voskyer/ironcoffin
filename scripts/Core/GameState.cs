@@ -16,9 +16,9 @@ public sealed class GameState
     public IEnumerable<CrewMember> Survivors => Crew.Where(c => c.Status == CrewStatus.Boarded);
     public IEnumerable<CrewMember> Abandoned => Crew.Where(c => c.Status == CrewStatus.Abandoned);
 
-    public static GameState NewRun()
+    public static GameState NewRun(bool femaleHale = false)
     {
-        var s = new GameState { Commander = CrewRoster.Commander() };
+        var s = new GameState { Commander = CrewRoster.Commander(femaleHale) };
         s.Crew.AddRange(CrewRoster.Crewmates());
         return s;
     }

@@ -769,6 +769,44 @@
       ]
     },
     {
+      "id": "uniform",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "WEAR IT PROPERLY. WE ARE A CREW NOW",
+          "hint": "+2 trust from everybody",
+          "text": "Collars were done up all along the table. One of them was done up for somebody else.",
+          "effects": {
+            "crew": {
+              "trust": 2
+            }
+          }
+        },
+        {
+          "label": "IT SUITS YOU",
+          "hint": "-4 stress, +2 trust",
+          "text": "They said it was only a jacket. They sat a little differently in it for the rest of the meal.",
+          "effects": {
+            "speaker": {
+              "stress": -4,
+              "trust": 2
+            }
+          }
+        },
+        {
+          "label": "WHO TOLD THEM OUR SIZES?",
+          "hint": "+1 stress for everyone, -2 alignment",
+          "text": "Everybody looked down at their own sleeves. They were exactly long enough.",
+          "effects": {
+            "alignment": -2,
+            "crew": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "ledger",
       "tag": "REACTION",
       "replies": [

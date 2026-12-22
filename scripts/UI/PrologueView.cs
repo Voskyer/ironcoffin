@@ -15,6 +15,9 @@ public partial class PrologueView : CanvasLayer
     public Button Auto { get; private set; }
     public HSlider Delay { get; private set; }
     ColorRect _veil;
+    PanelContainer _card;
+    TextureRect _face;
+    Label _caption;
     readonly Label[] _names = new Label[MaxLines], _words = new Label[MaxLines];
 
     public override void _Ready()
@@ -57,6 +60,19 @@ public partial class PrologueView : CanvasLayer
             row.AddChild(_names[i]); row.AddChild(_words[i]);
             lines.AddChild(row);
         }
+        _card = UiKit.Panel(UiKit.AmberDim, 8);
+        _card.SetAnchorsPreset(Control.LayoutPreset.TopRight);
+        _card.GrowHorizontal = Control.GrowDirection.Begin;
+        _card.OffsetRight = -48; _card.OffsetTop = 124;
+        root.AddChild(_card);
+        var file = new VBoxContainer();
+        file.AddThemeConstantOverride("separation", 6);
+        _card.AddChild(file);
+        _face = new TextureRect { CustomMinimumSize = new Vector2(256, 256), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, TextureFilter = CanvasItem.TextureFilterEnum.Nearest };
+        file.AddChild(_face);
+        _caption = UiKit.Title("", 16, UiKit.Amber);
+        _caption.HorizontalAlignment = HorizontalAlignment.Center;
+        file.AddChild(_caption);
         var pace = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         pace.AddThemeConstantOverride("separation", 12);
         pace.SetAnchorsPreset(Control.LayoutPreset.BottomLeft);
@@ -101,6 +117,13 @@ public partial class PrologueView : CanvasLayer
         string next = waiting && (auto || Time.GetTicksMsec() % 1000 < 640) ? auto ? $"NEXT IN {Mathf.Max(0f, (1f - open.Waited) * Settings.ReadDelay):0.0}" : "[E] / [SPACE] / CLICK  NEXT >" : "";
         _keys.Text = $"{next,-32}[ENTER] SKIP TO THE ALARM     [ESC] PAUSE";
         _header.Text = beat.Header;
+        _card.Visible = open.Pictured != null;
+        if (open.Pictured is { } who)
+        {
+            _face.Texture = Art.Tex(Art.PortraitOf(who));
+            _caption.Text = $"{who.Name.ToUpper()}\n{who.Role.ToUpper()}";
+            _card.Modulate = new Color(1f, 1f, 1f, 1f - open.Veil);
+        }
         _veil.Color = new Color(CrtSkin.Ink, open.Veil);
         for (int i = 0; i < MaxLines; i++)
         {

@@ -1,6 +1,6 @@
 """Cuts and paints the supporting fixtures from art we already own (no PixelLab). Run from the repo root: python3 tools/make_fixtures.py
 Every station needs ONE hero block plus DIFFERENT neighbours (CLAUDE.md, Station layout rule), so this makes the neighbours:
-half-height cabinets from the 64x96 tank wall blocks, one personal bunk per crewmate, clean table tops, the periscope and the reactor tower."""
+half-height cabinets from the 64x96 tank wall blocks, one personal bunk per crewmate, clean table tops and the reactor tower."""
 import colorsys
 from PIL import Image
 
@@ -105,48 +105,7 @@ for x in range(64):  # carry the lattice faces up another block, without a cap i
             tower.putpixel((x, y), r.getpixel((x, y)))
 save(tower, "reactor_tower")
 
-# ---- periscope: brass eyepiece box and grips on a steel column that runs up through the roof ----
-base = load("props/war_map")
-for x in range(64):
-    for y in range(32):
-        if abs(x - 31.5) / 27 + abs(y - 15.5) / 13.5 < 1:
-            base.putpixel((x, y), rgb(S1 if (x + 2 * y) % 9 else S2))
-peri = Image.new("RGBA", (64, 116))
-off = 116 - base.height
-peri.paste(base, (0, off), base)
-
-
-def rect(x0, y0, x1, y1, shades):
-    for x in range(x0, x1 + 1):
-        for y in range(y0, y1 + 1):
-            if x in (x0, x1) or y in (y0, y1):
-                c = INK
-            else:
-                c = shades[min(len(shades) - 1, (x - x0 - 1) * len(shades) // (x1 - x0 - 1))]
-            peri.putpixel((x, y), rgb(c))
-
-
-tube = [S3, S5, S6, S4, S3, S2]
-foot = off + 20
-rect(25, 0, 38, foot, tube)                                      # column
-for y in (10, 11, 44, 45):
-    rect(23, y - 1, 40, y + 2, ["6b4414", "a86a1c", "8a7443", "5a4a2c"])  # collars
-for y in range(14, 42, 6):
-    dots(peri, [(27, y), (36, y)], INK)                          # rivets
-rect(20, 50, 43, 68, ["5a4a2c", "8a7443", "8a7443", "5a4a2c", "5a4a2c"])  # head box
-rect(24, 54, 31, 62, [S0, "0f2a18"])                            # left eyepiece
-rect(33, 54, 40, 62, [S0, "0f2a18"])                            # right eyepiece
-dots(peri, [(27, 57), (28, 57), (36, 57), (37, 57)], "8be08a")
-rect(10, 60, 21, 64, [S5, S4, S3])                               # grips
-rect(42, 60, 53, 64, [S4, S3, S2])
-rect(8, 58, 12, 70, ["3a1d14", "5e2f1c"])
-rect(51, 58, 55, 70, ["5e2f1c", "3a1d14"])
-for x in range(20, 44):                                          # turntable ring
-    for y in range(foot - 5, foot + 4):
-        d = ((x - 31.5) / 13) ** 2 + ((y - foot + 0.5) / 5) ** 2
-        if 0.7 < d < 1.05:
-            peri.putpixel((x, y), rgb("a86a1c" if d < 0.95 else INK))
-save(peri, "periscope")
+# the periscope is painted art since v0.23: tools/make_drill_props.py
 
 # ---- seats: 32x32, ground centre at (16, 22), pad 10px up. A different one at every place (no clones); nine of them are personal ----
 def seat(name, shape, pad, pad_dark):

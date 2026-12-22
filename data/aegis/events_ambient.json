@@ -114,7 +114,7 @@
         },
         {
           "label": "ORDER HER TO SLEEP", "hint": "She will obey. She will not sleep.",
-          "text": "'Sir,' she says, and lies down with her eyes open. The headset is still warm when you pick it up, and there is something in it, very faint, like breathing in step with yours.",
+          "text": "'Commander,' she says, and lies down with her eyes open. The headset is still warm when you pick it up, and there is something in it, very faint, like breathing in step with yours.",
           "effects": { "who": { "okafor": { "fatigue": -15, "trust": -3 } }, "commander": { "stress": 5 } }
         },
         {

@@ -8,7 +8,7 @@ public static class CrewDraw
     static readonly Color SelectRing = new(1f, 0.8f, 0.2f);
 
     /// <summary>Has this person got real art for an action, or will the fallback be used?</summary>
-    public static bool Animated(CrewMember c, CrewAction a, Facing f = Facing.SE) => CrewSheets.Find(c.Id, a, f) != null;
+    public static bool Animated(CrewMember c, CrewAction a, Facing f = Facing.SE) => CrewSheets.Find(c, a, f) != null;
 
     public static void Draw(CanvasItem ci, CrewMember c, bool selected, float anim, Color? tint = null)
     {
@@ -20,7 +20,7 @@ public static class CrewDraw
             if (!a.Seated) IsoDraw.DrawEllipse(ci, floor, 14f, 7f, new Color(0, 0, 0, 0.5f));
             if (selected) IsoDraw.DrawEllipseRing(ci, floor, 19f, 9.5f, SelectRing, 2.5f);
         }
-        if (CrewSheets.Find(c.Id, a.Action, a.Facing) is { } sheet) Sheet(ci, sheet, a, ground, c.Id.Length * 7 + c.Id[0], tint);
+        if (CrewSheets.Find(c, a.Action, a.Facing) is { } sheet) Sheet(ci, sheet, a, ground, c.Id.Length * 7 + c.Id[0], tint);
         else Fallback(ci, c, ground, anim, tint);
     }
 

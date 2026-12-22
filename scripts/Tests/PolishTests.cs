@@ -40,7 +40,7 @@ public static class PolishTests
         var into = Pathfinder.FindPath(g, new GridPos(0, 6, 12), GridPos.Of(0, SimBay.Cells[0]));
         Check("drill: people get into a pod but never walk through one", past.Count > 0 && past.All(p => !SimBay.Cells.Contains(p.Cell)) && into.Count > 0 && into.Take(into.Count - 1).All(p => !SimBay.Cells.Contains(p.Cell)));
         Check("drill: three pods, three builds, each with its layers and a visor", SimBay.Pods.Values.Distinct().Count() == 3 && SimBay.Pods.Values.All(p => Art.Exists("props/" + p) && Art.Exists($"props/{p}_front"))
-            && Art.Exists("props/simvisor") && Art.Exists("props/simvisor_parked"));
+            && Art.Exists("props/simvisor_rig") && new[] { "a", "b", "c" }.All(x => Art.Exists("props/simvisor_" + x)));
 
         // table art
         var crew = GameState.NewRun();

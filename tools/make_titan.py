@@ -121,15 +121,7 @@ def tube(im, x0, x1, y0, y1, shades):
 
 
 STEEL, BRASS, OLIVE = [S3, S5, S6, S4, S3, S2, S1], ["6b4414", "a86a1c", "8a7443", "5a4a2c"], ["4b5235", "6f7750", "6f7750", "4b5235", "2f3423"]
-mortar = Image.new("RGBA", (64, 112))
-mortar.alpha_composite(load("props/cab_ribs"), (0, 48))
-for x0, foot in ((25, 57), (11, 65), (39, 65)):             # three upright tubes that go out through the roof
-    tube(mortar, x0, x0 + 14, 0, foot, OLIVE)
-    for y in (8, foot - 34):
-        tube(mortar, x0 - 1, x0 + 15, y, y + 4, BRASS)
-    tube(mortar, x0 + 3, x0 + 11, foot - 25, foot - 9, STEEL)   # loading door
-    tube(mortar, x0 + 6, x0 + 8, foot - 20, foot - 14, ["a52522"])
-save(mortar, "props/mortar")
+# the mortar is painted art since v0.23: tools/make_drill_props.py
 
 mines = Image.new("RGBA", (64, 72))
 mines.alpha_composite(load("props/cab_vent"), (0, 8))

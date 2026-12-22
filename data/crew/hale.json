@@ -1,6 +1,6 @@
 {
   "id": "hale",
-  "manner": "The Commander. These lines are never spoken: they are what he thinks while the others talk. Dry, decisive, and carrying the hatch.",
+  "manner": "The Commander. These lines are never spoken: they are what the Commander thinks while the others talk. The player chose a man or a woman, so never he or she. Dry, decisive, and carrying the hatch.",
   "lines": {
     "quiet": [
       "Nine places. I count them every morning before I count anything else.",
@@ -103,6 +103,9 @@
     "ally_gone": [
       "Nobody gets left behind. That's what I say. I've said it again this morning, to the mirror, to see if it still would."
     ],
+    "uniform": [
+      "Nine coats, the same blue. Yesterday we were nine people who had run for the same door. I did mine up to the neck so they'd see me do it."
+    ],
     "mission_over": [
       "We did as we were told, and we all came back. I should be able to stop there."
     ],
@@ -115,11 +118,11 @@
   },
   "requests": [],
   "abandoned": {},
-  "bio": "Commander of the ship for its ten years adrift, and of the Pale Anchor for as long as it lasts. Took the post because he had once followed an order that left eleven people behind, and wanted to be the one giving them. He counts the crew every morning before he counts anything else. He gave the word to shut the drop hatch. Nobody has asked him about it, and he wishes somebody would.",
+  "bio": "Commander of the ship for its ten years adrift, and of the Pale Anchor for as long as it lasts. Took the post after following an order that left eleven people behind, to be the one giving them. Counts the crew every morning before counting anything else. Gave the word to shut the drop hatch. Nobody has asked about it. Hale wishes somebody would.",
   "talk": {
     "self_ok": [
       "Two minutes with my back against the bulkhead and nobody needing anything. It's humming. So am I, apparently. I'd forgotten I did that.",
-      "I looked at my own face in the dead side of the radar glass. He looks as if he knows what he's doing. I'll take his word for it."
+      "I looked at my own face in the dead side of the radar glass. It looks as if it knows what it's doing. I'll take its word for it."
     ],
     "self_bad": [
       "Sat on the ladder with my forehead on the third rung. Counted to sixty, then to ninety. Then I got up, because nobody else is going to.",

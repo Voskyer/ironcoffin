@@ -47,6 +47,7 @@ public static class Art
         ci.DrawSetTransformMatrix(Transform2D.Identity);
     }
 
-    public static string SpriteOf(CrewMember c) => "people/" + c.Id;
-    public static string PortraitOf(CrewMember c) => "people/portrait_" + c.Id;
+    /// <summary>In uniform when it is on and painted, else in the clothes they came aboard in.</summary>
+    public static string SpriteOf(CrewMember c) => Exists("people/" + c.Look) ? "people/" + c.Look : "people/" + c.BaseLook;
+    public static string PortraitOf(CrewMember c) => Exists("people/portrait_" + c.Look) ? "people/portrait_" + c.Look : "people/portrait_" + c.BaseLook;
 }

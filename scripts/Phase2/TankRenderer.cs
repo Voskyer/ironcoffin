@@ -97,7 +97,7 @@ public static class TankRenderer
             if (!c.IsDead && c.Anim.Action == CrewAction.Sleep) continue;
             var at = c.IsDead ? c.Pos : c.Anim.At;
             if (!c.Deactivated && !c.Anim.Seated && c.Anim.Action != CrewAction.Shower) IsoDraw.DrawEllipseRing(t, Iso.ToScreen(at), 11f, 5.5f, new Color(c.Color, 0.6f), 1.5f);
-            string name = c.IsCommander ? "CMDR" : c.Name.Split(' ').Last().ToUpper();
+            string name = c.Surname.ToUpper();
             float w = font.GetStringSize(name, HorizontalAlignment.Left, -1, 10).X;
             var feet = Iso.ToScreen(at).Round();
             Rect2 Box(Vector2 at, float room = 5f) => new Rect2(at.X - w / 2f, at.Y - 10f, w, 13f).Grow(room);

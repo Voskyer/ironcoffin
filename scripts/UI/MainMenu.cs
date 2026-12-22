@@ -16,10 +16,13 @@ public partial class MainMenu : Control
     public Button OptionsKey { get; private set; }
     public Button QuitKey { get; private set; }
     public OptionsPanel Options { get; private set; }
+    /// <summary>MALE or FEMALE Hale, asked once at the start of every new run.</summary>
+    public CommanderPanel Pick { get; private set; }
+    public bool Picking => Pick.IsVisibleInTree();
     public string StatusText => _status.Text;
 
     Label _status, _ticker, _record;
-    Control _dim;
+    Control _dim, _pickDim;
     float _t, _tickerX;
     Godot.Collections.Dictionary _save;
 
@@ -96,6 +99,17 @@ public partial class MainMenu : Control
         Options.Closed += () => ShowOptions(false);
         centre.AddChild(Options);
 
+        // ---- who commands ----
+        _pickDim = UiKit.FullRect(new ColorRect { Color = new Color(0, 0, 0, 0.84f), Visible = false });
+        _pickDim.MouseFilter = MouseFilterEnum.Stop;
+        root.AddChild(_pickDim);
+        var middle = UiKit.FullRect(new CenterContainer());
+        _pickDim.AddChild(middle);
+        Pick = new CommanderPanel();
+        Pick.Closed += () => _pickDim.Visible = false;
+        Pick.Chosen += Begin;
+        middle.AddChild(Pick);
+
         Tick(0f);
         if (Tests.SmokeTests.Requested) Tests.MenuTests.Run(this);
         else if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--shots=")) is { } shots)
@@ -113,7 +127,15 @@ public partial class MainMenu : Control
         return b;
     }
 
-    public void NewRun() { App.Launch = LaunchMode.NewRun; App.I.GoTo(App.GameScene); }
+    /// <summary>NEW RUN asks who commands first; the run begins from there.</summary>
+    public void NewRun() { Pick.Pick(Settings.FemaleHale); _pickDim.Visible = true; }
+
+    public void Begin(bool female)
+    {
+        App.FemaleHale = female;
+        App.Launch = LaunchMode.NewRun;
+        App.I.GoTo(App.GameScene);
+    }
 
     public void Continue()
     {
@@ -150,6 +172,11 @@ public partial class MainMenu : Control
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (Picking)
+        {
+            if (e is InputEventKey { Pressed: true, Echo: false } k && Pick.Key(k.PhysicalKeycode)) GetViewport()?.SetInputAsHandled();
+            return;
+        }
         if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.Escape } && _dim.Visible)
         {
             ShowOptions(false);

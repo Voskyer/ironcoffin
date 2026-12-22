@@ -37,11 +37,15 @@ public partial class ScreenshotTool : Node
         await Shot("options_controls");
         menu.ShowOptions(false);
         menu.NewRun();
+        await Shot("commander_select");
+        menu.Begin(OS.GetCmdlineUserArgs().Contains("--female"));
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
         var main = (Main)GetTree().CurrentScene;
         var ship = main.Ship;
         var st = main.State;
+        bool looks = OS.GetCmdlineUserArgs().Contains("--looks-only");
+        if (looks) await LookShots.Intro(ship, Shot);
         // the cold open: the mock battle, then the Commander asking ORTHO for something to do
         foreach (string scene in new[] { "drill", "ask" })
         {
@@ -80,12 +84,13 @@ public partial class ScreenshotTool : Node
 
         main.InstantTransitions = true;
         st.Commander.PlaceAt(0, new Vector2I(27, 8));
-        foreach (var c in st.Crew.Where(c => c.Id != "volkova" || OS.GetCmdlineUserArgs().Contains("--all-aboard"))) c.Status = CrewStatus.Boarded;
+        foreach (var c in st.Crew.Where(c => c.Id != "volkova" || looks || OS.GetCmdlineUserArgs().Contains("--all-aboard"))) c.Status = CrewStatus.Boarded;
         bool mission = OS.GetCmdlineUserArgs().Contains("--mission-only");
         main.PlayOpening = mission || OS.GetCmdlineUserArgs().Contains("--gunnery-only");
         ship.Seal();
         var t = main.Tank;
         if (OS.GetCmdlineUserArgs().Contains("--gunnery-only")) { await GunneryShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
+        if (looks) { await LookShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (mission) { await MissionShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         t.Cycle.WatchDelay = 0.05f;
         t.SetDeck(2);

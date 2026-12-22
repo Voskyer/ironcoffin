@@ -6,9 +6,10 @@ namespace IronCoffin.Core;
 /// <summary>The starting complement: Commander + 8 crewmates (men and women) and the two Stewards.</summary>
 public static class CrewRoster
 {
-    public static CrewMember Commander() => new()
+    /// <summary>One person, two bodies: everything but the pictures is the same. The writing never says he or she of the Commander.</summary>
+    public static CrewMember Commander(bool female = false) => new()
     {
-        Id = "hale", Name = "Cmdr. Hale", Role = "Commander", Gender = "M", IsCommander = true,
+        Id = "hale", Name = "Hale", Role = "Commander", Gender = female ? "F" : "M", Body = female ? Wardrobe.FemaleHale : null, IsCommander = true,
         Trait = "Decisive", Flaw = "Guilt-ridden", Belief = "Nobody gets left behind",
         Color = new Color(0.86f, 0.70f, 0.28f), Status = CrewStatus.Commander, Speed = 5.6f, Stress = 15f, Zone = Zone.Command,
     };

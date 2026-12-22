@@ -223,7 +223,8 @@ def lifting(cell):
     return keep - seen
 
 
-def asleep(who):
+def asleep(who, bed=None):
+    """`bed` = whose blanket, when two looks share one bunk (hale_f sleeps in Hale's)."""
     sheet = Image.open(f"{SRC}sleep_{who}.png").convert("RGBA")
     out = Image.new("RGBA", sheet.size)
     n = sheet.width // 128
@@ -233,7 +234,7 @@ def asleep(who):
         pillow(im, 2.0)
         for x, y in lifting(cell):
             dot(im, x + 16, y - 14, cell.getpixel((x, y)))
-        blanket(im, who, 0.60, body=5.0, breath=0.35 * i)
+        blanket(im, bed or who, 0.60, body=5.0, breath=0.35 * i)
         over(im)
         out.alpha_composite(im.crop((16, 0, 128, 84)), (i * 128, 14))
     return out
@@ -283,6 +284,7 @@ if __name__ == "__main__":
     for who, im in beds.items():
         save(im, f"props/bunk_{who}")
         save(asleep(who), f"people/{who}/sleep")
+    save(asleep("hale_f", "hale"), "people/hale_f/sleep")
     double("volkova", "tanaka", "bunkbed_a", True)
     double("okafor", "novak", "bunkbed_b", False)
     beds = {who: made(who) for who in YARD}
