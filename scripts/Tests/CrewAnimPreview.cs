@@ -118,8 +118,7 @@ public partial class CrewAnimPreview : Node2D
             IsoDraw.Label(this, bed + new Vector2(0, 28), "OFF / BOOT / IDLE", UiKit.Phosphor, 9);
             return;
         }
-        foreach (var (part, cell) in new[] { ("head", Vector2.Zero), ("foot", new Vector2(0, 1)) })
-            DrawTexture(Art.Tex($"props/bunk_{part}_{_sleeper.Id}"), bed + Iso.ToScreen(cell) - new Vector2(32, 36));
+        DrawTexture(Art.Tex("props/bunk_" + _sleeper.Id), bed + Iso.ToScreen(new Vector2(0, 1)) - new Vector2(64, 68));
         CrewDraw.Draw(this, _sleeper, false, _anim);
         IsoDraw.Label(this, bed + new Vector2(-16, 50), "SLEEP", UiKit.Phosphor, 9);
     }

@@ -243,6 +243,14 @@
   "flaw_unsaid": "Afraid of something he won't name",
   "bio": "Signed on at nineteen as a stoker's boy, for one run, to pay for a course he had a place on. It has been ten years. Learned the ship by crawling through the parts of it nobody else could fit in, and can tell you which pipe is knocking and what it wants. Since the drift began he has asked for permission to do things he is already doing. There is something he saw, before the ship, that he has not told anybody.",
   "talk": {
+    "hull_new": [
+      "Is it true it's a Colossus? A real one? I did a week on Striders. The instructor said a Tier Three was for people who'd done something right.",
+      "I keep thinking they'll realise, sir. That it was meant for another crew and we just answered first."
+    ],
+    "hull_known": [
+      "I've been through all the crawlways. She's built for more of us. A lot more. I'd like permission to stop counting the empty lockers.",
+      "It doesn't feel like ours. It feels like we're minding it for somebody."
+    ],
     "holding_ok": [
       "I'm all right! Sorry. I am, though. The number two pump stopped knocking and I slept right through.",
       "Good. I think good. Is it all right to say good? It feels like it might hear."

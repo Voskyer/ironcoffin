@@ -135,7 +135,7 @@
     },
     {
       "id": "spanner", "when": "morning", "title": "0200",
-      "text": "Every door in the tank slammed at 0200. Every door but the galley's, which met {survivor}'s spanner and screamed. Two people were asleep on the other side of it. The spanner is bent and is now an ornament.",
+      "text": "Every door in the hull slammed at 0200. Every door but the galley's, which met {survivor}'s spanner and screamed. Two people were asleep on the other side of it. The spanner is bent and is now an ornament.",
       "effects": { "crew": { "trust": 5, "stress": -2 }, "who": { "reyes": { "trust": 3 } } }
     },
     { "id": "triage_drop", "when": "morning", "title": "MEDICAL", "text": "ONE MEDICAL KIT RELEASED FOR THE USE OF THE HEALTHY.", "effects": { "medkits": 1 } },

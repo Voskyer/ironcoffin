@@ -10,13 +10,14 @@ public partial class ShipHud : CanvasLayer
 {
     public ShipScene Ship;
     ColorRect _strobe;
+    UiRoot _root;
     Label _timer, _prompt, _flash, _roll, _banked;
     readonly PanelContainer[] _slots = new PanelContainer[CarryInventory.Capacity];
     readonly Label[] _slotLabels = new Label[CarryInventory.Capacity];
 
     public override void _Ready()
     {
-        var root = new UiRoot();
+        var root = _root = new UiRoot();
         AddChild(root);
         _strobe = new ColorRect { Color = new Color(1f, 0f, 0f, 0f) };
         root.AddChild(UiKit.FullRect(_strobe));
@@ -86,6 +87,8 @@ public partial class ShipHud : CanvasLayer
     public override void _Process(double delta)
     {
         if (Ship == null) return;
+        _root.Visible = Ship.Opening == null; // the cold open has the screen to itself
+        if (!_root.Visible) return;
         int secs = Mathf.CeilToInt(Ship.TimeLeft);
         _timer.Text = $"{secs / 60:00}:{secs % 60:00}";
         bool blink = Ship.TimeLeft < 10f && Mathf.PosMod(Ship.TimeLeft, 0.5f) < 0.25f;

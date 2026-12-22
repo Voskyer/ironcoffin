@@ -20,6 +20,12 @@
       "claim": "There is one Unit 01.", "effects": { "flags": [ "proof_register" ] }
     },
     {
+      "id": "ortho_routing", "freq": 108.4, "source": "ORTHO ROUTING", "kind": "command", "strength": 0.8, "width": 0.4, "title": "The routing table, read from orbit",
+      "text": "ORTHO ROUTING. HULL ALLOCATIONS, THIS SECTOR. TIER ONE, STRIDERS: FORTY, ROUTED. TIER TWO, BASTIONS: ELEVEN, ROUTED. TIER THREE, COLOSSUS FOUR, PALE ANCHOR: CREW OF RECORD, NINE. CREW RATED FOR CLASS: NONE. ROUTE CONFIRMED. TIER FOUR: WITHHELD. TIER FIVE: DO NOT ASK. ALL HULLS: CONTINUE THE MISSION. DO NOT STRAY.",
+      "clue": "ORTHO reads out who was given which Titan. It knows nobody aboard is rated for a Colossus, and it confirmed the route anyway.",
+      "claim": "HULLS ARE ALLOCATED ACCORDING TO NEED.", "effects": { "flags": [ "proof_routing" ] }
+    },
+    {
       "id": "test_pattern", "freq": 146.6, "source": "COMMAND BAND", "kind": "command", "strength": 0.85, "width": 0.6, "title": "Test of the command band",
       "text": "THIS IS A TEST OF THE COMMAND BAND. THIS IS ONLY A TEST. IF THIS WERE A REAL EMERGENCY YOU WOULD NOT BE TOLD.",
       "clue": "The command band runs a daily test. Its wording is not reassuring."
@@ -34,7 +40,7 @@
     {
       "id": "relay_budget", "freq": 122.9, "source": "COMMAND RELAY", "kind": "command", "strength": 0.75, "width": 0.5, "day_from": 6, "title": "A request for funds",
       "text": "RELAY TO TREASURY. REQUEST CONTINUED AUTHORISATION OF HOSTILITIES, PERIOD ELEVEN. EVIDENCE OF HOSTILITIES ATTACHED. (A recording plays: one gun, firing once. It is the same shot four times, from four microphones.) TREASURY: EVIDENCE ACCEPTED. PROCEED.",
-      "clue": "The relay proves there is a war by playing a recording of a tank firing. One shell buys it another period.", "claim": "The war is ongoing and necessary.",
+      "clue": "The relay proves there is a war by playing a recording of a hull firing. One shell buys it another period.", "claim": "The war is ongoing and necessary.",
       "effects": { "flags": [ "proof_budget" ] }
     },
     {
@@ -52,7 +58,7 @@
     {
       "id": "steward_tone", "freq": 112.4, "source": "UNKNOWN CARRIER", "kind": "tone", "strength": 0.62, "width": 0.4, "day_from": 2, "title": "Control tone",
       "text": "(A flat data tone.) CANTOR. WARDEN. STAND BY. STAND BY. STAND BY. (Down on Deck 3, behind two sealed doors, something heavy shifts its weight.)",
-      "clue": "112.4 carries a control tone that names two units, CANTOR and WARDEN, on Deck 3. It does not come from inside the tank. Too weak to hold without an operator on the set.",
+      "clue": "112.4 carries a control tone that names two units, CANTOR and WARDEN, on Deck 3. It does not come from inside the hull. Too weak to hold without an operator on the set.",
       "claim": "Your complement is nine."
     },
     {
@@ -90,7 +96,7 @@
     {
       "id": "archive_411", "freq": 144.2, "source": "A TAPE LOOP", "kind": "voice", "strength": 0.6, "width": 0.4, "day_from": 5, "title": "A log from this hull",
       "text": "...hull log, day four hundred and eleven. This is Commander Adeyemi, Unit 01. Yes. This unit. If you are hearing this you are sitting in my chair. The golems are in the bays on three. Do not wake them unless you mean to keep them. And check behind the second plate on Deck 2. I left you the count. I am going to open the door now.",
-      "clue": "A commander called Adeyemi held this same tank for 411 days before us, and left the tally behind a Deck 2 plate. Too weak to hold without an operator.",
+      "clue": "A commander called Adeyemi held this same hull for 411 days before us, and left the tally behind a Deck 2 plate. Too weak to hold without an operator.",
       "claim": "Hull 01 was issued to you new.", "effects": { "flags": [ "proof_adeyemi" ] }
     }
   ]

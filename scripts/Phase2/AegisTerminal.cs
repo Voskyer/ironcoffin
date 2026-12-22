@@ -71,7 +71,7 @@ public sealed partial class AegisTerminal
         foreach (var e in StoryData.Endings.Where(e => !_sim.Story.Has("end_" + e.Id) && e.Fits(_sim)))
         {
             _sim.Story.Flags.Add("end_" + e.Id);
-            _sim.FileRecord("OUTCOME", e.Id, "THE IRON COFFIN", e.Title, e.Text, e.Claim, e.Note);
+            _sim.FileRecord("OUTCOME", e.Id, Lore.Designation, e.Title, e.Text, e.Claim, e.Note);
             Traffic.Add(_sim.Fill(e.Text));
         }
     }

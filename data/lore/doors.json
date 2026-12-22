@@ -1,0 +1,60 @@
+{
+  "doors": [
+    {
+      "id": "1a", "look": "door_welded", "tag": "WELDED SHUT", "name": "BULKHEAD 1-A: GUNNERY ANNEX",
+      "text": "A pressure door, welded all the way round by somebody who was not in a hurry. The plate says GUNNERY ANNEX, CREW OF SIX. The bead is on this side.",
+      "inspect": "PUT YOUR EAR TO IT", "leave": "LEAVE IT",
+      "listen": "Nothing, for a long time. Then a small dry click, like a relay closing. It has power in there. Nothing you own feeds it.",
+      "claim": "BULKHEAD 1-A IS A STRUCTURAL PANEL. IT HAS NEVER BEEN A DOOR.", "note": "It has hinges."
+    },
+    {
+      "id": "1b", "look": "door_quarantine", "tag": "QUARANTINE", "name": "BULKHEAD 1-B: FORWARD CREW LOCK",
+      "text": "Red bands, a wax seal, a date with no year. Under the seal somebody has scratched a row of five short lines and never crossed them off.",
+      "inspect": "PUT YOUR EAR TO IT", "leave": "LEAVE THE SEAL ALONE",
+      "listen": "Air, moving slowly from one side of the door to the other. In, then out. You decide it is a vent.",
+      "claim": "QUARANTINE IS ROUTINE. THE PERIOD OF QUARANTINE IS: INDEFINITE.", "note": "Four seconds in, six seconds out. Vents do not do that."
+    },
+    {
+      "id": "1c", "look": "door_chained", "tag": "CHAINED", "name": "BULKHEAD 1-C: PORT SHELL LIFT",
+      "text": "The hand lift for the port magazine, chained through the wheel. The padlock is bigger than your fist and has been oiled this year.",
+      "inspect": "RATTLE THE CHAIN AND LISTEN", "leave": "LEAVE IT",
+      "listen": "It rings all the way down, past Deck 2 and past Deck 3. It goes on ringing after that. This hull has three decks.",
+      "claim": "LIFT 1-C SERVES THREE DECKS.", "note": "You counted. It is a longer drop than that."
+    },
+    {
+      "id": "2a", "look": "door_quarantine", "tag": "QUARANTINE", "name": "BULKHEAD 2-A: SECOND BUNK ROOM",
+      "text": "Berths 10 to 40, says the plate. This is a hull for forty people, and it was handed to nine. Red tape across the wheel, and tape over the tape.",
+      "inspect": "PUT YOUR EAR TO IT", "leave": "LET IT SLEEP",
+      "listen": "A cooling fan. A loose sheet of paper. Thirty empty beds make a kind of silence you could pick out of a line of others.",
+      "claim": "BERTHS 10 TO 40 ARE HELD FOR REINFORCEMENTS.", "note": "No date is given for the reinforcements."
+    },
+    {
+      "id": "2b", "look": "door_welded", "tag": "WELDED SHUT", "name": "BULKHEAD 2-B: OFFICERS' MESS",
+      "text": "A good door, once. Brass handle, a rubber foot to stop it slamming. The weld has been run straight across the handle.",
+      "inspect": "PUT YOUR EAR TO IT", "leave": "LEAVE IT",
+      "listen": "Cutlery. Faint, regular, all together, the way it rattles in a drawer when the engines turn over. The engines are not turning over.",
+      "claim": "THERE IS NO OFFICERS' MESS ABOARD THIS CLASS.", "note": "The other plates on this deck have the same screws."
+    },
+    {
+      "id": "3a", "look": "door_flooded", "tag": "FLOODED", "name": "BULKHEAD 3-A: BILGE GALLERY",
+      "text": "Black water has come up behind the glass of the gauge and stopped at the red line. There is a tide mark on the door, on the dry side, at about the height of your knee.",
+      "inspect": "KNOCK, AND LISTEN", "leave": "LEAVE IT",
+      "listen": "Your knock goes away through the water. A good while later it comes back. You knocked twice. It comes back three times.",
+      "claim": "BILGE GALLERY 3-A IS DRY.", "note": "Then the gauge is wrong, and so is the floor."
+    },
+    {
+      "id": "3b", "look": "door_welded", "tag": "WELDED SHUT", "name": "BULKHEAD 3-B: DRIVE HALL",
+      "text": "Behind this are the legs. Every Titan has a drive hall, and every engineer wants to see one. This one was shut at the yard, and the yard stamped the weld.",
+      "inspect": "PUT A HAND ON THE STEEL", "leave": "LEAVE IT",
+      "listen": "Warm, and shaking very slightly. Something the size of a street is standing up straight on the other side, and has been told to wait.",
+      "claim": "DRIVE CONTROL IS HELD BY ROUTING. THE CREW DO NOT REQUIRE ACCESS TO THE LEGS.", "note": "So you live in it, and ORTHO walks it."
+    },
+    {
+      "id": "3c", "look": "door_chained", "tag": "CHAINED", "name": "BULKHEAD 3-C: YARD ACCESS",
+      "text": "The door the builders used, chained on this side. The chain is newer than the door. Somebody has painted over the nameplate and missed a corner.",
+      "inspect": "RUB THE PAINT OFF THE CORNER", "leave": "LEAVE THE PAINT ALONE",
+      "listen": "PALE ANCHOR is on top. Under it is another coat, and another name, too worn to read, and under that one more. All in the same lettering.",
+      "claim": "THIS HULL WAS ISSUED TO YOU NEW.", "note": "Three names on one plate. You are the third crew, at least."
+    }
+  ]
+}

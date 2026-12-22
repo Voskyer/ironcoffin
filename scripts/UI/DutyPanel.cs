@@ -15,7 +15,7 @@ public partial class DutyPanel : CanvasLayer
     static readonly Zone[] Zones = { Zone.Command, Zone.Habitat, Zone.Engineering, Zone.OffDuty };
     static readonly string[] Work =
     {
-        "Radar, scope, cannon, bolters, magazine, radio, terminal", "Kitchen, medbay, keeping the place fit to live in",
+        "Radar, scope, two cannons, mortar, bolters, magazine, radio", "Kitchen, medbay, keeping the place fit to live in",
         "Core and coolant when hot, torpedoes, suits, or rounds", "Bunks, food, a wash, the corner with the tapes",
     };
     public TankScene Tank;
@@ -90,7 +90,7 @@ public partial class DutyPanel : CanvasLayer
         var v = Stack(3);
         v.AddChild(UiKit.Label("EMERGENCY ORDER (optional): pick a person, then the one station they must hold all day. Lapses at lights out.", 11, UiKit.PhosphorDim));
         var row = Row(3);
-        foreach (string id in new[] { "radar", "scope", "cannon", "magazine", "mgport", "mgstar", "radio", "terminal", "wartable" }) row.AddChild(OrderKey(id));
+        foreach (string id in new[] { "radar", "scope", "cannon", "cannon2", "magazine", "mortar", "mgport", "mgstar", "radio", "terminal", "wartable" }) row.AddChild(OrderKey(id));
         v.AddChild(row);
         row = Row(3);
         foreach (string id in new[] { "replicator", "medbay", "reactor", "coolant", "torpedo", "mgbelly", "cbrn", "hullhatch" }) row.AddChild(OrderKey(id));

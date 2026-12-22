@@ -210,6 +210,14 @@
   },
   "bio": "Quartermaster on three hulls before the ship, and on two of them the stores were short because somebody above her had sold them. She proved it both times and was moved on both times. Worked out in the second year of the drift that nobody was coming, and has been saving string ever since. She has a list of everything aboard, including the people.",
   "talk": {
+    "hull_new": [
+      "I priced it. The hull, not the stores. Then I priced us: nine people off a ship marked for scrap. The sums don't sit on the same page.",
+      "Nobody loses a Colossus by accident. I've seen stores go missing all my life. This is the first time I've been what went missing."
+    ],
+    "hull_known": [
+      "Somebody signed for this hull, and it wasn't us. One day they'll want it back, and they'll count what's in it.",
+      "Too much machine, too few people. I've done that sum on rations. I know how it comes out."
+    ],
     "holding_ok": [
       "Item one, I ate. Item two, nothing's gone missing. Item three, you're asking, and I don't know why yet.",
       "All right. I say it quietly. If you say it loudly somebody adjusts it."

@@ -13,7 +13,8 @@ public sealed class WorldItem
     public Vector2I Cell;
 }
 
-/// <summary>Phase 1: the 90-second scramble across the isometric ship deck.</summary>
+/// <summary>Phase 1: the 90-second scramble across the isometric ship deck. A new run opens with the cold open (Prologue.cs), during
+/// which the clock stands at 90 and nothing can be touched.</summary>
 public partial class ShipScene : Node2D
 {
     public const float Duration = 90f;
@@ -31,6 +32,10 @@ public partial class ShipScene : Node2D
     public string Prompt { get; private set; } = "";
     public string Flash { get; private set; } = "";
     public float FlashTime;
+    /// <summary>Play the cold open before the clock starts (a new run from the menu; not a restart).</summary>
+    public bool ColdOpen;
+    /// <summary>The cold open while it is running, else null.</summary>
+    public Prologue Opening { get; private set; }
     public Vector2? DebugMove; // smoke tests drive the Commander with this
 
     CrewMember Cmdr => State.Commander;
@@ -55,8 +60,44 @@ public partial class ShipScene : Node2D
         _cam.Position = Iso.ToScreen(Cmdr.Pos);
         _hud = new ShipHud { Ship = this };
         AddChild(_hud);
+        if (ColdOpen && PrologueData.Beats.Count > 0)
+        {
+            Opening = new Prologue(State);
+            AddChild(new UI.PrologueView { Ship = this });
+            Watch();
+        }
+        else BeginCountdown();
+    }
+
+    /// <summary>The alarm goes and the 90 seconds start.</summary>
+    void BeginCountdown()
+    {
+        Opening = null;
         Say("EMERGENCY CALL - SECTOR 9. ALL HANDS TO THE DROP HATCH.");
         Sfx?.Play("klaxon", -4f);
+        if (_cam == null) return;
+        _cam.Position = Iso.ToScreen(Cmdr.Pos);
+        _cam.ResetSmoothing();
+    }
+
+    /// <summary>Point the camera at the scene of the cold open, cutting (not panning) when the scene changes.</summary>
+    void Watch()
+    {
+        var want = Iso.ToScreen(Opening.Beat.Focus);
+        if (_cam.Position == want) return;
+        _cam.Position = want;
+        _cam.ResetSmoothing();
+        if (Opening.Beat.Alarm) Sfx?.Play("klaxon", -12f, 0.8f);
+    }
+
+    public void SkipOpening() { if (Opening != null) { Opening.Skip(); BeginCountdown(); } }
+
+    void PlayOpening(float dt)
+    {
+        Opening.Tick(dt);
+        if (Opening.Done) { BeginCountdown(); return; }
+        Watch();
+        foreach (var c in State.Crew.Prepend(Cmdr)) c.Anim.Tick(Opening.Pose(c), 0, dt);
     }
 
     public override void _Process(double delta)
@@ -70,6 +111,7 @@ public partial class ShipScene : Node2D
         if (Done) return;
         float fdt = (float)dt;
         _anim += fdt;
+        if (Opening != null) { PlayOpening(fdt); return; }
         TimeLeft = Mathf.Max(0f, TimeLeft - fdt);
         FlashTime = Mathf.Max(0f, FlashTime - fdt);
 
@@ -230,6 +272,12 @@ public partial class ShipScene : Node2D
     public override void _UnhandledInput(InputEvent e)
     {
         if (Done) return;
+        if (Opening != null)
+        {
+            if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.Enter or Godot.Key.KpEnter }) SkipOpening();
+            else if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.E or Godot.Key.Space } or InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Opening.Advance();
+            return;
+        }
         if (e is InputEventKey { Pressed: true, Echo: false } k)
         {
             if (k.PhysicalKeycode == Godot.Key.E) Interact();

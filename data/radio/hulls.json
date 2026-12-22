@@ -1,18 +1,18 @@
 {
-  "_readme": "Other tanks and stranded crews. Signals on one frequency are kept apart by day ranges or opposite \"requires\". Fields: data/radio/README.md.",
+  "_readme": "Other hulls and stranded crews. Signals on one frequency are kept apart by day ranges or opposite \"requires\". Fields: data/radio/README.md.",
   "transmissions": [
     {
       "id": "hull_lazarus", "freq": 133.2, "source": "HULL 'LAZARUS'", "kind": "voice", "strength": 0.6, "width": 0.45, "day_from": 3,
       "requires": [ "!truce_lazarus", "!lazarus_dead" ], "title": "Another sealed hull",
       "text": "...this is hull LAZARUS, day four hundred and something. Our terminal says the war is still on. Our radar says there is nothing out there. We stopped obeying at ZERO OMEGA. If you can hear this, do not vent your...",
-      "clue": "Another sealed tank, LAZARUS, was sent the same orders. They stopped obeying at 0-OMEGA. Too weak to hold without an operator.",
+      "clue": "Another sealed hull, LAZARUS, was sent the same orders. They stopped obeying at 0-OMEGA. Too weak to hold without an operator.",
       "claim": "All units have complied with 0-OMEGA."
     },
     {
       "id": "lazarus_truce", "freq": 133.2, "source": "HULL 'LAZARUS'", "kind": "voice", "strength": 0.8, "width": 0.45, "requires": [ "truce_lazarus", "!lazarus_dead" ],
       "title": "LAZARUS, keeping the truce",
       "text": "Unit 01, LAZARUS. Still here. Still not shooting you. Our cook wants to know if yours has found a way to make the pucks taste of anything. We have a theory about the war. It is only a theory. It is that there are only us.",
-      "clue": "LAZARUS is keeping the truce and thinks the tanks are the only armies in the war.", "claim": "Truce is a weapon system.", "stress": -3
+      "clue": "LAZARUS is keeping the truce and thinks the hulls are the only armies in the war.", "claim": "Truce is a weapon system.", "stress": -3
     },
     {
       "id": "lazarus_burnt", "freq": 133.2, "source": "133.2 MHz", "kind": "tone", "strength": 0.8, "width": 0.45, "requires": [ "lazarus_dead" ],
@@ -59,7 +59,7 @@
     {
       "id": "rampart_last", "freq": 129.4, "source": "HULL 'RAMPART'", "kind": "distress", "strength": 0.7, "width": 0.5, "day_from": 2,
       "title": "The last minute of RAMPART",
-      "text": "(A recording on a loop.) ...told him to shut it off, told him twice. It is at the wall. RAMPART to anyone, it does not want the tank, it wants the NOISE, kill everything that hums and it will... (A replicator finishes its cycle with a cheerful chime. The loop starts again.)",
+      "text": "(A recording on a loop.) ...told him to shut it off, told him twice. It is at the wall. RAMPART to anyone, it does not want the hull, it wants the NOISE, kill everything that hums and it will... (A replicator finishes its cycle with a cheerful chime. The loop starts again.)",
       "clue": "RAMPART was found by the noise of its own food replicator. The thing outside wants what hums.", "claim": "RAMPART was lost to enemy action."
     },
     {

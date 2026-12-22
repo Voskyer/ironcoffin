@@ -1,11 +1,11 @@
 # Radio transmissions
 
-Every `.json` file in this folder is loaded by `scripts/Phase2/RadioData.cs` when the tank starts. Add files freely; ids must be unique. `requires`, `effects` and `{tokens}` work exactly as described in `data/README.md`.
+Every `.json` file in this folder is loaded by `scripts/Phase2/RadioData.cs` when the hull starts. Add files freely; ids must be unique. `requires`, `effects` and `{tokens}` work exactly as described in `data/README.md`.
 
 | File | What it holds |
 |---|---|
 | `command.json` | A.E.G.I.S. beacons, the numbers station, encrypted pings that cross-reference orders |
-| `hulls.json` | Other tanks (LAZARUS, MERCY OF KANE, VESPER, RAMPART, ANVIL-6, HALCYON) |
+| `hulls.json` | Other hulls (LAZARUS, MERCY OF KANE, VESPER, RAMPART, ANVIL-6, HALCYON) |
 | `strangers.json` | Scavengers, the Congregation of the Quiet, the town, things that should not be on the air |
 | `abandoned.json` | Scripts spoken by whoever was left at the hatch, on their own suit radio |
 
@@ -37,4 +37,4 @@ Every `.json` file in this folder is loaded by `scripts/Phase2/RadioData.cs` whe
 
 ## Abandoned crew (`"cast": "abandoned"`)
 
-Leave out `freq`. The script is copied once per crewmate and only plays for someone who really was abandoned, on that person's suit frequency: Okafor 94.2, Brandt 95.2, Reyes 96.2, Tanaka 97.2, Volkova 98.2, Pereira 93.3, Novak 99.2, Kessler 100.2. **Keep 92.8 to 100.8 MHz free for these.** Use `{abandoned}` / `{abandoned_last}` for their name and `{survivor}` for someone still aboard. Stage the scripts with `day_from` / `day_to` (pleading, then rage, then paranoia). Their effects can lie to the tank: `"ghost": true` paints a false radar contact for the day.
+Leave out `freq`. The script is copied once per crewmate and only plays for someone who really was abandoned, on that person's suit frequency: Okafor 94.2, Brandt 95.2, Reyes 96.2, Tanaka 97.2, Volkova 98.2, Pereira 93.3, Novak 99.2, Kessler 100.2. **Keep 92.8 to 100.8 MHz free for these.** Use `{abandoned}` / `{abandoned_last}` for their name and `{survivor}` for someone still aboard. Stage the scripts with `day_from` / `day_to` (pleading, then rage, then paranoia). Their effects can lie to the hull: `"ghost": true` paints a false radar contact for the day.

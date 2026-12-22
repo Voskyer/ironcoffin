@@ -143,7 +143,7 @@ public sealed partial class DayCycle
 
     bool CheckLoss()
     {
-        string why = _sim.Hull <= 0f ? "THE HULL HAS FAILED.\nThe Iron Coffin lived up to its name."
+        string why = _sim.Hull <= 0f ? Lore.Hull("lost")
             : _sim.Humans.Count > 0 && _sim.Humans.All(h => h.Health <= 0f) ? "NO ONE IS LEFT BREATHING.\nA.E.G.I.S. marks the crew as expended."
             : null;
         if (why == null) return false;

@@ -219,6 +219,14 @@
   },
   "bio": "Was a ward surgeon in a fleet hospital until he refused to clear a wounded man for duty and was sent somewhere quieter. The ship was the quieter place. He writes to the families of everyone he has lost, though there has been nowhere to post a letter in ten years. Has never held a weapon and does not mean to start. Do not mistake that for softness.",
   "talk": {
+    "hull_new": [
+      "A Tier Three hull carries a surgeon, two orderlies and a ward. I found the ward. It is behind a welded door. I have the cot and the cupboard.",
+      "We were six weeks from being broken up for parts. One is not then handed the most expensive thing in the sector. I would call that a symptom."
+    ],
+    "hull_known": [
+      "I have stopped being grateful for it. Gratitude is for gifts. This was a placement.",
+      "Forty were meant to live in this hull. I find I keep my voice down, as one does in a house after a death."
+    ],
     "holding_ok": [
       "Well, thank you. I slept, I ate and I've no new patients. In my trade that's a holiday.",
       "I'm all right, Commander. You asked and waited for the answer. That's most of medicine, you know."

@@ -6,14 +6,15 @@ using IronCoffin.Phase2;
 namespace IronCoffin.UI;
 
 /// <summary>The Deck 1 comms console (planning, [T] or click the set). TUNER: sweep the band, hold a carrier until it locks.
-/// DOSSIER: every transmission intercepted so far, kept across days. Static, carrier tone and garbled speech follow the dial.</summary>
+/// DOSSIER: every transmission intercepted so far, kept across days. CODEX ([K]): the hull, the five Titan tiers and ORTHO. Static, carrier tone and garbled speech follow the dial.</summary>
 public partial class RadioPanel : CanvasLayer
 {
     public TankScene Tank;
     UiRoot _root;
     RadioDial _dial;
     Label _title, _source, _speech, _status, _entry;
-    Button _tunerTab, _dossierTab;
+    Button _tunerTab, _dossierTab, _codexTab;
+    int _mode = -1; // 0 tuner, 1 dossier, 2 codex
     Control _tuner, _dossier;
     VBoxContainer _list;
     int _listed = -1, _picked = -1;
@@ -21,7 +22,11 @@ public partial class RadioPanel : CanvasLayer
     string _lastLocked = "";
 
     RadioSet Radio => Tank.Radio;
-    public bool ShowingDossier => _dossier.Visible;
+    public bool ShowingDossier => _mode == 1;
+    public bool ShowingCodex => _mode == 2;
+    int Wanted => Tank.ShowCodex ? 2 : Tank.ShowDossier ? 1 : 0;
+    /// <summary>The page on show in the dossier or the codex (for the tests).</summary>
+    public string PageText => _entry.Text;
 
     public override void _Ready()
     {
@@ -43,10 +48,12 @@ public partial class RadioPanel : CanvasLayer
         _tunerTab = UiKit.Button("TUNER", 14);
         _dossierTab = UiKit.Button("DOSSIER [L]", 14);
         var close = UiKit.Button("[T] CLOSE", 14);
-        _tunerTab.Pressed += () => Tank.ShowDossier = false;
-        _dossierTab.Pressed += () => Tank.ShowDossier = true;
+        _codexTab = UiKit.Button("CODEX [K]", 14);
+        _tunerTab.Pressed += () => Tank.ShowDossier = Tank.ShowCodex = false;
+        _dossierTab.Pressed += () => { Tank.ShowDossier = true; Tank.ShowCodex = false; };
+        _codexTab.Pressed += () => Tank.ShowCodex = true;
         close.Pressed += () => Tank.ToggleRadio();
-        foreach (var b in new[] { _tunerTab, _dossierTab, close }) { b.CustomMinimumSize = new Vector2(150, 34); head.AddChild(b); }
+        foreach (var b in new[] { _tunerTab, _dossierTab, _codexTab, close }) { b.CustomMinimumSize = new Vector2(128, 34); head.AddChild(b); }
         v.AddChild(head);
         v.AddChild(UiKit.Chevrons(6f));
 
@@ -91,17 +98,19 @@ public partial class RadioPanel : CanvasLayer
         page.AddChild(reader);
         dossier.AddChild(page);
         v.AddChild(dossier);
-        ShowDossier(false);
+        Show(0);
     }
 
-    void ShowDossier(bool on)
+    void Show(int mode)
     {
-        _title.Text = on ? "COMMS LOG / DOSSIER" : "RADIO / COMMS CONSOLE";
-        _dossier.Visible = on;
-        _tuner.Visible = !on;
-        UiKit.Lit(_tunerTab, !on);
-        UiKit.Lit(_dossierTab, on);
-        if (on) { _listed = -1; _picked = -1; }
+        _mode = mode;
+        _title.Text = mode switch { 1 => "COMMS LOG / DOSSIER", 2 => "CODEX", _ => "RADIO / COMMS" };
+        _dossier.Visible = mode > 0;
+        _tuner.Visible = mode == 0;
+        UiKit.Lit(_tunerTab, mode == 0);
+        UiKit.Lit(_dossierTab, mode == 1);
+        UiKit.Lit(_codexTab, mode == 2);
+        _listed = -1; _picked = -1;
     }
 
     void TuneTo(float mhz)
@@ -121,9 +130,9 @@ public partial class RadioPanel : CanvasLayer
         if (_root.Visible && !show) Sfx.I?.StopLoops("static", "carrier", "garble");
         _root.Visible = show;
         if (!show) return;
-        if (Tank.ShowDossier != ShowingDossier) ShowDossier(Tank.ShowDossier);
+        if (Wanted != _mode) Show(Wanted);
         float dt = (float)delta;
-        if (!ShowingDossier)
+        if (_mode == 0)
         {
             float dir = Axis(Key.D, Key.Right) - Axis(Key.A, Key.Left);
             if (dir != 0f) TuneTo(Radio.Frequency + dir * (Input.IsPhysicalKeyPressed(Key.Shift) ? 0.6f : 5f) * dt);
@@ -139,7 +148,7 @@ public partial class RadioPanel : CanvasLayer
             : $"EMISSION TODAY: noise +{Radio.NoiseToday:0.#}  heat +{Radio.HeatToday:0.#}  (sweeping and locking are loud; capped at +{RadioSet.NoiseCap:0})     " +
               (Radio.Manned ? "OPERATOR AT THE SET: weak carriers will hold" : "NO OPERATOR: weak carriers will not hold");
         _status.AddThemeColorOverride("font_color", Radio.Powered ? UiKit.PhosphorDim : UiKit.Alarm);
-        if (ShowingDossier) Dossier();
+        if (_mode > 0) Dossier();
     }
 
     static float Axis(Key a, Key b) => Input.IsPhysicalKeyPressed(a) || Input.IsPhysicalKeyPressed(b) ? 1f : 0f;
@@ -150,7 +159,7 @@ public partial class RadioPanel : CanvasLayer
         var (tx, s) = Radio.Best();
         bool locked = Radio.LockProgress >= 1f && tx != null;
         var sfx = Sfx.I;
-        if (ShowingDossier || !Radio.Powered) sfx?.StopLoops("static", "carrier", "garble");
+        if (_mode > 0 || !Radio.Powered) sfx?.StopLoops("static", "carrier", "garble");
         else
         {
             sfx?.Loop("static", 0.05f + 0.4f * (1f - s));
@@ -185,16 +194,17 @@ public partial class RadioPanel : CanvasLayer
     /// <summary>Every page filed so far, newest first: orders, intercepts, sightings, the hatch, outcomes.</summary>
     void Dossier()
     {
-        var pages = Tank.Sim.Story.Dossier;
+        bool codex = ShowingCodex; // the codex reads top to bottom; the dossier newest first
+        var pages = codex ? Lore.Pages : Tank.Sim.Story.Dossier;
         if (_listed != pages.Count)
         {
-            if (_listed >= 0 || _picked < 0) _picked = pages.Count - 1;
+            if (_listed >= 0 || _picked < 0) _picked = codex ? 0 : pages.Count - 1;
             _listed = pages.Count;
             foreach (var c in _list.GetChildren()) c.QueueFree();
-            for (int i = pages.Count - 1; i >= 0; i--)
+            foreach (int i in codex ? Enumerable.Range(0, pages.Count) : Enumerable.Range(0, pages.Count).Reverse())
             {
                 int index = i;
-                var b = UiKit.Button($"D{pages[i].Day} {pages[i].Kind}  {pages[i].Title}", 12);
+                var b = UiKit.Button(codex ? pages[i].Title : $"D{pages[i].Day} {pages[i].Kind}  {pages[i].Title}", 12);
                 b.Alignment = HorizontalAlignment.Left;
                 b.ClipText = true;
                 b.CustomMinimumSize = new Vector2(310, 0);
@@ -211,6 +221,7 @@ public partial class RadioPanel : CanvasLayer
     /// <summary>A.E.G.I.S.'s version first, then what was actually heard or seen.</summary>
     public static string Page(Record r)
     {
+        if (r.Kind == "CODEX") return $"{r.Title.ToUpper()}\n{r.Source}\n\n{r.Text}" + (r.Note != "" ? $"\n\nNOTE: {r.Note}" : "");
         string what = r.Kind switch { "SCOPE" or "HATCH" => "WHAT YOU SAW", "RADIO" => "WHAT YOU HEARD", "ORDER" => "THE ORDER", _ => "RECORD" };
         return $"{r.Title.ToUpper()}\n{r.Source}  //  DAY {r.Day}\n\n" + (r.Claim != "" ? $"A.E.G.I.S. SAYS:\n{r.Claim}\n\n" : "") + $"{what}:\n{r.Text}" + (r.Note != "" ? $"\n\nNOTE: {r.Note}" : "");
     }
@@ -219,7 +230,8 @@ public partial class RadioPanel : CanvasLayer
     {
         if (!_root.Visible || e is not InputEventKey { Pressed: true, Echo: false } k) return;
         if (k.PhysicalKeycode == Key.T) Tank.ToggleRadio();
-        else if (k.PhysicalKeycode == Key.L) Tank.ShowDossier = !ShowingDossier;
+        else if (k.PhysicalKeycode == Key.L) { Tank.ShowDossier = !ShowingDossier; Tank.ShowCodex = false; }
+        else if (k.PhysicalKeycode == Key.K) Tank.ShowCodex = !ShowingCodex;
         else return;
         GetViewport().SetInputAsHandled();
     }

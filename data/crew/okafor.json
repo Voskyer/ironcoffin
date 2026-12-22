@@ -236,6 +236,14 @@
   },
   "bio": "Trained at the fleet signals school and passed out second. She has never said who came first. Stood the radar for ten quiet years aboard the ship and logged every one of them. She sleeps badly, so she listens instead, and she has the best ears aboard because of it. She has a sealed letter addressed to Command. It has been rewritten forty times.",
   "talk": {
+    "hull_new": [
+      "A Colossus, Commander. I looked up the crew list for the class. Forty names, all with commendations. I have a reprimand for a mislaid pencil.",
+      "The radar on this hull is three patterns newer than the manual I learned from. I keep waiting for somebody qualified to come and take it off me."
+    ],
+    "hull_known": [
+      "I've stopped asking why they gave us a Titan. Now I only ask it at night.",
+      "Every set aboard is better than I am. I have decided to be flattered, on the grounds that the other thing is worse."
+    ],
     "holding_ok": [
       "Fit for duty, Commander. I'm told people usually say more than that. I had a hot drink and nobody shouted.",
       "Four hours' sleep, consecutive. I checked the clock at both ends. I'm rather pleased with it."

@@ -1,0 +1,119 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using IronCoffin.Core;
+
+namespace IronCoffin.Phase1;
+
+public sealed record PrologueLine(string Who, string Text);
+public sealed record PrologueCast(string Who, Vector2I At, Facing Face, CrewAction Act);
+
+/// <summary>One scene of the cold open: where, who is standing there, what is said.</summary>
+public sealed class PrologueBeat
+{
+    public string Id, Header;
+    public Vector2 Focus;
+    /// <summary>Everybody is where the scramble will find them (pods, benches), not where the cast list puts them.</summary>
+    public bool Asleep, Alarm;
+    public List<PrologueCast> Cast = new();
+    public List<PrologueLine> Lines = new();
+}
+
+/// <summary>Reads res://data/prologue/. Every word of the opening is written there.</summary>
+public static class PrologueData
+{
+    public const string Dir = "res://data/prologue/", Commander = "commander";
+    public static readonly List<string> Errors = new();
+    static List<PrologueBeat> _beats;
+    public static List<PrologueBeat> Beats => _beats ??= DataFile.List(Dir, "beats", Errors).Select(b => Read(b.entry)).ToList();
+
+    static PrologueBeat Read(Godot.Collections.Dictionary d) => new()
+    {
+        Id = Sv.S(d, "id"), Header = Sv.S(d, "header"), Focus = Cell(d, "focus"), Asleep = Sv.B(d, "asleep"), Alarm = Sv.B(d, "alarm"),
+        Lines = DataFile.Objects(d, "lines").Select(l => new PrologueLine(Sv.S(l, "who"), Sv.S(l, "text"))).ToList(),
+        Cast = DataFile.Objects(d, "cast").Select(c => new PrologueCast(Sv.S(c, "who"), Cell(c, "at"),
+            System.Enum.TryParse<Facing>(Sv.S(c, "face"), true, out var f) ? f : Facing.SE,
+            Sv.S(c, "act") switch { "work" => CrewAction.OperateStation, "drink" => CrewAction.EatDrink, _ => CrewAction.Idle })).ToList(),
+    };
+
+    static Vector2I Cell(Godot.Collections.Dictionary d, string key) =>
+        d.ContainsKey(key) && d[key].AsGodotArray() is { Count: 2 } a ? new Vector2I(a[0].AsInt32(), a[1].AsInt32()) : Vector2I.Zero;
+}
+
+/// <summary>The cold open: ten years of nothing, shown in a handful of scenes on the ship deck before the alarm. While it runs the
+/// 90-second clock does not move and nothing can be picked up. [E] / click = next, [Enter] = skip it all. When it ends everybody is
+/// exactly where a run without it would have put them.</summary>
+public sealed class Prologue
+{
+    /// <summary>Seconds each line gets, how long a finished scene is held, and how long each one takes to come up out of the dark.</summary>
+    public const float LineTime = 2.7f, Hold = 2.4f, Fade = 0.5f;
+
+    readonly GameState _state;
+    readonly Dictionary<string, PrologueCast> _cast = new();
+    float _t;
+
+    public int Index { get; private set; }
+    public PrologueBeat Beat => PrologueData.Beats[Index];
+    public bool Done { get; private set; }
+    /// <summary>How many of the scene's lines are on screen, and how far the newest has been typed (0-1).</summary>
+    public int Shown => Mathf.Min(Beat.Lines.Count, 1 + (int)(_t / LineTime));
+    public float Typed => Shown < 1 + (int)(_t / LineTime) ? 1f : Mathf.Clamp((_t - (Shown - 1) * LineTime) * 1.1f, 0f, 1f);
+    /// <summary>1 = black, 0 = clear: each scene fades up, which also hides people changing places.</summary>
+    public float Veil => Mathf.Clamp(1f - _t / Fade, 0f, 1f);
+    /// <summary>People stand where the scene puts them (false while they are shown asleep, as the scramble draws them).</summary>
+    public bool Staged => !Beat.Asleep;
+
+    public Prologue(GameState state) { _state = state; Stage(0); }
+
+    public void Tick(float dt)
+    {
+        if (Done) return;
+        _t += dt;
+        if (_t > Beat.Lines.Count * LineTime + Hold) Next();
+    }
+
+    /// <summary>[E] or a click: finish the lines of this scene, or go on to the next.</summary>
+    public void Advance()
+    {
+        if (Done) return;
+        if (Shown < Beat.Lines.Count || Typed < 1f) _t = Beat.Lines.Count * LineTime;
+        else Next();
+    }
+
+    public void Skip() { if (!Done) Finish(); }
+
+    void Next() { if (Index + 1 >= PrologueData.Beats.Count) Finish(); else Stage(Index + 1); }
+
+    void Stage(int index)
+    {
+        Index = index;
+        _t = 0f;
+        _cast.Clear();
+        foreach (var c in Beat.Cast) _cast[c.Who] = c;
+        if (Beat.Asleep) { Home(); return; }
+        foreach (var c in Everyone())
+            if (_cast.TryGetValue(Key(c), out var mark)) { c.PlaceAt(0, mark.At); c.Facing = mark.Face; }
+    }
+
+    void Finish() { Home(); Done = true; }
+
+    /// <summary>Everybody back to where the scramble starts.</summary>
+    void Home()
+    {
+        _state.Commander.PlaceAt(0, ShipLayout.CommanderSpawn);
+        foreach (var c in _state.Crew) c.PlaceAt(0, ShipLayout.CrewSpawn(c.Id));
+    }
+
+    IEnumerable<CrewMember> Everyone() => _state.Crew.Prepend(_state.Commander);
+    string Key(CrewMember c) => c == _state.Commander ? PrologueData.Commander : c.Id;
+
+    /// <summary>Not in this scene, so not drawn.</summary>
+    public bool Hidden(CrewMember c) => !Done && Staged && !_cast.ContainsKey(Key(c));
+
+    public CrewPose Pose(CrewMember c) => Staged && _cast.TryGetValue(Key(c), out var mark)
+        ? new CrewPose(mark.Act, mark.Face, c.Pos) : new CrewPose(CrewAction.Idle, c.Facing, c.Pos);
+
+    /// <summary>The name shown in front of a line: a crew id, "commander", or anything else as written (ORTHO).</summary>
+    public string Speaker(string who) => who == PrologueData.Commander ? _state.Commander.Name.ToUpper()
+        : _state.Crew.FirstOrDefault(c => c.Id == who) is { } c ? c.Name.ToUpper() : who;
+}

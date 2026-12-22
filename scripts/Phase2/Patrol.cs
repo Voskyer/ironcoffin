@@ -17,6 +17,10 @@ public static class InspectSpots
 
     public static List<InspectSpot> On(int deck) => (_all ??= Build())[deck];
 
+    /// <summary>Straight behind one of the big 2x2 machines, where the camera would see nothing but a name.</summary>
+    static bool Hidden(int deck, DeckGrid g, Vector2I c) =>
+        new[] { new Vector2I(1, 1), new Vector2I(1, 0), new Vector2I(0, 1) }.Any(n => g.IsProp(c.X + n.X, c.Y + n.Y) && g.At(c + n) != 'B' && TankArt.PropTile(deck, c + n) == TankArt.Covered);
+
     static Dictionary<int, List<InspectSpot>> Build()
     {
         var used = TankLayout.BuildStations().SelectMany(s => s.Access.Select(a => (s.Deck, a))).ToHashSet();
@@ -28,7 +32,7 @@ public static class InspectSpots
             for (int x = 0; x < g.Width; x++)
             {
                 var c = new Vector2I(x, y);
-                if (g.At(c) is not ('.' or ',') || used.Contains((d, c))) continue;
+                if (g.At(c) is not ('.' or ',') || used.Contains((d, c)) || Hidden(d, g, c)) continue;
                 // a wall fixture or the back of a machine first: those are what the camera sees people leaning into
                 foreach (var f in new[] { Facing.NE, Facing.NW, Facing.SE, Facing.SW })
                 {

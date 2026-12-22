@@ -15,7 +15,7 @@ public sealed partial class TankSim
                 Body = $"{WatchNames[Watch]}: the radar operator calls a contact.\nProfile: {t.Kind}. Bearing {t.Bearing:000}, range {t.Distance:0}.\nNoise {Noise:0}. It hunts by sound." }
             : new GameEvent { Kind = "contact", Title = "SOMETHING OUTSIDE",
                 Body = $"{WatchNames[Watch]}: a long scrape runs down the outer hull, then stops.\nRadar is dark. You have no idea what it is or where it went." };
-        e.Add("FIRE MAIN GUN", Fire, FireHint, CanFire);
+        LongRange(e.Add("FIRE MAIN GUN", Fire, FireHint, CanFire));
         e.Add("GO SILENT", () => { SetSilentRunning(true); return "All hands: silent running. Lights out."; }, "Power, radar and guns off. Cold.", !SilentRunning);
         e.Add("HOLD POSITION", () => "Holding. Everyone listens to the hull.", "Do nothing for now.");
         return e;
@@ -24,7 +24,7 @@ public sealed partial class TankSim
     GameEvent HullImpactEvent() => CloseIn(new GameEvent
     {
         Kind = "impact", Title = "HULL IMPACT",
-        Body = $"THUD. THUD. Something is ON the Iron Coffin.\nHull integrity {Hull:0}%. The crew are staring at the ceiling.",
+        Body = $"THUD. THUD. Something is ON the Pale Anchor.\nHull integrity {Hull:0}%. The crew are staring at the ceiling.",
     }
     .Add("FIRE MAIN GUN", Fire, FireHint, CanFire)
     .Add("GO SILENT", () => { SetSilentRunning(true); NoiseSpike = 0f; return "Silent running. Pray it loses interest."; }, "Starve it of noise.", !SilentRunning)

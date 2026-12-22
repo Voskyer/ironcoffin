@@ -7,7 +7,7 @@
         "effects": { "compliance": 11, "silent": false, "noise": 15, "threat": 15, "belief": { "Shoot first": { "trust": 5 } }, "schedule": [ { "id": "shell_issue", "days": 2 } ] } },
       "defy": { "text": "You stay hidden. Command calls it cowardice. {survivor} calls it Tuesday.",
         "effects": { "compliance": -10, "crew": { "stress": -3 }, "schedule": [ { "id": "coward_notice", "days": 2 } ] } },
-      "defer": { "text": "You ask for a definition of 'contact'. It sends back a photograph of a tank.", "effects": {} }
+      "defer": { "text": "You ask for a definition of 'contact'. It sends back a photograph of a hull.", "effects": {} }
     },
     {
       "id": "17-HAMMER", "category": "war", "day_from": 5, "requires": [ "shells>=1", "!kane_dead" ], "title": "Fire on coordinates",
@@ -34,7 +34,7 @@
     {
       "id": "26-BEACON", "category": "war", "day_from": 6, "title": "Light the lamp",
       "text": "SWITCH ON THE EXTERNAL RECOVERY LAMP FOR ONE HOUR. A RECOVERY CREW IS NEAR. IF NO RECOVERY CREW ARRIVES, THE LAMP HAS WORKED AS INTENDED.",
-      "obey": { "text": "For one hour the Iron Coffin is the brightest thing in the sector. No recovery crew arrives. Something else slows down to look.",
+      "obey": { "text": "For one hour the Pale Anchor is the brightest thing in the sector. No recovery crew arrives. Something else slows down to look.",
         "effects": { "compliance": 10, "noise": 10, "threat": 35, "crew": { "stress": 6 }, "schedule": [ { "id": "lamp_reward", "days": 2 } ] } },
       "defy": { "text": "The lamp stays dark. Two kilometres off, another one comes on, burns for eleven minutes, and goes out all at once.",
         "effects": { "compliance": -9, "crew": { "stress": 4 }, "flags": [ "proof_lamp" ],

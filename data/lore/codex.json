@@ -1,0 +1,54 @@
+{
+  "_readme": "The world as the crew know it. \"hull\" is the player's machine: its name is shown on the HUD, the terminal, the menu and every dossier. \"codex\" pages are shown in the CODEX tab of the comms console, in this order. Nothing here may mention the Stewards: the codex can be read on day 1.",
+  "hull": {
+    "name": "PALE ANCHOR", "class": "COLOSSUS-IV", "designation": "COLOSSUS-IV // PALE ANCHOR",
+    "tier": "TIER III  COLOSSUS-CLASS", "authority": "ORTHO",
+    "menu": "TIER III COLOSSUS-CLASS TITAN  //  THREE DECKS  //  NO WINDOWS",
+    "terminal": "ROUTED BY ORTHO  //  HULL COLOSSUS-IV // PALE ANCHOR  //  TIER III",
+    "ticker": "ORTHO ROUTING: CONTINUE THE MISSION. DO NOT STRAY.  //  HULL ALLOCATION: PENDING  //  ",
+    "welcome": "HATCH SEALED. Welcome aboard COLOSSUS-IV // PALE ANCHOR. No windows. Trust the instruments.",
+    "lost": "THE HULL HAS FAILED.\nThe Pale Anchor was an iron coffin after all.",
+    "boarding": "Dropping into COLOSSUS-IV // PALE ANCHOR...",
+    "left_behind": "The Pale Anchor walks into the dark, commanderless."
+  },
+  "codex": [
+    {
+      "id": "hull", "title": "COLOSSUS-IV // PALE ANCHOR", "source": "HULL OF RECORD  //  TIER III",
+      "text": "Your machine. A Colossus-Class Titan, fourth pattern, hull name PALE ANCHOR. Three crewed decks stacked inside the chest: command and gunnery, habitat, engineering. Two main cannons, a siege mortar, three bolters, a torpedo rack and a mine chute. It was built for a crew of forty. It was issued to nine.\n\nThere are no windows. A Titan is too valuable to have holes in it. What is outside reaches you as a blip on the radar, a thud on the plating, and whatever the terminal chooses to print.",
+      "note": "Crews call every Titan an iron coffin, whatever it says on the plate. The yards do not like the name. The crews have never needed permission."
+    },
+    {
+      "id": "ortho", "title": "ORTHO", "source": "ORBITAL ROUTING AND DIRECTIVE AUTHORITY",
+      "text": "ORTHO is the voice from orbit. It routes every ship, allocates every hull and issues every directive. For ten years its whole message to your ship was one line: CONTINUE THE MISSION. DO NOT STRAY. Nobody aboard was ever told what the mission was.\n\nORTHO does not speak to a hull on the ground. It sends. The Command Terminal bolted into Deck 1, A.E.G.I.S., prints what it is sent and sees that it is carried out. ORTHO routes. A.E.G.I.S. prints.",
+      "note": "You have never met anybody who has met anybody from ORTHO."
+    },
+    {
+      "id": "tier_1", "title": "TIER I: SKIRMISH STRIDERS", "source": "TITAN CLASS LADDER  //  1 OF 5",
+      "text": "Light recon and patrol frames. Two legs, one gun, a crew of three who sit close enough to share a flask. Fast, cheap, and built by the thousand. A Strider is what a crew like yours is rated for, on a good day.",
+      "note": "Brandt trained on one. He says it was like going to war in a wardrobe."
+    },
+    {
+      "id": "tier_2", "title": "TIER II: BASTION WALKERS", "source": "TITAN CLASS LADDER  //  2 OF 5",
+      "text": "Line-holder hulls. A Bastion walks to a place and stands on it until told otherwise. Crew of twelve, one deck, armour thicker than it is clever. Most of what holds a front is Bastions, and most of what is found burned out on one is Bastions too."
+    },
+    {
+      "id": "tier_3", "title": "TIER III: COLOSSUS-CLASS", "source": "TITAN CLASS LADDER  //  3 OF 5",
+      "text": "Mid-heavy war-engines. Three decks, a containment core, twin main guns, a full command suite. A Colossus is the smallest Titan that can fight a campaign alone, and the largest that is ever sent to do it. PALE ANCHOR is a Colossus, fourth pattern.\n\nA Colossus costs more than the ship you spent ten years on, by a wide margin. They are crewed by picked people with clean records.",
+      "note": "You are not picked people. Your ship was six weeks from the breakers. Somebody put scrap-bound survivors into this on purpose, or somebody made a very expensive mistake, and ORTHO does not make mistakes."
+    },
+    {
+      "id": "tier_4", "title": "TIER IV: SIEGE CITADELS", "source": "TITAN CLASS LADDER  //  4 OF 5",
+      "text": "Super-heavy breachers. A Citadel is walked up to a fortress and left there until the fortress is a different shape. Crews of two hundred, their own foundry, their own chaplain. You feel one through the ground an hour before radar has it."
+    },
+    {
+      "id": "tier_5", "title": "TIER V: CATHEDRAL HULKS", "source": "TITAN CLASS LADDER  //  5 OF 5",
+      "text": "Mythic walking fortresses. Nobody aboard has seen one. Reyes knows a man who heard one go by in the night and thought it was weather. The yards say four were built. The crews say you can tell where the four are by where the maps stop.",
+      "note": "No Cathedral Hulk has ever been reported lost. Nor has one ever been reported found."
+    },
+    {
+      "id": "plate", "title": "THE BUILDER'S PLATE", "source": "DECK 3, BESIDE THE HULL HATCH",
+      "text": "Brass, a hand wide, riveted at the corners. YARD 12. COLOSSUS PATTERN FOUR. HULL NAME: PALE ANCHOR. CREW OF RECORD: 40. Below that a line for the date of commissioning, which has been filed flat.",
+      "note": "The paint round the plate is thicker than the paint on the rest of the wall."
+    }
+  ]
+}

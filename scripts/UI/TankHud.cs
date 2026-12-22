@@ -70,9 +70,14 @@ public partial class TankHud : CanvasLayer
         _scope = UiKit.Button("PERISCOPE [V]", 13);
         _scope.Pressed += () => Tank.ToggleScope();
         lv.AddChild(_scope);
-        var log = UiKit.Button("COMMS LOG / DOSSIER [L]", 13);
+        var books = new HBoxContainer();
+        books.AddThemeConstantOverride("separation", 5);
+        var log = UiKit.Button("DOSSIER [L]", 13);
         log.Pressed += () => Tank.OpenDossier();
-        lv.AddChild(log);
+        var codex = UiKit.Button("CODEX [K]", 13);
+        codex.Pressed += () => Tank.OpenCodex();
+        foreach (var b in new[] { log, codex }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; books.AddChild(b); }
+        lv.AddChild(books);
         _silentStripe = UiKit.Chevrons(6f, CrtSkin.Blood2);
         lv.AddChild(_silentStripe);
         _silent = UiKit.Button("SILENT RUNNING [SPACE]", 13, heavy: true);
@@ -149,7 +154,7 @@ public partial class TankHud : CanvasLayer
             DayPhase.Event => $"EVENT - {c.WatchLabel}",
             _ => "LOST",
         };
-        _phase.Text = $"IRON COFFIN  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? "SILENT RUNNING" : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
+        _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? "SILENT RUNNING" : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
         _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.GaugeHeat:0}  STABILITY {s.ReactorStability:0}%   " +
                        $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
         _stores.Text = $"RATIONS {s.Rations:0.#}  WATER {s.Water:0.#}  PUCKS {s.Pucks:0}  COOLANT {s.Coolant:0}  SHELLS {s.Shells:0}  " +
@@ -181,7 +186,7 @@ public partial class TankHud : CanvasLayer
             : "";
 
         var p = Tank.Aegis.Pending;
-        _aegis.Text = $"{AegisTerminal.Name}  OBEYED {Tank.Aegis.Obeyed}  DEFIED {Tank.Aegis.Defied}  DEFERRED {Tank.Aegis.Deferred}" +
+        _aegis.Text = $"{Lore.Tier}\nROUTED BY {Lore.Authority}\n{AegisTerminal.Name}  OBEYED {Tank.Aegis.Obeyed}  DEFIED {Tank.Aegis.Defied}  DEFERRED {Tank.Aegis.Deferred}" +
                       (p != null ? $"\nOPEN ORDER: {p.Code}" : "");
         _log.Text = string.Join("\n", s.Log.Skip(Mathf.Max(0, s.Log.Count - 7)).Select(l => "> " + l));
         _hint.Text = Tank.Hint;

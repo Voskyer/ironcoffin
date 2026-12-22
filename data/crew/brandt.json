@@ -193,6 +193,14 @@
   },
   "bio": "Gunner, son of a gunner, and the brother of somebody he only mentions when he has had a drink. Fired the main gun in anger twice before the ship, and hit both times. Then ten years of firing at nothing. He drinks to stop his hands shaking and they shake because he drinks. Knows every joke about it already. Would step in front of any one of them and complain the whole way down.",
   "talk": {
+    "hull_new": [
+      "Two main guns, boss. Two. Last hull they gave me had one, and the breech was held on with a belt. Somebody's made a mistake and I'm not telling them.",
+      "You know what a Colossus costs? Neither do I. That's the point. They don't tell people like us numbers like that."
+    ],
+    "hull_known": [
+      "I've fired guns for twenty years and never had one this good. It worries me. Good kit means somebody expects it used.",
+      "They scrap crews like us. They don't crown them. So I keep looking for the catch, and all I find is more gun."
+    ],
     "holding_ok": [
       "Can't grumble, boss. Well, I can. But it'd be for the exercise.",
       "Hands are good today. Look at that. You could stand a pint on that. If there was a pint."

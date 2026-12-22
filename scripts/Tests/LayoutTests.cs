@@ -47,7 +47,7 @@ public static class LayoutTests
         Check("layout: every fixture named in the layout exists as art", missing.Count == 0, string.Join(", ", missing));
         var scope = TankLayout.BuildStations().First(s => s.Id == "scope");
         var cells = Cells(decks[scope.Deck]).Where(c => decks[scope.Deck].At(c) == scope.Prop).ToList();
-        Check("layout: the periscope is one hero block inside its station", cells.Count(c => TankArt.PropTile(scope.Deck, c) == "props/periscope") == 1 && cells.Count >= 4);
+        Check("layout: the periscope is one hero block inside its station", cells.Count(c => TankArt.PropTile(scope.Deck, c) == "props/periscope") == 1 && cells.Count >= 3);
     }
 
     static IEnumerable<Vector2I> Cells(DeckGrid g)

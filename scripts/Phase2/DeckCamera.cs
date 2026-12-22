@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 using IronCoffin.Core;
 
@@ -16,6 +17,9 @@ public sealed class DeckCamera
     public readonly Camera2D Node = new() { Zoom = Vector2.One * DefaultZoom };
     public float Zoom { get => Node.Zoom.X; set => Node.Zoom = Vector2.One * Mathf.Clamp(value, MinZoom, MaxZoom); }
 
+    /// <summary>Deck 1 is framed a little to the right, so that both main cannons stand clear of the side panels.</summary>
+    static readonly Dictionary<string, float> Lean = new() { [TankLayout.DeckNames[0]] = 36f };
+
     /// <summary>How far the player has panned from the middle of the deck. Kept when the deck changes, so you stay over the same spot.</summary>
     Vector2 _pan, _middle, _half;
     bool _talk;
@@ -28,7 +32,7 @@ public sealed class DeckCamera
         for (int y = 0; y < g.Height; y++)
         for (int x = 0; x < g.Width; x++)
             if (g.At(x, y) != ' ') seen = seen.Expand(Iso.ToScreen(new Vector2(x, y)) + new Vector2(0, x == 0 || y == 0 ? -TallWall : 0f));
-        _middle = seen.GetCenter() + new Vector2(0, 14); // the near side matters more than the tops of the far walls
+        _middle = seen.GetCenter() + new Vector2(Lean.GetValueOrDefault(g.Name), 14); // the near side matters more than the tops of the far walls
         _half = seen.Size / 2f;
         if (recentre || talk != _talk) _pan = Vector2.Zero;
         _talk = talk;

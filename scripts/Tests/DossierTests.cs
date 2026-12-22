@@ -26,7 +26,7 @@ public static class DossierTests
         t.CareOpen = true;
         ClickPicture(t, mate);
         var p = Panel(t);
-        Check("dossier: clicking a portrait opens that person's file and closes the other sheets", t.FileOn == mate && p.Open && !t.CareOpen && p.TalkKeys.Count == 5, $"{t.FileOn?.Id} {p.TalkKeys.Count}");
+        Check("dossier: clicking a portrait opens that person's file and closes the other sheets", t.FileOn == mate && p.Open && !t.CareOpen && p.TalkKeys.Count == 6, $"{t.FileOn?.Id} {p.TalkKeys.Count}");
         p.TalkKeys["holding"].EmitSignal(BaseButton.SignalName.Pressed);
         p._Process(Dt);
         string said = t.FileReply;
@@ -72,7 +72,7 @@ public static class DossierTests
         for (int d = 0; d < 3; d++)
         {
             var tags = TankTags.Layout(t, d);
-            if (tags.Count != t.Stations.Count(s => s.Deck == d)) bad.Add($"deck {d + 1}: {tags.Count} tags");
+            if (tags.Count != t.Stations.Count(s => s.Deck == d) + Bulkheads.All.Count(b => b.Deck == d)) bad.Add($"deck {d + 1}: {tags.Count} tags");
             for (int i = 0; i < tags.Count; i++)
             {
                 if (tags[i].Anchor.DistanceTo(tags[i].Plate.GetCenter()) > 90f) bad.Add($"{tags[i].Text} is far from its station");
@@ -80,7 +80,7 @@ public static class DossierTests
                     if (tags[i].Plate.Intersects(tags[j].Plate)) bad.Add($"{tags[i].Text} over {tags[j].Text}");
             }
         }
-        Check($"tags: no station label covers another on any deck{(t.Sim.StewardsKnown ? " (Stewards known)" : "")}", bad.Count == 0, string.Join("; ", bad.Take(4)));
+        Check($"tags: no station or door label covers another on any deck{(t.Sim.StewardsKnown ? " (Stewards known)" : "")}", bad.Count == 0, string.Join("; ", bad.Take(4)));
     }
 
     static void Rounds(TankScene t)

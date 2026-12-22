@@ -107,7 +107,7 @@ public static class CrewAnimTests
 
         Go(hale, "bunks");
         Check("anim: sleepers lie in their own bunk frame", hale.Anim.Action == CrewAction.Sleep
-            && TankArt.PropTile(1, Iso.Round(hale.Anim.At)) == "props/bunk_head_hale" && TankArt.PropTile(1, Iso.Round(hale.Anim.At) + Vector2I.Down) == "props/bunk_foot_hale");
+            && TankArt.PropTile(1, Iso.Round(hale.Anim.At)) == TankArt.Covered && TankArt.PropTile(1, Iso.Round(hale.Anim.At) + Vector2I.Down) == "props/bunk_hale");
         Go(hale, "washroom");
         Check("anim: washing happens on the shower tray", hale.Anim.Action == CrewAction.Shower && CrewPoses.Showers.Values.Any(s => s.Item1 == Iso.Round(hale.Anim.At)));
         Check("anim: crew walk between rooms and never moonwalk", walked && !backwards);

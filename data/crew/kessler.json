@@ -257,6 +257,14 @@
   },
   "bio": "Spent eleven years in signals enforcement, which meant sitting in a small room with somebody until they agreed with her. Good at it, and commended for it. One day the right answer turned out to be the wrong one, the file was buried, and she was posted to a ship with no phones. She does not ask to be forgiven. She does watch the door when other people sleep.",
   "talk": {
+    "hull_new": [
+      "In my old trade, if you handed a nobody the best room in the building, it was because you wanted them where you could see them.",
+      "Nine people with files like ours, in a hull like this. That isn't a reward. That's a selection, and I'd like to read the criteria."
+    ],
+    "hull_known": [
+      "I've stopped being surprised by the hull. I'm still interested in who chose the crew.",
+      "Somebody above ORTHO's clerks signed this. Clerks don't give away Titans. Clerks count paperclips."
+    ],
     "holding_ok": [
       "Adequate. You asked that at two paces with your hands open. Somebody taught you well.",
       "I slept with my boots off. Draw your own conclusion. It's a good one."

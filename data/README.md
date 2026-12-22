@@ -11,6 +11,8 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies) and `talk.json` (what can be raised from the dossier) | `Phase2/Story/CrewVoices.cs` |
 | `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
+| `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`) | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
+| `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines | `Phase1/Prologue.cs` |
 
 **After any edit, run the checks** (`godot --headless --path . -- --smoke`). `Phase2/Story/DataCheck.cs` reads every file and fails with the file name and id if anything is wrong: broken JSON, a `null`, a missing or misspelt key, a repeated id, a `requires` that mentions a flag nothing ever sets, a follow-up nothing schedules, an unknown `{token}`, two radio signals on the same frequency at the same time.
 
@@ -68,7 +70,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
 - `record` files a page in the COMMS LOG / DOSSIER: `claim` is the official version, `text` is what was seen or heard.
 
-Station ids: `wartable radar scope terminal radio bunks replicator medbay entertainment washroom dining hullhatch reactor coolant bay1 bay2 cannon magazine mgport mgstar torpedo mgbelly cbrn`. Crew ids: `hale okafor brandt reyes tanaka volkova pereira novak kessler`. `station:` promises for a living space (`dining washroom entertainment bunks`) are kept when somebody has the day off; `station:hullhatch` needs an emergency order.
+Station ids: `wartable radar scope terminal radio bunks replicator medbay entertainment washroom dining hullhatch reactor coolant bay1 bay2 cannon cannon2 magazine mortar mgport mgstar torpedo mgbelly mines cbrn`. Crew ids: `hale okafor brandt reyes tanaka volkova pereira novak kessler`. `station:` promises for a living space (`dining washroom entertainment bunks`) are kept when somebody has the day off; `station:hullhatch` needs an emergency order.
 
 ## Tokens in text
 
@@ -144,3 +146,7 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 ## Endings (`story/endings.json`)
 
 `{ "id", "title", "requires", "text", "claim", "note", "epilogue" }`. An ending never stops the game. The first time its `requires` hold it sets `end_<id>` and files a dossier page; when the run is finally lost, the last one reached is how the story is told.
+
+## Words that are retired
+
+The player's machine is a Titan, `COLOSSUS-IV // PALE ANCHOR`: call it the hull, the Pale Anchor, the Colossus or the Titan, never a tank (the check fails on "tank" unless the same line is about water or coolant). The orders come from ORTHO, in orbit; A.E.G.I.S. is the terminal aboard that prints them. `M.O.T.H.E.R.` and `AEROS` are not used. Nothing in `lore/` or `prologue/` may mention the Stewards: both can be read before they are found.

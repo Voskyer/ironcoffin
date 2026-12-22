@@ -12,23 +12,23 @@ public static class TankDressing
     /// <summary>Loose cables on the floor, as grid points. They lead from one machine to another, never nowhere.</summary>
     static readonly (int deck, float[] xy)[] Cables =
     {
-        (0, new[] { 3.4f, 2f, 3.4f, 4.3f, 6.2f, 4.3f, 7.6f, 5.9f }), (0, new[] { 10.4f, 3.3f, 9f, 3.3f, 9f, 4.6f, 7.5f, 5.6f }), (0, new[] { 4.4f, 10f, 7.4f, 10f, 7.4f, 13.4f }),
-        (0, new[] { 13f, 11.3f, 12.3f, 11.3f, 12.3f, 7.6f, 10.6f, 7.2f }), (1, new[] { 11f, 14f, 11f, 13.2f, 14.6f, 13.2f, 16.6f, 13.2f }), (1, new[] { 5.6f, 12f, 8.6f, 12f, 8.6f, 13.6f }),
+        (0, new[] { 3.4f, 2f, 3.4f, 4.3f, 6f, 4.3f, 7f, 5.6f }), (0, new[] { 10.6f, 3.3f, 9.4f, 3.3f, 9.4f, 5f, 10f, 5.6f }), (0, new[] { 4.4f, 8.4f, 6.4f, 8.4f, 6.4f, 12.4f }),
+        (0, new[] { 14.6f, 5.3f, 13.4f, 5.3f, 13.4f, 6.4f, 12.5f, 6.4f }), (1, new[] { 11f, 13f, 11f, 12.4f, 12.6f, 12.4f, 14.6f, 12.4f }), (1, new[] { 5.6f, 11.6f, 8f, 11.6f, 8f, 12.6f }),
         (2, new[] { 13f, 4.4f, 11.6f, 4.4f, 11.6f, 6f, 12.6f, 6f }), (2, new[] { 4.4f, 12f, 4.4f, 9.4f, 5.7f, 9.4f }),
     };
 
     /// <summary>Raised steel lips a boot has to step over.</summary>
     static readonly (int deck, float[] xy)[] Coamings =
     {
-        (0, new[] { 0.5f, 6.5f, 2.5f, 6.5f }), (0, new[] { 4.5f, 12.5f, 7.5f, 12.5f, 7.5f, 13.5f }), (0, new[] { 12.5f, 8.5f, 12.5f, 11.5f, 16.5f, 11.5f }),
-        (1, new[] { 3.5f, 4.5f, 3.5f, 8.5f, 4.5f, 8.5f, 4.5f, 9.5f }), (1, new[] { 13.5f, 6.5f, 13.5f, 9.5f, 15.5f, 9.5f }),
-        (2, new[] { 4.5f, 3.5f, 10.5f, 3.5f }), (2, new[] { 4.5f, 3.5f, 4.5f, 9.5f, 10.5f, 9.5f, 10.5f, 4.5f }), (2, new[] { 13.5f, 9.5f, 13.5f, 12.5f, 15.5f, 12.5f }),
+        (0, new[] { 2.5f, 8.5f, 4.5f, 8.5f }), (0, new[] { 5.5f, 11.5f, 8.5f, 11.5f, 8.5f, 12.5f }), (0, new[] { 13.5f, 2.5f, 13.5f, 5.5f, 16.5f, 5.5f }), (0, new[] { 5.5f, 4.5f, 5.5f, 7.5f, 2.5f, 7.5f }),
+        (1, new[] { 3.5f, 3.5f, 3.5f, 7.5f, 4.5f, 7.5f, 4.5f, 8.5f }), (1, new[] { 13.5f, 6.5f, 13.5f, 9.5f, 15.5f, 9.5f }),
+        (2, new[] { 4.5f, 3.5f, 4.5f, 9.5f, 10.5f, 9.5f, 10.5f, 4.5f }), (2, new[] { 4.5f, 3.5f, 10.5f, 3.5f }), (2, new[] { 12.5f, 9.5f, 12.5f, 12.5f, 14.5f, 12.5f }), (2, new[] { 0.5f, 7.5f, 2.5f, 7.5f, 2.5f, 8.5f }),
     };
 
     /// <summary>Pipes under glass from the core to what it feeds. They glow, and run from green to red with the heat.</summary>
     static readonly float[][] Conduits =
     {
-        new[] { 9.6f, 7.5f, 11.4f, 7.5f, 11.4f, 7f, 13f, 7f }, new[] { 7.5f, 8.6f, 7.5f, 10.4f, 9.4f, 10.4f, 9.4f, 11.4f }, new[] { 5.6f, 6.5f, 3.6f, 6.5f, 3.6f, 3f }, new[] { 9.6f, 5.5f, 9.6f, 4f },
+        new[] { 9.6f, 7.5f, 11.4f, 7.5f, 11.4f, 7f, 13f, 7f }, new[] { 7.5f, 8.6f, 7.5f, 10.4f, 8.6f, 10.4f, 8.6f, 11.4f }, new[] { 5.6f, 6.5f, 3.6f, 6.5f, 3.6f, 3f }, new[] { 9.6f, 5.5f, 9.6f, 4f },
     };
 
     static Vector2[] Path(float[] xy) => Enumerable.Range(0, xy.Length / 2).Select(i => Iso.ToScreen(new Vector2(xy[i * 2], xy[i * 2 + 1]))).ToArray();

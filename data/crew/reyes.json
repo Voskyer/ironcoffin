@@ -89,7 +89,7 @@
     ],
     "defied": [
       "Defying it is fine by me. Just remember it runs the doors.",
-      "You told it no. It'll go looking for a part of the tank that still says yes. I'd better check which parts those are."
+      "You told it no. It'll go looking for a part of the hull that still says yes. I'd better check which parts those are."
     ],
     "track_system": [
       "We're doing everything the box says. Fine. A box is a machine. But I've never met that one, and I don't trust a machine I haven't had the cover off.",
@@ -218,6 +218,14 @@
   },
   "bio": "Grew up in a yard town where the reactors were older than the people. Had her hands in a live housing at fifteen and has the scar to show anybody who asks. Kept the ship's core running four years past its scrap date and took it as flirting. Gambles with cards, with stores and with safety margins, and has won often enough to think it's a skill.",
   "talk": {
+    "hull_new": [
+      "That core downstairs is worth more than the yard town I grew up in. They'd not let me sweep the floor round one of these. And here's the key.",
+      "I've kept scrap alive my whole life. First time I've had a thing that wasn't dying when I got it. I don't know what my hands are for."
+    ],
+    "hull_known": [
+      "Nobody bets a Titan on nine has-beens unless the game's rigged. I only want to know which way.",
+      "She's a lovely machine. I say that the way you say it about somebody else's wife."
+    ],
     "holding_ok": [
       "Me? I'm at sixty per cent with good pressure. That's a joke. It's also exactly how I feel.",
       "Fine. She's purring, I'm fed, and nobody has asked me to explain anything twice. Best day in a month."

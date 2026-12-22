@@ -100,9 +100,10 @@ public static class ShipRenderer
 
         foreach (var c in st.Crew)
         {
-            if (c.Status == CrewStatus.Boarded) continue;
+            if (c.Status == CrewStatus.Boarded || s.Opening?.Hidden(c) == true) continue;
             var cm = c;
-            bool slumped = cm.Status is CrewStatus.Asleep or CrewStatus.Lax, inPod = cm.Status == CrewStatus.Asleep;
+            bool staged = s.Opening is { Staged: true }; // the cold open: awake and about their chores
+            bool slumped = !staged && cm.Status is CrewStatus.Asleep or CrewStatus.Lax, inPod = !staged && cm.Status == CrewStatus.Asleep;
             list.Add((cm.Pos.X + cm.Pos.Y + 0.05f, () =>
             {
                 // sleepers lie in the pod just behind the cell they are woken from
@@ -119,7 +120,7 @@ public static class ShipRenderer
         }
 
         var cmdr = st.Commander;
-        list.Add((cmdr.Pos.X + cmdr.Pos.Y + 0.06f, () =>
+        if (s.Opening?.Hidden(cmdr) != true) list.Add((cmdr.Pos.X + cmdr.Pos.Y + 0.06f, () =>
         {
             CrewDraw.Draw(s, cmdr, true, t);
             IsoDraw.Label(s, Iso.ToScreen(cmdr.Pos) + new Vector2(0, -66), "CMDR", new Color(1f, 0.85f, 0.4f), 11);

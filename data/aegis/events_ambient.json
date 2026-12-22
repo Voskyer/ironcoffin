@@ -1,5 +1,5 @@
 {
-  "_readme": "Life in the tank: unscheduled cards that may interrupt a watch (\"ambient\": true). Fields: see data/README.md.",
+  "_readme": "Life in the hull: unscheduled cards that may interrupt a watch (\"ambient\": true). Fields: see data/README.md.",
   "events": [
     {
       "id": "galley_fight", "when": "watch", "ambient": true, "repeat": true, "requires": [ "friction>=60" ], "title": "RAISED VOICES",

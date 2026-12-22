@@ -11,7 +11,7 @@ namespace IronCoffin.Phase2;
 /// <summary>Reads every file under res://data/ the way a proof-reader would: valid JSON, no nulls, no missing or misspelt keys, unique ids,
 /// every scheduled id exists, every flag that is tested is set somewhere, every {token} is known. Run by the smoke tests
 /// (`-- --smoke`); `DataCheck.Run()` returns one line per problem, so an empty list means the writing is sound.</summary>
-public static class DataCheck
+public static partial class DataCheck
 {
     sealed record Kind(string Dir, string List, string[] Need, string[] May);
 
@@ -30,6 +30,9 @@ public static class DataCheck
         new(StewardData.Dir, "crosstalk", new[] { "id", "lines" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "topics", new[] { "id", "tag", "replies" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "subjects", new[] { "id", "for", "label", "hint", "variants" }, new[] { "group" }),
+        new(Lore.Dir, "codex", new[] { "id", "title", "source", "text" }, new[] { "note" }),
+        new(Lore.Dir, "doors", new[] { "id", "look", "tag", "name", "text", "inspect", "leave", "listen", "claim", "note" }, Array.Empty<string>()),
+        new(Phase1.PrologueData.Dir, "beats", new[] { "id", "header", "focus", "cast", "lines" }, new[] { "asleep", "alarm" }),
         new(CrewVoices.Dir, "requests", new[] { "id", "tag", "lines", "options" }, new[] { "repeat" }),
     };
     static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next" };
@@ -98,7 +101,7 @@ public static class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots);
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots);
         return _bad;
     }
 

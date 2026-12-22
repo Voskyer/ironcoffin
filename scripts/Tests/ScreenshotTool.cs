@@ -37,6 +37,15 @@ public partial class ScreenshotTool : Node
         var main = (Main)GetTree().CurrentScene;
         var ship = main.Ship;
         var st = main.State;
+        // the cold open: the mock battle, then the Commander asking ORTHO for something to do
+        foreach (string scene in new[] { "drill", "ask" })
+        {
+            while (ship.Opening != null && ship.Opening.Beat.Id != scene) ship.Opening.Advance();
+            for (int i = 0; i < 30 * 12 && ship.Opening?.Beat.Id == scene && ship.Opening.Shown < ship.Opening.Beat.Lines.Count; i++) ship.Tick(1.0 / 30.0);
+            for (int i = 0; i < 20; i++) ship.Tick(1.0 / 30.0);
+            await Shot("phase1_cold_open_" + scene);
+        }
+        ship.SkipOpening();
         // stage: grab a few items, wake someone, mid-countdown
         ship.TryPickUp(ship.Loot.First(l => l.Def.Id == "shells"));
         ship.TryPickUp(ship.Loot.First(l => l.Def.Id == "pucks"));
@@ -83,6 +92,15 @@ public partial class ScreenshotTool : Node
         t.CloseFile();
         for (int i = 0; i < 30 * 12; i++) t.Tick(1.0 / 30.0);
         for (int d = 0; d < 3; d++) { t.SetDeck(d); await Shot($"phase2_zones_deck{d + 1}"); }
+        t.OpenCodex();
+        await Shot("phase2_codex");
+        t.ToggleRadio();
+        t.SetDeck(0);
+        t.Click(Iso.ToScreen(Bulkheads.All[0].Cell) + new Vector2(0, -30));
+        await Shot("phase2_sealed_door");
+        t.Cycle.Choose(0);
+        await Shot("phase2_sealed_door_listen");
+        while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
         if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); GetTree().Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--stewards-only")) { await StewardShots.Run(t, Shot); SaveGame.Delete(); GetTree().Quit(); return; }
         await LivingShots.Run(t, Shot);

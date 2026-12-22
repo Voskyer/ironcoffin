@@ -184,7 +184,7 @@ public partial class DossierPanel : CanvasLayer
         foreach (var r in _refresh) r();
         var s = Tank.Sim;
         string shift = c.IsSteward ? "ALL FOUR WATCHES" : c.Shift switch { ShiftKind.Day => "DAY (0600 + 1200)", ShiftKind.Night => "NIGHT (1800 + 0000)", _ => "DOUBLE (ALL FOUR)" };
-        _facts.Text = $"ROLE   {(c.IsSteward ? StewardData.Of(c.Id)?.Model : c.Role.ToUpper())}\nZONE   {(c.IsSteward && c.Zone == Zone.OffDuty ? "IN ITS BAY" : c.Zone.Label())}\nWATCH  {shift}\nNOW    {Tank.Doing(c)}, DECK {c.Deck + 1}";
+        _facts.Text = $"HULL   {Lore.Designation}\nROLE   {(c.IsSteward ? StewardData.Of(c.Id)?.Model : c.Role.ToUpper())}\nZONE   {(c.IsSteward && c.Zone == Zone.OffDuty ? "IN ITS BAY" : c.Zone.Label())}\nWATCH  {shift}\nNOW    {Tank.Doing(c)}, DECK {c.Deck + 1}";
         _traits.Text = c.IsSteward ? $"METHOD  {StewardData.Of(c.Id)?.Doctrine}\nPANEL   {s.Readout(c)}"
             : $"TRAIT   {c.Trait}\nFLAW    {CrewTalk.FlawOf(s, c)}\nBELIEF  {c.Belief}" + (s.RivalOf(c) is { } foe ? $"\nAT ODDS WITH {TankSim.Last(foe).ToUpper()}" : "");
         _talkHead.Text = c.IsCommander ? "THE COMMANDER" : "TALK  (each subject once a day; reassurance and a stern order share one turn)";

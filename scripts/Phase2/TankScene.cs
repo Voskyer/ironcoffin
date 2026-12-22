@@ -100,7 +100,7 @@ public partial class TankScene : Node2D
         AddChild(new EventModal { Tank = this });
         if (loading) { RestoreFrom(Loaded); return; }
         SetDeck(2);
-        Sim.Say("HATCH SEALED. Welcome aboard the Iron Coffin. No windows. Trust the instruments.");
+        Sim.Say(Lore.Hull("welcome"));
         Sim.Say($"Boarded: {humans.Count} crew (incl. Commander). Abandoned at the hatch: {Run.Abandoned.Count()}.");
         Cycle.StartMorning();
     }
@@ -211,6 +211,7 @@ public partial class TankScene : Node2D
                 case Key.Z when Planning: ToggleDuty(); break;
                 case Key.T when Planning: ToggleRadio(); break;
                 case Key.L when Planning: OpenDossier(); break;
+                case Key.K when Planning: OpenCodex(); break;
                 case Key.V when Planning: ToggleScope(); break;
                 case Key.Key1: case Key.Kp1: SetDeck(0); break;
                 case Key.Key2: case Key.Kp2: SetDeck(1); break;

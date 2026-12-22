@@ -96,9 +96,4 @@ for who, src in zip(("steward1", "steward2"), sys.argv[1:3]):
     print(who, "slump", len(ims), write(ims, out / "slump"))
     dust(ims[-1], out / "dust.png")
 
-# portraits: head and shoulders of the standing sprite at 4x, with the eye split off the same way
-for who in ("steward1", "steward2"):
-    im = Image.new("RGBA", (SIZE, SIZE))
-    im.paste(Image.open(OUT / f"{who}.png").convert("RGBA").crop((16, 0, 48, 32)), (16, 16))
-    for part, name in zip(split_eye(im), ("", "_eye")):
-        part.crop((16, 16, 48, 48)).resize((128, 128), Image.NEAREST).save(OUT / f"portrait_{who}{name}.png")
+# The dossier portraits are paintings of their own (tools/src/portrait_*.png), split into body and eye by tools/make_titan.py.

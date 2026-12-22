@@ -107,7 +107,7 @@
     {
       "id": "salvage_crate", "priority": 5, "title": "A crate on the hull",
       "text": "A supply crate is sitting on the engine deck as if delivered. The stencil says UNIT 01. The delivery slip says UNIT 01. They are two different handwritings and neither is for us. It is full.",
-      "claim": "No supplies are delivered outside the chute.", "note": "Somebody leaves food on tanks. It is not Command.",
+      "claim": "No supplies are delivered outside the chute.", "note": "Somebody leaves food on hulls. It is not Command.",
       "effects": { "rations": 4, "water": 2, "medkits": 0.5, "crew": { "stress": -5 } }
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "id": "footprints", "priority": 5, "day_from": 3, "title": "Footprints",
-      "text": "The ash round the tank is trodden flat in a ring a metre wide. Bare feet, hundreds of circuits, always the same way round. They stop at the place below the bunkroom wall, where the prints face inward and are deeper, as if somebody stood there a long time.",
+      "text": "The ash round the hull is trodden flat in a ring a metre wide. Bare feet, hundreds of circuits, always the same way round. They stop at the place below the bunkroom wall, where the prints face inward and are deeper, as if somebody stood there a long time.",
       "claim": "Nothing has approached the hull.", "note": "It walks round us at night and stops to listen where we sleep.",
       "effects": { "crew": { "stress": 7 }, "flags": [ "proof_footprints" ] }
     },

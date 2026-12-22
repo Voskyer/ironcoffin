@@ -51,7 +51,7 @@ public partial class MainMenu : Control
         var left = new VBoxContainer { CustomMinimumSize = new Vector2(720, 0), MouseFilter = MouseFilterEnum.Ignore };
         left.AddThemeConstantOverride("separation", 10);
         cols.AddChild(left);
-        left.AddChild(UiKit.Label("ARMOURED CARRIER  //  THREE DECKS  //  NO WINDOWS", 15, UiKit.AmberDim));
+        left.AddChild(UiKit.Label(Phase2.Lore.Hull("menu"), 15, UiKit.AmberDim));
         var title = UiKit.Title("IRON COFFIN", 78, UiKit.Phosphor);
         title.AddThemeColorOverride("font_shadow_color", new Color(UiKit.PhosphorDim, 0.55f));
         title.AddThemeConstantOverride("shadow_offset_x", 0);
@@ -81,7 +81,8 @@ public partial class MainMenu : Control
         // ---- ticker ----
         frame.AddChild(new HSeparator { MouseFilter = MouseFilterEnum.Ignore });
         var strip = new Control { ClipContents = true, CustomMinimumSize = new Vector2(0, 26), MouseFilter = MouseFilterEnum.Ignore };
-        _ticker = UiKit.Label(Ticker + Ticker + Ticker, 16, UiKit.Amber);
+        string tape = Ticker + Phase2.Lore.Hull("ticker");
+        _ticker = UiKit.Label(tape + tape + tape, 16, UiKit.Amber);
         strip.AddChild(_ticker);
         frame.AddChild(strip);
 

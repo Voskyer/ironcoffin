@@ -115,7 +115,7 @@ public partial class OptionsPanel : PanelContainer
             "ANYWHERE\n" +
             "ESC             pause menu\n" +
             "F11             window / borderless",
-            "TANK (PHASE 2)\n" +
+            "ABOARD THE HULL (PHASE 2)\n" +
             "1 2 3 / UP DOWN deck select\n" +
             "TAB / SHIFT+TAB next / previous deck\n" +
             "CLICK + CLICK   person, then deck: post\n" +
@@ -125,6 +125,7 @@ public partial class OptionsPanel : PanelContainer
             "T               radio console\n" +
             "V               periscope\n" +
             "L               comms log / dossier\n" +
+            "K               codex (hull, Titan tiers)\n" +
             "SPACE           silent running\n" +
             "ENTER           end day / confirm",
             "\n" +

@@ -3,7 +3,7 @@
   "sightings": [
     {
       "id": "wreck_01", "shape": "wreck", "title": "A burned hull with our number on it",
-      "text": "A tank, same class as ours, burned out and half sunk in ash. The turret number is 01. The hatch is open. From the inside.",
+      "text": "A hull, same class as ours, burned out and half sunk in ash. The turret number is 01. The hatch is open. From the inside.",
       "claim": "You are Unit 01. There is one Unit 01.", "note": "Either there are two of us or there has been one before.",
       "effects": { "flags": [ "proof_scope_01" ], "crew": { "stress": 4 } }
     },
@@ -21,7 +21,7 @@
     },
     {
       "id": "crowd_still", "shape": "crowd", "day_from": 4, "title": "A line of people facing us",
-      "text": "Nine people in a row, evenly spaced, facing the tank. None of them moves. One is much too tall. When the mast turns away and back there are ten.",
+      "text": "Nine people in a row, evenly spaced, facing the hull. None of them moves. One is much too tall. When the mast turns away and back there are ten.",
       "claim": "There is nobody outside.", "note": "Count them each time. Write the number down.", "effects": { "crew": { "stress": 6 }, "threat": 5 }
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "id": "convoy", "shape": "convoy", "day_from": 6, "title": "Four hulls in line",
-      "text": "Four tanks nose to tail, engines off, being hauled very slowly by something below the horizon. Their hatches are welded. You can see the bead from here.",
+      "text": "Four hulls nose to tail, engines off, being hauled very slowly by something below the horizon. Their hatches are welded. You can see the bead from here.",
       "claim": "All units are operating independently.", "note": "They are being collected. Welded ones first.", "effects": { "crew": { "stress": 5 } }
     },
     {
@@ -70,8 +70,8 @@
       "claim": "The enemy fields heavy walkers.", "note": "It does hunt by sound. That part was true.", "effects": { "crew": { "stress": 5 } }
     },
     {
-      "id": "tracks_ours", "shape": "tracks", "day_from": 4, "title": "Our own tracks",
-      "text": "Track marks in the ash leading away from under the periscope. They are ours: the left one has the missing link. They go out in a long circle and come back to where we are sitting.",
+      "id": "tracks_ours", "shape": "tracks", "day_from": 4, "title": "Our own footprints",
+      "text": "Footprints in the ash, each the size of a house, leading away from under the periscope. They are ours: the left one has the cracked toe plate. They go out in a long circle and come back to where we are sitting.",
       "claim": "Unit 01 has held position since deployment.", "note": "We have driven a full circle and none of us remembers it.",
       "effects": { "flags": [ "proof_scope_tracks" ], "crew": { "stress": 5 } }
     },
@@ -100,7 +100,7 @@
     },
     {
       "id": "figure_suit", "shape": "figure", "requires": [ "abandoned" ], "title": "A suit, walking",
-      "text": "A pressure suit walking toward the tank with the stiff care of somebody very tired. It stops at the edge of the hull noise, sits down, and puts its helmet between its knees.",
+      "text": "A pressure suit walking toward the hull with the stiff care of somebody very tired. It stops at the edge of the hull noise, sits down, and puts its helmet between its knees.",
       "claim": "There is nobody outside.", "note": "It is one of ours. The patch on the shoulder is ours.", "effects": { "crew": { "stress": 6 } }
     },
     {
@@ -112,7 +112,7 @@
       "id": "crowd_choir", "shape": "crowd", "day_from": 6, "title": "The singers",
       "text": "People in grey blankets kneeling in a ring round a dead hull, mouths open. Through the armour, very faintly, you can hear the note. They are singing its name to it.",
       "claim": "Singing has been detected. It is not any of you.",
-      "note": "The Congregation. They hold a funeral for every tank, and they start before the crew is dead.",
+      "note": "The Congregation. They hold a funeral for every hull, and they start before the crew is dead.",
       "effects": { "crew": { "stress": 5 }, "flags": [ "saw_the_choir" ] }
     },
     {
@@ -140,7 +140,7 @@
     {
       "id": "contact_sister", "shape": "tank", "contact": true, "title": "The 'enemy' is one of ours",
       "text": "Where radar paints {radar}, there is a hull exactly like this one, turret trained on us, not firing. Its periscope is up. It has been told the same thing about you.",
-      "claim": "Radar profile: {radar}. Engage on sight.", "note": "{radar} is a tank with a crew in it. Range {range}.",
+      "claim": "Radar profile: {radar}. Engage on sight.", "note": "{radar} is a hull with a crew in it. Range {range}.",
       "effects": { "flags": [ "proof_contact_sister" ], "crew": { "stress": 4 }, "alignment": -3 }
     },
     {

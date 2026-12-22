@@ -3,31 +3,35 @@ using Godot;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>Everything that shoots: the main cannon and its magazine, the three bolters and their arcs, the torpedo rack.
+/// <summary>Everything that shoots: the two main cannons and their magazine, the siege mortar, the three bolters and their arcs, the
+/// torpedo rack and the mine chute.
 /// Also the suit rack, which is what people wear when the shooting has gone wrong.</summary>
 public sealed partial class TankSim
 {
     /// <summary>How far the bolters reach. The main gun has no such limit; a torpedo is only sure at arm's length.</summary>
-    public const float BolterRange = 60f, TorpedoRange = 30f;
-    public const int AmmoPerShell = 4, FilterDays = 3;
+    public const float BolterRange = 60f, TorpedoRange = 30f, MortarRange = 40f, MineFrom = 15f, MineTo = 60f;
+    public const int AmmoPerShell = 4, AmmoPerMine = 2, FilterDays = 3;
     /// <summary>Days of clean filters left on the masks and suits.</summary>
     public int SuitDays = FilterDays;
     /// <summary>The day the loader last packed a shell by hand (once a day).</summary>
     public int PackedDay;
 
-    // ---------- the main gun ----------
-    /// <summary>The gun can be laid by eye through the scope, or by hand at the breech.</summary>
-    public bool GunCrewed => Staffed("scope") || Staffed("cannon");
+    // ---------- the main guns ----------
+    static readonly string[] Breeches = { "cannon", "cannon2" };
+    bool BreechCrewed => Breeches.Any(Staffed);
+    bool BothCrewed => Breeches.All(Staffed);
+    /// <summary>A gun can be laid by eye through the scope, or by hand at either breech.</summary>
+    public bool GunCrewed => Staffed("scope") || BreechCrewed;
     public bool CanFire => GunCrewed && !SilentRunning && Shells >= 1f;
     string FireReason => !GunCrewed ? "Nobody at the scope or the breech" : SilentRunning ? "No power" : Shells < 1f ? "No shells" : "";
 
     /// <summary>Chance that an aimed shot connects, from who is where.</summary>
     public float HitChance => !GunCrewed ? 0f : Mathf.Min(0.95f,
-        (Staffed("scope") ? 0.55f : 0.40f) + (Staffed("scope") && Staffed("cannon") ? 0.20f : 0f) + (Staffed("wartable") ? 0.25f : 0f) + (Staffed("magazine") ? 0.10f : 0f));
+        (Staffed("scope") ? 0.55f : 0.40f) + (Staffed("scope") && BreechCrewed ? 0.20f : 0f) + (Staffed("wartable") ? 0.25f : 0f) + (Staffed("magazine") ? 0.10f : 0f));
 
     string FireHint => FireReason != "" ? FireReason : RadarOnline ? $"{HitChance * 100f:0}% to hit. 1 shell. Loud." : "Blind fire: likely wasted, very loud.";
 
-    /// <summary>Fire the main gun. Needs someone at the scope or the breech, power and shells.</summary>
+    /// <summary>Fire one main gun. Needs someone at the scope or a breech, power and shells.</summary>
     public string Fire()
     {
         if (!GunCrewed) return "NOBODY ON THE GUN - CANNOT FIRE.";
@@ -45,6 +49,55 @@ public sealed partial class TankSim
         if (Roll() < HitChance) return Destroyed("DIRECT HIT");
         t.Distance = Mathf.Max(0f, t.Distance - 10f);
         return "MISS. The contact is closing on our noise.";
+    }
+
+    // ---------- both guns at once ----------
+    public bool CanSalvo => CanFire && BothCrewed && Shells >= 2f && RadarOnline;
+    /// <summary>Two aimed shots: the chance that at least one of them connects.</summary>
+    public float SalvoChance => Mathf.Min(0.98f, 1f - (1f - HitChance) * (1f - HitChance));
+    string SalvoHint => !BothCrewed ? "Needs a gunner at BOTH main cannons" : FireReason != "" ? FireReason : Shells < 2f ? "Needs 2 shells" : !RadarOnline ? "Needs the radar"
+        : $"{SalvoChance * 100f:0}% that one hits. 2 shells. The loudest thing you own.";
+
+    public string Salvo()
+    {
+        if (!CanSalvo) return "THE SECOND GUN IS NOT READY.";
+        Shells -= 2f;
+        NoiseSpike += 55f;
+        if (Roll() < SalvoChance) return Destroyed("BOTH GUNS, ONE SHUDDER. HIT");
+        Threat.Distance = Mathf.Max(0f, Threat.Distance - 10f);
+        return "Two shells, two misses. The deck is still ringing, and the contact is closing on it.";
+    }
+
+    // ---------- the siege mortar ----------
+    string MortarReason => !Staffed("mortar") ? "Nobody at the SIEGE MORTAR" : SilentRunning ? "No power" : !RadarOnline ? "Needs the radar" : Shells < 1f ? "No shells"
+        : Threat.Distance < MortarRange ? $"Too close: it cannot drop inside range {MortarRange:0}" : "";
+    public bool CanMortar => MortarReason == "";
+
+    public string Mortar()
+    {
+        if (!CanMortar) return $"{MortarReason.ToUpper()}.";
+        Shells -= 1f;
+        NoiseSpike += 16f;
+        if (Roll() < 0.6) return Destroyed("A long wait, then a thump a long way off. MORTAR ON TARGET");
+        Threat.Distance = Mathf.Min(115f, Threat.Distance + 10f);
+        return "The bomb falls wide. The contact shies away from where it landed.";
+    }
+
+    /// <summary>The long guns, offered while a contact is still out there.</summary>
+    GameEvent LongRange(GameEvent e) => e
+        .Add("FIRE BOTH GUNS", Salvo, SalvoHint, CanSalvo)
+        .Add("DROP A MORTAR BOMB", Mortar, MortarReason is { Length: > 0 } no ? no : "60%. 1 shell, half the noise of a main gun.", CanMortar);
+
+    // ---------- the mine chute ----------
+    /// <summary>A manned chute leaves a contact mine in the way of whatever is following. Gravity does the work, so it needs neither power nor radar.</summary>
+    void LayMine()
+    {
+        var t = Threat;
+        if (!t.Active || !Staffed("mines") || Ammo < AmmoPerMine || t.Distance > MineTo || t.Distance <= MineFrom) return;
+        Ammo -= AmmoPerMine;
+        t.Distance += 25f;
+        NoiseSpike += 3f;
+        Say($"MINE CHUTE: one away. Something finds it behind us, and falls back to range {t.Distance:0}.");
     }
 
     string Destroyed(string how)

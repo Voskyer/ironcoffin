@@ -19,8 +19,8 @@
     },
     {
       "id": "town_notice", "freq": 100.9, "source": "PARISH NOTICES", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 7, "title": "Parish notices",
-      "text": "Parish notices. The whist drive is Thursday. Would whoever is leaving tins on the tanks please stop, as it only encourages them. The committee reminds residents that the people inside believe there is a war on, and that it is not kind to knock.",
-      "clue": "A town nearby treats the tanks as a sad nuisance and thinks it unkind to knock on us.", "claim": "You are in the heaviest fighting of the campaign.",
+      "text": "Parish notices. The whist drive is Thursday. Would whoever is leaving tins on the hulls please stop, as it only encourages them. The committee reminds residents that the people inside believe there is a war on, and that it is not kind to knock.",
+      "clue": "A town nearby treats the hulls as a sad nuisance and thinks it unkind to knock on us.", "claim": "You are in the heaviest fighting of the campaign.",
       "effects": { "flags": [ "proof_parish" ] }
     },
     {
@@ -44,7 +44,7 @@
       "id": "sermon", "freq": 107.4, "source": "THE CONGREGATION OF THE QUIET", "kind": "voice", "strength": 0.75, "width": 0.5, "day_from": 4,
       "title": "A sermon for the sealed",
       "text": "Brothers and sisters in iron. You were told to be afraid of the door. We do not knock. We do not ask. We leave water at the ring and we sing your hull its name, so that it is not forgotten when it goes quiet. They all go quiet.",
-      "clue": "A sect outside leaves water at the hatches of sealed tanks and sings to them.", "claim": "The singing is not any of you. Stop knowing the words.",
+      "clue": "A sect outside leaves water at the hatches of sealed hulls and sings to them.", "claim": "The singing is not any of you. Stop knowing the words.",
       "stress": 3
     },
     {

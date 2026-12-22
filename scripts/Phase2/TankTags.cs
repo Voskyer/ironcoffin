@@ -14,7 +14,8 @@ public static class TankTags
     const int Size = 10;
     const float Line = 15f;
 
-    public readonly record struct Tag(Station Of, string Text, string Status, Color Lamp, Vector2 Anchor, Rect2 Plate);
+    /// <summary>`Of` is the station, or null on the tag of a sealed bulkhead (`Door`).</summary>
+    public readonly record struct Tag(Station Of, string Text, string Status, Color Lamp, Vector2 Anchor, Rect2 Plate, Bulkhead Door = null);
 
     static float Width(string text) => UI.CrtSkin.Mono.GetStringSize(text, HorizontalAlignment.Left, -1, Size).X;
 
@@ -58,6 +59,13 @@ public static class TankTags
             var size = new Vector2(Mathf.Ceil(Width(text)) + 20f, Line);
             made.Add(new Tag(s, text, status, lamp, anchor, Fit(anchor, size, made.Select(m => m.Plate).ToList())));
         }
+        // sealed doors last: they give way to anything somebody can work at
+        foreach (var d in Bulkheads.All.Where(d => d.Deck == deck))
+        {
+            var anchor = Iso.ToScreen(d.Cell) - new Vector2(0, 58f);
+            var size = new Vector2(Mathf.Ceil(Width(d.Tag)) + 20f, Line);
+            made.Add(new Tag(null, d.Tag, "CLICK TO INSPECT", d.Lamp, anchor, Fit(anchor, size, made.Select(m => m.Plate).ToList()), d));
+        }
         return made;
     }
 
@@ -84,9 +92,10 @@ public static class TankTags
             Plate(t, tag.Plate, tag.Lamp);
             t.DrawString(UI.CrtSkin.Mono, tag.Plate.Position + new Vector2(14, 11), tag.Text, HorizontalAlignment.Left, -1, Size, new Color(0.9f, 0.9f, 0.8f));
         }
-        foreach (var tag in tags.Where(m => m.Of == under || m.Plate.HasPoint(mouse)).Take(1))
+        var door = under == null ? Bulkheads.Under(t.CurrentDeck, mouse) : null;
+        foreach (var tag in tags.Where(m => (under != null && m.Of == under) || (door != null && m.Door == door) || m.Plate.HasPoint(mouse)).Take(1))
         {
-            string text = $"{t.StationName(tag.Of)}: {tag.Status}";
+            string text = $"{(tag.Of == null ? tag.Door.Name : t.StationName(tag.Of))}: {tag.Status}";
             var plate = new Rect2(tag.Plate.Position - new Vector2(4, 3), new Vector2(Mathf.Ceil(Width(text)) + 26f, Line + 6f));
             Plate(t, plate, tag.Lamp, 0.97f);
             t.DrawString(UI.CrtSkin.Mono, plate.Position + new Vector2(18, 14), text, HorizontalAlignment.Left, -1, Size, new Color(1f, 0.93f, 0.7f));

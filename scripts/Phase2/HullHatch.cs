@@ -48,7 +48,7 @@ public sealed partial class HullHatch
         return new GameEvent
         {
             Kind = "hatch", Title = "HULL HATCH // SEALED BY ORDER", ShowOutcome = true,
-            Body = "The only door in the Iron Coffin. The wheel is cold enough to burn. The placard reads: OPENING THIS HATCH IS AN ACT AGAINST THE CREW." +
+            Body = "The only door in the Pale Anchor. The wheel is cold enough to burn. The placard reads: OPENING THIS HATCH IS AN ACT AGAINST THE CREW." +
                    (Welded ? "\n\nYour own weld runs all the way round the ring. It would have to be cut." : "") + (why != "" ? "\n\n" + why : ""),
         }
         .Add("LISTEN AT THE HATCH", Listen, "Put an ear to the steel. Costs nothing. Probably.")

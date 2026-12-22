@@ -32,6 +32,13 @@
       ]
     },
     {
+      "id": "hull", "for": "crew", "label": "WHAT DO YOU MAKE OF THIS HULL?", "hint": "Nobody hands a scrap crew a Colossus.",
+      "variants": [
+        { "say": "hull_new", "requires": [ "day<=3" ], "effects": { "speaker": { "trust": 1, "stress": 1 } } },
+        { "say": "hull_known", "effects": { "speaker": { "trust": 1 } } }
+      ]
+    },
+    {
       "id": "reassure", "for": "crew", "group": "tone", "label": "OFFER REASSURANCE", "hint": "Calms them, if they still believe you. Instead of an order.",
       "variants": [
         { "say": "reassure_bad", "requires": [ "their_resentment>=40" ], "effects": { "speaker": { "resentment": -1, "stress": -1 } } },

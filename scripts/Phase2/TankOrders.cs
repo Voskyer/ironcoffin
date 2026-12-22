@@ -11,6 +11,8 @@ public partial class TankScene
 {
     /// <summary>Which page the comms console shows.</summary>
     public bool ShowDossier;
+    /// <summary>The comms console shows the CODEX (the hull, the Titan tiers, ORTHO) instead.</summary>
+    public bool ShowCodex;
 
     /// <summary>The Stewards are not drawn, listed or clickable until somebody has found them.</summary>
     public bool Shown(CrewMember c) => c.IsHuman || Sim.StewardsKnown;
@@ -81,7 +83,7 @@ public partial class TankScene
     {
         if (!Planning) return;
         RadioOpen = !RadioOpen;
-        ShowDossier = false;
+        ShowDossier = ShowCodex = false;
         if (RadioOpen) { CloseFile(); CareOpen = DutyOpen = false; CloseScope(); }
         Sfx?.Play("toggle", -6f);
     }
@@ -92,6 +94,15 @@ public partial class TankScene
         if (!Planning) return;
         if (!RadioOpen) ToggleRadio();
         ShowDossier = true;
+        ShowCodex = false;
+    }
+
+    /// <summary>Open the comms console on the CODEX.</summary>
+    public void OpenCodex()
+    {
+        if (!Planning) return;
+        if (!RadioOpen) ToggleRadio();
+        ShowCodex = true;
     }
 
     // ---------- Periscope ----------
@@ -205,6 +216,13 @@ public partial class TankScene
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)
                  ?? Stations.FirstOrDefault(s => s.Deck == CurrentDeck && s.Access.Contains(cell));
+        // the face of a sealed door is drawn above its own cell, so it is only asked once no station or floor is under the pointer
+        if (st == null && !grid.Walkable(cell) && Bulkheads.Under(CurrentDeck, world) is { } door)
+        {
+            if (Selected == null) Interrupt(Bulkheads.Card(Sim, door));
+            else Refuse($"{door.Name} does not open. Nobody can be posted there.");
+            return;
+        }
         if (Selected == null) { if (st != null) Use(st); return; } // nobody picked: the Commander goes to look
         if (st is { StewardDock: true } && !Selected.IsSteward) { InspectBay(); return; }
         if (emergency && st != null)

@@ -26,7 +26,7 @@
       "defy": { "text": "You unscrew one plate to look, and screw it back on over what you found.",
         "effects": { "compliance": -9, "crew": { "stress": 4 }, "flags": [ "proof_tally" ], "schedule": [ { "id": "plate_question", "days": 2 } ],
           "record": { "kind": "LOG", "id": "tally", "source": "BEHIND A DECK 2 PLATE", "title": "Someone counted days in here before us", "text": "Four hundred and eleven tally marks, in groups of five. The last group has one stroke.",
-            "claim": "Hull 01 was issued to you new.", "note": "This tank had a crew before us." } } },
+            "claim": "Hull 01 was issued to you new.", "note": "This hull had a crew before us." } } },
       "defer": { "text": "You lay the spanners out in order of size. It takes all day.", "effects": {} }
     },
     {

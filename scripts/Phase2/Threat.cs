@@ -42,6 +42,7 @@ public sealed partial class TankSim
         }
         if (t.Distance > 15f)
         {
+            LayMine();
             HoldOff();
             if (RadarOnline) Say($"RADAR: {t.Kind} holding at range {t.Distance:0}, bearing {t.Bearing:000}.", false);
             return;

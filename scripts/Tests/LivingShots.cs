@@ -39,7 +39,7 @@ public static class LivingShots
             t.SetDeck(deck);
             Pass(24f);
         }
-        Post(0, "wartable", "radar", "scope", "wartable", "wartable", "cannon", "magazine", "mgport", "mgstar");
+        Post(0, "wartable", "radar", "scope", "wartable", "wartable", "cannon", "cannon2", "mortar", "mgstar");
         await shot("pose_battle_stations");
         Post(2, "reactor", "coolant", "torpedo", "reactor", "cbrn", "mgbelly", "torpedo", "reactor", "hullhatch");
         await shot("pose_engine_deck");

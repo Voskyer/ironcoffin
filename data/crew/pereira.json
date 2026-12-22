@@ -172,7 +172,7 @@
         {
           "label": "DO IT",
           "hint": "-3 rations. Everybody, much better.",
-          "text": "He found an onion. Nobody asks where. For an hour the tank smelled of somebody's house, and {survivor} cried into it and said it was the onion.",
+          "text": "He found an onion. Nobody asks where. For an hour the hull smelled of somebody's house, and {survivor} cried into it and said it was the onion.",
           "effects": { "rations": -3, "crew": { "stress": -14, "trust": 4, "hunger": -10 }, "flags": [ "proper_supper" ] }
         },
         {
@@ -245,6 +245,14 @@
   },
   "bio": "Cooked in a barracks, a prison and a very grand hotel, and says the prison had the best manners. Took the ship's galley for one season, because of a debt. Has fed the same people for ten years and can tell who is unhappy by what comes back on the plate. He once gave somebody a double helping out of pity, and the fight it caused is why he weighs everything.",
   "talk": {
+    "hull_new": [
+      "Galley for forty. Forty! I've nine to feed and a stove that could roast an ox. I keep cooking small in the corner of it, like a mouse in a church.",
+      "They don't give the good kitchen to the cook they owe nothing. I've worked for enough rich men to know when I'm being buttered."
+    ],
+    "hull_known": [
+      "Lovely hull. Wrong guests. I've done weddings like that.",
+      "A machine this dear and nobody thought to send it one decent onion. Tells you what they're paying for, and it isn't us."
+    ],
     "holding_ok": [
       "I'm well, Commander. Full pot, warm feet and eight people who came back for the scrapings. That's all a cook is, really.",
       "Oh, not bad. I burned the bottom and called it smoked. Nobody said a word. That's love, that is."

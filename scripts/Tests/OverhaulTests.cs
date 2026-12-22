@@ -53,12 +53,12 @@ public static class OverhaulTests
         bad.AddRange(stations.SelectMany(s => s.Access.Select(a => (s.Deck, a))).GroupBy(k => k).Where(k => k.Count() > 1).Select(k => $"{k.Key} shared"));
         Check("layout: every place to stand is on the floor, beside its station, and belongs to one station", bad.Count == 0, string.Join("; ", bad.Take(5)));
 
-        string[] guns = { "cannon", "magazine", "mgport", "mgstar", "torpedo", "mgbelly", "cbrn" };
-        Check("ordnance: cannon, magazine, three bolters, torpedoes and suit rack are all stations somebody can be posted to",
+        string[] guns = { "cannon", "cannon2", "magazine", "mortar", "mgport", "mgstar", "torpedo", "mgbelly", "mines", "cbrn" };
+        Check("ordnance: two cannons, magazine, mortar, three bolters, torpedoes, mine chute and suit rack are all stations somebody can be posted to",
             guns.All(id => stations.Any(s => s.Id == id && !s.Living) && AutoDuty.ZoneOf(id) != null));
         var heroes = stations.Where(s => guns.Contains(s.Id)).Select(s => string.Join("+", s.Hero.Select(h => TankArt.PropTile(s.Deck, h)).Where(t => t != TankArt.Covered))).ToList();
         Check("ordnance: no two of them are drawn with the same machine", heroes.Distinct().Count() == guns.Length && heroes.All(h => h != ""), string.Join(" ", heroes));
-        Check("home: a bunk each for nine, two spare towers, three showers and two basins", stations.First(s => s.Id == "bunks").Access.Length == 9
+        Check("home: a bunk each for nine, two spare double bunks, three showers and two basins", stations.First(s => s.Id == "bunks").Access.Length == 9
             && CrewPoses.Showers.Count == 3 && stations.First(s => s.Id == "washroom").Access.Length == 5);
         Check("chairs: war table, sonar, terminal and radio each have their own, all different, with a back that is drawn over the sitter",
             new[] { "wartable", "radar", "terminal", "radio" }.All(id => stations.First(s => s.Id == id).Access.Any(CrewPoses.Chairs.ContainsKey))

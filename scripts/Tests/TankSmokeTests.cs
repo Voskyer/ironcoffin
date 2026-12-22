@@ -101,6 +101,7 @@ public static class TankSmokeTests
         t.SetDeck(2);
         StewardAnimTests.Sealed(t);
         DossierTests.InTank(t);
+        TitanTests.InTank(t);
         t.InspectBay();
         Check("bays: opening them is how the Stewards are found", cyc.Phase == DayPhase.Event && cyc.Current.Title == "THE SEALED BAYS" && cyc.Current.Options.Count == 3);
         var cards = Answer(t, 1);

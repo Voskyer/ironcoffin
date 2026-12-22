@@ -44,7 +44,7 @@
       "defy": { "text": "At 0200 you sit up with a pencil and write down every word you can.",
         "effects": { "compliance": -6, "crew": { "stress": 2 }, "flags": [ "proof_song" ], "schedule": [ { "id": "steward_song", "days": 1 } ],
           "record": { "kind": "LOG", "id": "song", "source": "0200, THROUGH THE HULL", "title": "The words of the song", "text": "It is a list of hulls, sung like a hymn. RAMPART. VESPER. ANVIL. KANE. The last line is ours, and they hold the note.",
-            "claim": "It is not any of you.", "note": "Whoever sings outside knows every tank by name. They are mourning us early." } } },
+            "claim": "It is not any of you.", "note": "Whoever sings outside knows every hull by name. They are mourning us early." } } },
       "defer": { "text": "0200 comes round again. It has a harmony now.", "effects": { "crew": { "stress": 2 } } }
     },
     {

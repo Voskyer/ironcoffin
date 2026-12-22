@@ -161,7 +161,7 @@
     },
     {
       "id": "blame_paid", "when": "watch", "requires": [ "crew>=3" ], "title": "WHAT THE BLAME COSTS",
-      "text": "{expendable} comes to supper with a split lip and says it was the ladder. The ladder is on the other side of the tank from where it happened.",
+      "text": "{expendable} comes to supper with a split lip and says it was the ladder. The ladder is on the other side of the hull from where it happened.",
       "options": [
         {
           "label": "TELL THEM IT WAS YOU", "hint": "-6 compliance. Mends most of it.",
@@ -260,7 +260,7 @@
             "record": {
               "kind": "LOG", "id": "two_unit_01s", "source": "HULL LAZARUS, 133.2 MHz", "title": "They are Unit 01 as well",
               "text": "LAZARUS was told it is Unit 01, the most compliant hull in the sector, and that the hull on our bearing is the enemy.",
-              "claim": "There is one Unit 01.", "note": "Every tank is told it is the good one and the next tank is the war."
+              "claim": "There is one Unit 01.", "note": "Every hull is told it is the good one and the next hull is the war."
             }
           }
         },
@@ -285,7 +285,7 @@
         },
         {
           "label": "TAKE WHAT THEY CAN SPARE", "hint": "+2 rations, +2 water.",
-          "text": "'It isn't much,' they tap. 'It's what we'd want.' There is a drawing in the crate, in crayon, of two tanks holding hands.",
+          "text": "'It isn't much,' they tap. 'It's what we'd want.' There is a drawing in the crate, in crayon, of two hulls holding hands.",
           "effects": { "rations": 2, "water": 2, "crew": { "stress": -6 }, "flags": [ "lazarus_friend" ] }
         },
         {

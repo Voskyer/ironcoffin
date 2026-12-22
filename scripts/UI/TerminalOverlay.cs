@@ -49,6 +49,7 @@ public partial class TerminalOverlay : CanvasLayer
         _clock = UiKit.Label("", 22, UiKit.Phosphor);
         top.AddChild(_head); top.AddChild(UiKit.Spacer()); top.AddChild(_clock);
         v.AddChild(top);
+        v.AddChild(UiKit.Label(Lore.Hull("terminal"), 12, UiKit.AmberDim)); // who sends the orders, and to which hull
         v.AddChild(new HSeparator { MouseFilter = Control.MouseFilterEnum.Ignore });
 
         _print = new RichTextLabel

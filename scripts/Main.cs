@@ -9,7 +9,7 @@ using IronCoffin.UI;
 namespace IronCoffin;
 
 /// <summary>The game scene (scenes/Main.tscn), entered from the main menu. NEW RUN starts Phase 1 (ship scramble) and swaps
-/// to Phase 2 (tank) when the hatch seals; CONTINUE loads the save straight into Phase 2. Owns the pause menu and autosave.</summary>
+/// to Phase 2 (the hull) when the hatch seals; CONTINUE loads the save straight into Phase 2. Owns the pause menu and autosave.</summary>
 public partial class Main : Node
 {
     public GameState State { get; private set; }
@@ -41,16 +41,17 @@ public partial class Main : Node
     void Begin()
     {
         if (App.Launch == LaunchMode.Continue && ContinueRun()) return;
-        StartScramble();
+        StartScramble(coldOpen: !InstantTransitions);
     }
 
-    public void StartScramble()
+    /// <summary>`coldOpen` plays the opening scenes first: a new run from the menu does, a restart with [R] does not.</summary>
+    public void StartScramble(bool coldOpen = false)
     {
         ClearScenes();
         Continued = false;
         State = GameState.NewRun();
         if (App.I != null) App.I.Ambience.Mood = AmbienceMood.Ship;
-        Ship = new ShipScene { State = State, Sfx = Sfx, Name = "ShipScene" };
+        Ship = new ShipScene { State = State, Sfx = Sfx, Name = "ShipScene", ColdOpen = coldOpen };
         Ship.Finished += OnScrambleFinished;
         AddChild(Ship);
     }
@@ -72,12 +73,12 @@ public partial class Main : Node
         if (!commanderAboard)
         {
             State.Phase = GamePhase.GameOver;
-            ShowOverlay("THE HATCH SLAMS SHUT - WITHOUT YOU.\nThe Iron Coffin drops into the dark, commanderless.", true);
+            ShowOverlay("THE HATCH SLAMS SHUT - WITHOUT YOU.\n" + Lore.Hull("left_behind"), true);
             return;
         }
         int aboard = State.Survivors.Count(), lost = State.Abandoned.Count();
         if (InstantTransitions) { StartTank(); return; }
-        ShowOverlay($"HATCH SEALED.\n{aboard} crew aboard. {lost} ABANDONED.\nDropping into the Iron Coffin...", false);
+        ShowOverlay($"HATCH SEALED.\n{aboard} crew aboard. {lost} ABANDONED.\n{Lore.Hull("boarding")}", false);
         GetTree().CreateTimer(2.6, false).Timeout += () => { if (Ship != null) StartTank(); };
     }
 

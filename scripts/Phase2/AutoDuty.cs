@@ -5,7 +5,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>Zone work. The Commander puts people in a zone; every watch this decides what each of them does there, from what the tank
+/// <summary>Zone work. The Commander puts people in a zone; every watch this decides what each of them does there, from what the hull
 /// needs and what they are good at. Nothing urgent = rounds. A crisis pulls people off rest. An emergency order beats all of it.</summary>
 public static class AutoDuty
 {
@@ -14,9 +14,9 @@ public static class AutoDuty
     /// <summary>The posts of each zone. The hull hatch is deliberately not one of them: nobody touches it without an emergency order.</summary>
     public static readonly Dictionary<Zone, string[]> Jobs = new()
     {
-        [Zone.Command] = new[] { "radar", "scope", "radio", "terminal", "wartable", "cannon", "magazine", "mgport", "mgstar" },
+        [Zone.Command] = new[] { "radar", "scope", "radio", "terminal", "wartable", "cannon", "cannon2", "magazine", "mortar", "mgport", "mgstar" },
         [Zone.Habitat] = new[] { "replicator", "medbay" },
-        [Zone.Engineering] = new[] { "reactor", "coolant", "mgbelly", "torpedo", "cbrn" },
+        [Zone.Engineering] = new[] { "reactor", "coolant", "mgbelly", "torpedo", "mines", "cbrn" },
     };
 
     /// <summary>Core heat at which the engineers stop their rounds and man the core / open the coolant / run for it, off shift or not.</summary>
@@ -30,9 +30,9 @@ public static class AutoDuty
 
     static readonly Dictionary<string, string[]> Skills = new()
     {
-        ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "cannon", "scope", "wartable" },
+        ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "cannon", "scope", "cannon2" },
         ["kessler"] = new[] { "radio", "mgport", "mgstar" }, ["reyes"] = new[] { "reactor", "coolant", "torpedo" }, ["novak"] = new[] { "coolant", "reactor", "mgbelly" },
-        ["tanaka"] = new[] { "medbay" }, ["volkova"] = new[] { "replicator" }, ["pereira"] = new[] { "replicator" },
+        ["tanaka"] = new[] { "medbay" }, ["volkova"] = new[] { "replicator", "magazine", "cannon2" }, ["pereira"] = new[] { "replicator" },
     };
 
     /// <summary>How well someone fits a post: 3 = their trade, down to 0.</summary>
@@ -57,6 +57,9 @@ public static class AutoDuty
             "coolant" => s.Coolant <= 0f || s.GaugeHeat < CoolantHeat ? 0f : s.GaugeHeat >= CrisisHeat ? 98f : 60f,
             // battle posts are empty until there is something to shoot at. The radar and the scope still come first.
             "cannon" => s.Threat.Active && !s.SilentRunning && s.Shells >= 1f ? 72f : 0f,
+            "cannon2" => s.Threat.Active && !s.SilentRunning && s.Shells >= 2f ? 71f : 0f,
+            "mortar" => s.Threat.Active && !s.SilentRunning && s.Shells >= 1f && s.Threat.Distance >= TankSim.MortarRange ? 52f : 0f,
+            "mines" => s.Threat.Active && s.Threat.Distance <= TankSim.MineTo + 20f && s.Ammo >= TankSim.AmmoPerMine ? 56f : 0f,
             "mgport" or "mgstar" => InArc(s, id, 80f) ? 65f : 0f,
             "mgbelly" => s.Threat.Active && s.Threat.Distance < 35f && s.Ammo >= 1f ? 58f : 0f,
             "torpedo" => s.Threat.Active && s.Threat.Distance < TankSim.TorpedoRange && s.Shells >= 2f ? 55f : 0f,

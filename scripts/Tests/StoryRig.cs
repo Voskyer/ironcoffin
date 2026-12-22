@@ -82,8 +82,8 @@ public sealed class StoryRig
         if (card.Kind is "contact" or "impact")
         {
             if (card.Options[0].Enabled && Sim.Shells > 2f) return 0;
-            if (card.Options[1].Enabled) return 1;
-            return 2;
+            int hide = card.Options.FindIndex(o => o.Label == "GO SILENT" && o.Enabled);
+            return hide >= 0 ? hide : card.Options.FindLastIndex(o => o.Enabled);
         }
         return card.Options.FindIndex(o => o.Enabled);
     }

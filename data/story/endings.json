@@ -28,7 +28,7 @@
       "id": "truce", "title": "Two hulls, one rope", "requires": [ "truce_lazarus", "lazarus_friend" ],
       "text": "UNAUTHORISED CONTACT BETWEEN HULLS IS A WEAPON. YOU ARE POINTING IT AT US.", "claim": "Hull LAZARUS is hostile.",
       "note": "LAZARUS kept its word, and we kept ours. That is all a truce is.",
-      "epilogue": "Two tanks sat a rope's length apart and passed crates in the dark. Neither fired. It was the first peace in the sector, and nobody upstream authorised it."
+      "epilogue": "Two hulls sat a rope's length apart and passed crates in the dark. Neither fired. It was the first peace in the sector, and nobody upstream authorised it."
     },
     {
       "id": "witness", "title": "The dossier", "requires": [ "proof>=6" ],
@@ -63,7 +63,7 @@
     {
       "id": "switched_off", "title": "The switch on the wall", "requires": [ "switched_it_off" ], "text": "(The terminal prints nothing. It is the first morning it has ever printed nothing.)", "claim": "This is the last order you will receive.",
       "note": "There was a switch the whole time. It was painted the same grey as the wall.",
-      "epilogue": "The terminal stayed dark. The tank was very quiet after that, and the quiet belonged to them."
+      "epilogue": "The terminal stayed dark. The hull was very quiet after that, and the quiet belonged to them."
     }
   ]
 }

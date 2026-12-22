@@ -61,7 +61,7 @@
     {
       "id": "S-9", "category": "steward", "day_from": 9, "requires": [ "stewards_awake", "!steward_link_cut" ], "title": "Custody of the doors",
       "text": "TRANSFER BULKHEAD CONTROL TO THE UNITS. IN A FIRE, A HUMAN HESITATES 1.4 SECONDS AT A DOOR WITH FRIENDS BEHIND IT. THE UNITS DO NOT HAVE THIS PROBLEM.",
-      "obey": { "text": "Every door in the tank cycles once: open, shut, open. Testing. You are fairly sure it was testing.",
+      "obey": { "text": "Every door in the hull cycles once: open, shut, open. Testing. You are fairly sure it was testing.",
         "effects": { "compliance": 13, "steward_pressure": 8, "crew": { "stress": 7 }, "flags": [ "doors_given" ], "schedule": [ { "id": "supply_drop_large", "days": 2 } ] } },
       "defy": { "text": "{survivor} jams a spanner in the galley door, and leaves it there on principle.",
         "effects": { "compliance": -10, "crew": { "trust": 6 }, "schedule": [ { "id": "spanner", "days": 1 } ] } },
