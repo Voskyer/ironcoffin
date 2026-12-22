@@ -40,6 +40,7 @@ public static class SmokeTests
             TankSim.FixedSeed = 1337; // the same dice every run
             DataTests.Run();
             LayoutTests.Run();
+            PlateTests.Run();
             OverhaulTests.Run();
             TitanTests.Pure();
             HullTests.Pure();

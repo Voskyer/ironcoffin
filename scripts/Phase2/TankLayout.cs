@@ -25,7 +25,7 @@ public static class TankLayout
         "  #............#",
         "  #P......CCC..#",
         "###PP.SS....C..###",
-        "#......S.........#",
+        "#.....S..........#",
         "#AA..g..WWW....GG#",
         "#AA......WW....GG#",
         "#A..........h...G#",
@@ -84,7 +84,7 @@ public static class TankLayout
 
     /// <summary>Wall-built fixtures per deck: walls that face the camera down the grid (by x) and walls on the left (by y).
     /// See TankArt.WallTile for the letters. No letter may sit next to itself (station layout rule, CLAUDE.md).</summary>
-    public static readonly string[] BackWall = { "HSVURHRRRRRRRRRRRR", "RUHQLTPRALETPRRRRR", "RRFURHPUFJGVRRRRRR" };
+    public static readonly string[] BackWall = { "HSVURHRRRRRRRRRRRR", "RUHQLTPRALETPRRRRR", "RRFURHPRFJGVRRRRRR" };
     public static readonly string[] LeftWall = { "RLGRCNR3HSFRRZRRR", "RALTPERWPWVWLRRMR", "REHRJZDXYZ2NRPRRR" };
 
     /// <summary>Bulkhead doors that do not open: (deck, wall cell). They are wall, so nobody can path through one. What each says is in data/lore/doors.json.</summary>

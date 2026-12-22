@@ -64,12 +64,12 @@ public static class TankArt
         // sponson, mortar and magazine in the stern quarters, two bolter bays, the drill consoles amidships
         (0, 5, 2, "cab_relay sonar cab_gauges"), (0, 5, 3, "cab_crt"), (0, 10, 2, "cab_vent terminal cab_tape"), (0, 13, 3, "rifle_rack"),
         (0, 10, 5, "comms cab_phone tapes"), (0, 12, 6, "cab_cable"),
-        (0, 6, 6, "gunnery periscope"), (0, 7, 7, "cab_gauges"),
+        (0, 6, 6, "gunnery periscope"), (0, 6, 7, "cab_phone"),
         (0, 8, 8, "war_map holo mess_manuals"), (0, 9, 9, "war_tokens table_lamp"),
         (0, 1, 8, "+ +"), (0, 1, 9, "+ cannon"), (0, 1, 10, "fire_control"),
         (0, 15, 8, "+ +"), (0, 15, 9, "+ cannon_b"), (0, 16, 10, "fire_control_b"),
         (0, 13, 12, "shell_hoist shell_stack"), (0, 14, 13, "cab_rounds"), (0, 3, 12, "mortar bomb_rack cab_shells"),
-        (0, 3, 5, "mg_twin"), (0, 3, 6, "cab_ammo cab_shells"), (0, 11, 15, "ammo_crate mg_ring cab_lamp"),
+        (0, 3, 5, "mg_twin"), (0, 3, 6, "cab_ammo cab_tools"), (0, 11, 15, "ammo_crate mg_ring cab_ribs"),
         (0, 5, 8, "ammo_crate"), (0, 4, 15, "cylinders cable_drum"), (0, 7, 15, "bollard crate_steel tool_cart"), (0, 12, 10, "shell_trolley"), (0, 7, 11, "sim_desk sim_rack"),
         // Deck 2: a bed each, two double bunks, three stalls, the U of the galley with its serving counter, a staggered table
         (1, 5, 1, "+ +"), (1, 5, 2, "bunk_hale bunk_okafor"), (1, 8, 1, "+ +"), (1, 8, 2, "bunk_brandt bunk_reyes"), (1, 11, 1, "+ +"), (1, 11, 2, "bunk_tanaka bunk_volkova"),
@@ -77,17 +77,17 @@ public static class TankArt
         (1, 3, 4, "+"), (1, 3, 5, "bunkbed_a"), (1, 10, 5, "+"), (1, 10, 6, "bunkbed_b"),
         (1, 1, 7, "shower_tray"), (1, 1, 8, "basin"), (1, 1, 9, "shower_tray_b"), (1, 1, 10, "sink"), (1, 1, 11, "cab_valves shower_tray_c"), (1, 1, 12, "crate_steel"),
         (1, 12, 9, "counter cab_galley replicator stove pantry"), (1, 16, 10, "sink"), (1, 14, 11, "mess_mugs dining_trays cab_vent"),
-        (1, 3, 13, "cab_med cab_lamp"), (1, 3, 14, "cot"), (1, 3, 15, "cot_tools"),
+        (1, 3, 13, "cab_lamp cab_med"), (1, 3, 14, "cot"), (1, 3, 15, "cot_tools"),
         (1, 13, 13, "tapes cab_tape"), (1, 13, 14, "table_cards couch"), (1, 13, 15, "mess_manuals"),
         (1, 6, 9, "dining_mugs dining_trays_b table_lamp mess_mugs_b"), (1, 7, 10, "dining_trays mess_mugs dining_mugs_b mess_manuals_b"),
         (1, 10, 15, "crate_rust pantry"), (1, 14, 15, "cylinders"), (1, 6, 15, "mask_locker"),
         // Deck 3: the core in its ring of feeds, suit racks, mine chute, coolant plant, torpedoes, belly gun, hatch and bays in the bow
-        (2, 6, 1, "cab_tools hatch"), (2, 6, 2, "cab_hose"), (2, 10, 1, "steward_bay_a cab_relay"), (2, 12, 4, "steward_bay_b cab_valves"),
+        (2, 6, 1, "cab_tools hatch"), (2, 6, 2, "cab_hose"), (2, 10, 1, "steward_bay_a cab_relay"), (2, 12, 4, "steward_bay_b cab_ribs"),
         (2, 8, 7, "reactor cab_vent cab_gauges"), (2, 7, 8, "coolant_pipes + +"), (2, 7, 9, "cab_valves + reactor_core"), (2, 7, 10, "cab_conduit"), (2, 10, 10, "cab_cable"),
         (2, 13, 8, "cab_vent coolant_pipes coolant_tank cab_valves"), (2, 16, 9, "cab_lamp"),
         (2, 1, 7, "mask_locker"), (2, 1, 8, "rack_rad"), (2, 1, 9, "rack_hazmat cab_gas"),
-        (2, 1, 10, "mine_tray"), (2, 1, 11, "cab_rounds crate_rust"),
-        (2, 14, 11, "+ +"), (2, 14, 12, "+ torpedo_rack"), (2, 3, 14, "belly_gun"), (2, 3, 15, "cab_ammo ammo_crate tool_cart"),
+        (2, 1, 10, "mine_tray"), (2, 1, 11, "cab_rounds cab_tools"),
+        (2, 14, 11, "+ +"), (2, 14, 12, "+ torpedo_rack"), (2, 3, 14, "belly_gun"), (2, 3, 15, "cab_tools cab_ammo ammo_crate"),
         (2, 4, 12, "cable_drum"), (2, 11, 15, "cylinders"), (2, 13, 15, "bollard"));
 
     static Dictionary<(int, int, int), string> Lay(params (int deck, int x, int y, string tiles)[] rows)

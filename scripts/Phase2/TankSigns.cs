@@ -5,45 +5,57 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>What a nameplate is bolted to. Left = a face that looks down-left (+y), Right = one that looks down-right (+x), Floor = painted on the deck.</summary>
-public enum Mount { Left, Right, Floor }
+/// <summary>What a nameplate is riveted to. Left = a face that looks down-left (+y), Right = one that looks down-right (+x).</summary>
+public enum Mount { Left, Right }
 
 /// <summary>The names of things, as somebody aboard would find them: small steel plates bolted to the machines and the walls, lying in the
-/// same 2:1 planes as what they are fixed to and sorted with it, so a person can stand in front of one. Each has a lamp. Furniture anybody can
+/// same 2:1 planes as what they are fixed to and sorted with it, so a person can stand in front of one. A plate is always flush: it lies wholly
+/// inside the flat face of its own unit, never past an edge, over a gap or behind what stands in front (PlateTests fails the build). Each has a lamp. Furniture anybody can
 /// recognise has no plate at all. Point at a station, a door or a plate and one callout opens with the full name and state (`Callout`).</summary>
 public static class TankSigns
 {
     static readonly Color Ok = new(0.4f, 1f, 0.5f), Bad = new(1f, 0.3f, 0.25f), Free = new(0.6f, 0.6f, 0.5f);
+    /// <summary>The largest lettering on a plate. A long name is stamped smaller, or on two lines, so that the plate stays on its face.</summary>
     public const int Size = 8;
-    const float High = 11f;
+    const float Gutter = 9f, Tail = 2f, Line = 7f, FaceWide = 32f, Edge = 1.5f;
 
-    /// <summary>One plate. `Cell` is the block or wall it is fixed to, `Up` the pixels from the floor to its lower edge, `Along` tiles sideways along the face.</summary>
-    public sealed record Sign(int Deck, string Of, string Text, Vector2I Cell, Mount Face, float Up, float Along = 0f);
+    /// <summary>One plate. `Cell` is the block or wall it is fixed to (the front one when it runs over `Span` blocks standing flush side by side),
+    /// `Up` the pixels from the floor to its lower edge. A new line in `Text` is a second line on the plate.</summary>
+    public sealed record Sign(int Deck, string Of, string Text, Vector2I Cell, Mount Face, float Up, int Span = 1)
+    {
+        public string[] Lines => Text.Split('\n');
+        /// <summary>The blocks it is riveted to: a left face runs along x, a right face along y.</summary>
+        public IEnumerable<Vector2I> Blocks => Enumerable.Range(0, Span).Select(i => Cell - (Face == Mount.Left ? new Vector2I(i, 0) : new Vector2I(0, i)));
+    }
 
     /// <summary>Living spaces that need no plate: a bed is a bed. They still answer to the pointer.</summary>
     public static readonly string[] Plain = { "bunks", "dining", "entertainment" };
 
     public static readonly Sign[] All =
     {
-        // Deck 1: on the cabinet beside each set, clear of whoever sits at it
-        new(0, "radar", "RADAR", new(7, 2), Mount.Left, 34f), new(0, "terminal", "A.E.G.I.S.", new(12, 2), Mount.Left, 34f), new(0, "scope", "PERISCOPE", new(7, 7), Mount.Left, 34f),
-        new(0, "radio", "RADIO", new(12, 6), Mount.Left, 34f), new(0, "wartable", "WAR TABLE", new(10, 9), Mount.Right, 5f),
-        new(0, "cannon", "CANNON I", new(1, 10), Mount.Left, 34f), new(0, "cannon2", "CANNON II", new(16, 10), Mount.Left, 34f), new(0, "magazine", "MAGAZINE", new(14, 13), Mount.Left, 34f),
-        new(0, "mortar", "MORTAR", new(5, 12), Mount.Left, 34f), new(0, "mgport", "PORT BOLTER", new(4, 6), Mount.Left, 34f), new(0, "mgstar", "STBD BOLTER", new(13, 15), Mount.Left, 34f),
-        new(0, SimBay.Id, "DRILL PODS", new(8, 11), Mount.Left, 5f),
-        // Deck 2: over the counter, and on the walls behind the medbay and the stalls
-        new(1, "replicator", "GALLEY", new(13, 9), Mount.Left, 34f), new(1, "medbay", "MEDBAY", new(2, 14), Mount.Right, 46f, -0.25f), new(1, "washroom", "WASHROOM", new(0, 8), Mount.Right, 46f, -0.35f),
+        // Deck 1: each on the plainest face of its own set, above the kerb where one runs in front
+        new(0, "radar", "RADAR", new(7, 2), Mount.Left, 18f), new(0, "terminal", "A.E.G.I.S.", new(10, 2), Mount.Left, 18f), new(0, "scope", "PERI-\nSCOPE", new(6, 7), Mount.Left, 12f),
+        new(0, "radio", "RADIO", new(10, 5), Mount.Left, 18f), new(0, "wartable", "WAR TABLE", new(10, 9), Mount.Right, 4f, 2),
+        new(0, "cannon", "CANNON I", new(2, 9), Mount.Left, 62f, 2), new(0, "cannon2", "CANNON II", new(16, 9), Mount.Right, 62f, 2), new(0, "magazine", "MAGA-\nZINE", new(14, 13), Mount.Left, 13f),
+        new(0, "mortar", "MORTAR", new(3, 12), Mount.Left, 13f), new(0, "mgport", "PORT\nBOLTER", new(4, 6), Mount.Left, 12f), new(0, "mgstar", "STBD\nBOLTER", new(13, 15), Mount.Left, 13f),
+        new(0, SimBay.Id, "DRILL PODS", new(8, 11), Mount.Left, 4f, 2),
+        // Deck 2: the counter front, the door of the medicine cupboard, the tiles over the basin
+        new(1, "replicator", "GALLEY", new(12, 9), Mount.Left, 14f), new(1, "medbay", "MEDBAY", new(4, 13), Mount.Left, 18f), new(1, "washroom", "WASH\nROOM", new(0, 8), Mount.Right, 44f),
         // Deck 3
-        new(2, "reactor", "CORE", new(7, 10), Mount.Left, 34f), new(2, "coolant", "COOLANT", new(13, 8), Mount.Left, 34f), new(2, "torpedo", "TORPEDOES", new(15, 12), Mount.Left, 8f, -0.5f),
-        new(2, "mgbelly", "BELLY GUN", new(5, 15), Mount.Left, 34f), new(2, "mines", "MINE CHUTE", new(2, 11), Mount.Left, 34f), new(2, "cbrn", "SUITS", new(2, 9), Mount.Left, 34f),
-        new(2, "bay1", "BAY A", new(11, 1), Mount.Left, 34f), new(2, "bay2", "BAY B", new(13, 4), Mount.Left, 34f), new(2, "hullhatch", "HULL HATCH", new(7, 0), Mount.Left, 46f),
+        new(2, "reactor", "CORE", new(7, 10), Mount.Left, 17f), new(2, "coolant", "COOLANT", new(13, 8), Mount.Left, 18f), new(2, "torpedo", "TORPEDOES", new(15, 12), Mount.Right, 40f, 2),
+        new(2, "mgbelly", "BELLY\nGUN", new(3, 15), Mount.Left, 13f), new(2, "mines", "MINE\nCHUTE", new(2, 11), Mount.Left, 11f), new(2, "cbrn", "SUITS", new(2, 9), Mount.Left, 18f),
+        new(2, "bay1", "BAY A", new(11, 1), Mount.Left, 18f), new(2, "bay2", "BAY B", new(13, 4), Mount.Left, 18f), new(2, "hullhatch", "HULL\nHATCH", new(7, 0), Mount.Left, 42f),
     };
 
     /// <summary>The callout that opens under the pointer.</summary>
     public readonly record struct Callout(string Text, Color Lamp, Rect2 Plate);
 
     static float Width(string text, int size) => UI.CrtSkin.Mono.GetStringSize(text, HorizontalAlignment.Left, -1, size).X;
-    static float Wide(Sign s) => Mathf.Ceil(Width(s.Text, Size)) + 14f;
+    /// <summary>Stamped width of a line at size 1: a full stop takes under half the room of a letter.</summary>
+    static float Stamp(string line) => line.Sum(ch => ch == '.' ? 0.24f : 0.54f);
+    static float High(string[] lines) => 4f + Line * lines.Length;
+    static float Letters(string[] lines, int span) => Mathf.Min(Size, (FaceWide * span - 2f * Edge - Gutter - Tail) / lines.Max(Stamp));
+    static float Wide(Sign s) => Mathf.Ceil(Letters(s.Lines, s.Span) * s.Lines.Max(Stamp)) + Gutter + Tail - 1f;
 
     /// <summary>What a station's lamp and state read right now. `tape` is a word that takes turns with the name on the plate when something is wrong.</summary>
     public static (string status, Color lamp, string tape) State(TankScene t, Station s)
@@ -66,25 +78,23 @@ public static class TankSigns
     /// <summary>The plane a plate lies in: x along it, y down it, origin at the middle of its lower edge.</summary>
     static Transform2D Plane(Sign s)
     {
-        var at = Iso.ToScreen(s.Cell);
-        return s.Face switch
-        {
-            Mount.Left => new Transform2D(new Vector2(1f, 0.5f), Vector2.Down, at + new Vector2(-16f, 8f - s.Up) + new Vector2(32f, 16f) * s.Along),
-            Mount.Right => new Transform2D(new Vector2(1f, -0.5f), Vector2.Down, at + new Vector2(16f, 8f - s.Up) + new Vector2(32f, -16f) * s.Along),
-            _ => new Transform2D(new Vector2(1f, 0.5f), new Vector2(-1f, 0.5f), at + new Vector2(32f, 16f) * s.Along),
-        };
+        var at = Iso.ToScreen(s.Cell) - new Vector2(0f, s.Up - 8f);
+        float half = 16f * s.Span;
+        return s.Face == Mount.Left
+            ? new Transform2D(new Vector2(1f, 0.5f), Vector2.Down, at + new Vector2(-half, 8f - half / 2f))
+            : new Transform2D(new Vector2(1f, -0.5f), Vector2.Down, at + new Vector2(half, 8f - half / 2f));
     }
 
     /// <summary>The four corners of a plate on the screen.</summary>
     public static Vector2[] Corners(Sign s)
     {
         var p = Plane(s);
-        float w = Wide(s) / 2f;
-        return new[] { p * new Vector2(-w, -High), p * new Vector2(w, -High), p * new Vector2(w, 0f), p * new Vector2(-w, 0f) };
+        float w = Wide(s) / 2f, high = High(s.Lines);
+        return new[] { p * new Vector2(-w, -high), p * new Vector2(w, -high), p * new Vector2(w, 0f), p * new Vector2(-w, 0f) };
     }
 
-    /// <summary>In front of the block it is fixed to and of the ones either side, behind whoever stands before that.</summary>
-    static float Depth(Sign s) => s.Cell.X + s.Cell.Y + 1.03f;
+    /// <summary>Just in front of the block it is fixed to: whatever stands before that block hides the plate too.</summary>
+    static float Depth(Sign s) => s.Cell.X + s.Cell.Y + 0.04f;
 
     public static void Add(TankScene t, int deck, List<(float, System.Action)> list)
     {
@@ -95,23 +105,31 @@ public static class TankSigns
     {
         var (_, lamp, tape) = State(t, t.StationById(s.Of));
         bool swap = tape != null && Mathf.PosMod(t.Anim, 2.4f) > 1.2f;
-        Plate(t, Plane(s), Wide(s), swap ? tape : s.Text, lamp, s.Up is > 30f and < 40f, swap || s.Of == "hullhatch" ? Bad : new Color("cdbf9c"));
+        Plate(t, Plane(s), Wide(s), High(s.Lines), swap ? new[] { tape } : s.Lines, s.Span, lamp, swap || s.Of == "hullhatch" ? Bad : new Color("cdbf9c"));
     }
 
-    /// <summary>One plate in its plane: two brackets if it stands on a cabinet, ink edge, dull steel, stamped letters, a lamp.</summary>
-    static void Plate(CanvasItem ci, Transform2D plane, float wide, string text, Color lamp, bool legs, Color ink)
+    /// <summary>One plate in its plane: ink edge, dull steel, a rivet at each end, stamped letters, a lamp.</summary>
+    static void Plate(CanvasItem ci, Transform2D plane, float wide, float high, string[] lines, int span, Color lamp, Color ink)
     {
-        float w = wide / 2f;
+        float w = wide / 2f, size = Letters(lines, span);
         ci.DrawSetTransformMatrix(plane);
-        if (legs) foreach (float x in new[] { -w + 5f, w - 6f }) ci.DrawRect(new Rect2(x, 0f, 2f, 4f), UI.CrtSkin.Ink);
-        ci.DrawRect(new Rect2(-w - 1f, -High - 1f, wide + 2f, High + 2f), UI.CrtSkin.Ink);
-        ci.DrawRect(new Rect2(-w, -High, wide, High), new Color("24282a"));
-        ci.DrawRect(new Rect2(-w, -High, wide, 1f), new Color("4b5152"));
-        ci.DrawRect(new Rect2(-w + 2f, -High / 2f - 2f, 4f, 4f), UI.CrtSkin.Ink);
-        ci.DrawRect(new Rect2(-w + 3f, -High / 2f - 1f, 2f, 2f), lamp);
-        // the letters are drawn at twice the size and halved, so they stay sharp when the camera is close
-        ci.DrawSetTransformMatrix(plane * new Transform2D(new Vector2(0.5f, 0f), new Vector2(0f, 0.5f), new Vector2(-w + 9f, -2.5f)));
-        ci.DrawString(UI.CrtSkin.Mono, Vector2.Zero, text, HorizontalAlignment.Left, -1, Size * 2, ink);
+        ci.DrawRect(new Rect2(-w, -high, wide, high), UI.CrtSkin.Ink);
+        ci.DrawRect(new Rect2(-w + 1f, -high + 1f, wide - 2f, high - 2f), new Color("24282a"));
+        ci.DrawRect(new Rect2(-w + 1f, -high + 1f, wide - 2f, 1f), new Color("4b5152"));
+        ci.DrawRect(new Rect2(-w + 2f, -high / 2f - 2f, 4f, 4f), UI.CrtSkin.Ink);
+        ci.DrawRect(new Rect2(-w + 3f, -high / 2f - 1f, 2f, 2f), lamp);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            // letter by letter, drawn at four times the size and shrunk, so they stay sharp when the camera is close
+            float x = -w + Gutter - 1f, y = -high / 2f + Line * (i - (lines.Length - 1) / 2f) + size * 0.34f;
+            foreach (char ch in lines[i])
+            {
+                float shift = ch == '.' ? 0.15f * size : 0f;
+                ci.DrawSetTransformMatrix(plane * new Transform2D(new Vector2(0.25f, 0f), new Vector2(0f, 0.25f), new Vector2(x - shift, y)));
+                ci.DrawChar(UI.CrtSkin.Mono, Vector2.Zero, ch.ToString(), Mathf.RoundToInt(size * 4f), ink);
+                x += size * Stamp(ch.ToString());
+            }
+        }
         ci.DrawSetTransformMatrix(Transform2D.Identity);
     }
 
