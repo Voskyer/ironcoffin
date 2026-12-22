@@ -32,7 +32,7 @@ public sealed partial class AegisTerminal
     int _commsLine;
     bool _deferredToday;
 
-    public AegisTerminal(TankSim sim) { _sim = sim; }
+    public AegisTerminal(TankSim sim) { _sim = sim; sim.LastReply = () => LastReply; }
 
     /// <summary>Morning: settle what is due, let the Stewards act, pick today's directive (a deferred one comes back) and the comms distortion.</summary>
     public void BeginDay()

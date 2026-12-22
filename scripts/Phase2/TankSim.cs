@@ -45,7 +45,6 @@ public sealed partial class TankSim
 
     public bool Staffed(string id) => StaffCount(id) > 0;
     public bool RadarOnline => Staffed("radar") && !SilentRunning;
-    public bool CanFire => Staffed("scope") && !SilentRunning && Shells > 0;
     public float ReactorStability => Mathf.Clamp(100f - Mathf.Max(0f, Heat - 30f) * 1.25f, 0f, 100f);
     public float Morale => !Living.Any() ? 0f : 100f - Living.Average(h => h.Stress);
     public string DayLabel => $"DAY {Day}";
@@ -102,6 +101,7 @@ public sealed partial class TankSim
         ResolveReactor();
         ResolvePowerNoise();
         ResolveStations();
+        ResolveArmoury();
         ResolveCrew();
         ResolveStewards();
         ResolveMinds();

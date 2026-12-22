@@ -5,7 +5,7 @@ namespace IronCoffin.Core;
 /// <summary>Where and how someone should be shown. At = grid point of the anchor (feet, seat or bunk head), Lift = pixels above the floor.</summary>
 public readonly record struct CrewPose(CrewAction Action, Facing Facing, Vector2 At, float Lift = 0f)
 {
-    public bool Seated => Action is CrewAction.Sit or CrewAction.EatDrink;
+    public bool Seated => Action is CrewAction.Sit or CrewAction.EatDrink or CrewAction.Console;
 }
 
 /// <summary>One person's animation state machine. Each tick it is told the pose the routine wants; it walks the last step to the anchor,
@@ -31,7 +31,7 @@ public sealed class CrewAnimator
     public float Travelled { get; private set; }
     /// <summary>The body is where the pose wants it (not still stepping in).</summary>
     public bool Settled { get; private set; } = true;
-    public bool Seated => Action is CrewAction.Sit or CrewAction.EatDrink;
+    public bool Seated => Action is CrewAction.Sit or CrewAction.EatDrink or CrewAction.Console;
 
     int _deck = -1;
     float _still;

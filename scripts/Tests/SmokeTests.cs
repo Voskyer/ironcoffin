@@ -40,6 +40,7 @@ public static class SmokeTests
             TankSim.FixedSeed = 1337; // the same dice every run
             DataTests.Run();
             LayoutTests.Run();
+            OverhaulTests.Run();
             CrewAnimTests.Pure();
             StewardAnimTests.Pure();
             StoryTests.Run();
@@ -105,7 +106,7 @@ public static class SmokeTests
         main.StartScramble();
         var ship = main.Ship;
         var st = main.State;
-        Check("phase 1: timer starts at 60", Mathf.IsEqualApprox(ship.TimeLeft, 60f));
+        Check("phase 1: timer starts at 90", Mathf.IsEqualApprox(ship.TimeLeft, 90f));
 
         // movement + wall collision
         var start = st.Commander.Pos;
@@ -138,8 +139,11 @@ public static class SmokeTests
         Step(ship.Tick, 25f, () => okafor.Status == CrewStatus.Boarded && reyes.Status == CrewStatus.Boarded);
         Check("phase 1: woken crew path to the hatch and board", okafor.Status == CrewStatus.Boarded && reyes.Status == CrewStatus.Boarded);
 
-        Step(ship.Tick, 61f, () => main.State.Phase == GamePhase.Tank);
-        Check("phase 1: 60s timer expires and hatch seals", ship.Done && ship.TimeLeft <= 0f);
+        float used = ship.TimeLeft;
+        Step(ship.Tick, Mathf.Max(0f, used - 25f));
+        Check("phase 1: the hatch is still open after 60 seconds (90 on the clock)", !ship.Done && main.State.Phase == GamePhase.Scramble && ship.TimeLeft is > 20f and < 30f && ShipScene.Duration == 90f, $"{used} -> {ship.TimeLeft}");
+        Step(ship.Tick, 31f, () => main.State.Phase == GamePhase.Tank);
+        Check("phase 1: 90s timer expires and hatch seals", ship.Done && ship.TimeLeft <= 0f);
         Check("phase 1 -> phase 2 transition", st.Phase == GamePhase.Tank && main.Tank != null);
         var lost = st.Abandoned.Select(c => c.Id).OrderBy(x => x).ToArray();
         Check("phase 1: sleepers flagged ABANDONED", lost.SequenceEqual(new[] { "brandt", "kessler", "novak", "pereira", "tanaka", "volkova" }), string.Join(",", lost));

@@ -11,9 +11,11 @@ namespace IronCoffin.Phase2;
 public static class Conditions
 {
     static readonly Regex Test = new(@"^([a-z_]+)(<=|>=|==|<|>)(-?\d+(?:\.\d+)?)$", RegexOptions.Compiled);
-    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep" };
+    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope" };
     public static readonly string[] Numbers =
         { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks" };
+    /// <summary>Numbers about whoever is speaking.</summary>
+    public static readonly string[] Personal = { "their_trust", "their_resentment", "their_stress", "their_strain", "their_health", "their_stage" };
     static readonly string[] Prefixes = { "track", "alive", "lost", "belief" };
 
     public static bool All(IEnumerable<string> requires, TankSim s, CrewMember speaker = null) => requires.All(r => Met(r, s, speaker));
@@ -24,7 +26,7 @@ public static class Conditions
         var m = Test.Match(c);
         if (m.Success)
         {
-            float a = Number(m.Groups[1].Value, s), b = float.Parse(m.Groups[3].Value, System.Globalization.CultureInfo.InvariantCulture);
+            float a = speaker != null && m.Groups[1].Value.StartsWith("their_") ? About(m.Groups[1].Value, s, speaker) : Number(m.Groups[1].Value, s), b = float.Parse(m.Groups[3].Value, System.Globalization.CultureInfo.InvariantCulture);
             return m.Groups[2].Value switch { "<=" => a <= b, ">=" => a >= b, "==" => a == b, "<" => a < b, _ => a > b };
         }
         int colon = c.IndexOf(':');
@@ -50,9 +52,20 @@ public static class Conditions
             "radar_contact" => s.Threat.Active,
             "stewards_awake" => s.Story.Stage != StewardStage.Offline,
             "stewards_asleep" => s.Story.Stage == StewardStage.Offline,
+            "stewards_known" => s.StewardsKnown,
+            "last_obeyed" => s.LastReply?.Invoke() == OrderReply.Obey,
+            "last_defied" => s.LastReply?.Invoke() == OrderReply.Defy,
+            "has_radio" => s.Story.LastTitle("RADIO") != "it",
+            "has_scope" => s.Story.LastTitle("SCOPE") != "it",
             _ => s.Story.Has(c),
         };
     }
+
+    static float About(string name, TankSim s, CrewMember c) => name switch
+    {
+        "their_trust" => c.Trust, "their_resentment" => c.Resentment, "their_stress" => c.Stress, "their_health" => c.Health, "their_stage" => c.IsSteward ? (int)s.StageOf(c) : 0f,
+        "their_strain" => new[] { c.Stress, c.Fatigue, c.Hunger, c.Thirst, 100f - c.Health }.Max(), _ => 0f,
+    };
 
     static float Number(string name, TankSim s) => name switch
     {
@@ -68,7 +81,7 @@ public static class Conditions
     {
         if (c.StartsWith('!')) c = c[1..];
         var m = Test.Match(c);
-        if (m.Success) return Numbers.Contains(m.Groups[1].Value) ? null : $"unknown number '{m.Groups[1].Value}'";
+        if (m.Success) return Numbers.Contains(m.Groups[1].Value) || Personal.Contains(m.Groups[1].Value) ? null : $"unknown number '{m.Groups[1].Value}'";
         int colon = c.IndexOf(':');
         if (colon > 0)
         {

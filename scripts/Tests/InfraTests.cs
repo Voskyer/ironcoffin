@@ -16,9 +16,9 @@ public static class InfraTests
 
     public static void Launch(Main main)
     {
-        Check("menu -> phase 1: NEW RUN boots straight into the 60-second scramble",
+        Check("menu -> phase 1: NEW RUN boots straight into the 90-second scramble",
             CameFromMenu && main.SceneFilePath == App.GameScene && main.Ship != null && main.Tank == null && main.State.Phase == GamePhase.Scramble
-            && Mathf.IsEqualApprox(main.Ship.TimeLeft, 60f));
+            && Mathf.IsEqualApprox(main.Ship.TimeLeft, 90f));
         var tree = main.GetTree();
         Esc(main);
         Check("pause: [Esc] opens the pause menu and stops the clock", main.Pause.IsOpen && tree.Paused);
@@ -45,7 +45,7 @@ public static class InfraTests
         Check("radio: transmissions load from res://data/radio/*.json", RadioData.All.Count >= 8 && RadioData.Errors.Count == 0
             && RadioData.All.All(x => x.Freq >= RadioSet.Min && x.Freq <= RadioSet.Max && x.Text.Length > 10), string.Join("; ", RadioData.Errors));
         var set = t.StationById("radio");
-        Check("radio: the comms console is built into Deck 1", set.Deck == 0 && t.Decks[0].PropBounds(set.Prop).min.Y == 1);
+        Check("radio: the comms console is built into Deck 1", set.Deck == 0 && set.Access.All(t.Decks[0].Walkable));
         t.ToggleRadio();
         Check("radio: console opens during planning [T]", t.RadioOpen && !t.CareOpen);
         t.ToggleRadio();
@@ -167,6 +167,8 @@ public static class InfraTests
         sim.Story.Schedule("supply_drop_small", sim.Day + 1); sim.Story.Schedule("44-ECHO", sim.Day + 2);
         sim.Story.AddFriction("okafor", "reyes", 44f);
         sim.FileRecord("LOG", "test_page", "SOURCE", "Title", "Text", "Claim", "Note");
+        sim.SuitDays = 2; sim.PackedDay = sim.Day;
+        Check("save: somebody has been talked to today", sim.Talks.Ask(sim, reyes, "aegis") != null);
         t.ToggleScope();
         var fix = t.Scope.Visible().First();
         t.Scope.Point(fix.Bearing);
@@ -187,6 +189,7 @@ public static class InfraTests
         var nReyes = n.Crew.First(c => c.Id == "reyes");
         Check("save/load: crew stats, plates, shifts and posts", n.Crew.Count == t.Crew.Count && nReyes != reyes && nReyes.Food == Share.Extra && nReyes.Shift == ShiftKind.Night
             && nReyes.Hygiene == 33.25f && nReyes.AssignedStation == "reactor" && nReyes.Forced == reyes.Forced && nReyes.Zone == reyes.Zone && nReyes.OnStation && nReyes.Deck == 2 && ns.Staffed("reactor"));
+        Check("save/load: suit filters, the packed shell and who has been talked to today", ns.SuitDays == 2 && ns.PackedDay == sim.PackedDay && ns.Talks.Ask(ns, nReyes, "aegis") == null);
         var nSteward = n.Crew.First(c => c.IsSteward);
         Check("save/load: Steward battery, oil and post", nSteward.Battery == t.Crew.First(c => c.IsSteward).Battery && nSteward.AssignedStation == "scope" && ns.Staffed("scope"));
         Check("save/load: inventory", ns.Pucks == 9f && ns.Batteries == 2f && ns.Rations == sim.Rations && ns.Water == sim.Water && ns.Coolant == sim.Coolant
@@ -204,7 +207,7 @@ public static class InfraTests
             && ns.Story.Dossier.Select(d => d.Kind + d.Id + d.Text).SequenceEqual(sim.Story.Dossier.Select(d => d.Kind + d.Id + d.Text))
             && new[] { "RADIO", "SCOPE", "HATCH", "LOG" }.All(k => ns.Story.Dossier.Any(d => d.Kind == k))
             && n.Scope.Charge == t.Scope.Charge && n.Scope.Charge < 100f && n.Hatch.OpenedDay == sim.Day && n.Hatch.Refusal != "");
-        Check("save/load: care slots, promises and the tracked contact", ns.Care.GetValueOrDefault(CareKind.Shower)?.Id == "okafor" && ns.Promises.Count == sim.Promises.Count
+        Check("save/load: care slots, promises and the tracked contact", ns.Care.Of(CareKind.Shower).Any(c => c.Id == "okafor") && ns.Promises.Count == sim.Promises.Count
             && ns.Promises.Any(p => p.To == nReyes) && ns.Threat.Active && ns.Threat.Distance == 77f && ns.Threat.Kind == "UNKNOWN MASS");
 
         // ---- the loaded run and the run that was never interrupted play out the same day ----

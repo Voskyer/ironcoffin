@@ -14,6 +14,10 @@ public sealed partial class TankSim
     public readonly StoryState Story = new();
     /// <summary>Set by the scene: bring an abandoned crewmate in through the hatch / put someone out of it.</summary>
     public Action<CrewMember> OnRescue, OnExile;
+    /// <summary>How the last order was answered (set by the terminal), for the people who have opinions about it.</summary>
+    public Func<OrderReply?> LastReply;
+    /// <summary>Who the Commander has talked to today, and about what.</summary>
+    public readonly TalkBook Talks = new();
 
     public IEnumerable<CrewMember> Lost => Run?.Abandoned ?? Enumerable.Empty<CrewMember>();
     /// <summary>The abandoned crewmate the current scene is about.</summary>

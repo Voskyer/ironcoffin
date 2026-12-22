@@ -41,7 +41,7 @@ public partial class TankScene
         var free = s.Access.Where(a => !taken.Contains(a)).ToList();
         if (free.Count == 0) { Refuse($"{s.Name} is fully staffed."); return false; }
         // their own bunk or stool if it is free, else the nearest place
-        var goal = CrewPoses.OwnPlace(c.Id, s) is { } own && free.Contains(own) ? own : free.OrderBy(a => Mathf.Abs(a.X - c.Cell.X) + Mathf.Abs(a.Y - c.Cell.Y) + Mathf.Abs(s.Deck - c.Deck) * 20).First();
+        var goal = CrewPoses.OwnPlace(c.Id, s) is { } own && free.Contains(own) ? own : s.Id == "washroom" ? free[0] /* a stall before a basin */ : free.OrderBy(a => Mathf.Abs(a.X - c.Cell.X) + Mathf.Abs(a.Y - c.Cell.Y) + Mathf.Abs(s.Deck - c.Deck) * 20).First();
         var target = GridPos.Of(s.Deck, goal);
         c.AssignedStation = c.Forced = s.Id;
         c.Post = target;
@@ -82,7 +82,7 @@ public partial class TankScene
         if (!Planning) return;
         RadioOpen = !RadioOpen;
         ShowDossier = false;
-        if (RadioOpen) { CareOpen = DutyOpen = false; CloseScope(); }
+        if (RadioOpen) { CloseFile(); CareOpen = DutyOpen = false; CloseScope(); }
         Sfx?.Play("toggle", -6f);
     }
 
@@ -102,6 +102,7 @@ public partial class TankScene
         if (!Scope.Raise()) { Refuse(Scope.Refusal); return; }
         ScopeOpen = true;
         CareOpen = RadioOpen = DutyOpen = false;
+        CloseFile();
         Sfx?.Play("servo", -8f, 0.7f);
     }
 
@@ -133,6 +134,7 @@ public partial class TankScene
     {
         if (!Cycle.Interrupt(card)) return;
         CareOpen = RadioOpen = DutyOpen = false;
+        CloseFile();
         CloseScope();
     }
 
@@ -160,9 +162,10 @@ public partial class TankScene
         c.Status = CrewStatus.Abandoned;
         c.Stop();
         c.AssignedStation = c.Forced = null; c.Post = null; c.OnStation = false;
-        foreach (var kind in Sim.Care.Where(k => k.Value == c).Select(k => k.Key).ToList()) Sim.Care.Remove(kind);
+        Sim.Care.Drop(c);
         Sim.Promises.RemoveAll(p => p.To == c);
         if (Selected == c) Selected = null;
+        if (FileOn == c) CloseFile();
         Sim.Story.LostId = c.Id;
         Sim.Story.Flags.Add("exiled_someone");
         Sim.Overnight.Add("exile");

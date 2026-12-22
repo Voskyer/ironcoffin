@@ -53,6 +53,8 @@ public sealed class CrewMember
     public bool FaceLeft => Facing.IsLeft();
     /// <summary>Drawing state only (frame, seat, facing). Never read by the simulation, never saved.</summary>
     public readonly CrewAnimator Anim = new();
+    /// <summary>Drawing only: what they are doing at a spot on their rounds (Phase2/Patrol.cs). Never saved.</summary>
+    public (CrewAction Act, Facing Look)? Checking;
     public float Speed = 4.2f; // tiles per second
     readonly Queue<GridPos> _path = new();
 

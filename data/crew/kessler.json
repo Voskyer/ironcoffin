@@ -254,5 +254,64 @@
       "I've been listening to your hull. There are {crew} of you talking and one more agreeing. Which one is it?",
       "I've signed something. I don't know what. It says none of this happened. It's already starting to work."
     ]
+  },
+  "bio": "Spent eleven years in signals enforcement, which meant sitting in a small room with somebody until they agreed with her. Good at it, and commended for it. One day the right answer turned out to be the wrong one, the file was buried, and she was posted to a ship with no phones. She does not ask to be forgiven. She does watch the door when other people sleep.",
+  "talk": {
+    "holding_ok": [
+      "Adequate. You asked that at two paces with your hands open. Somebody taught you well.",
+      "I slept with my boots off. Draw your own conclusion. It's a good one."
+    ],
+    "holding_bad": [
+      "I've started finishing people's sentences for them. Wrongly. That's how it began last time.",
+      "You'll have noticed I'm sitting facing the wall. Normally I don't allow a door behind me. Today I hadn't the energy to turn round."
+    ],
+    "stewards_off": [
+      "Whoever sealed those bays wanted them found eventually. You don't put a nameplate on something you mean to lose.",
+      "Undeclared, unlogged, untouched. In my old work, that's the drawer you open last, because after that you can't go home."
+    ],
+    "stewards_on": [
+      "Tell CANTOR a lie and it writes it down. Tell WARDEN one and it helps you with it. Never say anything to WARDEN that you'd like to stay true.",
+      "Two interrogators and {crew} suspects. Somebody is marking them, Commander. Not us. Them."
+    ],
+    "aegis_obeyed": [
+      "'{last_order}'. You looked at the floor when you agreed. It hasn't got eyes, but it times your answers.",
+      "Compliance is a habit. I used to build it in people. It takes about eight small yeses."
+    ],
+    "aegis_defied": [
+      "You refused. It didn't argue. That means it had already planned for it.",
+      "'{last_order}', refused. I've seen strong people do that. I've seen what gets done to whoever sits beside them."
+    ],
+    "aegis_none": [
+      "No order. Silence is a technique. You leave it there until the other person fills it.",
+      "It said nothing, and you've all been talking about it since breakfast. Works every time."
+    ],
+    "out_radio": [
+      "'{last_radio}'. The pause before the second sentence is a hand over the microphone. There was somebody else in that room.",
+      "I've written signals like that. For other people to read out. You learn to hear the paper."
+    ],
+    "out_scope": [
+      "'{last_scope}', and the official version alongside. I used to write the official versions. That one was done in a hurry.",
+      "I believe you saw it. I'd believe you more if you hadn't told it the same way three times."
+    ],
+    "out_none": [
+      "You haven't looked. That's an answer too. It's the one most people gave me.",
+      "Nothing in the file. An empty file has always been emptied by somebody."
+    ],
+    "reassure_good": [
+      "You meant that. Your voice dropped. Thank you. I don't get many I can keep.",
+      "Hm. No angle at all. How strange. I'll have to sit with it."
+    ],
+    "reassure_bad": [
+      "Lead with a kindness, then the request. I taught that class. What's the request?",
+      "Half of that was true. I'd have stopped at the half."
+    ],
+    "order_good": [
+      "Good. Level, short, and no reason given. That's how it's done.",
+      "Yes, Commander. I prefer that to being handled."
+    ],
+    "order_bad": [
+      "Anger's a tell. Now I know what you're afraid of. So does anybody else who was listening.",
+      "I'll do it. If you raise your voice, though, raise it on purpose."
+    ]
   }
 }

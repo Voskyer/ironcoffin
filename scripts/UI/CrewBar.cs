@@ -7,12 +7,16 @@ using IronCoffin.Phase2;
 namespace IronCoffin.UI;
 
 /// <summary>U-boat style bottom strip: one card per crewmate and Steward. Click a card to select (and jump to their deck);
-/// the small keys on it post that person to a zone in one click.
+/// click the portrait to open their dossier; the small keys on it post that person to a zone in one click.
 /// Each card's bottom line is a full-width readout of where that person is, so long station names are never cut off.</summary>
 public partial class CrewBar : PanelContainer
 {
     public const float CardWidth = 200f;
+    const int Gap = 4;
     public TankScene Tank;
+    /// <summary>The clickable portraits (they open the dossier) and the cards they sit on.</summary>
+    public readonly Dictionary<CrewMember, Control> Pictures = new();
+    public IEnumerable<Control> Cards => _cards.Where(c => c.card.Visible).Select(c => (Control)c.card);
     readonly List<(CrewMember c, PanelContainer card, Label where, ProgressBar a, ProgressBar b, Label extra)> _cards = new();
     readonly List<(CrewMember c, Zone zone, Button key)> _keys = new();
 
@@ -20,7 +24,7 @@ public partial class CrewBar : PanelContainer
     {
         AddThemeStyleboxOverride("panel", CrtSkin.Frame(UiKit.PhosphorDim, 2));
         var row = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
-        row.AddThemeConstantOverride("separation", 4);
+        row.AddThemeConstantOverride("separation", Gap);
         AddChild(row);
         foreach (var c in Tank.Crew)
         {
@@ -36,12 +40,16 @@ public partial class CrewBar : PanelContainer
             };
             var col = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
             col.AddThemeConstantOverride("separation", 2);
-            var name = UiKit.Label(c.IsSteward ? c.Name.ToUpper()[8..] : c.Name, 11, c.IsSteward ? UiKit.Amber : UiKit.Phosphor);
-            name.ClipText = true;
-            col.AddChild(name);
+            col.AddChild(NameRow(c));
             var h = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
             h.AddThemeConstantOverride("separation", 4);
-            h.AddChild(UiKit.Portrait(c, 48));
+            var picture = UiKit.Portrait(c, 48);
+            picture.MouseFilter = MouseFilterEnum.Stop;
+            picture.MouseDefaultCursorShape = CursorShape.PointingHand;
+            picture.TooltipText = $"{c.Name}: open their file, talk to them";
+            picture.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) { Tank.OpenFile(crew); picture.AcceptEvent(); } };
+            Pictures[c] = picture;
+            h.AddChild(picture);
             var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill };
             v.AddThemeConstantOverride("separation", 2);
             var a = UiKit.Bar(c.IsSteward ? CrtSkin.Amber2 : CrtSkin.Blood2, 40, 5);
@@ -54,7 +62,7 @@ public partial class CrewBar : PanelContainer
             h.AddChild(v);
             col.AddChild(h);
             var where = UiKit.Label("", 11, UiKit.Amber);
-            where.ClipText = true;
+            where.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
             var strip = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
             strip.AddThemeStyleboxOverride("panel", UiKit.Box(CrtSkin.Ink, CrtSkin.Steel1, 1, 2));
             strip.AddChild(where);
@@ -65,6 +73,9 @@ public partial class CrewBar : PanelContainer
             _cards.Add((c, card, where, a, b, extra));
         }
     }
+
+    /// <summary>The widest card that still lets everybody fit side by side.</summary>
+    public static float CardFor(float inside, int shown) => Mathf.Max(60f, Mathf.Floor(Mathf.Min(CardWidth, (inside - Gap * (shown - 1)) / shown)));
 
     /// <summary>One click per zone: 1 COMMAND, 2 HABITAT, 3 ENGINEERING, and OFF. The bay is a Steward's OFF.</summary>
     Control ZoneKeys(CrewMember c)
@@ -80,14 +91,25 @@ public partial class CrewBar : PanelContainer
             keys.AddChild(key);
             _keys.Add((c, zone, key));
         }
-        if (c.IsSteward) keys.AddChild(BatteryKey(c));
         return keys;
+    }
+
+    /// <summary>The name, and for a Steward the battery key beside it (it used to be a fifth zone key and pushed the card past its edge).</summary>
+    Control NameRow(CrewMember c)
+    {
+        var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(0, 20) };
+        var name = UiKit.Label(c.IsSteward ? c.Name.ToUpper()[8..] : c.Name, 11, c.IsSteward ? UiKit.Amber : UiKit.Phosphor);
+        name.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+        name.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        row.AddChild(name);
+        if (c.IsSteward) row.AddChild(BatteryKey(c));
+        return row;
     }
 
     Button BatteryKey(CrewMember c)
     {
         var swap = UiKit.SmallKey("+B");
-        swap.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        swap.CustomMinimumSize = new Vector2(24, 15);
         swap.TooltipText = "Swap in a fresh battery";
         swap.Pressed += () =>
         {
@@ -97,27 +119,17 @@ public partial class CrewBar : PanelContainer
         return swap;
     }
 
-    /// <summary>What someone is doing, in a word or two.</summary>
-    string Doing(CrewMember c)
-    {
-        if (c.IsDead) return "DEAD";
-        if (c.Deactivated) return "SWITCHED OFF";
-        if (c.Dormant) return "BATTERY FLAT";
-        if (c.IsHuman && !Tank.Planning && !c.OnStation && c.Post == null) return c.Activity.Label();
-        string post = c.AssignedStation == null ? c.Zone == Zone.OffDuty || c.IsHuman && !Tank.Sim.OnShift(c, Tank.Planning ? 0 : Tank.Sim.Watch) ? "RESTING" : "ON ROUNDS" : Tank.StationById(c.AssignedStation).Name;
-        return (c.Forced != null ? "! " : c.CalledOut ? "CALLED: " : c.IsMoving && c.Post != null ? "> " : "") + post;
-    }
-
     public override void _Process(double delta)
     {
         // the strip always holds everybody: the Stewards joining it makes every card narrower
         int shown = Mathf.Max(1, Tank.Crew.Count(Tank.Shown));
-        float width = Mathf.Floor(Mathf.Min(CardWidth, (GetParentAreaSize().X - 46f) / shown - 4f));
+        float inside = Size.X - GetThemeStylebox("panel").GetMinimumSize().X;
+        float width = CardFor(inside, shown);
         foreach (var (c, card, where, a, b, extra) in _cards)
         {
             card.CustomMinimumSize = new Vector2(width, 0);
             card.Visible = Tank.Shown(c);
-            where.Text = $"D{c.Deck + 1} {Doing(c)}";
+            where.Text = $"D{c.Deck + 1} {Tank.Doing(c)}";
             where.AddThemeColorOverride("font_color", c.Forced != null || c.CalledOut ? UiKit.Alarm : UiKit.Amber);
             if (c.IsSteward)
             {

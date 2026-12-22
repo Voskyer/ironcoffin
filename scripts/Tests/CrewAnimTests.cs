@@ -91,7 +91,8 @@ public static class CrewAnimTests
         {
             Go(hale, s.Id);
             var ahead = hale.Cell + (Vector2I)hale.Anim.Facing.Grid();
-            if (hale.Anim.Action != CrewAction.OperateStation || t.Decks[s.Deck].At(ahead) != s.Prop) wrong += $"{s.Id}:{hale.Anim.Action}/{hale.Anim.Facing} ";
+            bool seated = s.Deck == CrewPoses.Command && CrewPoses.Chairs.ContainsKey(hale.Cell);
+            if (hale.Anim.Action != (seated ? CrewAction.Console : CrewAction.OperateStation) || t.Decks[s.Deck].At(ahead) != s.Prop) wrong += $"{s.Id}:{hale.Anim.Action}/{hale.Anim.Facing} ";
         }
         Check("anim: Hale works every console facing into it", wrong == "", wrong);
 
@@ -108,7 +109,7 @@ public static class CrewAnimTests
         Check("anim: sleepers lie in their own bunk frame", hale.Anim.Action == CrewAction.Sleep
             && TankArt.PropTile(1, Iso.Round(hale.Anim.At)) == "props/bunk_head_hale" && TankArt.PropTile(1, Iso.Round(hale.Anim.At) + Vector2I.Down) == "props/bunk_foot_hale");
         Go(hale, "washroom");
-        Check("anim: washing happens on the shower tray", hale.Anim.Action == CrewAction.Shower && Iso.Round(hale.Anim.At) == CrewPoses.ShowerTray);
+        Check("anim: washing happens on the shower tray", hale.Anim.Action == CrewAction.Shower && CrewPoses.Showers.Values.Any(s => s.Item1 == Iso.Round(hale.Anim.At)));
         Check("anim: crew walk between rooms and never moonwalk", walked && !backwards);
         wrong = "";
         t.StationById("medbay").Access.ToList().ForEach(cell =>

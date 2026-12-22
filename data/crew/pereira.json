@@ -242,5 +242,64 @@
       "I've been having my supper with somebody. They don't talk. They've got lovely manners. They say you're all invited.",
       "Don't eat what comes down the chute. I've seen where it's cooked. I've seen who's in it."
     ]
+  },
+  "bio": "Cooked in a barracks, a prison and a very grand hotel, and says the prison had the best manners. Took the ship's galley for one season, because of a debt. Has fed the same people for ten years and can tell who is unhappy by what comes back on the plate. He once gave somebody a double helping out of pity, and the fight it caused is why he weighs everything.",
+  "talk": {
+    "holding_ok": [
+      "I'm well, Commander. Full pot, warm feet and eight people who came back for the scrapings. That's all a cook is, really.",
+      "Oh, not bad. I burned the bottom and called it smoked. Nobody said a word. That's love, that is."
+    ],
+    "holding_bad": [
+      "I'm a bit low. I stood there with the ladle and I couldn't think who I hadn't served. I had to look at everybody's faces.",
+      "I've been taking mine last, and there's not always a last. Don't make a thing of it. I'm only telling you because you asked properly."
+    ],
+    "stewards_off": [
+      "Two more at the table who'd never eat. I'm not sure if that's a blessing or the loneliest thing I've ever heard.",
+      "I'd leave them be. We only just come out even as it is."
+    ],
+    "stewards_on": [
+      "CANTOR cuts fair and doesn't know why it matters. WARDEN knows why it matters and doesn't cut fair. I want one with both ends.",
+      "I asked them to wipe down after supper. One did it till the steel shone through. The other told me it was already clean. It wasn't."
+    ],
+    "aegis_obeyed": [
+      "'{last_order}'. Well. I've got my slate and I know who it comes off. It doesn't come off the terminal.",
+      "You said yes to it. I'd only ask that the next time it wants a slice, it says whose."
+    ],
+    "aegis_defied": [
+      "You told it no, and then you ate the same as the rest of us. I noticed that. We all did.",
+      "I put a pinch more salt in tonight. For '{last_order}'. It's the only medal I've got."
+    ],
+    "aegis_none": [
+      "Nothing off the printer. I used the blank paper to line a tin.",
+      "No orders today, just dinner. I wish it was always that way round."
+    ],
+    "out_radio": [
+      "'{last_radio}'. Did they say if they'd eaten? Nobody ever says. It's the first thing I'd say.",
+      "I listened from the galley with the tap off. It's somebody's kitchen, out there. Somebody's standing in it."
+    ],
+    "out_scope": [
+      "'{last_scope}'. I'd sooner not, thank you. I'll have a bowl waiting for whoever has to look.",
+      "You come away from that glass and you don't finish your plate. I don't need to know any more about it than that."
+    ],
+    "out_none": [
+      "I don't know what's outside, and it doesn't know what's for supper. We'll leave it there.",
+      "No news. I always think there must be a baker, somewhere. There's always a baker."
+    ],
+    "reassure_good": [
+      "Oh, you daft thing. Sit down. Have the crust, it's the good end.",
+      "That's warmed me right through. Better than the stove, and it uses less."
+    ],
+    "reassure_bad": [
+      "Kind words are lovely. They don't half slip off an empty plate, though.",
+      "Did you say that to everybody, Commander? Only it ought to be the same for everybody."
+    ],
+    "order_good": [
+      "Right. Yes. Apron on, chin up. Thank you, Commander.",
+      "Fair enough. You'd say it to any of us. That's all I need to know."
+    ],
+    "order_bad": [
+      "You'd not have said it like that to Brandt. I do keep track, you know.",
+      "Yes, Commander. There'll be soup. There'll be exactly the soup you're entitled to."
+    ]
   }
 }

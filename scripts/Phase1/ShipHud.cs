@@ -21,7 +21,7 @@ public partial class ShipHud : CanvasLayer
         _strobe = new ColorRect { Color = new Color(1f, 0f, 0f, 0f) };
         root.AddChild(UiKit.FullRect(_strobe));
 
-        _timer = UiKit.Title("00:60", 48, UiKit.Alarm);
+        _timer = UiKit.Title("01:30", 48, UiKit.Alarm);
         _timer.AddThemeColorOverride("font_outline_color", CrtSkin.Ink);
         _timer.AddThemeConstantOverride("outline_size", 8);
         _timer.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
@@ -87,7 +87,7 @@ public partial class ShipHud : CanvasLayer
     {
         if (Ship == null) return;
         int secs = Mathf.CeilToInt(Ship.TimeLeft);
-        _timer.Text = $"00:{secs:00}";
+        _timer.Text = $"{secs / 60:00}:{secs % 60:00}";
         bool blink = Ship.TimeLeft < 10f && Mathf.PosMod(Ship.TimeLeft, 0.5f) < 0.25f;
         _timer.AddThemeColorOverride("font_color", blink ? Colors.White : UiKit.Alarm);
         _strobe.Color = new Color(0.9f, 0.05f, 0.02f, 0.28f * Ship.Strobe);

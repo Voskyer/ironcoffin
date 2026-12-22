@@ -30,7 +30,7 @@ public static class Art
     public static void Block(CanvasItem ci, Vector2I cell, string tile, float lift = 0f, Color? tint = null)
     {
         var t = Tex(tile);
-        ci.DrawTexture(t, Iso.ToScreen(cell) - new Vector2(32, t.GetHeight() - 16 + lift), tint ?? Colors.White);
+        ci.DrawTexture(t, Iso.ToScreen(cell) - new Vector2(t.GetWidth() / 2f, t.GetHeight() - 16 + lift), tint ?? Colors.White);
     }
 
     /// <summary>Someone lying flat on the grid: the sprite is laid along a grid axis (head towards -x or -y), centred on g.</summary>

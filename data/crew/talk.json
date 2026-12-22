@@ -1,0 +1,76 @@
+{
+  "_readme": "The Talk options in the dossier window (click a portrait). Each subject can be raised with a person once a day; subjects that share a \"group\" use up the same turn. The first variant whose \"requires\" hold is used: \"say\" names the pool in that person's own file (\"talk\"), \"effects\" is what it does to them. Keep the numbers small: this is a word in a corridor, not a promise.",
+  "subjects": [
+    {
+      "id": "holding", "for": "crew", "label": "HOW ARE YOU HOLDING UP?", "hint": "Asking is half of it.",
+      "variants": [
+        { "say": "holding_bad", "requires": [ "their_strain>=55" ], "effects": { "speaker": { "trust": 2, "stress": -5 } } },
+        { "say": "holding_ok", "effects": { "speaker": { "trust": 1, "stress": -2 } } }
+      ]
+    },
+    {
+      "id": "stewards", "for": "crew", "label": "WHAT DO YOU MAKE OF THE STEWARDS?", "hint": "It does not calm anybody down.", "requires": [ "stewards_known" ],
+      "variants": [
+        { "say": "stewards_off", "requires": [ "stewards_asleep" ], "effects": { "speaker": { "trust": 1 } } },
+        { "say": "stewards_on", "effects": { "speaker": { "trust": 1, "stress": 1 } } }
+      ]
+    },
+    {
+      "id": "aegis", "for": "crew", "label": "THIS MORNING'S ORDER", "hint": "Hear what they thought of your answer.",
+      "variants": [
+        { "say": "aegis_obeyed", "requires": [ "last_obeyed" ], "effects": { "speaker": { "trust": 1 } } },
+        { "say": "aegis_defied", "requires": [ "last_defied" ], "effects": { "speaker": { "trust": 1 } } },
+        { "say": "aegis_none", "effects": { "speaker": { "stress": -1 } } }
+      ]
+    },
+    {
+      "id": "outside", "for": "crew", "label": "WHAT DO YOU THINK IS OUT THERE?", "hint": "The radio, the periscope, the dark.",
+      "variants": [
+        { "say": "out_scope", "requires": [ "has_scope" ], "effects": { "speaker": { "trust": 1, "stress": 1 } } },
+        { "say": "out_radio", "requires": [ "has_radio" ], "effects": { "speaker": { "trust": 1 } } },
+        { "say": "out_none", "effects": { "speaker": { "trust": 1 } } }
+      ]
+    },
+    {
+      "id": "reassure", "for": "crew", "group": "tone", "label": "OFFER REASSURANCE", "hint": "Calms them, if they still believe you. Instead of an order.",
+      "variants": [
+        { "say": "reassure_bad", "requires": [ "their_resentment>=40" ], "effects": { "speaker": { "resentment": -1, "stress": -1 } } },
+        { "say": "reassure_bad", "requires": [ "their_trust<30" ], "effects": { "speaker": { "trust": 1, "stress": -1 } } },
+        { "say": "reassure_good", "effects": { "speaker": { "trust": 2, "stress": -7 } } }
+      ]
+    },
+    {
+      "id": "order", "for": "crew", "group": "tone", "label": "GIVE A STERN ORDER", "hint": "Steadies people who respect you. Insults the rest.",
+      "variants": [
+        { "say": "order_bad", "requires": [ "their_resentment>=40" ], "effects": { "speaker": { "trust": -3, "resentment": 5, "stress": 4 } } },
+        { "say": "order_good", "requires": [ "belief:Orders are sacred" ], "effects": { "speaker": { "trust": 2, "resentment": -2, "stress": -4 } } },
+        { "say": "order_good", "requires": [ "belief:Somebody must be in charge" ], "effects": { "speaker": { "trust": 2, "resentment": -2, "stress": -4 } } },
+        { "say": "order_good", "requires": [ "their_trust>=55" ], "effects": { "speaker": { "resentment": -3, "stress": -4 } } },
+        { "say": "order_bad", "effects": { "speaker": { "trust": -3, "resentment": 4, "stress": 3 } } }
+      ]
+    },
+    {
+      "id": "self", "for": "commander", "label": "TAKE A MINUTE ALONE", "hint": "Nobody is looking.",
+      "variants": [
+        { "say": "self_bad", "requires": [ "their_strain>=50" ], "effects": { "speaker": { "stress": -5 } } },
+        { "say": "self_ok", "effects": { "speaker": { "stress": -3 } } }
+      ]
+    },
+    {
+      "id": "report", "for": "steward", "label": "REPORT YOUR INSTRUCTIONS", "hint": "Find out whose list it is working from.",
+      "variants": [ { "say": "report_wrong", "requires": [ "their_stage>=3" ] }, { "say": "report_calm" } ]
+    },
+    {
+      "id": "crew", "for": "steward", "label": "WHAT DO YOU MAKE OF THE CREW?", "hint": "It has been watching them.",
+      "variants": [ { "say": "crew_wrong", "requires": [ "their_stage>=3" ], "effects": { "commander": { "stress": 2 } } }, { "say": "crew_calm" } ]
+    },
+    {
+      "id": "trial", "for": "steward", "label": "WHY WERE YOU PUT ABOARD?", "hint": "It may even know.",
+      "variants": [ { "say": "trial_wrong", "requires": [ "their_stage>=3" ], "effects": { "commander": { "stress": 2 } } }, { "say": "trial_calm" } ]
+    },
+    {
+      "id": "firm", "for": "steward", "label": "GIVE IT A DIRECT ORDER", "hint": "A little less pressure on the leash, while it still listens.",
+      "variants": [ { "say": "firm_wrong", "requires": [ "their_stage>=3" ], "effects": { "commander": { "stress": 3 } } }, { "say": "firm_calm", "effects": { "steward_pressure": -0.5 } } ]
+    }
+  ]
+}

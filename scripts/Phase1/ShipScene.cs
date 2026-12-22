@@ -13,10 +13,10 @@ public sealed class WorldItem
     public Vector2I Cell;
 }
 
-/// <summary>Phase 1: the 60-second scramble across the isometric ship deck.</summary>
+/// <summary>Phase 1: the 90-second scramble across the isometric ship deck.</summary>
 public partial class ShipScene : Node2D
 {
-    public const float Duration = 60f;
+    public const float Duration = 90f;
     const float Reach = 1.6f;
 
     public GameState State;

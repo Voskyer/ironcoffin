@@ -29,6 +29,7 @@ public static class DataCheck
         new(StewardData.Dir, "zone_acts", new[] { "id", "zone", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StewardData.Dir, "crosstalk", new[] { "id", "lines" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "topics", new[] { "id", "tag", "replies" }, Array.Empty<string>()),
+        new(CrewVoices.Dir, "subjects", new[] { "id", "for", "label", "hint", "variants" }, new[] { "group" }),
         new(CrewVoices.Dir, "requests", new[] { "id", "tag", "lines", "options" }, new[] { "repeat" }),
     };
     static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next" };
@@ -97,7 +98,7 @@ public static class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots);
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots);
         return _bad;
     }
 
@@ -169,7 +170,7 @@ public static class DataCheck
         foreach (var s in CrewRoster.Stewards().Where(s => units.Count(u => Sv.S(u.root, "id") == s.Id) != 1)) _bad.Add($"data/stewards needs exactly one file for {s.Name}");
         foreach (var (file, d) in units)
         {
-            Keys(file, "steward", d, new[] { "id", "name", "model", "doctrine", "origin", "refusal", "voice", "gauge_line", "readouts", "logs", "zone_acts" }, new[] { "_readme" });
+            Keys(file, "steward", d, new[] { "id", "name", "model", "doctrine", "origin", "refusal", "voice", "gauge_line", "readouts", "logs", "zone_acts", "bio", "talk" }, new[] { "_readme" });
             foreach (string stage in StewardData.Stages)
                 if (DataFile.Strings(Sv.D(d, "readouts"), stage).Length < (stage == "offline" ? 1 : 3)) Bad(file, $"readouts.{stage}: 3+ needed");
             foreach (string stage in StewardData.Stages.Skip(1))
@@ -249,7 +250,7 @@ public static class DataCheck
         foreach (string id in Crew.Where(id => !voices.ContainsKey(id))) _bad.Add($"data/crew has no file for '{id}'");
         foreach (var (id, (file, root)) in voices)
         {
-            Keys(file, id, root, new[] { "id", "manner", "lines", "requests", "abandoned" }, Array.Empty<string>());
+            Keys(file, id, root, new[] { "id", "manner", "lines", "requests", "abandoned", "bio", "talk" }, new[] { "flaw_unsaid" });
             if (!Crew.Contains(id)) { Bad(file, $"'{id}' is not in the roster"); continue; }
             var lines = Sv.D(root, "lines");
             bool boss = id == CrewRoster.Commander().Id;
@@ -270,6 +271,32 @@ public static class DataCheck
                 if (options.All(o => o.ContainsKey("requires"))) Bad(file, $"{id}/{Sv.S(r, "id")}: one option must always be available");
                 foreach (var o in options) Keys(file, $"{id}/{Sv.S(r, "id")} option", o, OptionNeed, OptionMay);
             }
+        }
+    }
+
+    /// <summary>Everybody has two or more lines for every way a talk can go, no pool is written that nothing uses, and nobody mentions the Stewards out of turn.</summary>
+    static void Talk(List<(string file, Dict root)> roots)
+    {
+        var pools = new Dictionary<string, HashSet<string>> { ["crew"] = new(), ["commander"] = new(), ["steward"] = new() };
+        foreach (var (file, t) in Lists["subjects"])
+        {
+            string id = Sv.S(t, "id"), who = Sv.S(t, "for");
+            var ways = DataFile.Objects(t, "variants");
+            if (!pools.ContainsKey(who)) { Bad(file, $"{id}: \"for\" must be crew, commander or steward"); continue; }
+            foreach (var v in ways) { Keys(file, id + " variant", v, new[] { "say" }, new[] { "requires", "effects" }); pools[who].Add(Sv.S(v, "say")); }
+            if (ways.Count == 0 || ways[^1].ContainsKey("requires")) Bad(file, $"{id}: the last variant must have no \"requires\"");
+        }
+        foreach (var (file, root) in roots.Where(r => r.root.ContainsKey("talk")))
+        {
+            string id = Sv.S(root, "id");
+            var need = pools[root.ContainsKey("doctrine") ? "steward" : id == CrewRoster.Commander().Id ? "commander" : "crew"];
+            var talk = Sv.D(root, "talk");
+            foreach (string pool in need.Where(p => DataFile.Strings(talk, p).Length < 2)) Bad(file, $"talk.{pool}: 2+ lines needed");
+            foreach (var (pool, _) in talk) if (!need.Contains(pool.AsString())) Bad(file, $"talk.{pool}: no subject in talk.json uses it");
+            if (Sv.S(root, "bio").Length < 80) Bad(file, "bio: a few sentences needed");
+            if (root.ContainsKey("doctrine")) continue;
+            foreach (string line in talk.Where(p => !p.Key.AsString().StartsWith("stewards_")).SelectMany(p => DataFile.Strings(talk, p.Key.AsString())).Append(Sv.S(root, "bio")))
+                if (new[] { "Steward", "CANTOR", "WARDEN", "golem", "tin-head" }.Any(line.Contains)) Bad(file, $"talk gives the Stewards away: \"{line}\"");
         }
     }
 

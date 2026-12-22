@@ -216,5 +216,64 @@
       "I've examined it. It let me. It has no pulse and it's very gentle, and it asked me to tell you there's something close to you, bearing one four zero. It's lying, but it did ask.",
       "{survivor} is ill and doesn't know it. Don't let them near the food. I can't tell you how I know. I've stopped being able to tell how I know things."
     ]
+  },
+  "bio": "Was a ward surgeon in a fleet hospital until he refused to clear a wounded man for duty and was sent somewhere quieter. The ship was the quieter place. He writes to the families of everyone he has lost, though there has been nowhere to post a letter in ten years. Has never held a weapon and does not mean to start. Do not mistake that for softness.",
+  "talk": {
+    "holding_ok": [
+      "Well, thank you. I slept, I ate and I've no new patients. In my trade that's a holiday.",
+      "I'm all right, Commander. You asked and waited for the answer. That's most of medicine, you know."
+    ],
+    "holding_bad": [
+      "I'm tired in a way that sleep doesn't touch. I'd tell a patient to talk to somebody. So, here I am.",
+      "My hands are steady and the rest of me isn't. That's the right way round, for now. It won't be for long."
+    ],
+    "stewards_off": [
+      "I put my stethoscope to the bay door once. There was nothing. I was relieved, and then I was ashamed of having hoped for something.",
+      "If we wake them, let me be there. Everything ought to have somebody on its side when it opens its eyes."
+    ],
+    "stewards_on": [
+      "CANTOR would let a patient die if the chart said so. WARDEN would change the chart. I wouldn't leave either alone with the medicine.",
+      "People have started bringing WARDEN their troubles instead of me. It has more time than I do. That's what frightens me: it has all the time there is."
+    ],
+    "aegis_obeyed": [
+      "'{last_order}'. I'd ask you to come and look at who it landed on. Not to scold you. I think it ought to be seen.",
+      "You obeyed. I expect you had reasons. I'd only ask that they were yours, and not its."
+    ],
+    "aegis_defied": [
+      "You said no to '{last_order}'. Somebody walked past my door today who might have been carried through it.",
+      "It costs you, doesn't it? Refusing. Your pulse was over a hundred this morning. I'm proud of you. Sit down for a minute."
+    ],
+    "aegis_none": [
+      "Nothing from the terminal. Everyone's shoulders came down an inch. I measured, more or less.",
+      "A morning with no order in it. I'd prescribe one a week, if I could."
+    ],
+    "out_radio": [
+      "'{last_radio}'. There were people in that, Commander. I keep counting how many bandages it would have taken.",
+      "We listen and we write it down. One day I'd like us to answer. I know. I know why we don't."
+    ],
+    "out_scope": [
+      "'{last_scope}'. You went quite pale, coming away from the glass. You don't have to describe it. You could, though.",
+      "Whatever it was, it was out there before we looked. That's what I tell people. It helps a little."
+    ],
+    "out_none": [
+      "We've no news from outside. I notice nobody asks. That's a symptom too.",
+      "I'd rather look than wonder. Wondering is what keeps them awake."
+    ],
+    "reassure_good": [
+      "Thank you. I'm usually on the other end of that. You do it well.",
+      "That's kind. I'll take it twice a day, with water."
+    ],
+    "reassure_bad": [
+      "You mean well. I'd believe it more if I hadn't seen the ration sheet.",
+      "I say those same words to people I can't help, Commander. I know how they're made."
+    ],
+    "order_good": [
+      "Very well. You're right. I'd let it slide because nobody was dying of it.",
+      "Yes, Commander. I don't mind being told. I mind when nobody's looking."
+    ],
+    "order_bad": [
+      "I'll do it. But that tone leaves a mark, and I'm the one who sees the marks.",
+      "I took one oath, and it wasn't to you. I'll work. Please don't shout."
+    ]
   }
 }

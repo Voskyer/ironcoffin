@@ -233,5 +233,64 @@
       "I have new orders. They came on no frequency. They're very clear. You're to switch off the radar. It can hear the radar.",
       "{survivor} isn't logging the contacts. I can hear the pencil not moving. Ask yourself who told {survivor} to stop."
     ]
+  },
+  "bio": "Trained at the fleet signals school and passed out second. She has never said who came first. Stood the radar for ten quiet years aboard the ship and logged every one of them. She sleeps badly, so she listens instead, and she has the best ears aboard because of it. She has a sealed letter addressed to Command. It has been rewritten forty times.",
+  "talk": {
+    "holding_ok": [
+      "Fit for duty, Commander. I'm told people usually say more than that. I had a hot drink and nobody shouted.",
+      "Four hours' sleep, consecutive. I checked the clock at both ends. I'm rather pleased with it."
+    ],
+    "holding_bad": [
+      "Not well. I'd like that kept out of the log. I have never asked for anything to be kept out of the log.",
+      "I am hearing things that aren't on the set. I can still tell which is which. I thought you should know there is now a 'which'."
+    ],
+    "stewards_off": [
+      "Two units, no orders, no watch bill. I walk past them in step, as if it were an inspection. I would like to stop doing that.",
+      "If they were ever switched on, I'd want it done on paper, with a time and a name. Yours, for preference."
+    ],
+    "stewards_on": [
+      "CANTOR's log and mine agree to the minute. WARDEN's log is better written than either. That is what worries me about it.",
+      "I give them bearings and they acknowledge. It is the same form I was taught. I keep listening for the breath before the words, and there isn't one."
+    ],
+    "aegis_obeyed": [
+      "'{last_order}'. Lawful order, lawfully carried out. I've read it six times and I'm sure of the first half.",
+      "You did your duty. I did mine. I should like to feel better about it by the end of the watch."
+    ],
+    "aegis_defied": [
+      "You refused '{last_order}'. I have not changed my opinion of refusing orders. I may be changing my opinion of who gives them.",
+      "There used to be somebody above you I could trust to be right. Now I have to think about it myself. I'm not trained for that."
+    ],
+    "aegis_none": [
+      "No reply sent this morning, so nothing to log. I left the line blank. It's the most restful line on the page.",
+      "The terminal was quiet. I sat and waited for it to finish being quiet."
+    ],
+    "out_radio": [
+      "'{last_radio}'. I've played it back in my head all day. Whoever sent it was reading from a card, and their hand was shaking the card.",
+      "Most of what we hear out there is discipline, Commander. People keeping to procedure because it's the last thing they've got. I recognised it."
+    ],
+    "out_scope": [
+      "'{last_scope}' gave no return on my set. None. I checked the set, then the log, then myself.",
+      "You've seen it with your own eye. I've only ever had it as a noise. I'd like to know which of us is worse off."
+    ],
+    "out_none": [
+      "Nothing filed yet. I don't enjoy silence as much as people think I do. It only means something is being quiet.",
+      "We haven't looked and we haven't listened. In my report that would read 'no contacts'. It wouldn't be true."
+    ],
+    "reassure_good": [
+      "Thank you, Commander. I'll file that under personal.",
+      "That was kind, and brief. I find I can use kind and brief."
+    ],
+    "reassure_bad": [
+      "Noted. I'd sooner have it in the duty roster than in a sentence, Commander.",
+      "With respect, you've said that to four people today. I can hear through bulkheads."
+    ],
+    "order_good": [
+      "Understood. Thank you. It's easier to stand up straight when somebody expects it.",
+      "Yes, Commander. Clear, short and signed for. I'd missed that."
+    ],
+    "order_bad": [
+      "Yes, Commander. I'll carry it out. I'll also remember how it was given.",
+      "Acknowledged. I'd have done it for a please. For the record."
+    ]
   }
 }

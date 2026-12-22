@@ -48,17 +48,17 @@ public static class StewardAnimTests
 
     static void Pass(TankScene t, float seconds) { for (int i = 0; i < seconds * 30; i++) t.Tick(Dt); }
     static CrewMember[] Pair(TankScene t) => t.Crew.Where(c => c.IsSteward).ToArray();
-    static string BayTile(TankScene t, int x) => TankArt.PropTile(2, new Vector2I(x, 1), t.Sim.StewardsKnown);
+    static string BayTile(TankScene t, int x) => TankArt.PropTile(2, new Vector2I(x, x == 5 ? 1 : 3), t.Sim.StewardsKnown);
 
     /// <summary>Before anyone has opened a bay.</summary>
     public static void Sealed(TankScene t) => Check("stewards: until found, the bay doors are drawn shut and nobody is drawn",
-        new[] { 6, 9 }.All(x => BayTile(t, x).EndsWith("_sealed") && Art.Exists(BayTile(t, x))) && !Pair(t).Any(t.Shown));
+        new[] { 5, 10 }.All(x => BayTile(t, x).EndsWith("_sealed") && Art.Exists(BayTile(t, x))) && !Pair(t).Any(t.Shown));
 
     /// <summary>Found, left switched off.</summary>
     public static void Dormant(TankScene t)
     {
         Pass(t, 0.2f);
-        Check("stewards: opening the bays opens the doors", new[] { 6, 9 }.All(x => !BayTile(t, x).EndsWith("_sealed") && Art.Exists(BayTile(t, x))) && BayTile(t, 6) != BayTile(t, 9));
+        Check("stewards: opening the bays opens the doors", new[] { 5, 10 }.All(x => !BayTile(t, x).EndsWith("_sealed") && Art.Exists(BayTile(t, x))) && BayTile(t, 5) != BayTile(t, 10));
         Check("stewards: DORMANT is slumped inside the bay, facing out, eye dark", Pair(t).All(s => s.Anim.Action == CrewAction.Dormant && s.Anim.Eye.A == 0f
             && s.Anim.Facing == Facing.SW && s.Anim.At.Y < s.Cell.Y - 0.3f && StewardLook.Tint(s) != Colors.White));
     }

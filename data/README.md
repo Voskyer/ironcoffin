@@ -8,7 +8,7 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `radio/` | Radio intercepts, 88.0 - 148.0 MHz (see `radio/README.md`) | `Phase2/RadioData.cs` |
 | `scope/` | Periscope sightings | `Phase2/Periscope.cs` |
 | `hatch/` | What is outside the hull hatch, and what you hear with an ear against it | `Phase2/HullHatch.cs` |
-| `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies) | `Phase2/Story/CrewVoices.cs` |
+| `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies) and `talk.json` (what can be raised from the dossier) | `Phase2/Story/CrewVoices.cs` |
 | `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
 
@@ -36,7 +36,8 @@ A list of short tests. All of them must be true. Put `!` in front to mean "not".
 | `alive:okafor`, `lost:volkova` | That person is aboard / was abandoned |
 | `belief:Every life counts` | Crew lines and replies only: the speaker holds that belief |
 | `abandoned`, `no_abandoned` | Somebody / nobody is outside |
-| `rogue`, `quota`, `silent`, `radar_contact`, `stewards_awake`, `stewards_asleep` | Built-in words |
+| `rogue`, `quota`, `silent`, `radar_contact`, `stewards_awake`, `stewards_asleep`, `stewards_known`, `last_obeyed`, `last_defied` (this morning's order), `has_radio`, `has_scope` (something is on file) | Built-in words |
+| `their_trust<30` | Lines and talk only: a number about the speaker. `their_trust their_resentment their_stress their_health their_strain` (worst of stress, tiredness, hunger, thirst and injury) `their_stage` (a Steward's own stage) |
 
 Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (order id in lower case, `-` becomes `_`), `heard_<radio id>`, `talk_<crosstalk id>`, `saw_<sighting id>`, `hatch_<opening id>`, `end_<ending id>`, `asked_<crew>_<request>`, and `hatch_opened`, `used_scope`, `stewards_discovered`, `stewards_activated`, `steward_reaction_due`, `steward_link_cut`, `stewards_remote_started`, `rescued_someone`, `exiled_someone`.
 
@@ -67,7 +68,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
 - `record` files a page in the COMMS LOG / DOSSIER: `claim` is the official version, `text` is what was seen or heard.
 
-Station ids: `wartable radar scope terminal radio bunks replicator medbay entertainment washroom dining hullhatch reactor coolant bay1 bay2`. Crew ids: `hale okafor brandt reyes tanaka volkova pereira novak kessler`. `station:` promises for a living space (`dining washroom entertainment bunks`) are kept when somebody has the day off; `station:hullhatch` needs an emergency order.
+Station ids: `wartable radar scope terminal radio bunks replicator medbay entertainment washroom dining hullhatch reactor coolant bay1 bay2 cannon magazine mgport mgstar torpedo mgbelly cbrn`. Crew ids: `hale okafor brandt reyes tanaka volkova pereira novak kessler`. `station:` promises for a living space (`dining washroom entertainment bunks`) are kept when somebody has the day off; `station:hullhatch` needs an emergency order.
 
 ## Tokens in text
 
@@ -133,6 +134,12 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 ```
 
 `lines` needs two or more entries for every topic in `topics.json` (the list is `Briefing.Raised`). `topics.json` gives each topic its tag and the Commander's replies (`label hint text requires effects`); keep at least two replies with no `requires`. Abandoned lines are used on the terminal, in watch broadcasts and on the suit radio; the stage moves from pleading to rage to paranoia with the days outside.
+
+### Bios and talk (`bio` and `talk` in each person's file, `crew/talk.json`)
+
+`bio` is the paragraph in the dossier. `flaw_unsaid` replaces their flaw there while the Stewards are a secret. `talk` holds pools of lines, two or more each: `"talk": { "holding_ok": ["..."], "holding_bad": ["..."] }`.
+
+`talk.json` lists what the Commander can raise: `{ "id", "for": "crew" | "commander" | "steward", "label", "hint", "group", "requires", "variants": [ { "say": "pool name", "requires": [], "effects": { "speaker": { "trust": 1 } } } ] }`. The first variant whose `requires` hold is used, so the last one must have none. Each subject works once a day per person; subjects with the same `group` share that one turn. Outside the `stewards_*` pools nobody may mention the Stewards, because the player may not have found them. CANTOR and WARDEN have the same two fields in `stewards/`.
 
 ## Endings (`story/endings.json`)
 

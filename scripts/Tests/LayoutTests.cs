@@ -21,7 +21,10 @@ public static class LayoutTests
             int deck = d;
             var g = decks[d];
             stations += Stamped(g, $"deck {d + 1}", c => TankArt.HasProp(deck, c) ? TankArt.PropTile(deck, c) : null, bad);
-            Walls(g, $"deck {d + 1}", c => TankArt.WallTile(deck, c), bad);
+            // the tank's walls bend: every tall fixture against every tall fixture beside it, on whichever wall
+            foreach (var c in Cells(g).Where(c => g.IsWall(c.X, c.Y) && TankLayout.TallWall(g, c)))
+                foreach (var n in new[] { c + Vector2I.Right, c + Vector2I.Down })
+                    if (g.IsWall(n.X, n.Y) && TankLayout.TallWall(g, n) && TankArt.WallTile(deck, c) == TankArt.WallTile(deck, n)) bad.Add($"deck {d + 1} wall {c}+{n}: {TankArt.WallTile(deck, c)} twice in a row");
         }
         Check("layout: no tank station stamps the same block twice, and no two neighbouring blocks match", bad.Count == 0 && stations >= 16, string.Join("; ", bad.Take(6)));
 
@@ -40,7 +43,7 @@ public static class LayoutTests
             if (decks[d].IsProp(x, y) && TankArt.HasProp(d, c)) tiles.Add(TankArt.PropTile(d, c));
             else if (decks[d].IsWall(x, y)) tiles.Add(TankArt.WallTile(d, c));
         }
-        var missing = tiles.Distinct().Where(t => !Art.Exists(t)).ToList();
+        var missing = tiles.Distinct().Where(t => t != TankArt.Covered && !Art.Exists(t)).ToList();
         Check("layout: every fixture named in the layout exists as art", missing.Count == 0, string.Join(", ", missing));
         var scope = TankLayout.BuildStations().First(s => s.Id == "scope");
         var cells = Cells(decks[scope.Deck]).Where(c => decks[scope.Deck].At(c) == scope.Prop).ToList();
@@ -60,7 +63,7 @@ public static class LayoutTests
         foreach (var c in props.Where(c => tile(c) == null)) bad.Add($"{where} {c}: no tile chosen");
         foreach (var c in props)
             foreach (var n in new[] { c + Vector2I.Right, c + Vector2I.Down })
-                if (props.Contains(n) && tile(c) != null && tile(c) == tile(n)) bad.Add($"{where} {c}+{n}: {tile(c)} twice in a row");
+                if (props.Contains(n) && tile(c) is not (null or TankArt.Covered) && tile(c) == tile(n)) bad.Add($"{where} {c}+{n}: {tile(c)} twice in a row");
         var seen = new HashSet<Vector2I>();
         int groups = 0;
         foreach (var start in props.Where(c => !seen.Contains(c)))
@@ -76,7 +79,7 @@ public static class LayoutTests
                 foreach (var n in new[] { c + Vector2I.Right, c + Vector2I.Left, c + Vector2I.Up, c + Vector2I.Down })
                     if (props.Contains(n) && g.At(n) == g.At(start) && seen.Add(n)) open.Enqueue(n);
             }
-            foreach (var dup in group.GroupBy(tile).Where(t => t.Key != null && t.Count() > 1)) bad.Add($"{where} station '{g.At(start)}': {dup.Key} used {dup.Count()} times");
+            foreach (var dup in group.GroupBy(tile).Where(t => t.Key is not (null or TankArt.Covered) && t.Count() > 1)) bad.Add($"{where} station '{g.At(start)}': {dup.Key} used {dup.Count()} times");
         }
         return groups;
     }

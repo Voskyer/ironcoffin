@@ -39,6 +39,7 @@ public partial class TankScene
                 c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, Sv.Pos(rec["dest"])));
 
         CareOpen = RadioOpen = DutyOpen = false;
+        CloseFile();
         SetDeck(Sv.I(tank, "deck", 1));
         Hint = Planning ? "RESUMED. Set crew care [C], duty board [Z], END DAY when ready." : "";
     }

@@ -5,12 +5,12 @@ using IronCoffin.Phase2;
 
 namespace IronCoffin.Core;
 
-/// <summary>One save slot at user://savegame.json. Phase 2 only (the scramble is 60 seconds; there is nothing to resume).
+/// <summary>One save slot at user://savegame.json. Phase 2 only (the scramble is 90 seconds; there is nothing to resume).
 /// Written automatically at the start of every day and by SAVE in the pause menu. CONTINUE on the main menu loads it.
 /// The file is plain JSON built from Godot dictionaries: no reflection, so it survives an exported build.</summary>
 public static class SaveGame
 {
-    public const int Version = 3;
+    public const int Version = 4;
     public static string Path = "user://savegame.json";
     public static string LastError = "";
 

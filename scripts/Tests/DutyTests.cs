@@ -34,8 +34,8 @@ public static class DutyTests
             && new[] { "pereira", "novak", "kessler" }.All(id => s.Humans.Any(c => c.Id == id)) && AutoDuty.WorkZones.All(z => s.Humans.Any(c => c.Zone == z)));
         Check("crew: nobody has an empty name, trait, flaw or belief, and no two beliefs are the same",
             s.Humans.All(c => new[] { c.Name, c.Role, c.Trait, c.Flaw, c.Belief, c.Idle }.All(x => x != null) && c.Belief.Length > 5) && s.Humans.Select(c => c.Belief).Distinct().Count() == 9);
-        Check("duty: every zone post and rounds stop is a real place on that zone's deck", AutoDuty.WorkZones.All(z =>
-            AutoDuty.Jobs[z].All(id => TankLayout.BuildStations().Any(st => st.Id == id && st.Deck == z.Deck())) && AutoDuty.Stops[z].All(p => TankLayout.BuildDecks()[z.Deck()].Walkable(p))));
+        Check("duty: every zone post is a real place on that zone's deck", AutoDuty.WorkZones.All(z =>
+            AutoDuty.Jobs[z].All(id => TankLayout.BuildStations().Any(st => st.Id == id && st.Deck == z.Deck()))));
 
         AutoDuty.Plan(s, 0);
         var reyes = Who(s, "reyes"); var novak = Who(s, "novak");
@@ -103,7 +103,7 @@ public static class DutyTests
         t.SetZone(b, Zone.Command);
         Check("zones: SWAP trades two people at once", t.SwapZones(a, b) && a.Zone == Zone.Command && b.Zone == Zone.Engineering);
         t.SetDeck(1); t.Select(a);
-        t.Click(Iso.ToScreen(new Vector2(6, 7)));
+        t.Click(Iso.ToScreen(new Vector2(4, 10)));
         Check("zones: pick a person, click a deck: posted to that deck's zone", a.Zone == Zone.Habitat, a.Zone.ToString());
         t.Click(Iso.ToScreen(new Vector2(t.StationById("dining").Access[0].X, t.StationById("dining").Access[0].Y)));
         Check("zones: clicking a living space means OFF DUTY", a.Zone == Zone.OffDuty, a.Zone.ToString());

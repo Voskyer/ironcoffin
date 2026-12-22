@@ -22,7 +22,7 @@ public sealed partial class TankSim
 {
     public const float QuotaFactor = 0.75f;
     public int QuotaDays; // days left on an obeyed A.E.G.I.S. ration-cut order
-    public readonly Dictionary<CareKind, CrewMember> Care = new();
+    public readonly CareBook Care = new();
     public readonly List<Promise> Promises = new();
     public readonly HashSet<string> StaffedToday = new();
     static readonly string[] LivingRooms = { "dining", "entertainment", "washroom", "bunks" };
@@ -32,7 +32,7 @@ public sealed partial class TankSim
     public float WaterIssue => Living.Sum(h => h.Water.Amount());
     public float FoodQuota => Living.Count() * QuotaFactor;
     public bool OverQuota => QuotaDays > 0 && FoodIssue > FoodQuota + 0.01f;
-    public bool HasCare(CrewMember c) => Care.ContainsValue(c);
+    public bool HasCare(CrewMember c) => Care.Any(c);
 
     // ---------- Shifts ----------
     public static bool WorksWatch(ShiftKind s, int watch) => s switch
@@ -60,14 +60,14 @@ public sealed partial class TankSim
             };
         var free = Enumerable.Range(0, WatchesPerDay).Where(w => !OnShift(c, w)).ToList();
         int slot = free.IndexOf(watch);
-        bool shower = Care.GetValueOrDefault(CareKind.Shower) == c, med = Care.GetValueOrDefault(CareKind.Med) == c;
+        bool shower = Care.Has(CareKind.Shower, c), med = Care.Has(CareKind.Med, c);
         if (slot == free.Count - 1 && free.Count > 1) return Activity.Sleeping;
         if (slot == 0 && med) return Activity.Treatment;
         if (shower && slot == (med && free.Count > 2 ? 1 : 0)) return Activity.Showering;
         if (free.Count == 1) return Activity.Sleeping;
         if (c.Zone == Zone.OffDuty && c.Forced == null) // a whole day off: do whatever the body asks for first
         {
-            if (c.Hygiene < 45f && !c.ShoweredToday && Water >= 2f && !Living.Any(o => o != c && o.Activity == Activity.Showering)) return Activity.Showering;
+            if (c.Hygiene < 45f && !c.ShoweredToday && Water >= 2f && Living.Count(o => o != c && o.Activity == Activity.Showering) < CareBook.Slots(CareKind.Shower)) return Activity.Showering;
             if (c.Fatigue >= 60f && c.Hunger < 60f) return Activity.Sleeping;
         }
         return slot == 0 ? Activity.Eating : Activity.Downtime;
@@ -96,7 +96,7 @@ public sealed partial class TankSim
             float ds = 3f; // the tank wears on everyone; rest, meals and tapes push back
             if (SilentRunning) ds += 5f;
             if (Cold > 50f) ds += 4f;
-            if (Heat > 85f && h.Deck == 2) { ds += 8f; h.Health -= 15f; }
+            if (Heat > 85f && h.Deck == 2) { ds += 8f; h.Health -= RadiationDose; }
             switch (h.Activity)
             {
                 case Activity.Duty:
@@ -147,11 +147,11 @@ public sealed partial class TankSim
         ClampNeeds(c);
     }
 
-    /// <summary>Give the day's one shower / rest / med slot to someone (same person again clears it).</summary>
+    /// <summary>Give someone one of the day's shower / rest / med slots (same person again clears it).</summary>
     public void SetCare(CareKind kind, CrewMember c, bool toggle = true)
     {
-        if (toggle && Care.GetValueOrDefault(kind) == c) Care.Remove(kind);
-        else if (c is { IsSteward: false, IsDead: false }) Care[kind] = c;
+        if (toggle && Care.Has(kind, c)) Care.Take(kind, c);
+        else if (c is { IsSteward: false, IsDead: false }) Care.Give(kind, c);
     }
 
     // ---------- Lights out ----------
@@ -177,6 +177,7 @@ public sealed partial class TankSim
         foreach (var c in Humans) c.CalledOut = false;
         Care.Clear();
         StaffedToday.Clear();
+        if (SuitDays > 0) SuitDays--;
         Day++;
         Watch = 0;
         _sabotagedToday = false;
@@ -235,7 +236,7 @@ public sealed partial class TankSim
 
     void SpendCare()
     {
-        foreach (var (kind, c) in Care)
+        foreach (var (kind, c) in Care.All.ToList())
         {
             if (c.IsDead) continue;
             float chosen = NeedFor(kind, c) + 10f;
@@ -250,7 +251,7 @@ public sealed partial class TankSim
             }
             ClampNeeds(c);
             // people who needed it more, and know it
-            foreach (var o in Living.Where(o => o != c && !o.IsCommander && NeedFor(kind, o) > 60f && NeedFor(kind, o) > chosen))
+            foreach (var o in Living.Where(o => !Care.Has(kind, o) && !o.IsCommander && NeedFor(kind, o) > 60f && NeedFor(kind, o) > chosen))
                 Mood(o, trust: -2f, resentment: 5f);
         }
     }
@@ -270,7 +271,7 @@ public sealed partial class TankSim
             case "water": return p.To.Water == Share.Extra;
             case "care":
                 var kind = Enum.Parse<CareKind>(rule[1]);
-                return kind == CareKind.Shower ? p.To.ShoweredToday : Care.GetValueOrDefault(kind) == p.To;
+                return kind == CareKind.Shower ? p.To.ShoweredToday : Care.Has(kind, p.To);
             case "station": return StaffedToday.Contains(rule[1]);
             case "docked": return Stewards.All(s => s.Dormant || s.Deactivated || s.Zone == Zone.OffDuty && s.Forced is null or "bay1" or "bay2");
             case "lights": return !SilentRunning;

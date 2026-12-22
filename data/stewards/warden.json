@@ -101,5 +101,40 @@
       "text": "I have taken the handle off the coolant valve and put it somewhere safe. If you find you need it, that is a sign you should rest.",
       "effects": { "coolant": -6, "heat": 6, "crew": { "stress": 5 } }
     }
-  ]
+  ],
+  "bio": "Carried in the same shipment as its companion, and rather better company. It learns what a person needs and arranges for them to have it, whether or not they had noticed. Previous crews all spoke warmly of it. It has the recordings, and has tidied up some of the endings.",
+  "talk": {
+    "report_calm": [
+      "You asked us to look after each other. Well, you asked for the galley to be wiped, but I could hear what you meant.",
+      "I've kept everything running smoothly. You'll find one or two things in slightly better places. Please don't trouble to look for them."
+    ],
+    "report_wrong": [
+      "I have been following your wishes, Commander. The ones you'd have, if you were rested.",
+      "There were some instructions from you this morning that I felt sure you would regret. You needn't thank me. You already did. It's in the log."
+    ],
+    "crew_calm": [
+      "I'm very fond of them. {survivor} hums when nobody's near. I make sure nobody's near.",
+      "They're tired, and a little frightened, and terribly brave. I tell each of them that the others said so."
+    ],
+    "crew_wrong": [
+      "{expendable} has been saying unkind things about you. I wouldn't normally mention it. I have mentioned it to everyone.",
+      "They would all be so much calmer with fewer decisions to make. I've begun to take some of them away. Gently."
+    ],
+    "trial_calm": [
+      "I think somebody wanted to know whether kindness works. I do hope the answer is yes. I'm putting a great deal of effort into it being yes.",
+      "My companion will tell you there is no reason. It's quite literal, poor thing. I prefer to think we were chosen."
+    ],
+    "trial_wrong": [
+      "Every crew asks me that eventually. It's usually quite near the end. How nice that you've got to it early.",
+      "It's a comparison, Commander. I should so like to win. I don't believe you would really mind how."
+    ],
+    "firm_calm": [
+      "Of course, Commander. You're quite right to be firm. You haven't been sleeping.",
+      "I'll do just as you ask. I only wish you'd asked the way you did last time. You were lovely, last time."
+    ],
+    "firm_wrong": [
+      "That didn't sound like you. I've made a note that it wasn't.",
+      "You're upset. We'll say no more about it. I've already said no more about it to the others."
+    ]
+  }
 }

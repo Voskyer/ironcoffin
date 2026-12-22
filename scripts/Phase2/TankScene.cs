@@ -95,6 +95,7 @@ public partial class TankScene : Node2D
         AddChild(new DutyPanel { Tank = this });
         AddChild(new RadioPanel { Tank = this });
         AddChild(new PeriscopePanel { Tank = this });
+        AddChild(new DossierPanel { Tank = this });
         AddChild(new TerminalOverlay { Tank = this });
         AddChild(new EventModal { Tank = this });
         if (loading) { RestoreFrom(Loaded); return; }
@@ -150,7 +151,7 @@ public partial class TankScene : Node2D
             // outside planning, posts are taken by the shift schedule (TankRoutine), not by arriving
             if (c.StepMove(dt) && c.AssignedStation != null && Planning) c.OnStation = true;
         }
-        Roam((float)dt);
+        Patrol((float)dt);
         Animate((float)dt);
         if (Cycle.Phase == DayPhase.GameOver) _over = true;
     }
@@ -158,10 +159,12 @@ public partial class TankScene : Node2D
     /// <summary>END DAY pressed: anyone still walking snaps to their planned post.</summary>
     void LockInPlan()
     {
+        CallBack();
         foreach (var c in Crew.Where(c => !c.Inert))
             if (c.FinishPath() && c.AssignedStation != null) c.OnStation = true;
         Hint = "";
         CareOpen = RadioOpen = DutyOpen = false;
+        CloseFile();
         CloseScope();
     }
 
@@ -196,6 +199,7 @@ public partial class TankScene : Node2D
         if (RadioOpen || ScopeOpen) return; // the console and the periscope take the other keys while they are open
         if (k is { Pressed: true, Echo: false })
         {
+            if (FileKey(k.PhysicalKeycode)) return;
             // at the table the number keys are answers (BriefingPanel handles them)
             if (Cycle.Phase == DayPhase.Briefing && k.PhysicalKeycode is >= Key.Key1 and <= Key.Key4) return;
             switch (k.PhysicalKeycode)
@@ -203,6 +207,7 @@ public partial class TankScene : Node2D
                 case Key.C when Planning: CareOpen = !CareOpen; DutyOpen = false; Sfx?.Play("toggle", -8f); break;
                 case Key.Enter or Key.KpEnter when CareOpen: CareOpen = false; break;
                 case Key.Enter or Key.KpEnter when DutyOpen: DutyOpen = false; break;
+                case Key.F when Selected != null: OpenFile(Selected); break;
                 case Key.Z when Planning: ToggleDuty(); break;
                 case Key.T when Planning: ToggleRadio(); break;
                 case Key.L when Planning: OpenDossier(); break;

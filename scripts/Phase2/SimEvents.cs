@@ -7,8 +7,6 @@ namespace IronCoffin.Phase2;
 /// <summary>Builders for the decision modals raised while a day resolves.</summary>
 public sealed partial class TankSim
 {
-    string FireReason => !Staffed("scope") ? "Scope unmanned" : SilentRunning ? "No power" : Shells < 1f ? "No shells" : "";
-
     GameEvent ContactEvent()
     {
         var t = Threat;
@@ -17,20 +15,20 @@ public sealed partial class TankSim
                 Body = $"{WatchNames[Watch]}: the radar operator calls a contact.\nProfile: {t.Kind}. Bearing {t.Bearing:000}, range {t.Distance:0}.\nNoise {Noise:0}. It hunts by sound." }
             : new GameEvent { Kind = "contact", Title = "SOMETHING OUTSIDE",
                 Body = $"{WatchNames[Watch]}: a long scrape runs down the outer hull, then stops.\nRadar is dark. You have no idea what it is or where it went." };
-        e.Add("FIRE MAIN GUN", Fire, RadarOnline ? "Uses 1 shell. Loud." : "Blind fire: likely wasted, very loud.", CanFire);
+        e.Add("FIRE MAIN GUN", Fire, FireHint, CanFire);
         e.Add("GO SILENT", () => { SetSilentRunning(true); return "All hands: silent running. Lights out."; }, "Power, radar and guns off. Cold.", !SilentRunning);
         e.Add("HOLD POSITION", () => "Holding. Everyone listens to the hull.", "Do nothing for now.");
         return e;
     }
 
-    GameEvent HullImpactEvent() => new GameEvent
+    GameEvent HullImpactEvent() => CloseIn(new GameEvent
     {
         Kind = "impact", Title = "HULL IMPACT",
         Body = $"THUD. THUD. Something is ON the Iron Coffin.\nHull integrity {Hull:0}%. The crew are staring at the ceiling.",
     }
-    .Add("FIRE MAIN GUN", Fire, RadarOnline ? "Point-blank shot." : "Blind fire at point-blank range.", CanFire)
+    .Add("FIRE MAIN GUN", Fire, FireHint, CanFire)
     .Add("GO SILENT", () => { SetSilentRunning(true); NoiseSpike = 0f; return "Silent running. Pray it loses interest."; }, "Starve it of noise.", !SilentRunning)
-    .Add("BRACE", () => { foreach (var h in Living) h.Stress = Mathf.Min(100f, h.Stress + 4f); return "Crew braced against the bulkheads."; }, "Take it. +stress.");
+    .Add("BRACE", () => { foreach (var h in Living) h.Stress = Mathf.Min(100f, h.Stress + 4f); return "Crew braced against the bulkheads."; }, "Take it. +stress."));
 
     GameEvent ReactorSpikeEvent() => new GameEvent
     {

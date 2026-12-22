@@ -12,7 +12,7 @@
     "fatigue": [ "I can't afford to be tired where they can see it. I'll be tired on the ladder, between decks." ], "health": [ "It hurts. Add it to the bill." ],
     "impact": [ "It touched the hull last night. I lay there working out which bunk I'd go to first. I didn't like how quickly I knew." ],
     "comms": [
-      "{abandoned}. I closed that hatch with my own hand. Sixty seconds, and I counted them wrong.",
+      "{abandoned}. I closed that hatch with my own hand. Ninety seconds, and I counted them wrong.",
       "Nobody gets left behind. I had that painted over my bunk on the ship. I wonder if it's still there."
     ],
     "rescued": [ "{rescued} is at the table. Six days late. I'll take six days late. I'll take it and not ask what it cost them." ],
@@ -39,5 +39,16 @@
     "grudge": [ "Someone at this table hates me this morning. They're right to. I'll find out who and give them a reason not to." ]
   },
   "requests": [],
-  "abandoned": {}
+  "abandoned": {},
+  "bio": "Commander of the ship for its ten years adrift, and of the Iron Coffin for as long as it lasts. Took the post because she had once followed an order that left eleven people behind, and wanted to be the one giving them. She counts the crew every morning before she counts anything else. She gave the word to shut the drop hatch. Nobody has asked her about it, and she wishes somebody would.",
+  "talk": {
+    "self_ok": [
+      "Two minutes with my back against the bulkhead and nobody needing anything. It's humming. So am I, apparently. I'd forgotten I did that.",
+      "I looked at my own face in the dead side of the radar glass. She looks as if she knows what she's doing. I'll take her word for it."
+    ],
+    "self_bad": [
+      "Sat on the ladder with my forehead on the third rung. Counted to sixty, then to ninety. Then I got up, because nobody else is going to.",
+      "I practised saying 'I don't know' out loud. It came out as an order. I'll have to keep working on it."
+    ]
+  }
 }

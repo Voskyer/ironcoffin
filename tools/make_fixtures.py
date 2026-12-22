@@ -231,3 +231,55 @@ def halves(left, right, name):
 for bay, shut, open_ in (("a", "bay_seal", "bay_lamp"), ("b", "bay_octagon", "bay_clamps")):
     halves(shut, shut, f"steward_bay_{bay}_sealed")
     halves(open_, shut, f"steward_bay_{bay}")
+
+# ---- v0.11: half-height neighbours cut from the new wall blocks ----
+for wall, name, shift in [("cable_junction", "cab_cable", 14), ("conduits", "cab_conduit", 12), ("speaking_tubes", "cab_phone", 14), ("fire_hose", "cab_hose", 20),
+                          ("ammo_shelves", "cab_ammo", 14), ("cylinders", "cab_gas", 16), ("shells_upright", "cab_rounds", 14)]:
+    cabinet(wall, name, shift)
+
+# ---- two more shower stalls, each with its own curtain and tray ----
+for tag, tone in (("b", ((0.56, 0.30, 0.95))), ("c", (0.03, 0.45, 0.90))):
+    for name in ("shower_open", "shower_drawn", "shower_tray"):
+        im = load("props/" + name)
+        for x in range(im.width):
+            for y in range(im.height):
+                r, g, b, a = im.getpixel((x, y))
+                h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+                if a and (0.12 < h < 0.30 and s > 0.15 if name != "shower_tray" else v > 0.2):
+                    k = tone if name != "shower_tray" else (tone[0], 0.16, 0.92 if tag == "b" else 0.78)
+                    c = colorsys.hsv_to_rgb(k[0], k[1], min(1, v * k[2]))
+                    im.putpixel((x, y), tuple(int(q * 255) for q in c) + (a,))
+        save(im, f"{name}_{tag}")
+
+
+# ---- console chairs: 32x48, ground centre at (16, 38), pad 10px up like the stools. The backrest is its own layer, drawn over whoever sits in it ----
+def chair(name, pad, dark, wide=0):
+    base, back = Image.new("RGBA", (32, 48)), Image.new("RGBA", (32, 48))
+
+    def ellipse(im, cy, rx, ry, height, top, side):
+        for x in range(32):
+            rows = [y for y in range(48) if ((x - 15.5) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1]
+            for y in range(rows[0], rows[-1] + height + 1) if rows else ():
+                edge = y in (rows[0], rows[-1] + height) or abs(x - 15.5) > rx - 1
+                im.putpixel((x, y), rgb(INK if edge else top if y <= rows[-1] else side))
+
+    ellipse(base, 38, 8, 4, 1, S3, S1)                               # bolted base plate
+    for y in range(29, 39):
+        for x in range(13, 19):
+            base.putpixel((x, y), rgb(INK if x in (13, 18) else S5 if x < 16 else S2))
+    ellipse(base, 28, 10 + wide, 5, 3, pad, dark)
+    for x in range(6 - wide, 26 + wide):                             # the shell of the backrest, bowed round the sitter
+        bow = round(3 * (1 - ((x - 15.5) / (10 + wide)) ** 2))
+        for y in range(13 + bow // 2, 27 + bow):
+            edge = x in (6 - wide, 25 + wide) or y in (13 + bow // 2, 26 + bow)
+            seam = (x - 6) % 5 == 0
+            back.putpixel((x, y), rgb(INK if edge else dark if seam or y > 22 + bow else pad))
+    for x in (9, 22):
+        back.putpixel((x, 18), rgb("8a7443"))
+    base.save(f"{ART}props/chair_{name}.png")
+    back.save(f"{ART}props/chair_{name}_back.png")
+
+
+for name, pad, dark, wide in [("radar", "4b5235", "2f3423", 0), ("terminal", "8a4726", "5e2f1c", 1), ("radio", "46586a", "2b3a48", 0),
+                              ("war_a", "8a7443", "5a4a2c", 1), ("war_b", "666c6a", "363b3d", 0), ("war_c", "6e1718", "3a0d0e", 0)]:
+    chair(name, pad, dark, wide)

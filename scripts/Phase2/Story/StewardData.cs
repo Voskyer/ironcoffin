@@ -28,8 +28,8 @@ public sealed class CrossTalk : StoryEntry
 /// <summary>One Steward's written personality: who built it to be what, what its panel says, how it writes its log.</summary>
 public sealed class StewardProfile
 {
-    public string Id = "", Name = "", Model = "", Doctrine = "", Origin = "", Refusal = "", Voice = "", GaugeLine = "";
-    public Dict Readouts = new(), Logs = new();
+    public string Id = "", Name = "", Model = "", Doctrine = "", Origin = "", Refusal = "", Voice = "", GaugeLine = "", Bio = "";
+    public Dict Readouts = new(), Logs = new(), Talk = new();
     public List<ZoneAct> ZoneActs = new();
 
     static string Turn(Dict from, StewardStage stage, int day)
@@ -44,7 +44,7 @@ public sealed class StewardProfile
     public static StewardProfile From(string file, Dict d) => new()
     {
         Id = Sv.S(d, "id"), Name = Sv.S(d, "name"), Model = Sv.S(d, "model"), Doctrine = Sv.S(d, "doctrine"), Origin = Sv.S(d, "origin"),
-        Refusal = Sv.S(d, "refusal"), Voice = Sv.S(d, "voice"), GaugeLine = Sv.S(d, "gauge_line"), Readouts = Sv.D(d, "readouts"), Logs = Sv.D(d, "logs"),
+        Refusal = Sv.S(d, "refusal"), Voice = Sv.S(d, "voice"), GaugeLine = Sv.S(d, "gauge_line"), Readouts = Sv.D(d, "readouts"), Logs = Sv.D(d, "logs"), Bio = Sv.S(d, "bio"), Talk = Sv.D(d, "talk"),
         ZoneActs = DataFile.Objects(d, "zone_acts").Select(a => ZoneAct.From(file, a)).ToList(),
     };
 }

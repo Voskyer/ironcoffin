@@ -239,5 +239,65 @@
       "The hill's here. The one behind the works. They've brought it. I'm not allowed on this side after dark, and it's always dark.",
       "I've been given a job. I'm to count you. I've got all of you except {survivor}. Can {survivor} come and stand by the wall?"
     ]
+  },
+  "flaw_unsaid": "Afraid of something he won't name",
+  "bio": "Signed on at nineteen as a stoker's boy, for one run, to pay for a course he had a place on. It has been ten years. Learned the ship by crawling through the parts of it nobody else could fit in, and can tell you which pipe is knocking and what it wants. Since the drift began he has asked for permission to do things he is already doing. There is something he saw, before the ship, that he has not told anybody.",
+  "talk": {
+    "holding_ok": [
+      "I'm all right! Sorry. I am, though. The number two pump stopped knocking and I slept right through.",
+      "Good. I think good. Is it all right to say good? It feels like it might hear."
+    ],
+    "holding_bad": [
+      "I'm fine. No. Sorry. I'm not, I don't think. I've been counting rivets so I don't have to count anything else.",
+      "My chest goes tight on the ladder. I got to the bottom today and I couldn't remember if I was going up."
+    ],
+    "stewards_off": [
+      "Can we not? Sorry. I just think if we don't say it, they stay off. I know that's not how it works.",
+      "I know which breaker it is. If anybody ever asks me which one, I'm going to say I don't know. I'm telling you so you know I'm lying."
+    ],
+    "stewards_on": [
+      "I can tell where they are by the pipes. The deck plates carry it. CANTOR's all one weight. WARDEN walks like whoever it's just been talking to.",
+      "I saw one once. Before. It was holding a door shut, and there was somebody on the other side, and it was being so patient. Please don't put me near them."
+    ],
+    "aegis_obeyed": [
+      "We did what it said. So we're all right for now. Aren't we? You'd say if we weren't.",
+      "'{last_order}'. I helped. I did my bit. I keep thinking that whoever wrote it never had to turn the valve."
+    ],
+    "aegis_defied": [
+      "You said no to it and you just had breakfast. How do you do that? I'd really like to learn how.",
+      "If it asks me, can I say you told me to? You did tell me to. Didn't you?"
+    ],
+    "aegis_none": [
+      "It didn't print. I went and checked the paper. There's plenty of paper.",
+      "I don't like it when nobody says what's happening. I tidied the tool cart. Then I untidied it, so I'd have something to do."
+    ],
+    "out_radio": [
+      "'{last_radio}'. They sounded about my age. I mean the age I was. Sorry. That doesn't matter.",
+      "When it's only hiss I'm all right. When it stops being hiss, that's what I can't stand."
+    ],
+    "out_scope": [
+      "'{last_scope}'. Is it big? Don't tell me. Is it bigger than us, though?",
+      "The hull ticks when something's near. I heard it before you put the glass up. I didn't say. I should have said."
+    ],
+    "out_none": [
+      "I like not knowing. Everybody says that's worse. It isn't. I've tried both.",
+      "There's just the hull, and then there's the noise. I know all the noises. If there's a new one I'll come and get you. I'll run."
+    ],
+    "reassure_good": [
+      "Really? You're not just saying it? Thank you. I'm going to go and be useful now.",
+      "That's helped. I can feel it helping. It's sort of round here."
+    ],
+    "reassure_bad": [
+      "You said that before we launched. Sorry. I didn't mean it like that. I think I might have, though.",
+      "Okay. Yes. If you say so. Could you say it like you've checked?"
+    ],
+    "order_good": [
+      "Yes! Yes, Commander. Which hand do I use? No, I know. I know. I'm going.",
+      "Right. That's a thing I can do. Thank you for making it a thing."
+    ],
+    "order_bad": [
+      "Sorry. Sorry. I'm doing it. I was already doing it.",
+      "Yes, Commander. You sounded like the terminal, just for a second. I expect it was the echo."
+    ]
   }
 }

@@ -17,6 +17,7 @@ public partial class TankScene
     void PutCrewInBunks()
     {
         CareOpen = DutyOpen = false;
+        CloseFile();
         if (Sim.Day == 1) return;
         var taken = new HashSet<GridPos>();
         foreach (var c in LivingCrew)
@@ -75,7 +76,7 @@ public partial class TankScene
         {
             c.OnStation = false;
             bool onShift = Sim.OnShift(c, Sim.Watch) && c.Post != null;
-            if (Sim.OnRounds(c, Sim.Watch)) { c.Speed = c.Deck == c.Zone.Deck() ? WalkSpeed : ShiftChangeSpeed; if (c.IsMoving) c.Stop(); continue; } // see Roam
+            if (Sim.OnRounds(c, Sim.Watch)) { c.Speed = c.Deck == c.Zone.Deck() ? WalkSpeed : ShiftChangeSpeed; if (c.IsMoving) c.Stop(); continue; } // see Patrol
             var goal = onShift ? c.Post.Value : LivingSpot(c, taken);
             taken.Add(goal);
             c.Speed = ShiftChangeSpeed;

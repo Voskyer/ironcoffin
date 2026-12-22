@@ -42,7 +42,7 @@
       "id": "hygiene", "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "SHOWER IS YOURS TODAY", "hint": "Promise. Uses the one shower slot.", "text": "Promised the shower.",
+          "label": "SHOWER IS YOURS TODAY", "hint": "Promise. Uses one of the three shower slots.", "text": "Promised the shower.",
           "effects": { "promise": "care:Shower", "promise_text": "a shower" }
         },
         {

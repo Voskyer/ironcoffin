@@ -215,5 +215,64 @@
       "She's not humming right. I can hear her from out here, and that's not her voice. Something's in the core that hums nearly like her.",
       "Ask {survivor} to say the scram sequence. Go on. I taught it to all of you. If they get it right first time, that's not {survivor}."
     ]
+  },
+  "bio": "Grew up in a yard town where the reactors were older than the people. Had her hands in a live housing at fifteen and has the scar to show anybody who asks. Kept the ship's core running four years past its scrap date and took it as flirting. Gambles with cards, with stores and with safety margins, and has won often enough to think it's a skill.",
+  "talk": {
+    "holding_ok": [
+      "Me? I'm at sixty per cent with good pressure. That's a joke. It's also exactly how I feel.",
+      "Fine. She's purring, I'm fed, and nobody has asked me to explain anything twice. Best day in a month."
+    ],
+    "holding_bad": [
+      "Running hot, Commander. No, not her. Me. I keep putting tools down and finding I never picked them up.",
+      "I snapped at a valve today. Out loud. The valve was right."
+    ],
+    "stewards_off": [
+      "You know what's worse than a machine you can't trust? A good one you're not allowed to touch. I go down there and hold the spanner.",
+      "Somebody built those to be woken. You don't put that much copper in an ornament."
+    ],
+    "stewards_on": [
+      "CANTOR hands me the tool I asked for. WARDEN hands me the tool I need. Guess which one I count my fingers after.",
+      "I listen to them the way I listen to her. CANTOR's got one note. WARDEN changes key when I come in."
+    ],
+    "aegis_obeyed": [
+      "'{last_order}'. Fine. I ran the numbers on it. It works out, if you don't count people. It never does count people. I think that's a units error.",
+      "You said yes to it. It draws eleven per cent more power on days you say yes. I'm only telling you what the needle does."
+    ],
+    "aegis_defied": [
+      "You refused it and the lights didn't even flicker. I was watching. I was a bit disappointed.",
+      "'{last_order}': denied. I've gone round and put manual locks on the things I'd break if I was it."
+    ],
+    "aegis_none": [
+      "It's gone quiet. Machines don't sulk, Commander. If it's quiet it's working on something.",
+      "No order today. I had a whole insult ready."
+    ],
+    "out_radio": [
+      "'{last_radio}'. Did you hear the hum under it? Sixty cycles. They've still got a core. That's the only bit of good news in the whole message.",
+      "People lie on the radio. Carrier waves don't. That one was running on its last battery."
+    ],
+    "out_scope": [
+      "'{last_scope}'. I asked the hull sensors about it. They said nothing's there. First time I've been on the side of an eyeball.",
+      "I don't do 'outside', Commander. I do heat, pressure and flow. If it hasn't got a gauge on it, I'd rather not know."
+    ],
+    "out_none": [
+      "Nothing yet. If you want to look, I'll find you the charge for the scope. I'll steal it from something nobody loves.",
+      "All I know about outside is that it's cold and it's where the heat goes. Suits me."
+    ],
+    "reassure_good": [
+      "Oh, stop. All right. Don't stop. Half a minute more and then I've got a pump to see to.",
+      "That goes in the good column. There is a good column. It's short. It's got you in it now."
+    ],
+    "reassure_bad": [
+      "Is that an official reassurance, or did the terminal print it for you?",
+      "You know what I'd find reassuring? A pressure seal. Bring me one of those and say it again."
+    ],
+    "order_good": [
+      "Yes, Commander. See? I can take a reading. Sometimes the reading's me.",
+      "All right, all right. By the book. I'll have to find out what we did with the book."
+    ],
+    "order_bad": [
+      "You want obedience, go and shout at a light switch. I do engines.",
+      "Sure. I'll do it exactly the way you said. You're not going to like the way you said."
+    ]
   }
 }

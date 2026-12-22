@@ -77,6 +77,10 @@ public partial class ScreenshotTool : Node
         await Shot("phase2_duty_board");
         t.ToggleDuty();
         t.Select(null);
+        t.OpenFile(t.Crew.First(c => c.Id == "novak"));
+        t.Talk("holding");
+        await Shot("phase2_personnel_file");
+        t.CloseFile();
         for (int i = 0; i < 30 * 12; i++) t.Tick(1.0 / 30.0);
         for (int d = 0; d < 3; d++) { t.SetDeck(d); await Shot($"phase2_zones_deck{d + 1}"); }
         if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); GetTree().Quit(); return; }

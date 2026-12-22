@@ -4,7 +4,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.UI;
 
-/// <summary>In-game pause, on [Esc] in either phase. Stops the whole tree (the 60-second clock included) and offers
+/// <summary>In-game pause, on [Esc] in either phase. Stops the whole tree (the 90-second clock included) and offers
 /// Resume, Save, Options, back to the main menu, and quit.</summary>
 public partial class PauseMenu : CanvasLayer
 {

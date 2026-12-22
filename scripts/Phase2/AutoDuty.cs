@@ -14,9 +14,9 @@ public static class AutoDuty
     /// <summary>The posts of each zone. The hull hatch is deliberately not one of them: nobody touches it without an emergency order.</summary>
     public static readonly Dictionary<Zone, string[]> Jobs = new()
     {
-        [Zone.Command] = new[] { "radar", "scope", "radio", "terminal", "wartable" },
+        [Zone.Command] = new[] { "radar", "scope", "radio", "terminal", "wartable", "cannon", "magazine", "mgport", "mgstar" },
         [Zone.Habitat] = new[] { "replicator", "medbay" },
-        [Zone.Engineering] = new[] { "reactor", "coolant" },
+        [Zone.Engineering] = new[] { "reactor", "coolant", "mgbelly", "torpedo", "cbrn" },
     };
 
     /// <summary>Core heat at which the engineers stop their rounds and man the core / open the coolant / run for it, off shift or not.</summary>
@@ -26,21 +26,12 @@ public static class AutoDuty
     /// <summary>Above this resentment people will not work for you.</summary>
     public const float RefuseAt = 85f;
 
-    /// <summary>Where people walk on their rounds, per zone: bare floor cells next to the machinery.</summary>
-    public static readonly Dictionary<Zone, Vector2I[]> Stops = new()
-    {
-        [Zone.Command] = new Vector2I[] { new(5, 3), new(11, 5), new(8, 8), new(4, 7), new(12, 3) },
-        [Zone.Habitat] = new Vector2I[] { new(5, 8), new(14, 8), new(14, 3), new(5, 4), new(8, 9) },
-        [Zone.Engineering] = new Vector2I[] { new(9, 4), new(4, 7), new(11, 7), new(4, 4), new(8, 8) },
-        [Zone.OffDuty] = new Vector2I[] { new(5, 8) },
-    };
-
     static readonly Dictionary<string, Station> Stations = TankLayout.BuildStations().ToDictionary(s => s.Id);
 
     static readonly Dictionary<string, string[]> Skills = new()
     {
-        ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "scope", "wartable" },
-        ["kessler"] = new[] { "radio", "radar", "scope" }, ["reyes"] = new[] { "reactor", "coolant" }, ["novak"] = new[] { "coolant", "reactor" },
+        ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "cannon", "scope", "wartable" },
+        ["kessler"] = new[] { "radio", "mgport", "mgstar" }, ["reyes"] = new[] { "reactor", "coolant", "torpedo" }, ["novak"] = new[] { "coolant", "reactor", "mgbelly" },
         ["tanaka"] = new[] { "medbay" }, ["volkova"] = new[] { "replicator" }, ["pereira"] = new[] { "replicator" },
     };
 
@@ -64,12 +55,22 @@ public static class AutoDuty
             "medbay" => Medical(s),
             "reactor" => s.GaugeHeat >= CrisisHeat ? 100f : s.GaugeHeat >= ManHeat ? 40f + s.GaugeHeat / 2f : 0f,
             "coolant" => s.Coolant <= 0f || s.GaugeHeat < CoolantHeat ? 0f : s.GaugeHeat >= CrisisHeat ? 98f : 60f,
+            // battle posts are empty until there is something to shoot at. The radar and the scope still come first.
+            "cannon" => s.Threat.Active && !s.SilentRunning && s.Shells >= 1f ? 72f : 0f,
+            "mgport" or "mgstar" => InArc(s, id, 80f) ? 65f : 0f,
+            "mgbelly" => s.Threat.Active && s.Threat.Distance < 35f && s.Ammo >= 1f ? 58f : 0f,
+            "torpedo" => s.Threat.Active && s.Threat.Distance < TankSim.TorpedoRange && s.Shells >= 2f ? 55f : 0f,
+            "magazine" => s.CanPack && s.Shells < 6f ? 42f : s.Threat.Active && !s.SilentRunning && s.Shells >= 1f ? 50f : 0f,
+            "cbrn" => s.SuitDays <= 0 ? 38f : 0f,
             _ => 0f,
         };
         // a post you gave your word on is looked after
         bool works = !s.SilentRunning && id switch { "coolant" => s.Coolant > 0f, "replicator" => s.Pucks >= 1f, _ => true } || id is "reactor" or "medbay";
         return works && s.Promises.Any(p => p.Rule == "station:" + id) ? Mathf.Max(need, 80f) : need;
     }
+
+    static bool InArc(TankSim s, string bolter, float range) =>
+        s.Threat.Active && s.Threat.Distance < range && s.Ammo >= 1f && !s.SilentRunning && TankSim.BolterFor(s.Threat.Bearing) == bolter;
 
     static float Medical(TankSim s)
     {

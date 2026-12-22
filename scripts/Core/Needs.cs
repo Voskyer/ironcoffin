@@ -3,7 +3,7 @@ namespace IronCoffin.Core;
 /// <summary>Per-crew food or water issue, set by the Commander.</summary>
 public enum Share { None, Reduced, Normal, Extra }
 
-/// <summary>Scarce daily privileges: one crewmate each per day.</summary>
+/// <summary>Scarce daily privileges. How many of each there are is in Phase2/CareBook.cs.</summary>
 public enum CareKind { Shower, Rest, Med }
 
 /// <summary>Which of the day's four watches a crewmate works. Everything else is living time.</summary>

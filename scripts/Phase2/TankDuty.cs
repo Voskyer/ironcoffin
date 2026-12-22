@@ -5,18 +5,17 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>Zones on the deck: posting people to a part of the tank, walking them to whatever AutoDuty decided, and their rounds.</summary>
+/// <summary>Zones on the deck: posting people to a part of the tank, walking them to whatever AutoDuty decided (their rounds are in Patrol.cs).</summary>
 public partial class TankScene
 {
     public bool DutyOpen; // the Duty Board (planning)
     const float StewardShiftSpeed = 4f;
-    readonly Dictionary<CrewMember, (int stop, float wait)> _rounds = new();
 
     public void ToggleDuty()
     {
         if (!Planning) return;
         DutyOpen = !DutyOpen;
-        if (DutyOpen) { CareOpen = RadioOpen = false; CloseScope(); }
+        if (DutyOpen) { CloseFile(); CareOpen = RadioOpen = false; CloseScope(); }
         Sfx?.Play("toggle", -8f);
     }
 
@@ -72,14 +71,19 @@ public partial class TankScene
     public void Replan()
     {
         if (!Planning) return;
+        var held = Crew.ToDictionary(c => c, c => c.Post);
         AutoDuty.Plan(Sim, 0);
+        foreach (var c in Crew.Where(c => c.Post != held[c])) Return(c); // given something else to do
         var taken = Crew.Where(c => c.Post != null).Select(c => c.Post.Value).ToHashSet();
         foreach (var c in Crew.Where(c => !c.Inert))
         {
-            if (c.Post is { } post) { SendTo(c, post); continue; }
+            // a core over the red line is run to, not walked to
+            if (c.IsHuman) c.Speed = c.Post?.Deck == 2 && AutoDuty.ReactorCrisis(Sim) ? ShiftChangeSpeed : WalkSpeed;
+            if (c.Post is { } post) { if (!Wandering(c)) SendTo(c, post); continue; }
             c.OnStation = false;
-            if (c.IsSteward || Sim.OnRounds(c, 0)) continue; // Roam walks them
+            if (c.IsSteward || Sim.OnRounds(c, 0)) continue; // Patrol walks them
             if (c.AssignedStation != null) continue;
+            if (Wandering(c)) continue; // stretching their legs; Patrol brings them back
             var spot = LivingSpot(c, taken);
             taken.Add(spot);
             SendTo(c, spot);
@@ -93,30 +97,5 @@ public partial class TankScene
         if (c.GridPos == goal && !c.IsMoving && c.Pos.DistanceTo(c.Cell) < 0.05f) { c.OnStation = c.Post == goal; return; }
         c.OnStation = false;
         c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, goal));
-    }
-
-    /// <summary>People on rounds walk from stop to stop with a pause at each. Presentation only: it rolls no dice.</summary>
-    void Roam(float dt)
-    {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) return;
-        int watch = Planning ? 0 : Mathf.Min(Sim.Watch, Sim.WatchesPerDay - 1);
-        int index = 0;
-        foreach (var c in Crew)
-        {
-            index++;
-            bool walking = !c.Inert && c.Forced == null && c.Post == null && c.Zone != Zone.OffDuty && (c.IsSteward || Sim.OnRounds(c, watch));
-            if (!walking) { _rounds.Remove(c); continue; }
-            if (c.IsMoving) continue;
-            var stops = AutoDuty.Stops[c.Zone];
-            var (stop, wait) = _rounds.GetValueOrDefault(c, (index, 0f));
-            wait -= dt;
-            if (wait <= 0f)
-            {
-                var path = Pathfinder.FindPath(Decks, c.GridPos, GridPos.Of(c.Zone.Deck(), stops[stop % stops.Length]));
-                c.SetPath(path);
-                (stop, wait) = (stop + 1, 2f + index % 3);
-            }
-            _rounds[c] = (stop, wait);
-        }
     }
 }

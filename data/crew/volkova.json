@@ -207,5 +207,64 @@
       "Something's been leaving tins on the hull. I've been eating them. I've been feeling much better about everything, and that isn't like me. Don't eat the tins.",
       "Count the crew. Then count the plates. Then ask {survivor} why the numbers have been different since Tuesday."
     ]
+  },
+  "bio": "Quartermaster on three hulls before the ship, and on two of them the stores were short because somebody above her had sold them. She proved it both times and was moved on both times. Worked out in the second year of the drift that nobody was coming, and has been saving string ever since. She has a list of everything aboard, including the people.",
+  "talk": {
+    "holding_ok": [
+      "Item one, I ate. Item two, nothing's gone missing. Item three, you're asking, and I don't know why yet.",
+      "All right. I say it quietly. If you say it loudly somebody adjusts it."
+    ],
+    "holding_bad": [
+      "I've counted the same shelf five times and got five numbers. It isn't the shelf.",
+      "Somebody moves outside the pantry when I'm trying to sleep. I know it's the pipes. I know that. I get up anyway."
+    ],
+    "stewards_off": [
+      "The bays were never on my inventory. Two units, that size, and nobody declared them. I've started a second list. For things that were kept off the first.",
+      "They're worth more to us as spare parts. I've priced them. Don't tell Reyes."
+    ],
+    "stewards_on": [
+      "CANTOR tells me what it writes down about me. WARDEN tells me not to worry about it. I've worked under both sorts.",
+      "They know where everything is. I know where everything is. One of us is going to find that inconvenient."
+    ],
+    "aegis_obeyed": [
+      "'{last_order}'. You paid. Now it knows what you've got in your pockets.",
+      "Every time you say yes I move something. I'm not telling you what. If you don't know, it can't ask you."
+    ],
+    "aegis_defied": [
+      "You refused '{last_order}'. Good. I've written down what it takes off us, and I'll be sending it a bill.",
+      "It's the first thing you've done I'd have done. Don't get sentimental. I'm still counting."
+    ],
+    "aegis_none": [
+      "No order. That's what they do before an audit.",
+      "It's quiet because it's reading. I've changed my handwriting."
+    ],
+    "out_radio": [
+      "'{last_radio}'. Everybody out there wants something. Item: so do we. Item: we don't say so on an open channel.",
+      "If Command can hear them and does nothing, Command can hear us. Think about that. I do, mostly from two till four."
+    ],
+    "out_scope": [
+      "'{last_scope}'. And what did the terminal say it was? Exactly. File them side by side. I'm keeping my own copy.",
+      "I'd like a look at the ground, next time. Not the horizon. I want to see what other people dropped."
+    ],
+    "out_none": [
+      "You've not looked. Fine. That's one battery's worth saved. I'll put it on the credit side.",
+      "Nobody's told us anything about outside, so somebody doesn't want us to know. That's how it works."
+    ],
+    "reassure_good": [
+      "Hm. All right. I'm putting that on the list. There's a short list.",
+      "You didn't want anything? You just came over and said it? ... I'll need a minute."
+    ],
+    "reassure_bad": [
+      "What do you want?",
+      "I've heard that one. It came just before they shut the hatch on people."
+    ],
+    "order_good": [
+      "Fine. An order I can put on a sheet. I like those.",
+      "Yes, Commander. At least you say it to my face."
+    ],
+    "order_bad": [
+      "There it is. I wondered when you'd start sounding like them.",
+      "I'll do it. I'm writing down the time, and I'm writing down the tone."
+    ]
   }
 }

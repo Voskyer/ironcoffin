@@ -25,6 +25,10 @@ public static class StewardShots
         await shot("steward_3_boot");
         Pass(4f);
         await shot("steward_4_awake");
+        t.OpenFile(two[1]);
+        t.Talk("trial");
+        await shot("steward_4b_unit_file");
+        t.CloseFile();
         t.Assign(two[0], t.StationById("hullhatch"));
         t.Assign(two[1], t.StationById("coolant"));
         Pass(2.5f);
@@ -38,7 +42,7 @@ public static class StewardShots
         await shot("steward_7_deck1");
         t.SetDeck(2);
         t.Assign(two[0], t.StationById("bay1"));
-        t.MoveTo(two[1], GridPos.Of(2, new Godot.Vector2I(9, 5)));
+        t.MoveTo(two[1], GridPos.Of(2, new Godot.Vector2I(9, 9)));
         Pass(30f);
         t.Sim.Story.Stage = StewardStage.Interfering;
         Pass(1.5f);

@@ -100,6 +100,7 @@ public static class TankSmokeTests
         // ---- the sealed bays ----
         t.SetDeck(2);
         StewardAnimTests.Sealed(t);
+        DossierTests.InTank(t);
         t.InspectBay();
         Check("bays: opening them is how the Stewards are found", cyc.Phase == DayPhase.Event && cyc.Current.Title == "THE SEALED BAYS" && cyc.Current.Options.Count == 3);
         var cards = Answer(t, 1);
@@ -107,6 +108,7 @@ public static class TankSmokeTests
             && sim.Story.Has("stewards_left_dormant") && sim.Story.Stage == StewardStage.Offline && stewards.All(t.Shown) && stewards.All(s => s.Deactivated)
             && sim.Story.Dossier.Any(r => r.Id == "bay_plates") && t.StationName(t.StationById("bay1")).Contains("STEWARD BAY"));
         StewardAnimTests.Dormant(t);
+        DossierTests.WithStewards(t);
         Check("bays: a switched-off Steward cannot be given a post", !t.Assign(stewards[0], t.StationById("reactor")));
 
         var okafor = t.Crew.First(c => c.Id == "okafor");

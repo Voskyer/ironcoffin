@@ -59,10 +59,10 @@ public partial class MainMenu : Control
         title.AddThemeConstantOverride("shadow_outline_size", 14);
         left.AddChild(title);
         left.AddChild(UiKit.Chevrons(10f));
-        left.AddChild(UiKit.Label("SIXTY SECONDS TO BOARD. THEN YOU LIVE IN IT.", 15, UiKit.PhosphorDim));
+        left.AddChild(UiKit.Label("NINETY SECONDS TO BOARD. THEN YOU LIVE IN IT.", 15, UiKit.PhosphorDim));
         left.AddChild(UiKit.Spacer(vertical: true));
 
-        NewRunKey = Key(left, "01", "NEW RUN", "the 60-second ship scramble", NewRun);
+        NewRunKey = Key(left, "01", "NEW RUN", "the 90-second ship scramble", NewRun);
         ContinueKey = Key(left, "02", "CONTINUE", "", Continue);
         ContinueKey.Disabled = _save == null;
         _record = UiKit.Label(_save == null ? "    NO TAPE ON FILE" : "    LAST RECORD: " + SaveGame.Describe(_save), 12, _save == null ? CrtSkin.Steel4 : UiKit.AmberDim);

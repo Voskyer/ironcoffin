@@ -11,6 +11,7 @@ public sealed class DeckCamera
     public const float DefaultZoom = 1.5f, MinZoom = 1.25f, MaxZoom = 3f;
     /// <summary>Half the width of the breakfast conversation panel, in screen pixels: the table is framed to the left of it.</summary>
     const float TalkShift = 285f;
+    const float TallWall = 56f;
 
     public readonly Camera2D Node = new() { Zoom = Vector2.One * DefaultZoom };
     public float Zoom { get => Node.Zoom.X; set => Node.Zoom = Vector2.One * Mathf.Clamp(value, MinZoom, MaxZoom); }
@@ -22,8 +23,13 @@ public sealed class DeckCamera
     /// <summary>Look at a deck. The zoom stays exactly as it was; `recentre` drops the player's pan.</summary>
     public void Frame(DeckGrid g, bool talk, bool recentre = false)
     {
-        _middle = Iso.ToScreen(new Vector2((g.Width - 1) / 2f, (g.Height - 1) / 2f)) + new Vector2(0, 10);
-        _half = new Vector2(g.Width + g.Height, (g.Width + g.Height) / 2f) * 16f;
+        // the decks are not rectangles: measure what is really built, walls included
+        var seen = new Rect2(Iso.ToScreen(new Vector2(g.Width / 2f, g.Height / 2f)), Vector2.Zero);
+        for (int y = 0; y < g.Height; y++)
+        for (int x = 0; x < g.Width; x++)
+            if (g.At(x, y) != ' ') seen = seen.Expand(Iso.ToScreen(new Vector2(x, y)) + new Vector2(0, x == 0 || y == 0 ? -TallWall : 0f));
+        _middle = seen.GetCenter() + new Vector2(0, 14); // the near side matters more than the tops of the far walls
+        _half = seen.Size / 2f;
         if (recentre || talk != _talk) _pan = Vector2.Zero;
         _talk = talk;
         Place();

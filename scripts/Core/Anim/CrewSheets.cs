@@ -3,8 +3,8 @@ using Godot;
 
 namespace IronCoffin.Core;
 
-/// <summary>What a person is physically doing. The first seven are shared by the human crew; Dormant, Boot and Menace belong to the Stewards.</summary>
-public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower, Dormant, Boot, Menace }
+/// <summary>What a person is physically doing. Dormant, Boot and Menace belong to the Stewards; Console is a person working a station from its chair.</summary>
+public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower, Dormant, Boot, Menace, Console }
 
 /// <summary>How one action's sheet is played. Sheets are a single row of square frames. Pivot = the pixel inside a frame that sits on
 /// the anchor: the feet when standing, the hips when seated.</summary>
@@ -37,6 +37,8 @@ public static class CrewSheets
         [CrewAction.OperateStation] = new("operate", 7f, Eight, None, Feet, Feet),
         [CrewAction.EatDrink] = new("sit", 6f, new[] { 8, 8, 8, 8, 8, 8, 4, 5, 6, 6, 6, 7, 8, 8, 8, 8 }, new[] { 1, 2, 3 }, HipsFront, HipsBack),
         [CrewAction.Sit] = new("sit", 5f, new[] { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 5, 6, 7 }, new[] { 1, 2, 3 }, HipsFront, HipsBack),
+        // seated at a set: hunched over it, with the odd reach (the same frames as lifting a mug) and long still stretches
+        [CrewAction.Console] = new("sit", 5f, new[] { 8, 8, 8, 8, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 8, 8, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 }, new[] { 1, 2, 3 }, HipsFront, HipsBack),
         // the sleeper is drawn together with their bunk: pivot = the centre of the head cell on the floor
         [CrewAction.Sleep] = new("sleep", 2.5f, new[] { 0, 1, 2, 3, 4, 3, 2, 1 }, None, new Vector2(80, 66), new Vector2(80, 66), Faced: false),
         [CrewAction.Shower] = new("idle", 5f, Eight, None, Feet, Feet),

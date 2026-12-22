@@ -190,5 +190,64 @@
       "Don't fire. Whatever the screen says, don't fire. Every time you fire it learns where your mouth is.",
       "{survivor}'s been at my bottle. I can smell it through the vents. That's not {survivor} drinking it."
     ]
+  },
+  "bio": "Gunner, son of a gunner, and the brother of somebody he only mentions when he has had a drink. Fired the main gun in anger twice before the ship, and hit both times. Then ten years of firing at nothing. He drinks to stop his hands shaking and they shake because he drinks. Knows every joke about it already. Would step in front of any one of them and complain the whole way down.",
+  "talk": {
+    "holding_ok": [
+      "Can't grumble, boss. Well, I can. But it'd be for the exercise.",
+      "Hands are good today. Look at that. You could stand a pint on that. If there was a pint."
+    ],
+    "holding_bad": [
+      "Bit frayed. You know when a cable's all right as long as nobody pulls it? Don't let anybody pull it.",
+      "I keep loading the gun in my sleep. I wake up and my arms ache. I'd like a night where I'm not at work."
+    ],
+    "stewards_off": [
+      "Leave the cupboard shut, boss. Nothing good ever came out of a cupboard that size.",
+      "I had a word with them through the door. Told them who's got the shells. They took it well."
+    ],
+    "stewards_on": [
+      "CANTOR's a gun and WARDEN's a barmaid who's reading your post. I'll drink with the gun.",
+      "I don't mind working next to them. I mind that when I stop, they don't. Makes a man feel temporary."
+    ],
+    "aegis_obeyed": [
+      "'{last_order}'. We said yes sir. I've said yes sir to idiots before, but they generally had the decency to have faces.",
+      "You did what it wanted. I'm not cross. I'm only sharpening things."
+    ],
+    "aegis_defied": [
+      "'{last_order}', and you told it no. I'd have bought you one. I've had to settle for telling everybody.",
+      "It'll want its own back. Fine. I've been waiting ten years for somebody to want something."
+    ],
+    "aegis_none": [
+      "Terminal's got nothing to say. First sensible thing it's done.",
+      "No orders? Good. I'll be over here, following none of them, very hard."
+    ],
+    "out_radio": [
+      "'{last_radio}'. Poor sods. Sounded like us with the lid off.",
+      "I don't like the radio, boss. You can't shoot at it, and you can't pour it a drink."
+    ],
+    "out_scope": [
+      "'{last_scope}'. I had a look at the range marks after. I could've hit it. I keep telling myself I'm glad I didn't have to decide.",
+      "You see a thing like that down the glass and the gun suddenly feels like a spoon."
+    ],
+    "out_none": [
+      "Haven't seen it, haven't heard it. Give me one good look through that scope and I'll tell you what size hole it needs.",
+      "Nobody's looked out in days. That's how you get a knock at the door."
+    ],
+    "reassure_good": [
+      "Get off, boss. You'll have me writing poetry. Ta, though. I mean it.",
+      "I'll be all right. I'm like the gun. Kick me and I go back to where I was."
+    ],
+    "reassure_bad": [
+      "That's lovely. Can I eat it?",
+      "Save it, boss. You were saying the same thing on the ship, with the hatch open."
+    ],
+    "order_good": [
+      "Right you are. That's the voice. Thought you'd lost it.",
+      "Yes, boss. See, that I can work with. Point, bang, done."
+    ],
+    "order_bad": [
+      "Bark at me again and I'll fetch you a stick.",
+      "I'll do it. I'm doing it for the others. You just happened to be stood there shouting."
+    ]
   }
 }

@@ -7,7 +7,7 @@ using IronCoffin.Phase2;
 
 namespace IronCoffin.UI;
 
-/// <summary>Commander's crew sheet (planning, [C]): each person's needs, food and water share, shift, and the day's single
+/// <summary>Commander's crew sheet (planning, [C]): each person's needs, food and water share, shift, and the day's few
 /// shower / rest / med slots.</summary>
 public partial class CarePanel : CanvasLayer
 {
@@ -16,7 +16,7 @@ public partial class CarePanel : CanvasLayer
     static readonly string[] ShareText = { "NONE", "LOW", "NORM", "XTRA" };
     static readonly int[] ColW = { 145, 200, 195, 195, 165, 200 };
     UiRoot _root;
-    Label _totals, _quota;
+    Label _totals, _quota, _slots;
     readonly List<Action> _refresh = new();
 
     public override void _Ready()
@@ -40,8 +40,9 @@ public partial class CarePanel : CanvasLayer
         v.AddChild(titleRow);
         v.AddChild(UiKit.Chevrons(6f));
         var heads = Row();
-        string[] titles = { "CREW", "CONDITION", "FOOD", "WATER", "SHIFT", "TODAY'S ONE SLOT EACH" };
+        string[] titles = { "CREW", "CONDITION", "FOOD", "WATER", "SHIFT", "SLOTS" };
         for (int i = 0; i < titles.Length; i++) heads.AddChild(Cell(UiKit.Label(titles[i], 12, UiKit.PhosphorDim), ColW[i]));
+        _slots = (Label)heads.GetChild(titles.Length - 1);
         v.AddChild(heads);
         foreach (var c in Tank.Crew.Where(c => c.IsHuman)) v.AddChild(CrewRow(c));
 
@@ -91,7 +92,12 @@ public partial class CarePanel : CanvasLayer
             b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             b.Pressed += () => { if (Tank.Planning) Tank.Sim.SetCare(kind, c); };
             care.AddChild(b);
-            _refresh.Add(() => UiKit.Lit(b, Tank.Sim.Care.GetValueOrDefault(kind) == c));
+            _refresh.Add(() =>
+            {
+                bool on = Tank.Sim.Care.Has(kind, c);
+                UiKit.Lit(b, on);
+                b.Disabled = !on && Tank.Sim.Care.Left(kind) == 0;
+            });
         }
         row.AddChild(Cell(care, ColW[5]));
         _refresh.Add(() =>
@@ -129,6 +135,7 @@ public partial class CarePanel : CanvasLayer
         if (!show) return;
         foreach (var r in _refresh) r();
         var s = Tank.Sim;
+        _slots.Text = $"LEFT TODAY: {s.Care.Left(CareKind.Shower)} SHOWER  {s.Care.Left(CareKind.Rest)} REST  {s.Care.Left(CareKind.Med)} MED";
         bool shortage = s.FoodIssue > s.Rations || s.WaterIssue > s.Water;
         _totals.Text = $"TODAY'S ISSUE:  FOOD {s.FoodIssue:0.#} of {s.Rations:0.#} in store     WATER {s.WaterIssue:0.#} of {s.Water:0.#} in store" +
                        (shortage ? "     NOT ENOUGH: every share will be cut" : "");

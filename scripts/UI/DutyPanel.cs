@@ -15,8 +15,8 @@ public partial class DutyPanel : CanvasLayer
     static readonly Zone[] Zones = { Zone.Command, Zone.Habitat, Zone.Engineering, Zone.OffDuty };
     static readonly string[] Work =
     {
-        "Radar, gun scope, radio, terminal, war table", "Kitchen, medbay, keeping the place fit to live in",
-        "Core and coolant when it runs hot. Rounds when it does not", "Bunks, food, a wash, the corner with the tapes",
+        "Radar, scope, cannon, bolters, magazine, radio, terminal", "Kitchen, medbay, keeping the place fit to live in",
+        "Core and coolant when hot, torpedoes, suits, or rounds", "Bunks, food, a wash, the corner with the tapes",
     };
     public TankScene Tank;
     UiRoot _root;
@@ -90,19 +90,10 @@ public partial class DutyPanel : CanvasLayer
         var v = Stack(3);
         v.AddChild(UiKit.Label("EMERGENCY ORDER (optional): pick a person, then the one station they must hold all day. Lapses at lights out.", 11, UiKit.PhosphorDim));
         var row = Row(3);
-        foreach (string id in new[] { "radar", "scope", "radio", "terminal", "wartable", "replicator", "medbay", "reactor", "coolant", "hullhatch" })
-        {
-            var b = UiKit.Button(Short(id), 11);
-            b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-            b.TooltipText = Tank.StationById(id).Name;
-            b.Pressed += () =>
-            {
-                if (Tank.Selected == null) Tank.Hint = "Pick a person first.";
-                else Tank.Assign(Tank.Selected, Tank.StationById(id));
-            };
-            _orders[id] = b;
-            row.AddChild(b);
-        }
+        foreach (string id in new[] { "radar", "scope", "cannon", "magazine", "mgport", "mgstar", "radio", "terminal", "wartable" }) row.AddChild(OrderKey(id));
+        v.AddChild(row);
+        row = Row(3);
+        foreach (string id in new[] { "replicator", "medbay", "reactor", "coolant", "torpedo", "mgbelly", "cbrn", "hullhatch" }) row.AddChild(OrderKey(id));
         _cancel = UiKit.Button("CANCEL ORDER", 11);
         _cancel.Pressed += () => Tank.StandDown(Tank.Selected);
         row.AddChild(_cancel);
@@ -110,9 +101,22 @@ public partial class DutyPanel : CanvasLayer
         return v;
     }
 
+    Button OrderKey(string id)
+    {
+        var b = _orders[id] = UiKit.Button(Short(id), 11);
+        b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        b.TooltipText = $"{Tank.StationById(id).Name}: {Tank.StationById(id).Effect}";
+        b.Pressed += () =>
+        {
+            if (Tank.Selected == null) Tank.Hint = "Pick a person first.";
+            else Tank.Assign(Tank.Selected, Tank.StationById(id));
+        };
+        return b;
+    }
+
     static string Short(string id) => id switch
     {
-        "wartable" => "WAR TABLE", "replicator" => "KITCHEN", "reactor" => "CORE", "hullhatch" => "HULL HATCH !", _ => id.ToUpper(),
+        "wartable" => "WAR TABLE", "replicator" => "KITCHEN", "reactor" => "CORE", "mgport" => "PORT BOLTER", "mgstar" => "STBD BOLTER", "mgbelly" => "BELLY GUN", "torpedo" => "TORPEDOES", "cbrn" => "SUIT RACK", "hullhatch" => "HULL HATCH !", _ => id.ToUpper(),
     };
 
     void Post(Zone zone)

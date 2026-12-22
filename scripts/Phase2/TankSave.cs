@@ -17,12 +17,12 @@ public sealed partial class TankSim
         int seed = NextSeed();
         Reseed(seed);
         var care = new Dict();
-        foreach (var (kind, c) in Care) care[kind.ToString()] = c.Id;
+        foreach (var g in Care.All.GroupBy(k => k.kind)) care[g.Key.ToString()] = Sv.Strings(g.Select(k => k.who.Id));
         return new Dict
         {
             ["seed"] = seed, ["day"] = Day, ["watch"] = Watch, ["silent"] = SilentRunning, ["sabotaged"] = _sabotagedToday,
             ["power"] = Power, ["noise"] = Noise, ["heat"] = Heat, ["hull"] = Hull, ["compliance"] = Compliance, ["cold"] = Cold,
-            ["noise_spike"] = NoiseSpike, ["quota_days"] = QuotaDays,
+            ["noise_spike"] = NoiseSpike, ["quota_days"] = QuotaDays, ["suit_days"] = SuitDays, ["packed_day"] = PackedDay, ["talks"] = Talks.Capture(),
             ["rations"] = Rations, ["water"] = Water, ["pucks"] = Pucks, ["coolant"] = Coolant, ["shells"] = Shells, ["medkits"] = Medkits,
             ["batteries"] = Batteries, ["tapes"] = Tapes, ["ammo"] = Ammo, ["rifles"] = Rifles, ["spares"] = SpareParts,
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind },
@@ -40,6 +40,7 @@ public sealed partial class TankSim
         Day = Sv.I(d, "day", 1); Watch = Sv.I(d, "watch"); SilentRunning = Sv.B(d, "silent"); _sabotagedToday = Sv.B(d, "sabotaged");
         Power = Sv.F(d, "power"); Noise = Sv.F(d, "noise"); Heat = Sv.F(d, "heat"); Hull = Sv.F(d, "hull");
         Compliance = Sv.F(d, "compliance"); Cold = Sv.F(d, "cold"); NoiseSpike = Sv.F(d, "noise_spike"); QuotaDays = Sv.I(d, "quota_days");
+        SuitDays = Sv.I(d, "suit_days"); PackedDay = Sv.I(d, "packed_day"); Talks.Restore(Sv.D(d, "talks"));
         Rations = Sv.F(d, "rations"); Water = Sv.F(d, "water"); Pucks = Sv.F(d, "pucks"); Coolant = Sv.F(d, "coolant");
         Shells = Sv.F(d, "shells"); Medkits = Sv.F(d, "medkits"); Batteries = Sv.F(d, "batteries"); Tapes = Sv.F(d, "tapes");
         Ammo = Sv.F(d, "ammo"); Rifles = Sv.F(d, "rifles"); SpareParts = Sv.F(d, "spares");
@@ -50,8 +51,9 @@ public sealed partial class TankSim
         Overnight.Clear(); Overnight.UnionWith(Sv.Strings(d, "overnight"));
         StaffedToday.Clear(); StaffedToday.UnionWith(Sv.Strings(d, "staffed_today"));
         Care.Clear();
-        foreach (var (kind, id) in Sv.D(d, "care"))
-            if (Enum.TryParse<CareKind>(kind.AsString(), out var k) && who(id.AsString()) is { } c) Care[k] = c;
+        foreach (var (kind, ids) in Sv.D(d, "care"))
+            if (Enum.TryParse<CareKind>(kind.AsString(), out var k))
+                foreach (var name in ids.AsGodotArray()) if (who(name.AsString()) is { } c) Care.Give(k, c);
         Story.Restore(Sv.D(d, "story"));
         Promises.Clear();
         if (!d.ContainsKey("promises")) return;

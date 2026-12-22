@@ -24,6 +24,7 @@ public static class StewardLook
         if (c.Inert) return new(CrewAction.Dormant, Facing.SW, at);
         if (c.IsMoving) return new(CrewAction.Walk, c.Facing, c.Pos);
         var rest = Hostile(t.Sim.StageOf(c)) ? CrewAction.Menace : CrewAction.Idle;
+        if (still && c.Checking is { } look) return new(look.Act == CrewAction.OperateStation ? look.Act : rest, look.Look, c.Pos);
         if (docked) return new(rest, Facing.SW, at); // back to the wall, looking out
         if (!still || s == null) return new(rest, c.Facing, c.Pos);
         var facing = CrewPoses.Toward(t.Decks[c.Deck], s, c.Cell, c.Facing);

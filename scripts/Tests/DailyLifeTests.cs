@@ -82,9 +82,13 @@ public static class DailyLifeTests
         Reset();
         sim.SetCare(CareKind.Shower, okafor);
         sim.SetCare(CareKind.Shower, reyes);
-        Check("care: one shower slot, reassigning moves it", sim.Care[CareKind.Shower] == reyes && sim.Care.Count == 1);
-        sim.SetCare(CareKind.Shower, reyes);
+        Check("care: three shower stalls and two spare rest bunks, one medic", sim.Care.Has(CareKind.Shower, okafor) && sim.Care.Has(CareKind.Shower, reyes) && sim.Care.Left(CareKind.Shower) == 1
+            && CareBook.Slots(CareKind.Rest) == 2 && CareBook.Slots(CareKind.Med) == 1);
+        sim.SetCare(CareKind.Shower, reyes); sim.SetCare(CareKind.Shower, okafor);
         Check("care: clicking again clears it", sim.Care.Count == 0);
+        sim.SetCare(CareKind.Med, okafor); sim.SetCare(CareKind.Med, reyes);
+        Check("care: a full slot moves to the next person", sim.Care.Has(CareKind.Med, reyes) && sim.Care.Count == 1);
+        sim.Care.Clear();
         reyes.Health = 50f; reyes.Fatigue = 80f;
         sim.SetCare(CareKind.Med, reyes);
         sim.SetCare(CareKind.Rest, reyes);

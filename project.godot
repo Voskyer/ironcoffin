@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="Iron Coffin"
-config/description="60-second ship scramble into a 3-deck windowless war-tank."
+config/description="90-second ship scramble into a 3-deck windowless war-tank."
 run/main_scene="res://scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
 

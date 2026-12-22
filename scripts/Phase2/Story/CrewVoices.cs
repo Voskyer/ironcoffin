@@ -29,7 +29,11 @@ public sealed class Topic
 /// <summary>One person's writing: data/crew/&lt;id&gt;.json.</summary>
 public sealed class Voice
 {
-    public string Id, File, Manner;
+    public string Id, File, Manner, Bio;
+    /// <summary>What the dossier says for their flaw while the Stewards are still a secret (only if the flaw would give them away).</summary>
+    public string FlawUnsaid;
+    /// <summary>What they say when the Commander stops to talk (dossier window), by pool. See talk.json.</summary>
+    public readonly Dictionary<string, string[]> Talk = new();
     public readonly Dictionary<string, string[]> Lines = new();
     public readonly Dictionary<string, string[]> Abandoned = new();
     public List<Request> Requests = new();
@@ -60,7 +64,8 @@ public static class CrewVoices
                     Errors.Add($"{file}: duplicate topic '{id}'");
             }
             if (!root.ContainsKey("id")) continue;
-            var v = new Voice { Id = Sv.S(root, "id"), File = file, Manner = Sv.S(root, "manner") };
+            var v = new Voice { Id = Sv.S(root, "id"), File = file, Manner = Sv.S(root, "manner"), Bio = Sv.S(root, "bio"), FlawUnsaid = Sv.S(root, "flaw_unsaid") };
+            foreach (var (k, _) in Sv.D(root, "talk")) v.Talk[k.AsString()] = DataFile.Strings(Sv.D(root, "talk"), k.AsString());
             foreach (var (k, _) in Sv.D(root, "lines")) v.Lines[k.AsString()] = DataFile.Strings(Sv.D(root, "lines"), k.AsString());
             foreach (var (k, _) in Sv.D(root, "abandoned")) v.Abandoned[k.AsString()] = DataFile.Strings(Sv.D(root, "abandoned"), k.AsString());
             v.Requests = DataFile.Objects(root, "requests").Select(r => Request.From(file, r)).ToList();
