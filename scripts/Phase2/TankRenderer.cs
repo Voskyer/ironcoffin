@@ -34,7 +34,7 @@ public static class TankRenderer
         }
         TankDressing.Floor(t, d);
         var (lmin, lmax) = g.PropBounds('L');
-        IsoDraw.Label(t, Iso.ToScreen(new Vector2((lmin.X + lmax.X) / 2f, (lmin.Y + lmax.Y) / 2f)) + new Vector2(0, -4), "LIFT", new Color(0.6f, 1f, 1f, 0.8f), 11);
+        IsoDraw.Stencil(t, new Vector2((lmin.X + lmax.X) / 2f, (lmin.Y + lmax.Y) / 2f), "LIFT", new Color(0.6f, 1f, 1f, 0.7f), 16);
 
         // someone asleep on their own sheet is drawn with the bunk around them, so that bunk's two blocks step aside
         var people = t.Crew.Where(c => c.Deck == d && t.Shown(c)).ToList();
@@ -71,6 +71,8 @@ public static class TankRenderer
         // the slit is part of the bow wall: in front of its blocks, behind everything on the deck
         if (d == TankLayout.ScreenDeck) list.Add((TankLayout.ScreenTo + TankLayout.ScreenRow + 0.4f, () => ForwardScreen.Draw(t)));
         TankDressing.Seats(t, d, people, list);
+        if (d == CrewPoses.Command) SimBay.Draw(t, people, list);
+        TankSigns.Add(t, d, list);
         foreach (var c in people)
         {
             var cm = c;
@@ -81,11 +83,9 @@ public static class TankRenderer
         foreach (var (_, draw) in list) draw();
 
         // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable, then their names.
-        // A name goes under the feet; if a station tag or another name is already there it moves above the head instead.
-        var plates = TankTags.Layout(t, d);
-        var opened = TankTags.Draw(t, plates);
-        var tags = plates.Select(p => p.Plate).ToList();
-        if (opened is { } wide) tags.Add(wide);
+        // A name goes under the feet; if the callout or another name is already there it moves above the head instead.
+        var tags = new List<Rect2>();
+        if (TankSigns.Under(t, t.GetGlobalMousePosition()) is { } callout) { TankSigns.Draw(t, callout); tags.Add(callout.Plate); }
         var font = UI.CrtSkin.Mono;
         foreach (var c in people)
         {

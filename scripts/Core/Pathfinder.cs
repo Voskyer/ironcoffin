@@ -40,7 +40,7 @@ public static class Pathfinder
                 return result;
             }
             float gc = g[cur];
-            foreach (var (next, cost) in Neighbours(decks, cur))
+            foreach (var (next, cost) in Neighbours(decks, cur, goal))
             {
                 float ng = gc + cost;
                 if (g.TryGetValue(next, out var old) && old <= ng) continue;
@@ -58,13 +58,14 @@ public static class Pathfinder
     static float H(GridPos a, GridPos b) =>
         Mathf.Abs(a.X - b.X) + Mathf.Abs(a.Y - b.Y) + Mathf.Abs(a.Deck - b.Deck) * LiftCost * 2f;
 
-    static IEnumerable<(GridPos, float)> Neighbours(IReadOnlyList<DeckGrid> decks, GridPos p)
+    static IEnumerable<(GridPos, float)> Neighbours(IReadOnlyList<DeckGrid> decks, GridPos p, GridPos goal)
     {
         var d = decks[p.Deck];
         foreach (var (dx, dy, cost) in Dirs)
         {
             int nx = p.X + dx, ny = p.Y + dy;
             if (!d.Walkable(nx, ny)) continue;
+            if (d.Reserved.Contains(new Vector2I(nx, ny)) && goal != new GridPos(p.Deck, nx, ny)) continue;
             if (dx != 0 && dy != 0 && (!d.Walkable(p.X + dx, p.Y) || !d.Walkable(p.X, p.Y + dy))) continue;
             yield return (new GridPos(p.Deck, nx, ny), cost);
         }

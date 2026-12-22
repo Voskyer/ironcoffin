@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using IronCoffin.Core;
 
@@ -31,6 +32,7 @@ public static class ShipRenderer
 
     public static string PropTile(char ch, Vector2I cell, DeckGrid g)
     {
+        if (ch == 'V') return g.At(cell.X - 1, cell.Y) == 'V' ? "simpod_c" : "simpod_b"; // two drill pods, wired to the holo table
         if (ch == 'P') return "props/" + (g.At(cell.X - 1, cell.Y) == 'P' ? "pod_foot" : "pod_head");
         if (!Stations.TryGetValue(ch, out var tiles)) return "props/" + (g.At(cell.X - 1, cell.Y) == ch ? "crate_rust" : "crate_steel");
         var (min, max) = g.PropBounds(ch);
@@ -52,12 +54,11 @@ public static class ShipRenderer
             else Art.Floor(s, cell, "ship_floor/" + Pick(ch == ',' ? Grates : Plates, cell));
         }
         foreach (var (label, at) in ShipLayout.Rooms)
-            IsoDraw.Label(s, Iso.ToScreen(at), label, new Color(0.7f, 0.7f, 0.6f, 0.55f), 11);
+            IsoDraw.Stencil(s, at, label, new Color(0.8f, 0.78f, 0.66f, 0.5f), 14);
         IsoDraw.Glow(s, new Vector2(27.5f, 8f), new Color(1f, 0.45f, 0.1f), 70f + 10f * pulse);
 
         // depth-sorted drawables
         var list = new List<(float depth, System.Action draw)>();
-        var propDone = new HashSet<char>();
         for (int y = 0; y < g.Height; y++)
         for (int x = 0; x < g.Width; x++)
         {
@@ -71,15 +72,10 @@ public static class ShipRenderer
             else if (g.IsProp(x, y))
             {
                 // per-cell blocks keep depth sorting correct against crew; seams read as bolted panels
-                string lbl = ShipLayout.PropLabel(ch), tile = PropTile(ch, cell, g);
-                float hgt = Art.BlockHeight(tile);
-                list.Add((x + y, () => Art.Block(s, cell, tile)));
-                if (lbl != "" && ch != 'P' && propDone.Add(ch))
-                {
-                    var (min, max) = g.PropBounds(ch);
-                    var c = Iso.ToScreen(new Vector2((min.X + max.X) / 2f, (min.Y + max.Y) / 2f));
-                    list.Add((max.X + max.Y + 0.5f, () => IsoDraw.Label(s, c + new Vector2(0, -hgt - 8), lbl, new Color(0.8f, 0.8f, 0.7f), 10)));
-                }
+                string tile = PropTile(ch, cell, g);
+                if (ch != 'V') { list.Add((x + y, () => Art.Block(s, cell, tile))); continue; }
+                var rider = st.Crew.FirstOrDefault(c => c.Anim.Action == CrewAction.Simulate && c.Cell == cell);
+                Phase2.SimBay.Pod(s, cell, tile, Facing.SW, rider, 1f, t, list);
             }
         }
 

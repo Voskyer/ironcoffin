@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace IronCoffin.Audio;
@@ -25,6 +26,15 @@ public partial class Sfx : Node
             AddChild(p);
             _players.Add(p);
         }
+    }
+
+    /// <summary>Stop everything for good: the program is closing.</summary>
+    public void Silence()
+    {
+        foreach (var p in FindChildren("*", nameof(AudioStreamPlayer), true, false).Cast<AudioStreamPlayer>()) { p.Stop(); p.Stream = null; p.QueueFree(); }
+        _players.Clear();
+        _loops.Clear();
+        _sounds.Clear();
     }
 
     public override void _ExitTree() { if (I == this) I = null; }

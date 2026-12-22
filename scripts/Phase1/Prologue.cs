@@ -33,7 +33,7 @@ public static class PrologueData
         Lines = DataFile.Objects(d, "lines").Select(l => new PrologueLine(Sv.S(l, "who"), Sv.S(l, "text"))).ToList(),
         Cast = DataFile.Objects(d, "cast").Select(c => new PrologueCast(Sv.S(c, "who"), Cell(c, "at"),
             System.Enum.TryParse<Facing>(Sv.S(c, "face"), true, out var f) ? f : Facing.SE,
-            Sv.S(c, "act") switch { "work" => CrewAction.OperateStation, "drink" => CrewAction.EatDrink, _ => CrewAction.Idle })).ToList(),
+            Sv.S(c, "act") switch { "work" => CrewAction.OperateStation, "drink" => CrewAction.EatDrink, "sim" => CrewAction.Simulate, _ => CrewAction.Idle })).ToList(),
     };
 
     static Vector2I Cell(Godot.Collections.Dictionary d, string key) =>
@@ -41,23 +41,27 @@ public static class PrologueData
 }
 
 /// <summary>The cold open: ten years of nothing, shown in a handful of scenes on the ship deck before the alarm. While it runs the
-/// 90-second clock does not move and nothing can be picked up. [E] / click = next, [Enter] = skip it all. When it ends everybody is
+/// 90-second clock does not move and nothing can be picked up. A click or a key goes on, one line at a
+/// time; Auto-Proceed (Settings, [A]) does it hands-free; [Enter] skips it all. When it ends everybody is
 /// exactly where a run without it would have put them.</summary>
 public sealed class Prologue
 {
-    /// <summary>Seconds each line gets, how long a finished scene is held, and how long each one takes to come up out of the dark.</summary>
-    public const float LineTime = 2.7f, Hold = 2.4f, Fade = 0.5f;
+    /// <summary>Letters typed a second, and how long each scene takes to come up out of the dark.</summary>
+    public const float Typing = 42f, Fade = 0.5f;
 
     readonly GameState _state;
     readonly Dictionary<string, PrologueCast> _cast = new();
-    float _t;
+    float _t, _line;
 
     public int Index { get; private set; }
     public PrologueBeat Beat => PrologueData.Beats[Index];
     public bool Done { get; private set; }
     /// <summary>How many of the scene's lines are on screen, and how far the newest has been typed (0-1).</summary>
-    public int Shown => Mathf.Min(Beat.Lines.Count, 1 + (int)(_t / LineTime));
-    public float Typed => Shown < 1 + (int)(_t / LineTime) ? 1f : Mathf.Clamp((_t - (Shown - 1) * LineTime) * 1.1f, 0f, 1f);
+    public int Shown { get; private set; } = 1;
+    public float Typed => Mathf.Clamp(_line / TypeTime, 0f, 1f);
+    float TypeTime => Mathf.Max(0.4f, Beat.Lines[Shown - 1].Text.Length / Typing);
+    /// <summary>With Auto-Proceed on: how much of the reading time after the newest line has gone (0-1).</summary>
+    public float Waited => Mathf.Clamp((_line - TypeTime) / Settings.ReadDelay, 0f, 1f);
     /// <summary>1 = black, 0 = clear: each scene fades up, which also hides people changing places.</summary>
     public float Veil => Mathf.Clamp(1f - _t / Fade, 0f, 1f);
     /// <summary>People stand where the scene puts them (false while they are shown asleep, as the scramble draws them).</summary>
@@ -65,19 +69,27 @@ public sealed class Prologue
 
     public Prologue(GameState state) { _state = state; Stage(0); }
 
+    /// <summary>Lines type themselves; the next one waits for the player, or for the reading time when Auto-Proceed is on.</summary>
     public void Tick(float dt)
     {
         if (Done) return;
         _t += dt;
-        if (_t > Beat.Lines.Count * LineTime + Hold) Next();
+        _line += dt;
+        if (Settings.AutoProceed && Typed >= 1f && Waited >= 1f) Step();
     }
 
-    /// <summary>[E] or a click: finish the lines of this scene, or go on to the next.</summary>
+    /// <summary>A key or a click: finish the line that is being typed, else go on to the next line, else to the next scene.</summary>
     public void Advance()
     {
         if (Done) return;
-        if (Shown < Beat.Lines.Count || Typed < 1f) _t = Beat.Lines.Count * LineTime;
-        else Next();
+        if (Typed < 1f) _line = TypeTime; else Step();
+    }
+
+    void Step()
+    {
+        if (Shown >= Beat.Lines.Count) { Next(); return; }
+        Shown++;
+        _line = 0f;
     }
 
     public void Skip() { if (!Done) Finish(); }
@@ -87,7 +99,8 @@ public sealed class Prologue
     void Stage(int index)
     {
         Index = index;
-        _t = 0f;
+        _t = _line = 0f;
+        Shown = 1;
         _cast.Clear();
         foreach (var c in Beat.Cast) _cast[c.Who] = c;
         if (Beat.Asleep) { Home(); return; }
@@ -111,7 +124,7 @@ public sealed class Prologue
     public bool Hidden(CrewMember c) => !Done && Staged && !_cast.ContainsKey(Key(c));
 
     public CrewPose Pose(CrewMember c) => Staged && _cast.TryGetValue(Key(c), out var mark)
-        ? new CrewPose(mark.Act, mark.Face, c.Pos) : new CrewPose(CrewAction.Idle, c.Facing, c.Pos);
+        ? new CrewPose(mark.Act, mark.Face, c.Pos, mark.Act == CrewAction.Simulate ? Phase2.SimBay.SeatHeight : 0f) : new CrewPose(CrewAction.Idle, c.Facing, c.Pos);
 
     /// <summary>The name shown in front of a line: a crew id, "commander", or anything else as written (ORTHO).</summary>
     public string Speaker(string who) => who == PrologueData.Commander ? _state.Commander.Name.ToUpper()

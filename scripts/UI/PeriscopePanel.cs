@@ -25,7 +25,7 @@ public partial class PeriscopePanel : CanvasLayer
         var panel = UiKit.Panel(UiKit.PhosphorDim, 12);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
         panel.OffsetLeft = -478; panel.OffsetRight = 478; panel.OffsetTop = 104;
-        _root.AddChild(panel);
+        _root.AddSheet(panel);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 6);
         panel.AddChild(v);

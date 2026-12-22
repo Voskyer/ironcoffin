@@ -78,13 +78,14 @@ public static class CrewPoses
                     return new(CrewAction.Sleep, Facing.SE, new Vector2(cell.X, cell.Y - 2), BunkHeight);
                 case "dining" or "entertainment":
                     bool meal = s.Id == "dining" && (c.Activity == Activity.Eating || posted || t.Cycle.Phase == DayPhase.Briefing);
-                    return new(meal ? CrewAction.EatDrink : CrewAction.Sit, facing, SeatAt(g, s, cell), SeatHeight);
+                    return new(meal ? TableLife.Act(t, c, facing) : CrewAction.Sit, facing, SeatAt(g, s, cell), SeatHeight);
                 case "washroom" when c.Activity == Activity.Showering || posted:
                     if (Showers.TryGetValue(cell, out var stall)) return new(CrewAction.Shower, Facing.SE, stall.tray, TrayHeight);
                     return new(CrewAction.OperateStation, facing, cell + facing.Grid() * LeanIn); // the basin
                 case "medbay" when c.Activity == Activity.Treatment: // the patient sits on the edge of the cot, facing out
                     return new(CrewAction.Sit, facing.Opposite(), cell + facing.Grid() * 0.62f, CotHeight);
             }
+        if (posted && s.Id == SimBay.Id) return new(CrewAction.Simulate, facing, cell, SimBay.SeatHeight + SimBay.Buck(t, cell));
         if (posted && c.Deck == Command && Chairs.ContainsKey(cell)) return new(CrewAction.Console, facing, SeatAt(g, s, cell), SeatHeight);
         if (posted && !s.Living) return new(CrewAction.OperateStation, facing, cell + facing.Grid() * LeanIn);
         return new(CrewAction.Idle, facing, c.Pos);

@@ -15,7 +15,8 @@ public partial class BriefingPanel : CanvasLayer
     Label _title, _prompt;
     Button _done;
     string _shownKey = "";
-    BriefingLine _picked;
+    BriefingLine _picked, _heard;
+    Label _words;
 
     public override void _Ready()
     {
@@ -53,11 +54,14 @@ public partial class BriefingPanel : CanvasLayer
     {
         bool show = Tank.Cycle.Phase == DayPhase.Briefing;
         _root.Visible = show;
-        if (!show) { _shownKey = ""; _picked = null; return; }
+        if (!show) { _shownKey = ""; _picked = _heard = null; return; }
+        if (_words != null && IsInstanceValid(_words)) _words.VisibleCharacters = _heard != null && Tank.VoiceOf(_heard.Who) is { On: true } voice ? voice.Said + 1 : -1;
         var b = Tank.Cycle.Briefing;
         string key = $"{Tank.Sim.Day}/{b.Unanswered}/{b.Lines.IndexOf(Active)}";
         if (key == _shownKey) return;
         _shownKey = key;
+        _words = null;
+        if (Active is { } next && next != _heard) { _heard = next; Tank.Speak(next.Who, next.Text); }
         Rebuild(b);
     }
 
@@ -94,14 +98,14 @@ public partial class BriefingPanel : CanvasLayer
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 8);
         // the speaker gets the room; everyone waiting (or answered) is one line you can click open
-        row.AddChild(new MoodPortrait(Tank.Sim, c, active ? 64 : 20));
+        row.AddChild(new MoodPortrait(Tank.Sim, c, active ? 64 : 20) { Voice = () => Tank.VoiceOf(c) });
         Control v;
         if (active)
         {
             v = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
             v.AddThemeConstantOverride("separation", 1);
             v.AddChild(UiKit.Label($"{c.Name}, {c.Role}   [{line.Tag}]   trust {c.Trust:0}  resentment {c.Resentment:0}", 11, UiKit.Amber));
-            v.AddChild(Wrapped($"\"{line.Text}\"", 14, UiKit.Phosphor));
+            v.AddChild(_words = Wrapped($"\"{line.Text}\"", 14, UiKit.Phosphor));
         }
         else
         {
@@ -139,7 +143,7 @@ public partial class BriefingPanel : CanvasLayer
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (Tank.Cycle.Phase != DayPhase.Briefing || e is not InputEventKey { Pressed: true, Echo: false } k) return;
+        if (Tank.Cycle.Phase != DayPhase.Briefing || Tank.FileOn != null || e is not InputEventKey { Pressed: true, Echo: false } k) return;
         int n = (int)(k.PhysicalKeycode - Key.Key1);
         if (n is >= 0 and < 4) Reply(n);
         else if (k.PhysicalKeycode is Key.Enter or Key.KpEnter && Tank.Cycle.Briefing.Unanswered == 0) Tank.Cycle.EndBriefing();

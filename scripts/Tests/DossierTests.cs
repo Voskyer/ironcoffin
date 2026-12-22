@@ -65,22 +65,28 @@ public static class DossierTests
         Check("crew strip: every card, Stewards included, fits its share of the strip with eleven aboard", width * 11 + 40 <= 1570f && wide.Count >= 3 && wide.All(w => w <= width), $"{width}: {string.Join(",", wide)}");
     }
 
-    /// <summary>No tag touches another, on any deck, and each names its station.</summary>
+    /// <summary>One plate per post, bolted to the post or to what stands beside it, none over another, none on furniture anybody can recognise.</summary>
     static void Tags(TankScene t)
     {
         var bad = new List<string>();
+        foreach (var s in t.Stations)
+        {
+            var mine = TankSigns.All.Where(p => p.Of == s.Id).ToList();
+            bool plain = TankSigns.Plain.Contains(s.Id);
+            if (mine.Count != (plain ? 0 : 1)) { bad.Add($"{s.Id}: {mine.Count} plates"); continue; }
+            if (plain) continue;
+            var g = t.Decks[s.Deck];
+            bool near = Enumerable.Range(0, g.Width * g.Height).Select(i => new Vector2I(i % g.Width, i / g.Width)).Any(c => g.At(c) == s.Prop && (c - mine[0].Cell).LengthSquared() <= 2);
+            if (mine[0].Deck != s.Deck || g.Walkable(mine[0].Cell) || !near) bad.Add($"{s.Id}: plate is not on its station");
+        }
         for (int d = 0; d < 3; d++)
         {
-            var tags = TankTags.Layout(t, d);
-            if (tags.Count != t.Stations.Count(s => s.Deck == d) + Bulkheads.All.Count(b => b.Deck == d)) bad.Add($"deck {d + 1}: {tags.Count} tags");
-            for (int i = 0; i < tags.Count; i++)
-            {
-                if (tags[i].Anchor.DistanceTo(tags[i].Plate.GetCenter()) > 90f) bad.Add($"{tags[i].Text} is far from its station");
-                for (int j = i + 1; j < tags.Count; j++)
-                    if (tags[i].Plate.Intersects(tags[j].Plate)) bad.Add($"{tags[i].Text} over {tags[j].Text}");
-            }
+            var plates = TankSigns.All.Where(p => p.Deck == d).Select(p => (p.Text, box: TankSigns.Corners(p))).ToList();
+            for (int i = 0; i < plates.Count; i++)
+                for (int j = i + 1; j < plates.Count; j++)
+                    if (Geometry2D.IntersectPolygons(plates[i].box, plates[j].box).Count > 0) bad.Add($"{plates[i].Text} over {plates[j].Text}");
         }
-        Check($"tags: no station or door label covers another on any deck{(t.Sim.StewardsKnown ? " (Stewards known)" : "")}", bad.Count == 0, string.Join("; ", bad.Take(4)));
+        Check($"signs: every post has one plate of its own, none over another, and beds, table and couch have none{(t.Sim.StewardsKnown ? " (Stewards known)" : "")}", bad.Count == 0, string.Join("; ", bad.Take(6)));
     }
 
     static void Rounds(TankScene t)

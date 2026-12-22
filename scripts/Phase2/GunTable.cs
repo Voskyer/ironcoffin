@@ -13,7 +13,7 @@ public static class GunTable
     /// <summary>In the order the gunnery log lists them, with the numbers each one must have.</summary>
     public static readonly (string id, string[] need)[] Weapons =
     {
-        ("cannon", new[] { "chance_scope", "chance_breech", "bonus_scope_and_breech", "bonus_wartable", "bonus_magazine", "chance_cap", "chance_blind", "shells", "noise", "miss_draws_in", "blind_hit_drives_off" }),
+        ("cannon", new[] { "chance_scope", "chance_breech", "bonus_scope_and_breech", "bonus_wartable", "bonus_magazine", "bonus_drilled", "chance_cap", "chance_blind", "shells", "noise", "miss_draws_in", "blind_hit_drives_off" }),
         ("cannon2", new[] { "same_as" }),
         ("salvo", new[] { "chance_cap", "shells", "noise", "miss_draws_in" }),
         ("mortar", new[] { "chance", "shells", "noise", "range_min", "miss_drives_off" }),

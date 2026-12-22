@@ -14,7 +14,8 @@ public static class TankLayout
     public static readonly string[] DeckNames = { "DECK 1 - COMMAND & GUNNERY", "DECK 2 - HABITAT & GALLEY", "DECK 3 - ENGINEERING & CONTAINMENT" };
 
     // the bridge in the bow under the forward screen (sonar to port, terminal to starboard), the scope and the war table on the keel line,
-    // a main gun in each sponson, mortar and magazine in the stern quarters behind them, bolter bays port bow and starboard quarter
+    // a main gun in each sponson, mortar and magazine in the stern quarters behind them, bolter bays port bow and starboard quarter,
+    // the drill pods and their consoles amidships behind the war table
     static readonly string[] Deck1 =
     {
         "     ########",
@@ -28,7 +29,7 @@ public static class TankLayout
         "#AA..g..WWW....GG#",
         "#AA......WW....GG#",
         "#A..........h...G#",
-        "###............###",
+        "###....II......###",
         "  #JJJ.......NN#",
         "  #.....LL....N#",
         "  #.....LL.....#",
@@ -107,7 +108,7 @@ public static class TankLayout
 
     public static List<DeckGrid> BuildDecks() => new()
     {
-        new DeckGrid(DeckNames[0], Deck1), new DeckGrid(DeckNames[1], Deck2), new DeckGrid(DeckNames[2], Deck3),
+        new DeckGrid(DeckNames[0], Deck1) { Reserved = SimBay.Cells.ToHashSet() }, new DeckGrid(DeckNames[1], Deck2), new DeckGrid(DeckNames[2], Deck3),
     };
 
     public static List<Station> BuildStations() => TankStations.Build();

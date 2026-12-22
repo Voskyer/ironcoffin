@@ -9,6 +9,7 @@ namespace IronCoffin.Tests;
 
 /// <summary>Dev helper: `godot --path . -- --shots=<dir>` walks the menu, Phase 1 and the tank, saves PNGs, quits.
 /// Add `--poses-only` to stop after the crew-pose shots, or `--stewards-only` for Phase 1 and the Steward states alone.
+/// `--polish-only` stops after the plates, drill pods, table and speaking portraits (v0.14).
 /// It hangs off the root window so it survives the menu -> game scene change.</summary>
 public partial class ScreenshotTool : Node
 {
@@ -41,8 +42,8 @@ public partial class ScreenshotTool : Node
         foreach (string scene in new[] { "drill", "ask" })
         {
             while (ship.Opening != null && ship.Opening.Beat.Id != scene) ship.Opening.Advance();
-            for (int i = 0; i < 30 * 12 && ship.Opening?.Beat.Id == scene && ship.Opening.Shown < ship.Opening.Beat.Lines.Count; i++) ship.Tick(1.0 / 30.0);
-            for (int i = 0; i < 20; i++) ship.Tick(1.0 / 30.0);
+            while (ship.Opening?.Beat.Id == scene && ship.Opening.Shown < ship.Opening.Beat.Lines.Count) ship.Opening.Advance();
+            for (int i = 0; i < 90; i++) ship.Tick(1.0 / 30.0);
             await Shot("phase1_cold_open_" + scene);
         }
         ship.SkipOpening();
@@ -101,11 +102,12 @@ public partial class ScreenshotTool : Node
         t.Cycle.Choose(0);
         await Shot("phase2_sealed_door_listen");
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
+        if (OS.GetCmdlineUserArgs().Contains("--polish-only")) { await PolishShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         await HullShots.Run(t, Shot);
-        if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); GetTree().Quit(); return; }
-        if (OS.GetCmdlineUserArgs().Contains("--stewards-only")) { await StewardShots.Run(t, Shot); SaveGame.Delete(); GetTree().Quit(); return; }
+        if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); App.I.Quit(); return; }
+        if (OS.GetCmdlineUserArgs().Contains("--stewards-only")) { await StewardShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         await LivingShots.Run(t, Shot);
-        if (OS.GetCmdlineUserArgs().Contains("--poses-only")) { SaveGame.Delete(); GetTree().Quit(); return; }
+        if (OS.GetCmdlineUserArgs().Contains("--poses-only")) { SaveGame.Delete(); App.I.Quit(); return; }
         t.Assign(t.Crew[1], t.StationById("radar"));
         t.Assign(t.Crew[0], t.StationById("reactor"));
         t.Assign(t.Crew[2], t.StationById("radio"));
@@ -138,7 +140,7 @@ public partial class ScreenshotTool : Node
         for (int i = 0; i < 30 * 12; i++) t.Tick(1.0 / 30.0);
         await Shot("phase2_day2_briefing_stewards");
         SaveGame.Delete();
-        GetTree().Quit();
+        App.I.Quit();
     }
 
     /// <summary>The planning-phase story screens: radio and dossier, periscope, the hatch cards, the sealed bays.</summary>

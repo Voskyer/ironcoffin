@@ -16,6 +16,9 @@ public static class Art
         return t;
     }
 
+    /// <summary>Let go of every picture (the program is closing).</summary>
+    public static void Forget() => Cache.Clear();
+
     public static bool Exists(string path) => ResourceLoader.Exists(Dir + path + ".png");
 
     /// <summary>Stable pseudo-random number for a cell, so floors and walls vary without flickering.</summary>

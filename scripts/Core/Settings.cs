@@ -21,6 +21,10 @@ public static class Settings
     public static float Master, Sfx, Ambience, Ui;
     // Controls
     public static float PanSpeed, ZoomSpeed, UiScale;
+    // Cold open: go on without a key, and how long a finished line stays up first
+    public static bool AutoProceed;
+    public static float ReadDelay;
+    public const float ReadDelayMin = 1f, ReadDelayMax = 8f;
 
     /// <summary>Raised after any change so open screens can follow (UI scale, CRT overlay).</summary>
     public static event System.Action Changed;
@@ -37,6 +41,7 @@ public static class Settings
         Crt = true; Scanlines = 0.35f; Flicker = 0.25f;
         Master = 0.8f; Sfx = 0.8f; Ambience = 0.6f; Ui = 0.7f;
         PanSpeed = 1f; ZoomSpeed = 1f; UiScale = 1f;
+        AutoProceed = false; ReadDelay = 2.5f;
     }
 
     public static string FpsLabel(int cap) => cap == 0 ? "UNCAPPED" : cap.ToString();
@@ -62,6 +67,8 @@ public static class Settings
         PanSpeed = Mathf.Clamp((float)cfg.GetValue("controls", "pan_speed", PanSpeed), 0.4f, 2.5f);
         ZoomSpeed = Mathf.Clamp((float)cfg.GetValue("controls", "zoom_speed", ZoomSpeed), 0.4f, 2.5f);
         UiScale = Mathf.Clamp((float)cfg.GetValue("controls", "ui_scale", UiScale), 0.8f, 1.2f);
+        AutoProceed = (bool)cfg.GetValue("story", "auto_proceed", AutoProceed);
+        ReadDelay = Mathf.Clamp((float)cfg.GetValue("story", "read_delay", ReadDelay), ReadDelayMin, ReadDelayMax);
     }
 
     static float Unit(ConfigFile cfg, string section, string key, float fallback) =>
@@ -84,6 +91,8 @@ public static class Settings
         cfg.SetValue("controls", "pan_speed", PanSpeed);
         cfg.SetValue("controls", "zoom_speed", ZoomSpeed);
         cfg.SetValue("controls", "ui_scale", UiScale);
+        cfg.SetValue("story", "auto_proceed", AutoProceed);
+        cfg.SetValue("story", "read_delay", ReadDelay);
         cfg.Save(Path);
     }
 

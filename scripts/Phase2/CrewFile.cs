@@ -16,20 +16,32 @@ public partial class TankScene
     /// <summary>Everyone with a file to open, in the order of the crew strip. A Steward nobody has found is not on the list.</summary>
     List<CrewMember> Files => Crew.Where(Shown).ToList();
 
-    /// <summary>Open somebody's dossier (a click on their portrait). The same portrait again closes it.</summary>
+    /// <summary>What is being said out loud right now, for the portraits and the table (null = nobody is talking).</summary>
+    public Speech Voice { get; private set; }
+    public Speech VoiceOf(CrewMember c) => Voice?.Who == c ? Voice : null;
+    public void Speak(CrewMember who, string text, bool silent = false) => Voice = new Speech(who, text, silent);
+
+    /// <summary>Open somebody's file and select them (a click on their portrait, or [F]). It never closes a file that is already open: the shade, [Enter] and [F] do that.</summary>
     public void OpenFile(CrewMember c)
     {
         if (c == null || !Shown(c)) return;
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) { Hint = "The dossiers open once the morning is dealt with."; return; }
-        if (FileOn == c) { CloseFile(); return; }
+        if (Cycle.Phase is not (DayPhase.Briefing or DayPhase.Planning or DayPhase.Resolving)) { Refuse("The files open once this has been dealt with."); return; }
+        if (FileOn == c) return;
         CareOpen = RadioOpen = DutyOpen = GunsOpen = false;
         CloseScope();
+        Select(c);
         FileOn = c;
         FileReply = "";
+        if (Cycle.Phase != DayPhase.Briefing) Voice = null;
         Sfx?.Play("toggle", -6f);
     }
 
-    public void CloseFile() { FileOn = null; FileReply = ""; }
+    public void CloseFile()
+    {
+        if (FileOn != null && Voice?.Who == FileOn && FileReply != "") Voice = null;
+        FileOn = null;
+        FileReply = "";
+    }
 
     /// <summary>Next or previous person in the crew strip.</summary>
     public void TurnFile(int step)
@@ -38,6 +50,7 @@ public partial class TankScene
         if (FileOn == null || all.Count == 0) return;
         FileOn = all[(all.IndexOf(FileOn) + step + all.Count) % all.Count];
         FileReply = "";
+        Voice = null;
         Sfx?.Play("click");
     }
 
@@ -54,7 +67,7 @@ public partial class TankScene
     }
 
     /// <summary>Why nobody can be talked to at the moment, or null.</summary>
-    public string TalkRefusal(CrewMember c) => TalkBook.Silent(Sim, c) ?? (Planning ? null : "Everybody is at work. Talk to them while the day is still being planned.");
+    public string TalkRefusal(CrewMember c) => TalkBook.Silent(Sim, c) ?? (Planning ? null : Cycle.Phase == DayPhase.Briefing ? "The whole table is listening. Talk to them alone once the day is being planned." : "Everybody is at work. Talk to them while the day is still being planned.");
 
     /// <summary>Raise a subject with the person whose file is open. False if it was refused.</summary>
     public bool Talk(string subject)
@@ -62,6 +75,7 @@ public partial class TankScene
         if (FileOn == null || TalkRefusal(FileOn) != null) return false;
         if (Sim.Talks.Ask(Sim, FileOn, subject) is not { } said) { Sfx?.Play("denied"); return false; }
         FileReply = said;
+        Speak(FileOn, said, silent: FileOn.IsCommander);
         Sfx?.Play("print", -12f);
         return true;
     }

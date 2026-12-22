@@ -22,7 +22,7 @@ public sealed partial class TankSim
         {
             ["seed"] = seed, ["day"] = Day, ["watch"] = Watch, ["silent"] = SilentRunning, ["sabotaged"] = _sabotagedToday,
             ["power"] = Power, ["noise"] = Noise, ["heat"] = Heat, ["hull"] = Hull, ["compliance"] = Compliance, ["cold"] = Cold,
-            ["noise_spike"] = NoiseSpike, ["quota_days"] = QuotaDays, ["suit_days"] = SuitDays, ["packed_day"] = PackedDay, ["talks"] = Talks.Capture(),
+            ["noise_spike"] = NoiseSpike, ["quota_days"] = QuotaDays, ["suit_days"] = SuitDays, ["packed_day"] = PackedDay, ["drilled_day"] = DrilledDay, ["talks"] = Talks.Capture(),
             ["rations"] = Rations, ["water"] = Water, ["pucks"] = Pucks, ["coolant"] = Coolant, ["shells"] = Shells, ["medkits"] = Medkits,
             ["batteries"] = Batteries, ["tapes"] = Tapes, ["ammo"] = Ammo, ["rifles"] = Rifles, ["spares"] = SpareParts,
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind },
@@ -40,7 +40,7 @@ public sealed partial class TankSim
         Day = Sv.I(d, "day", 1); Watch = Sv.I(d, "watch"); SilentRunning = Sv.B(d, "silent"); _sabotagedToday = Sv.B(d, "sabotaged");
         Power = Sv.F(d, "power"); Noise = Sv.F(d, "noise"); Heat = Sv.F(d, "heat"); Hull = Sv.F(d, "hull");
         Compliance = Sv.F(d, "compliance"); Cold = Sv.F(d, "cold"); NoiseSpike = Sv.F(d, "noise_spike"); QuotaDays = Sv.I(d, "quota_days");
-        SuitDays = Sv.I(d, "suit_days"); PackedDay = Sv.I(d, "packed_day"); Talks.Restore(Sv.D(d, "talks"));
+        SuitDays = Sv.I(d, "suit_days"); PackedDay = Sv.I(d, "packed_day"); DrilledDay = Sv.I(d, "drilled_day"); Talks.Restore(Sv.D(d, "talks"));
         Rations = Sv.F(d, "rations"); Water = Sv.F(d, "water"); Pucks = Sv.F(d, "pucks"); Coolant = Sv.F(d, "coolant");
         Shells = Sv.F(d, "shells"); Medkits = Sv.F(d, "medkits"); Batteries = Sv.F(d, "batteries"); Tapes = Sv.F(d, "tapes");
         Ammo = Sv.F(d, "ammo"); Rifles = Sv.F(d, "rifles"); SpareParts = Sv.F(d, "spares");

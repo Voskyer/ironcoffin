@@ -92,6 +92,14 @@ public partial class ShipScene : Node2D
 
     public void SkipOpening() { if (Opening != null) { Opening.Skip(); BeginCountdown(); } }
 
+    /// <summary>[A] or the key on screen: the cold open goes on by itself, or waits for the player. Remembered with the options.</summary>
+    public void ToggleAuto()
+    {
+        Settings.AutoProceed = !Settings.AutoProceed;
+        Settings.Commit();
+        Sfx?.Play("toggle", -6f);
+    }
+
     void PlayOpening(float dt)
     {
         Opening.Tick(dt);
@@ -274,8 +282,9 @@ public partial class ShipScene : Node2D
         if (Done) return;
         if (Opening != null)
         {
-            if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.Enter or Godot.Key.KpEnter }) SkipOpening();
-            else if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.E or Godot.Key.Space } or InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Opening.Advance();
+            if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.A }) ToggleAuto();
+            else if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.Enter or Godot.Key.KpEnter }) SkipOpening();
+            else if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Godot.Key.E or Godot.Key.Space or Godot.Key.Right } or InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Opening.Advance();
             return;
         }
         if (e is InputEventKey { Pressed: true, Echo: false } k)

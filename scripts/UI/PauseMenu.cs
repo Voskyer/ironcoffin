@@ -47,7 +47,7 @@ public partial class PauseMenu : CanvasLayer
         v.AddChild(_save);
         v.AddChild(Key("OPTIONS", () => ShowOptions(true)));
         v.AddChild(Key("MAIN MENU", () => App.I.GoTo(App.MenuScene)));
-        v.AddChild(Key("QUIT TO DESKTOP", () => GetTree().Quit()));
+        v.AddChild(Key("QUIT TO DESKTOP", () => App.I.Quit()));
         _status = UiKit.Label("", 12, UiKit.PhosphorDim);
         _status.HorizontalAlignment = HorizontalAlignment.Center;
         _status.AutowrapMode = TextServer.AutowrapMode.WordSmart;

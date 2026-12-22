@@ -30,16 +30,16 @@ public static class AutoDuty
 
     static readonly Dictionary<string, string[]> Skills = new()
     {
-        ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "cannon", "scope", "cannon2" },
+        ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "cannon", "scope", "cannon2", SimBay.Id },
         ["kessler"] = new[] { "radio", "mgport", "mgstar" }, ["reyes"] = new[] { "reactor", "coolant", "torpedo" }, ["novak"] = new[] { "coolant", "reactor", "mgbelly" },
         ["tanaka"] = new[] { "medbay" }, ["volkova"] = new[] { "replicator", "magazine", "cannon2" }, ["pereira"] = new[] { "replicator" },
     };
 
     /// <summary>How well someone fits a post: 3 = their trade, down to 0.</summary>
     public static int Skill(CrewMember c, string station) =>
-        Skills.TryGetValue(c.Id, out var good) && System.Array.IndexOf(good, station) is var i and >= 0 ? 3 - i : 0;
+        Skills.TryGetValue(c.Id, out var good) && System.Array.IndexOf(good, station) is var i and >= 0 ? Mathf.Max(1, 3 - i) : 0;
 
-    public static Zone? ZoneOf(string station) => WorkZones.Cast<Zone?>().FirstOrDefault(z => Jobs[z.Value].Contains(station));
+    public static Zone? ZoneOf(string station) => station == SimBay.Id ? Zone.Command : WorkZones.Cast<Zone?>().FirstOrDefault(z => Jobs[z.Value].Contains(station));
 
     /// <summary>How badly a post needs somebody right now, 0-100. 0 = leave it. The crew go by the gauge, which is not always the truth.</summary>
     public static float Need(TankSim s, string id)
@@ -64,6 +64,7 @@ public static class AutoDuty
             "mgbelly" => s.Threat.Active && s.Threat.Distance < 35f && s.Ammo >= 1f ? 58f : 0f,
             "torpedo" => s.Threat.Active && s.Threat.Distance < TankSim.TorpedoRange && s.Shells >= 2f ? 55f : 0f,
             "magazine" => s.CanPack && s.Shells < 6f ? 42f : s.Threat.Active && !s.SilentRunning && s.Shells >= 1f ? 50f : 0f,
+            SimBay.Id => SimBay.Need(s),
             "cbrn" => s.SuitDays <= 0 ? 38f : 0f,
             _ => 0f,
         };
@@ -104,6 +105,9 @@ public static class AutoDuty
         foreach (var zone in WorkZones) PlanZone(s, zone, watch, taken);
     }
 
+    /// <summary>The posts people look after, plus the drill pods. Drill is for the crew: a Steward has nothing to learn in one, so it is not on their list.</summary>
+    static IEnumerable<string> Posts(Zone zone) => zone == Zone.Command ? Jobs[zone].Append(SimBay.Id) : Jobs[zone];
+
     static void PlanZone(TankSim s, Zone zone, int watch, HashSet<GridPos> taken)
     {
         var mine = s.Living.Where(c => c.Zone == zone && c.Forced == null && c.Resentment < RefuseAt).ToList();
@@ -114,7 +118,7 @@ public static class AutoDuty
             foreach (var c in resting) { c.CalledOut = true; ready.Add(c); }
             resting.Clear();
         }
-        foreach (var (id, need) in Jobs[zone].Where(id => !s.Story.Locked.Contains(id)).Select(id => (id, need: Need(s, id))).Where(j => j.need > 0f).OrderByDescending(j => j.need))
+        foreach (var (id, need) in Posts(zone).Where(id => !s.Story.Locked.Contains(id)).Select(id => (id, need: Need(s, id))).Where(j => j.need > 0f).OrderByDescending(j => j.need))
         {
             if (Free(id, taken) == null || taken.Any(p => Stations[id].Deck == p.Deck && Stations[id].Access.Contains(p.Cell))) continue; // already held
             var best = ready.OrderByDescending(c => Skill(c, id)).ThenBy(c => c.Fatigue).FirstOrDefault();
@@ -127,6 +131,8 @@ public static class AutoDuty
             if (best == null) continue;
             ready.Remove(best);
             Give(best, id, taken);
+            // nobody drills alone: one lays the gun, the other calls the shot
+            if (id == SimBay.Id && ready.OrderByDescending(c => Skill(c, id)).ThenBy(c => c.Fatigue).FirstOrDefault() is { } second) { ready.Remove(second); Give(second, id, taken); }
         }
         // a crisis has room for more hands on the core; otherwise whoever is left walks their rounds
         if (zone == Zone.Engineering && ReactorCrisis(s))

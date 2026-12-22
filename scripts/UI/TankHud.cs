@@ -15,6 +15,8 @@ public partial class TankHud : CanvasLayer
     PanelContainer _left, _right;
     Button _silent, _endDay, _care, _duty, _radio, _scope, _guns;
     CrewBar _bar;
+    UiRoot _strip;
+    public const int StripLayer = 17;
     Control _silentStripe;
 
     public override void _Ready()
@@ -127,24 +129,27 @@ public partial class TankHud : CanvasLayer
         _hint.OffsetLeft = -500; _hint.OffsetRight = 500; _hint.OffsetTop = -192; _hint.OffsetBottom = -166;
         _hint.HorizontalAlignment = HorizontalAlignment.Center;
         root.AddChild(_hint);
-        AddBar(root);
+        // the strip lies over the care sheet, the duty board and the files, so a portrait can always be clicked; the terminal and cards lie over it
+        var above = new CanvasLayer { Layer = StripLayer };
+        AddChild(above);
+        above.AddChild(_strip = new UiRoot());
+        AddBar();
     }
 
     /// <summary>Somebody came aboard or was put out: deal the crew strip again.</summary>
     public void Muster()
     {
-        var root = _bar.GetParent();
         _bar.QueueFree();
-        AddBar(root);
+        AddBar();
     }
 
-    void AddBar(Node root)
+    void AddBar()
     {
         var bar = _bar = new CrewBar { Tank = Tank };
         bar.SetAnchorsPreset(Control.LayoutPreset.BottomWide);
         bar.GrowVertical = Control.GrowDirection.Begin;
         bar.OffsetLeft = 8; bar.OffsetRight = -8; bar.OffsetBottom = -6;
-        root.AddChild(bar);
+        _strip.AddChild(bar);
     }
 
     public override void _Process(double delta)

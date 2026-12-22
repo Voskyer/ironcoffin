@@ -42,8 +42,8 @@ public static partial class DataCheck
             {
                 string who = Sv.S(c, "who");
                 if (who != Phase1.PrologueData.Commander && !Crew.Contains(who)) Bad(file, $"beat {id}: nobody is called '{who}'");
-                if (!c.ContainsKey("at") || c["at"].AsGodotArray() is not { Count: 2 } at || !ship.Walkable(new Vector2I(at[0].AsInt32(), at[1].AsInt32()))) Bad(file, $"beat {id}: {who} is not standing on the ship's floor");
-                if (!Enum.TryParse<Facing>(Sv.S(c, "face"), true, out _) || Sv.S(c, "act") is not ("idle" or "work" or "drink")) Bad(file, $"beat {id}: {who} needs a face (se sw nw ne) and an act (idle work drink)");
+                if (!c.ContainsKey("at") || c["at"].AsGodotArray() is not { Count: 2 } at || ship.At(at[0].AsInt32(), at[1].AsInt32()) is var ch && (Sv.S(c, "act") == "sim" ? ch != 'V' : !DeckGrid.IsWalkableChar(ch))) Bad(file, $"beat {id}: {who} is not standing on the ship's floor (or, for sim, sitting in a drill pod)");
+                if (!Enum.TryParse<Facing>(Sv.S(c, "face"), true, out _) || Sv.S(c, "act") is not ("idle" or "work" or "drink" or "sim")) Bad(file, $"beat {id}: {who} needs a face (se sw nw ne) and an act (idle work drink sim)");
             }
         }
     }

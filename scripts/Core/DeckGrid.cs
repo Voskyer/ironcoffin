@@ -9,6 +9,8 @@ public sealed class DeckGrid
     public readonly string Name;
     public readonly int Width, Height;
     readonly char[,] _tiles;
+    /// <summary>Floor cells somebody may end up in but never cut across: the seat of a machine that is bolted there.</summary>
+    public System.Collections.Generic.HashSet<Vector2I> Reserved = new();
 
     public DeckGrid(string name, string[] rows)
     {

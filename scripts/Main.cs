@@ -22,6 +22,8 @@ public partial class Main : Node
     public bool Continued { get; private set; }
     CanvasLayer _overlay;
     bool _awaitRestart;
+    /// <summary>Seconds until the hatch card gives way to the hull. Counted here, not by a tree timer, so it dies with the scene.</summary>
+    float _boarding;
 
     public override void _Ready()
     {
@@ -32,7 +34,7 @@ public partial class Main : Node
             InstantTransitions = true;
             Begin();
             int failures = Tests.SmokeTests.Run(this);
-            GetTree().Quit(failures == 0 ? 0 : 1);
+            App.I.Quit(failures == 0 ? 0 : 1);
             return;
         }
         Begin();
@@ -79,7 +81,7 @@ public partial class Main : Node
         int aboard = State.Survivors.Count(), lost = State.Abandoned.Count();
         if (InstantTransitions) { StartTank(); return; }
         ShowOverlay($"HATCH SEALED.\n{aboard} crew aboard. {lost} ABANDONED.\n{Lore.Hull("boarding")}", false);
-        GetTree().CreateTimer(2.6, false).Timeout += () => { if (Ship != null) StartTank(); };
+        _boarding = 2.6f;
     }
 
     public void StartTank(Godot.Collections.Dictionary loaded = null)
@@ -100,8 +102,16 @@ public partial class Main : Node
         if (!SaveGame.Write(Tank)) GD.PushWarning("autosave failed: " + SaveGame.LastError);
     }
 
+    public override void _Process(double delta)
+    {
+        if (_boarding <= 0f || GetTree().Paused) return;
+        _boarding -= (float)delta;
+        if (_boarding <= 0f && Ship != null) StartTank();
+    }
+
     void ClearScenes()
     {
+        _boarding = 0f;
         HideOverlay();
         Ship?.QueueFree(); Ship = null;
         Tank?.QueueFree(); Tank = null;

@@ -94,7 +94,8 @@ public partial class MoodPortrait : Control
             CrewMood.Content => new Color(1.06f, 1.04f, 0.98f), CrewMood.Upset => new Color(0.80f, 0.86f, 0.96f), CrewMood.Angry => new Color(1.08f, 0.88f, 0.84f),
             CrewMood.Fractured => new Color(0.86f, 0.88f, 0.92f), _ => Colors.White,
         };
-        if (_mood != CrewMood.Fractured) { DrawTextureRect(face, at, false, light); return; }
+        at.Position += Nod(k);
+        if (_mood != CrewMood.Fractured) { DrawTextureRect(face, at, false, light); Talk(face, at.Position, k, light); return; }
         // the picture itself will not hold still: a quiet drift, then a tear every few seconds
         bool torn = Mathf.PosMod(_t, 3.1f) < 0.45f;
         const int bands = 16;
@@ -106,6 +107,7 @@ public partial class MoodPortrait : Control
             if (torn) DrawTextureRectRegion(face, new Rect2(to.Position + new Vector2(2.5f * k, 0f), to.Size), from, new Color(0.9f, 0.15f, 0.15f, 0.45f));
             DrawTextureRectRegion(face, to, from, light);
         }
+        if (!torn) Talk(face, Vector2.Zero, k, light);
         if (Size.X < 40f) return;
         // a crack in the glass
         var crack = new Vector2[] { new(96, 0), new(88, 22), new(101, 41), new(90, 66), new(112, 92), new(104, 128) };
@@ -146,7 +148,8 @@ public partial class MoodPortrait : Control
         var lens = LensOf(_who);
         Vector2 mid = lens.GetCenter() * k;
         float r = lens.Size.X * 0.5f * k;
-        if (!off) DrawTextureRect(Art.Tex(Face + "_eye"), box, false, _who.Anim.Eye); // the same light as on the deck
+        if (!off && Saying is { } s) Pulse(box, mid, r, s);
+        else if (!off) DrawTextureRect(Art.Tex(Face + "_eye"), box, false, _who.Anim.Eye); // the same light as on the deck
         if (_who.Id == TankSim.WardenId) Iris(mid, r, off); else Slit(mid, r, off, hostile);
     }
 
@@ -156,10 +159,10 @@ public partial class MoodPortrait : Control
         float half = r * 0.92f, thick = Mathf.Max(1f, r * 0.2f);
         if (off) { DrawLine(mid + new Vector2(-half, 0f), mid + new Vector2(half, 0f), CrtSkin.Ink, thick); return; }
         float rate = _state switch { UnitState.Logging => 1.5f, UnitState.Low => 0.25f, _ => 0.7f };
-        float at = hostile ? 0f : Mathf.PingPong(_t * rate, 1f) * 2f - 1f;
+        float at = hostile || Saying is { On: true } ? 0f : Mathf.PingPong(_t * rate, 1f) * 2f - 1f;
         at = Mathf.Round(at * 6f) / 6f; // steps, not glides
         float reach = Mathf.Sqrt(Mathf.Max(0.05f, 1f - at * at)) * half;
-        DrawLine(mid + new Vector2(at * half, -reach), mid + new Vector2(at * half, reach), CrtSkin.Ink, thick * (hostile ? 1.6f : 1f));
+        DrawLine(mid + new Vector2(at * half, -reach), mid + new Vector2(at * half, reach), CrtSkin.Ink, thick * (hostile ? 1.6f : Saying is { Mouth: >= 2 } ? 1.5f : 1f)); // it stops reading to speak
         if (_state == UnitState.Logging) DrawLine(mid + new Vector2(-half, r * 0.45f), mid + new Vector2(half, r * 0.45f), new Color(CrtSkin.Ink, 0.7f), Mathf.Max(1f, thick * 0.5f));
         if (_state == UnitState.Lockdown) DrawLine(mid + new Vector2(-half, 0f), mid + new Vector2(half, 0f), CrtSkin.Ink, thick * 1.6f); // a cross-hair
     }
@@ -169,6 +172,7 @@ public partial class MoodPortrait : Control
     {
         if (off) { DrawCircle(mid, r * 0.9f, new Color(CrtSkin.Ink, 0.8f)); DrawLine(mid - new Vector2(r * 0.8f, 0f), mid + new Vector2(r * 0.8f, 0f), CrtSkin.Steel3, Mathf.Max(1f, r * 0.12f)); return; }
         float open = _state switch { UnitState.Logging => 0.42f, UnitState.Interfering => 0.62f, UnitState.Lockdown => 0.78f, UnitState.Low => 0.24f, _ => 0.32f + 0.06f * Mathf.Sin(_t * 1.1f) };
+        if (Saying is { } s) open = Mathf.Min(0.85f, open + 0.22f * s.Loud);
         var look = _state is UnitState.Logging or UnitState.Interfering ? new Vector2(Mathf.Sin(_t * 0.6f), Mathf.Sin(_t * 0.37f) * 0.4f) * r * 0.22f : Vector2.Zero;
         DrawCircle(mid + look, r * open, new Color(CrtSkin.Ink, 0.92f));
         DrawCircle(mid + look + new Vector2(-r, -r) * open * 0.4f, Mathf.Max(0.8f, r * 0.1f), new Color(1f, 1f, 1f, 0.75f));

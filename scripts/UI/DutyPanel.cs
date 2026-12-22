@@ -36,7 +36,7 @@ public partial class DutyPanel : CanvasLayer
         var panel = UiKit.Panel(UiKit.Phosphor, 10);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
         panel.OffsetLeft = -590; panel.OffsetRight = 590; panel.OffsetTop = 100;
-        _root.AddChild(panel);
+        _root.AddSheet(panel);
         var v = Stack(6);
         panel.AddChild(v);
         var head = Row(16);
@@ -93,7 +93,7 @@ public partial class DutyPanel : CanvasLayer
         foreach (string id in new[] { "radar", "scope", "cannon", "cannon2", "magazine", "mortar", "mgport", "mgstar", "radio", "terminal", "wartable" }) row.AddChild(OrderKey(id));
         v.AddChild(row);
         row = Row(3);
-        foreach (string id in new[] { "replicator", "medbay", "reactor", "coolant", "torpedo", "mgbelly", "cbrn", "hullhatch" }) row.AddChild(OrderKey(id));
+        foreach (string id in new[] { "replicator", "medbay", "reactor", "coolant", "torpedo", "mgbelly", "cbrn", "simulator", "hullhatch" }) row.AddChild(OrderKey(id));
         _cancel = UiKit.Button("CANCEL ORDER", 11);
         _cancel.Pressed += () => Tank.StandDown(Tank.Selected);
         row.AddChild(_cancel);

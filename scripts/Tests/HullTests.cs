@@ -268,10 +268,15 @@ public static class HullTests
         {
             t.SetDeck(d);
             var view = t.View.Open(t.GetViewportRect().Size);
-            foreach (var tag in TankTags.Layout(t, d).Where(tag => view.HasPoint(tag.Anchor) && !view.Grow(1f).Encloses(tag.Plate))) open.Add($"deck {d + 1} {tag.Text}");
+            foreach (var s in t.Stations.Where(s => s.Deck == d))
+            {
+                var at = Iso.ToScreen(s.Hero.Length > 0 ? s.Hero[0] : s.Access[0]);
+                if (!view.HasPoint(at) || s.Hero.Length == 0) continue;
+                if (TankSigns.Under(t, at) is not { } callout || !callout.Text.StartsWith(t.StationName(s)) || !view.Grow(1f).Encloses(callout.Plate)) open.Add($"deck {d + 1} {s.Id}");
+            }
         }
         t.SetDeck(keepDeck);
-        Check("tags: a station that is in view keeps its whole tag in view, clear of the side panels", open.Count == 0, string.Join("; ", open));
+        Check("signs: pointing at any station opens its name and state, clear of the side panels", open.Count == 0, string.Join("; ", open));
 
         var panel = t.GetChildren().OfType<GunneryPanel>().First();
         bool care = t.CareOpen;

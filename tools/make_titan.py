@@ -1,6 +1,6 @@
-"""v0.12 art made from pieces we already own (no PixelLab): beds that are ONE piece two cells long, the double bunks, sealed bulkhead doors,
+"""v0.12 art made from pieces we already own (no PixelLab): sealed bulkhead doors,
 the second main cannon, the siege mortar and the mine chute, and the eye layers of the two Steward portraits.
-Run from the repo root after make_fixtures.py: python3 tools/make_titan.py. Safe to run again: it only reads files it does not write."""
+Run from the repo root after make_fixtures.py: python3 tools/make_titan.py. Beds are in make_bunks.py. Safe to run again: it only reads files it does not write."""
 import colorsys
 from PIL import Image
 
@@ -9,115 +9,6 @@ INK, S0, S1, S2, S3, S4, S5, S6 = ("0a0a0b", "16181a", "24282a", "363b3d", "4b51
 rgb = lambda h, a=255: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
 load = lambda p: Image.open(ART + p + ".png").convert("RGBA")
 save = lambda im, n: im.save(f"{ART}{n}.png")
-PEOPLE = ("hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "pereira", "novak", "kessler")
-
-
-# ---------- beds: 1x2 cells, one sprite. Canvas 128x84, the FOOT cell's centre at (64, 68), like every wide block (Art.Block) ----------
-def seamless(im, dx, dy):
-    """Take out the join between the two old one-cell halves: the middle leg on the near side and the notch in the far rail."""
-    src = im.copy()
-    for x in range(76, 84):                                # near side: carry the plain rail across the leg
-        for y in range(56 + dy - (x - 76) // 2, 71 + dy):
-            sx, sy = x - 8, y + 4
-            im.putpixel((x + dx, y), src.getpixel((sx + dx, sy)))
-    for x in range(43, 55):                                # far side: one unbroken rail
-        top = 30 + dy - (x - 48) // 2
-        for y in range(top - 3, top + 4):
-            im.putpixel((x + dx, y), src.getpixel((x - 12 + dx, y + 6)))
-
-
-def inside(poly, x, y):
-    hit = False
-    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
-        if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
-            hit = not hit
-    return hit
-
-
-THROW = [(27, 46), (44, 40), (53, 37), (60, 39), (65, 44), (69, 49), (72, 53), (72, 59), (64, 63), (63, 74), (56, 74), (55, 62), (40, 60), (31, 74), (27, 62)]
-
-
-def bed(who):
-    b = Image.new("RGBA", (128, 96))
-    for part, (cx, cy) in (("head", (80, 52)), ("foot", (48, 68))):
-        t = load(f"props/bunk_{part}_{who}")
-        b.alpha_composite(t, (cx - 32, cy - t.height + 16))
-    made, asleep = b.copy(), load(f"people/{who}/sleep").crop((0, 14, 128, 110))
-    for x in range(128):
-        for y in range(96):
-            if inside(THROW, x + 0.5, y + 0.5):            # the long blanket they sleep under, already painted for this bed
-                b.putpixel((x, y), asleep.getpixel((x, y)))
-            elif 52 <= x < 80 and 72 - x / 2 < y < 57 - max(0, x - 70) * 0.35 and y > 40 + (x - 64) * 0.5:
-                p = made.getpixel((min(127, x + 16), y - 8))   # bare sheet between the halves: tuck the blanket in over it
-                if p[3]:
-                    b.putpixel((x, y), p)
-    seamless(b, 0, 0)
-    out = Image.new("RGBA", (128, 84))
-    out.paste(b.crop((0, 0, 112, 84)), (16, 0))
-    return out
-
-
-beds = {who: bed(who) for who in PEOPLE}
-for who, im in beds.items():
-    save(im, f"props/bunk_{who}")
-
-
-def post(im, x, y0, y1):
-    for y in range(y0, y1 + 1):
-        for k, c in enumerate((INK, S5, S3, INK)):
-            im.putpixel((x - 2 + k, y), rgb(INK if y in (y0, y1) else c))
-
-
-def double(low, high, name, ladder):
-    """Two beds one above the other in a bolted frame. Same two cells on the floor."""
-    lift = 40
-    im = Image.new("RGBA", (128, 84 + lift))
-    post(im, 96, 10, 40 + lift)                             # far corner first, behind everything
-    im.alpha_composite(beds[low], (0, lift))
-    shade = Image.new("RGBA", im.size)
-    for x in range(128):
-        for y in range(im.height):
-            if im.getpixel((x, y))[3]:
-                shade.putpixel((x, y), (6, 8, 10, 120))      # the upper bunk keeps the light off the lower one
-    im.alpha_composite(shade)
-    post(im, 34, 40, 66 + lift)
-    post(im, 126, 24, 50 + lift)
-    im.alpha_composite(beds[high], (0, 0))
-    post(im, 64, 58, 83 + lift)
-    foot = 84 if ladder == "near" else 0
-    if foot:                                                # a ladder up the long side
-        for y in range(48, 72 + lift):
-            for x, c in ((94, INK), (95, "8a7443"), (96, INK), (106, INK), (107, "8a7443"), (108, INK)):
-                yy = y - (6 if x > 100 else 0)
-                im.putpixel((x, yy), rgb(c))
-        for y in range(54, 72 + lift, 7):
-            for x in range(97, 106):
-                im.putpixel((x, y - (x - 94) // 2), rgb("b0653a"))
-                im.putpixel((x, y + 1 - (x - 94) // 2), rgb(INK))
-    else:                                                   # a curtain drawn half across the lower bunk
-        fold = ["2f3423", "4b5235", "6f7750", "4b5235", "2f3423"]
-        for x in range(66, 98):
-            top = 83 - (x - 64) // 2
-            for y in range(top, top + 28 + (x % 5 == 2)):
-                im.putpixel((x, y), rgb(INK if x in (66, 97) or y == top else fold[x % 5]))
-    save(im, "props/" + name)
-
-
-double("volkova", "tanaka", "bunkbed_a", "near")
-double("okafor", "novak", "bunkbed_b", "curtain")
-
-# the sleep sheets were painted over the old halves: take the same join out of them (only once: the leg is gone afterwards)
-for who in PEOPLE:
-    sheet = load(f"people/{who}/sleep")
-    if sheet.getpixel((80, 80)) == sheet.getpixel((72, 84)):
-        continue
-    for i in range(sheet.width // 128):
-        cell = sheet.crop((i * 128, 0, i * 128 + 128, 128))
-        seamless(cell, 0, 14)
-        sheet.paste(cell, (i * 128, 0))
-    save(sheet, f"people/{who}/sleep")
-
-
 # ---------- sealed bulkheads: the wall door block, shut four different ways. u runs along a face (0-31), v down it ----------
 def face(side, u, v):
     return (u, 16 + u // 2 + v) if side == 0 else (32 + u, 31 - u // 2 + v)

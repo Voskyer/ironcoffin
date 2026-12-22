@@ -22,6 +22,9 @@ public sealed partial class TankSim
     public int SuitDays = FilterDays;
     /// <summary>The day the loader last packed a shell by hand (once a day).</summary>
     public int PackedDay;
+    /// <summary>The last day a gun drill was run in the simulator pods (0 = never). It wears off after the day that follows.</summary>
+    public int DrilledDay;
+    public bool Drilled => DrilledDay > 0 && DrilledDay >= Day - 1;
     /// <summary>Every shot fired and what it did (the [G] panel).</summary>
     public readonly GunLog Gunlog = new();
 
@@ -43,7 +46,7 @@ public sealed partial class TankSim
     /// <summary>Chance that an aimed shot connects, from who is where.</summary>
     public float HitChance => !GunCrewed ? 0f : Mathf.Min(N("cannon", "chance_cap"),
         N("cannon", Staffed("scope") ? "chance_scope" : "chance_breech") + (Staffed("scope") && BreechCrewed ? N("cannon", "bonus_scope_and_breech") : 0f)
-        + (Staffed("wartable") ? N("cannon", "bonus_wartable") : 0f) + (Staffed("magazine") ? N("cannon", "bonus_magazine") : 0f));
+        + (Staffed("wartable") ? N("cannon", "bonus_wartable") : 0f) + (Staffed("magazine") ? N("cannon", "bonus_magazine") : 0f) + (Drilled ? N("cannon", "bonus_drilled") : 0f));
 
     string FireHint => FireReason != "" ? FireReason : RadarOnline ? $"{HitChance * 100f:0}% to hit. {N("cannon", "shells"):0} shell. Loud." : "Blind fire: likely wasted, very loud.";
 
@@ -230,6 +233,11 @@ public sealed partial class TankSim
             Shells += 1f;
             PackedDay = Day;
             Say($"MAGAZINE: {AmmoPerShell:0} ammo hand-packed into a shell. {Shells:0} ready.");
+        }
+        if (Staffed(SimBay.Id) && !SilentRunning)
+        {
+            if (DrilledDay != Day) Say($"SIMULATOR BAY: gun drill run and scored. The main guns shoot +{N("cannon", "bonus_drilled") * 100f:0}% until tomorrow night.");
+            DrilledDay = Day;
         }
         if (Staffed("cbrn") && SuitDays < FilterDays)
         {

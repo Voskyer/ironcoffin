@@ -1,4 +1,5 @@
 using Godot;
+using IronCoffin.Core;
 using IronCoffin.Phase1;
 
 namespace IronCoffin.UI;
@@ -9,7 +10,10 @@ public partial class PrologueView : CanvasLayer
 {
     const int MaxLines = 5;
     public ShipScene Ship;
-    Label _header;
+    Label _header, _keys, _delayName;
+    /// <summary>The Auto-Proceed key and the reading time beside it.</summary>
+    public Button Auto { get; private set; }
+    public HSlider Delay { get; private set; }
     ColorRect _veil;
     readonly Label[] _names = new Label[MaxLines], _words = new Label[MaxLines];
 
@@ -53,7 +57,30 @@ public partial class PrologueView : CanvasLayer
             row.AddChild(_names[i]); row.AddChild(_words[i]);
             lines.AddChild(row);
         }
-        var keys = UiKit.Label("[E] / CLICK  NEXT        [ENTER]  SKIP TO THE ALARM        [ESC]  PAUSE", 12, UiKit.PhosphorDim);
+        var pace = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        pace.AddThemeConstantOverride("separation", 12);
+        pace.SetAnchorsPreset(Control.LayoutPreset.BottomLeft);
+        pace.OffsetLeft = 48; pace.OffsetTop = -42; pace.OffsetBottom = -10;
+        root.AddChild(pace);
+        Auto = UiKit.Button("", 13);
+        Auto.CustomMinimumSize = new Vector2(214, 30);
+        Auto.Pressed += () => Ship?.ToggleAuto();
+        pace.AddChild(Auto);
+        _delayName = UiKit.Label("", 12, UiKit.PhosphorDim);
+        _delayName.CustomMinimumSize = new Vector2(124, 0);
+        _delayName.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+        Delay = UiKit.Slider(Settings.ReadDelayMin, Settings.ReadDelayMax, 0.5f, Settings.ReadDelay, f =>
+        {
+            if (Mathf.IsEqualApprox(f, Settings.ReadDelay)) return;
+            Settings.ReadDelay = f;
+            Settings.Commit();
+        });
+        Delay.CustomMinimumSize = new Vector2(180, 24);
+        Delay.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
+        pace.AddChild(_delayName);
+        pace.AddChild(Delay);
+
+        var keys = _keys = UiKit.Label("", 12, UiKit.PhosphorDim);
         keys.SetAnchorsPreset(Control.LayoutPreset.BottomRight);
         keys.GrowHorizontal = Control.GrowDirection.Begin;
         keys.OffsetRight = -48; keys.OffsetTop = -34; keys.OffsetBottom = -14;
@@ -65,6 +92,14 @@ public partial class PrologueView : CanvasLayer
         var open = Ship?.Opening;
         if (open == null) { QueueFree(); return; }
         var beat = open.Beat;
+        bool auto = Settings.AutoProceed, waiting = open.Typed >= 1f;
+        Auto.Text = auto ? "[A] AUTO-PROCEED: ON" : "[A] AUTO-PROCEED: OFF";
+        UiKit.Lit(Auto, auto, UiKit.Phosphor);
+        _delayName.Text = $"READ DELAY {Settings.ReadDelay:0.0} s";
+        _delayName.Modulate = Delay.Modulate = new Color(1f, 1f, 1f, auto ? 1f : 0.4f);
+        Delay.SetValueNoSignal(Settings.ReadDelay);
+        string next = waiting && (auto || Time.GetTicksMsec() % 1000 < 640) ? auto ? $"NEXT IN {Mathf.Max(0f, (1f - open.Waited) * Settings.ReadDelay):0.0}" : "[E] / [SPACE] / CLICK  NEXT >" : "";
+        _keys.Text = $"{next,-32}[ENTER] SKIP TO THE ALARM     [ESC] PAUSE";
         _header.Text = beat.Header;
         _veil.Color = new Color(CrtSkin.Ink, open.Veil);
         for (int i = 0; i < MaxLines; i++)

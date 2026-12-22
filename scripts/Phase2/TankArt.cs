@@ -61,7 +61,7 @@ public static class TankArt
     /// a station and no two neighbours match. Listed cell by cell so that is a choice, never a fill. Tests/LayoutTests.cs enforces it.</summary>
     static readonly Dictionary<(int deck, int x, int y), string> Props = Lay(
         // Deck 1: sonar and terminal either side of the forward screen, periscope hook, war table on the keel, radio wing, a main gun in each
-        // sponson, mortar and magazine in the stern quarters, two bolter bays
+        // sponson, mortar and magazine in the stern quarters, two bolter bays, the drill consoles amidships
         (0, 5, 2, "cab_relay sonar cab_gauges"), (0, 5, 3, "cab_crt"), (0, 10, 2, "cab_vent terminal cab_tape"), (0, 13, 3, "rifle_rack"),
         (0, 10, 5, "comms cab_phone tapes"), (0, 12, 6, "cab_cable"),
         (0, 6, 6, "gunnery periscope"), (0, 7, 7, "cab_gauges"),
@@ -70,7 +70,7 @@ public static class TankArt
         (0, 15, 8, "+ +"), (0, 15, 9, "+ cannon_b"), (0, 16, 10, "fire_control_b"),
         (0, 13, 12, "shell_hoist shell_stack"), (0, 14, 13, "cab_rounds"), (0, 3, 12, "mortar bomb_rack cab_shells"),
         (0, 3, 5, "mg_twin"), (0, 3, 6, "cab_ammo cab_shells"), (0, 11, 15, "ammo_crate mg_ring cab_lamp"),
-        (0, 5, 8, "ammo_crate"), (0, 4, 15, "cylinders cable_drum"), (0, 7, 15, "bollard crate_steel tool_cart"), (0, 12, 10, "shell_trolley"),
+        (0, 5, 8, "ammo_crate"), (0, 4, 15, "cylinders cable_drum"), (0, 7, 15, "bollard crate_steel tool_cart"), (0, 12, 10, "shell_trolley"), (0, 7, 11, "sim_desk sim_rack"),
         // Deck 2: a bed each, two double bunks, three stalls, the U of the galley with its serving counter, a staggered table
         (1, 5, 1, "+ +"), (1, 5, 2, "bunk_hale bunk_okafor"), (1, 8, 1, "+ +"), (1, 8, 2, "bunk_brandt bunk_reyes"), (1, 11, 1, "+ +"), (1, 11, 2, "bunk_tanaka bunk_volkova"),
         (1, 11, 5, "+ +"), (1, 11, 6, "bunk_pereira bunk_novak"), (1, 14, 5, "+"), (1, 14, 6, "bunk_kessler"),
@@ -113,11 +113,4 @@ public static class TankArt
         string tile = PropTile(deck, cell);
         return !baysOpen && tile.StartsWith("props/steward_bay_") ? tile + "_sealed" : tile;
     }
-
-    /// <summary>How far above the floor a station's tag hangs: clear of its hero, and of the heads of the people behind or in it.</summary>
-    public static float PropHeight(Station s) => s.Id switch
-    {
-        "scope" => 92f, "bay1" or "bay2" or "cbrn" => 72f, "reactor" or "cannon" or "cannon2" => 128f, "mortar" => 96f, "torpedo" => 96f, "dining" or "entertainment" or "washroom" or "coolant" => 74f,
-        "wartable" or "bunks" or "medbay" or "hullhatch" => 24f, _ => 40f,
-    };
 }

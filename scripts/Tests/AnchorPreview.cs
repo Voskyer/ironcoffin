@@ -52,7 +52,7 @@ public partial class AnchorPreview : Node2D
         for (int i = 0; i < 5; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
         GetViewport().GetTexture().GetImage().SavePng(shots["--shots=".Length..] + "/art_anchors.png");
-        GetTree().Quit();
+        App.I.Quit();
     }
 
     static Texture2D Tex(string path) => GD.Load<Texture2D>(Dir + path + ".png");

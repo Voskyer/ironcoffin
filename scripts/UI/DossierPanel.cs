@@ -39,7 +39,7 @@ public partial class DossierPanel : CanvasLayer
         var panel = UiKit.Panel(UiKit.Phosphor, 12);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
         panel.OffsetLeft = -550; panel.OffsetRight = 550; panel.OffsetTop = 92;
-        _root.AddChild(panel);
+        _root.AddSheet(panel);
         var page = Stack(6);
         panel.AddChild(page);
 
@@ -89,6 +89,7 @@ public partial class DossierPanel : CanvasLayer
         _reply.CustomMinimumSize = new Vector2(TextWidth - 24, 66);
         _reply.VerticalAlignment = VerticalAlignment.Center;
         box.AddChild(_reply);
+        box.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true }) Tank.Voice?.Finish(); }; // in a hurry
         right.AddChild(box);
         _talk = new GridContainer { Columns = 2, MouseFilter = Control.MouseFilterEnum.Ignore };
         _talk.AddThemeConstantOverride("h_separation", 6);
@@ -114,7 +115,7 @@ public partial class DossierPanel : CanvasLayer
         _refresh.Clear();
         TalkKeys.Clear();
         foreach (var old in _picture.GetChildren().Concat(_bars.GetChildren()).Concat(_talk.GetChildren())) { old.GetParent().RemoveChild(old); old.QueueFree(); }
-        var picture = new MoodPortrait(Tank.Sim, c, 256); // every pixel of the 128px painting shown as a clean 2x2
+        var picture = new MoodPortrait(Tank.Sim, c, 256) { Voice = () => Tank.VoiceOf(c) }; // every pixel of the 128px painting shown as a clean 2x2
         picture.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
         _picture.AddChild(picture);
         _title.Text = c.IsSteward ? $"UNIT FILE: {c.Name.ToUpper()[8..]}" : $"PERSONNEL FILE: {c.Name.ToUpper()}";
@@ -201,6 +202,8 @@ public partial class DossierPanel : CanvasLayer
         _talkHead.Text = c.IsCommander ? "THE COMMANDER" : "TALK  (each subject once a day; reassurance and a stern order share one turn)";
         if (c.IsSteward) _talkHead.Text = "TALK  (each subject once a day)";
         _reply.Text = Tank.FileReply != "" ? c.IsSteward || c.IsCommander ? Tank.FileReply : $"\"{Tank.FileReply}\"" : Tank.TalkRefusal(c) ?? "...";
+        // the words arrive as they are said (one more for the opening quote)
+        _reply.VisibleCharacters = Tank.FileReply != "" && Tank.VoiceOf(c) is { On: true } voice ? voice.Said + 1 : -1;
         _reply.AddThemeColorOverride("font_color", Tank.FileReply == "" ? UiKit.PhosphorDim : c.IsSteward ? UiKit.Amber : UiKit.Phosphor);
     }
 

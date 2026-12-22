@@ -182,6 +182,27 @@ public partial class UiRoot : Control
         if (GetViewport() is { } vp) vp.SizeChanged -= Fit;
     }
 
+    /// <summary>Room the crew strip takes at the bottom of the screen, in this layer's own units.</summary>
+    public const float Strip = 166f;
+    PanelContainer _sheet;
+
+    /// <summary>A big sheet hung from the top of the screen. It always ends above the crew strip: one that is too tall for a large UI scale is drawn smaller.</summary>
+    public void AddSheet(PanelContainer sheet)
+    {
+        _sheet = sheet;
+        AddChild(sheet);
+        sheet.Resized += Shrink;
+        Shrink();
+    }
+
+    void Shrink()
+    {
+        if (_sheet == null || !IsInsideTree()) return;
+        float room = Size.Y - _sheet.OffsetTop - Strip;
+        _sheet.PivotOffset = new Vector2(_sheet.Size.X / 2f, 0f);
+        _sheet.Scale = Vector2.One * Mathf.Clamp(room / Mathf.Max(1f, _sheet.Size.Y), 0.5f, 1f);
+    }
+
     void Fit()
     {
         if (!IsInsideTree()) return;
@@ -190,6 +211,7 @@ public partial class UiRoot : Control
         Scale = new Vector2(s, s);
         Position = Vector2.Zero;
         Size = GetViewportRect().Size / s;
+        Shrink();
     }
 }
 

@@ -43,6 +43,7 @@ public static class SmokeTests
             OverhaulTests.Run();
             TitanTests.Pure();
             HullTests.Pure();
+            PolishTests.Pure();
             CrewAnimTests.Pure();
             StewardAnimTests.Pure();
             StoryTests.Run();

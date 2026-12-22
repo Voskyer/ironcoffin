@@ -3,8 +3,9 @@ using Godot;
 
 namespace IronCoffin.Core;
 
-/// <summary>What a person is physically doing. Dormant, Boot and Menace belong to the Stewards; Console is a person working a station from its chair.</summary>
-public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower, Dormant, Boot, Menace, Console }
+/// <summary>What a person is physically doing. Dormant, Boot and Menace belong to the Stewards; Console is a person working a station from its chair.
+/// Eat to Laugh happen on a stool at the table (Aside = with the head turned to whoever sits on the other side); Simulate is strapped into a drill pod.</summary>
+public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower, Dormant, Boot, Menace, Console, Eat, Talk, TalkAside, Listen, ListenAside, Laugh, Simulate }
 
 /// <summary>How one action's sheet is played. Sheets are a single row of square frames. Pivot = the pixel inside a frame that sits on
 /// the anchor: the feet when standing, the hips when seated.</summary>
@@ -39,6 +40,13 @@ public static class CrewSheets
         [CrewAction.Sit] = new("sit", 5f, new[] { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 5, 6, 7 }, new[] { 1, 2, 3 }, HipsFront, HipsBack),
         // seated at a set: hunched over it, with the odd reach (the same frames as lifting a mug) and long still stretches
         [CrewAction.Console] = new("sit", 5f, new[] { 8, 8, 8, 8, 4, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 4, 8, 8, 4, 4, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 }, new[] { 1, 2, 3 }, HipsFront, HipsBack),
+        [CrewAction.Eat] = new("eat", 4f, new[] { 0, 0, 1, 1, 2, 2, 3, 4, 3, 4, 3, 4, 0, 0, 5, 5, 5, 1, 2, 2, 3, 4, 3, 4 }, None, HipsFront, HipsBack),
+        [CrewAction.Talk] = new("talk", 6f, new[] { 0, 1, 1, 0, 2, 2, 1, 3, 0, 1, 2, 2, 0, 0, 3, 0, 1 }, None, HipsFront, HipsBack),
+        [CrewAction.TalkAside] = new("talk", 6f, new[] { 4, 5, 5, 4, 6, 6, 5, 7, 4, 5, 6, 6, 4, 4, 7, 4, 5 }, None, HipsFront, HipsBack),
+        [CrewAction.Listen] = new("talk", 5f, new[] { 8, 8, 8, 8, 8, 8, 8, 9, 9, 8, 8, 8, 8 }, None, HipsFront, HipsBack),
+        [CrewAction.ListenAside] = new("talk", 5f, new[] { 10, 10, 10, 10, 10, 10, 10, 11, 11, 10, 10, 10, 10 }, None, HipsFront, HipsBack),
+        [CrewAction.Laugh] = new("talk", 6f, new[] { 12, 12, 8, 12, 12, 8 }, None, HipsFront, HipsBack),
+        [CrewAction.Simulate] = new("sit", 5f, new[] { 8 }, new[] { 1, 2, 3 }, HipsFront, HipsBack), // the head must stay inside the visor
         // the sleeper is drawn together with their bunk: pivot = the centre of the head cell on the floor
         [CrewAction.Sleep] = new("sleep", 2.5f, new[] { 0, 1, 2, 3, 4, 3, 2, 1 }, None, new Vector2(80, 66), new Vector2(80, 66), Faced: false),
         [CrewAction.Shower] = new("idle", 5f, Eight, None, Feet, Feet),
@@ -48,14 +56,19 @@ public static class CrewSheets
         [CrewAction.Menace] = new("menace", 4f, Eight, None, Feet, Feet),
     };
 
+    /// <summary>Everything done sitting down. Swapping one of these for another is not a new sit-down.</summary>
+    public static bool Seated(CrewAction a) => a is CrewAction.Sit or CrewAction.EatDrink or CrewAction.Console or >= CrewAction.Eat and <= CrewAction.Simulate;
+
     static readonly Dictionary<(string, CrewAction, Facing), SheetRef?> Cache = new();
 
     public static SheetRef? Find(string id, CrewAction action, Facing facing)
     {
         var key = (id, action, facing);
-        if (!Cache.TryGetValue(key, out var hit)) Cache[key] = hit = Load(id, Clips[action], facing);
+        if (!Cache.TryGetValue(key, out var hit)) Cache[key] = hit = Load(id, Clips[action], facing) ?? (action is >= CrewAction.Eat and <= CrewAction.Laugh ? Find(id, CrewAction.Sit, facing) : null); // no table art yet: just sit
         return hit;
     }
+
+    public static void Forget() => Cache.Clear();
 
     static SheetRef? Load(string id, Clip clip, Facing facing)
     {

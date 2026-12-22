@@ -116,4 +116,13 @@ public static class IsoDraw
         }
         ci.DrawPolyline(pts, color, width);
     }
+
+    /// <summary>Lettering painted on the deck plates along the x axis, worn like the paint round it.</summary>
+    public static void Stencil(CanvasItem ci, Vector2 grid, string text, Color ink, int size = 12)
+    {
+        var plane = new Transform2D(new Vector2(0.5f, 0.25f), new Vector2(-0.5f, 0.25f), Iso.ToScreen(grid));
+        ci.DrawSetTransformMatrix(plane);
+        ci.DrawString(UI.CrtSkin.Mono, new Vector2(-UI.CrtSkin.Mono.GetStringSize(text, HorizontalAlignment.Left, -1, size * 2).X / 2f, size * 0.7f), text, HorizontalAlignment.Left, -1, size * 2, ink);
+        ci.DrawSetTransformMatrix(Transform2D.Identity);
+    }
 }

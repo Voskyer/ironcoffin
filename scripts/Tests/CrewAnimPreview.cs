@@ -41,7 +41,7 @@ public partial class CrewAnimPreview : Node2D
         for (int i = 0; i < 110; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
         GetViewport().GetTexture().GetImage().SavePng(shots["--shots=".Length..] + "/crew_anim_preview.png");
-        GetTree().Quit();
+        App.I.Quit();
     }
 
     void Cast()

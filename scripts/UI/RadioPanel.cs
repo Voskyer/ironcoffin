@@ -36,7 +36,7 @@ public partial class RadioPanel : CanvasLayer
         var panel = UiKit.Panel(UiKit.AmberDim, 12);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
         panel.OffsetLeft = -478; panel.OffsetRight = 478; panel.OffsetTop = 108;
-        _root.AddChild(panel);
+        _root.AddSheet(panel);
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 8);
         panel.AddChild(v);

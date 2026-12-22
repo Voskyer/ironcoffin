@@ -92,7 +92,7 @@ public static class CrewAnimTests
             Go(hale, s.Id);
             var ahead = hale.Cell + (Vector2I)hale.Anim.Facing.Grid();
             bool seated = s.Deck == CrewPoses.Command && CrewPoses.Chairs.ContainsKey(hale.Cell);
-            if (hale.Anim.Action != (seated ? CrewAction.Console : CrewAction.OperateStation) || t.Decks[s.Deck].At(ahead) != s.Prop) wrong += $"{s.Id}:{hale.Anim.Action}/{hale.Anim.Facing} ";
+            if (hale.Anim.Action != (s.Id == SimBay.Id ? CrewAction.Simulate : seated ? CrewAction.Console : CrewAction.OperateStation) || t.Decks[s.Deck].At(ahead) != s.Prop) wrong += $"{s.Id}:{hale.Anim.Action}/{hale.Anim.Facing} ";
         }
         Check("anim: Hale works every console facing into it", wrong == "", wrong);
 
@@ -101,7 +101,7 @@ public static class CrewAnimTests
         foreach (var c in new[] { hale, other })
         {
             var ahead = c.Cell + (Vector2I)c.Anim.Facing.Grid();
-            if (c.Anim.Action == CrewAction.EatDrink && t.Decks[1].At(ahead) == 'T' && c.Anim.Lift == CrewPoses.SeatHeight) seats.Add(CrewPoses.Seats[c.Cell]);
+            if ((c.Anim.Action == CrewAction.EatDrink || c.Anim.Action is >= CrewAction.Eat and <= CrewAction.Laugh) && t.Decks[1].At(ahead) == 'T' && c.Anim.Lift == CrewPoses.SeatHeight) seats.Add(CrewPoses.Seats[c.Cell]);
         }
         Check("anim: diners sit on their own stool, facing the table", seats.SetEquals(new[] { "seat_hale", "seat_" + other.Id }), string.Join(",", seats));
 

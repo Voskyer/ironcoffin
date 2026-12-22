@@ -236,8 +236,7 @@ public static class TitanTests
         bool filed = t.Sim.Story.Dossier.Any(r => r.Id == "door_" + door.Id);
         Check("doors: clicking a sealed bulkhead opens its card; nobody can be posted to one", refused && card && filed && t.Planning, $"{refused} {card} {filed}");
         t.Sim.Story.Dossier.RemoveAll(r => r.Id == "door_" + door.Id);
-        var tags = TankTags.Layout(t, 0);
-        Check("doors: each carries a status tag of its own", tags.Count(x => x.Door != null) == Bulkheads.All.Count(d => d.Deck == 0) && tags.Where(x => x.Door != null).All(x => x.Text == x.Door.Tag));
+        Check("doors: pointing at one opens its status, and only then", TankSigns.Under(t, face)?.Text.StartsWith(door.Tag) == true && TankSigns.Under(t, face + new Vector2(0, -400)) == null);
         t.SetDeck(deck);
         t.Select(keep);
     }
@@ -258,18 +257,26 @@ public static class TitanTests
         for (int i = 0; i < 30 * 3; i++) ship.Tick(Dt);
         ship.Interact();
         Check("cold open: nothing runs down and nothing can be done while it plays", ship.TimeLeft == ShipScene.Duration && ship.Loot.Count == loot && ship.Carry.UsedSlots == 0 && st.Crew.All(c => c.Status is CrewStatus.Asleep or CrewStatus.Lax)
-            && ship.Opening.Shown >= 2);
+            && ship.Opening.Index == 0 && ship.Opening.Shown == 1 && ship.Opening.Typed >= 1f);
         ship.DebugMove = null;
         int at = ship.Opening.Index;
         ship.Opening.Advance();
-        bool all = ship.Opening.Index == at && ship.Opening.Shown == ship.Opening.Beat.Lines.Count;
+        bool second = ship.Opening.Shown == 2 && ship.Opening.Typed < 1f;
         ship.Opening.Advance();
-        Check("cold open: [E] finishes the lines, then moves to the next scene", all && ship.Opening.Index == at + 1);
+        bool finished = ship.Opening.Shown == 2 && ship.Opening.Typed >= 1f;
+        while (ship.Opening.Index == at && ship.Opening.Shown < ship.Opening.Beat.Lines.Count) ship.Opening.Advance();
+        ship.Opening.Advance(); ship.Opening.Advance();
+        Check("cold open: a key finishes the line being typed, then brings the next, then the next scene", second && finished && ship.Opening.Index == at + 1 && ship.Opening.Shown == 1);
+        var delay = Settings.ReadDelay;
+        Settings.ReadDelay = 1f;
+        ship.ToggleAuto();
         var seen = new HashSet<string> { PrologueData.Beats[0].Id };
         for (int i = 0; i < 30 * 120 && ship.Opening != null; i++) { seen.Add(ship.Opening.Beat.Id); ship.Tick(Dt); }
         bool home = st.Commander.Cell == plain.State.Commander.Cell && st.Crew.All(c => c.Cell == plain.State.Crew.First(o => o.Id == c.Id).Cell && c.Status == plain.State.Crew.First(o => o.Id == c.Id).Status);
-        Check("cold open: it plays through every scene by itself and hands over to the alarm with everybody where the scramble expects them",
+        Check("cold open: with Auto-Proceed on it plays through every scene by itself and hands over to the alarm with everybody where the scramble expects them",
             ship.Opening == null && seen.Count == PrologueData.Beats.Count && home && ship.TimeLeft > ShipScene.Duration - 0.1f && ship.Flash.Contains("EMERGENCY CALL"), $"{seen.Count} scenes, home {home}, {ship.TimeLeft}");
+        ship.ToggleAuto();
+        Settings.ReadDelay = delay;
         for (int i = 0; i < 30; i++) ship.Tick(Dt);
         Check("cold open: then the 90 seconds run", ship.TimeLeft < ShipScene.Duration - 0.9f);
 

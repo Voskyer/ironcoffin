@@ -19,7 +19,7 @@ public static class ShipLayout
         "#,,,,,,,,,,,,,,,,,,,,,,,,,,HH#",
         "#,,,,,,,,,,,,,,,,,,,,,,,,,,HH#",
         "#####.######......######.#####",
-        "#..........#......#..........#",
+        "#..........#..VV..#..........#",
         "#..TTTTTT..#..BB..#.cc.cc.cc.#",
         "#..TTTTTT..#..BB..#..........#",
         "#..........#......#.cc.cc.cc.#",
@@ -33,15 +33,15 @@ public static class ShipLayout
 
     public static readonly Vector2I[] HatchSlots = { new(27, 7), new(28, 7), new(27, 9), new(28, 9), new(28, 8), new(27, 8), new(26, 7), new(26, 9), new(26, 8) };
 
+    /// <summary>The names of the rooms, painted on their floors.</summary>
     public static readonly (string label, Vector2 at)[] Rooms =
     {
-        ("HYPERSLEEP BAY", new(5.5f, 0.6f)), ("MESS / GALLEY", new(5.5f, 15.6f)),
-        ("BRIDGE NOOK", new(14.5f, 0.6f)), ("BRIEFING", new(14.5f, 15.6f)),
-        ("CARGO ALCOVE A", new(23.5f, 0.6f)), ("CARGO ALCOVE B", new(23.5f, 15.6f)),
+        ("HYPERSLEEP BAY", new(5.5f, 5f)), ("MESS / GALLEY", new(5.5f, 14.6f)),
+        ("BRIDGE NOOK", new(14.5f, 5f)), ("BRIEFING", new(14.5f, 15f)),
+        ("CARGO ALCOVE A", new(23.5f, 5f)), ("CARGO ALCOVE B", new(23.5f, 15f)),
         ("GRATED SPINE", new(12f, 8f)),
     };
 
-    public static string PropLabel(char ch) => ch switch { 'T' => "MESS TABLE", 'A' => "COMMS", 'B' => "HOLO TABLE", _ => "" };
 
     public static readonly (string id, Vector2I cell)[] Loot =
     {

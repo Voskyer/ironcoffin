@@ -20,9 +20,28 @@ public partial class App : Node
     public Ambience Ambience { get; private set; }
     public CrtOverlay Crt { get; private set; }
 
+    Shutdown _shutdown;
+    /// <summary>The program is on its way out.</summary>
+    public bool Quitting => _shutdown != null;
+
+    /// <summary>End the program cleanly. Use this instead of GetTree().Quit(), which can crash on the way out (see Core/Shutdown.cs).</summary>
+    public void Quit(int code = 0) => _shutdown ??= new Shutdown(GetTree(), Sfx, Ambience, code);
+
+    public override void _Process(double delta)
+    {
+        if (_shutdown != null && _shutdown.Tick(GetTree(), delta)) SetProcess(false);
+    }
+
+    /// <summary>The window's own close button and Alt+F4 take the same way out.</summary>
+    public override void _Notification(int what)
+    {
+        if (what == NotificationWMCloseRequest) Quit();
+    }
+
     public override void _Ready()
     {
         I = this;
+        GetTree().AutoAcceptQuit = false;
         ProcessMode = ProcessModeEnum.Always;
         if (Tests.SmokeTests.Requested)
         {

@@ -7,7 +7,7 @@ using IronCoffin.Phase2;
 namespace IronCoffin.UI;
 
 /// <summary>U-boat style bottom strip: one card per crewmate and Steward. Click a card to select (and jump to their deck);
-/// click the portrait to open their dossier; the small keys on it post that person to a zone in one click.
+/// click the portrait to open their file, always (the strip lies over every sheet, see TankHud); the small keys on it post that person to a zone in one click.
 /// Each card's bottom line is a full-width readout of where that person is, so long station names are never cut off.</summary>
 public partial class CrewBar : PanelContainer
 {
@@ -26,6 +26,7 @@ public partial class CrewBar : PanelContainer
         var row = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         row.AddThemeConstantOverride("separation", Gap);
         AddChild(row);
+        MouseFilter = MouseFilterEnum.Stop;
         foreach (var c in Tank.Crew)
         {
             var card = UiKit.Card(CrtSkin.Crt1, 3);
@@ -43,10 +44,10 @@ public partial class CrewBar : PanelContainer
             col.AddChild(NameRow(c));
             var h = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
             h.AddThemeConstantOverride("separation", 4);
-            var picture = new MoodPortrait(Tank.Sim, c, 48);
+            var picture = new MoodPortrait(Tank.Sim, c, 48) { Voice = () => Tank.VoiceOf(crew) };
             picture.MouseFilter = MouseFilterEnum.Stop;
             picture.MouseDefaultCursorShape = CursorShape.PointingHand;
-            picture.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) { Tank.OpenFile(crew); picture.AcceptEvent(); } };
+            picture.GuiInput += e => { if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) { Tank.OpenFile(crew); picture.AcceptEvent(); } }; // opens, never closes: a double click must not undo itself
             Pictures[c] = picture;
             h.AddChild(picture);
             var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -149,6 +150,10 @@ public partial class CrewBar : PanelContainer
                 ? CrtSkin.Card(UiKit.Amber, 3, new Color(0.13f, 0.10f, 0.03f, 0.97f))
                 : CrtSkin.Card(c.Deck == Tank.CurrentDeck ? CrtSkin.Crt2 : CrtSkin.Crt0, 3));
         }
+        // a full hull at a large UI scale does not fit across the screen: draw the strip smaller rather than lose the last cards off the edge
+        float across = GetParentControl()?.Size.X - 16f ?? 0f, need = GetCombinedMinimumSize().X;
+        PivotOffset = new Vector2(0f, Size.Y);
+        Scale = Vector2.One * (across > 0f && need > across ? across / need : 1f);
         foreach (var (c, zone, key) in _keys) UiKit.Lit(key, c.Zone == zone);
     }
 }

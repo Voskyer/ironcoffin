@@ -1,5 +1,5 @@
 {
-  "_readme": "The cold open before the 90 seconds: beats played in order on the Phase 1 ship deck. \"header\" is the place and time; \"focus\" the cell the camera looks at; \"cast\" puts people on the deck (\"who\" is a crew id or \"commander\", \"at\" a floor cell, \"face\" se / sw / nw / ne, \"act\" idle / work / drink); anyone not in the cast is out of sight. \"asleep\": true puts everybody where the scramble will find them. \"lines\" are spoken in order; \"who\" is a crew id, \"commander\", \"ORTHO\" or \"\" for a plain caption. Nothing here may mention the Stewards.",
+  "_readme": "The cold open before the 90 seconds: beats played in order on the Phase 1 ship deck. \"header\" is the place and time; \"focus\" the cell the camera looks at; \"cast\" puts people on the deck (\"who\" is a crew id or \"commander\", \"at\" a floor cell, \"face\" se / sw / nw / ne, \"act\" idle / work / drink / sim, the last only in one of the two drill pods at 14,11 and 15,11); anyone not in the cast is out of sight. \"asleep\": true puts everybody where the scramble will find them. \"lines\" are spoken in order; \"who\" is a crew id, \"commander\", \"ORTHO\" or \"\" for a plain caption. Nothing here may mention the Stewards.",
   "beats": [
     {
       "id": "galley", "header": "ORBITAL ROUTE 7-C  //  DAY 3,650  //  0540 SHIP TIME", "focus": [ 6, 12 ],
@@ -31,14 +31,14 @@
     {
       "id": "drill", "header": "BRIEFING ROOM  //  1400  //  COMBAT DRILL 2,204", "focus": [ 14, 13 ],
       "cast": [
-        { "who": "brandt", "at": [ 13, 12 ], "face": "se", "act": "work" },
-        { "who": "okafor", "at": [ 16, 13 ], "face": "nw", "act": "work" },
-        { "who": "kessler", "at": [ 14, 11 ], "face": "sw", "act": "idle" },
+        { "who": "brandt", "at": [ 14, 11 ], "face": "sw", "act": "sim" },
+        { "who": "okafor", "at": [ 15, 11 ], "face": "sw", "act": "sim" },
+        { "who": "kessler", "at": [ 13, 13 ], "face": "se", "act": "idle" },
         { "who": "commander", "at": [ 15, 14 ], "face": "ne", "act": "idle" }
       ],
       "lines": [
         { "who": "okafor", "text": "Contact, bearing oh four oh. Simulated." },
-        { "who": "brandt", "text": "Firing. Simulated. Hit. I always hit, it's my table." },
+        { "who": "brandt", "text": "Firing. Simulated. Hit. I always hit, it's my pod." },
         { "who": "kessler", "text": "That makes two thousand, two hundred and four wars we've won in this room." },
         { "who": "brandt", "text": "Best of two thousand, two hundred and five?" }
       ]

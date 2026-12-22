@@ -161,7 +161,7 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
 | Number | Meaning |
 |---|---|
 | `chance_scope`, `chance_breech` | Main gun laid through the scope / by hand at a breech |
-| `bonus_scope_and_breech`, `bonus_wartable`, `bonus_magazine` | Added when those are manned too; `chance_cap` is the most it can reach |
+| `bonus_scope_and_breech`, `bonus_wartable`, `bonus_magazine`, `bonus_drilled` | Added when those are manned too (`bonus_drilled`: a drill was run in the simulator pods today or yesterday); `chance_cap` is the most it can reach |
 | `chance_blind`, `blind_hit_drives_off` | Firing with the radar dark |
 | `chance` | Mortar, torpedo, raking with a bolter or the belly gun |
 | `shells`, `ammo`, `noise`, `hull_cost` | What one use costs |

@@ -68,7 +68,7 @@ public partial class MainMenu : Control
         _record = UiKit.Label(_save == null ? "    NO TAPE ON FILE" : "    LAST RECORD: " + SaveGame.Describe(_save), 12, _save == null ? CrtSkin.Steel4 : UiKit.AmberDim);
         left.AddChild(_record);
         OptionsKey = Key(left, "03", "OPTIONS", "display, audio, controls", () => ShowOptions(true));
-        QuitKey = Key(left, "04", "QUIT", "", () => GetTree().Quit());
+        QuitKey = Key(left, "04", "QUIT", "", () => App.I.Quit());
         left.AddChild(UiKit.Spacer(vertical: true));
 
         // ---- right: deck schematic and status ----

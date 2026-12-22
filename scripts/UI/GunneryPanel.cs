@@ -28,7 +28,7 @@ public partial class GunneryPanel : CanvasLayer
         var panel = UiKit.Panel(UiKit.Phosphor, 10);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
         panel.OffsetLeft = -590; panel.OffsetRight = 590; panel.OffsetTop = 100;
-        _root.AddChild(panel);
+        _root.AddSheet(panel);
         var v = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         v.AddThemeConstantOverride("separation", 4);
         panel.AddChild(v);

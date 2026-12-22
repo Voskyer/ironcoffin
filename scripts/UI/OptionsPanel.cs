@@ -31,7 +31,7 @@ public partial class OptionsPanel : PanelContainer
         head.AddChild(UiKit.Spacer());
         v.AddChild(head);
         v.AddChild(UiKit.Chevrons(6f));
-        var pages = new Control { CustomMinimumSize = new Vector2(0, 372) };
+        var pages = new Control { CustomMinimumSize = new Vector2(0, 416) };
         v.AddChild(pages);
         AddPage(head, pages, "DISPLAY", Display());
         AddPage(head, pages, "AUDIO", AudioPage());
@@ -112,6 +112,10 @@ public partial class OptionsPanel : PanelContainer
             "WASD / ARROWS   sprint\n" +
             "E / CLICK       grab, bark orders\n" +
             "ENTER           seal hatch early\n\n" +
+            "COLD OPEN\n" +
+            "E SPACE CLICK   next line\n" +
+            "A               auto-proceed\n" +
+            "ENTER           skip to the alarm\n\n" +
             "ANYWHERE\n" +
             "ESC             pause menu\n" +
             "F11             window / borderless",
@@ -143,6 +147,12 @@ public partial class OptionsPanel : PanelContainer
         p.AddChild(Row("CAMERA PAN SPEED", Slide("pan", 0.4f, 2.5f, 0.1f, () => Settings.PanSpeed, f => Settings.PanSpeed = f, Times)));
         p.AddChild(Row("SCROLL / ZOOM SPEED", Slide("zoom", 0.4f, 2.5f, 0.1f, () => Settings.ZoomSpeed, f => Settings.ZoomSpeed = f, Times)));
         p.AddChild(Row("UI SCALE", Slide("uiscale", 0.8f, 1.2f, 0.05f, () => Settings.UiScale, f => Settings.UiScale = f, Percent, onRelease: true)));
+        var pace = new HBoxContainer();
+        pace.AddThemeConstantOverride("separation", 12);
+        pace.AddChild(Toggle("auto", () => Settings.AutoProceed, b => Settings.AutoProceed = b));
+        pace.AddChild(UiKit.Label("READ DELAY", 13, UiKit.Amber));
+        pace.AddChild(Slide("readdelay", Settings.ReadDelayMin, Settings.ReadDelayMax, 0.5f, () => Settings.ReadDelay, f => Settings.ReadDelay = f, f => $"{f:0.0} s", width: 180));
+        p.AddChild(Row("COLD OPEN AUTO-PROCEED", pace));
         p.AddChild(new HSeparator());
         var keys = new HBoxContainer();
         keys.AddThemeConstantOverride("separation", 28);
@@ -227,7 +237,7 @@ public partial class OptionsPanel : PanelContainer
     }
 
     Control Slide(string id, float min, float max, float step, Func<float> get, Action<float> set, Func<float, string> text,
-        string test = null, bool onRelease = false)
+        string test = null, bool onRelease = false, float width = 320)
     {
         var row = new HBoxContainer();
         row.AddThemeConstantOverride("separation", 12);
@@ -241,7 +251,7 @@ public partial class OptionsPanel : PanelContainer
             set(f);
             Settings.Commit();
         });
-        s.CustomMinimumSize = new Vector2(320, 24);
+        s.CustomMinimumSize = new Vector2(width, 24);
         s.DragEnded += _ =>
         {
             if (onRelease && !Mathf.IsEqualApprox(get(), (float)s.Value)) { set((float)s.Value); Settings.Commit(); }
