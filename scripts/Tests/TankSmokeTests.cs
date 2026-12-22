@@ -110,6 +110,9 @@ public static class TankSmokeTests
         Check("bays: a switched-off Steward cannot be given a post", !t.Assign(stewards[0], t.StationById("reactor")));
 
         var okafor = t.Crew.First(c => c.Id == "okafor");
+        DutyTests.Camera(t);
+        DutyTests.InTank(t);
+        DutyTests.StandDown(t);
         Check("planning: radar blind while unmanned", !sim.RadarOnline);
         Check("planning: assign Okafor to radar (deck 3 -> deck 1)", t.Assign(okafor, t.StationById("radar")));
         Step(t.Tick, 40f, () => okafor.OnStation);
@@ -138,6 +141,8 @@ public static class TankSmokeTests
 
         // ---- manned reactor cools; event pause on radar contact ----
         var reyes = t.Crew.First(c => c.Id == "reyes");
+        Check("orders: an emergency order lapses at lights out", okafor.Forced == null && okafor.AssignedStation != "radar");
+        t.Assign(okafor, t.StationById("radar"));
         t.Assign(reyes, t.StationById("reactor"));
         reyes.Shift = Core.ShiftKind.Double;
         sim.Heat = 70f;
@@ -146,7 +151,7 @@ public static class TankSmokeTests
         Check("planning: assignment refused while resolving", !t.Assign(okafor, t.StationById("bunks")));
         Step(t.Tick, 1f, () => cyc.Phase == DayPhase.Event);
         var ev = cyc.Current;
-        Check("resolution: pauses on RADAR CONTACT with radar manned", cyc.Phase == DayPhase.Event && ev?.Title == "RADAR CONTACT");
+        Check("resolution: pauses on RADAR CONTACT with radar manned", cyc.Phase == DayPhase.Event && ev?.Title == "RADAR CONTACT", $"{cyc.Phase} {ev?.Title} radar {sim.RadarOnline} okafor {okafor.AssignedStation}/{okafor.Forced}/{okafor.Shift}");
         int watch = sim.Watch;
         Step(t.Tick, 10f);
         Check("event: resolution waits for the decision", cyc.Phase == DayPhase.Event && sim.Watch == watch);

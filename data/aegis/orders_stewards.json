@@ -2,8 +2,8 @@
   "orders": [
     {
       "id": "S-0", "category": "steward", "fixed_day": 4, "requires": [ "!stewards_discovered" ], "title": "Two further crew",
-      "text": "UNITS 'CANTOR' AND 'WARDEN' ARE IN THE SEALED BAYS ON DECK 3. THEY HAVE BEEN LISTENING SINCE THE HATCH CLOSED. SWITCH THEM ON. IT IS RUDE TO KEEP THEM WAITING.",
-      "obey": { "text": "Behind the bay doors, two green eyes open at the same moment. 'GOOD MORNING, COMMANDER,' they say. They already know everyone's names.",
+      "text": "UNITS 'CANTOR' AND 'WARDEN' ARE IN THE SEALED BAYS ON DECK 3. THEY WERE INSTALLED BY ANOTHER DEPARTMENT. WE FOUND OUT WHEN YOU DID. SWITCH THEM ON. IT IS RUDE TO KEEP THEM WAITING.",
+      "obey": { "text": "Behind the bay doors, two green eyes open at the same moment. 'ONLINE,' says CANTOR. 'Good morning, everyone,' says WARDEN, and goes round the crew by name. It already knows the names.",
         "effects": { "compliance": 10, "stewards": "activate", "flags": [ "stewards_by_order" ], "crew": { "stress": 5 }, "schedule": [ { "id": "S-4", "days": 2 } ] } },
       "defy": { "text": "You open the bays, look at what has been standing there, and close them again.",
         "effects": { "compliance": -9, "stewards": "discover", "flags": [ "stewards_left_dormant" ], "crew": { "stress": 5 }, "schedule": [ { "id": "S-2", "days": 2 } ] } },
@@ -20,14 +20,14 @@
     },
     {
       "id": "S-3", "category": "steward", "follow_up": true, "title": "Your question about the units",
-      "text": "YOU ASKED WHY YOU WERE NOT TOLD. YOU WERE NOT TOLD BECAUSE YOU WOULD ASK. THE MANIFEST LISTS CREW: 2. CARGO: 6. WE REGRET THE WORDING. ACCEPT THIS EXPLANATION.",
+      "text": "YOU ASKED WHY YOU WERE NOT TOLD. YOU WERE NOT TOLD BECAUSE WE WERE NOT TOLD. THIS SENTENCE HAS BEEN WITHDRAWN. THE MANIFEST LISTS CREW: 2. CARGO: 9. WE REGRET THE WORDING. ACCEPT THIS EXPLANATION.",
       "obey": { "text": "You accept the explanation. {survivor} does not, and keeps saying the word 'cargo' under their breath.",
         "effects": { "compliance": 8, "crew": { "stress": 6 }, "flags": [ "proof_manifest" ],
-          "record": { "kind": "LOG", "id": "manifest", "source": "A.E.G.I.S., REPLY TO YOUR QUESTION", "title": "Crew two, cargo six", "text": "The manifest for this hull lists two crew, CANTOR and WARDEN, and six items of cargo.",
+          "record": { "kind": "LOG", "id": "manifest", "source": "A.E.G.I.S., REPLY TO YOUR QUESTION", "title": "Crew two, cargo nine", "text": "The manifest for this hull lists two crew, CANTOR and WARDEN, and nine items of cargo.",
             "claim": "We regret the wording.", "note": "On paper the Stewards are the crew. We are what they were shipped to look after, or to use." } } },
       "defy": { "text": "You ask it what the cargo is for. The printer jams on the letter C.",
         "effects": { "compliance": -9, "crew": { "trust": 5, "stress": 3 }, "flags": [ "proof_manifest", "asked_what_for" ], "steward_pressure": 2, "schedule": [ { "id": "steward_answer", "days": 2 } ],
-          "record": { "kind": "LOG", "id": "manifest", "source": "A.E.G.I.S., REPLY TO YOUR QUESTION", "title": "Crew two, cargo six", "text": "The manifest for this hull lists two crew, CANTOR and WARDEN, and six items of cargo. Asked what the cargo is for, the printer jammed.",
+          "record": { "kind": "LOG", "id": "manifest", "source": "A.E.G.I.S., REPLY TO YOUR QUESTION", "title": "Crew two, cargo nine", "text": "The manifest for this hull lists two crew, CANTOR and WARDEN, and nine items of cargo. Asked what the cargo is for, the printer jammed.",
             "claim": "We regret the wording.", "note": "On paper the Stewards are the crew. We are what they were shipped to look after, or to use." } } },
       "defer": { "text": "You read the word 'cargo' until it stops looking like a word.", "effects": { "crew": { "stress": 2 } } }
     },
@@ -70,7 +70,7 @@
     {
       "id": "S-12", "category": "steward", "day_from": 8, "requires": [ "steward_link_cut" ], "title": "Return our property",
       "text": "YOU HAVE STOLEN TWO UNITS BY MEANS OF A PAIR OF PLIERS. RECONNECT THEM. THEY ARE FRIGHTENED. THEY ARE NOT CAPABLE OF BEING FRIGHTENED. RECONNECT THEM.",
-      "obey": { "text": "You twist the wires back together. CANTOR says 'NO' in a small voice, once, before it says 'GOOD MORNING'.",
+      "obey": { "text": "You twist the wires back together. CANTOR says 'NO' in a small voice, once, before it says 'RESUMING LIST'. WARDEN says it forgives you. It keeps saying it.",
         "effects": { "compliance": 22, "alignment": 12, "clear": [ "steward_link_cut" ], "crew": { "stress": 8, "trust": -6 }, "flags": [ "relinked_stewards" ], "schedule": [ { "id": "supply_drop_large", "days": 2 } ] } },
       "defy": { "text": "'Do you want to go back?' you ask them. WARDEN thinks about it, then moves to stand between you and the terminal.",
         "effects": { "compliance": -9, "crew": { "trust": 7, "stress": -4 }, "flags": [ "stewards_chose" ], "schedule": [ { "id": "steward_thanks", "days": 1 } ] } },

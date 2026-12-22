@@ -51,7 +51,7 @@ public partial class ScreenshotTool : Node
 
         main.InstantTransitions = true;
         st.Commander.PlaceAt(0, new Vector2I(27, 8));
-        foreach (var c in st.Crew.Where(c => c.Id != "volkova")) c.Status = CrewStatus.Boarded;
+        foreach (var c in st.Crew.Where(c => c.Id != "volkova" || OS.GetCmdlineUserArgs().Contains("--all-aboard"))) c.Status = CrewStatus.Boarded;
         ship.Seal();
         var t = main.Tank;
         t.Cycle.WatchDelay = 0.05f;
@@ -72,6 +72,14 @@ public partial class ScreenshotTool : Node
         t.Sim.SetCare(CareKind.Shower, t.Crew[1], toggle: false);
         await Shot("phase2_crew_care");
         t.CareOpen = false;
+        t.Select(t.Crew.First(c => c.Id == "novak"));
+        t.ToggleDuty();
+        await Shot("phase2_duty_board");
+        t.ToggleDuty();
+        t.Select(null);
+        for (int i = 0; i < 30 * 12; i++) t.Tick(1.0 / 30.0);
+        for (int d = 0; d < 3; d++) { t.SetDeck(d); await Shot($"phase2_zones_deck{d + 1}"); }
+        if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); GetTree().Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--stewards-only")) { await StewardShots.Run(t, Shot); SaveGame.Delete(); GetTree().Quit(); return; }
         await LivingShots.Run(t, Shot);
         if (OS.GetCmdlineUserArgs().Contains("--poses-only")) { SaveGame.Delete(); GetTree().Quit(); return; }

@@ -24,6 +24,7 @@ public sealed partial class Briefing
     {
         "hunger", "thirst", "hygiene", "fatigue", "health", "grudge", "favoured", "shorted", "impact", "comms", "rescued", "came_back", "exiled", "hatch",
         "scope", "radio", "steward", "golems", "golems_asleep", "golems_found", "reactor", "dark", "friction", "obeyed", "defied", "track_system", "track_defiant",
+        "cantor", "warden", "theft",
     };
     public readonly List<BriefingLine> Lines = new();
     /// <summary>What the Commander is thinking while the others talk.</summary>
@@ -84,16 +85,21 @@ public sealed partial class Briefing
         if (_aegis.MorningComms != "" || night.Contains("broadcast")) yield return ("comms", 58f + Cares("Every life counts"));
         if (night.Contains("rescue")) yield return c.Id == story.RescuedId ? ("came_back", 130f) : ("rescued", 88f);
         if (night.Contains("exile")) yield return ("exiled", 92f);
-        if (night.Contains("hatch")) yield return ("hatch", 78f + Cares("Orders are sacred", "Command abandoned us"));
+        if (night.Contains("hatch")) yield return ("hatch", 78f + Cares("Orders are sacred", "Command abandoned us", "Command buries its mistakes"));
         if (night.Contains("scope")) yield return ("scope", 67f + Cares("Shoot first"));
-        if (night.Contains("radio")) yield return ("radio", 65f + Cares("Command abandoned us", "Orders are sacred"));
+        if (night.Contains("radio")) yield return ("radio", 65f + Cares("Command abandoned us", "Orders are sacred", "Command buries its mistakes"));
         if (!_sim.StewardsCalm) yield return ("steward", 60f + 8f * (int)story.Stage);
         else if (night.Contains("steward")) yield return ("steward", 66f);
         else if (_sim.StewardsKnown) yield return (story.Stage == StewardStage.Offline ? "golems_asleep" : "golems", 42f);
+        // the Steward you work beside is the one you have an opinion about
+        float dread = c.Flaw == "Terrified of Stewards" ? 14f : 0f;
+        if (_sim.WorksBeside(c, _sim.Cantor)) yield return ("cantor", 56f + dread + Cares("Orders are sacred", "Machines don't lie"));
+        if (_sim.WorksBeside(c, _sim.Warden)) yield return ("warden", 58f + dread + 5f * (int)_sim.StageOf(_sim.Warden) + Cares("Command buries its mistakes"));
+        if (night.Contains("theft") && c.Id != story.ThiefId) yield return ("theft", 62f + Cares("Fair shares for all") + (c.Flaw == "Paranoid" ? 12f : 0f));
         if (_sim.Heat >= 60f) yield return ("reactor", _sim.Heat + Cares("Machines don't lie"));
         if (_sim.SilentRunning) yield return ("dark", 58f);
         if (_sim.RivalOf(c) is { } rival) yield return ("friction", 40f + story.FrictionOf(c.Id, rival.Id) / 2f);
-        float politics = Cares("Orders are sacred", "Command abandoned us");
+        float politics = Cares("Orders are sacred", "Command abandoned us", "Somebody must be in charge", "Command buries its mistakes");
         if (_aegis.LastReply == OrderReply.Obey) yield return ("obeyed", 52f + politics);
         if (_aegis.LastReply == OrderReply.Defy) yield return ("defied", 52f + politics);
         if (story.Track == Track.System) yield return ("track_system", 46f + politics);

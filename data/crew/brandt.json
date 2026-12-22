@@ -68,7 +68,7 @@
     ],
     "golems_found": [
       "Ten years on that ship and the whole time there's two of THOSE packed in the hold like tinned ham? What do they eat? Don't tell me. I know what they eat.",
-      "Right. So that's why there were eight seats and six of us. I've been putting my feet up on that thing's chair."
+      "Right. So that's why there were eleven seats and nine of us. I've been putting my feet up on that thing's chair."
     ],
     "reactor": [ "It's hot enough to cook on down there. Not a joke. I cooked on it.", "The core's humming flat. I've a good ear. Ask the gun." ],
     "dark": [ "I can see my breath and I can't see my hands. Lovely home.", "Silent running. I've had girlfriends do this to me. It was warmer." ],
@@ -82,7 +82,19 @@
       "We're the terminal's good dog now, are we? Tell me when it's time to roll over.",
       "I'm a soldier, boss. I'll follow. I'd just like to follow something with a face."
     ],
-    "track_defiant": [ "So it's mutiny. Good. Always wanted to be in one. Do we get hats?", "No Command, no orders, no pension. I've had worse postings. This one's got you in it." ]
+    "track_defiant": [ "So it's mutiny. Good. Always wanted to be in one. Do we get hats?", "No Command, no orders, no pension. I've had worse postings. This one's got you in it." ],
+    "cantor": [
+      "Told CANTOR to hold this shell. Went for a leak, had a coffee, forgot. Two hours later it's still holding the shell. Arms straight out. I respect that. I'm scared of that.",
+      "CANTOR's all right. You point it, it goes. It's a gun. I know where I am with a gun, boss. It's all in who's pointing."
+    ],
+    "warden": [
+      "WARDEN asked me about my brother. I never told it I've got a brother. I had to sit down.",
+      "The polite one poured my drink away and told me I'd asked it to. Now I'm lying there thinking, did I?"
+    ],
+    "theft": [
+      "Somebody's nicked a tin. Wasn't me. If it was me it'd have been a bottle.",
+      "Locker's been jimmied. Neat job. I'd shake their hand, and then I'd break it. We're all hungry, boss."
+    ]
   },
   "requests": [
     {
@@ -90,7 +102,7 @@
       "lines": [ "Give me a body on the scope today. If it comes back I want to be ready.", "Somebody at the glass today, boss. A gun without eyes is a very heavy ornament." ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff PERISCOPE / SCOPE today", "text": "Agreed: the scope gets someone today.",
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: PERISCOPE / SCOPE manned today", "text": "Agreed: the scope gets someone today.",
           "effects": { "promise": "station:scope", "promise_text": "periscope / scope staffed" }
         },
         { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
@@ -101,7 +113,7 @@
       "lines": [ "There's a tape player in the corner. One night, Commander. One tape.", "Downtime corner, tonight, a body in it having a good time. Morale. I read about it." ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff DOWNTIME CORNER today", "text": "Agreed: somebody gets the downtime corner today.",
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: somebody OFF DUTY today", "text": "Agreed: somebody gets the downtime corner today.",
           "effects": { "promise": "station:entertainment", "promise_text": "downtime corner staffed" }
         },
         { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }

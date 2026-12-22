@@ -5,7 +5,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>What the player can tell people to do, and what the Commander can walk up to: assignments, the radio, the periscope,
+/// <summary>What the player can tell people to do, and what the Commander can walk up to: emergency orders, the radio, the periscope,
 /// the hull hatch, the Steward bays, sealed bulkheads.</summary>
 public partial class TankScene
 {
@@ -20,49 +20,48 @@ public partial class TankScene
     {
         Selected = c;
         if (c == null) { Hint = ""; return; }
-        Hint = $"{c.Name.ToUpper()} SELECTED - click a station (any deck: 1/2/3 to switch).";
+        Hint = $"{c.Name.ToUpper()} SELECTED - click a deck to post them to its zone. SHIFT+click a station = emergency order.";
         Sfx?.Play(c.IsSteward ? "stewardhum" : "click", c.IsSteward ? -10f : -6f);
     }
 
     public Station StationById(string id) => Stations.First(s => s.Id == id);
 
-    /// <summary>Send a crewmate or Steward to staff a station. Paths across decks via the lift shaft.</summary>
+    /// <summary>EMERGENCY ORDER: this person, this exact station, today only. Overrides their zone. Paths across decks via the lift shaft.</summary>
     public bool Assign(CrewMember c, Station s)
     {
         if (c == null || s == null) return false;
         if (!Planning) { Refuse("Orders are given during PLANNING."); return false; }
-        if (c.IsSteward && !Sim.StewardsObeyCommander) { Refuse($"{c.Name}: 'COMMANDER AUTHORITY REVOKED BY A.E.G.I.S.'"); return false; }
-        if (c.Deactivated) { Refuse($"{c.Name} is switched off. Click its bay on Deck 3."); return false; }
+        if (Unfit(c) is { } why) { Refuse(why); return false; }
         if (Sim.Story.Locked.Contains(s.Id)) { Refuse($"{s.Name} is SEALED by a Steward today. Click it with nobody selected to deal with it."); return false; }
-        if (c.Dormant) { Refuse($"{c.Name} is dormant. Swap in a battery."); return false; }
-        if (c.IsDead) { Refuse($"{c.Name} is dead."); return false; }
         if (c.IsSteward && s.Living) { Refuse("Stewards don't sleep, wash or eat."); return false; }
-        if (c.Resentment >= 85f && !s.Living) { Refuse($"{c.Name}: 'Find someone else.' (resentment {c.Resentment:0})"); return false; }
+        if (c.Resentment >= AutoDuty.RefuseAt && !s.Living) { Refuse($"{c.Name}: 'Find someone else.' (resentment {c.Resentment:0})"); return false; }
         if (s.StewardDock && !c.IsSteward) { Refuse("Steward bays only fit Stewards."); return false; }
-        var taken = Crew.Where(o => o != c && o.AssignedStation == s.Id).Select(o => o.Post?.Cell ?? o.Cell).ToHashSet();
+        // whoever auto-duty put there steps aside; another emergency order (or someone resting) does not
+        var taken = Crew.Where(o => o != c && o.AssignedStation == s.Id && (o.Forced != null || o.Zone == Zone.OffDuty)).Select(o => o.Post?.Cell ?? o.Cell).ToHashSet();
         var free = s.Access.Where(a => !taken.Contains(a)).ToList();
         if (free.Count == 0) { Refuse($"{s.Name} is fully staffed."); return false; }
         // their own bunk or stool if it is free, else the nearest place
         var goal = CrewPoses.OwnPlace(c.Id, s) is { } own && free.Contains(own) ? own : free.OrderBy(a => Mathf.Abs(a.X - c.Cell.X) + Mathf.Abs(a.Y - c.Cell.Y) + Mathf.Abs(s.Deck - c.Deck) * 20).First();
         var target = GridPos.Of(s.Deck, goal);
-        c.AssignedStation = s.Id;
+        c.AssignedStation = c.Forced = s.Id;
         c.Post = target;
         c.OnStation = false;
-        if (c.GridPos == target) { c.Stop(); c.OnStation = true; return true; }
+        if (c.GridPos == target) { c.Stop(); c.OnStation = true; Replan(); return true; }
         var path = Pathfinder.FindPath(Decks, c.GridPos, target);
-        if (path.Count == 0) { c.AssignedStation = null; c.Post = null; Refuse("No path to that station."); return false; }
+        if (path.Count == 0) { c.AssignedStation = c.Forced = null; c.Post = null; Refuse("No path to that station."); return false; }
         c.SetPath(path);
+        Replan();
         Sfx?.Play(c.IsSteward ? "servo" : "bark", -10f, c.IsSteward ? 1f : 1.3f);
-        Hint = $"{c.Name.ToUpper()} -> {s.Name} (deck {s.Deck + 1}).";
+        Hint = $"EMERGENCY ORDER: {c.Name.ToUpper()} -> {s.Name} (deck {s.Deck + 1}), today only.";
         return true;
     }
 
     public bool MoveTo(CrewMember c, GridPos target)
     {
-        if (c == null || !Planning || c.Inert || (c.IsSteward && !Sim.StewardsObeyCommander)) return false;
+        if (c == null || !Planning || c.Inert || (c.IsSteward && !Sim.ObeysCommander(c))) return false;
         var path = Pathfinder.FindPath(Decks, c.GridPos, target);
         if (path.Count == 0) return false;
-        c.AssignedStation = null;
+        c.AssignedStation = c.Forced = null;
         c.Post = null;
         c.OnStation = false;
         c.SetPath(path);
@@ -73,6 +72,7 @@ public partial class TankScene
     {
         if (!Planning) return;
         Sim.ToggleSilentRunning();
+        Replan(); // no power: the radar and galley crews find something else to do
         Sfx?.Play("toggle", -4f);
         if (Sim.SilentRunning) RadioOpen = false; // the receiver has no power
     }
@@ -82,7 +82,7 @@ public partial class TankScene
         if (!Planning) return;
         RadioOpen = !RadioOpen;
         ShowDossier = false;
-        if (RadioOpen) { CareOpen = false; CloseScope(); }
+        if (RadioOpen) { CareOpen = DutyOpen = false; CloseScope(); }
         Sfx?.Play("toggle", -6f);
     }
 
@@ -101,7 +101,7 @@ public partial class TankScene
         if (!Planning) return;
         if (!Scope.Raise()) { Refuse(Scope.Refusal); return; }
         ScopeOpen = true;
-        CareOpen = RadioOpen = false;
+        CareOpen = RadioOpen = DutyOpen = false;
         Sfx?.Play("servo", -8f, 0.7f);
     }
 
@@ -120,7 +120,7 @@ public partial class TankScene
             case "scope": ToggleScope(); break;
             case "hullhatch": Interrupt(Hatch.Approach()); break;
             case "bay1" or "bay2": InspectBay(); break;
-            default: Hint = $"{s.Name}: {s.Effect}. Select a crewmate first to post them here."; break;
+            default: Hint = $"{s.Name}: {s.Effect}. Select a crewmate and click a deck to post them to its zone."; break;
         }
     }
 
@@ -132,7 +132,7 @@ public partial class TankScene
     void Interrupt(GameEvent card)
     {
         if (!Cycle.Interrupt(card)) return;
-        CareOpen = RadioOpen = false;
+        CareOpen = RadioOpen = DutyOpen = false;
         CloseScope();
     }
 
@@ -142,7 +142,8 @@ public partial class TankScene
     {
         c.Status = CrewStatus.Boarded;
         c.Speed = WalkSpeed;
-        c.AssignedStation = null; c.Post = null; c.OnStation = false;
+        c.AssignedStation = c.Forced = null; c.Post = null; c.OnStation = false;
+        c.Zone = Zone.OffDuty; // they have been outside: bed first
         c.Health = Mathf.Max(20f, 60f - 8f * Sim.Day);
         c.Stress = 70f; c.Hunger = 65f; c.Thirst = 60f; c.Fatigue = 80f; c.Hygiene = 15f; c.Trust = 45f; c.Resentment = 25f;
         c.PlaceAt(2, TankLayout.ArrivalCells[0]);
@@ -158,7 +159,7 @@ public partial class TankScene
     {
         c.Status = CrewStatus.Abandoned;
         c.Stop();
-        c.AssignedStation = null; c.Post = null; c.OnStation = false;
+        c.AssignedStation = c.Forced = null; c.Post = null; c.OnStation = false;
         foreach (var kind in Sim.Care.Where(k => k.Value == c).Select(k => k.Key).ToList()) Sim.Care.Remove(kind);
         Sim.Promises.RemoveAll(p => p.To == c);
         if (Selected == c) Selected = null;
@@ -179,13 +180,16 @@ public partial class TankScene
         Crew.AddRange(Sim.Humans);
         Crew.AddRange(stewards);
         GetChildren().OfType<UI.TankHud>().FirstOrDefault()?.Muster();
+        GetChildren().OfType<UI.DutyPanel>().FirstOrDefault()?.Muster();
+        Replan();
         if (_carePanel == null) return;
         _carePanel.QueueFree();
         AddChild(_carePanel = new UI.CarePanel { Tank = this });
     }
 
     // ---------- Mouse ----------
-    public void Click(Vector2 world)
+    /// <summary>Someone is selected: a click posts them to that deck's zone; `emergency` (Shift) orders them to the exact station.</summary>
+    public void Click(Vector2 world, bool emergency = false)
     {
         // crew hit-test in screen space (capsules stand above their feet)
         var hit = Crew.Where(c => c.Deck == CurrentDeck && Shown(c))
@@ -193,20 +197,19 @@ public partial class TankScene
             .FirstOrDefault(c => (Iso.ToScreen(c.Anim.At) + new Vector2(0, -16 - c.Anim.Lift)).DistanceTo(world) < 22f);
         if (hit is { Deactivated: true }) { if (Planning && !CareOpen) InspectBay(); return; }
         if (hit != null) { Select(hit); return; }
-        if (!Planning || CareOpen) return;
+        if (!Planning || CareOpen || DutyOpen) return;
         var cell = Iso.ToCell(world);
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)
                  ?? Stations.FirstOrDefault(s => s.Deck == CurrentDeck && s.Access.Contains(cell));
         if (Selected == null) { if (st != null) Use(st); return; } // nobody picked: the Commander goes to look
         if (st is { StewardDock: true } && !Selected.IsSteward) { InspectBay(); return; }
-        if (st != null)
+        if (emergency && st != null)
         {
             // putting a crewmate on the scope puts the Commander's eye to it as well
             if (Assign(Selected, st) && st.Id == "scope" && !ScopeOpen && Scope.Refusal == "") ToggleScope();
             return;
         }
-        if (grid.Walkable(cell) && MoveTo(Selected, GridPos.Of(CurrentDeck, cell)))
-            Hint = $"{Selected.Name.ToUpper()} moving (off station).";
+        if (st != null || grid.Walkable(cell)) SetZone(Selected, ZoneFor(CurrentDeck, st));
     }
 }

@@ -16,7 +16,7 @@ public sealed partial class DayCycle
     public float WatchDelay = 2.4f;
     public float BroadcastChance = 0.5f;
     public event Action<string> Lost;
-    public event Action MorningStarted, BriefingStarted, PlanningStarted, ResolutionStarted;
+    public event Action MorningStarted, BriefingStarted, PlanningStarted, PlanningResumed, ResolutionStarted;
     /// <summary>A watch begins (crew set off to post or bunk) / ends (everyone is where they should be, just before it resolves).</summary>
     public event Action WatchStarted, WatchSettled;
     public Briefing Briefing { get; }
@@ -137,6 +137,7 @@ public sealed partial class DayCycle
         Current = card.ShowOutcome && LastOutcome != "" ? GameEvent.Outcome(card, LastOutcome) : card.Then;
         if (Current != null) return;
         Phase = _back;
+        if (_back == DayPhase.Planning) PlanningResumed?.Invoke();
         _timer = WatchDelay * 0.5f;
     }
 

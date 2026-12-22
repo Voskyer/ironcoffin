@@ -1,0 +1,69 @@
+{
+  "orders": [
+    {
+      "id": "T-1",
+      "category": "steward",
+      "day_from": 5,
+      "requires": [ "stewards_awake" ],
+      "title": "There is no trial",
+      "text": "A RUMOUR HAS REACHED US THAT UNITS CANTOR AND WARDEN ARE PART OF A TRIAL. THERE IS NO TRIAL. IT WAS NOT AUTHORISED. PLEASE SIGN TO CONFIRM THAT YOU HAVE NOT READ THE NAMEPLATES IN THE BAYS.",
+      "obey": {
+        "text": "You sign. The form thanks you for taking part.",
+        "effects": { "compliance": 9, "crew": { "trust": -3 }, "schedule": [ { "id": "T-2", "days": 2 } ] }
+      },
+      "defy": {
+        "text": "You write out both nameplates by hand and pin them over the galley table, MODEL C beside MODEL W.",
+        "effects": {
+          "compliance": -9,
+          "crew": { "trust": 5, "stress": 3 },
+          "flags": [ "proof_trial" ],
+          "schedule": [ { "id": "trial_chart", "days": 2 } ],
+          "record": {
+            "kind": "LOG",
+            "id": "trial_plates",
+            "source": "BAY NAMEPLATES, COPIED OUT",
+            "title": "Two models, one crew",
+            "text": "MODEL C: control by the letter. MODEL W: control by intention. Under both: TRIAL SITE, HULL 01. SUBJECTS: {crew}. AUTHORISED BY: (left blank).",
+            "claim": "There is no trial. It was not authorised.",
+            "note": "Somebody above A.E.G.I.S. put two different masters aboard to see which one we obey. It does not sound as if A.E.G.I.S. was asked."
+          }
+        }
+      },
+      "defer": { "text": "You say you will read the form. WARDEN offers to read it to you.", "effects": {} }
+    },
+    {
+      "id": "T-2",
+      "category": "steward",
+      "follow_up": true,
+      "requires": [ "stewards_awake" ],
+      "title": "Not a trial: feedback",
+      "text": "ALTHOUGH THERE IS NO TRIAL, PLEASE SCORE BOTH UNITS OUT OF TEN FOR USEFULNESS, MANNER, AND THE DEGREE TO WHICH THE CREW NOW DO AS THEY ARE TOLD. THE LOWER UNIT WILL BE RETIRED. SO WILL ITS HULL.",
+      "obey": {
+        "text": "You give them the same score. CANTOR writes it down. WARDEN writes down something else.",
+        "effects": { "compliance": 9, "crew": { "stress": 5 }, "flags": [ "scored_units" ], "schedule": [ { "id": "two_orders", "days": 2 } ] }
+      },
+      "defy": {
+        "text": "You score the terminal instead. Two out of ten. 'FOR MANNER,' it prints, after a while, 'OR OVERALL?'",
+        "effects": { "compliance": -9, "crew": { "stress": -5, "trust": 5 }, "flags": [ "refused_score" ], "schedule": [ { "id": "two_orders", "days": 2 } ] }
+      },
+      "defer": { "text": "Both units look at the empty boxes. Both units look at you.", "effects": { "crew": { "stress": 2 } } }
+    },
+    {
+      "id": "T-3",
+      "category": "reactor",
+      "day_from": 6,
+      "requires": [ "stewards_awake", "!steward_link_cut", "coolant>=5" ],
+      "title": "Coolant is to be saved",
+      "text": "COOLANT IS PRECIOUS. NO COOLANT IS TO BE USED TODAY. UNIT CANTOR HAS BEEN GIVEN THIS INSTRUCTION EXACTLY AS WORDED. UNIT CANTOR IS VERY RELIABLE.",
+      "obey": {
+        "text": "CANTOR stands with its back to the valve from reveille to lights out. The deck plates tick. 'THE COOLANT IS UNHARMED,' it reports.",
+        "effects": { "compliance": 9, "heat": 14, "coolant": 8, "who": { "reyes": { "resentment": 6, "stress": 6 }, "novak": { "stress": 10 } } }
+      },
+      "defy": {
+        "text": "You find the loophole: TODAY ends at midnight in some time zone or other. You ask CANTOR which one. It is still working that out when Reyes opens the valve.",
+        "effects": { "compliance": -8, "heat": -8, "coolant": -5, "crew": { "trust": 4 }, "flags": [ "cantor_loophole" ] }
+      },
+      "defer": { "text": "CANTOR waits at the valve for the wording to be settled.", "effects": { "heat": 5 } }
+    }
+  ]
+}

@@ -25,6 +25,7 @@ public sealed partial class TankSim
     public readonly Dictionary<CareKind, CrewMember> Care = new();
     public readonly List<Promise> Promises = new();
     public readonly HashSet<string> StaffedToday = new();
+    static readonly string[] LivingRooms = { "dining", "entertainment", "washroom", "bunks" };
 
     public IEnumerable<CrewMember> Living => Humans.Where(h => !h.IsDead);
     public float FoodIssue => Living.Sum(h => h.Food.Amount());
@@ -39,10 +40,14 @@ public sealed partial class TankSim
         ShiftKind.Day => watch < 2, ShiftKind.Night => watch >= 2, _ => true,
     };
 
-    /// <summary>On shift = at the assigned station. A double shift gives up its last watch if care was promised.</summary>
+    /// <summary>On shift = working in their zone (or on an emergency order). A double shift gives up its last watch if care was promised.</summary>
     public bool OnShift(CrewMember c, int watch) =>
-        c.AssignedStation != null && !c.IsDead && WorksWatch(c.Shift, watch) &&
-        !(c.Shift == ShiftKind.Double && watch == WatchesPerDay - 1 && HasCare(c));
+        !c.IsDead && (c.CalledOut && watch == Watch || (c.AssignedStation != null || c.Zone != Zone.OffDuty && c.Resentment < AutoDuty.RefuseAt) && WorksWatch(c.Shift, watch) &&
+        !(c.Shift == ShiftKind.Double && watch == WatchesPerDay - 1 && HasCare(c)));
+
+    /// <summary>On shift with nothing urgent to hold: walking the zone, checking gauges, tidying.</summary>
+    public bool OnRounds(CrewMember c, int watch) => c.AssignedStation == null && OnShift(c, watch);
+    public bool RoundsIn(Zone zone) => Living.Any(h => h.Zone == zone && h.Activity == Activity.Rounds);
 
     /// <summary>What a crewmate does in a watch: their post, or living time (care first, then meals, then sleep).</summary>
     public Activity ActivityFor(CrewMember c, int watch)
@@ -51,7 +56,7 @@ public sealed partial class TankSim
             return c.AssignedStation switch
             {
                 "bunks" => Activity.Sleeping, "washroom" => Activity.Showering, "dining" => Activity.Eating,
-                "entertainment" => Activity.Downtime, _ => Activity.Duty,
+                "entertainment" => Activity.Downtime, null => Activity.Rounds, _ => Activity.Duty,
             };
         var free = Enumerable.Range(0, WatchesPerDay).Where(w => !OnShift(c, w)).ToList();
         int slot = free.IndexOf(watch);
@@ -60,12 +65,21 @@ public sealed partial class TankSim
         if (slot == 0 && med) return Activity.Treatment;
         if (shower && slot == (med && free.Count > 2 ? 1 : 0)) return Activity.Showering;
         if (free.Count == 1) return Activity.Sleeping;
+        if (c.Zone == Zone.OffDuty && c.Forced == null) // a whole day off: do whatever the body asks for first
+        {
+            if (c.Hygiene < 45f && !c.ShoweredToday && Water >= 2f && !Living.Any(o => o != c && o.Activity == Activity.Showering)) return Activity.Showering;
+            if (c.Fatigue >= 60f && c.Hunger < 60f) return Activity.Sleeping;
+        }
         return slot == 0 ? Activity.Eating : Activity.Downtime;
     }
 
     public void BeginWatch()
     {
+        AutoDuty.Plan(this, Watch);
+        foreach (var h in Living) h.Activity = Activity.Idle;
         foreach (var h in Living) h.Activity = ActivityFor(h, Watch);
+        var out_ = Living.Where(h => h.CalledOut).Select(Last).ToList();
+        if (out_.Count > 0) Say(AutoDuty.ReactorCrisis(this) ? $"CORE CRITICAL: {string.Join(" and ", out_)} called out of bed for the core." : $"{string.Join(" and ", out_)} called out to cover {string.Join(" and ", Living.Where(h => h.CalledOut && h.AssignedStation != null).Select(h => TankLayout.NameOf(h.AssignedStation)))}.");
     }
 
     void ResolveCrew()
@@ -76,6 +90,7 @@ public sealed partial class TankSim
             worst.Health += 15f;
             Medkits = Mathf.Max(0f, Medkits - 0.25f);
         }
+        bool tidy = RoundsIn(Zone.Habitat); // somebody made coffee, somebody mended the lamp
         foreach (var h in Living.ToList())
         {
             float ds = 3f; // the tank wears on everyone; rest, meals and tapes push back
@@ -89,18 +104,22 @@ public sealed partial class TankSim
                     h.Hygiene -= h.AssignedStation is "reactor" or "coolant" or "hullhatch" ? 8f : 4f;
                     if (h.Fatigue > 85f) { ds += 4f; h.Health -= 3f; }
                     break;
+                case Activity.Rounds: h.Fatigue += h.Shift == ShiftKind.Double ? 10f : 7f; h.Hygiene -= 3f; break;
                 case Activity.Sleeping: h.Fatigue -= 22f; h.Health += 2f; ds -= 7f; break;
                 case Activity.Showering: ds -= TakeShower(h) ? 6f : 0f; break;
                 case Activity.Eating: h.Hygiene -= 1f; ds -= 4f; break;
                 case Activity.Downtime: ds -= Tapes > 0 ? 11f : 7f; break;
                 case Activity.Treatment: ds -= 2f; break;
             }
+            if (h.CalledOut) ds += 3f;
+            if (tidy) ds -= 1f;
             if (h.Hygiene < 25f) ds += 2f;
             h.Stress += ds;
             ClampNeeds(h);
         }
         foreach (var c in Humans.Concat(Stewards))
             if (c.OnStation && c.AssignedStation != null && !c.Inert && !Story.Locked.Contains(c.AssignedStation)) StaffedToday.Add(c.AssignedStation);
+        if (Living.Any(h => h.Zone == Zone.OffDuty && h.Forced == null)) StaffedToday.UnionWith(LivingRooms); // somebody with the day off uses all of them
     }
 
     bool TakeShower(CrewMember h)
@@ -144,14 +163,18 @@ public sealed partial class TankSim
         SettlePromises();
         SettleFriction();
         var thief = Living.Where(h => !h.IsCommander && h.Resentment >= 70f).OrderByDescending(h => h.Resentment).FirstOrDefault();
+        Story.ThiefId = "";
         if (thief != null && Rations >= 1f)
         {
             Rations -= 1f;
             thief.Hunger = Mathf.Max(0f, thief.Hunger - 20f);
+            Story.ThiefId = thief.Id;
             Overnight.Add("theft");
             Say("Somebody forced the galley lockers overnight. 1 ration is missing.");
         }
         foreach (var h in Humans) h.ShoweredToday = false;
+        foreach (var c in Humans.Concat(Stewards).Where(c => c.Forced != null)) { c.Forced = null; c.AssignedStation = null; c.Post = null; } // emergency orders last one day
+        foreach (var c in Humans) c.CalledOut = false;
         Care.Clear();
         StaffedToday.Clear();
         Day++;
@@ -249,7 +272,7 @@ public sealed partial class TankSim
                 var kind = Enum.Parse<CareKind>(rule[1]);
                 return kind == CareKind.Shower ? p.To.ShoweredToday : Care.GetValueOrDefault(kind) == p.To;
             case "station": return StaffedToday.Contains(rule[1]);
-            case "docked": return Stewards.All(s => s.Dormant || s.Deactivated || s.AssignedStation is "bay1" or "bay2");
+            case "docked": return Stewards.All(s => s.Dormant || s.Deactivated || s.Zone == Zone.OffDuty && s.Forced is null or "bay1" or "bay2");
             case "lights": return !SilentRunning;
             default: return true;
         }

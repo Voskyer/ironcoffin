@@ -118,7 +118,9 @@ public partial class OptionsPanel : PanelContainer
             "TANK (PHASE 2)\n" +
             "1 2 3 / UP DOWN deck select\n" +
             "TAB / SHIFT+TAB next / previous deck\n" +
-            "CLICK crew, then station\n" +
+            "CLICK + CLICK   person, then deck: post\n" +
+            "SHIFT+CLICK     station: emergency order\n" +
+            "Z               duty board (zones)\n" +
             "C               crew care sheet\n" +
             "T               radio console\n" +
             "V               periscope\n" +

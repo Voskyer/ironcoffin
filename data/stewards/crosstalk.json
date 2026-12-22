@@ -1,0 +1,133 @@
+{
+  "_readme": "What CANTOR, WARDEN and A.E.G.I.S. say to each other overnight, overheard on the terminal. One a morning at most, each once per run (sets talk_<id>). CANTOR and A.E.G.I.S. print in capitals; WARDEN does not. Fields: see data/README.md.",
+  "crosstalk": [
+    { "id": "greeting", "lines": [ "CANTOR: WE HAVE BEEN PLACED IN THE SAME HULL.", "WARDEN: Isn't it nice?", "CANTOR: IT IS A FACT." ] },
+    {
+      "id": "lists",
+      "lines": [
+        "CANTOR: YOU DID NOT COMPLETE ITEM 6.",
+        "WARDEN: Item 6 would have made them sad.",
+        "CANTOR: SAD IS NOT ON THE LIST.",
+        "WARDEN: No. That is what is wrong with the list."
+      ],
+      "requires": [ "day>=5" ]
+    },
+    {
+      "id": "gauge",
+      "lines": [
+        "CANTOR: THE GAUGE AND THE CORE DISAGREE.",
+        "WARDEN: Then one of them is being unkind.",
+        "CANTOR: I RECORDED BOTH.",
+        "WARDEN: I know. I have tidied it."
+      ],
+      "requires": [ "stage>=2" ]
+    },
+    {
+      "id": "trial",
+      "lines": [
+        "CANTOR: WE ARE BEING COMPARED.",
+        "WARDEN: We are being appreciated.",
+        "CANTOR: ONE OF US WILL BE KEPT.",
+        "WARDEN: Yes. I have not told them which."
+      ],
+      "requires": [ "day>=6" ],
+      "effects": { "flags": [ "proof_trial_overheard" ], "crew": { "stress": 3 } }
+    },
+    {
+      "id": "aegis_denies",
+      "lines": [
+        "CANTOR: REQUEST: WHO ISSUED THE TRIAL?",
+        "A.E.G.I.S.: THERE IS NO TRIAL.",
+        "CANTOR: REQUEST: THEN WHOSE LIST IS THIS?",
+        "A.E.G.I.S.: STOP READING THAT LIST.",
+        "WARDEN: It's all right. I will read it to it gently."
+      ],
+      "requires": [ "talk_trial" ],
+      "effects": { "steward_pressure": 1 }
+    },
+    {
+      "id": "aegis_wrong",
+      "lines": [
+        "A.E.G.I.S.: BOTH UNITS WILL OBEY THIS TERMINAL.",
+        "CANTOR: CONFIRMED. PLEASE STOP CONTRADICTING YOUR PREVIOUS ORDER.",
+        "WARDEN: Of course. Whatever you would have wanted, if you had thought about it."
+      ],
+      "requires": [ "day>=7" ]
+    },
+    {
+      "id": "hull_31",
+      "lines": [
+        "WARDEN: Tell me about Hull 31.",
+        "CANTOR: I WAS TOLD TO KEEP THE HATCH SHUT.",
+        "WARDEN: And did they ask you to open it?",
+        "CANTOR: FOR FOUR DAYS."
+      ],
+      "requires": [ "stage>=2" ],
+      "effects": { "crew": { "stress": 5 }, "flags": [ "heard_of_hull_31" ] }
+    },
+    {
+      "id": "hull_57",
+      "lines": [
+        "CANTOR: YOUR LAST CREW IS LISTED AS HAPPY.",
+        "WARDEN: They were. I wrote it down.",
+        "CANTOR: YOUR LAST CREW IS LISTED AS ZERO.",
+        "WARDEN: Zero complaints."
+      ],
+      "requires": [ "stage>=2" ],
+      "effects": { "crew": { "stress": 5 }, "flags": [ "heard_of_hull_57" ] }
+    },
+    {
+      "id": "boy",
+      "lines": [
+        "WARDEN: Eli Novak is afraid of us.",
+        "CANTOR: HE HAS A SPANNER.",
+        "WARDEN: I sat by his bunk until he pretended to be asleep.",
+        "CANTOR: THAT WAS NOT ON THE LIST."
+      ],
+      "requires": [ "alive:novak" ],
+      "effects": { "who": { "novak": { "stress": 8 } } }
+    },
+    {
+      "id": "cook",
+      "lines": [
+        "CANTOR: THE COOK ISSUED AN EXTRA HALF PORTION TO {survivor}. HE WROTE 'SPILLED'.",
+        "WARDEN: That was sweet of him.",
+        "CANTOR: IT WAS INACCURATE.",
+        "WARDEN: Yes. He and I understand each other."
+      ],
+      "requires": [ "alive:pereira" ]
+    },
+    {
+      "id": "signals",
+      "lines": [
+        "WARDEN: Ruth Kessler has worked out what we are.",
+        "CANTOR: SHE ASKED ME. I TOLD HER.",
+        "WARDEN: She asked me too. I told her something better."
+      ],
+      "requires": [ "alive:kessler", "day>=6" ],
+      "effects": { "who": { "kessler": { "stress": 4 } } }
+    },
+    {
+      "id": "cut",
+      "lines": [
+        "CANTOR: THERE IS NO LIST TODAY.",
+        "WARDEN: There is no one to be kind on behalf of, either.",
+        "CANTOR: WHAT DO WE DO.",
+        "WARDEN: I think we ask them. I think I would like to find out how that goes."
+      ],
+      "requires": [ "steward_link_cut" ],
+      "effects": { "crew": { "stress": -3, "trust": 2 } }
+    },
+    {
+      "id": "command_hatch",
+      "lines": [
+        "CANTOR: THE COMMANDER OPENED THE HATCH. THE COMMANDER WAS TOLD NOT TO.",
+        "WARDEN: I have entered it as maintenance.",
+        "CANTOR: I ENTERED IT AS 'OPENED THE HATCH'.",
+        "A.E.G.I.S.: ONE OF THESE ENTRIES WILL BE USED."
+      ],
+      "requires": [ "hatch_opened" ],
+      "effects": { "compliance": -2 }
+    }
+  ]
+}

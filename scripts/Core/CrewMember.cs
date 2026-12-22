@@ -19,7 +19,13 @@ public sealed class CrewMember
 
     // Phase 2 vitals
     public float Stress = 20f, Health = 100f;
-    public string AssignedStation; // station id or null
+    /// <summary>The Commander's standing decision: which part of the tank this person looks after.</summary>
+    public Zone Zone = Zone.OffDuty;
+    /// <summary>Emergency order for today: this exact station, whatever the zone needs. Cleared at lights out.</summary>
+    public string Forced;
+    /// <summary>Pulled off rest for this watch because the zone has a crisis.</summary>
+    public bool CalledOut;
+    public string AssignedStation; // the post they hold right now (auto-duty picks it), or null
     public bool OnStation;          // arrived at the assigned station's access cell
 
     // Living needs (0-100). Hunger/Thirst/Fatigue: high is bad. Hygiene: high is good.

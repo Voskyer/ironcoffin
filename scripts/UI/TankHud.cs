@@ -13,7 +13,7 @@ public partial class TankHud : CanvasLayer
     Label _vitals, _stores, _phase, _deckName, _hint, _log, _aegis, _progress, _issue;
     Button[] _tabs;
     PanelContainer _left, _right;
-    Button _silent, _endDay, _care, _radio, _scope;
+    Button _silent, _endDay, _care, _duty, _radio, _scope;
     CrewBar _bar;
     Control _silentStripe;
 
@@ -57,10 +57,13 @@ public partial class TankHud : CanvasLayer
         lv.AddChild(new HSeparator());
 
         _care = UiKit.Button("CREW CARE & RATIONS [C]", 13);
-        _care.Pressed += () => { if (Tank.Planning) { Tank.CareOpen = !Tank.CareOpen; Tank.RadioOpen = false; } };
+        _care.Pressed += () => { if (Tank.Planning) { Tank.CareOpen = !Tank.CareOpen; Tank.RadioOpen = Tank.DutyOpen = false; } };
         lv.AddChild(_care);
         _issue = UiKit.Label("", 11, UiKit.PhosphorDim);
         lv.AddChild(_issue);
+        _duty = UiKit.Button("DUTY BOARD [Z]", 13);
+        _duty.Pressed += () => Tank.ToggleDuty();
+        lv.AddChild(_duty);
         _radio = UiKit.Button("RADIO / COMMS [T]", 13);
         _radio.Pressed += () => Tank.ToggleRadio();
         lv.AddChild(_radio);
@@ -81,7 +84,7 @@ public partial class TankHud : CanvasLayer
         lv.AddChild(_endDay);
         _progress = UiKit.Label("", 12, UiKit.Amber);
         lv.AddChild(_progress);
-        lv.AddChild(UiKit.Label("Click crew or card, then a station.\nNobody selected: click things to use them.\nWASD pan  WHEEL zoom  RMB deselect\nESC pause / save / options", 11, UiKit.PhosphorDim));
+        lv.AddChild(UiKit.Label("Keys on a card post them to a zone.\nSHIFT+click a station: emergency order.\nNobody selected: click things to use them.\nWASD pan  WHEEL zoom  RMB deselect\nESC pause / save / options", 11, UiKit.PhosphorDim));
         root.AddChild(left);
         _left = left;
 
@@ -147,11 +150,11 @@ public partial class TankHud : CanvasLayer
             _ => "LOST",
         };
         _phase.Text = $"IRON COFFIN  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? "SILENT RUNNING" : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
-        _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.Heat:0}  STABILITY {s.ReactorStability:0}%   " +
+        _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.GaugeHeat:0}  STABILITY {s.ReactorStability:0}%   " +
                        $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
         _stores.Text = $"RATIONS {s.Rations:0.#}  WATER {s.Water:0.#}  PUCKS {s.Pucks:0}  COOLANT {s.Coolant:0}  SHELLS {s.Shells:0}  " +
                        $"MEDKITS {s.Medkits:0.#}  {(s.StewardsKnown ? "STEWARD BATT" : "S-CELLS")} {s.Batteries:0}  AMMO {s.Ammo:0}  RIFLES {s.Rifles:0}  TAPES {s.Tapes:0}  SPARES {s.SpareParts:0}";
-        _vitals.AddThemeColorOverride("font_color", s.Heat >= 85f || s.Hull < 30f ? UiKit.Alarm : UiKit.Phosphor);
+        _vitals.AddThemeColorOverride("font_color", s.GaugeHeat >= 85f || s.Hull < 30f ? UiKit.Alarm : UiKit.Phosphor);
 
         for (int i = 0; i < _tabs.Length; i++) UiKit.Lit(_tabs[i], i == Tank.CurrentDeck);
         _deckName.Text = "> " + TankLayout.DeckNames[Tank.CurrentDeck];
@@ -162,6 +165,8 @@ public partial class TankHud : CanvasLayer
         _issue.Text = $"Food {s.FoodIssue:0.#}/{s.Rations:0.#}   Water {s.WaterIssue:0.#}/{s.Water:0.#}" +
                       (s.QuotaDays > 0 ? $"\nA.E.G.I.S. quota {s.FoodQuota:0.##}{(s.OverQuota ? "  OVER" : "")}" : "");
         _issue.AddThemeColorOverride("font_color", s.OverQuota || s.FoodIssue > s.Rations || s.WaterIssue > s.Water ? UiKit.Alarm : UiKit.PhosphorDim);
+        _duty.Disabled = !plan;
+        UiKit.Lit(_duty, plan && Tank.DutyOpen);
         _radio.Disabled = !plan;
         UiKit.Lit(_radio, plan && Tank.RadioOpen);
         _scope.Disabled = !plan;

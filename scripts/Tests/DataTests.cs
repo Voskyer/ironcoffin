@@ -12,7 +12,7 @@ public static class DataTests
         var bad = DataCheck.Run();
         foreach (string b in bad.Take(40)) Godot.GD.Print("  data: " + b);
         Check("data: every file under res://data/ passes the validator", bad.Count == 0, $"{bad.Count} problems");
-        var loaders = StoryData.Errors.Concat(RadioData.Errors).Concat(CrewVoices.Errors).Concat(Periscope.Errors).Concat(HullHatch.Errors).ToList();
+        var loaders = StoryData.Errors.Concat(RadioData.Errors).Concat(CrewVoices.Errors).Concat(Periscope.Errors).Concat(HullHatch.Errors).Concat(StewardData.Errors).ToList();
         int orders = StoryData.Orders.Count, events = StoryData.Events.Count, acts = StoryData.StewardActs.Count, ends = StoryData.Endings.Count;
         int radio = RadioData.Written.Count, sights = Periscope.All.Count, opens = HullHatch.Openings.Count, sounds = HullHatch.Sounds.Count;
         int voices = CrewVoices.Voices.Count, topics = CrewVoices.Topics.Count;
@@ -22,7 +22,7 @@ public static class DataTests
             radio >= 35 && RadioData.All.All(x => x.Freq >= RadioSet.Min && x.Freq <= RadioSet.Max), $"{radio} written, {RadioData.All.Count} on the band");
         Check("data: events, Steward acts, end states, sightings and hatch openings are all present",
             events >= 60 && acts >= 9 && ends >= 6 && sights >= 20 && opens >= 8 && sounds >= 6, $"{events} events, {acts} acts, {ends} endings, {sights} sightings, {opens} openings");
-        Check("data: six voices and every breakfast topic", voices == 6 && Briefing.Raised.All(CrewVoices.Topics.ContainsKey), $"{voices} voices, {topics} topics");
+        Check("data: nine voices and every breakfast topic", voices == 9 && Briefing.Raised.All(CrewVoices.Topics.ContainsKey), $"{voices} voices, {topics} topics");
         Check("data: no M.O.T.H.E.R. anywhere in the writing", !Text().Contains("M.O.T.H.E.R"));
     }
 

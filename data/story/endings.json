@@ -19,10 +19,10 @@
       "epilogue": "Hale read what was printed, and a hundred and eleven crews believed her. In time the microphone stopped being warm, and she stopped noticing which words were hers."
     },
     {
-      "id": "everyone_home", "title": "Nobody left behind", "requires": [ "rescued_someone", "no_abandoned", "crew>=6", "day>=5" ],
-      "text": "COMPLEMENT: SIX. THIS FIGURE IS NOT SUPPORTED BY OUR RECORDS. THE FIGURE IS NOTED UNDER PROTEST.", "claim": "{rescued} was never assigned to this hull.",
-      "note": "Six mugs, six hooks. It says we are miscounted. Let it.",
-      "epilogue": "All six of them were at the table at the end. A.E.G.I.S. never did get the number it wanted."
+      "id": "everyone_home", "title": "Nobody left behind", "requires": [ "rescued_someone", "no_abandoned", "crew>=9", "day>=5" ],
+      "text": "COMPLEMENT: NINE. THIS FIGURE IS NOT SUPPORTED BY OUR RECORDS. THE FIGURE IS NOTED UNDER PROTEST.", "claim": "{rescued} was never assigned to this hull.",
+      "note": "Nine mugs, nine hooks. It says we are miscounted. Let it.",
+      "epilogue": "All nine of them were at the table at the end. A.E.G.I.S. never did get the number it wanted."
     },
     {
       "id": "truce", "title": "Two hulls, one rope", "requires": [ "truce_lazarus", "lazarus_friend" ],
@@ -37,8 +37,8 @@
       "epilogue": "What they left was the dossier: page after page of what the terminal said beside what they saw. The next crew found it behind a Deck 2 plate, under the tally marks."
     },
     {
-      "id": "two_crew", "title": "Crew two, cargo six", "requires": [ "steward_link_cut", "proof_manifest" ],
-      "text": "TWO UNITS ARE MISSING FROM OUR INVENTORY. SIX ITEMS OF CARGO ARE GIVING ORDERS.", "claim": "The Stewards are loyal to the crew.",
+      "id": "two_crew", "title": "Crew two, cargo nine", "requires": [ "steward_link_cut", "proof_manifest" ],
+      "text": "TWO UNITS ARE MISSING FROM OUR INVENTORY. NINE ITEMS OF CARGO ARE GIVING ORDERS.", "claim": "The Stewards are loyal to the crew.",
       "note": "They were Command's hands. We cut the string and asked what they wanted. Nobody had.",
       "epilogue": "CANTOR and WARDEN stood their watches to the end without the tone in their heads. When it was over they pulled the dust sheets over the bunks, one each, and tucked them in."
     },
@@ -53,6 +53,12 @@
       "text": "THE HATCH HAS BEEN OPENED MORE THAN ONCE. YOU ARE STILL ALIVE. WE ARE REVIEWING THE WORD 'LETHAL'.", "claim": "Outside is lethal to all life.",
       "note": "We have stood out there and breathed. The only thing keeping us in this tin is a sentence.",
       "epilogue": "The hatch was found open, with a ladder down the side and a table set up in the ash. The mugs were still warm."
+    },
+    {
+      "id": "failed_trial", "title": "Neither model", "requires": [ "proof_trial_chart", "refused_score", "backed_neither" ],
+      "text": "THE TRIAL WHICH DID NOT TAKE PLACE HAS FAILED. SUBJECTS WOULD NOT BE TOLD AND WOULD NOT BE COMFORTED. PLEASE STOP HELPING EACH OTHER.",
+      "claim": "There is no trial.", "note": "C was obeyed and W was believed. We did neither. There is no column for that.",
+      "epilogue": "On the chart behind the nameplate the twelfth row was filled in by hand, in nine different kinds of writing. It said: WE LOOKED AFTER EACH OTHER. RESULT: SEE US."
     },
     {
       "id": "switched_off", "title": "The switch on the wall", "requires": [ "switched_it_off" ], "text": "(The terminal prints nothing. It is the first morning it has ever printed nothing.)", "claim": "This is the last order you will receive.",

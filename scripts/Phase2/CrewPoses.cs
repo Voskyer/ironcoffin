@@ -16,16 +16,16 @@ public static class CrewPoses
     static readonly Vector2I ShowerDoor = new(3, 4);
     public static readonly Vector2I ShowerTray = new(2, 4);
 
-    /// <summary>The stool standing on each seat cell. The first six belong to someone; every one is different (no clone blocks).</summary>
+    /// <summary>The stool standing on each seat cell. Nine of the ten at the table belong to someone; every one is different (no clone blocks).</summary>
     public static readonly Dictionary<Vector2I, string> Seats = new()
     {
-        [new(8, 4)] = "seat_hale", [new(7, 4)] = "seat_okafor", [new(9, 4)] = "seat_brandt", [new(6, 5)] = "seat_reyes",
-        [new(10, 5)] = "seat_tanaka", [new(8, 7)] = "seat_volkova", [new(6, 6)] = "seat_spare_a", [new(10, 6)] = "seat_spare_b",
-        [new(12, 4)] = "seat_down_a", [new(12, 5)] = "seat_down_b", [new(12, 6)] = "seat_down_c",
+        [new(8, 4)] = "seat_okafor", [new(9, 4)] = "seat_hale", [new(10, 4)] = "seat_brandt", [new(11, 4)] = "seat_kessler", [new(7, 5)] = "seat_reyes",
+        [new(12, 5)] = "seat_tanaka", [new(7, 6)] = "seat_novak", [new(12, 6)] = "seat_pereira", [new(9, 7)] = "seat_volkova", [new(10, 7)] = "seat_spare_a",
+        [new(16, 4)] = "seat_down_a", [new(16, 5)] = "seat_down_b", [new(16, 6)] = "seat_down_c",
     };
 
     /// <summary>Access cells in the order the bunks are laid out in TankArt.</summary>
-    static readonly string[] BunkOrder = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova" };
+    static readonly string[] BunkOrder = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "pereira", "novak", "kessler" };
 
     /// <summary>The place at a station this person goes to first: their own bunk or stool; in the washroom the shower before the basin.</summary>
     public static Vector2I? OwnPlace(string id, Station s)

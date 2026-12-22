@@ -43,6 +43,9 @@ public static class SmokeTests
             CrewAnimTests.Pure();
             StewardAnimTests.Pure();
             StoryTests.Run();
+            DutyTests.Pure();
+            DutyTests.Week();
+            StewardMindTests.Run();
             InfraTests.Launch(main);
             CarryMath();
             Layouts();
@@ -139,6 +142,6 @@ public static class SmokeTests
         Check("phase 1: 60s timer expires and hatch seals", ship.Done && ship.TimeLeft <= 0f);
         Check("phase 1 -> phase 2 transition", st.Phase == GamePhase.Tank && main.Tank != null);
         var lost = st.Abandoned.Select(c => c.Id).OrderBy(x => x).ToArray();
-        Check("phase 1: sleepers flagged ABANDONED", lost.SequenceEqual(new[] { "brandt", "tanaka", "volkova" }), string.Join(",", lost));
+        Check("phase 1: sleepers flagged ABANDONED", lost.SequenceEqual(new[] { "brandt", "kessler", "novak", "pereira", "tanaka", "volkova" }), string.Join(",", lost));
     }
 }

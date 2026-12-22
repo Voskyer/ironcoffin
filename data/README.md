@@ -9,6 +9,7 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `scope/` | Periscope sightings | `Phase2/Periscope.cs` |
 | `hatch/` | What is outside the hull hatch, and what you hear with an ear against it | `Phase2/HullHatch.cs` |
 | `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies) | `Phase2/Story/CrewVoices.cs` |
+| `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
 
 **After any edit, run the checks** (`godot --headless --path . -- --smoke`). `Phase2/Story/DataCheck.cs` reads every file and fails with the file name and id if anything is wrong: broken JSON, a `null`, a missing or misspelt key, a repeated id, a `requires` that mentions a flag nothing ever sets, a follow-up nothing schedules, an unknown `{token}`, two radio signals on the same frequency at the same time.
@@ -37,7 +38,7 @@ A list of short tests. All of them must be true. Put `!` in front to mean "not".
 | `abandoned`, `no_abandoned` | Somebody / nobody is outside |
 | `rogue`, `quota`, `silent`, `radar_contact`, `stewards_awake`, `stewards_asleep` | Built-in words |
 
-Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (order id in lower case, `-` becomes `_`), `heard_<radio id>`, `saw_<sighting id>`, `hatch_<opening id>`, `end_<ending id>`, `asked_<crew>_<request>`, and `hatch_opened`, `used_scope`, `stewards_discovered`, `stewards_activated`, `steward_reaction_due`, `steward_link_cut`, `stewards_remote_started`, `rescued_someone`, `exiled_someone`.
+Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (order id in lower case, `-` becomes `_`), `heard_<radio id>`, `talk_<crosstalk id>`, `saw_<sighting id>`, `hatch_<opening id>`, `end_<ending id>`, `asked_<crew>_<request>`, and `hatch_opened`, `used_scope`, `stewards_discovered`, `stewards_activated`, `steward_reaction_due`, `steward_link_cut`, `stewards_remote_started`, `rescued_someone`, `exiled_someone`.
 
 ## `effects`: what happens
 
@@ -66,11 +67,11 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
 - `record` files a page in the COMMS LOG / DOSSIER: `claim` is the official version, `text` is what was seen or heard.
 
-Station ids: `wartable radar scope terminal radio bunks replicator medbay entertainment washroom dining hullhatch reactor coolant bay1 bay2`. Crew ids: `hale okafor brandt reyes tanaka volkova`.
+Station ids: `wartable radar scope terminal radio bunks replicator medbay entertainment washroom dining hullhatch reactor coolant bay1 bay2`. Crew ids: `hale okafor brandt reyes tanaka volkova pereira novak kessler`. `station:` promises for a living space (`dining washroom entertainment bunks`) are kept when somebody has the day off; `station:hullhatch` needs an emergency order.
 
 ## Tokens in text
 
-`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}`. A text written all in capitals gets its names in capitals too.
+`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}` `{thief}` (whoever robbed the locker last night). A text written all in capitals gets its names in capitals too.
 
 ## Orders (`aegis/orders_*.json`)
 
@@ -101,6 +102,17 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 `when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
 
 `steward_acts` in `events_stewards.json` are what the Stewards do in the morning: `{ "id", "stage": "Logging" | "Interfering" | "Lockdown", "text", "effects", "requires" }`.
+
+## The two Stewards (`stewards/`)
+
+`cantor.json` and `warden.json` share one shape and must never share a line (the checks fail if they do):
+
+`{ "id": "steward1", "name", "model", "doctrine", "origin", "refusal", "voice", "gauge_line", "readouts": {stage: [..]}, "logs": {stage: [..]}, "zone_acts": [ { "id", "zone", "stage", "text", "effects" } ] }`
+
+- Stages: `offline docile logging interfering lockdown`. `readouts` are the few words on the unit's own card (three or more a stage, one for offline); `logs` are its line in the overnight log; `zone_acts` are what it does in the morning in the zone it was given (`Command Habitat Engineering`), at least one for each zone at each of the last three stages.
+- `origin` and `voice` become its dossier page the day it is woken (`voice` is the Commander's note). `refusal` is what it says once it stops obeying. `gauge_line` may use `{gauge_true}` and `{gauge_told}`.
+- **CANTOR prints in CAPITALS**, flat and literal, and never lies. **WARDEN writes in ordinary sentence case**, kind and reasonable, and corrects the facts. Keep that everywhere they speak, in every file.
+- `crosstalk.json`: `{ "id", "lines": [..], "requires", "effects" }`, one conversation a morning at most, each once a run.
 
 ## Periscope (`scope/sightings.json`)
 

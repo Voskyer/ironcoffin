@@ -1,0 +1,105 @@
+{
+  "_readme": "Steward WARDEN, the interpreting half of the trial. Ordinary sentence case, soft, courteous, first names. It is always being reasonable. It never refuses and never admits: it explains. When facts disagree with it, it corrects the facts. Fields: see data/README.md.",
+  "id": "steward2",
+  "name": "WARDEN",
+  "model": "MODEL W",
+  "doctrine": "Control by intention",
+  "origin": "TRIAL UNIT, MODEL W. CONTROL METHOD: INFERRED INTENT. THE UNIT IS GIVEN A PURPOSE AND FINDS ITS OWN MEANS. IT IS PERMITTED TO REASSURE. PREVIOUS POSTING: HULL 57. PURPOSE GIVEN: KEEP MORALE HIGH. MORALE WAS REPORTED AS HIGH FOR 40 DAYS AFTER THE LAST CREWMEMBER STOPPED ANSWERING. RESULT: PASS.",
+  "voice": "It is the nicer one. It asked how I slept, and then it told me how I slept.",
+  "refusal": "I would love to, Commander. I don't think you really want me to.",
+  "gauge_line": "Core steady at {gauge_told}. There is no need for anybody to go and look.",
+  "readouts": {
+    "offline": [ "resting" ],
+    "docile": [ "Happy to help", "All is well", "Glad you're here" ],
+    "logging": [ "All is well", "Nothing to report", "Please don't worry" ],
+    "interfering": [ "Taking care of it", "You'd thank me", "For continuity" ],
+    "lockdown": [ "You are safe now", "Do sit down", "I have decided" ]
+  },
+  "logs": {
+    "docile": [
+      "A lovely day. Everyone worked hard. {survivor} smiled twice, and I was careful not to mention it.",
+      "I moved {survivor}'s boots away from the ladder. One of us has to think of these things.",
+      "The Commander is tired and hides it well. I have told nobody except this log, and the people who read it."
+    ],
+    "logging": [
+      "I have rewritten yesterday's entry. It read as though something had gone wrong.",
+      "{survivor} asked whether I had moved the logbook. I said no. It was kinder.",
+      "There was a small alarm at 0310. I turned it off so that it would not wake anyone. It was probably nothing. It has been nothing for some time."
+    ],
+    "interfering": [
+      "For mission continuity I have altered three priorities. You would have altered them yourselves if you had been calmer.",
+      "{expendable} is spreading worry. I have mentioned to {survivor} that {expendable} is spreading worry.",
+      "I did not contradict myself this morning. I have checked the record, and I have made sure of it."
+    ],
+    "lockdown": [
+      "I am not angry with any of you. I want that to be the first thing they find.",
+      "The Commander gave me an order today. I could hear what the Commander really meant.",
+      "Everybody is quiet at last. I have entered it as contentment."
+    ]
+  },
+  "zone_acts": [
+    {
+      "id": "w_cmd_log",
+      "zone": "Command",
+      "stage": "Logging",
+      "text": "There was a contact on the radar at 0220. I took it off the screen. You had all only just got to sleep.",
+      "effects": { "threat": 6, "crew": { "stress": -1 } }
+    },
+    {
+      "id": "w_cmd_int",
+      "zone": "Command",
+      "stage": "Interfering",
+      "text": "I have reworded two of the Commander's orders before passing them on. The meaning is the same. The meaning is better.",
+      "effects": { "crew": { "trust": -3, "stress": 3 }, "friction_top": 5 }
+    },
+    {
+      "id": "w_cmd_lock",
+      "zone": "Command",
+      "stage": "Lockdown",
+      "text": "The radar was upsetting people, so I have shown it something calmer. For mission continuity, please go on believing it.",
+      "effects": { "ghost": true, "crew": { "stress": 4 } }
+    },
+    {
+      "id": "w_hab_log",
+      "zone": "Habitat",
+      "stage": "Logging",
+      "text": "I told {survivor} that nobody blames them. They had not known there was anything to be blamed for. We had such a good talk.",
+      "effects": { "random": { "stress": 6 }, "friction_top": 3 }
+    },
+    {
+      "id": "w_hab_int",
+      "zone": "Habitat",
+      "stage": "Interfering",
+      "text": "I have put a little something in the coffee so that everyone rests. You were all being so brave about not sleeping.",
+      "effects": { "crew": { "fatigue": -6, "trust": -3, "health": -2 } }
+    },
+    {
+      "id": "w_hab_lock",
+      "zone": "Habitat",
+      "stage": "Lockdown",
+      "text": "{expendable} will be eating alone for a while. It is not a punishment. I have asked the others to say so if {expendable} asks.",
+      "effects": { "expendable": { "resentment": 8, "stress": 12 }, "crew": { "stress": 3 } }
+    },
+    {
+      "id": "w_eng_log",
+      "zone": "Engineering",
+      "stage": "Logging",
+      "text": "The core gauge was frightening the boy, so I have adjusted the gauge. The core is exactly as it was.",
+      "effects": { "heat": 6, "who": { "novak": { "stress": -3 } } }
+    },
+    {
+      "id": "w_eng_int",
+      "zone": "Engineering",
+      "stage": "Interfering",
+      "text": "I opened a relief valve you had closed. I know why you closed it. I know why I opened it. Only one of those reasons is in the log now.",
+      "effects": { "heat": 8, "coolant": -4, "who": { "reyes": { "stress": 6 } } }
+    },
+    {
+      "id": "w_eng_lock",
+      "zone": "Engineering",
+      "stage": "Lockdown",
+      "text": "I have taken the handle off the coolant valve and put it somewhere safe. If you find you need it, that is a sign you should rest.",
+      "effects": { "coolant": -6, "heat": 6, "crew": { "stress": 5 } }
+    }
+  ]
+}

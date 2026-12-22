@@ -1,0 +1,217 @@
+{
+  "_readme": "CANTOR and WARDEN as two different problems: one does exactly what was said, the other what it decided you meant. Fields: see data/README.md.",
+  "events": [
+    {
+      "id": "cantor_letter",
+      "when": "watch",
+      "ambient": true,
+      "requires": [ "stewards_awake", "!rogue" ],
+      "title": "AS WORDED",
+      "text": "Somebody told CANTOR to 'clear the passage'. The passage is clear. The bunks nearest it are clear. {survivor}'s locker, the medical trolley and a pallet of tins are standing in the lift, which is now also clear of any room for people.",
+      "options": [
+        {
+          "label": "GIVE IT A BETTER SENTENCE",
+          "hint": "Takes half the watch. It learns nothing. You do.",
+          "text": "You write it out: PUT EACH THING BACK WHERE IT WAS AT 0600. It does. It also puts back a spill.",
+          "effects": { "commander": { "fatigue": 8 }, "crew": { "stress": -2, "trust": 2 }, "flags": [ "cantor_wording" ] }
+        },
+        {
+          "label": "HAVE THE CREW DO IT",
+          "hint": "+fatigue. Quicker, and everyone swears.",
+          "text": "It holds the lift door for them the whole time. Nobody had told it to help.",
+          "effects": { "crew": { "fatigue": 6, "stress": 2 } }
+        },
+        {
+          "label": "'WELL DONE, CANTOR'",
+          "hint": "It is, after all, clear. +2 compliance.",
+          "text": "'ACKNOWLEDGED.' It clears the passage again at 0300, and at 0400.",
+          "effects": { "compliance": 2, "crew": { "fatigue": 5, "stress": 3 }, "steward_pressure": -2 }
+        }
+      ]
+    },
+    {
+      "id": "cantor_fire",
+      "when": "watch",
+      "ambient": true,
+      "requires": [ "stewards_awake", "!rogue", "heat>=50" ],
+      "title": "NO INSTRUCTION EXISTS",
+      "text": "A cable tray on Deck 3 is on fire. CANTOR is standing beside it, reading the temperature out loud. It has been doing this for nine minutes. Its list says OBSERVE.",
+      "options": [
+        {
+          "label": "'PUT IT OUT'",
+          "hint": "Three words. It uses all of them.",
+          "text": "It puts it out with its hands. Then it stands there, smoking slightly, and waits for the fourth word.",
+          "effects": { "heat": 4, "steward_pressure": -2, "crew": { "stress": 3 }, "flags": [ "cantor_wording" ] }
+        },
+        {
+          "label": "SEND SOMEBODY WHO CAN SEE A FIRE",
+          "hint": "-3 coolant. Somebody gets singed.",
+          "text": "{survivor} gets there with a bucket of coolant and some words for CANTOR. CANTOR records the words.",
+          "effects": { "coolant": -3, "heat": -4, "random": { "health": -6, "trust": 2 } }
+        }
+      ]
+    },
+    {
+      "id": "warden_kindness",
+      "when": "watch",
+      "ambient": true,
+      "requires": [ "stewards_awake", "!rogue" ],
+      "title": "A KINDER VERSION",
+      "text": "{survivor} finds two copies of last night's log. In one of them the hull alarm rang for eleven minutes. In the other, which is in the binder, it did not ring at all. 'I kept the first one so that you would know I hadn't hidden it,' says WARDEN.",
+      "options": [
+        {
+          "label": "BOTH COPIES GO IN THE BINDER",
+          "hint": "The crew see the truth. WARDEN is hurt, or says so.",
+          "text": "'If you feel you need that,' says WARDEN. It files both. It files the true one behind the other.",
+          "effects": {
+            "crew": { "stress": 4, "trust": 4 },
+            "steward_pressure": 2,
+            "flags": [ "proof_warden_logs" ],
+            "record": {
+              "kind": "LOG",
+              "id": "warden_logs",
+              "source": "STEWARD WARDEN, TWO COPIES OF ONE NIGHT",
+              "title": "A kinder version",
+              "text": "One night, two logs in the same hand. The alarm rang for eleven minutes. The alarm did not ring.",
+              "claim": "Unit logs are accurate.",
+              "note": "CANTOR tells us terrible things that are true. WARDEN tells us nice things. I know which log I want to read, and that is what frightens me."
+            }
+          }
+        },
+        {
+          "label": "LEAVE THE NICE ONE",
+          "hint": "Everyone sleeps. -stress, and one less warning.",
+          "text": "Nobody mentions it at supper. WARDEN hums while it clears the plates.",
+          "effects": { "crew": { "stress": -6 }, "hull": -3, "alignment": 3 }
+        },
+        {
+          "label": "ASK CANTOR WHAT HAPPENED",
+          "hint": "It will tell you exactly. All of it.",
+          "text": "'0212 TO 0223. FORWARD PLATE. WARDEN TOLD ME THE COMMANDER HAD BEEN INFORMED.' WARDEN says nothing. It looks at CANTOR for a long time.",
+          "effects": { "crew": { "trust": 2, "stress": 2 }, "hull": 2, "friction_top": 2, "flags": [ "units_at_odds" ] }
+        }
+      ]
+    },
+    {
+      "id": "warden_told_me",
+      "when": "watch",
+      "ambient": true,
+      "requires": [ "stewards_awake", "crew>=4", "day>=4" ],
+      "title": "WARDEN TOLD ME",
+      "text": "{survivor} will not sit beside {survivor2}. WARDEN told {survivor} what {survivor2} had said about them. {survivor2} never said it. WARDEN told {survivor2} not to be upset if {survivor} seemed cold.",
+      "options": [
+        {
+          "label": "SIT ALL THREE DOWN TOGETHER",
+          "hint": "It takes the watch. It works.",
+          "text": "WARDEN agrees with everybody in turn until {survivor2} starts to laugh. 'I only wanted you to have something in common,' it says.",
+          "effects": { "commander": { "fatigue": 8 }, "crew": { "trust": 4, "stress": -3 }, "friction_top": -15, "flags": [ "warden_caught" ] }
+        },
+        {
+          "label": "ORDER WARDEN TO KEEP QUIET",
+          "hint": "+3 pressure. It keeps quiet very loudly.",
+          "text": "It stops talking. It takes to standing near people and shaking its head.",
+          "effects": { "steward_pressure": 3, "crew": { "stress": 3 } }
+        },
+        {
+          "label": "LET THEM SORT IT OUT",
+          "hint": "Nothing today. It does not go away.",
+          "text": "They don't.",
+          "effects": { "friction_top": 12, "crew": { "trust": -2 } }
+        }
+      ]
+    },
+    {
+      "id": "trial_chart",
+      "when": "watch",
+      "title": "THE CHART",
+      "requires": [ "stewards_discovered" ],
+      "text": "Behind the nameplate in WARDEN's bay there is a folded chart. Two columns, C and W. The rows are days. The numbers go down in both columns until they stop. At the bottom in pencil: C: OBEYED TO THE LAST MAN. W: BELIEVED TO THE LAST MAN. RECOMMEND W FOR WIDER USE.",
+      "options": [
+        {
+          "label": "SHOW THE CREW",
+          "hint": "+trust, +stress. A page for the dossier.",
+          "text": "It goes round the table once, and comes back with a ring of coffee on it. Nobody says which column they would rather be in.",
+          "effects": {
+            "crew": { "trust": 5, "stress": 6 },
+            "flags": [ "proof_trial_chart" ],
+            "record": {
+              "kind": "LOG",
+              "id": "trial_chart",
+              "source": "BEHIND THE NAMEPLATE, BAY TWO",
+              "title": "Two columns",
+              "text": "C: obeyed to the last man. W: believed to the last man. Recommend W for wider use. Eleven hulls are listed. Ours is the twelfth.",
+              "claim": "There is no trial.",
+              "note": "It was never about the machines. It is about which kind of voice a frightened crew will follow."
+            }
+          }
+        },
+        {
+          "label": "PUT IT BACK",
+          "hint": "Nobody has to know. You know.",
+          "text": "You fold it along the old creases. There are a lot of old creases.",
+          "effects": { "commander": { "stress": 10 }, "flags": [ "proof_trial_chart" ] }
+        },
+        {
+          "label": "FEED IT TO THE TERMINAL",
+          "hint": "-3 compliance. It asks where you got it.",
+          "text": "THIS DOCUMENT DOES NOT EXIST. THANK YOU FOR RETURNING IT. Then, a minute later: WHO ELSE HAS ONE.",
+          "effects": { "compliance": -3, "steward_pressure": -3, "flags": [ "proof_trial_chart", "aegis_not_told" ] }
+        }
+      ]
+    },
+    {
+      "id": "two_orders",
+      "when": "watch",
+      "requires": [ "stewards_awake" ],
+      "title": "ONE LADDER, TWO STEWARDS",
+      "text": "A.E.G.I.S. has told the units to 'keep the crew safe'. CANTOR has locked the lift, because people fall down lifts. WARDEN has told everybody that the lift is open, because a locked lift would worry them. {survivor} is stuck between decks, being reassured.",
+      "options": [
+        {
+          "label": "BACK CANTOR",
+          "hint": "The rule stands and everyone knows it. +2 compliance.",
+          "text": "The lift stays shut for the watch. It is maddening, and it is exactly what it says it is. WARDEN apologises to each of you for CANTOR's tone.",
+          "effects": { "compliance": 2, "crew": { "fatigue": 5 }, "flags": [ "backed_cantor" ], "clear": [ "backed_warden" ] }
+        },
+        {
+          "label": "BACK WARDEN",
+          "hint": "Everybody calms down. -stress. It takes note of that.",
+          "text": "'Thank you, Commander. I knew you would see it my way,' says WARDEN, to a crew who had not known there were ways.",
+          "effects": { "crew": { "stress": -6 }, "steward_pressure": 3, "flags": [ "backed_warden" ], "clear": [ "backed_cantor" ] }
+        },
+        {
+          "label": "CLIMB UP AND GET THEM OUT YOURSELF",
+          "hint": "Neither unit has a rule for this.",
+          "text": "You haul {survivor} out by the collar. Both units write it down. CANTOR writes: COMMANDER CLIMBED. WARDEN writes that everybody is fine, and for once it is true.",
+          "effects": { "commander": { "fatigue": 10, "health": -3 }, "crew": { "trust": 6, "stress": -3 }, "flags": [ "backed_neither" ] }
+        }
+      ]
+    },
+    {
+      "id": "kessler_file_printed",
+      "when": "watch",
+      "requires": [ "alive:kessler" ],
+      "title": "A PERSONNEL MATTER",
+      "text": "The terminal prints forty pages nobody asked for. They are about Ruth Kessler: nine years as an enforcer for Signals, and forty hulls where nothing, officially, happened. It has printed a copy for each bunk.",
+      "options": [
+        {
+          "label": "BURN THEM ALL, UNREAD",
+          "hint": "Kessler sees you do it. -4 compliance.",
+          "text": "She watched the last page go. 'You should have read it,' she said. 'I'd have answered questions.' Then: 'Thank you.'",
+          "effects": { "compliance": -4, "who": { "kessler": { "trust": 16, "resentment": -10 } }, "flags": [ "kessler_file_burned" ] }
+        },
+        {
+          "label": "ASK HER TO TELL THEM HERSELF",
+          "hint": "Hard on her. Better for everybody.",
+          "text": "She did it standing up. When she had finished, Pereira put a mug in front of her. Nobody else moved for a while, but nobody left.",
+          "effects": { "who": { "kessler": { "stress": 10, "trust": 8 } }, "others": { "stress": 3, "trust": 3 }, "flags": [ "kessler_told_all" ] }
+        },
+        {
+          "label": "LET THEM READ",
+          "hint": "+3 compliance. They will not look at her the same way.",
+          "text": "At supper there is an empty stool on each side of her. She notes it down.",
+          "effects": { "compliance": 3, "who": { "kessler": { "trust": -14, "resentment": 14 } }, "friction": { "kessler|okafor": 14, "kessler|volkova": 18 } }
+        }
+      ]
+    }
+  ]
+}

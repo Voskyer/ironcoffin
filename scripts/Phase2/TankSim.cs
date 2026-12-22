@@ -16,7 +16,7 @@ public sealed partial class TankSim
     // Vital stats (0-100)
     public float Power = 100f, Noise = 25f, Heat = 35f, Hull = 100f, Compliance = 60f, Cold;
     // Stores
-    public float Rations = 6, Water = 6, Pucks = 4, Coolant = 30, Shells = 2, Medkits = 1, Batteries, Tapes, Ammo, Rifles, SpareParts;
+    public float Rations = 9, Water = 9, Pucks = 4, Coolant = 30, Shells = 2, Medkits = 1, Batteries, Tapes, Ammo, Rifles, SpareParts;
     public bool SilentRunning { get; private set; }
     public int Day = 1, Watch;
     public float NoiseSpike;
@@ -59,8 +59,10 @@ public sealed partial class TankSim
         var s = new TankSim(FixedSeed ?? (int)(GD.Randi() & 0x7fffffff)) { Run = st };
         s.Story.AddFriction("okafor", "volkova", 25f);
         s.Story.AddFriction("brandt", "tanaka", 20f);
-        s.Rations += st.BankedCount("ration") * 4;
-        s.Water += st.BankedCount("water") * 4;
+        s.Story.AddFriction("pereira", "volkova", 20f);
+        s.Story.AddFriction("kessler", "okafor", 22f);
+        s.Rations += st.BankedCount("ration") * 6;
+        s.Water += st.BankedCount("water") * 6;
         s.Medkits += st.BankedCount("medstrip") + st.BankedCount("traumakit") * 3;
         s.Ammo += st.BankedCount("ammo") * 2;
         s.Tapes += st.BankedCount("tape");
@@ -102,14 +104,16 @@ public sealed partial class TankSim
         ResolveStations();
         ResolveCrew();
         ResolveStewards();
+        ResolveMinds();
         ResolveThreat();
+        if (Watch == WatchesPerDay - 1) MindsLog();
         if (heatBefore < 85f && Heat >= 85f) { Events.Enqueue(ReactorSpikeEvent()); Overnight.Add("spike"); }
         Watch++;
     }
 
     void ResolveReactor()
     {
-        float d = Staffed("reactor") ? -12f : SilentRunning ? 5f : 12f;
+        float d = Staffed("reactor") ? -12f : (SilentRunning ? 5f : 12f) * (RoundsIn(Zone.Engineering) ? 0.5f : 1f); // rounds halve the drift
         if (Staffed("coolant") && Coolant > 0f) { d -= 12f; Coolant = Mathf.Max(0f, Coolant - 5f); }
         Heat = Mathf.Clamp(Heat + d, 20f, 120f);
         if (Heat >= 100f)
@@ -135,6 +139,7 @@ public sealed partial class TankSim
         {
             Pucks -= 1f;
             Rations += 2f;
+            Water += 1f; // the condenser runs off the same heat
         }
         if (Staffed("hullhatch") && Hull < 100f) Hull = Mathf.Min(100f, Hull + 5f);
     }

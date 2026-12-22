@@ -3,7 +3,7 @@
   "manner": "The Commander. These lines are never spoken: they are what she thinks while the others talk. Dry, decisive, and carrying the hatch.",
   "lines": {
     "quiet": [
-      "Six plates. I count them every morning before I count anything else.",
+      "Nine places. I count them every morning before I count anything else.",
       "They look to me. They'd do it if I were made of cardboard. Some mornings I think that's what they're looking at.",
       "Coffee's foul. Somebody made it properly anyway, with the good mug put out for me. I don't know who. I should know who."
     ],
@@ -24,6 +24,9 @@
     "scope": [ "'{last_scope}'. I saw it. I'm going to go on having seen it, whatever gets printed tomorrow." ],
     "radio": [ "'{last_radio}'. Somebody else out there, counting plates." ], "steward": [ "They watch me the way I watch the crew. Looking for the one who'll break." ],
     "golems": [ "CANTOR calls me Commander. So does everyone. It's the only one who sounds as if it's checking." ],
+    "cantor": [ "CANTOR does what I say. Exactly what I say. I've never had to listen to myself this carefully." ],
+    "warden": [ "WARDEN told me I'm doing well. I'd waited ten years for somebody to say it. I wish it had been a person." ],
+    "theft": [ "Somebody at this table is hungry enough to steal from the others. I set the plates. So I know whose fault that is." ],
     "golems_asleep": [ "Two of them standing in the dark under our feet. I left people outside and kept those. I haven't decided what that makes me." ],
     "golems_found": [ "Ten years in command of that ship and I never opened those bays. It never occurred to me. I wonder what else it never occurred to me to open." ],
     "reactor": [ "The deck's warm through my boots. Reyes hasn't joked about it this morning. That's the gauge I watch." ],

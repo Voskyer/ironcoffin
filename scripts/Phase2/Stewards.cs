@@ -51,13 +51,14 @@ public sealed partial class TankSim
         if (Story.Stage != StewardStage.Offline) return;
         foreach (var s in Stewards) { s.Deactivated = false; s.Dormant = false; s.Battery = Mathf.Max(s.Battery, 70f); }
         Story.Stage = StewardStage.Docile;
-        Say("CANTOR and WARDEN are awake. One green eye each. They ask for a station.");
+        Say("CANTOR and WARDEN are awake. CANTOR asks for an order. WARDEN asks how everyone slept.");
+        foreach (var p in StewardData.All) FileRecord("LOG", "unit_" + p.Id, "BAY NAMEPLATE", $"{p.Name}: {p.Doctrine}", p.Origin, p.Voice);
     }
 
     public void SleepStewards()
     {
         DiscoverStewards();
-        foreach (var s in Stewards) { s.Deactivated = true; s.Stop(); }
+        foreach (var s in Stewards) { s.Deactivated = true; s.Zone = Zone.OffDuty; s.Forced = null; s.Stop(); }
         Story.Stage = StewardStage.Offline;
     }
 
@@ -93,6 +94,7 @@ public sealed partial class TankSim
         }
         if (target > Story.Stage) Story.Stage++;
         else if (target < Story.Stage) Story.Stage--;
+        said.AddRange(MindsMorning());
         if (StewardLinkCut || Story.Stage < StewardStage.Logging || Stewards.All(s => s.Dormant)) return said;
 
         var act = StoryData.StewardAct(this, Story.Stage);
@@ -113,6 +115,11 @@ public sealed partial class TankSim
         foreach (var s in Stewards.Where(s => !s.Deactivated))
         {
             bool docked = s.OnStation && s.AssignedStation is "bay1" or "bay2";
+            if (s.Battery < 25f && s.Zone != Zone.OffDuty && s.Forced == null && ObeysCommander(s))
+            {
+                s.Zone = Zone.OffDuty;
+                Say($"{s.Name}: battery {s.Battery:0}%. It has gone back to its bay to charge.");
+            }
             if (docked && !SilentRunning) { s.Battery += 35f; s.Oil += 10f; }
             else { s.Battery -= s.OnStation ? 6f : 3f; s.Oil -= 2f; }
             s.Battery = Mathf.Clamp(s.Battery, 0f, 100f);

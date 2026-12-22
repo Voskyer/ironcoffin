@@ -51,7 +51,7 @@ public sealed partial class TankSim
             : $"{s.Name} is stuttering. Battery {s.Battery:0}%, oil {s.Oil:0}%.\nIt keeps repeating: 'A.E.G.I.S. IS LAW. A.E.G.I.S. IS LAW.'",
     }
     .Add("SWAP BATTERY", () => SwapStewardBattery(s) ? $"{s.Name} restored." : "No battery.", $"Spare batteries: {Batteries:0}", Batteries >= 1f)
-    .Add("SEND IT TO DOCK", () => { s.AssignedStation = null; return $"{s.Name} flagged for its bay at next planning."; }, "Re-assign it tomorrow.")
+    .Add("SEND IT TO DOCK", () => { s.AssignedStation = s.Forced = null; s.Zone = Zone.OffDuty; return $"{s.Name} flagged for its bay."; }, "Post it to a zone again once it has charged.")
     .Add("IGNORE", () => "Nobody wants to touch it anyway.", "");
 
     GameEvent SabotageEvent(CrewMember s) => new GameEvent

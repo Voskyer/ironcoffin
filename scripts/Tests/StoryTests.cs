@@ -34,7 +34,7 @@ public static class StoryTests
         Check("data language: number, flag, track and crew tests", Conditions.Met("compliance>=50", s) && !Conditions.Met("compliance<50", s) && Conditions.Met("!nope", s)
             && Conditions.Met("track:undecided", s) && Conditions.Met("alive:okafor", s) && Conditions.Met("lost:volkova", s) && Conditions.Met("abandoned", s)
             && Conditions.Met("stewards_asleep", s) && Conditions.Met("belief:Shoot first", s, r.Who("brandt")) && !Conditions.Met("belief:Shoot first", s, r.Who("reyes")));
-        Check("data language: names and numbers are filled into text", s.Fill("{long_day} {abandoned_last} {crew}") == "3,662 Volkova 5" && !s.Fill("{survivor}{expendable}{rival_a}").Contains('{'));
+        Check("data language: names and numbers are filled into text", s.Fill("{long_day} {abandoned_last} {crew}") == "3,662 Volkova 8" && !s.Fill("{survivor}{expendable}{rival_a}").Contains('{'));
         var e = (Godot.Collections.Dictionary)Json.ParseString(
             "{\"compliance\":-5,\"alignment\":-30,\"rations\":2,\"flags\":[\"proof_x\"],\"schedule\":[{\"id\":\"supply_drop_small\",\"days\":2}],\"friction\":{\"okafor|reyes\":30}," +
             "\"who\":{\"tanaka\":{\"trust\":10}},\"crew\":{\"stress\":5},\"record\":{\"kind\":\"LOG\",\"id\":\"x\",\"source\":\"s\",\"title\":\"t\",\"text\":\"day {day}\",\"claim\":\"c\",\"note\":\"n\"}}");
@@ -65,7 +65,7 @@ public static class StoryTests
         r.Morning(Obey);
         var today = r.Said.Where(l => l.day == s.Day).ToList();
         Check("discovery: next morning every surviving crewmate reacts, each in their own words",
-            today.Count == 5 && today.All(l => l.topic == "golems_found" && l.text.Length > 20) && today.Select(l => l.text).Distinct().Count() == 5
+            today.Count == 8 && today.All(l => l.topic == "golems_found" && l.text.Length > 20) && today.Select(l => l.text).Distinct().Count() == 8
             && r.Cycle.Briefing.Thought.Length > 20, string.Join(" | ", today.Select(l => l.who + ":" + l.topic)));
         Check("discovery: A.E.G.I.S. replies to the confrontation with a follow-up order", r.Orders.Last() == "S-3" && s.Story.Has("proof_manifest"));
         r.Play(StoryData.Card(s, StoryData.Event("bay_inspect")), 0);
@@ -77,7 +77,7 @@ public static class StoryTests
         Check("discovery: an early A.E.G.I.S. order discloses them instead", o.Aegis.Pending?.Id == "S-0");
         o.Morning(Obey);
         Check("discovery: obeying it wakes them, and breakfast is the reaction", o.Sim.Story.Stage == StewardStage.Docile && o.Sim.Story.Has("stewards_by_order")
-            && o.Said.Count == 5 && o.Said.All(l => l.topic == "golems_found"));
+            && o.Said.Count == 8 && o.Said.All(l => l.topic == "golems_found"));
     }
 
     // ---------- Steward escalation ----------
@@ -108,7 +108,7 @@ public static class StoryTests
         s.Story.Stage = StewardStage.Logging;
         var said = new List<string>();
         for (int i = 0; i < 6; i++) { s.Compliance = 25f; s.Story.Pressure = 0f; said.AddRange(s.StewardMorning()); }
-        Check("escalation: interfering Stewards meddle with rations, water, coolant or the core", s.Story.Stage == StewardStage.Interfering && said.Count == 6 && s.Rations + s.Water + s.Coolant - s.Heat < before);
+        Check("escalation: interfering Stewards meddle with rations, water, coolant or the core", s.Story.Stage == StewardStage.Interfering && said.Count >= 6 && s.Rations + s.Water + s.Coolant - s.Heat < before);
         s.Compliance = 70f; s.Story.Stage = StewardStage.Docile; s.Story.Pressure = 35f;
         s.StewardMorning();
         Check("escalation: pressure from defiant acts counts against Compliance", s.Story.Stage == StewardStage.Logging && s.Story.Pressure == 33f);

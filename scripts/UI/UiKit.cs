@@ -76,13 +76,32 @@ public static class UiKit
         if (!on)
         {
             foreach (var s in new[] { "normal", "hover" }) b.RemoveThemeStyleboxOverride(s);
+            if (b.HasMeta("tight")) Tight(b);
             b.RemoveThemeColorOverride("font_color");
             return;
         }
         var face = c.Darkened(0.74f);
-        b.AddThemeStyleboxOverride("normal", CrtSkin.Key(face, c, down: true));
-        b.AddThemeStyleboxOverride("hover", CrtSkin.Key(face.Lightened(0.08f), c, down: true));
+        int pad = b.HasMeta("tight") ? 0 : 6;
+        b.AddThemeStyleboxOverride("normal", CrtSkin.Key(face, c, down: true, pad: pad));
+        b.AddThemeStyleboxOverride("hover", CrtSkin.Key(face.Lightened(0.08f), c, down: true, pad: pad));
         b.AddThemeColorOverride("font_color", c);
+    }
+
+    /// <summary>A small key for narrow cards: the same cap with almost no margin round the letters.</summary>
+    public static Button SmallKey(string text, int size = 10)
+    {
+        var b = Button(text, size);
+        b.SetMeta("tight", true);
+        b.CustomMinimumSize = new Vector2(0, 26);
+        Tight(b);
+        return b;
+    }
+
+    static void Tight(Button b)
+    {
+        b.AddThemeStyleboxOverride("normal", CrtSkin.Key(CrtSkin.Steel0, CrtSkin.Crt1, pad: 0));
+        b.AddThemeStyleboxOverride("hover", CrtSkin.Key(CrtSkin.Steel1, CrtSkin.Amber2, pad: 0));
+        b.AddThemeStyleboxOverride("pressed", CrtSkin.Key(CrtSkin.Crt1, CrtSkin.Crt3, down: true, pad: 0));
     }
 
     /// <summary>Permanently tinted key (OBEY green, DEFY red, DEFER amber).</summary>

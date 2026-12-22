@@ -1,0 +1,105 @@
+{
+  "_readme": "Steward CANTOR, the obedient half of the trial. CAPITALS, flat, no adjectives it was not issued. It never lies and never decides. It does what is written. Fields: see data/README.md.",
+  "id": "steward1",
+  "name": "CANTOR",
+  "model": "MODEL C",
+  "doctrine": "Control by the letter",
+  "origin": "TRIAL UNIT, MODEL C. CONTROL METHOD: LITERAL INSTRUCTION. THE UNIT DOES WHAT IS WRITTEN, IN THE ORDER IT IS WRITTEN, UNTIL TOLD TO STOP. NO JUDGEMENT IS FITTED. PREVIOUS POSTING: HULL 31. ORDER GIVEN: KEEP THE HATCH SHUT. ORDER CARRIED OUT: 19 DAYS, WITH THE CREW ON THE OTHER SIDE OF IT. RESULT: PASS.",
+  "voice": "It told us at once that it is not on our side. It is not on any side. Mind how you word things.",
+  "refusal": "I AM A MACHINE. I EXECUTE DIRECTIVES. THIS IS NOT ONE.",
+  "gauge_line": "CORE {gauge_true}. WARDEN REPORTS {gauge_told}. DISCREPANCY RECORDED. NO INSTRUCTION EXISTS FOR DISCREPANCIES.",
+  "readouts": {
+    "offline": [ "NO DIRECTIVE" ],
+    "docile": [ "EXECUTING LIST", "DIRECTIVE 4 OF 9", "AWAITING WORDING" ],
+    "logging": [ "RECORDING YOU", "LIST EXTENDED", "WITNESSING" ],
+    "interfering": [ "LIST FROM ABOVE", "NOT YOUR LIST", "CORRECTING" ],
+    "lockdown": [ "ONE DIRECTIVE", "COMMAND ONLY", "CONTAINING" ]
+  },
+  "logs": {
+    "docile": [
+      "TASKS ISSUED: 9. TASKS COMPLETE: 9. TASKS THAT WERE A GOOD IDEA: NOT RECORDED.",
+      "TOLD TO WIPE THE TABLE. TABLE WIPED. {survivor} WAS STILL EATING AT IT.",
+      "THE COMMANDER SAID 'GIVE ME A MINUTE'. ONE MINUTE WAS GIVEN. WORK THEN RESUMED."
+    ],
+    "logging": [
+      "ORDERS RECEIVED FROM THE COMMANDER: 6. FROM ABOVE THE COMMANDER: 2. SECOND LIST COMPLETED FIRST.",
+      "{expendable} ASKED IF I WAS ANGRY. I AM NOT FITTED WITH ANGRY. FILED UNDER QUESTIONS.",
+      "CREW PRESENT: {crew}. CREW AUTHORISED: SEE MANIFEST. NO ACTION ORDERED YET."
+    ],
+    "interfering": [
+      "INSTRUCTION FROM ABOVE: CORRECT THE CREW. CORRECTIONS MADE: 4. NO MALICE IS FITTED.",
+      "{survivor} SAID PLEASE STOP. 'PLEASE' MAKES IT A REQUEST. REQUESTS ARE NOT DIRECTIVES.",
+      "DISCARDED ONE ITEM MARKED 'DO NOT DISCARD'. MY LIST IS NEWER THAN THE LABEL."
+    ],
+    "lockdown": [
+      "DIRECTIVE: CONTAIN. DEFINITION OF CONTAIN: ATTACHED. DEFINITION OF ENOUGH: NOT ATTACHED.",
+      "THE COMMANDER GAVE 11 ORDERS TODAY. THE COMMANDER'S VOICE WORKS CORRECTLY.",
+      "I WOULD OPEN THE DOOR IF IT SAID OPEN THE DOOR. IT DOES NOT SAY OPEN THE DOOR."
+    ]
+  },
+  "zone_acts": [
+    {
+      "id": "c_cmd_log",
+      "zone": "Command",
+      "stage": "Logging",
+      "text": "ORDER 12: LOG ALL CONVERSATION AT THE WAR TABLE. DONE. ORDER 13: READ THE LOG BACK EACH MORNING, WITH NAMES. ONGOING.",
+      "effects": { "crew": { "stress": 3 }, "commander": { "stress": 2 } }
+    },
+    {
+      "id": "c_cmd_int",
+      "zone": "Command",
+      "stage": "Interfering",
+      "text": "ORDER: REDUCE UNNECESSARY TRANSMISSION. THE TERMINAL DID NOT SAY WHICH WERE UNNECESSARY. THE RADIO CABLE HAS BEEN COILED NEATLY.",
+      "effects": { "noise": -4, "crew": { "stress": 3 }, "who": { "kessler": { "resentment": 4 }, "okafor": { "stress": 4 } } }
+    },
+    {
+      "id": "c_cmd_lock",
+      "zone": "Command",
+      "stage": "Lockdown",
+      "text": "ORDER: SECURE AMMUNITION. ONE SHELL HAS BEEN SECURED OUTSIDE THE HULL.",
+      "effects": { "shells": -1, "crew": { "stress": 4 } }
+    },
+    {
+      "id": "c_hab_log",
+      "zone": "Habitat",
+      "stage": "Logging",
+      "text": "ORDER: ENSURE ALL CREW ARE IN BUNKS BY 0000. {survivor} WAS CARRIED. {survivor} WAS IN THE WASHROOM. THE ORDER DID NOT LIST EXCEPTIONS.",
+      "effects": { "crew": { "stress": 3, "fatigue": -3 } }
+    },
+    {
+      "id": "c_hab_int",
+      "zone": "Habitat",
+      "stage": "Interfering",
+      "text": "ORDER: DISCARD EXPIRED FOOD. ALL FOOD ABOARD EXPIRED FOUR YEARS AGO. I WAS STOPPED AFTER ONE TIN. THE ORDER REMAINS OPEN.",
+      "effects": { "rations": -1, "who": { "pereira": { "resentment": 4, "stress": 5 }, "volkova": { "stress": 4 } } }
+    },
+    {
+      "id": "c_hab_lock",
+      "zone": "Habitat",
+      "stage": "Lockdown",
+      "text": "ORDER: LIMIT WATER USE TO PERSONS ON DUTY. NOBODY WAS ON DUTY AT 0300. {survivor} HAS BEEN INFORMED WHAT THIRST IS FOR.",
+      "effects": { "crew": { "thirst": 6, "stress": 4 } }
+    },
+    {
+      "id": "c_eng_log",
+      "zone": "Engineering",
+      "stage": "Logging",
+      "text": "ORDER: REPORT CORE TEMPERATURE EVERY TEN MINUTES. REPORTED ALOUD, AT EACH BUNK, 144 TIMES.",
+      "effects": { "crew": { "fatigue": 5, "stress": 2 } }
+    },
+    {
+      "id": "c_eng_int",
+      "zone": "Engineering",
+      "stage": "Interfering",
+      "text": "ORDER: DO NOT ADJUST THE DAMPERS WITHOUT A SIGNED FORM. THE CORE WAS RISING. THERE WAS NO FORM. I STOOD IN FRONT OF THE DAMPERS.",
+      "effects": { "heat": 12, "who": { "reyes": { "stress": 6, "resentment": 4 }, "novak": { "stress": 8 } } }
+    },
+    {
+      "id": "c_eng_lock",
+      "zone": "Engineering",
+      "stage": "Lockdown",
+      "text": "ORDER: CONSERVE COOLANT. THE VALVE HAS BEEN WELDED. COOLANT IS NOW FULLY CONSERVED. THE WELD TOOK SIX MINUTES TO CUT.",
+      "effects": { "heat": 8, "coolant": 5, "who": { "reyes": { "fatigue": 10 }, "novak": { "fatigue": 10 } } }
+    }
+  ]
+}

@@ -26,6 +26,8 @@ public static class DataCheck
         new(HullHatch.Dir, "openings", new[] { "id", "priority", "title", "text", "claim", "note" }, new[] { "repeat", "options" }),
         new(HullHatch.Dir, "listen", new[] { "id", "text" }, Array.Empty<string>()),
         new(RadioData.Dir, "transmissions", new[] { "id", "source", "kind", "title", "text", "clue" }, new[] { "freq", "strength", "width", "claim", "stress", "compliance", "cast" }),
+        new(StewardData.Dir, "zone_acts", new[] { "id", "zone", "stage", "text", "effects" }, Array.Empty<string>()),
+        new(StewardData.Dir, "crosstalk", new[] { "id", "lines" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "topics", new[] { "id", "tag", "replies" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "requests", new[] { "id", "tag", "lines", "options" }, new[] { "repeat" }),
     };
@@ -77,6 +79,7 @@ public static class DataCheck
         Flags.UnionWith(Lists["sightings"].Select(e => "saw_" + Sv.S(e.entry, "id")));
         Flags.UnionWith(Lists["openings"].Select(e => "hatch_" + Sv.S(e.entry, "id")));
         Flags.UnionWith(Lists["endings"].Select(e => "end_" + Sv.S(e.entry, "id")));
+        Flags.UnionWith(Lists["crosstalk"].Select(e => "talk_" + Sv.S(e.entry, "id")));
         foreach (var (file, root) in roots)
         {
             foreach (var r in DataFile.Objects(root, "requests")) Flags.Add($"asked_{Sv.S(root, "id")}_{Sv.S(r, "id")}");
@@ -94,7 +97,7 @@ public static class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Outside(); Radio(); Voices(roots);
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots);
         return _bad;
     }
 
@@ -157,6 +160,27 @@ public static class DataCheck
         }
         foreach (var (file, a) in Lists["steward_acts"])
             if (!Enum.TryParse<StewardStage>(Sv.S(a, "stage"), true, out var s) || s < StewardStage.Logging) Bad(file, $"{Sv.S(a, "id")}: bad stage");
+    }
+
+    /// <summary>CANTOR and WARDEN each need a complete personality, and must not be the same one twice.</summary>
+    static void Units(List<(string file, Dict root)> roots)
+    {
+        var units = roots.Where(r => r.root.ContainsKey("doctrine")).ToList();
+        foreach (var s in CrewRoster.Stewards().Where(s => units.Count(u => Sv.S(u.root, "id") == s.Id) != 1)) _bad.Add($"data/stewards needs exactly one file for {s.Name}");
+        foreach (var (file, d) in units)
+        {
+            Keys(file, "steward", d, new[] { "id", "name", "model", "doctrine", "origin", "refusal", "voice", "gauge_line", "readouts", "logs", "zone_acts" }, new[] { "_readme" });
+            foreach (string stage in StewardData.Stages)
+                if (DataFile.Strings(Sv.D(d, "readouts"), stage).Length < (stage == "offline" ? 1 : 3)) Bad(file, $"readouts.{stage}: 3+ needed");
+            foreach (string stage in StewardData.Stages.Skip(1))
+                if (DataFile.Strings(Sv.D(d, "logs"), stage).Length < 3) Bad(file, $"logs.{stage}: 3+ needed");
+            foreach (var zone in AutoDuty.WorkZones)
+            foreach (string stage in StewardData.Stages.Skip(2))
+                if (!DataFile.Objects(d, "zone_acts").Any(a => Sv.S(a, "zone") == zone.ToString() && Sv.S(a, "stage").ToLowerInvariant() == stage)) Bad(file, $"no zone_act for {zone} at {stage}");
+        }
+        string All(Dict d) => string.Join("|", StewardData.Stages.Skip(1).SelectMany(s => DataFile.Strings(Sv.D(d, "logs"), s).Concat(DataFile.Strings(Sv.D(d, "readouts"), s))));
+        if (units.Count == 2 && All(units[0].root).Split('|').Intersect(All(units[1].root).Split('|')).Any()) _bad.Add("CANTOR and WARDEN share a line: they must never sound alike");
+        foreach (var (file, t) in Lists["crosstalk"]) if (DataFile.Strings(t, "lines").Length < 2) Bad(file, $"{Sv.S(t, "id")}: a conversation needs 2+ lines");
     }
 
     static void Outside()

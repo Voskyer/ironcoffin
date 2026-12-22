@@ -53,7 +53,7 @@
       "id": "steward_tone", "freq": 112.4, "source": "UNKNOWN CARRIER", "kind": "tone", "strength": 0.62, "width": 0.4, "day_from": 2, "title": "Control tone",
       "text": "(A flat data tone.) CANTOR. WARDEN. STAND BY. STAND BY. STAND BY. (Down on Deck 3, behind two sealed doors, something heavy shifts its weight.)",
       "clue": "112.4 carries a control tone that names two units, CANTOR and WARDEN, on Deck 3. It does not come from inside the tank. Too weak to hold without an operator on the set.",
-      "claim": "Your complement is six."
+      "claim": "Your complement is nine."
     },
     {
       "id": "steward_report", "freq": 113.8, "source": "STEWARD SERVICE CHANNEL", "kind": "command", "strength": 0.75, "width": 0.5, "day_from": 4,

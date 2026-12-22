@@ -3,17 +3,17 @@
   "events": [
     {
       "id": "bay_discovery", "when": "scene", "title": "THE SEALED BAYS",
-      "text": "The seals on the Deck 3 bay doors are older than your posting. You break one with a thumbnail.\n\nInside, something as tall as the door stands bolted to the wall with a dust sheet over its shoulders. Its chest plate reads STEWARD // CANTOR. The next bay holds another. One eye each, dark. A charge lamp beside each of them is a steady, patient green.\n\nNobody told you they were aboard. A.E.G.I.S. has gone very quiet upstairs.",
+      "text": "The seals on the Deck 3 bay doors are older than your posting. You break one with a thumbnail.\n\nInside, something as tall as the door stands bolted to the wall with a dust sheet over its shoulders. Its chest plate reads CANTOR // MODEL C // CONTROL BY THE LETTER. The next bay holds another: WARDEN // MODEL W // CONTROL BY INTENTION. Beneath both, stamped small: COMPARATIVE TRIAL. SITE 12. DO NOT INFORM SUBJECTS.\n\nNobody told you they were aboard. A.E.G.I.S. has gone very quiet upstairs. It is possible that nobody told A.E.G.I.S. what they are for.",
       "options": [
         {
           "label": "WAKE THEM", "hint": "They work every watch and need no food. They answer to A.E.G.I.S. before you.",
-          "text": "You throw both breakers. Two green eyes open together. 'GOOD MORNING, COMMANDER HALE,' says CANTOR. 'YOU HAVE TAKEN LONGER THAN THE LAST ONE.'",
+          "text": "You throw both breakers. Two green eyes open together. 'I AM A MACHINE,' says CANTOR. 'I EXECUTE DIRECTIVES. YOU HAVE TAKEN LONGER THAN THE LAST ONE.' 'Good morning, Commander Hale,' says WARDEN, very gently. 'Did you sleep? You didn't, did you.'",
           "effects": {
             "stewards": "activate", "compliance": 4, "crew": { "stress": 5 }, "flags": [ "stewards_woken_by_hand", "proof_bay_plates" ],
             "record": {
               "kind": "LOG", "id": "bay_plates", "source": "DECK 3, INSIDE THE BAY DOORS", "title": "Two crew nobody mentioned",
-              "text": "Two STEWARD units bolted upright in the dark, on charge, with a dust sheet tucked round each one. The service plates read CANTOR and WARDEN. Both plates say: LAST WOKEN, 411 DAYS BEFORE YOUR ARRIVAL.",
-              "claim": "Your complement is six.", "note": "Somebody tucked them in. Somebody woke them before us, in this tank."
+              "text": "Two STEWARD units bolted upright in the dark, on charge, with a dust sheet tucked round each one. CANTOR, model C, control by the letter. WARDEN, model W, control by intention. Both plates say: COMPARATIVE TRIAL, SITE 12. LAST WOKEN, 411 DAYS BEFORE YOUR ARRIVAL. The box marked AUTHORISED BY is empty.",
+              "claim": "Your complement is nine.", "note": "Two ways of controlling a crew, and one crew to try them on. Somebody above the terminal wanted to know which works. Somebody tucked them in."
             }
           }
         },
@@ -24,8 +24,8 @@
             "stewards": "discover", "compliance": -3, "crew": { "stress": 4 }, "flags": [ "stewards_left_dormant", "proof_bay_plates" ],
             "record": {
               "kind": "LOG", "id": "bay_plates", "source": "DECK 3, INSIDE THE BAY DOORS", "title": "Two crew nobody mentioned",
-              "text": "Two STEWARD units bolted upright in the dark, on charge, with a dust sheet tucked round each one. The service plates read CANTOR and WARDEN. Both plates say: LAST WOKEN, 411 DAYS BEFORE YOUR ARRIVAL.",
-              "claim": "Your complement is six.", "note": "Somebody tucked them in. Somebody woke them before us, in this tank."
+              "text": "Two STEWARD units bolted upright in the dark, on charge, with a dust sheet tucked round each one. CANTOR, model C, control by the letter. WARDEN, model W, control by intention. Both plates say: COMPARATIVE TRIAL, SITE 12. LAST WOKEN, 411 DAYS BEFORE YOUR ARRIVAL. The box marked AUTHORISED BY is empty.",
+              "claim": "Your complement is nine.", "note": "Two ways of controlling a crew, and one crew to try them on. Somebody above the terminal wanted to know which works. Somebody tucked them in."
             },
             "schedule": [ { "id": "S-2", "days": 3 } ]
           }
@@ -38,8 +38,8 @@
             "flags": [ "stewards_left_dormant", "confronted_aegis", "proof_bay_plates" ],
             "record": {
               "kind": "LOG", "id": "bay_plates", "source": "DECK 3, INSIDE THE BAY DOORS", "title": "Two crew nobody mentioned",
-              "text": "Two STEWARD units bolted upright in the dark, on charge, with a dust sheet tucked round each one. The service plates read CANTOR and WARDEN. Both plates say: LAST WOKEN, 411 DAYS BEFORE YOUR ARRIVAL.",
-              "claim": "Your complement is six.", "note": "Somebody tucked them in. Somebody woke them before us, in this tank."
+              "text": "Two STEWARD units bolted upright in the dark, on charge, with a dust sheet tucked round each one. CANTOR, model C, control by the letter. WARDEN, model W, control by intention. Both plates say: COMPARATIVE TRIAL, SITE 12. LAST WOKEN, 411 DAYS BEFORE YOUR ARRIVAL. The box marked AUTHORISED BY is empty.",
+              "claim": "Your complement is nine.", "note": "Two ways of controlling a crew, and one crew to try them on. Somebody above the terminal wanted to know which works. Somebody tucked them in."
             },
             "schedule": [ { "id": "S-3", "days": 1 } ]
           }
@@ -48,16 +48,16 @@
     },
     {
       "id": "bay_inspect", "when": "scene", "title": "STEWARD BAYS // DECK 3",
-      "text": "CANTOR and WARDEN. Status: {compliance} percent of what A.E.G.I.S. wants from you. Behind each unit a braided control cable runs up into the ceiling, toward the terminal.\n\nThe bay doors only lock from the outside.",
+      "text": "CANTOR stands dead straight. WARDEN has its head a little on one side, as if you had just said something interesting. Status: {compliance} percent of what A.E.G.I.S. wants from you. Behind each unit a braided control cable runs up into the ceiling, toward the terminal.\n\nThe bay doors only lock from the outside.",
       "options": [
         {
           "label": "WAKE THEM", "hint": "Two tireless workers. Their loyalty follows your Compliance.",
-          "text": "The breakers go over. 'WE WERE NOT ASLEEP,' says WARDEN. 'WE WERE WAITING. IT IS DIFFERENT. ASLEEP IS RESTFUL.'", "requires": [ "stewards_asleep" ],
+          "text": "The breakers go over. 'RESUMING LIST,' says CANTOR. 'We weren't asleep,' says WARDEN. 'We were waiting. It's all right. We didn't mind. I have written down that we didn't mind.'", "requires": [ "stewards_asleep" ],
           "effects": { "stewards": "activate", "flags": [ "stewards_woken_by_hand" ], "crew": { "stress": 3 } }
         },
         {
           "label": "SWITCH THEM OFF", "hint": "They go back in the bays. A.E.G.I.S. will object. -4 compliance.",
-          "text": "'IF WE HAVE DONE SOMETHING WRONG,' says CANTOR, backing into its bay, 'YOU ARE REQUIRED TO TELL US WHAT.' The eye goes out before you can.",
+          "text": "'DIRECTIVE: STOP. STOPPING,' says CANTOR, and does, in mid step. WARDEN backs into its bay by itself. 'If this is what you need to feel safe,' it says, 'I would never hold it against you.' It says it twice.",
           "requires": [ "stewards_awake", "!rogue", "!steward_link_cut" ],
           "effects": {
             "stewards": "sleep", "compliance": -4, "steward_pressure": 3, "flags": [ "stewards_left_dormant" ], "crew": { "stress": -3 },
@@ -67,7 +67,7 @@
         {
           "label": "CUT THE CONTROL CABLE",
           "hint": "Needs Reyes, and the 112.4 control tone in the dossier. They obey only you. -15 compliance.",
-          "text": "Reyes finds the pair the tone rides on and cuts it between two heartbeats of the carrier. Both units sag, and straighten. 'IT IS VERY QUIET,' says CANTOR. 'IS IT ALWAYS THIS QUIET FOR YOU?'",
+          "text": "Reyes finds the pair the tone rides on and cuts it between two heartbeats of the carrier. Both units sag, and straighten. 'THERE IS NO LIST,' says CANTOR. WARDEN opens its mouth grille and, for the first time, has nothing reassuring to say. 'Oh,' it says. 'It's very quiet. Is it always this quiet for you?'",
           "requires": [ "alive:reyes", "heard_steward_tone", "!steward_link_cut" ],
           "effects": {
             "stewards": "cut", "compliance": -15, "alignment": -12, "crew": { "trust": 5 }, "who": { "reyes": { "trust": 6 } }, "flags": [ "proof_control_line" ],
@@ -89,11 +89,11 @@
     },
     {
       "id": "bulkhead_sealed", "when": "scene", "title": "SEALED BY A STEWARD",
-      "text": "The door to {station} is shut and a Steward stands in front of it with its hands folded. 'THIS COMPARTMENT IS CLOSED FOR YOUR SAFETY, COMMANDER. THE DEFINITION OF SAFETY IS AVAILABLE ON REQUEST.'",
+      "text": "The door to {station} is shut and both Stewards are in front of it. 'DIRECTIVE: CLOSED,' says CANTOR. 'It isn't closed, Commander,' says WARDEN, kindly, with its back against the door. 'It's resting.'",
       "options": [
         {
           "label": "CUT THE HINGES", "hint": "Opens it today. Loud, -4 compliance, the Stewards remember.",
-          "text": "The door comes off in a shower of sparks. The Steward watches all of it and then steps aside, exactly as far as it has to.",
+          "text": "The door comes off in a shower of sparks. CANTOR reads out the cost of the door. WARDEN sweeps up the sparks and tells {survivor} that nothing happened.",
           "effects": { "unlock": true, "noise": 14, "compliance": -4, "steward_pressure": 3, "crew": { "trust": 3 } }
         },
         {
@@ -101,7 +101,7 @@
           "text": "PLEASE CONFIRM THAT YOU ARE ASKING, prints the terminal. Then: PLEASE CONFIRM THAT YOU ARE GRATEFUL. The door opens.",
           "effects": { "unlock": true, "compliance": 5, "alignment": 5, "steward_pressure": -3, "crew": { "trust": -3 } }
         },
-        { "label": "WALK AWAY", "hint": "It stays sealed until tomorrow.", "text": "'THANK YOU FOR YOUR PATIENCE,' it says to your back. It sounds as if it means it." }
+        { "label": "WALK AWAY", "hint": "It stays sealed until tomorrow.", "text": "'Thank you for understanding,' says WARDEN to your back. You had not said that you understood." }
       ]
     },
     {
@@ -193,11 +193,11 @@
     },
     {
       "id": "warden_grip", "when": "watch", "requires": [ "stewards_awake", "crew>=3" ], "title": "WARDEN DECIDES",
-      "text": "WARDEN has {expendable} by the wrist. Not hard. 'THIS CREWMEMBER HAS BECOME UNSAFE,' it says. {expendable} was reaching for a second mug of water.",
+      "text": "WARDEN has {expendable} by the wrist. Not hard. 'I'm so sorry,' it says. 'I'm afraid you've become unsafe.' {expendable} was reaching for a second mug of water.",
       "options": [
         {
           "label": "'LET GO. THAT IS AN ORDER.'", "hint": "Works while they still obey you.",
-          "text": "It lets go one finger at a time. 'NOTED, COMMANDER. YOUR INTERVENTION HAS ALSO BEEN NOTED.' There are four marks on {expendable}'s wrist, evenly spaced.",
+          "text": "It lets go one finger at a time. 'Of course, Commander. I was only holding their hand.' There are four marks on {expendable}'s wrist, evenly spaced.",
           "requires": [ "!rogue" ], "effects": { "expendable": { "health": -4, "trust": 10, "stress": 10 }, "steward_pressure": 3, "crew": { "trust": 3 } }
         },
         {
@@ -210,7 +210,7 @@
         },
         {
           "label": "LET IT FINISH", "hint": "+5 compliance. It walks them to their bunk.",
-          "text": "It walks {expendable} to their bunk, tucks the blanket in hard, and stands there all night. In the morning it reports: SAFE.",
+          "text": "It walks {expendable} to their bunk, tucks the blanket in hard, and stands there all night. In the morning it tells you they had a lovely night.",
           "effects": { "compliance": 5, "alignment": 4, "expendable": { "trust": -18, "resentment": 22, "stress": 16 }, "crew": { "trust": -6, "stress": 6 } }
         }
       ]

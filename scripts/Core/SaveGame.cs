@@ -10,7 +10,7 @@ namespace IronCoffin.Core;
 /// The file is plain JSON built from Godot dictionaries: no reflection, so it survives an exported build.</summary>
 public static class SaveGame
 {
-    public const int Version = 2;
+    public const int Version = 3;
     public static string Path = "user://savegame.json";
     public static string LastError = "";
 
@@ -63,7 +63,7 @@ public static class SaveGame
         var d = new Dictionary
         {
             ["id"] = c.Id, ["status"] = (int)c.Status, ["stress"] = c.Stress, ["health"] = c.Health,
-            ["station"] = c.AssignedStation ?? "", ["on_station"] = c.OnStation,
+            ["zone"] = (int)c.Zone, ["forced"] = c.Forced ?? "", ["station"] = c.AssignedStation ?? "", ["on_station"] = c.OnStation,
             ["hunger"] = c.Hunger, ["thirst"] = c.Thirst, ["fatigue"] = c.Fatigue, ["hygiene"] = c.Hygiene,
             ["trust"] = c.Trust, ["resentment"] = c.Resentment, ["food"] = (int)c.Food, ["water"] = (int)c.Water,
             ["shift"] = (int)c.Shift, ["activity"] = (int)c.Activity, ["showered"] = c.ShoweredToday,
@@ -80,6 +80,8 @@ public static class SaveGame
         c.Status = (CrewStatus)Sv.I(d, "status");
         c.Stress = Sv.F(d, "stress"); c.Health = Sv.F(d, "health");
         c.AssignedStation = Sv.S(d, "station") is { Length: > 0 } s ? s : null;
+        c.Zone = (Zone)Mathf.Clamp(Sv.I(d, "zone", (int)c.Zone), 0, 3);
+        c.Forced = Sv.S(d, "forced") is { Length: > 0 } f ? f : null;
         c.OnStation = Sv.B(d, "on_station");
         c.Hunger = Sv.F(d, "hunger"); c.Thirst = Sv.F(d, "thirst"); c.Fatigue = Sv.F(d, "fatigue"); c.Hygiene = Sv.F(d, "hygiene");
         c.Trust = Sv.F(d, "trust"); c.Resentment = Sv.F(d, "resentment");

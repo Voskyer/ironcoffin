@@ -43,5 +43,13 @@ public static class StewardShots
         t.Sim.Story.Stage = StewardStage.Interfering;
         Pass(1.5f);
         await shot("steward_8_hostile");
+        // both on the same deck, each with its own panel text, and the board that posts them
+        t.SetZone(two[0], Zone.Engineering);
+        t.SetZone(two[1], Zone.Engineering);
+        t.Select(two[1]);
+        t.ToggleDuty();
+        await shot("steward_9_duty_board");
+        t.ToggleDuty();
+        t.Select(null);
     }
 }

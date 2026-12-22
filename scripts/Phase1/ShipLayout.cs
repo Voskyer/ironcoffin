@@ -31,7 +31,7 @@ public static class ShipLayout
 
     public static readonly Vector2I CommanderSpawn = new(13, 14);
 
-    public static readonly Vector2I[] HatchSlots = { new(27, 7), new(28, 7), new(27, 9), new(28, 9), new(28, 8), new(27, 8) };
+    public static readonly Vector2I[] HatchSlots = { new(27, 7), new(28, 7), new(27, 9), new(28, 9), new(28, 8), new(27, 8), new(26, 7), new(26, 9), new(26, 8) };
 
     public static readonly (string label, Vector2 at)[] Rooms =
     {
@@ -55,11 +55,11 @@ public static class ShipLayout
         // briefing
         ("ammo", new(12, 15)), ("tape", new(17, 15)), ("medstrip", new(13, 11)),
         // cargo alcove A
-        ("puckcrate", new(28, 1)), ("coolant", new(19, 3)), ("battery", new(25, 5)), ("shells", new(22, 3)),
+        ("ration", new(20, 5)), ("water", new(27, 3)), ("puckcrate", new(28, 1)), ("coolant", new(19, 3)), ("battery", new(25, 5)), ("shells", new(22, 3)),
         // cargo alcove B
         ("shells", new(28, 15)), ("traumakit", new(19, 13)), ("coolant", new(24, 11)), ("pucks", new(27, 13)),
         // corridor
-        ("ration", new(6, 8)),
+        ("ration", new(6, 8)), ("water", new(18, 8)), ("ration", new(11, 9)),
     };
 
     /// <summary>Crew spawn cells, matched by roster id.</summary>
@@ -70,6 +70,9 @@ public static class ShipLayout
         "reyes" => new(2, 13),
         "tanaka" => new(9, 12),
         "volkova" => new(21, 1),
+        "pereira" => new(6, 11),
+        "novak" => new(24, 13),
+        "kessler" => new(16, 3),
         _ => new(14, 8),
     };
 }

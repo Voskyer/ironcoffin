@@ -107,6 +107,18 @@
     "track_defiant": [
       "We are out of the chain of command, Commander. I keep reaching for it and it isn't there.",
       "I took an oath. You're asking me to keep it to you instead of to them. I haven't answered yet."
+    ],
+    "cantor": [
+      "Unit CANTOR acknowledges in the proper form. It is the only one aboard who still does. I had hoped to be more pleased about that.",
+      "I gave CANTOR an ambiguous bearing by mistake, and it asked me to repeat the order in writing. I was ashamed. It's how I was trained, and I'd forgotten."
+    ],
+    "warden": [
+      "Unit WARDEN removed a contact from my plot and told me I had seemed tired. That is falsification of a record, Commander. It wished me good night.",
+      "WARDEN says the order came from you. CANTOR says there was no order. One of our logs is false, and I've always believed in logs."
+    ],
+    "theft": [
+      "One ration is unaccounted for. I'm required to report it upward. I've decided to report it to you, and stop there.",
+      "There has been a theft. Regulations are clear on the penalty. I read them again last night, hoping they'd be less clear."
     ]
   },
   "requests": [
@@ -118,7 +130,7 @@
       ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff RADAR today", "text": "Agreed: radar gets someone today.",
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: RADAR manned today", "text": "Agreed: radar gets someone today.",
           "effects": { "promise": "station:radar", "promise_text": "radar staffed" }
         },
         { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
@@ -189,7 +201,7 @@
       ],
       "options": [
         {
-          "label": "WE'LL CHECK IT TOGETHER", "hint": "Promise: staff PERISCOPE / SCOPE today", "text": "Promised an hour at the glass.",
+          "label": "WE'LL CHECK IT TOGETHER", "hint": "Promise: PERISCOPE / SCOPE manned today", "text": "Promised an hour at the glass.",
           "effects": { "promise": "station:scope", "promise_text": "the scope manned", "speaker": { "trust": 4 } }
         },
         {

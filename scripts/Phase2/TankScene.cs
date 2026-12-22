@@ -9,7 +9,7 @@ using IronCoffin.UI;
 namespace IronCoffin.Phase2;
 
 /// <summary>Phase 2: the 3-deck stacked iso tank, turn-based. One deck rendered at a time.
-/// Morning A.E.G.I.S. terminal -> paused Planning (click crew, then station) -> END DAY resolves 4 watches with event pauses.</summary>
+/// Morning A.E.G.I.S. terminal -> paused Planning (people get a zone, AutoDuty does the rest) -> END DAY resolves 4 watches with event pauses.</summary>
 public partial class TankScene : Node2D
 {
     public GameState Run;
@@ -38,6 +38,8 @@ public partial class TankScene : Node2D
     public Action DayStarted;
     public float Anim => _anim;
 
+    /// <summary>Close, capped, and the same zoom on every deck.</summary>
+    public DeckCamera View { get; } = new();
     Camera2D _cam;
     CanvasModulate _dark;
     CarePanel _carePanel;
@@ -66,6 +68,7 @@ public partial class TankScene : Node2D
         Cycle.WatchStarted += SendToWatch;
         Cycle.WatchSettled += SettleWatch;
         Cycle.PlanningStarted += BeginPlanning;
+        Cycle.PlanningResumed += Replan; // a card may have woken a Steward, sealed a door or put someone outside
 
         var humans = new List<CrewMember> { Run.Commander };
         humans.AddRange(Run.Survivors);
@@ -83,12 +86,13 @@ public partial class TankScene : Node2D
 
         _dark = new CanvasModulate { Color = Colors.White };
         AddChild(_dark);
-        _cam = new Camera2D { Zoom = Vector2.One };
+        _cam = View.Node;
         AddChild(_cam);
         _cam.MakeCurrent();
         AddChild(new TankHud { Tank = this });
         AddChild(new BriefingPanel { Tank = this });
         AddChild(_carePanel = new CarePanel { Tank = this });
+        AddChild(new DutyPanel { Tank = this });
         AddChild(new RadioPanel { Tank = this });
         AddChild(new PeriscopePanel { Tank = this });
         AddChild(new TerminalOverlay { Tank = this });
@@ -122,9 +126,8 @@ public partial class TankScene : Node2D
     public override void _Process(double delta)
     {
         Tick(delta);
-        float pan = 420f * Settings.PanSpeed * (float)delta / _cam.Zoom.X;
         var move = new Vector2(KeyAxis(Key.D) - KeyAxis(Key.A), KeyAxis(Key.S) - KeyAxis(Key.W));
-        if (!RadioOpen && !ScopeOpen) _cam.Position += move * pan; // A/D turn the dial or the periscope while one is open
+        if (!RadioOpen && !ScopeOpen) View.Pan(move, (float)delta); // A/D turn the dial or the periscope while one is open
         if (App.I != null) App.I.Ambience.Throttled = Sim.SilentRunning;
         _shake = Mathf.MoveToward(_shake, 0f, 30f * (float)delta);
         _cam.Offset = _shake > 0 ? new Vector2((float)GD.RandRange(-_shake, _shake), (float)GD.RandRange(-_shake, _shake)) : Vector2.Zero;
@@ -147,6 +150,7 @@ public partial class TankScene : Node2D
             // outside planning, posts are taken by the shift schedule (TankRoutine), not by arriving
             if (c.StepMove(dt) && c.AssignedStation != null && Planning) c.OnStation = true;
         }
+        Roam((float)dt);
         Animate((float)dt);
         if (Cycle.Phase == DayPhase.GameOver) _over = true;
     }
@@ -157,7 +161,7 @@ public partial class TankScene : Node2D
         foreach (var c in Crew.Where(c => !c.Inert))
             if (c.FinishPath() && c.AssignedStation != null) c.OnStation = true;
         Hint = "";
-        CareOpen = RadioOpen = false;
+        CareOpen = RadioOpen = DutyOpen = false;
         CloseScope();
     }
 
@@ -171,13 +175,7 @@ public partial class TankScene : Node2D
     public void SetDeck(int d)
     {
         CurrentDeck = Mathf.Clamp(d, 0, Decks.Count - 1);
-        var g = Decks[CurrentDeck];
-        // nudge right/down so the left floor panel and right terminal panel frame the deck
-        _cam.Position = Iso.ToScreen(new Vector2((g.Width - 1) / 2f, (g.Height - 1) / 2f)) + new Vector2(0, 30);
-        // at breakfast the right side of the screen is the conversation, so frame the deck to the left of it
-        bool talk = Cycle.Phase == DayPhase.Briefing;
-        _cam.Zoom = Vector2.One; // 1:1 keeps the pixel art crisp
-        if (talk) _cam.Position += new Vector2(285, 0);
+        View.Frame(Decks[CurrentDeck], Cycle.Phase == DayPhase.Briefing); // the zoom is the player's: it never changes here
         Sfx?.Play("click");
     }
 
@@ -202,8 +200,10 @@ public partial class TankScene : Node2D
             if (Cycle.Phase == DayPhase.Briefing && k.PhysicalKeycode is >= Key.Key1 and <= Key.Key4) return;
             switch (k.PhysicalKeycode)
             {
-                case Key.C when Planning: CareOpen = !CareOpen; Sfx?.Play("toggle", -8f); break;
+                case Key.C when Planning: CareOpen = !CareOpen; DutyOpen = false; Sfx?.Play("toggle", -8f); break;
                 case Key.Enter or Key.KpEnter when CareOpen: CareOpen = false; break;
+                case Key.Enter or Key.KpEnter when DutyOpen: DutyOpen = false; break;
+                case Key.Z when Planning: ToggleDuty(); break;
                 case Key.T when Planning: ToggleRadio(); break;
                 case Key.L when Planning: OpenDossier(); break;
                 case Key.V when Planning: ToggleScope(); break;
@@ -219,11 +219,10 @@ public partial class TankScene : Node2D
         }
         else if (e is InputEventMouseButton { Pressed: true } mb)
         {
-            float step = 1f + 0.1f * Settings.ZoomSpeed;
-            if (mb.ButtonIndex == MouseButton.WheelUp) _cam.Zoom = (_cam.Zoom * step).Clamp(Vector2.One * 0.6f, Vector2.One * 3f);
-            else if (mb.ButtonIndex == MouseButton.WheelDown) _cam.Zoom = (_cam.Zoom / step).Clamp(Vector2.One * 0.6f, Vector2.One * 3f);
+            if (mb.ButtonIndex == MouseButton.WheelUp) View.Step(1);
+            else if (mb.ButtonIndex == MouseButton.WheelDown) View.Step(-1);
             else if (mb.ButtonIndex == MouseButton.Right) Select(null);
-            else if (mb.ButtonIndex == MouseButton.Left) Click(GetGlobalMousePosition());
+            else if (mb.ButtonIndex == MouseButton.Left) Click(GetGlobalMousePosition(), mb.ShiftPressed);
         }
     }
 

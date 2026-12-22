@@ -128,11 +128,11 @@
       "id": "impact", "tag": "CONCERN",
       "replies": [
         {
-          "label": "RADAR WILL BE MANNED", "hint": "Promise: staff RADAR today", "text": "Promised eyes on the radar.",
+          "label": "RADAR WILL BE MANNED", "hint": "Promise: RADAR manned today", "text": "Promised eyes on the radar.",
           "effects": { "promise": "station:radar", "promise_text": "radar manned" }
         },
         {
-          "label": "WE PATCH THE HULL", "hint": "Promise: staff HULL HATCH today", "text": "Promised a repair shift.",
+          "label": "WE PATCH THE HULL", "hint": "Promise: an EMERGENCY ORDER to the hull hatch today", "text": "Promised a repair shift.",
           "effects": { "promise": "station:hullhatch", "promise_text": "the hull patched" }
         },
         { "label": "IT'S GONE. EAT", "hint": "+stress", "text": "Everybody looked at the ceiling.", "effects": { "speaker": { "stress": 4 } } }
@@ -232,7 +232,7 @@
         },
         { "label": "IT'S A LENS. LENSES LIE", "hint": "+2 compliance", "text": "'So do screens,' they said.", "effects": { "compliance": 2, "speaker": { "trust": -3 } } },
         {
-          "label": "SOMEONE STAYS ON THE SCOPE TODAY", "hint": "Promise: staff PERISCOPE / SCOPE", "text": "Promised eyes on the glass.",
+          "label": "SOMEONE STAYS ON THE SCOPE TODAY", "hint": "Promise: PERISCOPE / SCOPE manned", "text": "Promised eyes on the glass.",
           "effects": { "promise": "station:scope", "promise_text": "the scope manned" }
         }
       ]
@@ -245,7 +245,7 @@
           "effects": { "compliance": -2, "speaker": { "trust": 4 }, "belief": { "Command abandoned us": { "trust": 3 } } }
         },
         {
-          "label": "SOMEONE SITS THE RADIO TODAY", "hint": "Promise: staff RADIO / COMMS", "text": "Promised an operator on the set.",
+          "label": "SOMEONE SITS THE RADIO TODAY", "hint": "Promise: RADIO / COMMS manned", "text": "Promised an operator on the set.",
           "effects": { "promise": "station:radio", "promise_text": "the radio manned" }
         },
         {
@@ -330,7 +330,7 @@
       "id": "reactor", "tag": "CONCERN",
       "replies": [
         {
-          "label": "SOMEONE'S ON THE CORE TODAY", "hint": "Promise: staff CONTAINMENT CORE", "text": "Promised hands on the core.",
+          "label": "SOMEONE'S ON THE CORE TODAY", "hint": "Promise: CONTAINMENT CORE manned", "text": "Promised hands on the core.",
           "effects": { "promise": "station:reactor", "promise_text": "the core manned" }
         },
         { "label": "IT'LL HOLD", "hint": "+stress", "text": "The deck hummed under the table.", "effects": { "speaker": { "stress": 5 } } }
@@ -434,6 +434,78 @@
         {
           "label": "WHAT WOULD YOU DO?", "hint": "+trust. You may not like the answer.", "text": "They told you. It took most of breakfast.",
           "effects": { "speaker": { "trust": 5, "stress": -3 } }
+        }
+      ]
+    },
+    {
+      "id": "cantor",
+      "tag": "OPINION",
+      "replies": [
+        {
+          "label": "SO WE MIND OUR WORDING",
+          "hint": "+trust. Everyone gets more careful.",
+          "text": "Somebody wrote SAY WHAT YOU MEAN over the ladder. CANTOR read it, and approved it.",
+          "effects": { "speaker": { "trust": 4, "stress": -3 }, "flags": [ "cantor_wording" ] }
+        },
+        {
+          "label": "IT DOES WHAT IT'S TOLD. SHOULD I MIND?",
+          "hint": "+2 compliance",
+          "text": "'Depends who's telling it,' they said.",
+          "effects": { "compliance": 2, "speaker": { "trust": -2 } }
+        },
+        {
+          "label": "I'D RATHER HAVE IT THAN THE OTHER ONE",
+          "hint": "It hears you. So does the other one.",
+          "text": "Along the table a cup was put down very gently. WARDEN had been pouring.",
+          "effects": { "steward_pressure": 1, "speaker": { "trust": 2, "stress": 1 }, "flags": [ "prefers_cantor" ] }
+        }
+      ]
+    },
+    {
+      "id": "warden",
+      "tag": "CONCERN",
+      "replies": [
+        {
+          "label": "WHATEVER IT TELLS YOU, ASK ME",
+          "hint": "+trust, and less poison between people.",
+          "text": "They looked relieved. Then they asked you two things, and you were glad they had.",
+          "effects": { "speaker": { "trust": 6, "stress": -5 }, "friction_top": -6 }
+        },
+        {
+          "label": "IT MEANS WELL",
+          "hint": "-1 stress, -trust",
+          "text": "'That's what it said you'd say,' they said.",
+          "effects": { "speaker": { "trust": -5, "stress": -1 }, "steward_pressure": -1 }
+        },
+        {
+          "label": "WE COMPARE NOTES. EVERY MORNING",
+          "hint": "The crew +trust. WARDEN does not care for it.",
+          "text": "So you did, right there, round the table. Four different versions of last night. By the end there was only one, and it was yours.",
+          "effects": { "crew": { "trust": 3 }, "friction_top": -4, "steward_pressure": 3, "flags": [ "compare_notes" ] }
+        }
+      ]
+    },
+    {
+      "id": "theft",
+      "tag": "CONCERN",
+      "replies": [
+        {
+          "label": "WHOEVER IT WAS, COME AND ASK ME",
+          "hint": "+trust. The thief hears it.",
+          "text": "Nobody moved. {thief} stopped chewing for a second, and then went on.",
+          "effects": { "speaker": { "trust": 2 }, "worst": { "trust": 6, "resentment": -14 } }
+        },
+        {
+          "label": "NAME THEM. HERE. NOW",
+          "hint": "The table learns who. It will be ugly.",
+          "text": "It took about a minute of nobody speaking. Then everybody was looking at {thief}.",
+          "effects": { "worst": { "trust": -10, "resentment": 4, "stress": 14 }, "others": { "stress": 4, "resentment": -3 } }
+        },
+        {
+          "label": "THEN MY PLATES WERE WRONG",
+          "hint": "You go on a reduced share. -resentment all round.",
+          "text": "You crossed your own line off the sheet first. It got quiet, but it was a better sort of quiet.",
+          "effects": { "commander": { "food": "Reduced" }, "crew": { "resentment": -5, "trust": 2 } }
         }
       ]
     }

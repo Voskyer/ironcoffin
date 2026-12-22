@@ -18,7 +18,7 @@
     ],
     "health": [
       "If I drop, you'll divide up my things, won't you? I've seen you looking.",
-      "I've listed what's wrong with me. Four items. I've also listed who'd benefit. Six items."
+      "I've listed what's wrong with me. Four items. I've also listed who'd benefit. Nine items."
     ],
     "grudge": [
       "I've written it all down. Who gets what. Every single day.",
@@ -34,7 +34,7 @@
       "Item: one crewmate outside. Item: one hatch. Item: one order saying don't. I know which of those three I trust least."
     ],
     "rescued": [
-      "{rescued} is in. Good. Six mouths, and I've counted for five. I'll redo the sheets. I want it noted that I'm glad first and counting second.",
+      "{rescued} is in. Good. One more mouth than I've counted for. I'll redo the sheets. I want it noted that I'm glad first and counting second.",
       "Check {rescued}'s pockets. Not because I don't trust them. Because whatever was out there with them had six days to put something in."
     ],
     "came_back": [
@@ -89,6 +89,19 @@
     "track_defiant": [
       "Ten years I've said they'd abandoned us. Nobody listened. Now you're saying it. I'm not gloating. I'm gloating slightly.",
       "We're on our own. We always were. The difference is the stores are ours now, and I know to the gram what's in them."
+    ],
+    "cantor": [
+      "CANTOR counts right. I've checked. It's the only thing aboard whose numbers match mine, and I hate that it's one of theirs.",
+      "Item: CANTOR told me to my face it reports on me. Item: nobody else ever has. I'm putting that in its favour. In pencil."
+    ],
+    "warden": [
+      "WARDEN said I'm the only one it trusts. Then I asked Reyes. Then I asked Tanaka. Guess who else is the only one it trusts.",
+      "My lists have been changed. In my own handwriting. I never cross my sevens, Commander. These sevens are crossed.",
+      "WARDEN says nobody's been in the stores. I had not asked it. Why would it say that when I hadn't asked it?"
+    ],
+    "theft": [
+      "One ration, gone. I said so. I've BEEN saying so. Now will somebody look at my list?",
+      "Everyone's looking at me. I know what I've put by, and I know where, and this isn't one of mine. That's worse, isn't it? That means there's two of us."
     ]
   },
   "requests": [
@@ -97,7 +110,7 @@
       "lines": [ "Run the replicator today. An empty shelf makes people creative.", "Somebody on the replicator. Pucks don't turn into food by being looked at. I've tried." ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff KITCHEN / REPLICATOR today", "text": "Agreed: the replicator gets someone today.",
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: KITCHEN / REPLICATOR manned today", "text": "Agreed: the replicator gets someone today.",
           "effects": { "promise": "station:replicator", "promise_text": "kitchen / replicator staffed" }
         },
         { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }

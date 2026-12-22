@@ -1,0 +1,246 @@
+{
+  "id": "pereira",
+  "manner": "Warm, round sentences, always on about the plate in front of you. Counts portions out loud and remembers every one. Generous with food and never with fairness.",
+  "lines": {
+    "hunger": [
+      "A cook who's hungry, Commander. That's either a joke or a warning. I can't taste anything properly, so I'm calling it a warning.",
+      "I licked the spoon and I wrote it down. One lick, Pereira. That's how honest this kitchen is, and it's still not enough."
+    ],
+    "thirst": [
+      "I made soup with what was left. I called it soup so nobody would ask me what it was.",
+      "You can cook without salt and you can cook without heat. I can't cook without water, and I can't stand up without it either."
+    ],
+    "hygiene": [
+      "I won't touch the food with these hands. So either I wash or you all eat with somebody else's hands.",
+      "There's grease on me from the ship's galley. The ship, Commander. I've been carrying a fried egg around since space."
+    ],
+    "fatigue": [
+      "I put sugar in the beans. Nobody complained. That's how tired they are. I noticed, and that's how tired I'm not allowed to be.",
+      "I sat down on the flour bin and it was morning. Give me one proper night and I'll give you proper bread."
+    ],
+    "health": [
+      "I've got the shakes. A cook with the shakes loses soup, and I know who'd go short. I'd rather it was looked at.",
+      "My chest's tight. Don't fuss. Well. Fuss a bit."
+    ],
+    "grudge": [
+      "I put out {crew} plates and I know what went on every one of them. I remember, Commander. I'm not angry. I'm a cook. We just remember.",
+      "There's a slate behind the oven. It's got everybody's name on. Yours has the most writing.",
+      "You can be hard on people or you can be unfair to them. Hard, I'll carry. I won't carry the other one out to the table for you."
+    ],
+    "favoured": [
+      "That's a bigger plate than theirs. I know, because I filled theirs. Don't make me eat this in front of them.",
+      "Extra, for the cook. You know what they'll say? They'll say the cook helped himself. Eleven years I've never once helped himself."
+    ],
+    "shorted": [
+      "I dished it up myself, so I had to give myself the small one. Do you know what that's like? It's like being told off by your own hands.",
+      "Mine was light. {survivor}'s wasn't. I've put it on the slate. Not underlined. Not yet."
+    ],
+    "impact": [
+      "Every pan came off the hooks. I've hung them back up in order. It's the only thing I could think of to do to it.",
+      "It hit us and the first thing I did was hold the lid on the pot. We'd have lost supper. I'm quite proud of that."
+    ],
+    "comms": [
+      "{abandoned} used to have two sugars. I heard that voice and I got the sugar out. I stood there holding it.",
+      "I've been setting {abandoned_last}'s place. I know. I'll stop when somebody tells me they're not hungry out there."
+    ],
+    "rescued": [
+      "{rescued} had three bowls. I let them. Nobody say a word about shares today, I'm asking you. Just today.",
+      "I kept {rescued}'s mug. I want it known that I kept the mug and I was right."
+    ],
+    "came_back": [
+      "I could smell the bread. Through the hull. You wouldn't think it, would you? I stood out there and I thought, they've let it catch.",
+      "Who's been in my kitchen? No, it's all right. It's all right. I'm just going to stand in it a minute."
+    ],
+    "exiled": [
+      "There's one plate too many in the rack. I can't put it away and I can't leave it out.",
+      "You asked us to share everything. I didn't think that meant the hatch as well."
+    ],
+    "hatch": [
+      "You had it open and there was a smell. Did anybody else get it? Earth. Wet earth. You could grow an onion in that.",
+      "Next time you open the lid, tell me. I'd like to let the steam out. I'm joking. I'm mostly joking."
+    ],
+    "scope": [
+      "'{last_scope}'. And did they look fed? That's all I want to know about anybody. Did they look fed?",
+      "If there's something out there looking at us, I hope it can see we've got nothing. We've got nothing, tell it."
+    ],
+    "radio": [
+      "'{last_radio}'. Somebody read me that twice. You know what I heard? A crew with no cook.",
+      "All those voices, and not one of them ever says what they had for supper. That's how you know they're in trouble. Or lying."
+    ],
+    "steward": [
+      "One of those machines was weighing the bread. After I'd cut it. In front of people.",
+      "I asked who'd moved my knives. Both of them answered. They gave me different answers and they were both very sure."
+    ],
+    "golems": [
+      "I've cooked for all sorts and I never had anybody at the pass who didn't want anything. It puts me right off.",
+      "They don't eat, so they can't be paid, and they can't be thanked. I don't know how you're meant to be fair to that."
+    ],
+    "golems_asleep": [
+      "I took a mug down to the sealed bays. I don't know why. It seemed rude, the two of them down there. I brought it back full.",
+      "Leave them off. I've got the shares worked out and there's no line on the sheet for somebody who only watches."
+    ],
+    "golems_found": [
+      "So there were eleven of us all along. And I laid nine places. I've been rude for a decade, Commander. I'm that upset about it I can't tell if I'm frightened.",
+      "Model C and model W. And what's that make us? I'll tell you what you call a thing you give two sorts of feed to. I grew up on a farm."
+    ],
+    "reactor": [
+      "The pots boil by themselves on the back shelf. That's not my stove doing that. That's the floor.",
+      "It's warm enough down there to prove dough. I did. I want you to know I proved dough and I was scared the entire time."
+    ],
+    "dark": [
+      "I can cook in the dark. It's eating in the dark they don't like. They think I'm hiding something.",
+      "Cold food, no lights. I put a candle on the table and {survivor} blew it out. For the noise, they said. A candle."
+    ],
+    "friction": [
+      "{rival} says I fiddle the portions. I'll show anybody the slate. I'll show {rival} the slate from very close up.",
+      "I've stopped putting a little extra on {rival}'s plate. They never noticed it was there. Now they'll notice."
+    ],
+    "obeyed": [
+      "We did what it said. Right. It never says thank you, have you noticed? You'd get further with me with a thank you.",
+      "'{last_order}'. If it's fair, it ought to be the same for everybody. Does the terminal go short? Ask it that."
+    ],
+    "defied": [
+      "Good. It'll take it out of the stores, mind. It always goes for the stores. So I've cut the bread thin already.",
+      "You said no to it. I gave everybody the crust end to celebrate. It's not much. It was the same for all of us, though."
+    ],
+    "track_system": [
+      "The chute's been good to us. I don't like who's cooking it, that's all. I've got no idea what's in it.",
+      "You keep the terminal happy and it keeps us fed. That's not a meal, Commander, that's bait."
+    ],
+    "track_defiant": [
+      "We're feeding ourselves now. Fine. I've done it before. You'd be amazed what's nearly food.",
+      "If nobody's in charge of us, then nobody's better than anybody. I like that. Equal plates. I'll get the scales."
+    ],
+    "cantor": [
+      "I told CANTOR to watch the pot. It watched the pot. It boiled dry and burned through and CANTOR never took its eye off it. Watched it beautifully.",
+      "CANTOR cut the loaf in {crew} pieces with a ruler. Same to the gram. I should love that. It was like being served by a door."
+    ],
+    "warden": [
+      "WARDEN told me my stew was wonderful. It hasn't got a mouth, Commander.",
+      "WARDEN says {survivor} doesn't care for my cooking, and I'm not to let it upset me. {survivor} had two bowls. So why did it say that?"
+    ],
+    "theft": [
+      "Somebody's been at the locker. One ration. I'm not cross it's gone. I'm cross that they thought they couldn't ask me.",
+      "One short this morning. I've put a tin out on the side with a note: IF YOU'RE THAT HUNGRY, TAKE THIS ONE. It's still there. It's shame, you see. It isn't hunger."
+    ]
+  },
+  "requests": [
+    {
+      "id": "same_plates",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Same plate for everybody today, Commander, you included. You watch what it does to the talk at this table.",
+        "Let me dish up level today. All the same. I'll do it with the lid if I have to."
+      ],
+      "options": [
+        {
+          "label": "LEVEL PLATES, EVERYONE",
+          "hint": "Sets every share to normal. +trust.",
+          "text": "He served them left to right with the same spoon, and tapped it on the pot each time so everyone could hear.",
+          "effects": { "crew": { "food": "Normal", "water_share": "Normal" }, "speaker": { "trust": 5, "resentment": -5 } }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "one_pot",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Put somebody on the replicator with me today. I'd like a second pair of hands and a second opinion.",
+        "The replicator wants somebody on it. Pucks go in, supper comes out. It's not magic, it's just neglected."
+      ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: KITCHEN / REPLICATOR manned today",
+          "text": "Agreed: the replicator gets someone today.",
+          "effects": { "promise": "station:replicator", "promise_text": "kitchen / replicator staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "proper_supper",
+      "tag": "REQUEST",
+      "requires": [ "day>=3", "rations>=8" ],
+      "lines": [
+        "I want to do one proper supper. Not a ration. A supper. It'll cost us three days of being careful, and I think we need it more than we need to be careful."
+      ],
+      "options": [
+        {
+          "label": "DO IT",
+          "hint": "-3 rations. Everybody, much better.",
+          "text": "He found an onion. Nobody asks where. For an hour the tank smelled of somebody's house, and {survivor} cried into it and said it was the onion.",
+          "effects": { "rations": -3, "crew": { "stress": -14, "trust": 4, "hunger": -10 }, "flags": [ "proper_supper" ] }
+        },
+        {
+          "label": "WE CAN'T AFFORD IT",
+          "hint": "He understands. He minds.",
+          "text": "'No,' he said. 'Course not.' He put the onion back wherever it lives.",
+          "effects": { "speaker": { "trust": -4, "stress": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "slate_on_the_wall",
+      "tag": "REQUEST",
+      "requires": [ "day>=2" ],
+      "lines": [
+        "Let me hang the slate up where everyone can see it. Who got what, every day. You want them to stop counting in their heads? Let them count on the wall."
+      ],
+      "options": [
+        {
+          "label": "HANG IT UP",
+          "hint": "-resentment all round. Volkova wants to check it.",
+          "text": "It went up over the table. {survivor} found a mistake in it on the first morning, against themselves. Pereira rubbed it out and gave them the biscuit.",
+          "effects": { "crew": { "resentment": -6, "trust": 2 }, "friction": { "pereira|volkova": 8 }, "flags": [ "slate_up" ] }
+        },
+        {
+          "label": "SOME THINGS SHOULD STAY QUIET",
+          "hint": "He keeps it behind the oven.",
+          "text": "'That's what people say when it isn't fair,' he said, not unkindly.",
+          "effects": { "speaker": { "trust": -5, "resentment": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "cantor_in_the_kitchen",
+      "tag": "REQUEST",
+      "requires": [ "stewards_awake", "!rogue" ],
+      "lines": [ "Can I have CANTOR for the washing up? It does what it's told, and it doesn't tell me I look tired. The other one tells me I look tired." ],
+      "options": [
+        {
+          "label": "TAKE IT",
+          "hint": "The kitchen runs like clockwork. So does the kitchen.",
+          "text": "It washed everything. It washed the slate. Pereira wrote it all out again from memory, without one mistake.",
+          "effects": { "speaker": { "trust": 6, "fatigue": -8, "stress": 3 }, "others": { "hygiene": 4 } }
+        },
+        {
+          "label": "KEEP THEM BOTH OUT OF THE FOOD",
+          "hint": "He is relieved, and he did ask.",
+          "text": "'You're right,' he said. 'I just get tired of the big pan.'",
+          "effects": { "speaker": { "trust": 2 } }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "It's Gus. Gus Pereira. Did somebody take the bread out? It wants taking out. I can take it out if you open the door.",
+      "I counted {crew} of you going in. I was counting you in, that's why I was late. Everyone's got a plate. I counted. Let me in.",
+      "It's cold, my loves. I've a tin of peaches in my coat. I was saving it for all of us. It's no good to one."
+    ],
+    "rage": [
+      "I fed every one of you for ten years and not one of you counted me. NINE. It's not a hard number. NINE.",
+      "Who's eating mine? I want to know who's eating mine. I'll know when I see you. I'll see it on you.",
+      "I hope it's all cold. I hope the lid's been left off. No. No, I don't. Yes, I do."
+    ],
+    "paranoia": [
+      "There's a kitchen out here. All laid. There's a place for {survivor}. There's soup on, and I didn't put it on. Come out and eat.",
+      "I've been having my supper with somebody. They don't talk. They've got lovely manners. They say you're all invited.",
+      "Don't eat what comes down the chute. I've seen where it's cooked. I've seen who's in it."
+    ]
+  }
+}

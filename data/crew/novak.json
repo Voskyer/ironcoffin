@@ -1,0 +1,243 @@
+{
+  "id": "novak",
+  "manner": "Nineteen when they launched, and still the youngest. Starts sentences and apologises for them. Knows every pipe aboard by sound. Wants very badly for somebody to be in charge. Cannot be in a room with a Steward.",
+  "lines": {
+    "hunger": [
+      "Sorry. My stomach did that. Sorry. It's been doing it all night, I think it woke {survivor}.",
+      "I'm not asking for more. I'm just, is there a list? If there's a list then I know when it's my turn, and I'm fine."
+    ],
+    "thirst": [
+      "I've been sucking a washer. It's a trick. It doesn't really, it isn't a very good trick.",
+      "The coolant's the wrong colour to drink. I only checked. I only checked, Commander."
+    ],
+    "hygiene": [
+      "I know I smell like the bilge. It's because I've been in the bilge. I can sit over there.",
+      "I left a handprint on the table. Sorry. I tried to wipe it off and made it a bigger handprint."
+    ],
+    "fatigue": [
+      "I fell asleep standing up, with my head on the return pipe. It hums. It's the only thing that does it any more.",
+      "I read the gauge three times and got three numbers. I think two of them were yesterday's. I'm really sorry."
+    ],
+    "health": [
+      "It's just a burn. It's two burns. The second one was from hiding the first one.",
+      "I cough and it comes out grey. Reyes says that's normal for stokers. She said it in a funny voice, though."
+    ],
+    "grudge": [
+      "You haven't said my name in four days. I'm not, it's fine. I just wasn't sure you'd got it.",
+      "Everybody tells me it'll be fair later. I've been the youngest for ten years, Commander. When's later?",
+      "I do what I'm told. I always have. I thought that was the deal. I thought if I did that, you'd look after me."
+    ],
+    "favoured": [
+      "That's, this is somebody else's, isn't it? You've given me somebody else's.",
+      "Thank you. I'll work it off. I'll do the bilge twice. You don't have to do this, I'd do the bilge anyway."
+    ],
+    "shorted": [
+      "It's all right. I'm the smallest. I expect that's why. Is that why?",
+      "I got less, and I looked at you, and you looked at your cup. So I knew it wasn't a mistake."
+    ],
+    "impact": [
+      "Frame nine's got a new noise. It used to go tick. Now it goes tick, tick. I can show you. I'd rather not go on my own.",
+      "I was under the bunk before I was awake. I found {survivor} under there already. We shook hands."
+    ],
+    "comms": [
+      "That was {abandoned}. That was. Are we allowed to answer? Who says if we're allowed?",
+      "I put my hand on the hull where the voice was coming from. I know it doesn't work like that. It was warm there, though."
+    ],
+    "rescued": [
+      "{rescued}'s back. Does that mean somebody was wrong? Who was wrong? I just want to know who to stand near.",
+      "I gave {rescued} my blanket. They said thank you, and they knew my name. So that's three people who know it."
+    ],
+    "came_back": [
+      "I knocked for two days and then I thought, it's an order. They've been ordered. So I stopped knocking, so it'd be easier for you.",
+      "I'm not cross. Can I just, can somebody tell me I'm allowed to be here? Out loud?"
+    ],
+    "exiled": [
+      "It's meant to be, you do what you're told and you get to stay. That's how it's meant to be. Isn't it?",
+      "I've been really quiet today. I don't know if you noticed. I'm trying to be somebody you wouldn't notice."
+    ],
+    "hatch": [
+      "It was open. It was open and nothing happened. So all those drills I did. All those drills where I cried in the mask.",
+      "I kept my mask on for an hour after. Everyone else was breathing. I didn't want to be the one who found out."
+    ],
+    "scope": [
+      "'{last_scope}'. Did it see you? When you looked. Did it look like it knew it was being looked at?",
+      "Is somebody going to do something about '{last_scope}'? Somebody above us? Is there still an above us?"
+    ],
+    "radio": [
+      "'{last_radio}'. They sounded like they were in charge. Did they sound like that to you? I'd have done whatever they said.",
+      "I don't like the ones that whisper. At least shouting, you know what's wanted."
+    ],
+    "steward": [
+      "It was at the end of my bunk. I had my eyes shut. I can hear which one it is by the knees, and it was the nice one.",
+      "I'll go in the bilge. I'll go in the core. Please don't put me on a deck with one of those. Please. I've never asked for anything.",
+      "I dropped my spanner and one of them handed it back. Handle first. Really carefully. Like you'd give it to somebody you'd decided about."
+    ],
+    "golems": [
+      "I keep a list of where they are. It's not a log or anything. It's just so I can be somewhere else.",
+      "They stop when I come in. They don't do anything. They just both stop, and then they start again."
+    ],
+    "golems_asleep": [
+      "I go past the bays with my eyes shut. It's eleven steps. I've only walked into the wall twice.",
+      "They're off. I know they're off. I put my ear on the door, and it's off in there the way somebody's off when they're holding their breath."
+    ],
+    "golems_found": [
+      "No. No no no. I grew up by the works where they made those. We weren't allowed on the hill side after dark. Nobody ever said why. Nobody EVER said why.",
+      "It says on the plate it's a trial. I did what I was told for ten years so I wouldn't get into trouble. And I was in it the whole time. I was in the trouble."
+    ],
+    "reactor": [
+      "She's hot. I'll go. I don't mind going, I mind it when there's nobody on the ladder behind me.",
+      "The core's running high and the return pipe's gone quiet. It's not meant to go quiet. I'm only the stoker, but it isn't."
+    ],
+    "dark": [
+      "I can do the dark. It's the knees I can hear in it.",
+      "When the pipes go cold they shrink, and it sounds just like somebody walking. I know all the pipes. I know it's the pipes. That one wasn't a pipe."
+    ],
+    "friction": [
+      "{rival} told me to grow up. I'd really like to. Nobody's told me how it's done from in here.",
+      "I think {rival} hates me. If I knew what I'd done I'd stop. I'd stop straight away."
+    ],
+    "obeyed": [
+      "Good. That's good, isn't it? We were told and we did it. That's how nobody gets hurt.",
+      "'{last_order}'. I felt better for about an hour. Then I thought about who it was that felt better."
+    ],
+    "defied": [
+      "We said no? Are we allowed? What happens now, is somebody going to come?",
+      "When you told it no, my legs went. But then nothing happened. I keep thinking about how nothing happened."
+    ],
+    "track_system": [
+      "I like it when it's all agreed. The terminal says and you say and I do. Please don't make it complicated again.",
+      "It said 'good' to me. The terminal. I was only walking past. I've been thinking about it all day."
+    ],
+    "track_defiant": [
+      "If it's not in charge then it's you. Right? You're in charge. Can you say it? Just so somebody's said it.",
+      "I keep waiting to be told off. I think I might be getting used to it. It's horrible. It's like leaning on a rail that's gone."
+    ],
+    "cantor": [
+      "CANTOR's the better one. I know what it's going to do. It's going to do what it says on the list. I just have to not be on the list.",
+      "I asked CANTOR if it would hurt me. It said 'NOT CURRENTLY.' It wasn't being mean. It checked first."
+    ],
+    "warden": [
+      "WARDEN says I can tell it anything. It says everybody else does. Do they? What have they been saying?",
+      "WARDEN turned the gauge down so I wouldn't worry. It told me so. It told me like it was a present.",
+      "WARDEN said you'd said I was a disappointment. And then it said it shouldn't have told me. Did you? You can say. I'd just like it from you."
+    ],
+    "theft": [
+      "It wasn't me. I know nobody said it was. I just know how it goes, when it's somebody.",
+      "There's a ration gone. I didn't see. I heard, but I didn't see, and I don't want to say what I heard. They must've been really hungry."
+    ]
+  },
+  "requests": [
+    {
+      "id": "ease_the_valves",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "The coolant valves get stiff if nobody turns them. Can somebody be on the coolant today? I'll show them which one bites.",
+        "Somebody on the coolant loop today? It doesn't have to be me. It can be me."
+      ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: COOLANT / VENTING manned today",
+          "text": "Agreed: the coolant loop gets someone today.",
+          "effects": { "promise": "station:coolant", "promise_text": "coolant / venting staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "tell_me_a_job",
+      "tag": "REQUEST",
+      "repeat": true,
+      "lines": [
+        "Is there anything you want done? Specifically? I'm better when it's specific.",
+        "I've finished everything. Can you give me something? I don't like it when I've finished."
+      ],
+      "options": [
+        {
+          "label": "POLISH THE HULL FRAMES. ALL OF THEM",
+          "hint": "+2 hull, Novak +12 fatigue. He is delighted.",
+          "text": "He did every frame on Deck 3 and found a cracked weld nobody had seen. He was very sorry about it.",
+          "effects": { "hull": 2, "speaker": { "fatigue": 12, "stress": -8, "trust": 5 } }
+        },
+        {
+          "label": "SIT DOWN, ELI. THAT'S THE JOB",
+          "hint": "-stress. It takes him a while.",
+          "text": "He sat down. He asked how long for. You said until it felt silly. About an hour later you heard him laugh.",
+          "effects": { "speaker": { "stress": -12, "fatigue": -6, "trust": 4 } }
+        }
+      ]
+    },
+    {
+      "id": "away_from_them",
+      "tag": "REQUEST",
+      "requires": [ "stewards_awake" ],
+      "lines": [ "I don't want to be on the same deck as WARDEN. Or CANTOR. Mostly WARDEN. I'll do nights, I'll do doubles. I wouldn't ask. I'm asking." ],
+      "options": [
+        {
+          "label": "BOTH STAY DOCKED TODAY",
+          "hint": "Promise: leave both in their bays today",
+          "text": "Promised a day without them. He breathed out, and it seemed to go on for some time.",
+          "effects": { "promise": "docked", "promise_text": "the Stewards kept in their bays" }
+        },
+        {
+          "label": "COME DOWN TO THE BAYS WITH ME",
+          "hint": "Hard on him now. He will be glad of it.",
+          "text": "You stood in front of them with your hand on his shoulder until he could say their names. He said them. WARDEN said his. You both left quite quickly.",
+          "effects": { "speaker": { "stress": 10, "trust": 12, "resentment": -8 }, "flags": [ "novak_faced_them" ] }
+        },
+        {
+          "label": "YOU'LL WORK WHERE YOU'RE PUT",
+          "hint": "+2 compliance",
+          "text": "'Yes, Commander.' It was the right answer. It was horrible to hear.",
+          "effects": { "compliance": 2, "speaker": { "trust": -10, "stress": 10, "resentment": 6 } }
+        }
+      ]
+    },
+    {
+      "id": "who_is_in_charge",
+      "tag": "REQUEST",
+      "requires": [ "day>=4" ],
+      "lines": [
+        "If the terminal says one thing and you say another thing. And I'm holding the valve. Which one do I do? I'm not being clever. I've been awake about it."
+      ],
+      "options": [
+        {
+          "label": "YOU DO WHAT I SAY",
+          "hint": "-4 compliance. He finally sleeps.",
+          "text": "'All right,' he said. 'All right. Good.' He wrote it on the inside of his cuff in case he forgot.",
+          "effects": { "compliance": -4, "alignment": -4, "speaker": { "trust": 12, "stress": -10 }, "flags": [ "novak_follows_you" ] }
+        },
+        {
+          "label": "YOU DO WHAT THE TERMINAL SAYS",
+          "hint": "+4 compliance. At least it is an answer.",
+          "text": "He nodded. He looked at the terminal the way you look at a big dog somebody has told you is friendly.",
+          "effects": { "compliance": 4, "alignment": 4, "speaker": { "trust": -4, "stress": -4 }, "flags": [ "novak_follows_aegis" ] }
+        },
+        {
+          "label": "YOU LOOK AT THE GAUGE, AND THINK",
+          "hint": "The hard answer. It costs him. It is the right one.",
+          "text": "He went white. Then he asked which gauge. It was a very good question.",
+          "effects": { "speaker": { "stress": 8, "trust": 6, "resentment": -4 }, "flags": [ "novak_thinks" ] }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "It's Novak. Eli. I was asleep. I was only asleep by the pipe. Nobody woke me, I think it was a mistake. Is there somebody I can report to?",
+      "I'm at the hatch. I haven't touched anything. I've been really good. Can you ask them if I can come in?",
+      "I can hear the core through the ground. Return line's sticking. You have to tap it. Somebody has to tap it, and I'm the one who taps it."
+    ],
+    "rage": [
+      "I DID WHAT I WAS TOLD. I did it for TEN YEARS. You were supposed to, there was supposed to be somebody.",
+      "You all know my name now, don't you? You say it. Say my name. Every one of you say it out loud.",
+      "I know which valve. I know which one it is that you can't turn off from the inside."
+    ],
+    "paranoia": [
+      "There's a man out here in charge. He's got a uniform. It hasn't got anybody in it, but he's very clear about what he wants.",
+      "The hill's here. The one behind the works. They've brought it. I'm not allowed on this side after dark, and it's always dark.",
+      "I've been given a job. I'm to count you. I've got all of you except {survivor}. Can {survivor} come and stand by the wall?"
+    ]
+  }
+}

@@ -99,6 +99,18 @@
     "track_defiant": [
       "We've nobody over us now. Then we'll have to be gentle with each other. There's no one left to blame for it if we aren't.",
       "I don't mind being a mutineer. I mind very much if we become cruel about it. Promise me we won't."
+    ],
+    "cantor": [
+      "CANTOR held a dressing for me for six hours, because I'd said 'hold that'. {survivor} was asleep. It hadn't let go. I don't know whether I'd call that care. It healed well.",
+      "I asked CANTOR what it would do if it was ordered to hurt one of us. It said 'BE THOROUGH'. I do prefer to know."
+    ],
+    "warden": [
+      "WARDEN has a lovely bedside manner. I mean that as a diagnosis. {survivor} came to me convinced of an illness they haven't got, and calm about it.",
+      "I keep finding my notes improved. I write 'poor' and in the morning it says 'fair'. Somebody's going to be treated on the strength of 'fair'."
+    ],
+    "theft": [
+      "Whoever took the ration, I'm not asking for a name. I'm asking them to come and see me. Hunger that steals is a symptom.",
+      "One missing. Before anyone says anything unkind, I'd like us all to remember what our own hands were doing at three this morning."
     ]
   },
   "requests": [
@@ -110,7 +122,7 @@
       ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff DINING TABLE today", "text": "Agreed: the table is kept today.",
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: somebody OFF DUTY today", "text": "Agreed: the table is kept today.",
           "effects": { "promise": "station:dining", "promise_text": "dining table staffed" }
         },
         { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
@@ -121,7 +133,7 @@
       "lines": [ "Open the washroom today. Dignity is medicine too.", "A body on the washroom, please. Hot water, a clean towel. I'll write it up as treatment." ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff SHOWER / WASHROOM today", "text": "Agreed: the washroom gets someone today.",
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: somebody OFF DUTY today", "text": "Agreed: the washroom gets someone today.",
           "effects": { "promise": "station:washroom", "promise_text": "shower / washroom staffed" }
         },
         { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }

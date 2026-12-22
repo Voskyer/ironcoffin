@@ -1,5 +1,5 @@
 {
-  "_readme": "\"cast\": \"abandoned\" scripts are spoken by whichever crewmates were left at the hatch, each on their own suit frequency (okafor 94.2, brandt 95.2, reyes 96.2, tanaka 97.2, volkova 98.2). {personal} is that person's own line from data/crew/<id>.json for the stage they have reached. No \"freq\" is needed.",
+  "_readme": "\"cast\": \"abandoned\" scripts are spoken by whichever crewmates were left at the hatch, each on their own suit frequency (okafor 94.2, brandt 95.2, reyes 96.2, tanaka 97.2, volkova 98.2, pereira 93.3, novak 99.2, kessler 100.2). {personal} is that person's own line from data/crew/<id>.json for the stage they have reached. No \"freq\" is needed.",
   "transmissions": [
     {
       "id": "suit_plead_1", "source": "SUIT RADIO", "kind": "distress", "strength": 0.75, "width": 0.5, "cast": "abandoned", "day_to": 2,

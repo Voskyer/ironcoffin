@@ -69,7 +69,7 @@ public partial class BriefingPanel : CanvasLayer
         if (b.Thought != "") _cards.AddChild(Wrapped($"(You, over the rim of the mug: {b.Thought})", 12, UiKit.AmberDim, Width - 60));
         foreach (var line in b.Lines) _cards.AddChild(Card(line, line == active));
         if (b.Lines.Count == 0)
-            _cards.AddChild(Wrapped("You pour one coffee and sit down at a table built for eight. Nobody else made it aboard.", 14, UiKit.Phosphor));
+            _cards.AddChild(Wrapped("You pour one coffee and sit down at a table built for ten. Nobody else made it aboard.", 14, UiKit.Phosphor));
 
         _prompt.Text = active == null ? "" : $"YOUR ANSWER TO {active.Who.Name.ToUpper()}:";
         for (int i = 0; active != null && i < active.Options.Count; i++)
@@ -90,11 +90,11 @@ public partial class BriefingPanel : CanvasLayer
     Control Card(BriefingLine line, bool active)
     {
         var c = line.Who;
-        var card = UiKit.Card(active ? UiKit.Amber : CrtSkin.Crt1, active ? 5 : 3);
+        var card = UiKit.Card(active ? UiKit.Amber : CrtSkin.Crt1, active ? 4 : 1);
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 8);
         // the speaker gets the room; everyone waiting (or answered) is one line you can click open
-        row.AddChild(UiKit.Portrait(c, active ? 64 : 24));
+        row.AddChild(UiKit.Portrait(c, active ? 64 : 20));
         Control v;
         if (active)
         {

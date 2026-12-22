@@ -38,8 +38,8 @@ public sealed class Transmission : StoryEntry
 public static class RadioData
 {
     public const string Dir = "res://data/radio/";
-    /// <summary>Each crewmate's suit radio, for "cast": "abandoned" broadcasts. Keep 94.0 - 98.4 MHz free for these.</summary>
-    public static readonly Dictionary<string, float> SuitBand = new() { ["okafor"] = 94.2f, ["brandt"] = 95.2f, ["reyes"] = 96.2f, ["tanaka"] = 97.2f, ["volkova"] = 98.2f };
+    /// <summary>Each crewmate's suit radio, for "cast": "abandoned" broadcasts. Keep 92.8 - 100.8 MHz free for these.</summary>
+    public static readonly Dictionary<string, float> SuitBand = new() { ["okafor"] = 94.2f, ["brandt"] = 95.2f, ["reyes"] = 96.2f, ["tanaka"] = 97.2f, ["volkova"] = 98.2f, ["pereira"] = 93.3f, ["novak"] = 99.2f, ["kessler"] = 100.2f };
     public static readonly List<string> Errors = new();
     static List<Transmission> _written, _all;
 

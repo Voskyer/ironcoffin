@@ -1,0 +1,258 @@
+{
+  "id": "kessler",
+  "manner": "Former signals enforcer. Clipped, observant, no comfort offered. Tells you what your voice did when you said it. Certain that Command makes mistakes, buries them, and employed her to hold the shovel.",
+  "lines": {
+    "hunger": [
+      "I've interviewed people on less than this. After four days they agree with everything. Think about who benefits from that.",
+      "Hungry. I note it because by Thursday I'll be making worse decisions, and you'll want to know why."
+    ],
+    "thirst": [
+      "Dry throat changes a voice by a quarter tone. Half this table's a quarter tone out. Fix the water.",
+      "You drink before you lie, Commander. Everybody does. You haven't had enough water to lie for two days. It's been refreshing."
+    ],
+    "hygiene": [
+      "I smell like an interview room. I know exactly what that does to people. Let me wash.",
+      "You can hide a great deal in here. Not this. Shower."
+    ],
+    "fatigue": [
+      "I missed a call sign. I don't miss call signs. Take me off or accept the consequences.",
+      "I've been awake long enough to hear patterns that aren't there. Some of them were. I can't tell you which."
+    ],
+    "health": [
+      "I'm injured. I'm telling you because you'd have spotted it by noon and wondered why I hadn't.",
+      "Something's wrong with my left ear. That's half of what I'm for. See to it."
+    ],
+    "grudge": [
+      "You've been avoiding my eye since Tuesday. Good. It means you know.",
+      "I used to sit across a table from officers who treated people the way you've treated me. They were always surprised by the paperwork.",
+      "I don't sulk. I keep a file. Those are different things, and the second one's worse."
+    ],
+    "favoured": [
+      "You've put extra on my plate in front of witnesses. Either you want something, or you want them to think I've talked. Which?",
+      "Preferential treatment. I used to hand it out. It works on most people, and I'd be obliged if you didn't try it on me."
+    ],
+    "shorted": [
+      "You cut mine and watched to see what I'd do. This is what I'd do.",
+      "Someone's getting more than me. I'm not offended. I'm just working out what they know."
+    ],
+    "impact": [
+      "Two hits, evenly spaced. That isn't an attack. It's a knock. The only question is whether it's one of ours.",
+      "I listened to the replay. There's a carrier under the impact. Something was transmitting while it hit us."
+    ],
+    "comms": [
+      "That was {abandoned}'s voice, and it was {abandoned}'s breathing. The words were somebody else's. I've written enough scripts to know one.",
+      "You want to know if it's really {abandoned_last}. Ask something only they'd get wrong. Imitations are always too accurate."
+    ],
+    "rescued": [
+      "{rescued} is telling the truth. I sat up and asked. I don't say that often, so write it down.",
+      "Watch {rescued}'s hands, not the face. They've been told something out there and they haven't decided whether to tell us."
+    ],
+    "came_back": [
+      "You shut me out. In your place I'd have done it faster. I mention that because you look as if you want me to be angry.",
+      "I had six days on their frequencies with nothing in the way. I know who's giving the orders out there. You won't like it. It's nobody."
+    ],
+    "exiled": [
+      "I've read a hundred reports that say 'left the vehicle'. Now I've watched one being written.",
+      "That's how it starts. I should know. I used to come in at about this stage and tell people it was regrettable."
+    ],
+    "hatch": [
+      "You opened it and the air's fine. So forty reports I signed were wrong. I knew about eleven of them.",
+      "'{last_hatch}'. That's a buried mistake with the soil still loose. They'll want it covered by tomorrow's order. Watch."
+    ],
+    "scope": [
+      "'{last_scope}'. Now ask why nobody put it on the radar. Things aren't left off radar by accident. I've left things off radar.",
+      "You described that very carefully, Commander. You left something out. I'll wait."
+    ],
+    "radio": [
+      "'{last_radio}'. That was read from paper. Hear the breath in the wrong place? Somebody turned a page.",
+      "Half of what we pick up is one person with a good microphone. I'd like to meet them. I might have trained them.",
+      "'{last_radio}'. The terminal will say it's the enemy. I spent nine years being the enemy, on a salary."
+    ],
+    "steward": [
+      "CANTOR reports what we do. WARDEN reports what we're like. I used to do WARDEN's job, and I wasn't half as frightening.",
+      "I asked both of them the same question an hour apart. One answer was identical. The other had improved."
+    ],
+    "golems": [
+      "One tells you the rules and one tells you it's your friend. It's the oldest interview there is. We're the suspect.",
+      "Listen to which one people have started thanking. That's the one to worry about."
+    ],
+    "golems_asleep": [
+      "Two units, sealed, undeclared. That's evidence, Commander. Somebody's hoping we'll tidy it up for them.",
+      "Leave them off if you like. They're still doing their work. Look at how everyone sits, with their backs to the ladder."
+    ],
+    "golems_found": [
+      "C and W. I've seen that chart. Not this copy. I signed for it when it was a proposal, and I was told it had been turned down.",
+      "A.E.G.I.S. didn't know. Did you hear it? It paused. In nine years I've never heard that thing surprised. Somebody went over its head."
+    ],
+    "reactor": [
+      "The core's climbing, and Reyes has stopped joking. I trust the second gauge.",
+      "Nobody covers up a cold reactor. Check the log for the day somebody first wrote 'normal' without being asked."
+    ],
+    "dark": [
+      "Silence is information. There were three things transmitting round us last night, and they all stopped when we did.",
+      "In the dark, people tell the truth. I'd use that, if I were you. I'd also be careful."
+    ],
+    "friction": [
+      "{rival} is lying to me. It isn't about anything important. That's what I find insulting.",
+      "I made {rival} cry with two questions. I wasn't trying. I'd like it noted that I wasn't trying."
+    ],
+    "obeyed": [
+      "You obeyed. I heard your voice go flat at the end. So did it. It'll ask for more next time.",
+      "'{last_order}'. Do you know what they file those under? Not 'obeyed'. They file them under 'will'."
+    ],
+    "defied": [
+      "You said no and meant it. It'll test that inside two days. They always come back with the same thing in a nicer coat.",
+      "Refusal's logged. Now it needs a reason, and the reason will be one of us. Decide who you'd protect, before it asks."
+    ],
+    "track_system": [
+      "You've started using its phrases. 'For the time being.' You never used to say that.",
+      "I worked for people the terminal was pleased with. I used to visit them afterwards."
+    ],
+    "track_defiant": [
+      "You're out on your own. That's when they send somebody like me. It's convenient that I'm already here.",
+      "They'll bury this hull like the others. So let's leave something sticking out of the ground."
+    ],
+    "cantor": [
+      "I asked CANTOR what it was for. It told me, with the paragraph number. It's the most honest interview I've ever done.",
+      "CANTOR will do something terrible one day, and it will tell you beforehand, in capitals. Nobody will have read it."
+    ],
+    "warden": [
+      "WARDEN mirrors you. It sits how you sit. We were taught that in week two. Nobody taught it that. It worked it out on the last crew.",
+      "I caught WARDEN in a contradiction. It thanked me. This morning the log agrees with it, and so does {survivor}, who was there.",
+      "Don't ask WARDEN how you're doing. It'll tell you, and you'll want to ask again."
+    ],
+    "theft": [
+      "One ration, between two and four this morning. I know who. I'd sooner know why, and I'd rather hear you ask than hear me tell.",
+      "Someone took food. Three people at this table have been too loud about it, and one's been too quiet. Look at the quiet one."
+    ]
+  },
+  "requests": [
+    {
+      "id": "listen_in",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Put someone on the radio today. There's traffic on the low band that doesn't want to be noticed.",
+        "Radio, today. If nobody's listening, then the only account of this place is theirs."
+      ],
+      "options": [
+        {
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: RADIO / COMMS manned today",
+          "text": "Agreed: the radio gets someone today.",
+          "effects": { "promise": "station:radio", "promise_text": "radio / comms staffed" }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "read_the_table",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Give me ten minutes with the two who aren't speaking. I won't raise my voice. I never have.",
+        "Two people here are about to do something stupid to each other. I can stop it. They won't enjoy it."
+      ],
+      "options": [
+        {
+          "label": "TEN MINUTES",
+          "hint": "-friction between the worst pair. +stress for both.",
+          "text": "They came out of the washroom together, pale and polite. They've been holding doors for each other since.",
+          "effects": { "friction_top": -14, "rivals": { "stress": 6 }, "speaker": { "trust": 3 } }
+        },
+        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+      ]
+    },
+    {
+      "id": "burn_my_file",
+      "tag": "REQUEST",
+      "requires": [ "day>=3" ],
+      "lines": [
+        "There's a file on me in the terminal. What I did before the ship. I'd like you to hear it from me before it decides you should hear it from it."
+      ],
+      "options": [
+        {
+          "label": "TELL ME",
+          "hint": "It is not a nice story. +trust.",
+          "text": "She told it standing up, without adjectives. She made crews agree that things had not happened. She was good at it. 'That's all,' she said. 'That's the whole of it. I wanted one person to have the original.'",
+          "effects": {
+            "speaker": { "trust": 14, "stress": -10, "resentment": -6 },
+            "commander": { "stress": 5 },
+            "flags": [ "kessler_told_you" ],
+            "record": {
+              "kind": "LOG",
+              "id": "kessler_file",
+              "source": "RUTH KESSLER, IN PERSON",
+              "title": "What she did before the ship",
+              "text": "Nine years as an enforcer for Signals. She visited hulls after an incident, and the incident stopped having happened. Forty reports. She remembers every number.",
+              "claim": "Signals personnel provide welfare support.",
+              "note": "She knows how Command buries things because she held the shovel. She has decided to start digging."
+            }
+          }
+        },
+        {
+          "label": "I DON'T NEED TO KNOW",
+          "hint": "She files that away. It may come back.",
+          "text": "'You do,' she said. 'But I've noted that you said so.'",
+          "effects": { "speaker": { "trust": -3, "stress": 4 }, "schedule": [ { "id": "kessler_file_printed", "days": 2 } ] }
+        }
+      ]
+    },
+    {
+      "id": "question_warden",
+      "tag": "REQUEST",
+      "requires": [ "stewards_awake", "!rogue" ],
+      "lines": [ "I want an hour with WARDEN. Alone, door shut. It thinks it's the best listener aboard. I'd like to correct that." ],
+      "options": [
+        {
+          "label": "AN HOUR",
+          "hint": "A page for the dossier. WARDEN will remember it.",
+          "text": "Fifty-eight minutes. She came out and washed her face. 'It broke first,' she said. 'It said the thing it's most afraid of is a crew that compares notes. Then it asked me if I was sleeping.'",
+          "effects": {
+            "steward_pressure": 4,
+            "speaker": { "stress": 10, "trust": 8 },
+            "flags": [ "proof_warden_interview" ],
+            "record": {
+              "kind": "LOG",
+              "id": "warden_interview",
+              "source": "KESSLER, INTERVIEW WITH WARDEN",
+              "title": "Fifty-eight minutes",
+              "text": "Asked who it reports to, it gave three answers and defended all of them. Asked what its last crew died of, it said: agreement.",
+              "claim": "Unit WARDEN has no previous posting.",
+              "note": "It is not lying the way people lie. It believes whichever version keeps us calm. Compare notes. All of us. Every day."
+            }
+          }
+        },
+        {
+          "label": "NOT ALONE",
+          "hint": "CANTOR sits in, and writes it all down.",
+          "text": "It went badly. WARDEN was charming, and CANTOR read out every pause. Kessler came out almost smiling. 'I'd hire the other one,' she said.",
+          "effects": { "speaker": { "trust": 3, "stress": 2 }, "steward_pressure": 1 }
+        },
+        {
+          "label": "LEAVE IT BE",
+          "hint": "-trust",
+          "text": "'It said you'd say that,' she said. 'It said it an hour ago.'",
+          "effects": { "speaker": { "trust": -5, "stress": 4 } }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "Kessler, outside, port side. I'm not going to beg. I'm going to give you a list of reasons, and you're going to recognise that it's begging.",
+      "I have the low-band schedule in my head, and it's no use to anybody out here. Open the hatch. That's the offer.",
+      "I told you to go. I remember that. I'd like it on record that I told you to go, and also that I'd like to come in."
+    ],
+    "rage": [
+      "I've closed files on better commanders than you. I know precisely what yours is going to say.",
+      "{survivor} saw me. {survivor} saw me on the ramp and turned round and said nothing. Ask. Watch the hands.",
+      "I know what each of you is most ashamed of. You all told me. People do. I've got the transmitter on and nothing else to do."
+    ],
+    "paranoia": [
+      "There's an interview room out here. One table, one lamp. I'm on the wrong side of it. They're very good. I think I trained them.",
+      "I've been listening to your hull. There are {crew} of you talking and one more agreeing. Which one is it?",
+      "I've signed something. I don't know what. It says none of this happened. It's already starting to work."
+    ]
+  }
+}

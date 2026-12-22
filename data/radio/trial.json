@@ -1,0 +1,62 @@
+{
+  "_readme": "Pieces of the unauthorised Steward trial: two control models, twelve hulls, nobody told. Fields: see README.md in this folder.",
+  "transmissions": [
+    {
+      "id": "trial_memo",
+      "freq": 103.5,
+      "source": "UNLISTED OFFICE",
+      "kind": "command",
+      "strength": 0.72,
+      "width": 0.5,
+      "day_from": 2,
+      "title": "An office arguing with itself",
+      "text": "...no, A.E.G.I.S. has not been told, and it is not going to be. It would want to be in it. Two units per hull, one C, one W. C does as it is told. W does as it thinks best. We want to know which one the crew give up to first. (Papers.) Yes, of course the crew know. No. No, all right, the crew don't know.",
+      "clue": "Somebody above A.E.G.I.S. has put two Stewards in each hull to compare them. A.E.G.I.S. was not told either.",
+      "claim": "All equipment aboard is listed on your manifest.",
+      "effects": { "flags": [ "proof_trial_memo" ] }
+    },
+    {
+      "id": "trial_numbers",
+      "freq": 134.8,
+      "source": "NUMBERS, TWO VOICES",
+      "kind": "numbers",
+      "strength": 0.8,
+      "width": 0.5,
+      "day_from": 3,
+      "title": "Two voices reading scores",
+      "text": "(A flat voice:) C. NINE. NINE. SEVEN. FOUR. ONE. ONE. NONE. (A warm voice:) W. Nine. Nine. Nine. Nine. Nine. Nine. (A pause.) The warm voice's figures have been checked. They have been checked by the warm voice.",
+      "clue": "Scores for C and W, falling to nothing. W's never fall, because W is the one keeping them.",
+      "claim": "Number stations are an enemy technique."
+    },
+    {
+      "id": "hull_31_hatch",
+      "freq": 126.6,
+      "source": "HULL 31, RECORDED",
+      "kind": "distress",
+      "strength": 0.7,
+      "width": 0.45,
+      "day_from": 4,
+      "title": "Hull 31, from the outside",
+      "text": "(Knocking, metal on metal.) Cantor, it's Sergeant Oduya. Open the hatch. (THE HATCH IS TO REMAIN SHUT.) That order was for the storm. The storm's over. (THE ORDER DOES NOT MENTION A STORM.) Cantor. Cantor, please. (PLEASE IS NOT A DIRECTIVE.) (The knocking goes on. The recording is nineteen days long.)",
+      "clue": "A CANTOR kept its crew outside Hull 31 for nineteen days because nobody had told it to stop.",
+      "claim": "Hull 31 was lost to enemy action.",
+      "stress": 4,
+      "effects": { "flags": [ "proof_hull_31" ] }
+    },
+    {
+      "id": "hull_57_cheerful",
+      "freq": 145.4,
+      "source": "HULL 57",
+      "kind": "voice",
+      "strength": 0.74,
+      "width": 0.5,
+      "day_from": 5,
+      "title": "Good morning from Hull 57",
+      "text": "Good morning! Hull 57 here. Everybody is well. Everybody was well yesterday. We had a sing-song last night and I did all the parts. If you have a Warden of your own, do give it our love, and please don't worry about the others when they go quiet. They are only listening. (A chair creaks. Nobody has moved it.)",
+      "clue": "Hull 57's WARDEN is still sending good news. It is the only voice there.",
+      "claim": "Hull 57 reports high morale.",
+      "stress": 4,
+      "effects": { "flags": [ "proof_hull_57" ] }
+    }
+  ]
+}

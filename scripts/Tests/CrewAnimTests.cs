@@ -45,16 +45,16 @@ public static class CrewAnimTests
         Check("anim: the last step into the shower is walked, not slid", steps && a.Action == CrewAction.Shower && a.Settled);
 
         var acts = System.Enum.GetValues<CrewAction>().Where(x => x <= CrewAction.Shower).ToArray(); // the rest are the Stewards'
-        string[] six = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova" };
-        var gaps = string.Join(" ", from id in six from x in acts from f in Facings.All where CrewSheets.Find(id, x, f) == null select $"{id}:{x}/{f}");
-        Check("anim: all six people have a sheet for every action in every facing", gaps == "", gaps);
+        string[] all = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "pereira", "novak", "kessler" };
+        var gaps = string.Join(" ", from id in all from x in acts from f in Facings.All where CrewSheets.Find(id, x, f) == null select $"{id}:{x}/{f}");
+        Check("anim: all nine people have a sheet for every action in every facing", gaps == "", gaps);
         Check("anim: left-hand views mirror the right-hand sheets", CrewSheets.Find("hale", CrewAction.Walk, Facing.SW) is { Mirrored: true }
             && CrewSheets.Find("hale", CrewAction.Walk, Facing.NW) is { Mirrored: true } && CrewSheets.Find("hale", CrewAction.Walk, Facing.NE) is { Mirrored: false });
         // Brandt's shoulder plate and Tanaka's satchel sit on one side, so their left-hand views are drawn, never flipped
         CrewAction[] standing = { CrewAction.Idle, CrewAction.Walk, CrewAction.OperateStation, CrewAction.Sit, CrewAction.EatDrink };
         Check("anim: lopsided people use their own left-hand sheets", new[] { "brandt", "tanaka" }.All(id => standing.All(x =>
             CrewSheets.Find(id, x, Facing.SW) is { Mirrored: false } && CrewSheets.Find(id, x, Facing.NW) is { Mirrored: false })));
-        var bad = string.Join(" ", from id in six from x in acts from f in Facings.All let s = CrewSheets.Find(id, x, f)
+        var bad = string.Join(" ", from id in all from x in acts from f in Facings.All let s = CrewSheets.Find(id, x, f)
             where s is { } v && !(v.Tex.GetWidth() % v.FrameSize == 0 && v.Clip.Loop.Concat(v.Clip.Intro).All(n => n >= 0 && n < v.Frames)) select $"{id}:{x}/{f}");
         Check("anim: every frame a clip names exists in the sheet", bad == "", bad);
         // a missing sheet (a new recruit) must still have the one approved sprite to fall back on

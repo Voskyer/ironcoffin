@@ -39,7 +39,8 @@ for wall, name, shift in [("fuse_panel", "cab_relay", 12), ("gauges", "cab_gauge
 
 # ---- one bunk per person: same frame, their own blanket ----
 BLANKETS = {"hale": (0.12, 0.45, 1.05), "okafor": (0.40, 0.30, 0.95), "brandt": (0.01, 0.50, 0.95), "reyes": (0.58, 0.40, 1.05),
-            "tanaka": (0.10, 0.08, 1.30), "volkova": (0.78, 0.25, 0.95)}
+            "tanaka": (0.10, 0.08, 1.30), "volkova": (0.78, 0.25, 0.95),
+            "pereira": (0.12, 0.22, 1.35), "novak": (0.07, 0.62, 1.10), "kessler": (0.57, 0.16, 0.62)}
 for who, (hue, sat, val) in BLANKETS.items():
     for part in ("head", "foot"):
         im = load("props/bunk_" + part)
@@ -147,7 +148,7 @@ for x in range(20, 44):                                          # turntable rin
             peri.putpixel((x, y), rgb("a86a1c" if d < 0.95 else INK))
 save(peri, "periscope")
 
-# ---- seats: 32x32, ground centre at (16, 22), pad 10px up. A different one at every place (no clones); the first six are personal ----
+# ---- seats: 32x32, ground centre at (16, 22), pad 10px up. A different one at every place (no clones); nine of them are personal ----
 def seat(name, shape, pad, pad_dark):
     im = Image.new("RGBA", (32, 32))
     inside = {"stool": lambda dx, dy: (dx / 10) ** 2 + (dy / 5) ** 2, "crate": lambda dx, dy: abs(dx) / 13 + abs(dy) / 6.5,
@@ -183,6 +184,7 @@ def seat(name, shape, pad, pad_dark):
 
 for name, shape, pad, dark in [("hale", "stool", "8a7443", "5a4a2c"), ("okafor", "crate", "4b5235", "2f3423"), ("brandt", "drum", "8a4726", "5e2f1c"),
                                ("reyes", "stool", "46586a", "2b3a48"), ("tanaka", "stool", "cdbf9c", "8a7443"), ("volkova", "crate", "666c6a", "363b3d"),
+                               ("pereira", "crate", "cdbf9c", "8a7443"), ("novak", "drum", "a86a1c", "6b4414"), ("kessler", "stool", "363b3d", "16181a"),
                                ("spare_a", "drum", "6f7750", "4b5235"), ("spare_b", "stool", "6e1718", "3a0d0e"),
                                ("down_a", "drum", "6b4414", "5a4a2c"), ("down_b", "stool", "5e2f1c", "3a1d14"), ("down_c", "crate", "8a7443", "5a4a2c")]:
     seat(name, shape, pad, dark)

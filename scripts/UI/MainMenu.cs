@@ -9,7 +9,7 @@ namespace IronCoffin.UI;
 /// and four keys: NEW RUN, CONTINUE (only with a valid save), OPTIONS, QUIT.</summary>
 public partial class MainMenu : Control
 {
-    public const string Ticker = "SECTOR: UNKNOWN  //  HULL SEALED  //  A.E.G.I.S. STANDBY  //  CREW: 6 IN HYPERSLEEP ROTATION  //  " +
+    public const string Ticker = "SECTOR: UNKNOWN  //  HULL SEALED  //  A.E.G.I.S. STANDBY  //  CREW: 9 IN HYPERSLEEP ROTATION  //  " +
                                  "DECK 3 BAYS A / B: SEALED, NO RECORD  //  REACTOR: IDLE 3,650 DAYS  //  LAST ORDER RECEIVED: NONE  //  ";
     public Button NewRunKey { get; private set; }
     public Button ContinueKey { get; private set; }

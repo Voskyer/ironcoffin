@@ -37,7 +37,7 @@
     ],
     "rescued": [
       "{rescued}'s suit gauge says they've been dead for days. Machines don't lie. So I'd like someone to explain {rescued} to me.",
-      "Good. Six is right. The scrubbers are rated for eight, did anybody ever wonder why eight?"
+      "Good. That's the right number. The scrubbers are rated for eleven, did anybody ever wonder why eleven?"
     ],
     "came_back": [
       "I got in. I'd worked out four ways to break in if you didn't open it. One of them would've worked. You'd have hated it.",
@@ -98,6 +98,18 @@
     "track_defiant": [
       "So we're off the leash. Good. Now I can take the cover off that terminal. No? Later. I'm patient. I'm not patient.",
       "No more orders. Then everything aboard only does what it's built to do. I can work with that. I'm built to keep you lot breathing."
+    ],
+    "cantor": [
+      "CANTOR's honest. It's a very big switch with legs. If it kills us it'll be because somebody typed it wrong, and I can live with that. Well. I can't.",
+      "I told CANTOR to 'keep an eye on her' and it did. Watched the core go to eighty. Didn't touch a thing. An eye was what I'd asked for."
+    ],
+    "warden": [
+      "Machines don't lie. That's my whole religion, Commander. WARDEN told me the core was at fifty, and I put my hand on her and lost the skin. So now what do I believe?",
+      "WARDEN's got a loop in it where the sums should be. It works out the answer it wants and goes back and changes the question."
+    ],
+    "theft": [
+      "Somebody's been at the stores. I'd say check the grease on the hinge. It isn't mine. Mine's a better grease.",
+      "A tin's gone. Mass doesn't vanish. It's gone into somebody, and they're sitting at this table, conserving."
     ]
   },
   "requests": [
@@ -106,7 +118,7 @@
       "lines": [ "Let's bleed some heat through the coolant loop before she asks us to.", "Somebody on the coolant loop today. She's been hinting." ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: staff COOLANT / VENTING today", "text": "Agreed: the coolant loop gets someone today.",
+          "label": "GOOD. WE'LL DO IT", "hint": "Promise: COOLANT / VENTING manned today", "text": "Agreed: the coolant loop gets someone today.",
           "effects": { "promise": "station:coolant", "promise_text": "coolant / venting staffed" }
         },
         { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }

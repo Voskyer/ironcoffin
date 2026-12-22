@@ -38,8 +38,8 @@ public partial class TankScene
             if (Who(Sv.S(rec, "id")) is { Inert: false } c)
                 c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, Sv.Pos(rec["dest"])));
 
-        CareOpen = RadioOpen = false;
+        CareOpen = RadioOpen = DutyOpen = false;
         SetDeck(Sv.I(tank, "deck", 1));
-        Hint = Planning ? "RESUMED. Set crew care [C], assign stations, END DAY when ready." : "";
+        Hint = Planning ? "RESUMED. Set crew care [C], duty board [Z], END DAY when ready." : "";
     }
 }

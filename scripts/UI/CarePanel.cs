@@ -26,10 +26,10 @@ public partial class CarePanel : CanvasLayer
         AddChild(_root);
         var panel = UiKit.Panel(UiKit.Phosphor, 12);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
-        panel.OffsetLeft = -590; panel.OffsetRight = 590; panel.OffsetTop = 112;
+        panel.OffsetLeft = -590; panel.OffsetRight = 590; panel.OffsetTop = 100;
         _root.AddChild(panel);
         var v = new VBoxContainer();
-        v.AddThemeConstantOverride("separation", 8);
+        v.AddThemeConstantOverride("separation", 4);
         panel.AddChild(v);
         var titleRow = new HBoxContainer();
         titleRow.AddThemeConstantOverride("separation", 16);
@@ -55,8 +55,8 @@ public partial class CarePanel : CanvasLayer
         v.AddChild(_totals); v.AddChild(_quota);
         v.AddChild(UiKit.Label("DAY works 0600+1200, NIGHT works 1800+0000, DOUBLE works all four and is exhausting. Off-shift crew eat, wash, relax and sleep.\n" +
                                "A double shift gives up its last watch if you grant that person a slot. Stewards work all four watches.", 12, UiKit.PhosphorDim));
-        var close = UiKit.Button("[ENTER] DONE, ASSIGN STATIONS >", 16, heavy: true);
-        close.CustomMinimumSize = new Vector2(0, 40);
+        var close = UiKit.Button("[ENTER] DONE, WHO WORKS WHERE >", 16, heavy: true);
+        close.CustomMinimumSize = new Vector2(0, 34);
         close.Pressed += () => Tank.CareOpen = false;
         v.AddChild(close);
     }

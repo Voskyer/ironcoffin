@@ -186,7 +186,7 @@ public static class InfraTests
         Check("save/load: day, phase and deck toggle", ns.Day == sim.Day && n.Cycle.Phase == DayPhase.Planning && n.CurrentDeck == 0);
         var nReyes = n.Crew.First(c => c.Id == "reyes");
         Check("save/load: crew stats, plates, shifts and posts", n.Crew.Count == t.Crew.Count && nReyes != reyes && nReyes.Food == Share.Extra && nReyes.Shift == ShiftKind.Night
-            && nReyes.Hygiene == 33.25f && nReyes.AssignedStation == "reactor" && nReyes.OnStation && nReyes.Deck == 2 && ns.Staffed("reactor"));
+            && nReyes.Hygiene == 33.25f && nReyes.AssignedStation == "reactor" && nReyes.Forced == reyes.Forced && nReyes.Zone == reyes.Zone && nReyes.OnStation && nReyes.Deck == 2 && ns.Staffed("reactor"));
         var nSteward = n.Crew.First(c => c.IsSteward);
         Check("save/load: Steward battery, oil and post", nSteward.Battery == t.Crew.First(c => c.IsSteward).Battery && nSteward.AssignedStation == "scope" && ns.Staffed("scope"));
         Check("save/load: inventory", ns.Pucks == 9f && ns.Batteries == 2f && ns.Rations == sim.Rations && ns.Water == sim.Water && ns.Coolant == sim.Coolant
@@ -195,7 +195,7 @@ public static class InfraTests
             && n.Aegis.Defied == t.Aegis.Defied && n.Aegis.Deferred == t.Aegis.Deferred && (n.Aegis.Pending?.Code ?? "") == (t.Aegis.Pending?.Code ?? ""));
         Check("save/load: radio intercepts and dial", n.Radio.Log.Count == t.Radio.Log.Count && n.Radio.Heard("numbers_orders") && Mathf.IsEqualApprox(n.Radio.Frequency, 121.5f)
             && n.Radio.Log.Select(i => i.Day).SequenceEqual(t.Radio.Log.Select(i => i.Day)));
-        Check("save/load: abandoned crew are still abandoned", n.Run.Abandoned.Select(c => c.Id).OrderBy(x => x).SequenceEqual(new[] { "brandt", "tanaka", "volkova" }));
+        Check("save/load: abandoned crew are still abandoned", n.Run.Abandoned.Select(c => c.Id).OrderBy(x => x).SequenceEqual(new[] { "brandt", "kessler", "novak", "pereira", "tanaka", "volkova" }));
         Check("save/load: alignment, flags, Steward stance, grudges and scheduled consequences", ns.Story.Alignment == sim.Story.Alignment && ns.Story.Track == Track.Defiant
             && ns.Story.Has("proof_air") && ns.Story.Has("hatch_opened") && ns.Story.Flags.SetEquals(sim.Story.Flags) && ns.Story.Stage == StewardStage.Logging
             && ns.Story.Pressure == sim.Story.Pressure && ns.Story.FrictionOf("okafor", "reyes") == 44f && ns.Story.Due.SequenceEqual(sim.Story.Due)
@@ -204,8 +204,8 @@ public static class InfraTests
             && ns.Story.Dossier.Select(d => d.Kind + d.Id + d.Text).SequenceEqual(sim.Story.Dossier.Select(d => d.Kind + d.Id + d.Text))
             && new[] { "RADIO", "SCOPE", "HATCH", "LOG" }.All(k => ns.Story.Dossier.Any(d => d.Kind == k))
             && n.Scope.Charge == t.Scope.Charge && n.Scope.Charge < 100f && n.Hatch.OpenedDay == sim.Day && n.Hatch.Refusal != "");
-        Check("save/load: care slots, promises and the tracked contact", ns.Care.GetValueOrDefault(CareKind.Shower)?.Id == "okafor" && ns.Promises.Count == 1
-            && ns.Promises[0].To == nReyes && ns.Threat.Active && ns.Threat.Distance == 77f && ns.Threat.Kind == "UNKNOWN MASS");
+        Check("save/load: care slots, promises and the tracked contact", ns.Care.GetValueOrDefault(CareKind.Shower)?.Id == "okafor" && ns.Promises.Count == sim.Promises.Count
+            && ns.Promises.Any(p => p.To == nReyes) && ns.Threat.Active && ns.Threat.Distance == 77f && ns.Threat.Kind == "UNKNOWN MASS");
 
         // ---- the loaded run and the run that was never interrupted play out the same day ----
         foreach (var scene in new[] { t, n }) { scene.Cycle.WatchDelay = 0f; scene.Cycle.BroadcastChance = 0.5f; scene.Cycle.StoryChance = 0.45f; scene.Sim.ContactChance = 0.3f; }

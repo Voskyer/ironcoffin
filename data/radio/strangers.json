@@ -13,7 +13,7 @@
       "effects": { "flags": [ "proof_forecast" ] }
     },
     {
-      "id": "child_counting", "freq": 99.6, "source": "UNKNOWN", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 5, "title": "A child counting",
+      "id": "child_counting", "freq": 90.1, "source": "UNKNOWN", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 5, "title": "A child counting",
       "text": "(A child, close to the microphone, bored.) ...ninety-seven, ninety-eight, ninety-nine, a hundred. Coming, ready or not. (Footsteps going away. The microphone is left on. After a long while a door opens, and an adult says: 'Who left this on?')",
       "clue": "A child is playing hide and seek near a live transmitter.", "claim": "There are no non-combatants in the sector.", "stress": 3
     },

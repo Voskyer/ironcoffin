@@ -35,6 +35,10 @@ public sealed class StoryState
     /// <summary>Extra Steward hostility on top of low compliance. Fades a little every day.</summary>
     public float Pressure;
     public string LostId = "", RescuedId = "";
+    /// <summary>Who forced the galley lockers last night.</summary>
+    public string ThiefId = "";
+    /// <summary>How many stages WARDEN is ahead of what anyone was told, today (0 or 1).</summary>
+    public int WardenDrift;
     /// <summary>The day a false radar return is on the screen, and where.</summary>
     public int GhostDay;
     public float GhostBearing;
@@ -70,7 +74,7 @@ public sealed class StoryState
             ["alignment"] = Alignment, ["flags"] = Sv.Strings(Flags.OrderBy(f => f, StringComparer.Ordinal)),
             ["due"] = new Godot.Collections.Array(Due.Select(d => (Variant)new Dict { ["id"] = d.id, ["day"] = d.day })),
             ["friction"] = friction, ["locked"] = Sv.Strings(Locked.OrderBy(f => f, StringComparer.Ordinal)),
-            ["stage"] = (int)Stage, ["pressure"] = Pressure, ["lost"] = LostId, ["rescued"] = RescuedId,
+            ["stage"] = (int)Stage, ["pressure"] = Pressure, ["lost"] = LostId, ["thief"] = ThiefId, ["warden_drift"] = WardenDrift, ["rescued"] = RescuedId,
             ["ghost_day"] = GhostDay, ["ghost_bearing"] = GhostBearing,
             ["dossier"] = new Godot.Collections.Array(Dossier.Select(r => (Variant)new Dict
             {
@@ -88,7 +92,7 @@ public sealed class StoryState
         Friction.Clear();
         foreach (var (pair, v) in Sv.D(d, "friction")) Friction[pair.AsString()] = v.AsSingle();
         Locked.Clear(); Locked.UnionWith(Sv.Strings(d, "locked"));
-        Stage = (StewardStage)Sv.I(d, "stage"); Pressure = Sv.F(d, "pressure"); LostId = Sv.S(d, "lost"); RescuedId = Sv.S(d, "rescued");
+        Stage = (StewardStage)Sv.I(d, "stage"); Pressure = Sv.F(d, "pressure"); LostId = Sv.S(d, "lost"); ThiefId = Sv.S(d, "thief"); WardenDrift = Sv.I(d, "warden_drift"); RescuedId = Sv.S(d, "rescued");
         GhostDay = Sv.I(d, "ghost_day"); GhostBearing = Sv.F(d, "ghost_bearing");
         Dossier.Clear();
         Dossier.AddRange(DataFile.Objects(d, "dossier").Select(r => new Record

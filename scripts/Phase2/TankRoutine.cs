@@ -16,7 +16,7 @@ public partial class TankScene
     /// <summary>Dawn: everyone wakes in a bunk (day 1 they are still standing under the hull hatch).</summary>
     void PutCrewInBunks()
     {
-        CareOpen = false;
+        CareOpen = DutyOpen = false;
         if (Sim.Day == 1) return;
         var taken = new HashSet<GridPos>();
         foreach (var c in LivingCrew)
@@ -54,7 +54,6 @@ public partial class TankScene
 
     void BeginPlanning()
     {
-        Hint = "PLANNING: set crew care [C], then click a crewmate and a station. END DAY when ready.";
         SetDeck(CurrentDeck);
         CareOpen = true;
         if (Sim.Story.Locked.FirstOrDefault() is { } sealed_) Sim.Say($"{TankLayout.NameOf(sealed_)} is SEALED by a Steward today.");
@@ -62,11 +61,9 @@ public partial class TankScene
         {
             c.FinishPath();
             c.Activity = Activity.Idle;
-            if (c.AssignedStation is { } old && Sim.Story.Locked.Contains(old)) { c.AssignedStation = null; c.Post = null; }
-            // yesterday's job carries over until you change it
-            if (c.AssignedStation != null) Assign(c, StationById(c.AssignedStation));
         }
-        Hint = "PLANNING: set crew care [C], then click a crewmate and a station. END DAY when ready.";
+        Replan(); // yesterday's zones stand until you change them
+        Hint = "PLANNING: crew care [C], duty board [Z]. Everyone works their zone by themselves. END DAY when ready.";
     }
 
     /// <summary>Shift change: on-shift crew head for their post, everyone else for the living space that fits their activity.</summary>
@@ -78,10 +75,16 @@ public partial class TankScene
         {
             c.OnStation = false;
             bool onShift = Sim.OnShift(c, Sim.Watch) && c.Post != null;
+            if (Sim.OnRounds(c, Sim.Watch)) { c.Speed = c.Deck == c.Zone.Deck() ? WalkSpeed : ShiftChangeSpeed; if (c.IsMoving) c.Stop(); continue; } // see Roam
             var goal = onShift ? c.Post.Value : LivingSpot(c, taken);
             taken.Add(goal);
             c.Speed = ShiftChangeSpeed;
             c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, goal));
+        }
+        foreach (var u in Crew.Where(c => c.IsSteward && !c.Inert && c.Post != null))
+        {
+            u.Speed = StewardShiftSpeed;
+            SendTo(u, u.Post.Value);
         }
     }
 
@@ -90,9 +93,15 @@ public partial class TankScene
     {
         foreach (var c in LivingCrew)
         {
+            if (Sim.OnRounds(c, Sim.Watch)) { c.OnStation = false; if (c.Deck != c.Zone.Deck()) c.FinishPath(); continue; } // still walking, and that is the job
             c.FinishPath();
             c.Speed = WalkSpeed;
             c.OnStation = Sim.OnShift(c, Sim.Watch) && c.Post != null;
+        }
+        foreach (var u in Crew.Where(c => c.IsSteward && !c.Inert))
+        {
+            if (u.Post != null) { u.FinishPath(); u.OnStation = true; }
+            u.Speed = CrewRoster.StewardSpeed;
         }
     }
 
@@ -119,7 +128,7 @@ public partial class TankScene
             if (c.IsDead) continue;
             var pose = CrewPoses.For(this, c);
             c.Anim.Tick(pose, c.Deck, dt);
-            if (c.IsSteward) c.Anim.Eye = StewardLook.EyeColor(c, Sim.Story.Stage, _anim);
+            if (c.IsSteward) c.Anim.Eye = StewardLook.EyeColor(c, Sim.StageOf(c), _anim);
             if (!c.IsMoving) c.Facing = pose.Facing; // so they set off from the way they were looking
         }
     }

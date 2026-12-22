@@ -14,7 +14,7 @@ public partial class CrewAnimPreview : Node2D
     {
         (CrewAction.Idle, "IDLE"), (CrewAction.Walk, "WALK"), (CrewAction.OperateStation, "OPERATE"), (CrewAction.EatDrink, "SIT / EAT"),
     };
-    static readonly string[] Ids = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "steward1", "steward2" };
+    static readonly string[] Ids = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "pereira", "novak", "kessler", "steward1", "steward2" };
     static readonly Vector2 Origin = new(-330, -190), Step = new(130, 118);
     bool Machine => Ids[_who].StartsWith("steward");
     static readonly StewardStage[] Moods = { StewardStage.Docile, StewardStage.Docile, StewardStage.Logging, StewardStage.Lockdown };

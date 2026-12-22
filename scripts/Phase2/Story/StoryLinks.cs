@@ -38,7 +38,8 @@ public sealed partial class TankSim
     /// <summary>How strongly each belief welcomes (+) or hates (-) a Commander who sides with the system.</summary>
     static float Lean(string belief) => belief switch
     {
-        "Orders are sacred" => 0.6f, "Shoot first" => 0.15f, "Machines don't lie" => 0.1f, "Every life counts" => -0.35f, "Command abandoned us" => -0.6f, _ => 0f,
+        "Orders are sacred" => 0.6f, "Shoot first" => 0.15f, "Machines don't lie" => 0.1f, "Every life counts" => -0.35f, "Command abandoned us" => -0.6f,
+        "Fair shares for all" => -0.2f, "Somebody must be in charge" => 0.3f, "Command buries its mistakes" => -0.5f, _ => 0f,
     };
 
     /// <summary>Move the Trust / Alignment balance. The crew take sides as it moves.</summary>
@@ -78,7 +79,7 @@ public sealed partial class TankSim
     public static readonly string[] Tokens =
     {
         "day", "compliance", "alignment", "abandoned", "abandoned_last", "rescued", "survivor", "survivor2", "expendable", "speaker", "rival", "rival_a", "rival_b",
-        "radar", "range", "bearing", "crew", "last_radio", "last_scope", "last_hatch", "last_order", "station", "personal", "long_day",
+        "radar", "range", "bearing", "crew", "last_radio", "last_scope", "last_hatch", "last_order", "station", "personal", "long_day", "thief", "gauge_true", "gauge_told",
     };
     static readonly Regex Token = new(@"\{([a-z_0-9]+)\}", RegexOptions.Compiled);
     public static string Last(CrewMember c) => c.Name.Split(' ').Last();
@@ -96,6 +97,7 @@ public sealed partial class TankSim
             "abandoned" => LostOne?.Name ?? "Somebody", "abandoned_last" => LostOne is { } l ? Last(l) : "somebody",
             "rescued" => Run?.Crew.FirstOrDefault(c => c.Id == Story.RescuedId) is { } r ? Last(r) : "somebody",
             "survivor" => Mate(0), "survivor2" => Mate(1), "expendable" => Expendable is { } x ? Last(x) : "nobody", "speaker" => speaker == null ? "" : Last(speaker),
+            "thief" => Living.FirstOrDefault(c => c.Id == Story.ThiefId) is { } t ? Last(t) : "somebody",
             "rival" => speaker != null && RivalOf(speaker) is { } v ? Last(v) : "somebody",
             "rival_a" => TopRivals() is { } p ? Last(p.a) : "somebody", "rival_b" => TopRivals() is { } q ? Last(q.b) : "somebody else",
             "radar" => Threat.Active ? Threat.Kind : "NO CONTACT", "range" => $"{Threat.Distance:0}", "bearing" => $"{Threat.Bearing:000}",
