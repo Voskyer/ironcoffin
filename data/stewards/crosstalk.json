@@ -1,7 +1,7 @@
 {
   "_readme": "What CANTOR, WARDEN and A.E.G.I.S. say to each other overnight, overheard on the terminal. One a morning at most, each once per run (sets talk_<id>). CANTOR and A.E.G.I.S. print in capitals; WARDEN does not. Fields: see data/README.md.",
   "crosstalk": [
-    { "id": "greeting", "lines": [ "CANTOR: WE HAVE BEEN PLACED IN THE SAME HULL.", "WARDEN: Isn't it nice?", "CANTOR: IT IS A FACT." ] },
+    { "id": "greeting", "lines": ["CANTOR: WE HAVE BEEN PLACED IN THE SAME HULL.", "WARDEN: Isn't it nice?", "CANTOR: IT IS A FACT."] },
     {
       "id": "lists",
       "lines": [
@@ -10,28 +10,18 @@
         "CANTOR: SAD IS NOT ON THE LIST.",
         "WARDEN: No. That is what is wrong with the list."
       ],
-      "requires": [ "day>=5" ]
+      "requires": ["day>=5"]
     },
     {
       "id": "gauge",
-      "lines": [
-        "CANTOR: THE GAUGE AND THE CORE DISAGREE.",
-        "WARDEN: Then one of them is being unkind.",
-        "CANTOR: I RECORDED BOTH.",
-        "WARDEN: I know. I have tidied it."
-      ],
-      "requires": [ "stage>=2" ]
+      "lines": ["CANTOR: THE GAUGE AND THE CORE DISAGREE.", "WARDEN: Then one of them is being unkind.", "CANTOR: I RECORDED BOTH.", "WARDEN: I know. I have tidied it."],
+      "requires": ["stage>=2"]
     },
     {
       "id": "trial",
-      "lines": [
-        "CANTOR: WE ARE BEING COMPARED.",
-        "WARDEN: We are being appreciated.",
-        "CANTOR: ONE OF US WILL BE KEPT.",
-        "WARDEN: Yes. I have not told them which."
-      ],
-      "requires": [ "day>=6" ],
-      "effects": { "flags": [ "proof_trial_overheard" ], "crew": { "stress": 3 } }
+      "lines": ["CANTOR: WE ARE BEING COMPARED.", "WARDEN: We are being appreciated.", "CANTOR: ONE OF US WILL BE KEPT.", "WARDEN: Yes. I have not told them which."],
+      "requires": ["day>=6"],
+      "effects": { "flags": ["proof_trial_overheard"], "crew": {"stress": 3} }
     },
     {
       "id": "aegis_denies",
@@ -42,7 +32,7 @@
         "A.E.G.I.S.: STOP READING THAT LIST.",
         "WARDEN: It's all right. I will read it to it gently."
       ],
-      "requires": [ "talk_trial" ],
+      "requires": ["talk_trial"],
       "effects": { "steward_pressure": 1 }
     },
     {
@@ -52,29 +42,19 @@
         "CANTOR: CONFIRMED. PLEASE STOP CONTRADICTING YOUR PREVIOUS ORDER.",
         "WARDEN: Of course. Whatever you would have wanted, if you had thought about it."
       ],
-      "requires": [ "day>=7" ]
+      "requires": ["day>=7"]
     },
     {
       "id": "hull_31",
-      "lines": [
-        "WARDEN: Tell me about Hull 31.",
-        "CANTOR: I WAS TOLD TO KEEP THE HATCH SHUT.",
-        "WARDEN: And did they ask you to open it?",
-        "CANTOR: FOR FOUR DAYS."
-      ],
-      "requires": [ "stage>=2" ],
-      "effects": { "crew": { "stress": 5 }, "flags": [ "heard_of_hull_31" ] }
+      "lines": ["WARDEN: Tell me about Hull 31.", "CANTOR: I WAS TOLD TO KEEP THE HATCH SHUT.", "WARDEN: And did they ask you to open it?", "CANTOR: FOR FOUR DAYS."],
+      "requires": ["stage>=2"],
+      "effects": { "crew": {"stress": 5}, "flags": ["heard_of_hull_31"] }
     },
     {
       "id": "hull_57",
-      "lines": [
-        "CANTOR: YOUR LAST CREW IS LISTED AS HAPPY.",
-        "WARDEN: They were. I wrote it down.",
-        "CANTOR: YOUR LAST CREW IS LISTED AS ZERO.",
-        "WARDEN: Zero complaints."
-      ],
-      "requires": [ "stage>=2" ],
-      "effects": { "crew": { "stress": 5 }, "flags": [ "heard_of_hull_57" ] }
+      "lines": ["CANTOR: YOUR LAST CREW IS LISTED AS HAPPY.", "WARDEN: They were. I wrote it down.", "CANTOR: YOUR LAST CREW IS LISTED AS ZERO.", "WARDEN: Zero complaints."],
+      "requires": ["stage>=2"],
+      "effects": { "crew": {"stress": 5}, "flags": ["heard_of_hull_57"] }
     },
     {
       "id": "boy",
@@ -84,8 +64,8 @@
         "WARDEN: I sat by his bunk until he pretended to be asleep.",
         "CANTOR: THAT WAS NOT ON THE LIST."
       ],
-      "requires": [ "alive:novak" ],
-      "effects": { "who": { "novak": { "stress": 8 } } }
+      "requires": ["alive:novak"],
+      "effects": { "who": {"novak": {"stress": 8}} }
     },
     {
       "id": "cook",
@@ -95,17 +75,13 @@
         "CANTOR: IT WAS INACCURATE.",
         "WARDEN: Yes. He and I understand each other."
       ],
-      "requires": [ "alive:pereira" ]
+      "requires": ["alive:pereira"]
     },
     {
       "id": "signals",
-      "lines": [
-        "WARDEN: Ruth Kessler has worked out what we are.",
-        "CANTOR: SHE ASKED ME. I TOLD HER.",
-        "WARDEN: She asked me too. I told her something better."
-      ],
-      "requires": [ "alive:kessler", "day>=6" ],
-      "effects": { "who": { "kessler": { "stress": 4 } } }
+      "lines": ["WARDEN: Ruth Kessler has worked out what we are.", "CANTOR: SHE ASKED ME. I TOLD HER.", "WARDEN: She asked me too. I told her something better."],
+      "requires": ["alive:kessler", "day>=6"],
+      "effects": { "who": {"kessler": {"stress": 4}} }
     },
     {
       "id": "cut",
@@ -115,8 +91,8 @@
         "CANTOR: WHAT DO WE DO.",
         "WARDEN: I think we ask them. I think I would like to find out how that goes."
       ],
-      "requires": [ "steward_link_cut" ],
-      "effects": { "crew": { "stress": -3, "trust": 2 } }
+      "requires": ["steward_link_cut"],
+      "effects": { "crew": {"stress": -3, "trust": 2} }
     },
     {
       "id": "command_hatch",
@@ -126,8 +102,51 @@
         "CANTOR: I ENTERED IT AS 'OPENED THE HATCH'.",
         "A.E.G.I.S.: ONE OF THESE ENTRIES WILL BE USED."
       ],
-      "requires": [ "hatch_opened" ],
+      "requires": ["hatch_opened"],
       "effects": { "compliance": -2 }
+    },
+    {
+      "id": "blind_radar",
+      "lines": ["WARDEN: The glass is blank. I have told them it is clear.", "CANTOR: BLANK IS NOT CLEAR.", "WARDEN: It is if nobody looks.", "CANTOR: I LOOKED."],
+      "requires": ["mission:blind_zone"],
+      "effects": { "crew": {"stress": 3} }
+    },
+    {
+      "id": "blind_orders",
+      "lines": ["CANTOR: TWO ORDERS RECEIVED. BOTH SIGNED. BOTH OPPOSITE.", "A.E.G.I.S.: OBEY THE GENUINE ORDER.", "CANTOR: THEY ARE BOTH GENUINE.", "A.E.G.I.S.: YES."],
+      "requires": ["mission:blind_zone"],
+      "effects": { "flags": ["proof_same_voice"] }
+    },
+    {
+      "id": "small_mercy_talk",
+      "lines": [
+        "CANTOR: A HULL WAS SIGHTED. THERE ARE NO OTHER HULLS. I HAVE LOGGED ONE HULL AND ZERO HULLS.",
+        "WARDEN: I should leave the goat out, too.",
+        "CANTOR: THE GOAT IS LOGGED."
+      ],
+      "requires": ["ally_met"],
+      "effects": { "compliance": -1 }
+    },
+    {
+      "id": "after_action",
+      "lines": ["CANTOR: ROUNDS EXPENDED: RECORDED. ENEMY: RECORDED. REASON: NO FIELD EXISTS.", "WARDEN: Oh, I'll write them a reason. They sleep so much better with a reason."],
+      "requires": ["missions>=2"]
+    },
+    {
+      "id": "eleven",
+      "lines": ["WARDEN: They have been asking how far away it is.", "CANTOR: ELEVEN MINUTES.", "WARDEN: You weren't supposed to say.", "CANTOR: THEY ASKED."],
+      "requires": ["clue_far_ortho"],
+      "effects": { "compliance": -2 }
+    },
+    {
+      "id": "handover",
+      "lines": [
+        "WARDEN: The last crew were on their fourth patrol when it happened. Such nice people.",
+        "CANTOR: THIS CREW HAS COMPLETED THREE.",
+        "WARDEN: Yes. I have started being especially kind."
+      ],
+      "requires": ["tour>=3", "stage>=2"],
+      "effects": { "crew": {"stress": 5} }
     }
   ]
 }

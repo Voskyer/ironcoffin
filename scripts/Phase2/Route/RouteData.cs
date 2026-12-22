@@ -25,19 +25,23 @@ public sealed record Halt(string Id, string Name, float Weight, string Text, str
 public sealed record Service(string Id, StoryOption Option, string Advocate, string Say, string[] When);
 
 /// <summary>Somebody's view of a card: which option they are for (counted from 0).</summary>
-public sealed record RoadVoice(string Who, string Text, int Favours, string[] Requires);
+public sealed record RoadVoice(string Who, string Text, int Favours, string[] Requires)
+{
+    public static List<RoadVoice> List(Dict d) => DataFile.Objects(d, "voices").Select(v => new RoadVoice(Sv.S(v, "who"), Sv.S(v, "text"), Sv.I(v, "favours"), DataFile.Strings(v, "requires"))).ToList();
+}
 
 /// <summary>Something that can happen on the road.</summary>
 public sealed class Encounter : StoryEntry
 {
     public string Kind = "", Stance = "";
-    public string[] Ground = System.Array.Empty<string>();
+    /// <summary>Kinds of ground it can happen on / missions it belongs to / stopping places it can happen at. Empty = any.</summary>
+    public string[] Ground = System.Array.Empty<string>(), Missions = System.Array.Empty<string>(), Places = System.Array.Empty<string>();
     public List<RoadVoice> Voices = new();
     public List<StoryOption> Options = new();
     public static Encounter From(string file, Dict d) => new Encounter
     {
-        Kind = Sv.S(d, "kind"), Stance = Sv.S(d, "stance"), Ground = DataFile.Strings(d, "ground"), Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(),
-        Voices = DataFile.Objects(d, "voices").Select(v => new RoadVoice(Sv.S(v, "who"), Sv.S(v, "text"), Sv.I(v, "favours"), DataFile.Strings(v, "requires"))).ToList(),
+        Kind = Sv.S(d, "kind"), Stance = Sv.S(d, "stance"), Ground = DataFile.Strings(d, "ground"), Missions = DataFile.Strings(d, "missions"), Places = DataFile.Strings(d, "places"), Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(),
+        Voices = RoadVoice.List(d),
     }.Read<Encounter>(file, d);
 }
 
@@ -59,6 +63,20 @@ public sealed class Mission
     /// <summary>The target has to be shot at: the arrival card is built from the guns.</summary>
     public bool Test => Sv.B(Data, "test");
     public bool Repeat => Sv.B(Data, "repeat");
+    /// <summary>Nothing hostile happens on this one, and only what was written for it does.</summary>
+    public bool Peaceful => Sv.B(Data, "peaceful");
+    /// <summary>The fewest things met on the way, and the ones that always come first, in order.</summary>
+    public int Least => Sv.I(Data, "least", 1);
+    public string[] First => DataFile.Strings(Data, "first");
+    /// <summary>The scene that opens the moment the mission is closed.</summary>
+    public string Then => Sv.S(Data, "then");
+    /// <summary>How much likelier trouble is than the ground alone would have it / the share of watches with no radar, in percent /
+    /// what the Stewards gain each morning on this road.</summary>
+    public float Risk => Sv.F(Data, "risk", 1f);
+    public int Blind => Sv.I(Data, "blind");
+    public float Pressure => Sv.F(Data, "pressure");
+    /// <summary>What a watch of walking draws from the stores on top of the ground.</summary>
+    public Dict Upkeep => Sv.D(Data, "upkeep");
     public string S(string key) => Sv.S(Data, key);
     public Dict D(string key) => Sv.D(Data, key);
     public string[] Dispatch => DataFile.Strings(Data, "dispatch");
@@ -78,7 +96,7 @@ public static class RouteData
     static List<Terrain> _terrain;
     static List<Halt> _halts;
     static List<Service> _services;
-    static List<Encounter> _encounters;
+    static List<Encounter> _encounters, _halting;
     static List<Opinion> _opinions;
     static List<Mission> _missions;
     static Dict _seat;
@@ -88,12 +106,24 @@ public static class RouteData
     public static List<Halt> Halts => _halts ??= Load("halts", (_, d) => new Halt(Sv.S(d, "id"), Sv.S(d, "name"), Sv.F(d, "weight", 1f), Sv.S(d, "text"), DataFile.Strings(d, "services"), DataFile.Strings(d, "places")));
     public static List<Service> Services => _services ??= Load("services", (_, d) => new Service(Sv.S(d, "id"), StoryOption.From(d), Sv.S(d, "advocate"), Sv.S(d, "say"), DataFile.Strings(d, "when")));
     public static List<Encounter> Encounters => _encounters ??= Load("encounters", Encounter.From);
+    /// <summary>What can come up while the hull stands at a stopping place.</summary>
+    public static List<Encounter> HaltEvents => _halting ??= Load("halt_events", Encounter.From);
     public static List<Opinion> Opinions => _opinions ??= Load("opinions", (_, d) => new Opinion(Sv.S(d, "who"), Sv.S(d, "about"), Sv.S(d, "stance") == "for", Sv.S(d, "text")));
     public static List<Mission> Missions => _missions ??= Load("missions", (_, d) => new Mission { Data = d });
 
     public static Terrain Ground(string id) => Terrains.First(t => t.Id == id);
     public static Halt Place(string id) => Halts.FirstOrDefault(h => h.Id == id);
     public static Mission Mission(string id) => Missions.FirstOrDefault(m => m.Id == id);
+
+    static List<GuidePage> _guide;
+    /// <summary>The field manual, in the order it is read.</summary>
+    public static List<GuidePage> Guide => _guide ??= Load("guide", GuidePage.From);
+
+    static Dict _climb;
+    /// <summary>How the standing orders get harder: added per order done (risk and wear as shares, stress in points), up to `cap` orders.</summary>
+    static Dict Climbing => _climb ??= DataFile.Files(Dir, Errors).Select(f => f.root).FirstOrDefault(r => r.ContainsKey("escalation")) is { } root ? Sv.D(root, "escalation") : new Dict();
+    public static float Climb(string key) => Sv.F(Climbing, key);
+    public static int Escalation(string key) => Sv.I(Climbing, key);
 
     static Dict Seat => _seat ??= DataFile.Files(Dir, Errors).Select(f => f.root).FirstOrDefault(r => r.ContainsKey("seat")) is { } root ? Sv.D(root, "seat") : new Dict();
     /// <summary>A line printed on the route map itself.</summary>

@@ -17,6 +17,8 @@ public sealed partial class DayCycle
     public float BroadcastChance = 0.5f;
     public event Action<string> Lost;
     public event Action MorningStarted, BriefingStarted, PlanningStarted, PlanningResumed, ResolutionStarted;
+    /// <summary>The crew are held at stations and wait for the word (Mission 1) / the test is over and a new course has to be set.</summary>
+    public event Action StationsHeld, CourseWanted;
     /// <summary>A watch begins (crew set off to post or bunk) / ends (everyone is where they should be, just before it resolves).</summary>
     public event Action WatchStarted, WatchSettled, WatchResolved;
     public Briefing Briefing { get; }
@@ -41,10 +43,29 @@ public sealed partial class DayCycle
     /// <summary>A new run opens with the dispatch, battle stations and the first road (Opening.cs) instead of the terminal.</summary>
     public void StartOpening() => Phase = DayPhase.Opening;
 
+    /// <summary>No terminal, no breakfast: planning with everybody at battle stations.</summary>
+    public void HoldStations()
+    {
+        Phase = DayPhase.Planning;
+        StationsHeld?.Invoke();
+    }
+
+    /// <summary>The course is set: everybody to the table for food and a debrief. The rest of the day is theirs.</summary>
+    public bool StandDown()
+    {
+        if (Phase != DayPhase.Planning || !_sim.AtStations || !_sim.March.Underway) return false;
+        _sim.StandDown();
+        Briefing.Build();
+        Phase = DayPhase.Briefing;
+        BriefingStarted?.Invoke();
+        return true;
+    }
+
     public void StartMorning()
     {
         Phase = DayPhase.Morning;
         _aegis.BeginDay();
+        Lore.Unlock(_sim);
         MorningStarted?.Invoke();
     }
 
@@ -65,6 +86,14 @@ public sealed partial class DayCycle
     {
         if (Phase != DayPhase.Briefing) return false;
         Briefing.Finish();
+        if (_sim.StandingDown) // no plan to make: the watches run and the crew rest
+        {
+            Phase = DayPhase.Resolving;
+            _broadcastWatch = _storyWatch = -1;
+            _timer = 0f;
+            _watchOpen = false;
+            return true;
+        }
         Phase = DayPhase.Planning;
         PlanningStarted?.Invoke();
         return true;
@@ -73,12 +102,12 @@ public sealed partial class DayCycle
     /// <summary>END DAY / EXECUTE SHIFT: lock in the plan and resolve the day's watches.</summary>
     public bool ExecuteShift()
     {
-        if (Phase != DayPhase.Planning) return false;
+        if (Phase != DayPhase.Planning || _sim.MustPlot) return false;
         Phase = DayPhase.Resolving;
         _timer = 0f;
         _watchOpen = false;
         _broadcastWatch = _sim.Roll() < BroadcastChance ? (int)(_sim.Roll() * _sim.WatchesPerDay) : -1;
-        _story = _aegis.WatchStory(StoryChance);
+        _story = _sim.AtStations ? null : _aegis.WatchStory(StoryChance);
         _storyWatch = _story == null ? -1 : (int)(_sim.Roll() * _sim.WatchesPerDay) % _sim.WatchesPerDay;
         _sim.Say($"--- {_sim.DayLabel}: SHIFT ORDERS LOCKED. Food {_sim.FoodIssue:0.#}, water {_sim.WaterIssue:0.#}." +
                  $"{(_sim.SilentRunning ? " Silent running." : "")} ---");
@@ -90,6 +119,7 @@ public sealed partial class DayCycle
     {
         if (Phase != DayPhase.Resolving) return;
         if (_sim.Events.Count > 0) { Current = _sim.Events.Dequeue(); _back = DayPhase.Resolving; Phase = DayPhase.Event; return; }
+        if (_sim.MustPlot && !_watchOpen) { Phase = DayPhase.Planning; CourseWanted?.Invoke(); return; }
         _timer -= (float)dt;
         if (_timer > 0f) return;
 
@@ -97,8 +127,10 @@ public sealed partial class DayCycle
         {
             if (_sim.Watch >= _sim.WatchesPerDay)
             {
-                _sim.CloseDay();
+                bool held = _sim.AtStations;
+                if (held) _sim.CloseStations(); else _sim.CloseDay();
                 if (CheckLoss()) return;
+                if (held) { HoldStations(); return; }
                 StartMorning();
                 return;
             }
@@ -112,6 +144,7 @@ public sealed partial class DayCycle
         WatchSettled?.Invoke();
         int w = _sim.Watch;
         _sim.ResolveWatch();
+        Lore.Unlock(_sim);
         WatchResolved?.Invoke();
         if (w == _broadcastWatch && _aegis.MaybeBroadcast(1f) is { } b) _sim.Events.Enqueue(b);
         if (w == _storyWatch) _sim.Events.Enqueue(_story);
@@ -137,6 +170,7 @@ public sealed partial class DayCycle
         if (!opt.Enabled) return;
         _sim.Gunlog.Latest = null;
         LastOutcome = opt.Apply();
+        Lore.Unlock(_sim);
         if (LastOutcome != "") _sim.Say($"{card.Title} -> {opt.Label}: {LastOutcome}");
         if (CheckLoss()) return;
         // a gun was fired: the outcome gets a card of its own, with the figures under it

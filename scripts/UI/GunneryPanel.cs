@@ -88,7 +88,7 @@ public partial class GunneryPanel : CanvasLayer
 
     public override void _Process(double delta)
     {
-        bool show = Tank.Planning && Tank.GunsOpen;
+        bool show = Tank.GunsOpen && Tank.Cycle.Phase is DayPhase.Planning or DayPhase.Resolving;
         _root.Visible = show;
         if (!show) return;
         var s = Tank.Sim;

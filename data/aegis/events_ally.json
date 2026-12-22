@@ -1,0 +1,611 @@
+{
+  "_readme": "The Small Mercy (v0.17): the contact after the weapons test (ping_unknown and what follows it, opened by the mission through then / next), and the arc that comes after. Fates are flags: ally_free, ally_convoy, ally_turned, ally_lost. Fields: data/README.md.",
+  "events": [
+    {
+      "id": "ping_unknown",
+      "when": "scene",
+      "title": "UNKNOWN CONTACT",
+      "text": "The dust from the test has not come down yet when the radar pings. It should be the target, settling. It is not the target. Something is standing up from behind the range, where it has been the whole time: a walker, smaller than you, at thirty-eight and closing. It watched you fire. It is not on any list ORTHO has given you.",
+      "voices": [
+        { "who": "brandt", "favours": 1, "text": "She's inside our swing already. Hold still and let her make the mistake." },
+        { "who": "okafor", "favours": 2, "text": "It is walking in the open with its lamps on, Commander. Nothing that means harm does that." },
+        { "who": "volkova", "favours": 0, "text": "It watched us shoot and waited for us to be empty. Move. MOVE." }
+      ],
+      "options": [
+        {
+          "label": "PLOT A NEW ROUTE, NOW",
+          "hint": "Get out from under its guns. +8 heat",
+          "text": "'Hard over. Anywhere but here.' The hull leans. On the glass the little blip leans too, and keeps leaning, and comes round neatly in front of you.",
+          "effects": { "heat": 8, "noise": 6, "crew": {"stress": 3}, "flags": ["ally_ran"] },
+          "next": "ping_evade"
+        },
+        {
+          "label": "STAY PUT AND BRACE",
+          "hint": "Everybody holds on. +5 stress",
+          "text": "'All decks, brace.' Doors shut one after another all the way down. Nine people put their hands on something solid and look at the ceiling.",
+          "effects": { "crew": {"stress": 5}, "flags": ["ally_braced"] },
+          "next": "ping_brace"
+        },
+        {
+          "label": "BROADCAST ON THE ALLIED BAND",
+          "hint": "Say who you are. -2 compliance",
+          "text": "'Unknown walker, this is Colossus Four, Pale Anchor. We are nine people and we have just learned to shoot. Please say something.'",
+          "effects": { "compliance": -2, "noise": 6, "flags": ["ally_hailed"] },
+          "next": "ping_hail"
+        }
+      ]
+    },
+    {
+      "id": "ping_evade",
+      "when": "scene",
+      "title": "IT IS FASTER",
+      "text": "A Colossus cannot outrun anything, and this one is not chasing. It trots alongside, just out of reach, like a dog beside a lorry. Then its lamps begin to flash. Slow, badly spelled. S-T-O-P. W-R-O-N-G W-A-Y. H-O-L-E.",
+      "options": [
+        {
+          "label": "STOP",
+          "hint": "Nobody has ever fired a warning this polite",
+          "text": "The left foot comes down half a metre from the edge. Below it there is a shaft, very round, very deep, with a ladder down the side. 'Told you,' flash the lamps.",
+          "effects": { "crew": {"stress": 2} },
+          "next": "ally_reveal"
+        },
+        {
+          "label": "STOP, AND TRAIN BOTH GUNS ON IT",
+          "hint": "+3 stress",
+          "text": "You stop with your toes over a hole nobody mapped and two empty barrels pointed at whoever just saved you from it. The lamps think about that. R-U-D-E, they say.",
+          "effects": { "crew": {"stress": 3} },
+          "next": "ally_reveal"
+        }
+      ]
+    },
+    {
+      "id": "ping_brace",
+      "when": "scene",
+      "title": "KNOCK",
+      "text": "Thirty. Twenty. Ten. It walks straight in under the guns, where nothing you own can reach it, and stops. Silence. Then, on the plating by the hull hatch, somebody knocks. Two short, one long. It is the knock everybody was taught in training, for when you are on the same side and the radio is dead.",
+      "options": [
+        {
+          "label": "KNOCK BACK",
+          "hint": "Two short, one long",
+          "text": "{survivor} does it with a spanner. From the other side of eleven centimetres of steel, quite clearly, comes the sound of somebody laughing with relief.",
+          "effects": { "crew": {"stress": -3} },
+          "next": "ally_reveal"
+        },
+        {
+          "label": "ASK WHO IT IS, THROUGH THE PLATE",
+          "hint": "+2 stress",
+          "text": "'WHO ARE YOU?' 'WHO ARE YOU?' 'WE ASKED FIRST.' There is a pause. 'That's fair,' says the hull.",
+          "effects": { "crew": {"stress": 2} },
+          "next": "ally_reveal"
+        }
+      ]
+    },
+    {
+      "id": "ping_hail",
+      "when": "scene",
+      "title": "SOMEBODY ANSWERS",
+      "text": "Nothing but dust on the band for four seconds. Then a woman, out of breath: 'Oh, thank God. You're people. We thought you were another one of the empty ones. Hold your fire, big one. Hold everything. We're coming round where you can see us.'",
+      "options": [
+        {
+          "label": "HOLD FIRE",
+          "hint": "Let them come",
+          "text": "'Holding,' you say, and mean it, and all the way down the hull you hear hands coming off things.",
+          "effects": { "crew": {"stress": -3} },
+          "next": "ally_reveal"
+        },
+        {
+          "label": "ASK WHAT SHE MEANS BY EMPTY ONES",
+          "hint": "+3 stress",
+          "text": "'Titans,' she says. 'Walking. Nobody in them. We've seen three. They shoot at that same target you did, and then they go off west.' Nobody on Deck 1 looks at anybody.",
+          "effects": { "crew": {"stress": 3}, "flags": ["proof_empty_titans"] },
+          "next": "ally_reveal"
+        }
+      ]
+    },
+    {
+      "id": "ally_reveal",
+      "when": "scene",
+      "title": "STRIDER-VII // SMALL MERCY",
+      "text": "She comes round into your lamps: a Skirmish Strider, Tier I, barely up to your knee, painted by hand in four different greens. STRIDER-VII, it says on the shin, and under that, larger, SMALL MERCY. A hatch bangs open. Out of it, blinking, climb a captain in a mended coat, a very large gunner, a boy with grease to the elbows, a girl with one headphone on, and a goat.",
+      "options": [
+        {
+          "label": "LOWER THE RAMP",
+          "hint": "-5 stress. A.E.G.I.S. will object",
+          "text": "'Ilse Marrow,' says the captain. 'That's Tobin Hask. Dov Wick, who keeps us walking. Renn, who hears things. The goat is the Quartermaster. Don't leave paper out.' It is the first time in ten years that anybody aboard has shaken a stranger's hand.",
+          "effects": { "compliance": -3, "alignment": -4, "crew": {"stress": -5}, "others": {"trust": 3}, "flags": ["ally_met", "ally_warm"] },
+          "next": "ally_recon"
+        },
+        {
+          "label": "TALK FROM THE HATCH, GUNS LOWERED",
+          "hint": "Careful, and civil",
+          "text": "You talk across four metres of air. 'Ilse Marrow. Hask, Wick, Renn. The goat's the Quartermaster.' She looks at the barrels going down, and does not look relieved, only a little less tired.",
+          "effects": { "crew": {"stress": -2}, "flags": ["ally_met"] },
+          "next": "ally_recon"
+        },
+        {
+          "label": "KEEP THEM UNDER THE GUNS AND TALK",
+          "hint": "+2 compliance, -3 trust",
+          "text": "'Ilse Marrow,' says the captain, with her hands where you can see them. 'Hask, Wick, Renn. I'd point at us too. I'd feel bad, though.'",
+          "effects": { "compliance": 2, "others": {"trust": -3}, "flags": ["ally_met", "ally_cold"] },
+          "next": "ally_recon"
+        }
+      ]
+    },
+    {
+      "id": "ally_recon",
+      "when": "scene",
+      "title": "WHAT THEY KNOW",
+      "text": "They have been walking for six years on the same kind of orders you have. Marrow has a chart, drawn by hand, of every place that was not on hers. Renn has a notebook of times. 'I ask ORTHO something,' she says, 'and I count. It's always eleven minutes. It says it's in orbit. Orbit's a fraction of a second.' She looks up, quickly, as if it might be rude. 'So where IS it?'",
+      "voices": [
+        { "who": "kessler", "favours": 0, "text": "She counts the delay. Do you know how many years I worked for them without once looking at a clock?" },
+        { "who": "okafor", "favours": 2, "text": "They are not a listed hull. What we tell them, we have told everybody they ever meet." }
+      ],
+      "options": [
+        {
+          "label": "SWAP EVERYTHING: CHART FOR CHART, LOG FOR LOG",
+          "hint": "The road ahead is calmer. +2 trust. -3 compliance",
+          "text": "You sit on the ramp for an hour with two charts and one pencil. Theirs has the hole on it, and the dumping ground, and an arrow pointing off the edge of the paper with a question mark. Copying it, you find that your hand is shaking, and that it is not fear.",
+          "effects": {
+            "compliance": -3,
+            "march_calm": 3,
+            "others": { "trust": 2 },
+            "flags": ["ally_shared", "clue_far_ortho"],
+            "record": {
+              "kind": "LOG",
+              "id": "far_ortho",
+              "source": "CAPT. MARROW, SMALL MERCY",
+              "title": "Eleven minutes",
+              "text": "Renn, signals on the Small Mercy, times every reply from ORTHO. Eleven minutes and four seconds, always. Radio crosses an orbit in a fraction of one second.",
+              "claim": "ORTHO WATCHES FROM ORBIT.",
+              "note": "Eleven minutes there and back is out past the fifth planet. There is nothing there on any chart they have. Nor on ours."
+            }
+          },
+          "next": "split_orders"
+        },
+        {
+          "label": "SWAP ONLY THE ROAD",
+          "hint": "The road ahead is calmer",
+          "text": "You trade them your next three days for theirs. Renn's notebook goes back in her pocket. She has already told you the only thing in it that matters.",
+          "effects": {
+            "march_calm": 3,
+            "flags": ["clue_far_ortho"],
+            "record": {
+              "kind": "LOG",
+              "id": "far_ortho",
+              "source": "CAPT. MARROW, SMALL MERCY",
+              "title": "Eleven minutes",
+              "text": "Renn, signals on the Small Mercy, times every reply from ORTHO. Eleven minutes and four seconds, always. Radio crosses an orbit in a fraction of one second.",
+              "claim": "ORTHO WATCHES FROM ORBIT.",
+              "note": "Eleven minutes there and back is out past the fifth planet. There is nothing there on any chart they have. Nor on ours."
+            }
+          },
+          "next": "split_orders"
+        },
+        {
+          "label": "LISTEN, AND TELL THEM NOTHING",
+          "hint": "+3 compliance",
+          "text": "They notice. Marrow folds the chart and gives it to you anyway. 'You'll need it before we need yours,' she says.",
+          "effects": {
+            "compliance": 3,
+            "others": { "trust": -2 },
+            "march_calm": 2,
+            "flags": ["ally_cold", "clue_far_ortho"],
+            "record": {
+              "kind": "LOG",
+              "id": "far_ortho",
+              "source": "CAPT. MARROW, SMALL MERCY",
+              "title": "Eleven minutes",
+              "text": "Renn, signals on the Small Mercy, times every reply from ORTHO. Eleven minutes and four seconds, always. Radio crosses an orbit in a fraction of one second.",
+              "claim": "ORTHO WATCHES FROM ORBIT.",
+              "note": "Eleven minutes there and back is out past the fifth planet. There is nothing there on any chart they have. Nor on ours."
+            }
+          },
+          "next": "split_orders"
+        }
+      ]
+    },
+    {
+      "id": "split_orders",
+      "when": "scene",
+      "title": "TWO PRINTERS",
+      "text": "Both printers start at the same moment, yours on Deck 1 and theirs, small and tinny, inside the Strider. You read yours. She reads hers. Then you swap, because by now it would be strange not to.\n\nCOLOSSUS-IV: PROCEED TO MAST SEVENTEEN, NORTH. THERE ARE NO OTHER HULLS IN YOUR SECTOR.\nSTRIDER-VII: PROCEED SOUTH. THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
+      "voices": [
+        { "who": "tanaka", "favours": 0, "text": "There are four of them and nobody knows they exist except us. That is all I have to say about it." },
+        { "who": "okafor", "favours": 2, "text": "It is a contact. Contacts are reported. I will do it if you would rather not have it in your hand." },
+        { "who": "pereira", "favours": 0, "text": "I gave them soup. You can't report people you've given soup to." }
+      ],
+      "options": [
+        {
+          "label": "GIVE THEM A PRIVATE CHANNEL",
+          "hint": "Keep in touch. -4 compliance",
+          "text": "117.6. Renn writes it on her wrist. 'Two short, one long,' says Marrow, 'so we'll know it's you.' Then she goes south, as printed. You can see the lamps for a long time. Now there is only a road to choose, and then supper.",
+          "effects": { "compliance": -4, "alignment": -6, "others": {"trust": 3}, "flags": ["ally_channel"], "schedule": [{"id": "ally_first_call", "days": 3}], "mission": "next" }
+        },
+        {
+          "label": "SAY GOODBYE AND FOLLOW ORDERS",
+          "hint": "+2 compliance",
+          "text": "'Two short, one long,' says Marrow, 'if you ever need it.' They go south. {survivor} waves until it is silly, and then a bit longer. Now there is only a road to choose, and then supper.",
+          "effects": { "compliance": 2, "flags": ["ally_parted"], "schedule": [{"id": "ally_first_call", "days": 4}], "mission": "next" }
+        },
+        {
+          "label": "REPORT THE MEETING TO ORTHO",
+          "hint": "+8 compliance, -6 trust. They will be looked for",
+          "text": "THANK YOU, it prints, eleven minutes later. THERE ARE NO OTHER HULLS IN YOUR SECTOR. THEY WILL BE CORRECTED. By then the lamps are out of sight. There is a road to choose, and then supper.",
+          "effects": {
+            "compliance": 8,
+            "alignment": 8,
+            "others": { "trust": -6 },
+            "crew": { "stress": 3 },
+            "flags": ["ally_reported"],
+            "schedule": [{"id": "ally_first_call", "days": 3}],
+            "mission": "next"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ally_first_call",
+      "when": "watch",
+      "title": "TWO SHORT, ONE LONG",
+      "text": "It comes through the plating before it comes through the radio: two short, one long, tapped on a microphone. 'Big one? It's Renn. We're not supposed to be doing this. We're about forty kilometres off your left foot and there's something you should know about the road.'",
+      "voices": [
+        { "who": "novak", "favours": 0, "text": "That's Renn. That's her. She's all right. Can I say hello? I won't say anything. I'll just say hello." },
+        { "who": "okafor", "favours": 2, "text": "Every word she sends is a bearing. Ours as well as hers." }
+      ],
+      "options": [
+        {
+          "label": "TELL THEM WHERE WE ARE AND LISTEN",
+          "hint": "The road is calmer. -2 compliance",
+          "text": "She reads you six grid squares, twice, spelling the numbers. In the background somebody is having an argument with a goat. 'Same time in a few days?' she says. 'If we're all still about?'",
+          "effects": { "compliance": -2, "march_calm": 4, "crew": {"stress": -4}, "overnight": ["ally"], "flags": ["ally_talking"], "schedule": [{"id": "ally_lee", "days": 3}] }
+        },
+        {
+          "label": "LISTEN WITHOUT ANSWERING",
+          "hint": "The road is calmer",
+          "text": "She reads the grid squares to an empty channel, twice, carefully. 'I'll just assume you got that,' she says.",
+          "effects": { "march_calm": 3, "overnight": ["ally"], "schedule": [{"id": "ally_lee", "days": 4}] }
+        },
+        {
+          "label": "TELL HER TO KEEP OFF THIS CHANNEL",
+          "hint": "+4 compliance",
+          "text": "'Oh,' says Renn. 'Right. Yes. Sorry.' The carrier stays up another second or two, the way people stand in a doorway.",
+          "effects": { "compliance": 4, "others": {"trust": -2}, "overnight": ["ally"], "flags": ["ally_cold"], "schedule": [{"id": "ally_lee", "days": 5}] }
+        }
+      ]
+    },
+    {
+      "id": "ally_lee",
+      "when": "watch",
+      "title": "IN THE LEE",
+      "text": "They are waiting behind a ridge with the lamps out. The Small Mercy has a new hole in her, and Dov Wick has his arm strapped to his chest and is explaining to everybody that it does not hurt. They were two days ahead of the hunters. Now it is one.",
+      "voices": [
+        { "who": "tanaka", "favours": 0, "text": "It hurts a great deal and it is infected. I can fix one of those in ten minutes and the other in an hour." },
+        { "who": "volkova", "favours": 2, "text": "One day behind them is one day behind us." },
+        { "who": "brandt", "favours": 1, "text": "Give the lad something to play with. He's got the look." }
+      ],
+      "options": [
+        {
+          "label": "GIVE THEM A MEDKIT AND MEND THE HOLE",
+          "hint": "-1 medkit, -1 spare. They will not forget it",
+          "text": "It takes the afternoon. Hask holds up a plate that ought to need a crane while {survivor} welds round his hands. Nobody says thank you. Marrow opens her mouth to, and then just nods for a while.",
+          "requires": ["medkits>=1", "spares>=1"],
+          "effects": {
+            "medkits": -1,
+            "spares": -1,
+            "crew": { "stress": -3 },
+            "others": { "trust": 3 },
+            "overnight": ["ally"],
+            "flags": ["ally_debt"],
+            "schedule": [{"id": "41-MERCY", "days": 2}]
+          }
+        },
+        {
+          "label": "GIVE THEM TWO SHELLS",
+          "hint": "-2 shells",
+          "text": "They have nothing that can fire them. Wick looks at the shells, then at his cutting torch, and smiles for the first time. 'Mines,' he says. Hask moves the goat further away.",
+          "requires": ["shells>=2"],
+          "effects": { "shells": -2, "overnight": ["ally"], "flags": ["ally_armed"], "schedule": [{"id": "41-MERCY", "days": 2}] }
+        },
+        {
+          "label": "TELL THEM TO GO TO GROUND",
+          "hint": "+3 stress",
+          "text": "'We're a walker,' says Marrow. 'We go where our feet go.' But she looks at your chart for a long time, at the places where there is nothing.",
+          "effects": { "crew": {"stress": 3}, "overnight": ["ally"], "schedule": [{"id": "41-MERCY", "days": 2}] }
+        }
+      ]
+    },
+    {
+      "id": "ally_distress",
+      "when": "watch",
+      "title": "MAYDAY, SMALL MERCY",
+      "text": "No tapping this time. 'Pale Anchor, Pale Anchor, they're all over us, they've got ladders, Hask's at the hatch with a, I don't know what it is, it's a table. We're at the dry lock. Please. I know you can't. Please.'",
+      "voices": [
+        { "who": "tanaka", "favours": 0, "text": "Turn round." },
+        { "who": "novak", "favours": 0, "text": "She said please. She said it twice. We've got two of the biggest guns there are and she said please." },
+        { "who": "okafor", "favours": 2, "text": "It is what I would do, if I wanted to turn a Colossus round. I would use her voice." }
+      ],
+      "options": [
+        {
+          "label": "TURN ROUND AND GO",
+          "hint": "Lose two watches. It becomes a contact at range 45",
+          "text": "You have never heard the engines asked for this much. When you come over the lip of the lock the whole swarm looks up at once, and sees a Colossus, and beyond it, very small, a hatch opens and a table comes flying out.",
+          "effects": {
+            "march_delay": 2,
+            "contact": { "kind": "BOARDING SWARM", "range": 45 },
+            "others": { "trust": 5 },
+            "overnight": ["ally"],
+            "flags": ["ally_saved"],
+            "schedule": [{"id": "ally_gift", "days": 3}]
+          }
+        },
+        {
+          "label": "PUT A SHELL ON THEIR COORDINATES",
+          "hint": "-1 shell. Danger close",
+          "text": "'On your own position?' you ask. 'Forty metres left of it,' says Renn, 'and tell him to be GOOD at it.' The mortar coughs. For eleven seconds nobody breathes. '...Oh, nice,' says Renn.",
+          "requires": ["shells>=1"],
+          "effects": { "shells": -1, "noise": 16, "crew": {"stress": 4}, "overnight": ["ally"], "flags": ["ally_saved"], "schedule": [{"id": "ally_gift", "days": 3}] }
+        },
+        {
+          "label": "STAY ON THE ROAD",
+          "hint": "+6 compliance, -8 trust, +8 stress",
+          "text": "You leave the channel open. It would be worse to turn it off. After nineteen minutes there is a bang, and then the goat, quite close to the microphone, and then there is not.",
+          "effects": {
+            "compliance": 6,
+            "others": { "trust": -8 },
+            "crew": { "stress": 8 },
+            "overnight": ["ally"],
+            "flags": ["ally_lost"],
+            "schedule": [{"id": "ally_dry_lock", "days": 3}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ally_hunted_card",
+      "when": "watch",
+      "title": "THE SMALL MERCY, BROADSIDE ON",
+      "text": "The order said FIRE, and you said yes to it, and now here they are. They have seen you too. They have turned side-on and put all their lamps up, so that you will know it is them. Somebody on the roof is waving both arms.",
+      "voices": [
+        { "who": "brandt", "favours": 1, "text": "I can miss. I've never missed on purpose in my life, boss, but I can miss like you wouldn't believe." },
+        { "who": "okafor", "favours": 0, "text": "You gave your word to it, Commander. I would give anything for you not to have." },
+        { "who": "tanaka", "favours": 2, "text": "No." }
+      ],
+      "options": [
+        {
+          "label": "FIRE",
+          "hint": "-1 shell, +10 compliance. You cannot take it back",
+          "text": "It is very well aimed. Four greens go up in the air and come down all one colour. A long way off a small, upright, four-legged shape walks out of the smoke, stands looking at you, and goes away.",
+          "requires": ["shells>=1"],
+          "effects": {
+            "shells": -1,
+            "compliance": 10,
+            "alignment": 15,
+            "others": { "trust": -15, "resentment": 10 },
+            "crew": { "stress": 15 },
+            "overnight": ["ally"],
+            "flags": ["ally_lost", "ally_killed"],
+            "schedule": [{"id": "ally_dry_lock", "days": 3}]
+          }
+        },
+        {
+          "label": "FIRE WIDE, AND TELL ORTHO YOU HIT",
+          "hint": "-1 shell, -4 compliance",
+          "text": "The hill beside them jumps. The lamps go out, all at once. Then one, just one: two short, one long. TARGET DESTROYED, you type, and for the next eleven minutes you do not breathe very much.",
+          "requires": ["shells>=1"],
+          "effects": {
+            "shells": -1,
+            "compliance": -4,
+            "alignment": -8,
+            "others": { "trust": 5 },
+            "overnight": ["ally"],
+            "flags": ["ally_dead_on_paper", "ally_free"],
+            "schedule": [{"id": "ally_nobody", "days": 4}]
+          }
+        },
+        {
+          "label": "LET THEM WALK PAST",
+          "hint": "-10 compliance",
+          "text": "Your guns stay where they are. They go by so close that you can read the paint. Marrow is standing in the hatch. She salutes, and she is not joking, and you return it, and nor are you.",
+          "effects": { "compliance": -10, "alignment": -8, "others": {"trust": 4}, "overnight": ["ally"], "schedule": [{"id": "ally_distress", "days": 3}] }
+        }
+      ]
+    },
+    {
+      "id": "ally_gift",
+      "when": "morning",
+      "effects": { "water": 6, "coolant": 15, "rations": 3, "crew": {"stress": -6}, "overnight": ["ally"], "schedule": [{"id": "ally_choice", "days": 4}] },
+      "title": "LEFT BY THE FOOT",
+      "text": "At first light there is a heap under the hull's left foot, tied up in a green tarpaulin. Water, coolant, a cheese, and a note. FOR THE TABLE, it says. WE OWE YOU A TABLE. HASK SAYS HE IS SORRY ABOUT THE TABLE. There are hoof marks all round it."
+    },
+    {
+      "id": "ally_choice",
+      "when": "watch",
+      "title": "WHERE THE ARROW POINTS",
+      "text": "Marrow has brought the chart. She unfolds it on your war table, which it covers, and puts a finger on the arrow that runs off the edge. 'West,' she says. 'Out of the sector. Nobody's radio reaches there, theirs or anybody's. We're going to go and see. We're too small to be missed.' She doesn't ask. She has brought a second copy of the chart, though, and she has left it on your side.",
+      "voices": [
+        { "who": "volkova", "favours": 0, "text": "If one hull gets out, it can be done. I want to know that it can be done. I want it in writing." },
+        { "who": "kessler", "favours": 0, "text": "I can make that report stand up. I have made worse ones stand up." },
+        { "who": "pereira", "favours": 1, "text": "There's room at the table. There's always been room at the table." }
+      ],
+      "options": [
+        {
+          "label": "TELL THEM TO GO, AND COVER FOR THEM",
+          "hint": "-6 compliance. They leave the sector free",
+          "text": "You file a report. STRIDER-VII, destroyed, no survivors, one goat. It is the best thing you have ever written. They go west with the lamps off. Two short, one long, on the plating, as they pass.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -10,
+            "crew": { "stress": -6 },
+            "others": { "trust": 5 },
+            "overnight": ["ally"],
+            "flags": ["ally_free", "ally_dead_on_paper"],
+            "schedule": [{"id": "ally_nobody", "days": 4}]
+          }
+        },
+        {
+          "label": "ASK THEM TO WALK WITH US",
+          "hint": "-4 compliance. They scout ahead of you",
+          "text": "'With you?' says Marrow. She looks round Deck 1, at all that armour and nine people. 'You need us more than we need you,' she decides, kindly. From then on there is a small pair of lamps out in front.",
+          "effects": {
+            "compliance": -4,
+            "alignment": -5,
+            "march_calm": 6,
+            "crew": { "stress": -6 },
+            "others": { "trust": 4 },
+            "overnight": ["ally"],
+            "flags": ["ally_convoy"],
+            "schedule": [{"id": "ally_scouts", "days": 4}]
+          }
+        },
+        {
+          "label": "TELL THEM TO OBEY THEIR ORDERS",
+          "hint": "+8 compliance, -5 trust",
+          "text": "'Right,' she says. She folds the chart. She leaves the second copy where it is. South, as printed. You hear afterwards that they were met there.",
+          "effects": {
+            "compliance": 8,
+            "alignment": 8,
+            "others": { "trust": -5 },
+            "crew": { "stress": 4 },
+            "overnight": ["ally"],
+            "flags": ["ally_turned"],
+            "schedule": [{"id": "ally_wrong_voice", "days": 4}]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ally_nobody",
+      "when": "morning",
+      "effects": {
+        "crew": { "stress": -8 },
+        "alignment": -3,
+        "overnight": ["ally"],
+        "flags": ["proof_west"],
+        "record": {
+          "kind": "RADIO",
+          "id": "postcard",
+          "source": "117.6 MHz",
+          "title": "There is grass",
+          "text": "The Small Mercy, out of the sector to the west. There is grass. ORTHO does not reach there.",
+          "claim": "THERE IS NOTHING BEYOND THE SECTOR.",
+          "note": "She said it twice, so that we could write it down."
+        }
+      },
+      "title": "A POSTCARD FROM NOBODY",
+      "text": "On 117.6, very faint, no call sign: two short, one long. Then Renn, reading slowly from a card. 'Day nine. There's grass. I'm going to say that again. There's grass. The Quartermaster has eaten some and is fine. We timed ORTHO from here. It doesn't answer at all.'"
+    },
+    {
+      "id": "ally_scouts",
+      "when": "watch",
+      "title": "TWO PAIRS OF LAMPS",
+      "text": "The Small Mercy comes back down the road at a run, which is a funny sight until you see why. She has found a siege walker with its boots off, so to speak: kneeling, hatches open, crew at supper. 'You've got about four minutes,' says Marrow, 'or we can all just tiptoe.'",
+      "options": [
+        {
+          "label": "HIT IT WHILE IT KNEELS",
+          "hint": "-2 shells. +10 compliance, +2 spares",
+          "text": "Hask calls the fall of shot from a rock, with his fingers in his ears. It is over before their soup is cold. The two crews strip the wreck together and squabble about it like cousins.",
+          "requires": ["shells>=2"],
+          "effects": { "shells": -2, "compliance": 10, "spares": 2, "ammo": 6, "overnight": ["ally"] }
+        },
+        {
+          "label": "TIPTOE",
+          "hint": "-3 stress. The road ahead is calmer",
+          "text": "A Colossus, tiptoeing, behind a Strider, tiptoeing. Somebody over there is telling a joke. You get the whole joke. You don't get the end.",
+          "effects": { "march_calm": 4, "crew": {"stress": -3}, "overnight": ["ally"] }
+        },
+        {
+          "label": "INVITE OURSELVES TO SUPPER",
+          "hint": "-3 rations, -5 compliance",
+          "text": "Marrow stares at you. Then she gets a white pillowcase. Twenty-six people, three hulls, one pot. Nobody asks which side the salt came from. In the morning everyone goes three different ways, and nobody reports a thing.",
+          "requires": ["rations>=4"],
+          "effects": { "rations": -3, "compliance": -5, "alignment": -6, "crew": {"stress": -8}, "others": {"trust": 4}, "overnight": ["ally"], "flags": ["proof_supper"] }
+        }
+      ]
+    },
+    {
+      "id": "ally_dry_lock",
+      "when": "watch",
+      "title": "THE DRY LOCK",
+      "text": "The road goes past it. It would have been possible to go another way, and nobody suggested it. Four different greens, burned down to one. The hatch is open. There is a notebook on the step, weighed down with a stone, as if somebody had wanted it kept from blowing away.",
+      "options": [
+        {
+          "label": "TAKE THE NOTEBOOK",
+          "hint": "+5 stress. Learn something",
+          "text": "Six years of times. Eleven minutes and four seconds, over and over. On the last page the number is different. It says: NINE. And underneath: IT'S GETTING CLOSER.",
+          "effects": {
+            "crew": { "stress": 5 },
+            "overnight": ["ally"],
+            "flags": ["proof_closer", "clue_far_ortho"],
+            "record": {
+              "kind": "LOG",
+              "id": "renns_notebook",
+              "source": "THE DRY LOCK",
+              "title": "Renn's notebook",
+              "text": "Six years of reply times from ORTHO. Always eleven minutes and four seconds, until last week. The last entry says nine.",
+              "claim": "ORTHO WATCHES FROM ORBIT.",
+              "note": "It is getting closer."
+            }
+          }
+        },
+        {
+          "label": "BURY WHO IS THERE",
+          "hint": "Lose a watch. +3 trust",
+          "text": "Three. You dig three, and then look for the fourth until it is dark, and do not find her, and nobody says out loud what they are hoping.",
+          "effects": {
+            "march_delay": 1,
+            "others": { "trust": 3 },
+            "crew": { "stress": 4, "fatigue": 4 },
+            "overnight": ["ally"],
+            "flags": ["renn_missing"],
+            "schedule": [{"id": "ally_renn", "days": 3}]
+          }
+        },
+        {
+          "label": "KEEP WALKING",
+          "hint": "+8 stress",
+          "text": "You pass it on the left. In the rear glass something small and four-legged comes out of the lock, and stands in the road, and watches you out of sight.",
+          "effects": { "crew": {"stress": 8}, "overnight": ["ally"] }
+        }
+      ]
+    },
+    {
+      "id": "ally_renn",
+      "when": "morning",
+      "effects": { "crew": {"stress": -5}, "overnight": ["ally"], "flags": ["renn_alive"] },
+      "title": "ONE HEADPHONE",
+      "text": "A carrier on 117.6. Nobody speaks. Two short. One long. Then the sound of a bell, the kind you would put on a goat, going away over stones."
+    },
+    {
+      "id": "ally_wrong_voice",
+      "when": "watch",
+      "title": "RENN, READING",
+      "text": "'Pale Anchor, this is Strider Seven.' It is Renn's voice. It does not say 'big one'. 'We are in good order. We have been corrected. Please give your position and open your hatch.' There is no goat in the background. There is no anything in the background.",
+      "options": [
+        {
+          "label": "TAP: TWO SHORT, ONE LONG",
+          "hint": "+4 stress",
+          "text": "Silence. Then the voice begins again from the beginning. But under it, so faint that only the needle sees it, someone is tapping back.",
+          "effects": { "crew": {"stress": 4}, "overnight": ["ally"], "flags": ["proof_corrected", "renn_alive"] }
+        },
+        {
+          "label": "GIVE A FALSE POSITION",
+          "hint": "The road is calmer. -3 compliance",
+          "text": "'Thank you,' says the voice that is Renn's. 'We are on our way.' You watch them go past on the glass, forty kilometres off, very straight, very evenly, not stopping for anything.",
+          "effects": { "compliance": -3, "march_calm": 4, "crew": {"stress": 3}, "overnight": ["ally"] }
+        },
+        {
+          "label": "DO NOT ANSWER",
+          "hint": "+3 stress",
+          "text": "It calls every six minutes until morning, in exactly the same words. By four o'clock {survivor} is saying them along with it.",
+          "effects": { "crew": {"stress": 3}, "overnight": ["ally"] }
+        }
+      ]
+    },
+    {
+      "id": "beacon_sheet",
+      "when": "morning",
+      "effects": { "crew": {"stress": 4}, "compliance": -3 },
+      "title": "NEXT WEEK'S SHEET",
+      "text": "You have read next week's orders. This morning's traffic is on the printer, and you know every word of it before it comes out. In the last line, one word has been changed. Where the sheet said THE COMMANDER WILL COMPLY, the printer says THE COMMANDER HAS READ THIS."
+    }
+  ]
+}

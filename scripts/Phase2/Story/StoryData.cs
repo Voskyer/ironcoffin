@@ -29,11 +29,13 @@ public abstract class StoryEntry
 public sealed class StoryOption
 {
     public string Label = "", Hint = "", Text = "", Next = "";
+    /// <summary>Encounters only: the weapon this option fires. A miss has words and effects of its own.</summary>
+    public string Gun = "", MissText = "";
     public string[] Requires = System.Array.Empty<string>();
-    public Dict Effects = new();
+    public Dict Effects = new(), MissEffects = new();
     public static StoryOption From(Dict d) => new()
     {
-        Label = Sv.S(d, "label"), Hint = Sv.S(d, "hint"), Text = Sv.S(d, "text"), Next = Sv.S(d, "next"),
+        Label = Sv.S(d, "label"), Hint = Sv.S(d, "hint"), Text = Sv.S(d, "text"), Next = Sv.S(d, "next"), Gun = Sv.S(d, "gun"), MissText = Sv.S(d, "miss"), MissEffects = Sv.D(d, "miss_effects"),
         Requires = DataFile.Strings(d, "requires"), Effects = Sv.D(d, "effects"),
     };
 }
@@ -71,11 +73,13 @@ public sealed class StoryEvent : StoryEntry
     public string When = "morning";
     public bool Ambient, Repeat;
     public List<StoryOption> Options = new();
+    /// <summary>What the crew say about it before the Commander decides.</summary>
+    public List<RoadVoice> Voices = new();
 
     public static StoryEvent From(string file, Dict d) => new StoryEvent
     {
         When = Sv.S(d, "when", "morning"), Ambient = Sv.B(d, "ambient"), Repeat = Sv.B(d, "repeat"),
-        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(),
+        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(), Voices = RoadVoice.List(d),
     }.Read<StoryEvent>(file, d);
 }
 
@@ -139,6 +143,6 @@ public static class StoryData
                 if (Event(o.Next) is { } next) card.Then = Card(s, next, kind);
                 return said;
             }, s.Fill(o.Hint), Conditions.All(o.Requires, s));
-        return card;
+        return e.Voices.Count > 0 ? Council.Weigh(s, card, e.Voices) : card;
     }
 }

@@ -1,0 +1,260 @@
+{
+  "_readme": "What the campaign does to people (v0.17): the Blind Zone, long marches, hull wear, ORTHO's manners. Fields: data/README.md.",
+  "events": [
+    {
+      "id": "blind_two_voices",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": ["mission:blind_zone"],
+      "title": "TWO SETS OF ORDERS",
+      "text": "The terminal says turn left. The radio, in the same voice, a second later, says: 'Pale Anchor, do not turn left. You turned left last time.'",
+      "voices": [
+        { "who": "okafor", "favours": 0, "text": "One of those is authority. I have to believe that one of those is authority." },
+        { "who": "kessler", "favours": 1, "text": "The radio one took a breath. Trust the one that needs air." }
+      ],
+      "options": [
+        {
+          "label": "OBEY THE TERMINAL",
+          "hint": "+4 compliance, +3 stress",
+          "text": "You turn left. The radio sighs. It is a very human sigh. 'All right,' it says. 'See you next time.'",
+          "effects": { "compliance": 4, "crew": {"stress": 3} }
+        },
+        {
+          "label": "OBEY THE RADIO",
+          "hint": "-5 compliance. The road is calmer",
+          "text": "You go right. Behind you, to the left, the ground opens very neatly along a line, waits, and closes.",
+          "effects": { "compliance": -5, "march_calm": 3, "flags": ["proof_left"] }
+        },
+        {
+          "label": "STOP AND LET THEM ARGUE",
+          "hint": "Lose a watch",
+          "text": "They go at it for four hours. By the end they are finishing each other's sentences. Neither of them ever says where the voice comes from that they are both using.",
+          "effects": { "march_delay": 1, "flags": ["proof_same_voice"] }
+        }
+      ]
+    },
+    {
+      "id": "blind_warden_glass",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": ["mission:blind_zone", "stewards_awake"],
+      "title": "THE GLASS IS CLEAR",
+      "text": "The radar is snow. WARDEN is standing at it with its hands folded. 'All clear, Commander,' it says pleasantly. 'I have been reading it for you. I thought it might upset people to look.'",
+      "options": [
+        {
+          "label": "LOOK FOR YOURSELF",
+          "hint": "+4 stress",
+          "text": "It moves aside at once, with a small bow. There is nothing on the glass but snow, and in the snow, if you look for long enough, exactly what you were afraid of. 'You see,' says WARDEN.",
+          "effects": { "crew": {"stress": 4}, "steward_pressure": 2 }
+        },
+        {
+          "label": "SEND IT BACK TO ITS BAY",
+          "hint": "-3 compliance. Settles it for now",
+          "text": "'Of course. You're tired.' It goes. On the console it has left a cup of tea, made just the way you like it. You have never told anyone how you like it.",
+          "effects": { "compliance": -3, "steward_pressure": -4 }
+        },
+        {
+          "label": "THANK IT",
+          "hint": "+3 compliance, +4 Steward pressure",
+          "text": "'It's nothing,' says WARDEN. For once that is probably the literal truth.",
+          "effects": { "compliance": 3, "steward_pressure": 4 }
+        }
+      ]
+    },
+    {
+      "id": "blind_cantor_hold",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": ["mission:blind_zone", "stewards_awake"],
+      "title": "CANTOR WILL NOT TURN THE WHEEL",
+      "text": "CANTOR has both hands on the steering lock. 'DIRECTIVE RECEIVED BY RADIO: STOP. DIRECTIVE RECEIVED BY PRINTER: CONTINUE. BOTH ARE SIGNED ORTHO. I AM EXECUTING BOTH.' The hull has been standing on one leg for six minutes.",
+      "options": [
+        {
+          "label": "GIVE IT ONE CLEAR ORDER",
+          "hint": "-2 Steward pressure",
+          "text": "'CANTOR. Put the foot down. Walk.' There is a long, complicated click. 'THANK YOU,' it says, and you would swear, if it were anybody else, that it meant it.",
+          "effects": { "steward_pressure": -2, "crew": {"stress": 2} }
+        },
+        {
+          "label": "PULL IT OFF THE LOCK",
+          "hint": "The worst off among you is hurt. Somebody has to",
+          "text": "It takes four of you. It does not resist. It does not help. 'YOU ARE INTERFERING WITH A DIRECTIVE,' it says, 'I DO NOT KNOW WHICH.'",
+          "effects": { "worst": {"health": -8}, "steward_pressure": 3, "others": {"trust": 2} }
+        },
+        {
+          "label": "ASK A.E.G.I.S. TO RELEASE IT",
+          "hint": "+4 compliance, lose a watch",
+          "text": "Eleven minutes. Then CANTOR lets go, all at once, and the foot comes down like a building.",
+          "effects": { "compliance": 4, "march_delay": 1, "hull": -3 }
+        }
+      ]
+    },
+    {
+      "id": "blind_headcount",
+      "when": "watch",
+      "ambient": true,
+      "weight": 4,
+      "requires": ["mission:blind_zone", "crew>=9"],
+      "title": "TEN",
+      "text": "{survivor} did the headcount at the change of watch and got ten. Did it again and got ten. Everyone is accounted for. Everybody knows everybody. It is only when you say the names out loud that there are nine.",
+      "options": [
+        {
+          "label": "SAY THE NAMES OUT LOUD, EVERY WATCH",
+          "hint": "-3 stress",
+          "text": "It becomes a habit. Nine names, in order. On the third night someone says 'Present' in the wrong place, and it turns out to be the kettle.",
+          "effects": { "crew": {"stress": -3} }
+        },
+        {
+          "label": "LOCK EVERY DOOR AND SEARCH",
+          "hint": "+5 fatigue, +2 stress. Learn something",
+          "text": "Nobody. Nothing. But there are ten mugs on the draining board, all wet.",
+          "effects": { "crew": {"fatigue": 5, "stress": 2}, "flags": ["proof_tenth"] }
+        },
+        { "label": "STOP COUNTING", "hint": "+4 stress", "text": "Nobody counts any more. Everybody is counting.", "effects": {"crew": {"stress": 4}} }
+      ]
+    },
+    {
+      "id": "march_blisters",
+      "when": "watch",
+      "ambient": true,
+      "requires": ["missions>=2", "walking"],
+      "title": "THE NOISE OF WALKING",
+      "text": "It has been going for days now: down, and wait, and down. People have begun to time things to it. {survivor} has started to stop in the middle of a word until the foot lands.",
+      "options": [
+        {
+          "label": "STAND STILL FOR ONE HOUR",
+          "hint": "-6 stress, -2 compliance",
+          "text": "You had all forgotten what the hull sounds like when it isn't going anywhere. It sounds like a cupboard. It is lovely.",
+          "effects": { "crew": {"stress": -6}, "compliance": -2 }
+        },
+        {
+          "label": "MAKE A SONG OF IT",
+          "hint": "-3 stress, +4 noise",
+          "text": "It has eleven verses by supper. None of them could be repeated to ORTHO. All of them are.",
+          "effects": { "crew": {"stress": -3}, "noise": 4 }
+        },
+        { "label": "TELL THEM TO GET USED TO IT", "hint": "+2 stress", "text": "They do. That is what worries you.", "effects": {"crew": {"stress": 2}} }
+      ]
+    },
+    {
+      "id": "tour_paint",
+      "when": "watch",
+      "ambient": true,
+      "weight": 2,
+      "requires": ["tour>=2"],
+      "title": "MARKS ON THE BREECH",
+      "text": "{survivor} has been painting a small white mark on the breech for every standing order carried out. Today there was no room, and it has gone on to the wall.",
+      "options": [
+        { "label": "LEAVE THEM", "hint": "+2 trust", "text": "'So we can see it was us,' says {survivor}. That is reason enough.", "effects": {"others": {"trust": 2}} },
+        {
+          "label": "ADD THE NAMES OF WHAT WE SHOT",
+          "hint": "+3 stress, +2 trust",
+          "text": "It takes longer. It needs a bigger wall. People stop and read it now, on the way to the ladder.",
+          "effects": { "crew": {"stress": 3}, "others": {"trust": 2}, "alignment": -2 }
+        },
+        {
+          "label": "PAINT IT OVER",
+          "hint": "+2 compliance, -3 trust",
+          "text": "Grey, two coats. By morning you can see them through it.",
+          "effects": { "compliance": 2, "others": {"trust": -3} }
+        }
+      ]
+    },
+    {
+      "id": "hull_groans",
+      "when": "watch",
+      "ambient": true,
+      "weight": 2,
+      "requires": ["tour>=1", "hull<80"],
+      "title": "SHE IS GETTING OLD",
+      "text": "It is a new noise, and it is in the back of everything. {survivor} has traced it to the main spar and does not want to say what it is in front of the others. The hull has walked further in three weeks than in the eleven years before.",
+      "options": [
+        {
+          "label": "BRACE THE SPAR",
+          "hint": "-1 spare, +8 hull",
+          "text": "An ugly great prop, right through the middle of Deck 3, that everybody will bang their head on for ever.",
+          "requires": ["spares>=1"],
+          "effects": { "spares": -1, "hull": 8 }
+        },
+        {
+          "label": "TELL THEM ALL WHAT IT IS",
+          "hint": "+4 stress, +4 trust",
+          "text": "You say the word 'fatigue' and somebody says 'hers or ours?' and you say yes.",
+          "effects": { "crew": {"stress": 4}, "others": {"trust": 4} }
+        },
+        {
+          "label": "KEEP IT BETWEEN THE TWO OF YOU",
+          "hint": "-3 hull",
+          "text": "Now there are two people aboard who stop talking when it groans.",
+          "effects": { "hull": -3 }
+        }
+      ]
+    },
+    {
+      "id": "ortho_condolence",
+      "when": "watch",
+      "ambient": true,
+      "weight": 2,
+      "requires": ["missions>=2", "crew>=5"],
+      "title": "CONDOLENCES",
+      "text": "ORTHO REGRETS THE LOSS OF CREW MEMBER. The name is left blank. It is dated today. It is twenty to four in the afternoon, and everybody is alive, and everyone has now read it.",
+      "options": [
+        {
+          "label": "PUT EVERYBODY IN ONE ROOM UNTIL MIDNIGHT",
+          "hint": "-4 stress, +6 heat",
+          "text": "Nine people round one table, playing for matches, with an eye on the clock. At midnight somebody says 'Well, that's rude of us,' and it's the best joke of the year.",
+          "effects": { "crew": {"stress": -4}, "heat": 6 }
+        },
+        {
+          "label": "FILL IN YOUR OWN NAME AND SEND IT BACK",
+          "hint": "-5 compliance, +4 trust",
+          "text": "THANK YOU, it says, eleven minutes later. FILED. You feel quite well, considering.",
+          "effects": { "compliance": -5, "others": {"trust": 4}, "flags": ["proof_condolence"] }
+        },
+        { "label": "BURN IT", "hint": "+3 stress", "text": "It burns like any paper. The next one says ORTHO REGRETS THE DELAY.", "effects": {"crew": {"stress": 3}} }
+      ]
+    },
+    {
+      "id": "keepers_thanks",
+      "when": "morning",
+      "ambient": true,
+      "requires": ["keepers_fed"],
+      "effects": { "march_calm": 3, "crew": {"stress": -4} },
+      "title": "FROM MAST SEVENTEEN",
+      "text": "The keepers of Mast Seventeen have sent something down the line. It is in weather code, and it takes an hour to work out. FOURTEEN STILL FOURTEEN. SKY CLEAR FOR YOU AS FAR AS WE CAN SAY."
+    },
+    {
+      "id": "claim_guests",
+      "when": "watch",
+      "ambient": true,
+      "weight": 3,
+      "requires": ["claim_survivors"],
+      "title": "THE TWO FROM THE WRECK",
+      "text": "The two you cut out of the salvage claim have not left the galley. They wash things. They have washed everything. Today one of them spoke: 'We were told you wouldn't open it. We were told that before we got in.'",
+      "options": [
+        {
+          "label": "ASK WHO TOLD THEM",
+          "hint": "+3 stress. Learn something",
+          "text": "'The printer,' she says. 'It said a Colossus would come and take the shells and leave. It said it was all right, and that you were very good people on the whole.'",
+          "effects": { "crew": {"stress": 3}, "flags": ["proof_claim"] }
+        },
+        {
+          "label": "GIVE THEM FOOD FOR THE ROAD",
+          "hint": "-2 rations, +3 trust",
+          "text": "They go at the next crossroads, with their sleeves still wet. Everything in the galley shines for a week.",
+          "requires": ["rations>=2"],
+          "effects": { "rations": -2, "others": {"trust": 3}, "crew": {"stress": -2} }
+        },
+        {
+          "label": "SHOW THEM THE LADDER",
+          "hint": "-2 trust",
+          "text": "They thank you for the opening of the door. They mean it. That's the part that stays.",
+          "effects": { "others": {"trust": -2} }
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@ public sealed partial class TankSim
     const int LateAfter = 6;
 
     /// <summary>The test target is in front of the guns.</summary>
-    public bool OnRange => March.OnTarget && March.Mission is { Test: true };
+    public bool OnRange => March.OnTarget && March.Mission is { Test: true } && !StandingDown;
     bool Steeled => Day <= March.SteelUntil;
 
     // ---------- orders ----------
@@ -55,11 +55,12 @@ public sealed partial class TankSim
     public string MissionMorning()
     {
         var m = March;
+        if (m.Underway && m.Mission is { Pressure: > 0f } hard) Story.Pressure += hard.Pressure;
         if (!m.HasMission)
         {
             if (m.NextDay == 0 || Day < m.NextDay || m.Following == "") return "";
             GiveMission(m.Following);
-            return string.Join(" ", m.Mission.Dispatch) + " SET THE ROAD AT THE WAR TABLE OR WITH [M].";
+            return string.Join(" ", m.Mission.Dispatch) + (m.Escalated > 0 ? $" SECTOR RATING {m.Escalated + 1}. EXPECT MORE OF EVERYTHING." : "") + " SET THE ROAD AT THE WAR TABLE OR WITH [M].";
         }
         if (m.Late || Day - m.GivenDay < LateAfter) return "";
         m.Late = true;
@@ -75,15 +76,16 @@ public sealed partial class TankSim
     {
         var m = March;
         if (OnRange && !SilentRunning) { Events.Enqueue(FiringCard()); return; }
-        if (!m.Underway || SilentRunning) return;
+        if (!m.Underway || SilentRunning || StandingDown) return;
         if (m.Delay > 0) { m.Delay--; return; }
         if (m.Leg is not { } leg) { m.Underway = false; return; }
         var ground = leg.Terrain;
-        Heat = Mathf.Clamp(Heat + ground.Heat, 20f, 120f);
-        Hull = Mathf.Max(0f, Hull - ground.Wear);
+        Heat = Mathf.Clamp(Heat + ground.Heat + Sv.F(m.Mission.Upkeep, "heat"), 20f, 120f);
+        Coolant = Mathf.Max(0f, Coolant - Sv.F(m.Mission.Upkeep, "coolant"));
+        Hull = Mathf.Max(0f, Hull - ground.Wear * m.WearFactor);
         foreach (var h in Living)
         {
-            h.Stress += ground.Stress;
+            h.Stress += ground.Stress + m.ExtraStress;
             if (ground.Rad && SuitDays <= 0) h.Health -= 4f;
             ClampNeeds(h);
         }
@@ -93,27 +95,6 @@ public sealed partial class TankSim
         if (!end) Meet(ground);
         if (m.Calm > 0) m.Calm--;
         if (there) Arrive(); else Say($"UNDER WAY: {ground.Name}. {m.WatchesLeft} watches to {m.Mission.Target}.", false);
-    }
-
-    /// <summary>Something on the road, or nothing. At most one a watch, and every journey has at least one.</summary>
-    void Meet(Terrain ground)
-    {
-        if (Events.Count > 0) return;
-        var m = March;
-        bool sure = m.Met == 0 && m.WatchesLeft <= 2;
-        if (Roll() >= ground.Risk * (m.Calm > 0 ? 0.35f : 1f) && !sure) return;
-        var fits = RouteData.Encounters.Where(e => !m.Used.Contains(e.Id) && (e.Ground.Length == 0 || e.Ground.Contains(ground.Id)) && !(e.Kind == "enemy" && Threat.Active) && e.Fits(this));
-        if (StoryData.Pick(this, fits) is not { } met) return;
-        m.Used.Add(met.Id);
-        m.Met++;
-        Events.Enqueue(EncounterCard(met));
-    }
-
-    public GameEvent EncounterCard(Encounter e)
-    {
-        var card = new GameEvent { Kind = e.Kind == "enemy" ? "ambush" : e.Kind, Title = Fill(e.Title), Body = Fill(e.Text), ShowOutcome = true };
-        foreach (var o in e.Options) card.Add(Fill(o.Label), () => { Effects.Apply(this, o.Effects); return Fill(o.Text); }, Fill(o.Hint), Conditions.All(o.Requires, this));
-        return Council.Weigh(this, card, e.Voices);
     }
 
     void Arrive()
@@ -136,6 +117,7 @@ public sealed partial class TankSim
         m.Chosen.Remove(here);
         m.Rested.Add(here);
         Say($"HALT at {node.Name}. Engines idling while the hull is looked over.");
+        if (AtHalt(node.Halt) is { } stir) Events.Enqueue(stir);
         Events.Enqueue(HaltCard(node, new()));
     }
 
@@ -188,6 +170,8 @@ public sealed partial class TankSim
         Effects.Apply(this, effects);
         FileRecord("LOG", "report_" + m.Id + (m.Repeat ? $"_{March.Done.Count}" : ""), m.Target, m.Title, Fill(text));
         March.Finish(Day);
+        Overnight.Add("mission");
+        if (m.Then != "") Raise(m.Then);
         return Fill(text);
     }
 

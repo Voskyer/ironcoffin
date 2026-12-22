@@ -18,7 +18,7 @@ public static class Effects
     public static readonly string[] Scopes = { "speaker", "commander", "crew", "others", "worst", "random", "expendable", "rivals", "deck3" };
     public static readonly string[] Person = { "trust", "resentment", "stress", "health", "fatigue", "hunger", "thirst", "hygiene", "food", "water_share" };
     public static readonly string[] Other =
-        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact" };
+        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping" };
     public static readonly string[] StewardOrders = { "discover", "activate", "sleep", "cut" };
 
     public static void Apply(TankSim s, Dict e, CrewMember speaker = null)
@@ -60,6 +60,9 @@ public static class Effects
         if (Sv.B(e, "ghost")) { s.Story.GhostDay = s.Day; s.Story.GhostBearing = Mathf.Round((float)(s.Roll() * 359.0)); }
         if (e.ContainsKey("threat")) s.NudgeThreat(N("threat"));
         if (e.ContainsKey("contact")) { var c = Sv.D(e, "contact"); s.SpawnContact(Sv.S(c, "kind"), Sv.F(c, "range", 60f)); }
+        if (Sv.B(e, "ping")) s.PingNow();
+        s.Overnight.UnionWith(Sv.Strings(e, "overnight"));
+        if (Sv.S(e, "mission") is { Length: > 0 } go) s.GiveMission(go == "next" ? s.March.Following : go);
         switch (Sv.S(e, "stewards"))
         {
             case "discover": s.DiscoverStewards(); break;

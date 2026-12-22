@@ -24,7 +24,7 @@ public sealed partial class Briefing
     {
         "hunger", "thirst", "hygiene", "fatigue", "health", "grudge", "favoured", "shorted", "impact", "comms", "rescued", "came_back", "exiled", "hatch",
         "scope", "radio", "steward", "golems", "golems_asleep", "golems_found", "reactor", "dark", "friction", "obeyed", "defied", "track_system", "track_defiant",
-        "cantor", "warden", "theft",
+        "cantor", "warden", "theft", "first_meal", "graveyard", "ally", "ally_gone", "mission_over", "ambush", "blind",
     };
     public readonly List<BriefingLine> Lines = new();
     /// <summary>What the Commander is thinking while the others talk.</summary>
@@ -73,8 +73,21 @@ public sealed partial class Briefing
         var night = _sim.Overnight;
         var story = _sim.Story;
         float Cares(params string[] beliefs) => beliefs.Contains(c.Belief) ? 16f : 0f;
-        foreach (var ask in Asks(c)) yield return (AskPrefix + ask.Id, ask.Repeat ? 33f : 57f + ask.Weight);
+        if (!_sim.StandingDown) foreach (var ask in Asks(c)) yield return (AskPrefix + ask.Id, ask.Repeat ? 33f : 57f + ask.Weight);
         if (c.IsCommander) yield return ("quiet", 30f);
+        // the debrief at the end of Mission 1 is about Mission 1 and nothing else
+        if (_sim.StandingDown)
+        {
+            yield return ("first_meal", 200f + Cares("Fair shares for all"));
+            yield return ("mission_over", 196f + Cares("Orders are sacred", "Shoot first"));
+            if (story.Has("ally_met")) yield return ("ally", 198f + Cares("Every life counts", "Command buries its mistakes"));
+            if (story.Has("proof_dump")) yield return ("graveyard", 194f + Cares("Command abandoned us", "Somebody must be in charge"));
+            yield break;
+        }
+        if (night.Contains("mission")) yield return ("mission_over", 86f + Cares("Orders are sacred"));
+        if (night.Contains("ambush")) yield return ("ambush", 76f + Cares("Shoot first"));
+        if (night.Contains("ally")) yield return (story.Has("ally_lost") || story.Has("ally_turned") ? "ally_gone" : "ally", 80f + Cares("Every life counts"));
+        if (_sim.March.Mission is { Blind: > 0 }) yield return ("blind", 60f + Cares("Machines don't lie"));
         if (c.Hunger >= 45f) yield return ("hunger", c.Hunger + 10f);
         if (c.Thirst >= 45f) yield return ("thirst", c.Thirst + 15f);
         if (c.Hygiene <= 40f) yield return ("hygiene", 100f - c.Hygiene);

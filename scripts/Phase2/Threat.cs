@@ -16,13 +16,16 @@ public sealed partial class TankSim
     /// <summary>Spawn chance per watch while no contact is tracked.</summary>
     public float ContactChance = 0.3f;
 
+    internal void PingNow() => Ping?.Invoke();
+
     internal void ResolveThreat()
     {
         var t = Threat;
         if (RadarOnline) Ping?.Invoke();
         if (!t.Active)
         {
-            if (Roll() >= ContactChance) return;
+            if (AtStations || StandingDown || March.Mission is { Peaceful: true }) return; // nothing hunts them yet
+            if (Roll() >= ContactChance * March.RiskFactor) return;
             t.Active = true;
             t.Distance = 80f + (float)Roll() * 20f;
             t.Bearing = (float)(Roll() * 360.0);
@@ -52,7 +55,7 @@ public sealed partial class TankSim
         foreach (var h in Living) h.Stress = Mathf.Min(100f, h.Stress + 5f);
         Overnight.Add("impact");
         Thud?.Invoke();
-        Say($"HULL IMPACT during the {WatchNames[Watch]}. Hull {Hull:0}%.{(damage < GunTable.Hull("impact_damage") ? " The gunner kept the worst of it off." : "")}");
+        Say($"HULL IMPACT during the {WatchNames[Watch]}. Hull {Hull:0}%.{(damage < GunTable.Hull("impact_damage") * GunTable.ClassDamage(t.Kind) ? " The gunner kept the worst of it off." : "")}");
         Events.Enqueue(HullImpactEvent());
     }
 }

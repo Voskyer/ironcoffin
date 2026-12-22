@@ -12,9 +12,9 @@ public sealed partial class TankSim
         var t = Threat;
         var e = RadarOnline
             ? new GameEvent { Kind = "contact", Title = "RADAR CONTACT",
-                Body = $"{WatchName}: the radar operator calls a contact.\nProfile: {t.Kind}. Bearing {t.Bearing:000}, range {t.Distance:0}.\nNoise {Noise:0}. It hunts by sound." }
+                Body = $"{WatchName}: the radar operator calls a contact.\nProfile: {t.Kind}. Bearing {t.Bearing:000}, range {t.Distance:0}.\nNoise {Noise:0}. It hunts by sound.{(GunTable.ClassNote(t.Kind) is { Length: > 0 } note ? "\n" + note : "")}" }
             : new GameEvent { Kind = "contact", Title = "SOMETHING OUTSIDE",
-                Body = $"{WatchName}: a long scrape runs down the outer hull, then stops.\nRadar is dark. You have no idea what it is or where it went." };
+                Body = $"{WatchName}: a long scrape runs down the outer hull, then stops.\n{(RadarJammed ? "The radar shows nothing but snow." : "Radar is dark.")} You have no idea what it is or where it went." };
         LongRange(e.Add("FIRE MAIN GUN", Fire, FireHint, CanFire));
         e.Add("GO SILENT", () => { SetSilentRunning(true); return "All hands: silent running. Lights out."; }, "Power, radar and guns off. Cold.", !SilentRunning);
         e.Add("HOLD POSITION", () => "Holding. Everyone listens to the hull.", "Do nothing for now.");

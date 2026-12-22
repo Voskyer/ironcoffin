@@ -2,7 +2,10 @@
   "_readme": "What can happen while the hull is walking. kind = enemy / hail / anomaly / breakdown; stance (hails) = friendly / neutral / hostile; ground = only on these terrains. voices: who speaks up, and which option (counted from 0) they are for. Two or three of those aboard are heard, whoever feels it most. The last option must always be open.",
   "encounters": [
     {
-      "id": "walker_ridge", "kind": "enemy", "title": "WALKER ON THE RIDGE", "weight": 3,
+      "id": "walker_ridge",
+      "kind": "enemy",
+      "title": "WALKER ON THE RIDGE",
+      "weight": 3,
       "text": "The radar draws it before anybody says it: an enemy walker, one class down from this hull, crossing the ridge ahead with its guns stowed. It has not turned. It is either blind or polite.",
       "voices": [
         { "who": "brandt", "favours": 0, "text": "Guns stowed, broadside on. It will never be this easy again." },
@@ -10,13 +13,31 @@
         { "who": "tanaka", "favours": 2, "text": "There are people in that. Ask them first. You can always shoot afterwards." }
       ],
       "options": [
-        { "label": "TURN AND ENGAGE", "hint": "It becomes a contact at range 65", "text": "The hull leans, digs a foot in and comes round. Across the valley the other one does the same.", "effects": { "contact": { "kind": "ENEMY WALKER", "range": 65 } } },
-        { "label": "STAND STILL UNTIL IT HAS GONE", "hint": "Lose a watch. +3 stress", "text": "Four hours with one foot in the air. It goes over the ridge and takes its noise with it.", "effects": { "march_delay": 1, "crew": { "stress": 3 } } },
-        { "label": "HAIL IT", "hint": "It might be tired too", "text": "A long pause. 'We did not see you,' says a voice. 'You did not see us.' It is the friendliest thing anybody has said on that band all year.", "effects": { "alignment": -4, "compliance": -3, "noise": 6, "who": { "tanaka": { "trust": 4 } } } }
+        {
+          "label": "TURN AND ENGAGE",
+          "hint": "It becomes a contact at range 65",
+          "text": "The hull leans, digs a foot in and comes round. Across the valley the other one does the same.",
+          "effects": { "contact": {"kind": "ENEMY WALKER", "range": 65} }
+        },
+        {
+          "label": "STAND STILL UNTIL IT HAS GONE",
+          "hint": "Lose a watch. +3 stress",
+          "text": "Four hours with one foot in the air. It goes over the ridge and takes its noise with it.",
+          "effects": { "march_delay": 1, "crew": {"stress": 3} }
+        },
+        {
+          "label": "HAIL IT",
+          "hint": "It might be tired too",
+          "text": "A long pause. 'We did not see you,' says a voice. 'You did not see us.' It is the friendliest thing anybody has said on that band all year.",
+          "effects": { "alignment": -4, "compliance": -3, "noise": 6, "who": {"tanaka": {"trust": 4}} }
+        }
       ]
     },
     {
-      "id": "scavenger_pack", "kind": "enemy", "title": "SCAVENGERS AT THE HEELS", "weight": 2,
+      "id": "scavenger_pack",
+      "kind": "enemy",
+      "title": "SCAVENGERS AT THE HEELS",
+      "weight": 2,
       "text": "Forty small engines, fanned out behind. They are not attacking. They are waiting for something to fall off.",
       "voices": [
         { "who": "volkova", "favours": 0, "text": "Feed them once and they eat for a day. I know what it costs. Pay it." },
@@ -24,13 +45,32 @@
         { "who": "brandt", "favours": 1, "text": "One long burst over their heads. They understand that in any language." }
       ],
       "options": [
-        { "label": "DROP THEM TWO DAYS OF FOOD", "hint": "-2 rations", "text": "They stop as one. By the time you are over the rise they are fighting each other for it.", "requires": ["rations>=3"], "effects": { "rations": -2 } },
-        { "label": "TURN AND FACE THEM", "hint": "They become a contact at range 45", "text": "The hull stops. So do forty engines. Then they start again, all of them, closer.", "effects": { "contact": { "kind": "SCAVENGER SWARM", "range": 45 } } },
-        { "label": "LENGTHEN THE STRIDE", "hint": "+14 heat, -3 hull", "text": "The footfalls come closer together until they are nearly a run. Nothing this size should run.", "effects": { "heat": 14, "hull": -3, "noise": 10 } }
+        {
+          "label": "DROP THEM TWO DAYS OF FOOD",
+          "hint": "-2 rations",
+          "text": "They stop as one. By the time you are over the rise they are fighting each other for it.",
+          "requires": ["rations>=3"],
+          "effects": { "rations": -2 }
+        },
+        {
+          "label": "TURN AND FACE THEM",
+          "hint": "They become a contact at range 45",
+          "text": "The hull stops. So do forty engines. Then they start again, all of them, closer.",
+          "effects": { "contact": {"kind": "SCAVENGER SWARM", "range": 45} }
+        },
+        {
+          "label": "LENGTHEN THE STRIDE",
+          "hint": "+14 heat, -3 hull",
+          "text": "The footfalls come closer together until they are nearly a run. Nothing this size should run.",
+          "effects": { "heat": 14, "hull": -3, "noise": 10 }
+        }
       ]
     },
     {
-      "id": "old_minefield", "kind": "enemy", "title": "OLD MINES", "weight": 2,
+      "id": "old_minefield",
+      "kind": "enemy",
+      "title": "OLD MINES",
+      "weight": 2,
       "text": "The left foot comes down on something that clicks. Everybody on Deck 3 heard it. Nothing happens, and goes on not happening.",
       "voices": [
         { "who": "novak", "favours": 0, "text": "I can feel it through the housing. Please do not lift that foot fast. Please." },
@@ -38,26 +78,61 @@
         { "who": "tanaka", "favours": 0, "text": "Slowly costs us an afternoon. Quickly costs us somebody." }
       ],
       "options": [
-        { "label": "PROBE A LANE, ONE STEP AT A TIME", "hint": "Lose a watch. +4 stress", "text": "Every step is called out loud and answered. It takes until dark. Nobody notices they are holding hands until it is over.", "effects": { "march_delay": 1, "crew": { "stress": 4, "trust": 1 } } },
-        { "label": "WALK THROUGH IT", "hint": "-9 hull, very loud", "text": "Three flat bangs under the deck plates and a smell of hot paint. The mugs in the galley all move one inch to the left.", "effects": { "hull": -9, "noise": 25, "crew": { "stress": 3 } } }
+        {
+          "label": "PROBE A LANE, ONE STEP AT A TIME",
+          "hint": "Lose a watch. +4 stress",
+          "text": "Every step is called out loud and answered. It takes until dark. Nobody notices they are holding hands until it is over.",
+          "effects": { "march_delay": 1, "crew": {"stress": 4, "trust": 1} }
+        },
+        {
+          "label": "WALK THROUGH IT",
+          "hint": "-9 hull, very loud",
+          "text": "Three flat bangs under the deck plates and a smell of hot paint. The mugs in the galley all move one inch to the left.",
+          "effects": { "hull": -9, "noise": 25, "crew": {"stress": 3} }
+        }
       ]
     },
     {
-      "id": "small_mercy", "kind": "hail", "stance": "friendly", "title": "HAIL: THE SMALL MERCY", "weight": 3,
-      "text": "'Colossus, Colossus, this is the Small Mercy, four aboard and a goat. We have water to spare and no salt. Is there anybody in there who still trades?'",
+      "id": "small_mercy",
+      "kind": "hail",
+      "stance": "friendly",
+      "title": "RENDEZVOUS: THE SMALL MERCY",
+      "weight": 3,
+      "text": "'Colossus, Colossus, this is the Small Mercy, four aboard and a goat. We saw your lamps from the ridge. We have water to spare and no salt. Is there anybody in there who still trades?'",
       "voices": [
         { "who": "pereira", "favours": 0, "text": "They have a goat. Commander. They have a goat." },
-        { "who": "volkova", "favours": 1, "text": "Friendly people on an open band. That is either very stupid or very clever." },
-        { "who": "okafor", "favours": 2, "text": "Standing orders say no contact with unlisted hulls. I am only reminding you that they say it." }
+        { "who": "volkova", "favours": 1, "text": "Same open band, same time of day. Friendly, and careless. The careless part will get somebody killed." },
+        { "who": "okafor", "favours": 2, "text": "They are not on the list of hulls we are allowed to know. I am only reminding you that there is a list." }
       ],
       "options": [
-        { "label": "TRADE FOOD FOR WATER", "hint": "-2 rations, +6 water, -5 stress", "text": "Ramps down, twenty minutes, too much shouting. Somebody comes back with a cheese and will not say what it cost.", "requires": ["rations>=3"], "effects": { "rations": -2, "water": 6, "crew": { "stress": -5 }, "compliance": -2 } },
-        { "label": "ASK WHAT IS AHEAD AND KEEP WALKING", "hint": "Free. The road ahead is calmer", "text": "They tell you which bridges are holding and which ones only look it. 'Mind yourselves, big one.'", "effects": { "march_calm": 3 } },
-        { "label": "SAY NOTHING", "hint": "+2 compliance, -2 trust", "text": "They call three more times. Then: 'All right. All right. Safe walking.'", "effects": { "compliance": 2, "others": { "trust": -2 } } }
-      ]
+        {
+          "label": "TRADE FOOD FOR WATER",
+          "hint": "-2 rations, +6 water, -5 stress",
+          "text": "Ramps down, twenty minutes, too much shouting. Somebody comes back with a cheese and will not say what it cost.",
+          "requires": ["rations>=3"],
+          "effects": { "rations": -2, "water": 6, "crew": {"stress": -5}, "compliance": -2 }
+        },
+        {
+          "label": "ASK WHAT IS AHEAD AND KEEP WALKING",
+          "hint": "Free. The road ahead is calmer",
+          "text": "They tell you which bridges are holding and which ones only look it. 'Mind yourselves, big one.'",
+          "effects": { "march_calm": 3 }
+        },
+        {
+          "label": "SAY NOTHING",
+          "hint": "+2 compliance, -2 trust",
+          "text": "They call three more times. Then: 'All right. All right. Safe walking.'",
+          "effects": { "compliance": 2, "others": {"trust": -2} }
+        }
+      ],
+      "requires": ["ally_met", "!ally_lost", "!ally_turned", "!ally_hunted"]
     },
     {
-      "id": "toll_guild", "kind": "hail", "stance": "neutral", "title": "HAIL: THE TOLL", "weight": 2,
+      "id": "toll_guild",
+      "kind": "hail",
+      "stance": "neutral",
+      "title": "HAIL: THE TOLL",
+      "weight": 2,
       "text": "'You are on the Guild's road. Big feet, big toll. Two crates of anything we can eat and we never saw you. We are not threatening you. We are describing the road.'",
       "voices": [
         { "who": "kessler", "favours": 0, "text": "They keep their word, which is why they are still alive. Pay it." },
@@ -65,27 +140,67 @@
         { "who": "pereira", "favours": 1, "text": "Offer them one and a hot meal. Nobody out here has had a hot meal." }
       ],
       "options": [
-        { "label": "PAY THE TOLL", "hint": "-3 rations. The road ahead is calmer", "text": "A small, neat walker comes alongside, takes the crates and writes you a receipt. An actual receipt.", "requires": ["rations>=4"], "effects": { "rations": -3, "march_calm": 4 } },
-        { "label": "HAGGLE OVER DINNER", "hint": "-1 ration, lose a watch", "text": "Four of them, very polite, hats in their laps. They lower the price after the second bowl.", "requires": ["rations>=2"], "effects": { "rations": -1, "march_delay": 1, "crew": { "stress": -4 }, "who": { "pereira": { "trust": 4 } } } },
-        { "label": "WALK ON WITHOUT PAYING", "hint": "Something will follow you at range 80", "text": "'Noted,' says the voice, without any heat in it at all.", "effects": { "contact": { "kind": "SCAVENGER SWARM", "range": 80 }, "others": { "stress": 2 } } }
+        {
+          "label": "PAY THE TOLL",
+          "hint": "-3 rations. The road ahead is calmer",
+          "text": "A small, neat walker comes alongside, takes the crates and writes you a receipt. An actual receipt.",
+          "requires": ["rations>=4"],
+          "effects": { "rations": -3, "march_calm": 4 }
+        },
+        {
+          "label": "HAGGLE OVER DINNER",
+          "hint": "-1 ration, lose a watch",
+          "text": "Four of them, very polite, hats in their laps. They lower the price after the second bowl.",
+          "requires": ["rations>=2"],
+          "effects": { "rations": -1, "march_delay": 1, "crew": {"stress": -4}, "who": {"pereira": {"trust": 4}} }
+        },
+        {
+          "label": "WALK ON WITHOUT PAYING",
+          "hint": "Something will follow you at range 80",
+          "text": "'Noted,' says the voice, without any heat in it at all.",
+          "effects": { "contact": {"kind": "SCAVENGER SWARM", "range": 80}, "others": {"stress": 2} }
+        }
       ]
     },
     {
-      "id": "own_call_sign", "kind": "hail", "stance": "hostile", "title": "HAIL: OUR OWN CALL SIGN", "weight": 2,
+      "id": "own_call_sign",
+      "kind": "hail",
+      "stance": "hostile",
+      "title": "HAIL: OUR OWN CALL SIGN",
+      "weight": 2,
       "text": "'Pale Anchor, this is Pale Anchor. You are out of position. Hold where you are and open your hatch for inspection.' It is a good voice. It is nearly the Commander's.",
       "voices": [
         { "who": "okafor", "favours": 1, "text": "Bearing is steady and the range is closing. Whoever that is, they are walking while they talk." },
         { "who": "volkova", "favours": 0, "text": "Do not answer it. Do not let it hear how many of us there are." },
-        { "who": "novak", "favours": 0, "text": "Why does it breathe in the same places she does?" }
+        { "who": "novak", "favours": 0, "text": "Why does it breathe in the same places he does?" }
       ],
       "options": [
-        { "label": "KILL THE SET AND KEEP WALKING", "hint": "+5 stress", "text": "The speaker clicks off. For the rest of the watch everybody speaks a little quieter than they need to.", "effects": { "crew": { "stress": 5 } } },
-        { "label": "KEEP IT TALKING AND LAY A GUN ON IT", "hint": "It becomes a contact at range 55, and you know where it is", "text": "You ask it to repeat itself. It does, happily, four times, while a barrel comes round.", "effects": { "contact": { "kind": "HUNTER-KILLER", "range": 55 }, "crew": { "stress": 2 } } },
-        { "label": "ANSWER AS SOMEBODY ELSE", "hint": "+3 stress. It may lose interest", "text": "'This is the Small Mercy,' you say. 'Four aboard and a goat.' The voice thinks about that. It does not call again.", "effects": { "crew": { "stress": 3 }, "threat": -30 } }
+        {
+          "label": "KILL THE SET AND KEEP WALKING",
+          "hint": "+5 stress",
+          "text": "The speaker clicks off. For the rest of the watch everybody speaks a little quieter than they need to.",
+          "effects": { "crew": {"stress": 5} }
+        },
+        {
+          "label": "KEEP IT TALKING AND LAY A GUN ON IT",
+          "hint": "It becomes a contact at range 55, and you know where it is",
+          "text": "You ask it to repeat itself. It does, happily, four times, while a barrel comes round.",
+          "effects": { "contact": {"kind": "HUNTER-KILLER", "range": 55}, "crew": {"stress": 2} }
+        },
+        {
+          "label": "ANSWER AS SOMEBODY ELSE",
+          "hint": "+3 stress. It may lose interest",
+          "text": "'This is the Small Mercy,' you say. 'Four aboard and a goat.' The voice thinks about that. It does not call again.",
+          "effects": { "crew": {"stress": 3}, "threat": -30 }
+        }
       ]
     },
     {
-      "id": "column_beacon", "kind": "hail", "stance": "neutral", "title": "HAIL: COLUMN BEACON", "weight": 2,
+      "id": "column_beacon",
+      "kind": "hail",
+      "stance": "neutral",
+      "title": "HAIL: COLUMN BEACON",
+      "weight": 2,
       "text": "'HULL ON THIS HEADING: HALT AND SUBMIT TO REMOTE AUDIT. DURATION FOUR HOURS. YOUR COOPERATION IS ASSUMED.' It is a beacon on a pole. Nobody has serviced it for years, and it still has the authority to stop you.",
       "voices": [
         { "who": "okafor", "favours": 0, "text": "It is an order, and it is four hours. We have ignored better reasons and regretted it." },
@@ -93,12 +208,25 @@
         { "who": "reyes", "favours": 0, "text": "I would take the four hours. Not for it. For the bearings." }
       ],
       "options": [
-        { "label": "HALT AND BE COUNTED", "hint": "Lose a watch. +6 compliance, -10 heat", "text": "It counts everything twice and thanks nobody. The core, at least, enjoys it.", "effects": { "march_delay": 1, "compliance": 6, "alignment": 3, "heat": -10 } },
-        { "label": "STEP ON IT", "hint": "-6 compliance. The crew enjoy it", "text": "The hull does not even notice. The cheer from Deck 2 is out of all proportion.", "effects": { "compliance": -6, "alignment": -4, "crew": { "stress": -5 } } }
+        {
+          "label": "HALT AND BE COUNTED",
+          "hint": "Lose a watch. +6 compliance, -10 heat",
+          "text": "It counts everything twice and thanks nobody. The core, at least, enjoys it.",
+          "effects": { "march_delay": 1, "compliance": 6, "alignment": 3, "heat": -10 }
+        },
+        {
+          "label": "STEP ON IT",
+          "hint": "-6 compliance. The crew enjoy it",
+          "text": "The hull does not even notice. The cheer from Deck 2 is out of all proportion.",
+          "effects": { "compliance": -6, "alignment": -4, "crew": {"stress": -5} }
+        }
       ]
     },
     {
-      "id": "same_footprints", "kind": "anomaly", "title": "FOOTPRINTS", "weight": 2,
+      "id": "same_footprints",
+      "kind": "anomaly",
+      "title": "FOOTPRINTS",
+      "weight": 2,
       "text": "The ground sounder finds footprints ahead, going the same way. A Colossus. Same weight, same stride, same drag on the left foot. They are two days old, and there is only one hull of this class on the chart.",
       "voices": [
         { "who": "kessler", "favours": 0, "text": "Follow them for one watch. I want to know where we have been." },
@@ -106,12 +234,38 @@
         { "who": "reyes", "favours": 1, "text": "Ground sounders lie on wet clay. I am nearly sure it is wet clay." }
       ],
       "options": [
-        { "label": "FOLLOW THEM", "hint": "Lose a watch. +5 stress. Learn something", "text": "They stop in the middle of an empty plain. There is no hull there. There is a flat place the size of one, and nine mugs in a circle.", "effects": { "march_delay": 1, "crew": { "stress": 5 }, "flags": ["proof_footprints"], "record": { "kind": "LOG", "id": "footprints", "source": "GROUND SOUNDER", "title": "Footprints of a hull like ours", "text": "Two-day-old tracks of a Colossus with our own limp. They end at an empty place with nine mugs set out in a ring.", "claim": "NO OTHER COLOSSUS HULL IS ACTIVE IN THIS SECTOR.", "note": "Nine mugs." } } },
-        { "label": "WALK BESIDE THEM AND SAY NOTHING", "hint": "+2 stress", "text": "Nobody mentions them again until supper, and then everybody does.", "effects": { "crew": { "stress": 2 } } }
+        {
+          "label": "FOLLOW THEM",
+          "hint": "Lose a watch. +5 stress. Learn something",
+          "text": "They stop in the middle of an empty plain. There is no hull there. There is a flat place the size of one, and nine mugs in a circle.",
+          "effects": {
+            "march_delay": 1,
+            "crew": { "stress": 5 },
+            "flags": ["proof_footprints"],
+            "record": {
+              "kind": "LOG",
+              "id": "footprints",
+              "source": "GROUND SOUNDER",
+              "title": "Footprints of a hull like ours",
+              "text": "Two-day-old tracks of a Colossus with our own limp. They end at an empty place with nine mugs set out in a ring.",
+              "claim": "NO OTHER COLOSSUS HULL IS ACTIVE IN THIS SECTOR.",
+              "note": "Nine mugs."
+            }
+          }
+        },
+        {
+          "label": "WALK BESIDE THEM AND SAY NOTHING",
+          "hint": "+2 stress",
+          "text": "Nobody mentions them again until supper, and then everybody does.",
+          "effects": { "crew": {"stress": 2} }
+        }
       ]
     },
     {
-      "id": "bell_underfoot", "kind": "anomaly", "title": "SOMETHING ANSWERS", "weight": 2,
+      "id": "bell_underfoot",
+      "kind": "anomaly",
+      "title": "SOMETHING ANSWERS",
+      "weight": 2,
       "text": "A footfall. Then, from under the ground, a knock. A footfall. A knock. When the hull stops, it knocks once more and waits.",
       "voices": [
         { "who": "tanaka", "favours": 0, "text": "If that is a person, they have been counting our steps and hoping." },
@@ -119,12 +273,25 @@
         { "who": "okafor", "favours": 1, "text": "It is keeping better time than we are. I do not like that at all." }
       ],
       "options": [
-        { "label": "KNOCK BACK", "hint": "Lose a watch. Unknown", "text": "You drop a foot twice. A long silence. Then, quite far away, a great many knocks, all together, like applause. Nobody comes up. By morning there is a crate on the ground where the left foot had been.", "effects": { "march_delay": 1, "spares": 1, "water": 3, "crew": { "stress": 3 } } },
-        { "label": "BREAK STEP AND MOVE ON", "hint": "+3 stress", "text": "The helm walks the hull out of time on purpose, like somebody crossing a bridge. After an hour the knocking gives up.", "effects": { "crew": { "stress": 3 } } }
+        {
+          "label": "KNOCK BACK",
+          "hint": "Lose a watch. Unknown",
+          "text": "You drop a foot twice. A long silence. Then, quite far away, a great many knocks, all together, like applause. Nobody comes up. By morning there is a crate on the ground where the left foot had been.",
+          "effects": { "march_delay": 1, "spares": 1, "water": 3, "crew": {"stress": 3} }
+        },
+        {
+          "label": "BREAK STEP AND MOVE ON",
+          "hint": "+3 stress",
+          "text": "The helm walks the hull out of time on purpose, like somebody crossing a bridge. After an hour the knocking gives up.",
+          "effects": { "crew": {"stress": 3} }
+        }
       ]
     },
     {
-      "id": "needles_turn", "kind": "anomaly", "title": "EVERY NEEDLE TURNS", "weight": 2,
+      "id": "needles_turn",
+      "kind": "anomaly",
+      "title": "EVERY NEEDLE TURNS",
+      "weight": 2,
       "text": "Compass, gyro, depth and three gauges that have nothing to do with direction all swing the same way and stay there. They are pointing at the lift shaft.",
       "voices": [
         { "who": "reyes", "favours": 0, "text": "It is a stray field. It is a stray field because I say it is. Let me earth the shaft." },
@@ -132,12 +299,25 @@
         { "who": "novak", "favours": 0, "text": "I am not going in the lift until somebody does something about the lift." }
       ],
       "options": [
-        { "label": "EARTH THE LIFT SHAFT", "hint": "+8 heat", "text": "A cable as thick as a wrist from the shaft to the hull. The needles let go one by one, the depth gauge last.", "effects": { "heat": 8, "who": { "reyes": { "trust": 3 } } } },
-        { "label": "WALK OUT OF IT BY DEAD RECKONING", "hint": "-4 hull, +2 stress", "text": "You find the edge of it by walking into a hillside.", "effects": { "hull": -4, "crew": { "stress": 2 } } }
+        {
+          "label": "EARTH THE LIFT SHAFT",
+          "hint": "+8 heat",
+          "text": "A cable as thick as a wrist from the shaft to the hull. The needles let go one by one, the depth gauge last.",
+          "effects": { "heat": 8, "who": {"reyes": {"trust": 3}} }
+        },
+        {
+          "label": "WALK OUT OF IT BY DEAD RECKONING",
+          "hint": "-4 hull, +2 stress",
+          "text": "You find the edge of it by walking into a hillside.",
+          "effects": { "hull": -4, "crew": {"stress": 2} }
+        }
       ]
     },
     {
-      "id": "hip_bearing", "kind": "breakdown", "title": "BREAKDOWN: LEFT HIP", "weight": 3,
+      "id": "hip_bearing",
+      "kind": "breakdown",
+      "title": "BREAKDOWN: LEFT HIP",
+      "weight": 3,
       "text": "A shriek of dry metal from the port side, then a list. The left hip bearing has seized with the leg half forward, and a machine the size of a town hall is standing like a heron.",
       "voices": [
         { "who": "reyes", "favours": 0, "text": "Give me the spare and three hours. I will not ask twice, because it will not hold twice." },
@@ -145,13 +325,33 @@
         { "who": "volkova", "favours": 1, "text": "We have so few spares. Hit it. If it breaks, then use the spare." }
       ],
       "options": [
-        { "label": "FIT THE SPARE", "hint": "-1 spare part. Good as new", "text": "Reluctantly at first, then with a long wet sigh, the leg comes down where it was meant to.", "requires": ["spares>=1"], "effects": { "spares": -1, "who": { "reyes": { "trust": 3 } } } },
-        { "label": "HAMMER IT FREE", "hint": "-5 hull, loud, lose a watch", "text": "It takes four people, a rail and language nobody will admit to. It lets go all at once.", "effects": { "march_delay": 1, "hull": -5, "noise": 15 } },
-        { "label": "LIMP ON IT", "hint": "-11 hull", "text": "Thump, scrape. Thump, scrape. You will be hearing it in your sleep.", "effects": { "hull": -11, "crew": { "stress": 3 } } }
+        {
+          "label": "FIT THE SPARE",
+          "hint": "-1 spare part. Good as new",
+          "text": "Reluctantly at first, then with a long wet sigh, the leg comes down where it was meant to.",
+          "requires": ["spares>=1"],
+          "effects": { "spares": -1, "who": {"reyes": {"trust": 3}} }
+        },
+        {
+          "label": "HAMMER IT FREE",
+          "hint": "-5 hull, loud, lose a watch",
+          "text": "It takes four people, a rail and language nobody will admit to. It lets go all at once.",
+          "effects": { "march_delay": 1, "hull": -5, "noise": 15 }
+        },
+        {
+          "label": "LIMP ON IT",
+          "hint": "-11 hull",
+          "text": "Thump, scrape. Thump, scrape. You will be hearing it in your sleep.",
+          "effects": { "hull": -11, "crew": {"stress": 3} }
+        }
       ]
     },
     {
-      "id": "choked_intakes", "kind": "breakdown", "title": "BREAKDOWN: CHOKED INTAKES", "weight": 2, "ground": ["ash_plain", "slag_field", "ruined_city", "salt_flats"],
+      "id": "choked_intakes",
+      "kind": "breakdown",
+      "title": "BREAKDOWN: CHOKED INTAKES",
+      "weight": 2,
+      "ground": ["ash_plain", "slag_field", "ruined_city", "salt_flats"],
       "text": "The core takes a breath and does not finish it. The intakes are packed solid, and the heat has started to climb the way it does when it means it.",
       "voices": [
         { "who": "reyes", "favours": 0, "text": "Blow them through with coolant. It is a waste. It is also a core." },
@@ -159,13 +359,27 @@
         { "who": "brandt", "favours": 1, "text": "Shut her down, send me in with a shovel. It is only dirt." }
       ],
       "options": [
-        { "label": "BLOW THEM CLEAR", "hint": "-12 coolant", "text": "A long white roar out of both sides of the hull. Anybody watching will have thought it was laughing.", "requires": ["coolant>=12"], "effects": { "coolant": -12, "noise": 12 } },
-        { "label": "STOP AND DIG THEM OUT", "hint": "Lose a watch. Everyone +8 fatigue, filthy", "text": "Everybody takes a turn. Everybody comes out the same colour.", "effects": { "march_delay": 1, "crew": { "fatigue": 8, "hygiene": -20 } } },
-        { "label": "KEEP WALKING", "hint": "+25 heat", "text": "The needle goes up and the voices on Deck 3 go up with it.", "effects": { "heat": 25 } }
+        {
+          "label": "BLOW THEM CLEAR",
+          "hint": "-12 coolant",
+          "text": "A long white roar out of both sides of the hull. Anybody watching will have thought it was laughing.",
+          "requires": ["coolant>=12"],
+          "effects": { "coolant": -12, "noise": 12 }
+        },
+        {
+          "label": "STOP AND DIG THEM OUT",
+          "hint": "Lose a watch. Everyone +8 fatigue, filthy",
+          "text": "Everybody takes a turn. Everybody comes out the same colour.",
+          "effects": { "march_delay": 1, "crew": {"fatigue": 8, "hygiene": -20} }
+        },
+        { "label": "KEEP WALKING", "hint": "+25 heat", "text": "The needle goes up and the voices on Deck 3 go up with it.", "effects": {"heat": 25} }
       ]
     },
     {
-      "id": "loose_plate", "kind": "breakdown", "title": "BREAKDOWN: A PLATE HAS LET GO", "weight": 2,
+      "id": "loose_plate",
+      "kind": "breakdown",
+      "title": "BREAKDOWN: A PLATE HAS LET GO",
+      "weight": 2,
       "text": "Every other step, something the size of a door slaps the outside of the hull just above the galley. The soup jumps each time.",
       "voices": [
         { "who": "pereira", "favours": 0, "text": "I have lost two pans and my temper. Weld it." },
@@ -173,8 +387,18 @@
         { "who": "brandt", "favours": 1, "text": "Shake it off. Whatever it was holding on was not doing its job." }
       ],
       "options": [
-        { "label": "STOP AND WELD IT", "hint": "Lose a watch. +4 hull", "text": "Somebody finds a good seam by torchlight. The next step makes no sound but the step.", "effects": { "march_delay": 1, "hull": 4 } },
-        { "label": "SHAKE IT LOOSE", "hint": "-6 hull, very loud", "text": "Three hard stamps and it goes, end over end, ringing like a dropped tray the size of a street.", "effects": { "hull": -6, "noise": 25 } }
+        {
+          "label": "STOP AND WELD IT",
+          "hint": "Lose a watch. +4 hull",
+          "text": "Somebody finds a good seam by torchlight. The next step makes no sound but the step.",
+          "effects": { "march_delay": 1, "hull": 4 }
+        },
+        {
+          "label": "SHAKE IT LOOSE",
+          "hint": "-6 hull, very loud",
+          "text": "Three hard stamps and it goes, end over end, ringing like a dropped tray the size of a street.",
+          "effects": { "hull": -6, "noise": 25 }
+        }
       ]
     }
   ]

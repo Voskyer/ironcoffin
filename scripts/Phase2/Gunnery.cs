@@ -44,7 +44,7 @@ public sealed partial class TankSim
     string FiringGun => Staffed("cannon2") && !Staffed("cannon") ? "cannon2" : "cannon";
 
     /// <summary>Chance that an aimed shot connects, from who is where.</summary>
-    public float HitChance => !GunCrewed ? 0f : Mathf.Min(N("cannon", "chance_cap"),
+    public float HitChance => !GunCrewed ? 0f : Mathf.Min(N("cannon", "chance_cap"), (Threat.Active ? GunTable.ClassHit(Threat.Kind) : 0f) +
         N("cannon", Staffed("scope") ? "chance_scope" : "chance_breech") + (Staffed("scope") && BreechCrewed ? N("cannon", "bonus_scope_and_breech") : 0f)
         + (Staffed("wartable") ? N("cannon", "bonus_wartable") : 0f) + (Staffed("magazine") ? N("cannon", "bonus_magazine") : 0f) + (Drilled ? N("cannon", "bonus_drilled") : 0f));
 
@@ -166,9 +166,9 @@ public sealed partial class TankSim
     /// <summary>Hull damage from something on the outside. A gunner who is awake and has ammunition halves it.</summary>
     float ImpactDamage()
     {
-        float full = GunTable.Hull("impact_damage"), ammo = N(CloseGun, "ammo");
+        float size = GunTable.ClassDamage(Threat.Kind), full = GunTable.Hull("impact_damage") * size, ammo = N(CloseGun, "ammo");
         if (!OnTarget(true) || Ammo < ammo) return full;
-        float held = GunTable.Hull("impact_damage_defended");
+        float held = GunTable.Hull("impact_damage_defended") * size;
         Ammo -= ammo;
         Record(CloseGun, 1f, true, $"HULL SAVED {full - held:0}%", Threat.Distance, ammo: ammo);
         return held;

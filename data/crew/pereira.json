@@ -122,6 +122,34 @@
     "theft": [
       "Somebody's been at the locker. One ration. I'm not cross it's gone. I'm cross that they thought they couldn't ask me.",
       "One short this morning. I've put a tin out on the side with a note: IF YOU'RE THAT HUNGRY, TAKE THIS ONE. It's still there. It's shame, you see. It isn't hunger."
+    ],
+    "first_meal": [
+      "Nine bowls. Nine. And every one came back empty. I'll remember this one, you know. I remember the good ones as well.",
+      "I had this on the back of the stove since the pep talk. I didn't know if there'd be anyone to eat it. Sit, sit. Eat."
+    ],
+    "graveyard": [
+      "Every one of those had a galley. I kept thinking of that. A hundred and twelve kettles.",
+      "I've made a bit extra. I know there's nobody. I just couldn't cook for nine after that, it felt mean."
+    ],
+    "ally": [
+      "That goat ate my shopping list. I respect it.",
+      "Marrow told me what they put in their stew. I've not slept. I'm sending them an onion."
+    ],
+    "ally_gone": [
+      "I put out four cups by mistake. I just stood there. Then I washed them, though they weren't dirty.",
+      "I'd promised that girl a pudding. It's a small thing. They're all small things, that's what it's made of."
+    ],
+    "mission_over": [
+      "Mission's done, dinner's done. Only one of those I'd do again.",
+      "They all come in from it so quiet. So I bang the pans a bit. You'd think I was clumsy."
+    ],
+    "ambush": [
+      "I held the soup with one hand and the ammunition with the other. I'd like it noted that I dropped neither.",
+      "Eat something. All of you. You can be brave again after."
+    ],
+    "blind": [
+      "I'm cooking by smell anyway. Welcome to my world, all of you.",
+      "Nobody's finishing their plate. When they can't see what's coming they don't eat. I've seen it before weddings."
     ]
   },
   "requests": [
@@ -138,9 +166,27 @@
           "label": "LEVEL PLATES, EVERYONE",
           "hint": "Sets every share to normal. +trust.",
           "text": "He served them left to right with the same spoon, and tapped it on the pot each time so everyone could hear.",
-          "effects": { "crew": { "food": "Normal", "water_share": "Normal" }, "speaker": { "trust": 5, "resentment": -5 } }
+          "effects": {
+            "crew": {
+              "food": "Normal",
+              "water_share": "Normal"
+            },
+            "speaker": {
+              "trust": 5,
+              "resentment": -5
+            }
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
@@ -156,15 +202,30 @@
           "label": "GOOD. WE'LL DO IT",
           "hint": "Promise: KITCHEN / REPLICATOR manned today",
           "text": "Agreed: the replicator gets someone today.",
-          "effects": { "promise": "station:replicator", "promise_text": "kitchen / replicator staffed" }
+          "effects": {
+            "promise": "station:replicator",
+            "promise_text": "kitchen / replicator staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
       "id": "proper_supper",
       "tag": "REQUEST",
-      "requires": [ "day>=3", "rations>=8" ],
+      "requires": [
+        "day>=3",
+        "rations>=8"
+      ],
       "lines": [
         "I want to do one proper supper. Not a ration. A supper. It'll cost us three days of being careful, and I think we need it more than we need to be careful."
       ],
@@ -173,20 +234,37 @@
           "label": "DO IT",
           "hint": "-3 rations. Everybody, much better.",
           "text": "He found an onion. Nobody asks where. For an hour the hull smelled of somebody's house, and {survivor} cried into it and said it was the onion.",
-          "effects": { "rations": -3, "crew": { "stress": -14, "trust": 4, "hunger": -10 }, "flags": [ "proper_supper" ] }
+          "effects": {
+            "rations": -3,
+            "crew": {
+              "stress": -14,
+              "trust": 4,
+              "hunger": -10
+            },
+            "flags": [
+              "proper_supper"
+            ]
+          }
         },
         {
           "label": "WE CAN'T AFFORD IT",
           "hint": "He understands. He minds.",
           "text": "'No,' he said. 'Course not.' He put the onion back wherever it lives.",
-          "effects": { "speaker": { "trust": -4, "stress": 4 } }
+          "effects": {
+            "speaker": {
+              "trust": -4,
+              "stress": 4
+            }
+          }
         }
       ]
     },
     {
       "id": "slate_on_the_wall",
       "tag": "REQUEST",
-      "requires": [ "day>=2" ],
+      "requires": [
+        "day>=2"
+      ],
       "lines": [
         "Let me hang the slate up where everyone can see it. Who got what, every day. You want them to stop counting in their heads? Let them count on the wall."
       ],
@@ -195,33 +273,67 @@
           "label": "HANG IT UP",
           "hint": "-resentment all round. Volkova wants to check it.",
           "text": "It went up over the table. {survivor} found a mistake in it on the first morning, against themselves. Pereira rubbed it out and gave them the biscuit.",
-          "effects": { "crew": { "resentment": -6, "trust": 2 }, "friction": { "pereira|volkova": 8 }, "flags": [ "slate_up" ] }
+          "effects": {
+            "crew": {
+              "resentment": -6,
+              "trust": 2
+            },
+            "friction": {
+              "pereira|volkova": 8
+            },
+            "flags": [
+              "slate_up"
+            ]
+          }
         },
         {
           "label": "SOME THINGS SHOULD STAY QUIET",
           "hint": "He keeps it behind the oven.",
           "text": "'That's what people say when it isn't fair,' he said, not unkindly.",
-          "effects": { "speaker": { "trust": -5, "resentment": 4 } }
+          "effects": {
+            "speaker": {
+              "trust": -5,
+              "resentment": 4
+            }
+          }
         }
       ]
     },
     {
       "id": "cantor_in_the_kitchen",
       "tag": "REQUEST",
-      "requires": [ "stewards_awake", "!rogue" ],
-      "lines": [ "Can I have CANTOR for the washing up? It does what it's told, and it doesn't tell me I look tired. The other one tells me I look tired." ],
+      "requires": [
+        "stewards_awake",
+        "!rogue"
+      ],
+      "lines": [
+        "Can I have CANTOR for the washing up? It does what it's told, and it doesn't tell me I look tired. The other one tells me I look tired."
+      ],
       "options": [
         {
           "label": "TAKE IT",
           "hint": "The kitchen runs like clockwork. So does the kitchen.",
           "text": "It washed everything. It washed the slate. Pereira wrote it all out again from memory, without one mistake.",
-          "effects": { "speaker": { "trust": 6, "fatigue": -8, "stress": 3 }, "others": { "hygiene": 4 } }
+          "effects": {
+            "speaker": {
+              "trust": 6,
+              "fatigue": -8,
+              "stress": 3
+            },
+            "others": {
+              "hygiene": 4
+            }
+          }
         },
         {
           "label": "KEEP THEM BOTH OUT OF THE FOOD",
           "hint": "He is relieved, and he did ask.",
           "text": "'You're right,' he said. 'I just get tired of the big pan.'",
-          "effects": { "speaker": { "trust": 2 } }
+          "effects": {
+            "speaker": {
+              "trust": 2
+            }
+          }
         }
       ]
     }
@@ -308,6 +420,42 @@
     "order_bad": [
       "You'd not have said it like that to Brandt. I do keep track, you know.",
       "Yes, Commander. There'll be soup. There'll be exactly the soup you're entitled to."
+    ],
+    "mission_test": [
+      "They cheered. I was carrying shells up, and they cheered, and I thought: that's somebody's roof, that walker, that was somebody's roof once.",
+      "First thing I've ever helped to break that was bigger than a plate. I didn't care for it. I'd do it again. I didn't care for it."
+    ],
+    "mission_ops": [
+      "I can tell how long we've been at it by the tins. The good ones go first. We're on the beige ones.",
+      "You're not eating enough, Commander. I count yours too. Did you think I didn't?"
+    ],
+    "ally_new": [
+      "Four strangers at the ramp, and the first thing I thought was, have I got four more bowls? I had. I must have packed them. I don't know why I packed them.",
+      "People who feed a goat before themselves are all right. That's my whole system. It's never been wrong."
+    ],
+    "ally_good": [
+      "If they come by again I'm doing the beans. Properly. With the thing on top.",
+      "Every table's got room for four more. It hasn't, really. You just all breathe in."
+    ],
+    "ally_bad": [
+      "You did what you did. There's your plate. I'm not going to give you less. I want you to know that I thought about it.",
+      "I can't cook green things at the moment. It'll pass."
+    ],
+    "ortho_known": [
+      "It's never once asked what we had for dinner. Ten years. You wouldn't keep a lodger like that.",
+      "It sends the food, I'll give it that. It sends it the way you'd fill a trough."
+    ],
+    "ortho_far": [
+      "Eleven minutes. So if I shouted that supper was ready, it'd be cold before it heard. Poor thing. No. Not poor thing.",
+      "All that way out, on its own, in the dark, telling people what to do. I've known aunts like that."
+    ],
+    "mission_unfired": [
+      "All that way with a shell and we brought it home again. Like taking an umbrella out. I'm not complaining.",
+      "I'd said a little something for whoever's in it. Turned out I needn't have. Turned out it was grace."
+    ],
+    "ally_shame": [
+      "I don't want to talk about them, Commander. I've peeled the same potato twice.",
+      "They'd have fed us. That's what I can't get round. If it was the other way about, they'd have fed us."
     ]
   }
 }

@@ -11,11 +11,13 @@ public static partial class DataCheck
     static readonly Kind[] RoadKinds =
     {
         new(RouteData.Dir, "missions", new[] { "id", "code", "title", "columns", "test", "target", "target_text", "dispatch", "accept", "arrival", "late" },
-            new[] { "steel_days", "stations", "boost", "boost_text", "options", "miss", "miss_both", "success", "faked", "refused", "repeat" }),
+            new[] { "steel_days", "stations", "boost", "boost_text", "options", "miss", "miss_both", "success", "faked", "refused", "repeat", "peaceful", "least", "first", "then", "risk", "blind", "pressure", "upkeep" }),
         new(RouteData.Dir, "terrain", new[] { "id", "name", "weight", "pace", "risk", "wear", "heat", "noise", "stress", "rad", "look", "hazard" }, Array.Empty<string>()),
         new(RouteData.Dir, "halts", new[] { "id", "name", "weight", "text", "services", "places" }, Array.Empty<string>()),
         new(RouteData.Dir, "services", new[] { "id", "label", "hint", "text", "effects", "advocate", "say", "when" }, Array.Empty<string>()),
-        new(RouteData.Dir, "encounters", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "stance", "ground" }),
+        new(RouteData.Dir, "encounters", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "stance", "ground", "missions" }),
+        new(RouteData.Dir, "halt_events", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "missions", "places" }),
+        new(RouteData.Dir, "guide", new[] { "id", "when", "title", "text" }, new[] { "ends" }),
         new(RouteData.Dir, "opinions", new[] { "who", "about", "stance", "text" }, Array.Empty<string>()),
         new(Intercom.Dir, "calls", new[] { "id", "deck", "kind", "text" }, new[] { "who", "reply" }),
     };
@@ -64,12 +66,13 @@ public static partial class DataCheck
             Has("missions.json", m.Id, "a line for somebody who is not aboard", m.Stations.All(l => l.Who == "" || Crew.Contains(l.Who)));
         }
         if (RouteData.Missions.Count == 0 || !RouteData.Missions[0].Test) _bad.Add("missions: the first one has to be the weapons test");
-        if (RouteData.Missions.Count(m => m.Repeat) != 1) _bad.Add("missions: exactly one has to repeat, or the road runs out");
+        if (!RouteData.Missions.Any(m => m.Repeat)) _bad.Add("missions: at least one has to repeat, or the road runs out");
         foreach (string k in RouteData.Seats) if (RouteData.Line(k) == "") _bad.Add($"missions: seat.{k} is missing");
         if (RouteData.Pool("sulk").Length == 0 || RouteData.Pool("shaken").Length == 0) _bad.Add("missions: seat.sulk and seat.shaken need lines");
         foreach (var m in Lists["missions"]) foreach (string key in new[] { "accept", "boost" }) Effect(m.file, Sv.D(m.entry, key), new HashSet<string>());
         _bad.AddRange(RouteData.Errors);
         Calls();
+        Campaign(roots);
     }
 
     /// <summary>Every deck can answer a call at any time, and every warning exists.</summary>

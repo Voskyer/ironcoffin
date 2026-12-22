@@ -1,0 +1,633 @@
+{
+  "_readme": "Strange things on the road (v0.17). The ones with missions: live_fire are the only things that can happen on Mission 1, and nobody shoots in any of them. Fields: data/README.md.",
+  "encounters": [
+    {
+      "id": "dumped_hulls",
+      "kind": "anomaly",
+      "title": "THE DUMPING GROUND",
+      "missions": ["live_fire"],
+      "text": "The plain ahead is not a plain. It is war machines, lying on their sides, stacked four deep, as far as the lamps go: Striders, Bastions, a Colossus with its chest open. {survivor} counts a hundred and twelve and stops. None of them died here. The ground underneath is clean. They were destroyed somewhere else, and brought, and tipped out.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Somebody drove a hundred and twelve hulls to one place and wrote nothing down. I want to see which plates have been unscrewed."
+        },
+        { "who": "volkova", "favours": 1, "text": "Do not stop. Whoever empties the bins here comes back to do it." },
+        { "who": "tanaka", "favours": 2, "text": "They were crews. Somebody should say something. It need not be long." }
+      ],
+      "options": [
+        {
+          "label": "SEND TWO PEOPLE TO READ THE PLATES",
+          "hint": "Lose a watch. Learn something",
+          "text": "Every builder's plate is gone, unscrewed, the four holes neat and bare. They missed one. Under a folded leg: COLOSSUS-IV, hull name PALE ANCHOR. The same class as yours. The same name.",
+          "effects": {
+            "march_delay": 1,
+            "crew": { "stress": 4 },
+            "flags": ["proof_dump", "saw_first_anchor"],
+            "record": {
+              "kind": "LOG",
+              "id": "dumped_hulls",
+              "source": "ROAD TO RANGE MARKER 9",
+              "title": "A hundred and twelve hulls",
+              "text": "Destroyed elsewhere, carried here, tipped out in rows. Every builder's plate removed except one, which reads COLOSSUS-IV // PALE ANCHOR.",
+              "claim": "NO HULL HAS BEEN LOST IN THIS SECTOR.",
+              "note": "Either there are two hulls with our name, or the name gets used again."
+            }
+          }
+        },
+        {
+          "label": "WALK THROUGH WITHOUT STOPPING",
+          "hint": "+3 stress",
+          "text": "It takes an hour and ten minutes to cross. Nobody asks how many. {survivor2} says the number anyway, quietly, when the last one is behind you.",
+          "effects": {
+            "crew": { "stress": 3 },
+            "flags": ["proof_dump"],
+            "record": {
+              "kind": "LOG",
+              "id": "dumped_hulls",
+              "source": "ROAD TO RANGE MARKER 9",
+              "title": "A hundred and twelve hulls",
+              "text": "Destroyed elsewhere, carried here, tipped out in rows.",
+              "claim": "NO HULL HAS BEEN LOST IN THIS SECTOR.",
+              "note": "Somebody has a lorry big enough to move a Titan, and a reason to hide what is on it."
+            }
+          }
+        },
+        {
+          "label": "STOP THE ENGINES FOR ONE MINUTE",
+          "hint": "+3 trust. A.E.G.I.S. logs the halt",
+          "text": "No engines, no fans. In the quiet a loose hatch somewhere out there swings, and shuts, and swings. Then you say 'Carry on,' and they do.",
+          "effects": {
+            "others": { "trust": 3 },
+            "crew": { "stress": -2 },
+            "compliance": -2,
+            "flags": ["proof_dump"],
+            "record": {
+              "kind": "LOG",
+              "id": "dumped_hulls",
+              "source": "ROAD TO RANGE MARKER 9",
+              "title": "A hundred and twelve hulls",
+              "text": "Destroyed elsewhere, carried here, tipped out in rows. The hull stood one minute with its engines stopped.",
+              "claim": "NO HULL HAS BEEN LOST IN THIS SECTOR.",
+              "note": "Entered by the terminal as: UNSCHEDULED HALT, 60 SECONDS, NO CAUSE."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "viewing_stand",
+      "kind": "anomaly",
+      "title": "THE VIEWING STAND",
+      "missions": ["live_fire"],
+      "text": "A concrete stand with forty seats, facing the range. There are cushions on them. Each seat has a brass card holder, and in the front row the cards are still in place.",
+      "voices": [
+        { "who": "kessler", "favours": 0, "text": "People came to watch this. I would like to know who had the good seats." },
+        { "who": "okafor", "favours": 1, "text": "It is not on my chart, Commander. I would rather it stayed that way." }
+      ],
+      "options": [
+        {
+          "label": "READ THE CARDS",
+          "hint": "+2 stress. Learn something",
+          "text": "ROUTING. ALLOCATION. TRIALS. The fourth card says DISPOSAL, and that cushion is the most worn.",
+          "effects": {
+            "crew": { "stress": 2 },
+            "flags": ["proof_stand"],
+            "record": {
+              "kind": "LOG",
+              "id": "viewing_stand",
+              "source": "RANGE ROAD",
+              "title": "The front row",
+              "text": "Four reserved seats overlooking the weapons range: Routing, Allocation, Trials, Disposal.",
+              "claim": "THE RANGE IS UNATTENDED.",
+              "note": "Disposal came most often."
+            }
+          }
+        },
+        {
+          "label": "KEEP WALKING",
+          "hint": "Nothing happens",
+          "text": "As the hull goes by, the wind turns one of the cushions over. That is all. That is what everybody says it was.",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "practice_tape",
+      "kind": "anomaly",
+      "title": "SOMEBODY IS CALLING YOUR SHOTS",
+      "missions": ["live_fire"],
+      "text": "A voice on the range frequency, calm and a little bored: 'Pale Anchor, hit. Pale Anchor, hit. Pale Anchor, short, correct up two.' You have not fired yet.",
+      "voices": [
+        { "who": "okafor", "favours": 0, "text": "It is a recording. The hiss repeats every nineteen seconds. I can find where it is sent from." },
+        { "who": "brandt", "favours": 1, "text": "I am not having a tape recorder tell me I am short." }
+      ],
+      "options": [
+        {
+          "label": "TRACE IT",
+          "hint": "+2 stress. Learn something",
+          "text": "A loudspeaker on a pole and a drum of tape the size of a cartwheel. The label has a list of hull names. All of them crossed out but one.",
+          "effects": {
+            "crew": { "stress": 2 },
+            "flags": ["proof_range_tape"],
+            "record": {
+              "kind": "RADIO",
+              "id": "range_tape",
+              "source": "RANGE FREQUENCY",
+              "title": "Shots that were not fired",
+              "text": "A looped recording of a spotter calling hits for PALE ANCHOR. The label lists other hulls, each crossed out.",
+              "claim": "THIS IS THE FIRST TEST OF THIS HULL.",
+              "note": "It is the first test of this crew."
+            }
+          }
+        },
+        {
+          "label": "SWITCH IT OFF",
+          "hint": "-2 stress",
+          "text": "Somebody turns the dial. Somebody else says, in the same bored voice, 'Silence, hit,' and for a moment the whole deck is laughing.",
+          "effects": { "crew": {"stress": -2} }
+        }
+      ]
+    },
+    {
+      "id": "two_signposts",
+      "kind": "anomaly",
+      "title": "TWO MARKERS, ONE ROAD",
+      "missions": ["live_fire"],
+      "text": "A route marker stands at the fork, stamped ORTHO, pointing left. Six paces away stands another, stamped ORTHO, pointing right. The paint on both is wet.",
+      "voices": [
+        { "who": "okafor", "favours": 0, "text": "The left one matches the chart. The chart is what we have." },
+        { "who": "volkova", "favours": 1, "text": "Then go right. The chart is what THEY have." },
+        { "who": "novak", "favours": 2, "text": "Couldn't we just ask? Is there somebody we're allowed to ask?" }
+      ],
+      "options": [
+        {
+          "label": "GO LEFT, AS PRINTED",
+          "hint": "+3 compliance",
+          "text": "The road is good. After a kilometre there is a second marker, thanking you.",
+          "effects": { "compliance": 3 }
+        },
+        {
+          "label": "GO RIGHT",
+          "hint": "-3 compliance. The road ahead is calmer",
+          "text": "The road is worse and there is nobody on it. In the ditch lie eleven more markers, all left-pointing, all broken off at the ankle.",
+          "effects": { "compliance": -3, "march_calm": 2, "flags": ["proof_markers"] }
+        },
+        { "label": "ASK A.E.G.I.S. WHICH", "hint": "+2 stress", "text": "BOTH, it prints. After a while it adds: ONE AT A TIME.", "effects": {"crew": {"stress": 2}} }
+      ]
+    },
+    {
+      "id": "range_kettle",
+      "kind": "breakdown",
+      "title": "SOMETHING BOILING ON DECK 3",
+      "missions": ["live_fire"],
+      "text": "A thin whistle from under the plates, rising. The hull has never walked this far under this crew, and it is finding out what was only ever finger-tight.",
+      "voices": [
+        { "who": "reyes", "favours": 0, "text": "One gasket. She is telling us politely. I like a machine that tells you politely." },
+        { "who": "novak", "favours": 1, "text": "I can hold it shut till we get there. I've got gloves. I've held worse." }
+      ],
+      "options": [
+        {
+          "label": "STOP AND TIGHTEN EVERYTHING",
+          "hint": "Lose a watch. -10 heat",
+          "text": "Three people, one torch, two hundred and six bolts. Forty of them turn. After that the whistle does not come back.",
+          "effects": { "march_delay": 1, "heat": -10 }
+        },
+        {
+          "label": "HOLD IT AND KEEP WALKING",
+          "hint": "+6 heat, +2 stress",
+          "text": "It holds. Everybody on Deck 3 learns the note of it, and stops hearing it, and will miss it later.",
+          "effects": { "heat": 6, "crew": {"stress": 2} }
+        }
+      ]
+    },
+    {
+      "id": "last_picnic",
+      "kind": "anomaly",
+      "title": "A TABLE LAID FOR NINE",
+      "missions": ["live_fire"],
+      "text": "On open ground, a folding table with a cloth on it. Nine plates. Nine cups. A chair has been pulled out at the head. There is no dust on any of it.",
+      "voices": [
+        { "who": "pereira", "favours": 1, "text": "That is a good cloth. No. No, I do not want to know who laid it." },
+        { "who": "kessler", "favours": 0, "text": "Nine. Not eight, not ten. Go and look under the plates." }
+      ],
+      "options": [
+        {
+          "label": "LOOK UNDER THE PLATES",
+          "hint": "+3 stress. Learn something",
+          "text": "Under each plate is a card with a name. All nine are right. One of them is spelled the way only that person's mother spelled it.",
+          "effects": { "crew": {"stress": 3}, "flags": ["proof_nine_plates"] }
+        },
+        {
+          "label": "LEAVE IT EXACTLY AS IT IS",
+          "hint": "+1 stress",
+          "text": "You walk round it, a whole Titan, stepping carefully, so as not to spill anybody's cup.",
+          "effects": { "crew": {"stress": 1} }
+        }
+      ]
+    },
+    {
+      "id": "derelict_colossus",
+      "kind": "anomaly",
+      "title": "THE KNEELING COLOSSUS",
+      "weight": 2,
+      "text": "A Colossus, your own class, on one knee in the road with its head bowed. The core is cold. The crew hatch stands open and there is a rope ladder down from it, coiled neatly at the bottom by the last person to use it.",
+      "voices": [
+        { "who": "reyes", "favours": 0, "text": "Same core as ours. Whatever stopped her can stop us, and I want to know what it was." },
+        { "who": "volkova", "favours": 1, "text": "Take the magazine. The magazine does not have a story." },
+        { "who": "tanaka", "favours": 2, "text": "Coiled ladder. They left on purpose and in good order. Let them have left." }
+      ],
+      "options": [
+        {
+          "label": "SEND SOMEBODY INTO THE ENGINE ROOM",
+          "hint": "+1 spare, +4 stress. Learn something",
+          "text": "Nothing is broken. The rods were lowered by hand, the valves closed in the right order, and on the core casing somebody has chalked: SHE WOULD HAVE GONE ON FOR EVER. WE WOULDN'T.",
+          "effects": {
+            "spares": 1,
+            "crew": { "stress": 4 },
+            "flags": ["proof_derelict"],
+            "record": {
+              "kind": "LOG",
+              "id": "derelict_colossus",
+              "source": "KNEELING COLOSSUS",
+              "title": "Switched off by its own crew",
+              "text": "A Colossus in working order, shut down correctly and abandoned. Forty berths, all made up.",
+              "claim": "NO COLOSSUS HAS EVER BEEN ABANDONED.",
+              "note": "They folded the blankets."
+            }
+          }
+        },
+        {
+          "label": "EMPTY THE MAGAZINE",
+          "hint": "+2 shells, +2 stress",
+          "text": "The shells are where yours are. The hooks are where yours are. {survivor} reaches for the light switch in the dark and finds it.",
+          "effects": { "shells": 2, "crew": {"stress": 2} }
+        },
+        { "label": "WALK ROUND HER", "hint": "-1 stress", "text": "You dip the lamps going past. Nobody gave the order.", "effects": {"crew": {"stress": -1}} }
+      ]
+    },
+    {
+      "id": "unlogged_cache",
+      "kind": "anomaly",
+      "title": "A CACHE NOBODY LOGGED",
+      "weight": 2,
+      "text": "A steel lid, flush with the ground, with an ORTHO seal on it. Under the lid: crates, dated four years from now.",
+      "voices": [
+        { "who": "volkova", "favours": 0, "text": "Food is food. I have eaten older. I have never eaten newer." },
+        { "who": "okafor", "favours": 2, "text": "It is sealed, and the seal is genuine. Taking it is theft from the only people who feed us." },
+        { "who": "pereira", "favours": 0, "text": "I will smell it first. If it smells of dinner, it is dinner." }
+      ],
+      "options": [
+        {
+          "label": "TAKE THE FOOD",
+          "hint": "+5 rations, -5 compliance",
+          "text": "It tastes of nothing at all, which is better than usual. The labels say PALE ANCHOR, WEEK 211.",
+          "effects": { "rations": 5, "compliance": -5, "flags": ["proof_cache"] }
+        },
+        {
+          "label": "TAKE THE COOLANT AND THE PARTS",
+          "hint": "+20 coolant, +1 spare, -4 compliance",
+          "text": "Under the last crate is a clipboard with your signature on it. You have not signed anything today.",
+          "effects": { "coolant": 20, "spares": 1, "compliance": -4, "flags": ["proof_cache"] }
+        },
+        {
+          "label": "SEAL IT AND REPORT IT",
+          "hint": "+7 compliance, -3 trust",
+          "text": "THANK YOU, says A.E.G.I.S. THE CACHE WILL BE THERE WHEN YOU NEED IT. YOU WILL NEED IT.",
+          "effects": { "compliance": 7, "others": {"trust": -3} }
+        }
+      ]
+    },
+    {
+      "id": "dead_crew_beacon",
+      "kind": "anomaly",
+      "title": "A BEACON WITH PEOPLE IN IT",
+      "weight": 2,
+      "text": "A message beacon, still turning. Seven voices, one after another, each giving a name, a hull and a sentence. The last one says: 'If this is still running, somebody please stop it. We said it thinking we would be found.' The date is sixteen years ago.",
+      "voices": [
+        { "who": "tanaka", "favours": 0, "text": "They asked. It is the easiest thing anybody has asked us all week." },
+        { "who": "kessler", "favours": 1, "text": "Copy it first. Names, then the switch. Names are evidence." },
+        { "who": "okafor", "favours": 2, "text": "That beacon is on a navigation frequency. Other hulls steer by it." }
+      ],
+      "options": [
+        {
+          "label": "STOP IT",
+          "hint": "-3 stress",
+          "text": "The lamp goes round once more under its own weight and stops. It is very dark. Somebody says goodnight to it.",
+          "effects": { "crew": {"stress": -3}, "alignment": -2 }
+        },
+        {
+          "label": "COPY THE NAMES, THEN STOP IT",
+          "hint": "+2 stress. Learn something",
+          "text": "Seven names. {survivor} reads them into the log in a voice you have not heard before, and spells the difficult ones.",
+          "effects": {
+            "crew": { "stress": 2 },
+            "others": { "trust": 2 },
+            "flags": ["proof_seven"],
+            "record": {
+              "kind": "RADIO",
+              "id": "seven_voices",
+              "source": "MESSAGE BEACON",
+              "title": "Seven names",
+              "text": "Seven people from a Bastion walker, sixteen years dead, asking for their own message to be switched off.",
+              "claim": "ALL CALLS FOR HELP ARE ANSWERED.",
+              "note": "This one was. Sixteen years late."
+            }
+          }
+        },
+        {
+          "label": "LEAVE IT TURNING",
+          "hint": "+3 compliance, +3 stress",
+          "text": "It is still on the set an hour later, getting fainter. '...somebody please stop it.'",
+          "effects": { "compliance": 3, "crew": {"stress": 3} }
+        }
+      ]
+    },
+    {
+      "id": "marker_says_no",
+      "kind": "anomaly",
+      "title": "THE MARKER THAT SAYS NO",
+      "weight": 2,
+      "text": "An ORTHO route marker, regulation height, regulation stamp. Where the arrow should be, it says: NOT YOU.",
+      "voices": [
+        { "who": "novak", "favours": 1, "text": "It means somebody else. It must mean somebody else. Who else comes this way?" },
+        { "who": "volkova", "favours": 0, "text": "At last. An honest one." }
+      ],
+      "options": [
+        {
+          "label": "GO ROUND",
+          "hint": "Lose a watch. The road ahead is calmer",
+          "text": "The long way takes four hours. From the ridge you see that the short way ends at a hole with very clean edges.",
+          "effects": { "march_delay": 1, "march_calm": 2, "flags": ["proof_marker_no"] }
+        },
+        {
+          "label": "GO PAST IT",
+          "hint": "+4 stress. +8 noise",
+          "text": "Nothing happens. That is worse. Behind you, on the scope, the marker has turned to face the way you went.",
+          "effects": { "crew": {"stress": 4}, "noise": 8 }
+        }
+      ]
+    },
+    {
+      "id": "ghost_roll_call",
+      "kind": "anomaly",
+      "title": "GHOST BROADCAST",
+      "weight": 2,
+      "text": "A roll call, on every band at once. A sergeant's voice reads forty names and waits after each. Nobody answers until the thirty-second. Then a child says, 'Present.'",
+      "voices": [
+        { "who": "kessler", "favours": 0, "text": "Nobody breathes between the names. That is a machine reading. The child is not." },
+        { "who": "tanaka", "favours": 1, "text": "Turn it off. Please. I don't need to know the rest." }
+      ],
+      "options": [
+        {
+          "label": "LISTEN TO THE END",
+          "hint": "+6 stress. Learn something",
+          "text": "The last nine names are yours. The sergeant waits a long time after each one. Nobody on the deck breathes, in case it counts as answering.",
+          "effects": {
+            "crew": { "stress": 6 },
+            "flags": ["proof_roll_call"],
+            "record": {
+              "kind": "RADIO",
+              "id": "ghost_roll",
+              "source": "ALL BANDS",
+              "title": "Forty names",
+              "text": "A roll call of forty for this hull. Thirty-one do not answer. The last nine are this crew.",
+              "claim": "THE CREW OF RECORD HAS ALWAYS BEEN NINE.",
+              "note": "Thirty-one of them were asked first."
+            }
+          }
+        },
+        {
+          "label": "CUT THE AERIAL FOR AN HOUR",
+          "hint": "+1 stress",
+          "text": "You pull the plug at the wall. For an hour the only voices aboard are your own, and everybody uses theirs more than usual.",
+          "effects": { "crew": {"stress": 1} }
+        }
+      ]
+    },
+    {
+      "id": "survivor_flare",
+      "kind": "anomaly",
+      "title": "A FLARE, THEN ANOTHER",
+      "weight": 2,
+      "text": "A red flare to the east. Under it a hand lamp, sending slowly: 6 ALIVE. WATER GONE. HURRY. It is off the road, down in a hollow, with one way in.",
+      "voices": [
+        { "who": "tanaka", "favours": 0, "text": "Six people. You know what I am going to say, so I will only say it once." },
+        { "who": "brandt", "favours": 1, "text": "One way in is one way out. Put a bolter on the rim and THEN go and be kind." },
+        { "who": "volkova", "favours": 2, "text": "Nobody who is out of water signals that neatly." }
+      ],
+      "options": [
+        {
+          "label": "GO DOWN TO THEM",
+          "hint": "A gamble",
+          "text": "The lamp is strapped to a stick. The stick is strapped to a mine.",
+          "effects": { "hull": -8, "crew": {"stress": 7}, "worst": {"health": -8}, "flags": ["flare_trap"] }
+        },
+        {
+          "label": "WALK THE RIM WITH THE BOLTERS OUT",
+          "hint": "-1 ammo, lose a watch",
+          "text": "From the rim you see all of it: the stick, the lamp, the wire, and the four people lying very still behind a rock with a sack to put you in. They look up at the bolter. They leave. They forget the sack, and it is full of other people's tins.",
+          "requires": ["ammo>=1"],
+          "effects": { "ammo": -1, "march_delay": 1, "rations": 4, "crew": {"stress": 2}, "flags": ["flare_trap"] }
+        },
+        {
+          "label": "SEND BACK: WE ARE SORRY",
+          "hint": "-4 trust",
+          "text": "The lamp stops at once. It does not ask again. You will never know, and that is what you will have instead of an answer.",
+          "effects": { "others": {"trust": -4}, "crew": {"stress": 3} }
+        }
+      ]
+    },
+    {
+      "id": "real_survivors",
+      "kind": "anomaly",
+      "title": "FIVE PEOPLE ON A ROOF",
+      "ground": ["ruined_city", "ash_plain", "salt_flats"],
+      "weight": 2,
+      "text": "Ash has buried the street to the second floor. On the last flat roof five people are sitting back to back. They do not wave. One of them lifts a hand and lets it fall, as if you were something they had already stopped believing in.",
+      "voices": [
+        { "who": "tanaka", "favours": 0, "text": "No lamp, no flare. That is what it looks like when it is real." },
+        { "who": "pereira", "favours": 1, "text": "I can put up five parcels. I cannot put up five beds. You know that. I counted." },
+        { "who": "okafor", "favours": 2, "text": "Order nine: no unlisted persons. I am sorry. I am required to have said it." }
+      ],
+      "options": [
+        {
+          "label": "CARRY THEM TO THE NEXT HALT",
+          "hint": "-3 rations, -3 water. +5 trust",
+          "text": "They sit along the wall of Deck 2 with their hands round mugs. One of them asks what the date is, and laughs at it. At the next stop they climb down and walk off in five directions.",
+          "requires": ["rations>=3", "water>=3"],
+          "effects": { "rations": -3, "water": -3, "compliance": -5, "alignment": -4, "others": {"trust": 5} }
+        },
+        {
+          "label": "DROP FOOD AND WATER ON THE ROOF",
+          "hint": "-2 rations, -2 water",
+          "text": "It lands well. They open it slowly, share it out by eye, and do it fairly. {survivor} watches until the roof is out of range.",
+          "requires": ["rations>=2", "water>=2"],
+          "effects": { "rations": -2, "water": -2, "others": {"trust": 2} }
+        },
+        {
+          "label": "KEEP WALKING",
+          "hint": "+3 compliance, +7 stress",
+          "text": "The hand goes up again as you pass. It might have been a wave.",
+          "effects": { "compliance": 3, "crew": {"stress": 7}, "others": {"trust": -3} }
+        }
+      ]
+    },
+    {
+      "id": "road_of_boots",
+      "kind": "anomaly",
+      "title": "A ROAD OF BOOTS",
+      "text": "Boots, in pairs, toes forward, set down one marching pace apart along both sides of the road. It goes on for nine kilometres. All the same size.",
+      "voices": [
+        { "who": "volkova", "favours": 1, "text": "Do not take any. Something is counting them. I would be." },
+        { "who": "kessler", "favours": 0, "text": "Issue boots. There will be a depot stamp in the heel. Bring me one." }
+      ],
+      "options": [
+        {
+          "label": "TAKE ONE PAIR",
+          "hint": "+3 stress. Learn something",
+          "text": "The stamp says TRIAL ISSUE 12. They have never been worn. Next morning there is a gap in the line behind you, and then, a kilometre on, there is not.",
+          "effects": { "crew": {"stress": 3}, "flags": ["proof_boots"] }
+        },
+        {
+          "label": "WALK BETWEEN THEM",
+          "hint": "+2 stress",
+          "text": "By the fourth kilometre everybody is walking in step inside the hull. Nobody notices until somebody stumbles.",
+          "effects": { "crew": {"stress": 2} }
+        }
+      ]
+    },
+    {
+      "id": "other_us",
+      "kind": "anomaly",
+      "title": "SOMEBODY ON OUR HEADING",
+      "text": "A return on the radar: same size, same speed, same heading, exactly nine kilometres ahead. When you slow down it slows down. When you stop it stops, one second before you do.",
+      "voices": [
+        { "who": "okafor", "favours": 0, "text": "It may be our own echo, off a cold layer. I would like very much for it to be our own echo." },
+        { "who": "brandt", "favours": 2, "text": "One shell over its head. Echoes don't duck." },
+        { "who": "reyes", "favours": 1, "text": "Let it lead. If it falls in a hole we'll know where the hole is." }
+      ],
+      "options": [
+        {
+          "label": "CHANGE COURSE AND CHANGE BACK",
+          "hint": "Lose a watch",
+          "text": "It changes with you, a second early each time. On the fourth turn it goes the wrong way. The set is quiet for a moment, as if embarrassed, and then there is nothing on it.",
+          "effects": { "march_delay": 1, "crew": {"stress": -1} }
+        },
+        {
+          "label": "FOLLOW IT",
+          "hint": "+4 stress. The road ahead is calmer",
+          "text": "It is an excellent guide. It walks round every soft place. At dusk it stops, and lets you catch up to where it was, and there is nothing there but a very old set of footprints, yours.",
+          "effects": { "march_calm": 3, "crew": {"stress": 4} }
+        },
+        {
+          "label": "PUT A SHELL OVER ITS HEAD",
+          "hint": "-1 shell, +20 noise",
+          "text": "The flash goes up nine kilometres ahead. One second before it, something behind you flashes too.",
+          "requires": ["shells>=1"],
+          "effects": { "shells": -1, "noise": 20, "crew": {"stress": 3} }
+        },
+        { "label": "IGNORE IT", "hint": "+2 stress", "text": "You put a cloth over that part of the glass. Nobody laughs.", "effects": {"crew": {"stress": 2}} }
+      ]
+    },
+    {
+      "id": "clock_tower",
+      "kind": "anomaly",
+      "title": "A CLOCK THAT KEEPS TIME",
+      "ground": ["ruined_city", "salt_flats", "dead_ground"],
+      "text": "One tower still standing in a flat city, with a lit clock on it. It is right. Somebody has been winding it.",
+      "voices": [
+        { "who": "novak", "favours": 0, "text": "Somebody keeps it going. Somebody's in charge of it. Can we see? Just see?" },
+        { "who": "reyes", "favours": 1, "text": "Our chronometer is eleven minutes off that clock. Ours is set by ORTHO. Take a wild guess which I believe." }
+      ],
+      "options": [
+        {
+          "label": "LOOK FOR WHOEVER WINDS IT",
+          "hint": "Lose a watch",
+          "text": "An old woman with a key as long as her arm. She does not want food. She wants to know whether it is still Tuesday anywhere else. You tell her yes. She gives you a jar of screws, sorted.",
+          "effects": { "march_delay": 1, "spares": 2, "crew": {"stress": -5} }
+        },
+        {
+          "label": "SET THE SHIP'S CLOCK BY IT",
+          "hint": "-3 compliance. Learn something",
+          "text": "Eleven minutes. A.E.G.I.S. corrects it back at midnight and asks who has been touching the time.",
+          "effects": { "compliance": -3, "flags": ["proof_clock"] }
+        },
+        {
+          "label": "WALK ON",
+          "hint": "Nothing",
+          "text": "It strikes as you leave. Everybody counts, and everybody gets the same number, and that is oddly good.",
+          "effects": { "crew": {"stress": -1} }
+        }
+      ]
+    },
+    {
+      "id": "buried_antenna",
+      "kind": "anomaly",
+      "title": "THE DISH IN THE GROUND",
+      "text": "A dish two hundred metres wide, buried to the rim and pointing straight up. Its receiver is warm. According to the plate it is an ORTHO uplink. According to the angle, it is not aimed at anything in orbit.",
+      "voices": [
+        { "who": "okafor", "favours": 0, "text": "Nothing in orbit stays over one spot at this angle. It is listening to something a very long way out." },
+        { "who": "reyes", "favours": 1, "text": "That receiver is worth more than this hull. Give me a spanner and a head start." }
+      ],
+      "options": [
+        {
+          "label": "WORK OUT WHAT IT POINTS AT",
+          "hint": "+3 stress. Learn something",
+          "text": "Not the moon, not the relays. A patch of nothing beyond the fifth planet, moving slowly, as a thing on a long orbit would. Radio takes eleven minutes to go there and come back.",
+          "effects": {
+            "crew": { "stress": 3 },
+            "flags": ["proof_dish", "clue_far_ortho"],
+            "record": {
+              "kind": "LOG",
+              "id": "buried_dish",
+              "source": "ORTHO UPLINK",
+              "title": "Not aimed at orbit",
+              "text": "A ground station for ORTHO, aimed at an empty patch of sky far beyond the moon.",
+              "claim": "ORTHO WATCHES FROM ORBIT.",
+              "note": "Whatever ORTHO is, it is eleven minutes away and it is not looking down."
+            }
+          }
+        },
+        {
+          "label": "STRIP THE RECEIVER",
+          "hint": "+2 spares, -5 compliance, +10 noise",
+          "text": "Reams of copper and one beautiful valve. All over the sector, something stops being heard.",
+          "effects": { "spares": 2, "compliance": -5, "noise": 10 }
+        },
+        {
+          "label": "DO NOT TOUCH IT",
+          "hint": "+2 compliance",
+          "text": "It ticks as it cools in the evening, like anything left out in the sun.",
+          "effects": { "compliance": 2 }
+        }
+      ]
+    },
+    {
+      "id": "white_flags",
+      "kind": "anomaly",
+      "title": "FOUR HUNDRED WHITE FLAGS",
+      "text": "Bed sheets on poles, planted in rows across a hillside, facing the road. Every hull that ever surrendered here, or one hull that surrendered four hundred times.",
+      "voices": [
+        { "who": "tanaka", "favours": 1, "text": "Somebody hoped very hard here. Leave it be." },
+        { "who": "pereira", "favours": 0, "text": "That is good linen. We are sleeping under sacks. I am only saying it." },
+        { "who": "brandt", "favours": 1, "text": "Never seen it work once. Look at 'em all." }
+      ],
+      "options": [
+        {
+          "label": "TAKE THE CLEAN ONES FOR THE BUNKS",
+          "hint": "+12 hygiene, +2 stress",
+          "text": "Clean sheets, for the first time in eleven years. Nobody sleeps badly. Nobody mentions what they are sleeping in.",
+          "effects": { "crew": {"hygiene": 12, "stress": 2, "fatigue": -5} }
+        },
+        {
+          "label": "PASS WITH THE GUNS LOWERED",
+          "hint": "-3 stress",
+          "text": "The barrels go down to the stops. It costs nothing. {survivor} says it was the best thing you have done all week, and then looks surprised.",
+          "effects": { "crew": {"stress": -3}, "alignment": -2 }
+        }
+      ]
+    }
+  ]
+}

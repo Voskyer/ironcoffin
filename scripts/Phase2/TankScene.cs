@@ -70,6 +70,8 @@ public partial class TankScene : Node2D
         Cycle.WatchSettled += SettleWatch;
         Cycle.WatchResolved += ListenIn;
         Cycle.PlanningStarted += BeginPlanning;
+        Cycle.StationsHeld += HoldAtStations;
+        Cycle.CourseWanted += WantCourse;
         Cycle.PlanningResumed += Replan; // a card may have woken a Steward, sealed a door or put someone outside
 
         var humans = new List<CrewMember> { Run.Commander };
@@ -98,6 +100,7 @@ public partial class TankScene : Node2D
         AddChild(new GunneryPanel { Tank = this });
         AddChild(new RoutePanel { Tank = this });
         AddChild(new IntercomPanel { Tank = this });
+        AddChild(new GuideCard { Tank = this });
         AddChild(new RadioPanel { Tank = this });
         AddChild(new PeriscopePanel { Tank = this });
         AddChild(new DossierPanel { Tank = this });
@@ -159,6 +162,7 @@ public partial class TankScene : Node2D
         Opening?.Tick((float)dt);
         TickIncoming((float)dt);
         TickAlert((float)dt);
+        TickGuide((float)dt);
         Voice?.Tick((float)dt);
         Patrol((float)dt);
         Animate((float)dt);
@@ -177,6 +181,7 @@ public partial class TankScene : Node2D
 
     public void EndDay()
     {
+        if (Planning && NeedsCourse()) return;
         if (!Cycle.ExecuteShift()) return;
         Sfx?.Play("klaxon", -10f, 0.7f);
     }
@@ -217,7 +222,7 @@ public partial class TankScene : Node2D
                 case Key.Enter or Key.KpEnter when GunsOpen: GunsOpen = false; break;
                 case Key.Enter or Key.KpEnter when RouteOpen: CloseRoute(); break;
                 case Key.Enter or Key.KpEnter when IntercomOpen: ToggleIntercom(); break;
-                case Key.G when Planning: ToggleGuns(); break;
+                case Key.G when Planning || Cycle.Phase == DayPhase.Resolving: ToggleGuns(); break;
                 case Key.M: ToggleRoute(); break;
                 case Key.I: ToggleIntercom(); break;
                 case Key.F when Selected != null: OpenFile(Selected); break;

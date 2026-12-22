@@ -1,0 +1,269 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using IronCoffin.Core;
+using IronCoffin.Phase2;
+using IronCoffin.UI;
+using static IronCoffin.Tests.SmokeTests;
+
+namespace IronCoffin.Tests;
+
+/// <summary>The campaign (v0.17): Mission 1 through the real scene with nobody near the galley until the next course is set, the first meal, then
+/// ordinary days; ambush shots, blind sectors, escalation, halt events, the Small Mercy's fates, codex pages and the field manual.</summary>
+public static class CampaignTests
+{
+    const double Dt = 1.0 / 30.0;
+
+    public static void Pure() { Shots(); Blind(); Climbing(); Cards(); Mercy(); Pages(); Proof(); }
+
+    static StoryRig Rig(int seed, string mission = "relay_mast")
+    {
+        var r = new StoryRig(seed);
+        r.Sim.ContactChance = 0f; r.Cycle.StoryChance = 0f;
+        r.Sim.March.RunSeed = seed;
+        r.Sim.GiveMission(mission);
+        r.Sim.StaffCount = _ => 1;
+        return r;
+    }
+
+    /// <summary>Every weapon fires from some ambush, pays its own price, is written in the log, and both ways it can go say something.</summary>
+    static void Shots()
+    {
+        var bad = new List<string>();
+        var guns = new HashSet<string>();
+        int hits = 0, misses = 0;
+        foreach (var e in RouteData.Encounters)
+            for (int i = 0; i < e.Options.Count; i++)
+            {
+                var o = e.Options[i];
+                if (o.Gun == "") continue;
+                guns.Add(o.Gun);
+                bool hit = false, miss = false;
+                for (int seed = 0; seed < 40 && !(hit && miss); seed++)
+                {
+                    var s = Rig(seed).Sim;
+                    s.Shells = 6f; s.Ammo = 9f;
+                    if (seed % 2 == 0) s.StaffCount = _ => 0; // the crew have to run for it
+                    var card = s.EncounterCard(e);
+                    float shells = s.Shells, ammo = s.Ammo;
+                    string said = card.Options[i].Apply();
+                    var shot = s.Gunlog.Shots.LastOrDefault();
+                    if (shot == null || shot.Weapon != o.Gun || said != s.Fill(shot.Hit ? o.Text : o.MissText)) { bad.Add($"{e.Id}/{o.Gun}: not logged or wrong words"); break; }
+                    if (GunTable.N(o.Gun, "shells") + GunTable.N(o.Gun, "ammo") <= 0f || shot.Shells != GunTable.N(o.Gun, "shells") || shot.Ammo != GunTable.N(o.Gun, "ammo")) bad.Add($"{e.Id}/{o.Gun}: wrong price");
+                    if (shot.AfterAction == "") bad.Add($"{e.Id}: no after-action line");
+                    if (shot.Hit) hit = true; else miss = true;
+                }
+                if (hit) hits++; else bad.Add($"{e.Id}/{o.Gun}: never hits");
+                if (miss) misses++;
+            }
+        string[] all = { "cannon", "cannon2", "salvo", "mortar", "mines", "bolters", "mgbelly", "torpedo" };
+        Check("ambush: all eight ways of shooting are used, at their own price, and every shot is in the gunnery log", bad.Count == 0 && all.All(guns.Contains) && hits > 0 && misses >= hits / 2, $"{hits} shots, {misses} seen to miss. {string.Join("; ", bad.Take(4))}");
+        var dry = Rig(3).Sim;
+        dry.Shells = 0f; dry.Ammo = 0f;
+        Check("ambush: with empty racks every gun is shut and there is still a way out", RouteData.Encounters.Where(e => e.Kind == "enemy").All(e => { var c = dry.EncounterCard(e); return e.Options.Select((o, i) => o.Gun == "" || !c.Options[i].Enabled).All(x => x) && c.Options[^1].Enabled; }));
+        Check("ambush: eight or more new ones, fifteen or more new strange things, ten or more halts", RouteData.Encounters.Count(e => e.Kind == "enemy" && e.Options.Any(o => o.Gun != "")) >= 8 && RouteData.Encounters.Count(e => e.File.Contains("intrigue") && e.Kind == "anomaly") >= 15 && RouteData.HaltEvents.Count >= 10,
+            $"{RouteData.Encounters.Count} on the road, {RouteData.HaltEvents.Count} at halts");
+        var big = Rig(5).Sim;
+        big.Threat.Active = true; big.Threat.Kind = "HUNTER-KILLER"; float plain = big.HitChance;
+        big.Threat.Kind = "SIEGE WALKER"; float tall = big.HitChance;
+        big.Threat.Kind = "BOARDING SWARM"; float small = big.HitChance;
+        Check("ambush: a siege walker is easier to hit than a hunter, a swarm harder", tall >= plain && plain > small, $"{tall:0.00} {plain:0.00} {small:0.00}");
+    }
+
+    static void Blind()
+    {
+        var s = Rig(11, "blind_zone").Sim;
+        int dark = 0, changes = 0;
+        bool last = false;
+        for (int d = 1; d <= 50; d++) for (int w = 0; w < 4; w++) { s.Day = d; s.Watch = w; if (s.RadarJammed) dark++; if (s.RadarJammed != last) changes++; last = s.RadarJammed; if (s.RadarJammed && s.RadarOnline) dark = -999; }
+        var clear = Rig(11).Sim;
+        Check("blind zone: the radar comes and goes there, manned or not, and nowhere else", dark is > 50 and < 130 && changes > 40 && !clear.RadarJammed && clear.RadarOnline, $"{dark} of 200 watches dark, {changes} changes");
+        float before = s.Story.Pressure;
+        s.March.Take(s.March.Map.Shortest); s.Commit(); s.MissionMorning();
+        Check("blind zone: the Stewards push harder on that road, and signals contradict the order", s.Story.Pressure > before && RadioData.All.Count(t => t.Requires.Contains("mission:blind_zone")) >= 1 && StoryData.Events.Count(e => e.Requires.Contains("mission:blind_zone") && e.Requires.Contains("stewards_awake")) >= 2);
+    }
+
+    static void Climbing()
+    {
+        var r = Rig(4, "long_patrol");
+        var m = r.Sim.March;
+        var order = new List<string>();
+        float risk = m.RiskFactor, wear = m.WearFactor;
+        foreach (string id in new[] { "live_fire", "relay_mast", "blind_zone" }) m.Done.Add(id);
+        for (int i = 0; i < 9; i++) { order.Add(m.Following); m.Done.Add(m.Following); }
+        r.Sim.GiveMission(m.Following);
+        Check("sector operations: patrol, salvage and interception take turns, and every one done makes the next harder, up to a limit", order.Distinct().Count() == 3 && order[0] == order[3] && m.RiskFactor > risk && m.WearFactor > wear && m.ExtraStress > 0f && m.Escalated == RouteData.Escalation("cap"),
+            $"{string.Join(" ", order.Take(3))}; risk x{m.RiskFactor:0.00} wear x{m.WearFactor:0.00}");
+    }
+
+    /// <summary>Every option of every campaign card can be pressed once its own tests hold, and says something.</summary>
+    static void Cards()
+    {
+        var bad = new List<string>();
+        int n = 0;
+        foreach (var e in RouteData.HaltEvents)
+            for (int i = 0; i < e.Options.Count; i++, n++)
+            {
+                var s = Stocked(20 + i);
+                var card = s.EncounterCard(e);
+                if (card.Voices.Count < 1) bad.Add($"{e.Id}: nobody speaks");
+                if (!card.Options[i].Enabled || card.Options[i].Apply() == "") bad.Add($"{e.Id}: option {i + 1}");
+            }
+        foreach (var e in StoryData.Events.Where(e => e.File.Contains("ally") || e.File.Contains("campaign")))
+            for (int i = 0; i < e.Options.Count; i++, n++)
+            {
+                var s = Stocked(20 + i);
+                var card = StoryData.Card(s, e);
+                if (!card.Options[i].Enabled || card.Options[i].Apply() == "") bad.Add($"{e.Id}: option {i + 1}");
+                if (e.Options[i].Next != "" && card.Then == null) bad.Add($"{e.Id}: leads nowhere");
+            }
+        Check("campaign: every option at a halt, with the Small Mercy and in the Blind Zone works", bad.Count == 0, $"{n} options. {string.Join("; ", bad.Take(4))}");
+    }
+
+    static TankSim Stocked(int seed)
+    {
+        var s = Rig(seed).Sim;
+        s.Ammo = 9f; s.Shells = 6f; s.SpareParts = 3f; s.Medkits = 3f; s.Rations = 30f; s.Water = 30f; s.Coolant = 50f; s.Tapes = 3f;
+        return s;
+    }
+
+    /// <summary>From the first ping to each of the four fates, day by day, only by what the Commander chooses.</summary>
+    static void Mercy()
+    {
+        string Fate(int seed, OrderReply order, params string[] wants)
+        {
+            var r = new StoryRig(seed);
+            var s = r.Sim;
+            s.ContactChance = 0f; r.Cycle.StoryChance = 0f; r.Cycle.BroadcastChance = 0f;
+            int Pick(GameEvent c) { int i = c.Options.FindIndex(o => o.Enabled && wants.Any(o.Label.StartsWith)); return i >= 0 ? i : c.Options.FindIndex(o => o.Enabled); }
+            r.Morning(_ => OrderReply.Defer);
+            s.GiveMission("live_fire");
+            s.Raise("ping_unknown");
+            for (int d = 0; d < 34 && !r.Over; d++)
+            {
+                s.Hull = 95f; s.Heat = 30f; s.Shells = 6f; s.Rations = 40f; s.Water = 40f; s.Medkits = 3f; s.SpareParts = 3f; s.March.Underway = false;
+                foreach (var c in s.Living) { c.Health = 100f; c.Stress = 20f; }
+                r.Night(Pick);
+                if (!r.Over) r.Morning(o => o.Id == "41-MERCY" ? order : OrderReply.Defy);
+            }
+            return string.Join(" ", new[] { "ally_met", "ally_free", "ally_convoy", "ally_turned", "ally_lost", "ally_killed" }.Where(s.Story.Has));
+        }
+        string free = Fate(61, OrderReply.Defy, "TURN ROUND", "TELL THEM TO GO"), with = Fate(62, OrderReply.Defy, "TURN ROUND", "ASK THEM TO WALK"), back = Fate(63, OrderReply.Defy, "PUT A SHELL", "TELL THEM TO OBEY"),
+            left = Fate(64, OrderReply.Defy, "STAY ON THE ROAD"), shot = Fate(65, OrderReply.Obey, "FIRE");
+        Check("the Small Mercy: met after the test, and saved, taken along, handed back, left or shot, as the Commander decides", free == "ally_met ally_free" && with == "ally_met ally_convoy" && back == "ally_met ally_turned" && left == "ally_met ally_lost" && shot == "ally_met ally_lost ally_killed",
+            string.Join(" | ", free, with, back, left, shot));
+    }
+
+    static void Pages()
+    {
+        var s = Rig(70).Sim;
+        int first = Lore.Open(s).Count;
+        Lore.Unlock(s);
+        bool none = Lore.Open(s).Count == first && Lore.Pages.Count(Lore.Earned) >= 10;
+        s.Story.Flags.Add("ally_met"); s.Story.Flags.Add("proof_dump");
+        Lore.Unlock(s);
+        bool two = Lore.Open(s).Count == first + 2;
+        s.Story.Flags.Remove("proof_dump");
+        Lore.Unlock(s);
+        Check("codex: pages open as things are found out, and stay open", none && two && Lore.Open(s).Count == first + 2, $"{first} at the start, {Lore.Pages.Count(Lore.Earned)} to earn");
+        var g = new Guide();
+        var fresh = new StoryRig(71).Sim;
+        fresh.GiveMission("live_fire"); fresh.HoldStations();
+        void Wait(float t, bool covered = false) { for (int i = 0; i < t * 10; i++) g.Tick(fresh, DayPhase.Planning, covered, 0.1f); }
+        Wait(3f, true);
+        bool polite = g.Now == null;
+        Wait(3f);
+        string one = g.Now?.Id;
+        g.Close(fresh); Wait(3f);
+        string then = g.Now?.Id ?? "";
+        g.Shut(fresh); Wait(5f);
+        Check("field manual: one page at a time, never over a sheet, each once, and NO MORE OF THESE means it", polite && one == "posts" && then != one && g.Now == null && fresh.Story.Has("guide_off") && fresh.Story.Has("guide_posts"), $"{one}, {then}");
+    }
+
+    /// <summary>The proof-reader itself notices the mistakes it is there for.</summary>
+    static void Proof()
+    {
+        Check("data: a choice that asks for two things at once is caught", DataCheck.Clash(new[] { "a", "!a" }) != null && DataCheck.Clash(new[] { "shells>=3", "shells<2" }) != null && DataCheck.Clash(new[] { "mission:live_fire", "mission:blind_zone" }) != null
+            && DataCheck.Clash(new[] { "shells>=1", "shells<2", "a", "!b", "alive:okafor" }) == null);
+    }
+
+    // ---------- Mission 1 through the real scene ----------
+    static readonly Activity[] AtHome = { Activity.Eating, Activity.Sleeping, Activity.Showering, Activity.Downtime };
+
+    static bool AtHomeNow(TankScene t) => t.Crew.Any(c => c.IsHuman && !c.IsDead && (AtHome.Contains(c.Activity) || new string[] { c.AssignedStation, c.Forced }.Any((string id) => id != null && (id == "replicator" || t.StationById(id)?.Living == true))));
+
+    public static void Run(Main main)
+    {
+        bool rested = false, attacked = false, held = true, saved = false;
+        int runs = 0, days = 0;
+        for (int go = 0; go < 3; go++)
+        {
+            var t = MissionTests.Board(main);
+            var s = t.Sim;
+            t.Cycle.WatchDelay = 0.4f; // long enough to walk somewhere they should not
+            t.Opening.Skip();
+            t.TakeRoad(go != 1);
+            t.CommitRoad();
+            for (int i = 0; i < 60000 && !s.MustPlot; i++)
+            {
+                if (t.Planning) { held &= s.AtStations; t.ToggleCare(); held &= !t.CareOpen; t.EndDay(); }
+                t.Tick(Dt);
+                rested |= AtHomeNow(t);
+                attacked |= s.Threat.Active;
+                held &= t.Cycle.Phase is DayPhase.Planning or DayPhase.Resolving or DayPhase.Event;
+                if (t.Cycle.Phase != DayPhase.Event) continue;
+                attacked |= t.Cycle.Current.Kind is "ambush" or "contact" or "impact";
+                var card = t.Cycle.Current;
+                t.Cycle.Choose(card.Kind == "target" ? card.Options.FindIndex(o => o.Enabled) : card.Options.FindLastIndex(o => o.Enabled));
+            }
+            for (int i = 0; i < 400 && !t.Planning; i++) { t.Tick(Dt); if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled)); }
+            rested |= AtHomeNow(t);
+            days = Math.Max(days, s.Day);
+            if (s.MustPlot && s.March.MissionId == "relay_mast" && s.Story.Has("ally_met")) runs++;
+            if (go > 0) continue;
+            Check("mission 1: straight after the shot comes the unknown ping, then the Small Mercy, then split orders, then the map", t.Planning && s.MustPlot && t.RouteOpen && s.Story.Has("ally_met") && s.Story.Has("clue_far_ortho") && s.Story.Dossier.Any(d => d.Id == "mission_relay_mast"));
+            t.ToggleRoute();
+            t.EndDay();
+            bool refused = t.Planning && t.RouteOpen && !t.Cycle.ExecuteShift();
+            bool wrote = SaveGame.Write(t) && main.ContinueRun();
+            var back = main.Tank;
+            saved = wrote && back != t && back.Sim.MustPlot && back.RouteOpen && back.Planning;
+            Check("mission 1: the day cannot go on, and nobody eats, until that course is set; a save there comes back the same", refused && saved);
+            Supper(main.Tank);
+        }
+        Check("mission 1: from the dispatch to the new course nobody eats, sleeps, washes or rests, on any road", !rested && held && runs == 3, $"{runs} of 3 runs, up to day {days}");
+        Check("mission 1: no ambush and no contact on the way or at the range", !attacked);
+        SaveGame.Delete();
+    }
+
+    static void Supper(TankScene t)
+    {
+        var s = t.Sim;
+        t.TakeRoad(true);
+        bool set = t.CommitRoad();
+        for (int i = 0; i < 900; i++) t.Tick(Dt);
+        var people = t.Crew.Where(c => c.IsHuman && !c.IsDead).ToList();
+        var topics = t.Cycle.Briefing.Lines.Select(l => l.Topic).ToList();
+        Check("stand-down: with the course set everybody comes to the table for the first meal and talks about the day", set && !s.AtStations && s.StandingDown && t.Cycle.Phase == DayPhase.Briefing && people.All(c => c.Deck == 1 && c.Activity == Activity.Eating)
+            && topics.Count > 0 && topics.All(x => x is "first_meal" or "mission_over" or "ally" or "graveyard") && topics.Distinct().Count() >= 2, string.Join(" ", topics));
+        while (t.Cycle.Briefing.Current is { } line) t.Cycle.Briefing.Answer(line, 0);
+        int km = s.March.Km, day = s.Day;
+        t.Cycle.EndBriefing();
+        bool slept = false, worked = false;
+        for (int i = 0; i < 20000 && t.Cycle.Phase is DayPhase.Resolving or DayPhase.Event; i++)
+        {
+            t.Tick(Dt);
+            slept |= people.Count(c => c.Activity == Activity.Sleeping) == people.Count;
+            worked |= people.Any(c => c.Activity == Activity.Duty);
+            if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
+        }
+        Check("stand-down: they rest, everybody sleeps, the hull stands still, and the night ends at a morning terminal", slept && !worked && s.March.Km == km && !s.StandingDown && t.Cycle.Phase == DayPhase.Morning && s.Day == day + 1);
+        if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Obey);
+        t.Cycle.CloseTerminal();
+        bool breakfast = t.Cycle.Phase == DayPhase.Briefing;
+        while (t.Cycle.Briefing.Current is { } line) t.Cycle.Briefing.Answer(line, 0);
+        t.Cycle.EndBriefing();
+        Check("ordinary days: from then on terminal, breakfast, care sheet and planning, with the hull on its way", breakfast && t.Planning && t.CareOpen && !s.AtStations && s.March.Underway);
+    }
+}

@@ -11,7 +11,10 @@
       "Somebody's cup is fuller than mine. I can see it from here.",
       "Water: six units on the sheet. Five and a half in the tank. I measured with a string. Where's the half?"
     ],
-    "hygiene": [ "They're moving away from me at the table. I notice these things.", "Soap: one bar, a third used. Not by me. I'd know." ],
+    "hygiene": [
+      "They're moving away from me at the table. I notice these things.",
+      "Soap: one bar, a third used. Not by me. I'd know."
+    ],
     "fatigue": [
       "I can't watch everything if I can't keep my eyes open.",
       "I slept two hours. Something moved in the stores while I did. I'm not saying what. I'm saying two hours."
@@ -25,9 +28,18 @@
       "One: you decide the plates. Two: I count the plates. Three: we both know what the count says.",
       "Command left us to rot, and now you're doing their sums for them. I can read a ledger, Commander."
     ],
-    "favoured": [ "Extra, for me. Why? What do you think I know? ...What do I know?", "I'll take it. I'm putting it on the list as 'unexplained'. That column's getting long." ],
-    "shorted": [ "Short. Again. Item one on today's list, underlined.", "You shorted the quartermaster. The one person who knows precisely what you had to give." ],
-    "impact": [ "It knows where we are. It was TESTING the wall.", "It hit the hull exactly where the food locker is. Exactly. Don't tell me that's nothing." ],
+    "favoured": [
+      "Extra, for me. Why? What do you think I know? ...What do I know?",
+      "I'll take it. I'm putting it on the list as 'unexplained'. That column's getting long."
+    ],
+    "shorted": [
+      "Short. Again. Item one on today's list, underlined.",
+      "You shorted the quartermaster. The one person who knows precisely what you had to give."
+    ],
+    "impact": [
+      "It knows where we are. It was TESTING the wall.",
+      "It hit the hull exactly where the food locker is. Exactly. Don't tell me that's nothing."
+    ],
     "comms": [
       "They're telling us where they are. Or something is, using their mouths.",
       "That's {abandoned}'s voice. It knew the locker combination. I changed the combination. It knew the new one.",
@@ -78,10 +90,22 @@
       "That reactor's going to go, and the only hatch is on the same deck.",
       "Heat's up. Coolant: thirty on the sheet, less in the tank. Somebody's using it and not writing it down."
     ],
-    "dark": [ "In the dark, you don't know who's at the lockers.", "Lights out, and three things moved on my shelves. I'd chalked round them. I'm not imagining chalk." ],
-    "friction": [ "{rival} has been going through my lists. Things are folded differently.", "I won't share a watch with {rival}. I've got reasons. Nine of them. Numbered." ],
-    "obeyed": [ "You're feeding the thing that left us out here for ten years.", "'{last_order}': obeyed. Item: one more thing it knows we'll do if it asks." ],
-    "defied": [ "It'll make us pay for that. Command always sends a bill.", "You told it no. Good. Now count the stores twice a day, because that's where it'll hit back." ],
+    "dark": [
+      "In the dark, you don't know who's at the lockers.",
+      "Lights out, and three things moved on my shelves. I'd chalked round them. I'm not imagining chalk."
+    ],
+    "friction": [
+      "{rival} has been going through my lists. Things are folded differently.",
+      "I won't share a watch with {rival}. I've got reasons. Nine of them. Numbered."
+    ],
+    "obeyed": [
+      "You're feeding the thing that left us out here for ten years.",
+      "'{last_order}': obeyed. Item: one more thing it knows we'll do if it asks."
+    ],
+    "defied": [
+      "It'll make us pay for that. Command always sends a bill.",
+      "You told it no. Good. Now count the stores twice a day, because that's where it'll hit back."
+    ],
     "track_system": [
       "You're its favourite now. Ask the last favourite how that went. Oh, you can't. Nobody can.",
       "Every yes you give it goes in a file. It isn't a file about how loyal you are. It's a file about how far you'll go."
@@ -102,91 +126,254 @@
     "theft": [
       "One ration, gone. I said so. I've BEEN saying so. Now will somebody look at my list?",
       "Everyone's looking at me. I know what I've put by, and I know where, and this isn't one of mine. That's worse, isn't it? That means there's two of us."
+    ],
+    "first_meal": [
+      "Item: one bowl each, same size. I measured. Item: it is hot. Item: I am suspicious of how nice this is.",
+      "First sit-down meal. I have written down who sat where. In case we need to know later who is missing."
+    ],
+    "graveyard": [
+      "One hundred and twelve hulls. Plates removed. Somebody has a list of those plates. I want that list more than I want to see home.",
+      "You all saw it. All of you. Remember that you saw it, because by Thursday it will not have been there."
+    ],
+    "ally": [
+      "Item: they gave us water and asked for salt. Item: that is not a fair price. Item: they knew. I don't have a column for that.",
+      "I counted what they've got. It's nothing. It took me four minutes. They gave us some of it."
+    ],
+    "ally_gone": [
+      "I have crossed them out. I did it in pencil.",
+      "They were off the books. That is the only safe place there is, and it was not safe."
+    ],
+    "mission_over": [
+      "We were sent, we went, we did it. What did it COST? Nobody ever reads that page. I wrote it anyway.",
+      "Another mission ticked. I'd like to see the sheet they're ticking."
+    ],
+    "ambush": [
+      "Shells used, ammo used, plates lost. Against that: us, alive, nine. It balances. Just.",
+      "That wasn't an ambush. An ambush is a surprise. Somebody had been waiting there since before we left."
+    ],
+    "blind": [
+      "Of course the radar's gone. We were getting good at it.",
+      "Item: we cannot see them. Item: that does not mean they cannot see us. Item: item two."
     ]
   },
   "requests": [
     {
-      "id": "run_replicator", "tag": "SUGGESTION", "repeat": true,
-      "lines": [ "Run the replicator today. An empty shelf makes people creative.", "Somebody on the replicator. Pucks don't turn into food by being looked at. I've tried." ],
+      "id": "run_replicator",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Run the replicator today. An empty shelf makes people creative.",
+        "Somebody on the replicator. Pucks don't turn into food by being looked at. I've tried."
+      ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: KITCHEN / REPLICATOR manned today", "text": "Agreed: the replicator gets someone today.",
-          "effects": { "promise": "station:replicator", "promise_text": "kitchen / replicator staffed" }
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: KITCHEN / REPLICATOR manned today",
+          "text": "Agreed: the replicator gets someone today.",
+          "effects": {
+            "promise": "station:replicator",
+            "promise_text": "kitchen / replicator staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "count_galley", "tag": "SUGGESTION", "repeat": true,
-      "lines": [ "Let me do a full count of the galley. I bet I find something.", "Stocktake. Top to bottom, behind the pipes as well. An hour. Things turn up." ],
+      "id": "count_galley",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Let me do a full count of the galley. I bet I find something.",
+        "Stocktake. Top to bottom, behind the pipes as well. An hour. Things turn up."
+      ],
       "options": [
         {
-          "label": "COUNT IT", "hint": "A little food turns up. The others are uneasy.",
+          "label": "COUNT IT",
+          "hint": "A little food turns up. The others are uneasy.",
           "text": "She found half a tin behind the pipes. Nobody asked how she knew to look there.",
-          "effects": { "rations": 0.5, "speaker": { "trust": 5 }, "others": { "resentment": 2 } }
+          "effects": {
+            "rations": 0.5,
+            "speaker": {
+              "trust": 5
+            },
+            "others": {
+              "resentment": 2
+            }
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "locker_key", "tag": "REQUEST", "requires": [ "day>=2" ],
+      "id": "locker_key",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=2"
+      ],
       "lines": [
         "One key to the food locker. Mine. Round my neck. Not because I'll take anything. Because then when something goes missing, there's only one person to blame and I'll make sure it never is."
       ],
       "options": [
         {
-          "label": "THE KEY IS YOURS", "hint": "Stores are safe. The others resent it. Okafor objects.",
+          "label": "THE KEY IS YOURS",
+          "hint": "Stores are safe. The others resent it. Okafor objects.",
           "text": "She put it on a bootlace round her neck. The thefts stopped. So did the jokes at her end of the table.",
           "effects": {
-            "rations": 1, "speaker": { "trust": 12, "resentment": -10, "stress": -8 }, "others": { "resentment": 3 }, "friction": { "okafor|volkova": 10 },
-            "flags": [ "volkova_key" ]
+            "rations": 1,
+            "speaker": {
+              "trust": 12,
+              "resentment": -10,
+              "stress": -8
+            },
+            "others": {
+              "resentment": 3
+            },
+            "friction": {
+              "okafor|volkova": 10
+            },
+            "flags": [
+              "volkova_key"
+            ]
           }
         },
         {
-          "label": "TWO KEYS: YOU AND OKAFOR", "hint": "Fair on paper. They hate it.",
-          "text": "Two keys, two signatures for every tin. It takes eleven minutes to get a cracker out now.", "requires": [ "alive:okafor" ],
-          "effects": { "speaker": { "trust": 2, "stress": 4 }, "who": { "okafor": { "trust": 3 } }, "friction": { "okafor|volkova": 15 } }
+          "label": "TWO KEYS: YOU AND OKAFOR",
+          "hint": "Fair on paper. They hate it.",
+          "text": "Two keys, two signatures for every tin. It takes eleven minutes to get a cracker out now.",
+          "requires": [
+            "alive:okafor"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 4
+            },
+            "who": {
+              "okafor": {
+                "trust": 3
+              }
+            },
+            "friction": {
+              "okafor|volkova": 15
+            }
+          }
         },
         {
-          "label": "THE LOCKER STAYS OPEN", "hint": "Trust everyone. She can't.", "text": "'Then I'll count it hourly,' she said. She does.",
-          "effects": { "speaker": { "resentment": 6, "fatigue": 8 }, "others": { "trust": 2 } }
+          "label": "THE LOCKER STAYS OPEN",
+          "hint": "Trust everyone. She can't.",
+          "text": "'Then I'll count it hourly,' she said. She does.",
+          "effects": {
+            "speaker": {
+              "resentment": 6,
+              "fatigue": 8
+            },
+            "others": {
+              "trust": 2
+            }
+          }
         }
       ]
     },
     {
-      "id": "hide_stores", "tag": "REQUEST", "requires": [ "day>=3", "rations>=3", "water>=3" ],
+      "id": "hide_stores",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=3",
+        "rations>=3",
+        "water>=3"
+      ],
       "lines": [
         "The terminal audits the locker. It doesn't audit behind the Deck 2 pipes. I want to move a little out of its sight. Not for me. For the day it locks the pantry. It will, you know."
       ],
       "options": [
         {
-          "label": "DO IT QUIETLY", "hint": "-1 ration now. It comes back when it is needed.",
+          "label": "DO IT QUIETLY",
+          "hint": "-1 ration now. It comes back when it is needed.",
           "text": "A tin and a flask went behind the pipes, wrapped in a pillowcase. She drew you a map and then ate the map.",
           "effects": {
-            "rations": -1, "water": -1, "compliance": -2, "alignment": -3, "speaker": { "trust": 8 }, "flags": [ "hidden_stores" ],
-            "schedule": [ { "id": "cache_returns", "days": 3 } ]
+            "rations": -1,
+            "water": -1,
+            "compliance": -2,
+            "alignment": -3,
+            "speaker": {
+              "trust": 8
+            },
+            "flags": [
+              "hidden_stores"
+            ],
+            "schedule": [
+              {
+                "id": "cache_returns",
+                "days": 3
+              }
+            ]
           }
         },
         {
-          "label": "WE HIDE NOTHING FROM COMMAND", "hint": "+3 compliance", "text": "'We don't,' she said. 'It hides plenty from us.'",
-          "effects": { "compliance": 3, "alignment": 3, "speaker": { "trust": -6, "resentment": 5 } }
+          "label": "WE HIDE NOTHING FROM COMMAND",
+          "hint": "+3 compliance",
+          "text": "'We don't,' she said. 'It hides plenty from us.'",
+          "effects": {
+            "compliance": 3,
+            "alignment": 3,
+            "speaker": {
+              "trust": -6,
+              "resentment": 5
+            }
+          }
         }
       ]
     },
     {
-      "id": "puppets_out_of_stores", "tag": "REQUEST", "requires": [ "stewards_awake" ],
+      "id": "puppets_out_of_stores",
+      "tag": "REQUEST",
+      "requires": [
+        "stewards_awake"
+      ],
       "lines": [
         "I want the puppets kept out of the galley and the stores. They count what we eat. Somebody is being told that count. Whoever knows what we've got knows how long we can say no."
       ],
       "options": [
         {
-          "label": "GALLEY IS OFF LIMITS TO THEM", "hint": "The Stewards take it as an insult. Volkova breathes.",
+          "label": "GALLEY IS OFF LIMITS TO THEM",
+          "hint": "The Stewards take it as an insult. Volkova breathes.",
           "text": "CANTOR stopped at the galley door and looked at the line Volkova had chalked there. It did not cross it. It stood at it.",
-          "effects": { "steward_pressure": 3, "speaker": { "trust": 10, "stress": -8 } }
+          "effects": {
+            "steward_pressure": 3,
+            "speaker": {
+              "trust": 10,
+              "stress": -8
+            }
+          }
         },
         {
-          "label": "THEY GO WHERE THEY'RE NEEDED", "hint": "She starts weighing the tins.", "text": "'Then I'll count them counting,' she said.",
-          "effects": { "speaker": { "trust": -5, "stress": 5 } }
+          "label": "THEY GO WHERE THEY'RE NEEDED",
+          "hint": "She starts weighing the tins.",
+          "text": "'Then I'll count them counting,' she said.",
+          "effects": {
+            "speaker": {
+              "trust": -5,
+              "stress": 5
+            }
+          }
         }
       ]
     }
@@ -273,6 +460,42 @@
     "order_bad": [
       "There it is. I wondered when you'd start sounding like them.",
       "I'll do it. I'm writing down the time, and I'm writing down the tone."
+    ],
+    "mission_test": [
+      "They gave us one shell for the test. One. They had already counted on it hitting. How?",
+      "I kept the shell case. It has a number. The number before it was used eleven years ago."
+    ],
+    "mission_ops": [
+      "They will keep sending us until we don't come back. That's not a theory. That's how you use up a hull.",
+      "I have a second set of books now. The real ones. If anything happens to me, it's behind the flour."
+    ],
+    "ally_new": [
+      "Nobody is that friendly for nothing. I went through their pockets. Not literally. Nearly literally. Nothing. String.",
+      "SHE has been abandoned longer than we have, and she laughs. I don't understand it. I want to see her accounts."
+    ],
+    "ally_good": [
+      "They're alive and nobody ordered it. That's the most hopeful thing I have in writing.",
+      "I put a tin by for them each week. It's in the ledger under 'spoilage'. Do not tell Pereira."
+    ],
+    "ally_bad": [
+      "Command didn't forget them. Command finished with them. I always said there was a difference.",
+      "I've still got the tins. Six. I can't put them back. It would make the numbers come out."
+    ],
+    "ortho_known": [
+      "Command abandoned us, and ORTHO is how it goes on not being here.",
+      "Notice it never says 'we'. Look back through the papers. I have. Not once in ten years."
+    ],
+    "ortho_far": [
+      "Eleven minutes! I SAID they'd gone! I said it in the first year! Nobody up there! I'd like that minuted!",
+      "If it's out THERE, who packed the crates? Somebody down here packs the crates, Commander."
+    ],
+    "mission_unfired": [
+      "One shell, unspent. It's in the real ledger. It's not in theirs.",
+      "They'll check. They always check. I've already moved the shell."
+    ],
+    "ally_shame": [
+      "It paid. I looked it up. There was a line for it, with a sum. I'm not going to tell you the sum.",
+      "They trusted us with a chart. I've still got it. I can't work out which side of the book it goes on."
     ]
   }
 }

@@ -124,6 +124,34 @@
     "theft": [
       "It wasn't me. I know nobody said it was. I just know how it goes, when it's somebody.",
       "There's a ration gone. I didn't see. I heard, but I didn't see, and I don't want to say what I heard. They must've been really hungry."
+    ],
+    "first_meal": [
+      "Is it all right if I have the crusty bit? Nobody's having it? I can put it back. ...I've eaten it. Sorry.",
+      "That's the first time everybody's been in one room since the ship. I counted. I like it when it comes out right."
+    ],
+    "graveyard": [
+      "There was a small one. Did you see? Right on top. A tiny one, like somebody had put it there so it wouldn't get squashed.",
+      "If we're being good, and they were being good, then why... Sorry. Never mind. Can somebody pass the salt?"
+    ],
+    "ally": [
+      "Renn said hello to me. By name. I didn't know anyone outside knew my name.",
+      "Dov does the same job as me. He's younger than me! Nobody's ever younger than me."
+    ],
+    "ally_gone": [
+      "I tapped it on the pipe last night. Two short, one long. I know. I just thought, if they were near a pipe.",
+      "Was somebody in charge of them? Is it... is it better if somebody was, or worse?"
+    ],
+    "mission_over": [
+      "Did we do it right? Did they say? They usually say if it's wrong. I think it means it was right.",
+      "I kept her fed the whole way. She only coughed twice. I said sorry to her both times."
+    ],
+    "ambush": [
+      "I wasn't scared till after. Then I was scared for about an hour, all in one go, in the coal hole. I'm fine. We haven't got a coal hole. It was a cupboard.",
+      "They came right up under us. I could hear them talking. One of them said 'mind your fingers' to another one."
+    ],
+    "blind": [
+      "The pipes sound different here. Like they're holding their breath. I'm not making it up. I might be making it up.",
+      "If the radar doesn't know, and the radio's lying, and the terminal's... who do we ask? Is there a list?"
     ]
   },
   "requests": [
@@ -140,9 +168,21 @@
           "label": "GOOD. WE'LL DO IT",
           "hint": "Promise: COOLANT / VENTING manned today",
           "text": "Agreed: the coolant loop gets someone today.",
-          "effects": { "promise": "station:coolant", "promise_text": "coolant / venting staffed" }
+          "effects": {
+            "promise": "station:coolant",
+            "promise_text": "coolant / venting staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
@@ -158,46 +198,84 @@
           "label": "POLISH THE HULL FRAMES. ALL OF THEM",
           "hint": "+2 hull, Novak +12 fatigue. He is delighted.",
           "text": "He did every frame on Deck 3 and found a cracked weld nobody had seen. He was very sorry about it.",
-          "effects": { "hull": 2, "speaker": { "fatigue": 12, "stress": -8, "trust": 5 } }
+          "effects": {
+            "hull": 2,
+            "speaker": {
+              "fatigue": 12,
+              "stress": -8,
+              "trust": 5
+            }
+          }
         },
         {
           "label": "SIT DOWN, ELI. THAT'S THE JOB",
           "hint": "-stress. It takes him a while.",
           "text": "He sat down. He asked how long for. You said until it felt silly. About an hour later you heard him laugh.",
-          "effects": { "speaker": { "stress": -12, "fatigue": -6, "trust": 4 } }
+          "effects": {
+            "speaker": {
+              "stress": -12,
+              "fatigue": -6,
+              "trust": 4
+            }
+          }
         }
       ]
     },
     {
       "id": "away_from_them",
       "tag": "REQUEST",
-      "requires": [ "stewards_awake" ],
-      "lines": [ "I don't want to be on the same deck as WARDEN. Or CANTOR. Mostly WARDEN. I'll do nights, I'll do doubles. I wouldn't ask. I'm asking." ],
+      "requires": [
+        "stewards_awake"
+      ],
+      "lines": [
+        "I don't want to be on the same deck as WARDEN. Or CANTOR. Mostly WARDEN. I'll do nights, I'll do doubles. I wouldn't ask. I'm asking."
+      ],
       "options": [
         {
           "label": "BOTH STAY DOCKED TODAY",
           "hint": "Promise: leave both in their bays today",
           "text": "Promised a day without them. He breathed out, and it seemed to go on for some time.",
-          "effects": { "promise": "docked", "promise_text": "the Stewards kept in their bays" }
+          "effects": {
+            "promise": "docked",
+            "promise_text": "the Stewards kept in their bays"
+          }
         },
         {
           "label": "COME DOWN TO THE BAYS WITH ME",
           "hint": "Hard on him now. He will be glad of it.",
           "text": "You stood in front of them with your hand on his shoulder until he could say their names. He said them. WARDEN said his. You both left quite quickly.",
-          "effects": { "speaker": { "stress": 10, "trust": 12, "resentment": -8 }, "flags": [ "novak_faced_them" ] }
+          "effects": {
+            "speaker": {
+              "stress": 10,
+              "trust": 12,
+              "resentment": -8
+            },
+            "flags": [
+              "novak_faced_them"
+            ]
+          }
         },
         {
           "label": "YOU'LL WORK WHERE YOU'RE PUT",
           "hint": "+2 compliance",
           "text": "'Yes, Commander.' It was the right answer. It was horrible to hear.",
-          "effects": { "compliance": 2, "speaker": { "trust": -10, "stress": 10, "resentment": 6 } }
+          "effects": {
+            "compliance": 2,
+            "speaker": {
+              "trust": -10,
+              "stress": 10,
+              "resentment": 6
+            }
+          }
         }
       ]
     },
     {
       "id": "who_is_in_charge",
       "tag": "REQUEST",
-      "requires": [ "day>=4" ],
+      "requires": [
+        "day>=4"
+      ],
       "lines": [
         "If the terminal says one thing and you say another thing. And I'm holding the valve. Which one do I do? I'm not being clever. I've been awake about it."
       ],
@@ -206,19 +284,48 @@
           "label": "YOU DO WHAT I SAY",
           "hint": "-4 compliance. He finally sleeps.",
           "text": "'All right,' he said. 'All right. Good.' He wrote it on the inside of his cuff in case he forgot.",
-          "effects": { "compliance": -4, "alignment": -4, "speaker": { "trust": 12, "stress": -10 }, "flags": [ "novak_follows_you" ] }
+          "effects": {
+            "compliance": -4,
+            "alignment": -4,
+            "speaker": {
+              "trust": 12,
+              "stress": -10
+            },
+            "flags": [
+              "novak_follows_you"
+            ]
+          }
         },
         {
           "label": "YOU DO WHAT THE TERMINAL SAYS",
           "hint": "+4 compliance. At least it is an answer.",
           "text": "He nodded. He looked at the terminal the way you look at a big dog somebody has told you is friendly.",
-          "effects": { "compliance": 4, "alignment": 4, "speaker": { "trust": -4, "stress": -4 }, "flags": [ "novak_follows_aegis" ] }
+          "effects": {
+            "compliance": 4,
+            "alignment": 4,
+            "speaker": {
+              "trust": -4,
+              "stress": -4
+            },
+            "flags": [
+              "novak_follows_aegis"
+            ]
+          }
         },
         {
           "label": "YOU LOOK AT THE GAUGE, AND THINK",
           "hint": "The hard answer. It costs him. It is the right one.",
           "text": "He went white. Then he asked which gauge. It was a very good question.",
-          "effects": { "speaker": { "stress": 8, "trust": 6, "resentment": -4 }, "flags": [ "novak_thinks" ] }
+          "effects": {
+            "speaker": {
+              "stress": 8,
+              "trust": 6,
+              "resentment": -4
+            },
+            "flags": [
+              "novak_thinks"
+            ]
+          }
         }
       ]
     }
@@ -306,6 +413,42 @@
     "order_bad": [
       "Sorry. Sorry. I'm doing it. I was already doing it.",
       "Yes, Commander. You sounded like the terminal, just for a second. I expect it was the echo."
+    ],
+    "mission_test": [
+      "I felt it come down through the whole hull into my feet. Boom. And I thought, that's us. We did that. I didn't know we could do things.",
+      "I didn't see it fall over. I only heard you all cheering, so I cheered as well."
+    ],
+    "mission_ops": [
+      "I'm not the new one any more, am I? Nobody's told me I'm not. I just noticed I'd stopped asking where things were.",
+      "I know what to do now, mostly, before you say it. I still like it when you say it."
+    ],
+    "ally_new": [
+      "They haven't got anybody telling them what to do, and they just sort of... go. I didn't know you could just go.",
+      "I showed Dov our return valve and he said 'oh, that's lovely'. That's all. I just wanted to tell somebody."
+    ],
+    "ally_good": [
+      "When it's bad I think, well, the Mercy's out there, and she's tiny. If she can.",
+      "Renn's teaching me code. I can do 'hello', and 'goat'."
+    ],
+    "ally_bad": [
+      "You must've had a reason. You did, didn't you? You don't have to tell me what. I'd just like there to have been one.",
+      "I keep hearing 'please'. I'm sorry. I know I'm not supposed to bring it up. I'm sorry."
+    ],
+    "ortho_known": [
+      "I used to think it was a man. In a big chair. I used to say goodnight to him. I was only nineteen.",
+      "It's in charge. Somebody has to be. It's just that when you ask it things it doesn't get any less dark."
+    ],
+    "ortho_far": [
+      "All that way? Does it know we're here? I mean us. Not 'the crew'. Us.",
+      "If it's that far off, and it took so long to answer, then all those years on the ship, when it said 'continue'... had it even got our question yet?"
+    ],
+    "mission_unfired": [
+      "We said we did it and we didn't. Is that allowed? It felt all right. That's what's bothering me.",
+      "I'd put my fingers in my ears and everything."
+    ],
+    "ally_shame": [
+      "I haven't told anyone, but I've stopped practising the code.",
+      "I did what I was told. You did what you were told. So who... Sorry. I'll go and check the pipes."
     ]
   }
 }

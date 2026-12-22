@@ -1,0 +1,445 @@
+{
+  "_readme": "Ambushes and skirmishes (v0.17). An option with gun fires that weapon at once: odds and cost come from data/balance/gunnery.json, the shot is written in the gunnery log, and miss / miss_effects say what happens when it goes wide. Fields: data/README.md.",
+  "encounters": [
+    {
+      "id": "siege_walker_wall",
+      "kind": "enemy",
+      "title": "A WALL THAT WAS NOT THERE YESTERDAY",
+      "weight": 2,
+      "day_from": 4,
+      "text": "What the chart calls a cliff stands up. It is a siege walker, two classes heavier in the shoulders than this hull, and it has been kneeling across the road with its engines cold, waiting for something to walk into it.",
+      "voices": [
+        { "who": "brandt", "favours": 0, "text": "Both guns, right now, while it's still getting its feet under it!" },
+        { "who": "okafor", "favours": 2, "text": "Range fifty and it is slow, Commander. Slow is the only thing it is." },
+        { "who": "volkova", "favours": 1, "text": "Two in the rack, close in, and we are gone. Don't trade blows with a wall." }
+      ],
+      "options": [
+        {
+          "label": "BOTH MAIN GUNS",
+          "hint": "Loud. A miss lets it stand up",
+          "gun": "salvo",
+          "text": "Both guns speak at once and the deck jumps a hand's breadth. It was halfway up. It goes back down and it does not try again.",
+          "effects": { "crew": {"stress": -4}, "spares": 1 },
+          "miss": "Two shells into the place where its knees had been. It is standing now. It is very tall.",
+          "miss_effects": { "contact": {"kind": "SIEGE WALKER", "range": 45}, "crew": {"stress": 5} }
+        },
+        {
+          "label": "TORPEDOES, AS CLOSE AS WE DARE",
+          "hint": "Loud, -3 hull",
+          "gun": "torpedo",
+          "text": "They drop, bite, and run along the ground like dogs. The knee goes first. Everything above it follows, for quite a long time.",
+          "effects": { "crew": {"stress": -3} },
+          "miss": "One digs itself a grave. The other goes between its legs and off into the evening. It steps over the smoke.",
+          "miss_effects": { "hull": -8, "contact": {"kind": "SIEGE WALKER", "range": 35} }
+        },
+        {
+          "label": "BACK AWAY AND TAKE THE FIGHT AT RANGE",
+          "hint": "It becomes a contact at range 70",
+          "text": "You give it ground, a step at a time, never showing it your back. It lets you. It has all day.",
+          "effects": { "contact": {"kind": "SIEGE WALKER", "range": 70} }
+        }
+      ]
+    },
+    {
+      "id": "strider_wolves",
+      "kind": "enemy",
+      "title": "FIVE STRIDERS, NO LAMPS",
+      "weight": 3,
+      "day_from": 3,
+      "text": "Five of them, half your height and twice your speed, going round you in a ring. They do not fire. They are waiting to see which way you turn your good side.",
+      "voices": [
+        { "who": "brandt", "favours": 0, "text": "Bolters, and let 'em come. Can't swing a main gun at a dog." },
+        { "who": "kessler", "favours": 2, "text": "They're talking to each other in clear. Lazy. Give me the band and one of them will turn left when he's told." },
+        { "who": "novak", "favours": 1, "text": "There's a gun under the floor, isn't there? They always go for the legs." }
+      ],
+      "options": [
+        {
+          "label": "BOTH SIDE BOLTERS, SHORT BURSTS",
+          "hint": "Drives them off",
+          "gun": "bolters",
+          "text": "Port, then starboard, then port. One goes over its own feet. The others stop being a pack and become four separate hulls with somewhere else to be.",
+          "effects": { "crew": {"stress": -3} },
+          "miss": "Sparks on the rocks where they were. They have tightened the ring.",
+          "miss_effects": { "hull": -5, "contact": {"kind": "STRIDER PACK", "range": 40} }
+        },
+        {
+          "label": "WAIT UNTIL THEY GO FOR THE LEGS",
+          "hint": "Belly gun, at arm's length",
+          "gun": "mgbelly",
+          "text": "It takes nerve. They come in under the skirts, where nothing ever shoots at them, and something does.",
+          "effects": { "ammo": 2, "crew": {"stress": 2} },
+          "miss": "A clang from below, and another. Somebody down there has a cutting torch and is enjoying it.",
+          "miss_effects": { "hull": -9, "crew": {"stress": 4} }
+        },
+        {
+          "label": "GIVE THEM ORDERS ON THEIR OWN BAND",
+          "hint": "+8 noise, -2 compliance",
+          "text": "'Three, break left. Four, you are too close.' Three breaks left. Four hits Three. By the time they have stopped shouting at each other you are over the hill.",
+          "requires": ["alive:kessler"],
+          "effects": { "noise": 8, "compliance": -2, "who": {"kessler": {"trust": 3}} }
+        },
+        {
+          "label": "STAND WITH YOUR BACK TO A ROCK",
+          "hint": "-6 hull, lose a watch",
+          "text": "They try it twice from the front and do not like it. It costs plate. They go and find somebody in the open.",
+          "effects": { "hull": -6, "march_delay": 1 }
+        }
+      ]
+    },
+    {
+      "id": "rolling_barrage",
+      "kind": "enemy",
+      "title": "RANGING SHOTS",
+      "weight": 2,
+      "day_from": 4,
+      "ground": ["salt_flats", "ash_plain", "canyon", "dead_ground", "slag_field"],
+      "text": "A shell lands a kilometre ahead. Another, a kilometre behind. Somebody you cannot see has just finished doing the arithmetic, and the next one will not be a question.",
+      "voices": [
+        { "who": "okafor", "favours": 0, "text": "I have the flash. Bearing and range, both good. The mortar can reach it. Thirty seconds, Commander." },
+        { "who": "reyes", "favours": 1, "text": "Run her! She can take it! She WANTS to!" },
+        { "who": "volkova", "favours": 2, "text": "Shut everything down. They're shooting at a noise." }
+      ],
+      "options": [
+        {
+          "label": "ANSWER WITH THE MORTAR",
+          "hint": "Counter-battery",
+          "gun": "mortar",
+          "text": "The tube coughs. A long wait. Then a line of small bright pops on the horizon as somebody else's ammunition goes up in the order it was stacked.",
+          "effects": { "crew": {"stress": -4} },
+          "miss": "Short, and now they know the calibre. The reply walks up the road, tidy as stairs.",
+          "miss_effects": { "hull": -10, "crew": {"stress": 4} }
+        },
+        {
+          "label": "RUN THROUGH IT",
+          "hint": "+18 heat, -5 hull",
+          "text": "She runs. A Colossus is not supposed to and she does it like a wardrobe going downstairs, and everything they fire lands where you have just been.",
+          "effects": { "heat": 18, "hull": -5, "crew": {"stress": 4} }
+        },
+        {
+          "label": "STOP DEAD AND GO DARK",
+          "hint": "Lose a watch. -4 hull, +5 stress",
+          "text": "They fire for another forty minutes at where you ought to be by now. One lands close enough to put the lights out, and nobody moves to put them on.",
+          "effects": { "march_delay": 1, "hull": -4, "crew": {"stress": 5} }
+        }
+      ]
+    },
+    {
+      "id": "minefield_walkers",
+      "kind": "enemy",
+      "title": "MINES WITH LEGS",
+      "weight": 2,
+      "day_from": 3,
+      "text": "The mines in front of you are moving. Dish-shaped, six-legged, patient. There are thirty or so between here and firm ground, and they turn towards each footfall like flowers.",
+      "voices": [
+        { "who": "novak", "favours": 0, "text": "If we drop ours, won't they go to the bang? They like a noise. I'd like somebody to tell me I'm wrong." },
+        { "who": "brandt", "favours": 1, "text": "Shoot the front rank, they set off the rest. Christmas." },
+        { "who": "tanaka", "favours": 2, "text": "They turn when we step. So do not step." }
+      ],
+      "options": [
+        {
+          "label": "ROLL A MINE OUT AS A DECOY",
+          "hint": "Mine chute",
+          "gun": "mines",
+          "text": "Yours goes off on the left. Thirty small heads turn. They all run to look, and arrive together.",
+          "effects": { "crew": {"stress": -3} },
+          "miss": "It rolls out, ticks, and does nothing at all. They have already looked up.",
+          "miss_effects": { "hull": -9, "crew": {"stress": 3} }
+        },
+        {
+          "label": "CLEAR A LANE WITH THE BOLTERS",
+          "hint": "Port and starboard",
+          "gun": "bolters",
+          "text": "A hundred metres of it, bang, bang, bang, like somebody running a stick along railings. You walk through while the dust is still up.",
+          "effects": { "noise": 6 },
+          "miss": "Two rows down, and the third row under the left foot.",
+          "miss_effects": { "hull": -10 }
+        },
+        {
+          "label": "STAND STILL UNTIL THEY FORGET",
+          "hint": "Lose a watch, +5 stress",
+          "text": "Four hours. They come right up to the feet and sit there. One climbs. Then a rock falls somewhere and they all go to see.",
+          "effects": { "march_delay": 1, "crew": {"stress": 5} }
+        }
+      ]
+    },
+    {
+      "id": "boarders",
+      "kind": "enemy",
+      "title": "LADDERS",
+      "weight": 3,
+      "day_from": 4,
+      "text": "Hooks on the hull. Not one, not ten. They were lying under blankets on both sides of the road and they have let you walk right in among them. Somebody is already knocking on the hatch, quite politely, with a hammer.",
+      "voices": [
+        { "who": "brandt", "favours": 0, "text": "Belly gun! Whoever's nearest! They're on the ladder, they're ALL on the ladder!" },
+        { "who": "volkova", "favours": 1, "text": "Sides first. The hatch will hold for a minute. I tested it. I test it every night." },
+        { "who": "reyes", "favours": 2, "text": "I can put four hundred volts through the outer plates. Take your hands off the rails. All of them. NOW, please." }
+      ],
+      "options": [
+        {
+          "label": "BELLY GUN",
+          "hint": "Clear the feet and the hatch",
+          "gun": "mgbelly",
+          "text": "It is very loud and very short. Afterwards there are nine hooks still hanging on the plates, swinging. Somebody writes them down as spares.",
+          "effects": { "spares": 1, "crew": {"stress": 3} },
+          "miss": "It jams on the third burst. By the time it clears they have the outer door off its pins and are handing it down to each other.",
+          "miss_effects": { "hull": -10, "rations": -3, "crew": {"stress": 6} }
+        },
+        {
+          "label": "BOTH BOLTERS ALONG THE PLATES",
+          "hint": "Scrape them off",
+          "gun": "bolters",
+          "text": "You are shooting at your own hull, more or less, at a very flat angle. It takes the paint off. It takes everything off.",
+          "effects": { "crew": {"stress": 2} },
+          "miss": "Too steep. You have opened a seam for them, and somebody out there says thank you.",
+          "miss_effects": { "hull": -12, "crew": {"stress": 4} }
+        },
+        {
+          "label": "ELECTRIFY THE HULL",
+          "hint": "+15 heat, -10 coolant. Two people are burned",
+          "text": "Every lamp aboard goes brown. There is a sound like bacon. Then the hooks let go, all at once.",
+          "requires": ["coolant>=10"],
+          "effects": { "heat": 15, "coolant": -10, "random": {"health": -10}, "worst": {"health": -5} }
+        },
+        {
+          "label": "SHAKE THEM OFF AND WALK",
+          "hint": "-7 hull, -2 rations",
+          "text": "You walk a Titan down a hill in the dark with thirty people hanging from it. Some let go. Some had already been in the stores.",
+          "effects": { "hull": -7, "rations": -2, "crew": {"stress": 4} }
+        }
+      ]
+    },
+    {
+      "id": "twin_hunters",
+      "kind": "enemy",
+      "title": "ONE IN FRONT, ONE BEHIND",
+      "weight": 2,
+      "day_from": 5,
+      "text": "A Hunter-Killer steps out on the road ahead and stands there in plain sight. It is so obviously the wrong thing to do that everybody on Deck 1 turns round at the same moment to look at the other screen.",
+      "voices": [
+        { "who": "okafor", "favours": 1, "text": "Second return, dead astern, thirty and closing. The one in front is only there to be looked at." },
+        { "who": "brandt", "favours": 0, "text": "Number two gun's already round. Let me have the one that thinks it's clever." },
+        { "who": "kessler", "favours": 2, "text": "They need the front one to stand still. So it will. For exactly as long as you talk to it." }
+      ],
+      "options": [
+        {
+          "label": "NUMBER TWO GUN, THE ONE BEHIND",
+          "hint": "Take the real one",
+          "gun": "cannon2",
+          "text": "It had its mouth open. The shell goes in, more or less, there. The one in front looks past you for a while, and leaves.",
+          "effects": { "crew": {"stress": -3} },
+          "miss": "Over its shoulder. It flinches, which you did not know they could do, and then it comes on.",
+          "miss_effects": { "contact": {"kind": "HUNTER-KILLER", "range": 28}, "hull": -4 }
+        },
+        {
+          "label": "MINES ASTERN, GUNS AHEAD",
+          "hint": "Mine chute",
+          "gun": "mines",
+          "text": "It is watching your guns. It is not watching your feet. There is a flat bang from behind and the one in front suddenly looks very lonely.",
+          "effects": { "crew": {"stress": -2} },
+          "miss": "It steps over them, one, two, three, daintily.",
+          "miss_effects": { "contact": {"kind": "HUNTER-KILLER", "range": 28} }
+        },
+        {
+          "label": "SURRENDER, SLOWLY, AT GREAT LENGTH",
+          "hint": "+5 stress, -3 compliance",
+          "text": "You read them your entire stores list. By item nine both of them have stopped walking. By item thirty the ground between you is a hill you know and they do not.",
+          "effects": { "crew": {"stress": 5}, "compliance": -3, "march_delay": 1 }
+        }
+      ]
+    },
+    {
+      "id": "ash_swarm",
+      "kind": "enemy",
+      "title": "THE ASH GETS UP",
+      "weight": 2,
+      "day_from": 4,
+      "ground": ["ash_plain", "ruined_city", "slag_field", "salt_flats"],
+      "text": "What looked like drifts are tarpaulins, and under each is an engine on three wheels with two people on it. They come in a crowd, all lamps, all horns. The noise is meant to make you look at the noise.",
+      "voices": [
+        { "who": "okafor", "favours": 1, "text": "The noise is on the left. The ladders are on the right." },
+        { "who": "brandt", "favours": 0, "text": "Mortar. Air burst. It's not sporting and I don't care." },
+        { "who": "pereira", "favours": 2, "text": "They're hungry. Look at them. That's not an army, that's a queue." }
+      ],
+      "options": [
+        {
+          "label": "MORTAR, HIGH BURST",
+          "hint": "Break up the crowd",
+          "gun": "mortar",
+          "text": "A white flower over the middle of them, and then a great many people deciding individually to live.",
+          "effects": { "crew": {"stress": 1} },
+          "miss": "It bursts behind them and drives the whole crowd in towards you, faster.",
+          "miss_effects": { "contact": {"kind": "BOARDING SWARM", "range": 30} }
+        },
+        {
+          "label": "LET THEM CLOSE AND USE THE BOLTERS",
+          "hint": "They become a contact at range 40",
+          "text": "You let them come. Deck 3 stands by the belly gun with a hand on the trigger and an eye on the hatch.",
+          "effects": { "contact": {"kind": "BOARDING SWARM", "range": 40} }
+        },
+        {
+          "label": "THROW THEM FOOD",
+          "hint": "-4 rations, -4 compliance",
+          "text": "Eighty tins out of the side door. The whole charge stops being a charge. As you walk away nobody is looking at you at all.",
+          "requires": ["rations>=4"],
+          "effects": { "rations": -4, "compliance": -4, "others": {"trust": 2} }
+        },
+        {
+          "label": "BUTTON UP AND PLOUGH THROUGH",
+          "hint": "-8 hull, +4 stress",
+          "text": "It is like walking through a market. You feel each one.",
+          "effects": { "hull": -8, "crew": {"stress": 4} }
+        }
+      ]
+    },
+    {
+      "id": "bridge_gun",
+      "kind": "enemy",
+      "title": "THE GUN ON THE BRIDGE",
+      "weight": 2,
+      "day_from": 4,
+      "text": "The only bridge for forty kilometres, and at the far end of it, in a nest of sandbags, a gun taken off a Citadel. It is longer than this hull. Three people are winding a handle to raise it, and they have not seen you yet.",
+      "voices": [
+        { "who": "brandt", "favours": 0, "text": "One shell before they finish winding. One. I won't get a second and nor will they." },
+        { "who": "tanaka", "favours": 1, "text": "Three people and a handle. Show them what is looking at them. They will do the arithmetic." },
+        { "who": "volkova", "favours": 2, "text": "The river is low. It's horrible, and it's low." }
+      ],
+      "options": [
+        {
+          "label": "ONE SHELL, NOW",
+          "hint": "Number one gun",
+          "gun": "cannon",
+          "text": "The sandbags go up in a brown fountain. When it has finished coming down the bridge is still there and nobody is winding anything.",
+          "effects": { "ammo": 4 },
+          "miss": "It takes the parapet off beside them. They stop winding. They are at the right height.",
+          "miss_effects": { "hull": -14, "crew": {"stress": 6} }
+        },
+        {
+          "label": "LIGHT EVERY LAMP AND WALK STRAIGHT AT THEM",
+          "hint": "+15 noise, +4 stress",
+          "text": "You see the moment they understand the size of it. The handle spins free. One of them comes back for his coat, looks up, and decides against the coat.",
+          "effects": { "noise": 15, "crew": {"stress": 4}, "alignment": -2 }
+        },
+        {
+          "label": "TAKE THE RIVER BED",
+          "hint": "Lose a watch, -3 hull",
+          "text": "Water to the hip joints and boulders like houses. Above you, forty minutes too late, somebody finishes winding.",
+          "effects": { "march_delay": 1, "hull": -3, "heat": -10 }
+        }
+      ]
+    },
+    {
+      "id": "stalker_in_wake",
+      "kind": "enemy",
+      "title": "SOMETHING IN OUR FOOTPRINTS",
+      "weight": 2,
+      "day_from": 3,
+      "text": "Every time the hull puts a foot down there is a second, softer thud a moment later. Something is walking in your prints, in time with you, so that you will not hear it. It has been doing it for some while.",
+      "voices": [
+        { "who": "okafor", "favours": 0, "text": "Miss a step. Just one. Then we will both hear it." },
+        { "who": "novak", "favours": 1, "text": "I counted wrong. I thought I counted wrong. I should've said. I'm sorry, I should've said." },
+        { "who": "kessler", "favours": 2, "text": "It doesn't want to fight. It wants to know where we sleep." }
+      ],
+      "options": [
+        {
+          "label": "MISS A STEP, THEN FIRE ASTERN",
+          "hint": "Torpedoes, -3 hull",
+          "gun": "torpedo",
+          "text": "The hull hangs on one foot. Thud. It is right there. The torpedoes hardly have time to arm.",
+          "effects": { "crew": {"stress": -4} },
+          "miss": "They run past it, one each side. It stands still in the last of your footprints, looking after them.",
+          "miss_effects": { "contact": {"kind": "ENEMY WALKER", "range": 25} }
+        },
+        {
+          "label": "LEAVE IT SOMETHING TO STEP ON",
+          "hint": "Mine chute",
+          "gun": "mines",
+          "text": "You walk on, in time. You listen. Thud, thud. Thud, thud. Thud. Bang.",
+          "effects": { "crew": {"stress": -3} },
+          "miss": "Thud, thud. Thud, thud. Thud, click. Thud. It has stepped over it, and now it knows that you know.",
+          "miss_effects": { "contact": {"kind": "ENEMY WALKER", "range": 45}, "crew": {"stress": 3} }
+        },
+        {
+          "label": "WALK IT IN CIRCLES",
+          "hint": "Lose a watch, +3 stress",
+          "text": "You take it nowhere for four hours. Towards dark the second thud gets slower, and then there is only one.",
+          "effects": { "march_delay": 1, "crew": {"stress": 3} }
+        }
+      ]
+    },
+    {
+      "id": "dead_gunner",
+      "kind": "enemy",
+      "title": "A HULL THAT KEEPS FIRING",
+      "weight": 2,
+      "day_from": 3,
+      "text": "A Bastion, burned out, on a rise beside the road. Its turret still turns. Every ninety seconds it fires at whatever last moved, and it has been doing that since long after there was anybody in it.",
+      "voices": [
+        { "who": "reyes", "favours": 1, "text": "The loader's running off the emergency cell. Take out the cell and it's scrap. I can see the cell from here." },
+        { "who": "brandt", "favours": 0, "text": "Put it out of its misery. It's embarrassing for everybody." },
+        { "who": "okafor", "favours": 2, "text": "Ninety seconds, to the second. We can walk between them." }
+      ],
+      "options": [
+        {
+          "label": "ONE SHELL INTO THE TURRET RING",
+          "hint": "Number one gun",
+          "gun": "cannon",
+          "text": "It stops in the middle of a turn, with the barrel pointing at the sky. There is a photograph taped inside the sight. Somebody brings it in.",
+          "effects": { "shells": 1, "crew": {"stress": 1} },
+          "miss": "High. The turret comes round, unhurried, to whatever last moved.",
+          "miss_effects": { "hull": -9 }
+        },
+        {
+          "label": "SHOOT OUT ITS BATTERY",
+          "hint": "Side bolters",
+          "gun": "bolters",
+          "text": "A blue flash and a smell. The turret nods twice and goes to sleep.",
+          "effects": { "batteries": 1, "noise": -5 },
+          "miss": "Wide. It answers, to the second.",
+          "miss_effects": { "hull": -9 }
+        },
+        {
+          "label": "WALK BETWEEN THE SHOTS",
+          "hint": "-3 hull, +4 stress",
+          "text": "Eighty-eight, eighty-nine, stand still. Again. Again. On the last one somebody sneezes and everybody aboard ages a year.",
+          "effects": { "hull": -3, "crew": {"stress": 4} }
+        }
+      ]
+    },
+    {
+      "id": "false_convoy",
+      "kind": "enemy",
+      "title": "RELIEF CONVOY",
+      "weight": 2,
+      "day_from": 3,
+      "text": "Three lorries under a relief flag, stopped, bonnets up. A man walks out into the road with both arms raised, smiling. The lorries are riding very low for lorries full of blankets.",
+      "voices": [
+        { "who": "kessler", "favours": 0, "text": "He raised his arms before we asked. And he's standing exactly where the gun behind him isn't pointing." },
+        { "who": "tanaka", "favours": 2, "text": "If you are wrong about this, Commander, you will have shot at a blanket lorry. Find out." },
+        { "who": "volkova", "favours": 1, "text": "Low on the back axle. That's not blankets. That's a gun and its lunch." }
+      ],
+      "options": [
+        {
+          "label": "BOLTERS, OVER HIS HEAD",
+          "hint": "See what jumps",
+          "gun": "bolters",
+          "text": "The canvas flies off all three. The gun is real, and so are the four people who jump off it and run, and so, as it turns out, are some of the blankets.",
+          "effects": { "crew": {"stress": -3}, "rations": 3, "medkits": 1 },
+          "miss": "You hit the flag. The canvas comes off, and the first shot is theirs.",
+          "miss_effects": { "hull": -9, "contact": {"kind": "SCAVENGER SWARM", "range": 35} }
+        },
+        {
+          "label": "STOP AT TWO KILOMETRES AND ASK FOR THE MANIFEST",
+          "hint": "Lose a watch",
+          "text": "He reads out a lovely manifest. He does not know what a manifest number is for. When you ask him for it the smile goes, and shortly afterwards so do the lorries.",
+          "effects": { "march_delay": 1, "who": {"kessler": {"trust": 3}} }
+        },
+        {
+          "label": "GO TO HELP THEM",
+          "hint": "A gamble",
+          "text": "He is still smiling when the canvas comes down.",
+          "effects": { "hull": -11, "rations": -3, "crew": {"stress": 6}, "others": {"trust": -2} }
+        }
+      ]
+    }
+  ]
+}

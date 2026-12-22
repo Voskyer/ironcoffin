@@ -19,7 +19,7 @@ public static partial class DataCheck
     static readonly Kind[] Kinds =
     {
         new(StoryData.AegisDir, "orders", new[] { "id", "category", "title", "text", "obey", "defy", "defer" }, new[] { "fixed_day", "follow_up", "repeat" }),
-        new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options" }),
+        new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices" }),
         new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, Array.Empty<string>()),
         new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost" }),
@@ -89,14 +89,15 @@ public static partial class DataCheck
         foreach (var (file, root) in roots)
         {
             foreach (var r in DataFile.Objects(root, "requests")) Flags.Add($"asked_{Sv.S(root, "id")}_{Sv.S(r, "id")}");
-            Walk(root, (key, v) => { if (key == "effects" && v.VariantType == Variant.Type.Dictionary) Flags.UnionWith(Sv.Strings(v.AsGodotDictionary(), "flags")); });
+            Walk(root, (key, v) => { if (key is "effects" or "miss_effects" && v.VariantType == Variant.Type.Dictionary) Flags.UnionWith(Sv.Strings(v.AsGodotDictionary(), "flags")); });
         }
 
+        Scenes();
         // ---- every effects object, requires list and line of text ----
         foreach (var (file, root) in roots)
             Walk(root, (key, v) =>
             {
-                if (key == "effects" && v.VariantType == Variant.Type.Dictionary) Effect(file, v.AsGodotDictionary(), sendable);
+                if (key is "effects" or "miss_effects" && v.VariantType == Variant.Type.Dictionary) Effect(file, v.AsGodotDictionary(), sendable);
                 else if (key == "requires" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
                 if (v.VariantType == Variant.Type.String)
                     foreach (Match m in Token.Matches(v.AsString()))

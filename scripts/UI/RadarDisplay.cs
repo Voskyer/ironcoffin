@@ -38,7 +38,7 @@ public partial class RadarDisplay : Control
                 var p = c + new Vector2(_rng.RandfRange(-r, r), _rng.RandfRange(-r, r));
                 if (p.DistanceTo(c) < r) DrawRect(new Rect2(p, new Vector2(2, 2)), new Color(0.3f, 0.6f, 0.35f, _rng.RandfRange(0.1f, 0.5f)));
             }
-            string why = Sim.SilentRunning ? "SILENT RUNNING" : "UNMANNED";
+            string why = Sim.SilentRunning ? "SILENT RUNNING" : Sim.RadarJammed ? "INTERFERENCE" : "UNMANNED";
             DrawString(font, c + new Vector2(-48, -6), "RADAR BLIND", HorizontalAlignment.Left, -1, 14, UiKit.Alarm);
             DrawString(font, c + new Vector2(-48, 12), why, HorizontalAlignment.Left, -1, 11, UiKit.Amber);
             return;

@@ -1,0 +1,95 @@
+{
+  "_readme": "The field manual: one short page at a time at the top of the deck, each once a run, never stopping anything. when: planning, watch or table. ends = doing this closes the page: duty, walk, intercom, map, guns, care. Shown in this order when requires hold.",
+  "guide": [
+    {
+      "id": "posts",
+      "when": "planning",
+      "title": "EVERYBODY HAS A PLACE",
+      "requires": ["at_stations"],
+      "text": "Your crew are already at work. You give people a ZONE (a deck) and they pick the post there that matters most. The 1, 2 and 3 keys on a crew card move somebody. The Duty Board [Z] shows it all at once."
+    },
+    {
+      "id": "walk",
+      "when": "planning",
+      "ends": "walk",
+      "title": "WALKING",
+      "requires": ["at_stations", "!on_range", "road_left>0"],
+      "text": "The clock is stopped. Press ENTER and the hull walks for one day: four watches. It stops by itself whenever something needs you."
+    },
+    {
+      "id": "intercom",
+      "when": "watch",
+      "ends": "intercom",
+      "title": "THE VOICE PIPES",
+      "requires": ["at_stations"],
+      "text": "Press I to call a deck, and somebody who is really there will answer. When they call you, a card drops down here: ANSWER, or go and look."
+    },
+    {
+      "id": "map",
+      "when": "watch",
+      "ends": "map",
+      "title": "WHERE WE ARE",
+      "requires": ["walking", "at_stations"],
+      "text": "M opens the sector map. The green walker on it is us. Ringed places are halts: the hull stops there, and you can spend a watch on repairs, cooling or rest."
+    },
+    {
+      "id": "decks",
+      "when": "watch",
+      "title": "THREE DECKS",
+      "requires": ["at_stations"],
+      "text": "Press 1, 2 or 3, or TAB, to change decks. The guns are on Deck 1, the bunks on Deck 2, the core on Deck 3. The deeper you go, the louder she walks."
+    },
+    {
+      "id": "halts",
+      "when": "watch",
+      "title": "AFTER A HALT",
+      "requires": ["halts_made>=1"],
+      "text": "Work done at a halt costs a watch. Long roads force a halt whether you want one or not, because nobody has ever walked a hull into the ground and been glad of the time saved."
+    },
+    {
+      "id": "guns",
+      "when": "planning",
+      "ends": "guns",
+      "title": "ARE THE GUNS READY?",
+      "requires": ["at_stations", "on_range"],
+      "text": "Press G for the gunnery log. It says which weapon is ready, and why not if it is not. With crew at the scope, a breech and the war table, the odds are as good as they get."
+    },
+    {
+      "id": "guns_watch",
+      "when": "watch",
+      "ends": "guns",
+      "title": "ARE THE GUNS READY?",
+      "requires": ["at_stations", "!on_range", "road_left<=2"],
+      "text": "Range Marker 9 is close. Press G for the gunnery log: which weapon is ready, and why not if it is not. Every shot you fire will be written in it."
+    },
+    {
+      "id": "new_course",
+      "when": "planning",
+      "ends": "map",
+      "title": "ONE MORE THING BEFORE SUPPER",
+      "requires": ["at_stations", "missions>=1"],
+      "text": "Set the road for the new mission on the map [M]. SAFEST and SHORTEST are honest: they are exactly that. The crew stand down as soon as it is set."
+    },
+    {
+      "id": "table",
+      "when": "table",
+      "title": "THE TABLE",
+      "text": "Everybody says one thing. What you answer is remembered, and a promise is checked at lights out. People who get no answer notice that too."
+    },
+    {
+      "id": "care",
+      "when": "planning",
+      "ends": "care",
+      "title": "AN ORDINARY DAY",
+      "requires": ["!at_stations", "!standing_down", "missions>=1"],
+      "text": "From here on each day has a morning order, breakfast and a plan. The care sheet [C] sets plates, showers and rest. Everyone can see everybody else's plate."
+    },
+    {
+      "id": "file",
+      "when": "planning",
+      "title": "TALK TO THEM",
+      "requires": ["!at_stations", "missions>=1", "day>=3"],
+      "text": "Click a portrait to open that person's file and talk. Each subject works once a day. Somebody you never speak to will still have an opinion of you."
+    }
+  ]
+}

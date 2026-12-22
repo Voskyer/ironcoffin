@@ -15,6 +15,7 @@ public partial class TankScene
     public void ToggleCare()
     {
         if (!Planning) return;
+        if (Sim.AtStations) { Refuse(NotYet); return; }
         bool open = !CareOpen;
         CloseSheets();
         CareOpen = open;
@@ -32,7 +33,7 @@ public partial class TankScene
 
     public void ToggleGuns()
     {
-        if (!Planning) return;
+        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) return; // the log can be read while the watches run
         bool open = !GunsOpen;
         CloseSheets();
         GunsOpen = open;
@@ -45,6 +46,7 @@ public partial class TankScene
         if (c == null) return false;
         if (!Planning) { Refuse("Zones are set during PLANNING."); return false; }
         if (Unfit(c) is { } why) { Refuse(why); return false; }
+        if (zone == Zone.OffDuty && c.IsHuman && Sim.AtStations) { Refuse(NotYet); return false; }
         if (zone != Zone.OffDuty && c.IsHuman && c.Resentment >= AutoDuty.RefuseAt) { Refuse($"{c.Name}: 'Find someone else.' (resentment {c.Resentment:0})"); return false; }
         c.Zone = zone;
         c.Forced = null;

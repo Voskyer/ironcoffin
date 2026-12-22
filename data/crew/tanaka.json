@@ -11,13 +11,19 @@
       "Dehydration kills faster than hunger, Commander. Please.",
       "I've had a headache for two days that a cup of water would cure. I would prescribe it for anyone else."
     ],
-    "hygiene": [ "We'll get skin infections at this rate. Someone needs that shower. Today it's me.", "I can't put my hands on a patient in this state. I wouldn't let me." ],
+    "hygiene": [
+      "We'll get skin infections at this rate. Someone needs that shower. Today it's me.",
+      "I can't put my hands on a patient in this state. I wouldn't let me."
+    ],
     "fatigue": [
       "I'm too tired to be trusted with a needle.",
       "I sat up with everyone's bad dreams last night. It's my turn to have some of my own.",
       "I'm tired in the way that makes mistakes. In my trade they are not small ones."
     ],
-    "health": [ "I'd tell any patient in my condition to lie down.", "Physician, heal thyself. I've tried. I'm a difficult patient and I don't listen." ],
+    "health": [
+      "I'd tell any patient in my condition to lie down.",
+      "Physician, heal thyself. I've tried. I'm a difficult patient and I don't listen."
+    ],
     "grudge": [
       "The crew is keeping score. So am I, and I hate that I am.",
       "I've looked for the kind explanation for how you divide things, Commander. I always look for it. I'm running short.",
@@ -85,13 +91,22 @@
       "I'm finding burns on people who say they weren't on Deck 3.",
       "I have nothing in the cabinet for radiation, Commander. Nothing. The only treatment I have is somebody standing at that core."
     ],
-    "dark": [ "Two of us are showing early frostbite. We need heat.", "The cold is making people quiet, and quiet people stop telling me what hurts." ],
+    "dark": [
+      "Two of us are showing early frostbite. We need heat.",
+      "The cold is making people quiet, and quiet people stop telling me what hurts."
+    ],
     "friction": [
       "I've tried with {rival}. I've tried the way I'd try with a frightened patient. I think I'm what {rival} is frightened of.",
       "{rival} and I shouldn't share a watch for a while. That isn't anger. It's a prescription."
     ],
-    "obeyed": [ "Did that order have a person in it anywhere?", "'{last_order}'. You obeyed. I'll treat whatever comes of it. I always do. I'd just rather prevent it." ],
-    "defied": [ "Thank you for this morning. It mattered.", "You refused '{last_order}'. I slept, Commander. First time in days. I thought you should know what the medicine was." ],
+    "obeyed": [
+      "Did that order have a person in it anywhere?",
+      "'{last_order}'. You obeyed. I'll treat whatever comes of it. I always do. I'd just rather prevent it."
+    ],
+    "defied": [
+      "Thank you for this morning. It mattered.",
+      "You refused '{last_order}'. I slept, Commander. First time in days. I thought you should know what the medicine was."
+    ],
     "track_system": [
       "We're doing well by Command. I notice nobody aboard is doing well.",
       "I've seen this before in patients. They start agreeing with whatever hurts them, because it hurts less. I'm watching you for it."
@@ -111,91 +126,258 @@
     "theft": [
       "Whoever took the ration, I'm not asking for a name. I'm asking them to come and see me. Hunger that steals is a symptom.",
       "One missing. Before anyone says anything unkind, I'd like us all to remember what our own hands were doing at three this morning."
+    ],
+    "first_meal": [
+      "Everyone has eaten, everyone has washed their hands, and nobody is bleeding. I am going to enjoy this for as long as it lasts.",
+      "Look at them. Shoulders down. If I could prescribe a table, I would."
+    ],
+    "graveyard": [
+      "There were forty in each. I did the multiplication and I wish I had not. I would like to say some of the names, if we ever find any.",
+      "The ground was clean. No one crawled. I looked for that. I always look for that."
+    ],
+    "ally": [
+      "That arm of Wick's needs watching. So does Wick. So do they all, and there is nobody over there but them to do it.",
+      "They share a cup, the four of them. I ought to disapprove."
+    ],
+    "ally_gone": [
+      "I keep a list of the people I could not reach. I do not show it to anyone. It has four more on it. Five.",
+      "People will want to be angry with you, Commander. Let them, for a little. It is a stage. It is not the last one."
+    ],
+    "mission_over": [
+      "Mission complete. I have three cases of shaking hands, one burn, and one person who says he is fine. I am most worried about him.",
+      "They call it a success. On my sheet it is Tuesday, and everyone is a little worse."
+    ],
+    "ambush": [
+      "Nobody died. I said that to myself on every rung of the ladder. Nobody died, nobody died.",
+      "There were people in those as well. I am not asking you for anything. I just won't be the one who doesn't say it."
+    ],
+    "blind": [
+      "Two of them have asked me whether they are hearing things. I said yes. We all are. It seemed kinder than no.",
+      "Not being able to see is hard on the heart. I mean that as a measurement."
     ]
   },
   "requests": [
     {
-      "id": "eat_together", "tag": "SUGGESTION", "repeat": true,
+      "id": "eat_together",
+      "tag": "SUGGESTION",
+      "repeat": true,
       "lines": [
         "Eat together today. One table, same time. It's better than anything in my kit.",
         "Somebody at that table all day, Commander, so there's always someone to sit down beside."
       ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: somebody OFF DUTY today", "text": "Agreed: the table is kept today.",
-          "effects": { "promise": "station:dining", "promise_text": "dining table staffed" }
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: somebody OFF DUTY today",
+          "text": "Agreed: the table is kept today.",
+          "effects": {
+            "promise": "station:dining",
+            "promise_text": "dining table staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "open_washroom", "tag": "SUGGESTION", "repeat": true,
-      "lines": [ "Open the washroom today. Dignity is medicine too.", "A body on the washroom, please. Hot water, a clean towel. I'll write it up as treatment." ],
+      "id": "open_washroom",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Open the washroom today. Dignity is medicine too.",
+        "A body on the washroom, please. Hot water, a clean towel. I'll write it up as treatment."
+      ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: somebody OFF DUTY today", "text": "Agreed: the washroom gets someone today.",
-          "effects": { "promise": "station:washroom", "promise_text": "shower / washroom staffed" }
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: somebody OFF DUTY today",
+          "text": "Agreed: the washroom gets someone today.",
+          "effects": {
+            "promise": "station:washroom",
+            "promise_text": "shower / washroom staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "bandages_for_kane", "tag": "REQUEST", "weight": 15, "requires": [ "heard_kane_request", "!kane_dead", "!helped_kane", "!refused_kane" ],
+      "id": "bandages_for_kane",
+      "tag": "REQUEST",
+      "weight": 15,
+      "requires": [
+        "heard_kane_request",
+        "!kane_dead",
+        "!helped_kane",
+        "!refused_kane"
+      ],
       "lines": [
         "That hull on 118.6 is asking for dressings. We have dressings. I've already cut ours in half, Commander. I'm not asking whether. I'm asking you to hold the flare tube open."
       ],
       "options": [
         {
-          "label": "SEND THEM", "hint": "-0.5 medkit, -5 compliance. KANE will remember.",
-          "text": "They went out through the flare tube in a blanket. Tanaka tied the knot. It was a terrible knot.", "requires": [ "medkits>=1" ],
+          "label": "SEND THEM",
+          "hint": "-0.5 medkit, -5 compliance. KANE will remember.",
+          "text": "They went out through the flare tube in a blanket. Tanaka tied the knot. It was a terrible knot.",
+          "requires": [
+            "medkits>=1"
+          ],
           "effects": {
-            "medkits": -0.5, "compliance": -5, "alignment": -4, "noise": 8, "speaker": { "trust": 12, "stress": -8 }, "flags": [ "helped_kane" ],
-            "schedule": [ { "id": "kane_thanks", "days": 3 } ]
+            "medkits": -0.5,
+            "compliance": -5,
+            "alignment": -4,
+            "noise": 8,
+            "speaker": {
+              "trust": 12,
+              "stress": -8
+            },
+            "flags": [
+              "helped_kane"
+            ],
+            "schedule": [
+              {
+                "id": "kane_thanks",
+                "days": 3
+              }
+            ]
           }
         },
         {
-          "label": "OUR OWN FIRST", "hint": "-trust. He folds the dressings back up.",
+          "label": "OUR OWN FIRST",
+          "hint": "-trust. He folds the dressings back up.",
           "text": "He put them back in the cabinet one at a time. 'Our own,' he said. 'Yes. Whoever they are.'",
-          "effects": { "speaker": { "trust": -10, "resentment": 10, "stress": 5 }, "flags": [ "refused_kane" ] }
+          "effects": {
+            "speaker": {
+              "trust": -10,
+              "resentment": 10,
+              "stress": 5
+            },
+            "flags": [
+              "refused_kane"
+            ]
+          }
         }
       ]
     },
     {
-      "id": "rounds", "tag": "REQUEST", "requires": [ "day>=3" ],
-      "lines": [ "I'd like half an hour with each of you today. No needles. I ask how you are, and you tell me the truth, and I write none of it down." ],
+      "id": "rounds",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=3"
+      ],
+      "lines": [
+        "I'd like half an hour with each of you today. No needles. I ask how you are, and you tell me the truth, and I write none of it down."
+      ],
       "options": [
         {
-          "label": "EVERYONE GOES", "hint": "Crew +5 health, -5 stress. Tanaka is worn out.",
+          "label": "EVERYONE GOES",
+          "hint": "Crew +5 health, -5 stress. Tanaka is worn out.",
           "text": "They went in one at a time looking sheepish and came out looking like people.",
-          "effects": { "crew": { "health": 5, "stress": -5 }, "speaker": { "fatigue": 15, "trust": 6 } }
+          "effects": {
+            "crew": {
+              "health": 5,
+              "stress": -5
+            },
+            "speaker": {
+              "fatigue": 15,
+              "trust": 6
+            }
+          }
         },
         {
-          "label": "ONLY THOSE WHO ASK", "hint": "A little good, cheaply.", "text": "Two went. One was Brandt, who said he was only there for the chair.",
-          "effects": { "worst": { "health": 6, "stress": -4 }, "speaker": { "trust": 2 } }
+          "label": "ONLY THOSE WHO ASK",
+          "hint": "A little good, cheaply.",
+          "text": "Two went. One was Brandt, who said he was only there for the chair.",
+          "effects": {
+            "worst": {
+              "health": 6,
+              "stress": -4
+            },
+            "speaker": {
+              "trust": 2
+            }
+          }
         },
-        { "label": "WE HAVEN'T THE TIME", "hint": "-trust", "text": "'There's nothing else we have,' he said.", "effects": { "speaker": { "trust": -5 } } }
+        {
+          "label": "WE HAVEN'T THE TIME",
+          "hint": "-trust",
+          "text": "'There's nothing else we have,' he said.",
+          "effects": {
+            "speaker": {
+              "trust": -5
+            }
+          }
+        }
       ]
     },
     {
-      "id": "a_service", "tag": "REQUEST", "requires": [ "abandoned", "day>=2" ],
+      "id": "a_service",
+      "tag": "REQUEST",
+      "requires": [
+        "abandoned",
+        "day>=2"
+      ],
       "lines": [
         "{abandoned} is out there and we've none of us said a word for them. Not a prayer. I'm not religious, Commander. Five minutes, standing up, with their name said. It's hygiene, of a kind."
       ],
       "options": [
         {
-          "label": "WE STAND FOR THEM", "hint": "-3 compliance. Crew -6 stress.",
+          "label": "WE STAND FOR THEM",
+          "hint": "-3 compliance. Crew -6 stress.",
           "text": "Five minutes. {survivor} said the name. Nobody knew what to do with their hands. It helped anyway.",
-          "effects": { "compliance": -3, "alignment": -3, "crew": { "trust": 3, "stress": -6 }, "speaker": { "trust": 5 } }
+          "effects": {
+            "compliance": -3,
+            "alignment": -3,
+            "crew": {
+              "trust": 3,
+              "stress": -6
+            },
+            "speaker": {
+              "trust": 5
+            }
+          }
         },
         {
-          "label": "NOT WHILE THEY'RE ALIVE", "hint": "You mean it kindly.",
+          "label": "NOT WHILE THEY'RE ALIVE",
+          "hint": "You mean it kindly.",
           "text": "'No,' he agreed, after a moment. 'No. You're right. A service is for the dead. Then let's stop behaving as though they were.'",
-          "effects": { "speaker": { "trust": 3 }, "flags": [ "called_to_hatch" ] }
+          "effects": {
+            "speaker": {
+              "trust": 3
+            },
+            "flags": [
+              "called_to_hatch"
+            ]
+          }
         },
         {
-          "label": "COMMAND SAYS THERE IS NO SUCH PERSON", "hint": "+3 compliance. Tanaka goes very quiet.",
+          "label": "COMMAND SAYS THERE IS NO SUCH PERSON",
+          "hint": "+3 compliance. Tanaka goes very quiet.",
           "text": "He stood for five minutes anyway, alone, by the hatch ladder.",
-          "effects": { "compliance": 3, "alignment": 3, "speaker": { "trust": -10, "resentment": 10 } }
+          "effects": {
+            "compliance": 3,
+            "alignment": 3,
+            "speaker": {
+              "trust": -10,
+              "resentment": 10
+            }
+          }
         }
       ]
     }
@@ -282,6 +464,42 @@
     "order_bad": [
       "I'll do it. But that tone leaves a mark, and I'm the one who sees the marks.",
       "I took one oath, and it wasn't to you. I'll work. Please don't shout."
+    ],
+    "mission_test": [
+      "You asked us to fire at something that could not fire back. I understand why. I should like it to stay a test.",
+      "I went to look at their faces afterwards, on Deck 1. Pleased. They were all so pleased. I went and made tea."
+    ],
+    "mission_ops": [
+      "I am patching the same people for the second and third time. I have started to know them by their stitches.",
+      "Each time you stop at a halt and let them sleep, you save somebody. You will never know which one. That is what it is like, my work."
+    ],
+    "ally_new": [
+      "A captain whose first question was whether we were people. I have thought about it all day. What a very good question.",
+      "Four people and an animal, all alive after six years, and nobody ordered it. They simply looked after each other. It can be done."
+    ],
+    "ally_good": [
+      "They came back for us. We went back for them. I have waited ten years to see something that simple.",
+      "When I cannot sleep I think about four people a long way off, breathing. It works better than anything in the cabinet."
+    ],
+    "ally_bad": [
+      "'Please', she said. I have heard that word a great many times, Commander. I have never before been told not to answer it.",
+      "I am not going to forgive it yet. I shall, I expect. I will let you know."
+    ],
+    "ortho_known": [
+      "I once asked it for antibiotics. It asked me which of the crew I would recommend them for. I have not asked it anything since.",
+      "Whoever wrote ORTHO had never held anybody's hand. You can tell. It's a gap in the grammar."
+    ],
+    "ortho_far": [
+      "Eleven minutes away. Then when it tells me a patient will not live, it has not looked. It has only calculated.",
+      "I find I am less afraid of it now. You cannot be cruel from that far off. You can only be wrong."
+    ],
+    "mission_unfired": [
+      "You looked at that thing kneeling there and let it kneel. I have thought better of the whole day because of it.",
+      "Nobody was hurt this mission. I had to find a new page for it."
+    ],
+    "ally_shame": [
+      "I washed my hands for a long time last night. They were not dirty.",
+      "There is nothing I can give you for this. I looked."
     ]
   }
 }

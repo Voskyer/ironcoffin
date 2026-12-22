@@ -1,8 +1,11 @@
 {
   "_readme": "The world as the crew know it. \"hull\" is the player's machine: its name is shown on the HUD, the terminal, the menu and every dossier. \"codex\" pages are shown in the CODEX tab of the comms console, in this order. Nothing here may mention the Stewards: the codex can be read on day 1.",
   "hull": {
-    "name": "PALE ANCHOR", "class": "COLOSSUS-IV", "designation": "COLOSSUS-IV // PALE ANCHOR",
-    "tier": "TIER III  COLOSSUS-CLASS", "authority": "ORTHO",
+    "name": "PALE ANCHOR",
+    "class": "COLOSSUS-IV",
+    "designation": "COLOSSUS-IV // PALE ANCHOR",
+    "tier": "TIER III  COLOSSUS-CLASS",
+    "authority": "ORTHO",
     "menu": "TIER III COLOSSUS-CLASS TITAN  //  THREE DECKS  //  NO WINDOWS",
     "terminal": "ROUTED BY ORTHO  //  HULL COLOSSUS-IV // PALE ANCHOR  //  TIER III",
     "ticker": "ORTHO ROUTING: CONTINUE THE MISSION. DO NOT STRAY.  //  HULL ALLOCATION: PENDING  //  ",
@@ -13,42 +16,170 @@
   },
   "codex": [
     {
-      "id": "hull", "title": "COLOSSUS-IV // PALE ANCHOR", "source": "HULL OF RECORD  //  TIER III",
+      "id": "hull",
+      "title": "COLOSSUS-IV // PALE ANCHOR",
+      "source": "HULL OF RECORD  //  TIER III",
       "text": "Your machine. A Colossus-Class Titan, fourth pattern, hull name PALE ANCHOR. Three crewed decks stacked inside the chest: command and gunnery, habitat, engineering. Two main cannons, a siege mortar, three bolters, a torpedo rack and a mine chute. It was built for a crew of forty. It was issued to nine.\n\nThere are no windows. A Titan is too valuable to have holes in it. What is outside reaches you as a blip on the radar, a thud on the plating, and whatever the terminal chooses to print.",
       "note": "Crews call every Titan an iron coffin, whatever it says on the plate. The yards do not like the name. The crews have never needed permission."
     },
     {
-      "id": "ortho", "title": "ORTHO", "source": "ORBITAL ROUTING AND DIRECTIVE AUTHORITY",
+      "id": "ortho",
+      "title": "ORTHO",
+      "source": "ORBITAL ROUTING AND DIRECTIVE AUTHORITY",
       "text": "ORTHO is the voice from orbit. It routes every ship, allocates every hull and issues every directive. For ten years its whole message to your ship was one line: CONTINUE THE MISSION. DO NOT STRAY. Nobody aboard was ever told what the mission was.\n\nORTHO does not speak to a hull on the ground. It sends. The Command Terminal bolted into Deck 1, A.E.G.I.S., prints what it is sent and sees that it is carried out. ORTHO routes. A.E.G.I.S. prints.",
       "note": "You have never met anybody who has met anybody from ORTHO."
     },
     {
-      "id": "tier_1", "title": "TIER I: SKIRMISH STRIDERS", "source": "TITAN CLASS LADDER  //  1 OF 5",
+      "id": "tier_1",
+      "title": "TIER I: SKIRMISH STRIDERS",
+      "source": "TITAN CLASS LADDER  //  1 OF 5",
       "text": "Light recon and patrol frames. Two legs, one gun, a crew of three who sit close enough to share a flask. Fast, cheap, and built by the thousand. A Strider is what a crew like yours is rated for, on a good day.",
       "note": "Brandt trained on one. He says it was like going to war in a wardrobe."
     },
     {
-      "id": "tier_2", "title": "TIER II: BASTION WALKERS", "source": "TITAN CLASS LADDER  //  2 OF 5",
+      "id": "tier_2",
+      "title": "TIER II: BASTION WALKERS",
+      "source": "TITAN CLASS LADDER  //  2 OF 5",
       "text": "Line-holder hulls. A Bastion walks to a place and stands on it until told otherwise. Crew of twelve, one deck, armour thicker than it is clever. Most of what holds a front is Bastions, and most of what is found burned out on one is Bastions too."
     },
     {
-      "id": "tier_3", "title": "TIER III: COLOSSUS-CLASS", "source": "TITAN CLASS LADDER  //  3 OF 5",
+      "id": "tier_3",
+      "title": "TIER III: COLOSSUS-CLASS",
+      "source": "TITAN CLASS LADDER  //  3 OF 5",
       "text": "Mid-heavy war-engines. Three decks, a containment core, twin main guns, a full command suite. A Colossus is the smallest Titan that can fight a campaign alone, and the largest that is ever sent to do it. PALE ANCHOR is a Colossus, fourth pattern.\n\nA Colossus costs more than the ship you spent ten years on, by a wide margin. They are crewed by picked people with clean records.",
       "note": "You are not picked people. Your ship was six weeks from the breakers. Somebody put scrap-bound survivors into this on purpose, or somebody made a very expensive mistake, and ORTHO does not make mistakes."
     },
     {
-      "id": "tier_4", "title": "TIER IV: SIEGE CITADELS", "source": "TITAN CLASS LADDER  //  4 OF 5",
+      "id": "tier_4",
+      "title": "TIER IV: SIEGE CITADELS",
+      "source": "TITAN CLASS LADDER  //  4 OF 5",
       "text": "Super-heavy breachers. A Citadel is walked up to a fortress and left there until the fortress is a different shape. Crews of two hundred, their own foundry, their own chaplain. You feel one through the ground an hour before radar has it."
     },
     {
-      "id": "tier_5", "title": "TIER V: CATHEDRAL HULKS", "source": "TITAN CLASS LADDER  //  5 OF 5",
+      "id": "tier_5",
+      "title": "TIER V: CATHEDRAL HULKS",
+      "source": "TITAN CLASS LADDER  //  5 OF 5",
       "text": "Mythic walking fortresses. Nobody aboard has seen one. Reyes knows a man who heard one go by in the night and thought it was weather. The yards say four were built. The crews say you can tell where the four are by where the maps stop.",
       "note": "No Cathedral Hulk has ever been reported lost. Nor has one ever been reported found."
     },
     {
-      "id": "plate", "title": "THE BUILDER'S PLATE", "source": "DECK 3, BESIDE THE HULL HATCH",
+      "id": "plate",
+      "title": "THE BUILDER'S PLATE",
+      "source": "DECK 3, BESIDE THE HULL HATCH",
       "text": "Brass, a hand wide, riveted at the corners. YARD 12. COLOSSUS PATTERN FOUR. HULL NAME: PALE ANCHOR. CREW OF RECORD: 40. Below that a line for the date of commissioning, which has been filed flat.",
       "note": "The paint round the plate is thicker than the paint on the rest of the wall."
+    },
+    {
+      "id": "small_mercy",
+      "title": "STRIDER-VII // SMALL MERCY",
+      "source": "RECURRING CONTACT  //  TIER I",
+      "requires": ["ally_met"],
+      "text": "A Skirmish Strider, seventh pattern, crew of four: Captain Ilse Marrow, gunner Tobin Hask, engineer Dov Wick, signals operator Renn. Six years in the sector on orders of their own. One light gun, no radar worth the name, four different shades of green.\n\nRecognition signal, on the plating or on 117.6: two short, one long.",
+      "note": "The goat is on the crew list. Rank: Quartermaster. It is the only one of them that ORTHO has ever confirmed."
+    },
+    {
+      "id": "dumping_ground",
+      "title": "THE DUMPING GROUND",
+      "source": "LOST SECTOR  //  RANGE ROAD",
+      "requires": ["proof_dump"],
+      "text": "A hundred and twelve hulls of every tier up to Colossus, on clean ground, laid in rows. No craters, no tracks but the lorries'. The builder's plates have been unscrewed. Four holes each.\n\nThe hulls at the bottom of the stack are the oldest. The ones on top still have air in the hoses.",
+      "note": "There is room at the north end for about as many again. It has been levelled."
+    },
+    {
+      "id": "first_anchor",
+      "title": "THE OTHER PALE ANCHOR",
+      "source": "BUILDER'S PLATE  //  RECOVERED",
+      "requires": ["saw_first_anchor"],
+      "text": "Brass, four screws, one bent. COLOSSUS-IV. HULL NAME: PALE ANCHOR. YARD NUMBER 0411. Yours is bolted beside the hull hatch, and says the same, except for the yard number, which is 0412.\n\nIt lay under a folded leg, where a work party in a hurry would not see it, and where a work party that wanted it found might leave it.",
+      "note": "The plate on ours has been replaced at some time. The screws are newer than the hull."
+    },
+    {
+      "id": "empty_titans",
+      "title": "UNCREWED TITANS",
+      "source": "ANOMALY  //  UNCONFIRMED",
+      "requires": ["proof_empty_titans"],
+      "text": "Reported by the Small Mercy on three occasions: Titans of Tier II and III, walking, answering no hail, with every hatch welded from the outside. They come to the range, fire one round at the target, and go away west.\n\nA walking hull needs hands on the core every six hours. Either somebody is inside or something is.",
+      "note": "We came to the range and fired one round at the target. Then we got new orders."
+    },
+    {
+      "id": "range_nine",
+      "title": "RANGE MARKER 9",
+      "source": "LOST SECTOR  //  RANGE",
+      "requires": ["proof_range_weld"],
+      "text": "A weapons range with a stand for forty spectators and a target that is replaced after every test. The target is always a Bastion. It is always kneeling. The hatch is always welded.\n\nThe chart calls the ground SURVEYED AND EMPTY.",
+      "note": "You weld a hatch from the outside to keep something in."
+    },
+    {
+      "id": "mast_seventeen",
+      "title": "MAST SEVENTEEN",
+      "source": "LOST SECTOR  //  RELAY LINE",
+      "requires": ["done:relay_mast"],
+      "text": "One of forty relay masts between the drop point and the northern range. Officially they carry weather and navigation. The keepers live beside them for life, on a convoy every nine days.\n\nMast Seventeen's keepers pulled their own breakers and went hungry for it. The official cause of the silence is DAMP.",
+      "note": "If the masts listen to the hulls, and the masts are how the hulls find their way, then nobody out here has ever been lost by accident."
+    },
+    {
+      "id": "siege_walkers",
+      "title": "ENEMY CLASS: SIEGE WALKER",
+      "source": "GUNNERY NOTES",
+      "requires": ["missions>=1"],
+      "text": "Tall, slow and heavily armed, half as big again as a Colossus. Carries one gun that can go through you and a great many that cannot. Easy to hit: the main guns gain ten in the hundred against it. If it reaches the hull it does half as much damage again as anything else.\n\nFight it at range. Mines slow it. Torpedoes end it.",
+      "note": "It kneels to rest, exactly as ours does. The drawings must have come out of the same drawer."
+    },
+    {
+      "id": "strider_packs",
+      "title": "ENEMY CLASS: STRIDER PACK",
+      "source": "GUNNERY NOTES",
+      "requires": ["missions>=1"],
+      "text": "Three to six light walkers that hunt together, lamps out. Quick, and never where the last echo was: the main guns lose ten in the hundred against them. They hit less hard, and they go for the legs.\n\nUse the side bolters, and keep somebody on the belly gun.",
+      "note": "They talk to each other in clear. They're young. You can hear it."
+    },
+    {
+      "id": "boarding_swarms",
+      "title": "ENEMY CLASS: BOARDING SWARM",
+      "source": "GUNNERY NOTES",
+      "requires": ["missions>=2"],
+      "text": "Forty to a hundred people on small engines, with hooks and ladders. A main gun is the wrong answer. They come under the blast, up the plates and in by whatever opens. What they want is food.\n\nBelly gun, bolters, mines. Keep the hatch shut.",
+      "note": "It has been pointed out that they could also be given the food."
+    },
+    {
+      "id": "blind_zone_page",
+      "title": "THE BLIND ZONE",
+      "source": "LOST SECTOR  //  INTERFERENCE",
+      "requires": ["mission:blind_zone"],
+      "text": "A region about two hundred kilometres across where radar fails without warning and comes back without reason. Compasses point down. The radio is clear, which is the worst part, because there are a great many people on it and they do not agree.\n\nHulls that go in keep excellent logs. The logs come out.",
+      "note": "We were told that interference is not a fault and must not be reported. So somebody has reported it before."
+    },
+    {
+      "id": "beacon_zero_page",
+      "title": "BEACON ZERO",
+      "source": "ANOMALY  //  BLIND ZONE",
+      "requires": ["done:blind_zone"],
+      "text": "The point from which every road in the region is measured: a lamp, a concrete stump, and a printer nobody attends. It prints directives for hulls in the sector, some days before they are sent.\n\nIt was built before ORTHO was. The date is cast into the concrete.",
+      "note": "It doesn't know the future. It only knows what we will be told to do. It hasn't been wrong yet, and that isn't because it is clever."
+    },
+    {
+      "id": "distance",
+      "title": "ELEVEN MINUTES",
+      "source": "ORTHO  //  WHAT WE KNOW",
+      "requires": ["clue_far_ortho"],
+      "text": "A question sent to ORTHO is answered in eleven minutes and four seconds. The delay never changes with the hour or the season. A signal to anything in orbit would be back within a breath.\n\nEleven minutes there and back puts ORTHO well beyond the fifth planet, where no chart shows a station, a ship or a world.",
+      "note": "The terminal aboard answers in under a second. So who is that?"
+    },
+    {
+      "id": "closer",
+      "title": "THE NUMBER CHANGED",
+      "source": "ORTHO  //  WHAT WE KNOW",
+      "requires": ["proof_closer"],
+      "text": "For years the reply took eleven minutes and four seconds. The last figure anybody has is nine minutes. The carrier climbs in pitch each night.\n\nWhatever sends our orders has been a very long way away for as long as there have been orders. It is not staying there.",
+      "note": "At this rate: about four months. Nobody has said that number out loud."
+    },
+    {
+      "id": "the_west",
+      "title": "THE WEST",
+      "source": "OFF THE CHART",
+      "requires": ["proof_west"],
+      "text": "Beyond the last survey point the charts stop, and ORTHO does not answer. The Small Mercy walked there and sent back a postcard. Grass. Rain. No signal of any kind.\n\nIt is nineteen days' walk for a Strider. A Colossus has never tried.",
+      "note": "There is a second copy of the chart in the drawer of the war table. Nobody has moved it. Everybody knows it is there."
     }
   ]
 }

@@ -195,7 +195,7 @@ public partial class RadioPanel : CanvasLayer
     void Dossier()
     {
         bool codex = ShowingCodex; // the codex reads top to bottom; the dossier newest first
-        var pages = codex ? Lore.Pages : Tank.Sim.Story.Dossier;
+        var pages = codex ? Lore.Open(Tank.Sim) : Tank.Sim.Story.Dossier;
         if (_listed != pages.Count)
         {
             if (_listed >= 0 || _picked < 0) _picked = codex ? 0 : pages.Count - 1;

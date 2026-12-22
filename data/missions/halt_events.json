@@ -1,0 +1,436 @@
+{
+  "_readme": "What can come up while the hull stands at a stopping place (v0.17): shown before the halt card, one a halt, each once a journey, never on Mission 1. places = kinds of halt from terrain.json. Fields as for encounters.",
+  "halt_events": [
+    {
+      "id": "hip_weld",
+      "kind": "halt",
+      "title": "THE CRACK IN THE HIP",
+      "text": "With the engines idling somebody finally hears it: a creak in the left hip, one for each breath the hull takes. There is a crack in the casting as long as an arm. It did not happen today.",
+      "voices": [
+        { "who": "reyes", "favours": 0, "text": "Do it properly. If she drops that hip at a run there won't be anybody left to say I told you so." },
+        { "who": "novak", "favours": 1, "text": "I can strap it. I've strapped worse. Not... not bigger. Worse." },
+        { "who": "volkova", "favours": 2, "text": "We have a hull full of enemies and you want to take a leg off." }
+      ],
+      "options": [
+        {
+          "label": "OPEN THE JOINT AND WELD IT",
+          "hint": "-1 spare, lose a watch. +14 hull",
+          "text": "They work inside the hip with the weight of the hull hanging over them on two jacks. When it is done {survivor} writes a name on the weld, on the inside, where nobody will see it.",
+          "requires": ["spares>=1"],
+          "effects": { "spares": -1, "march_delay": 1, "hull": 14 }
+        },
+        {
+          "label": "STRAP IT WITH CHAIN",
+          "hint": "+4 hull, +5 noise",
+          "text": "It holds. It also rattles, once a step, like a prisoner in a play.",
+          "effects": { "hull": 4, "noise": 5 }
+        },
+        {
+          "label": "OIL IT AND SAY NOTHING",
+          "hint": "-5 hull later, nobody worries now",
+          "text": "The creak stops. That is all oil does.",
+          "effects": { "hull": -5, "crew": {"stress": -1} }
+        }
+      ]
+    },
+    {
+      "id": "wet_blankets",
+      "kind": "halt",
+      "title": "WET BLANKETS",
+      "text": "The core will not come down. The pumps are doing what pumps can. {survivor} is standing at the top of the ladder with an armful of blankets and a look you have learned to be careful of.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Soak 'em, wrap the return line, steam comes off, heat goes with it. It isn't in the manual because the manual has shares in the pump."
+        },
+        { "who": "pereira", "favours": 1, "text": "Those are the blankets people sleep in. And that's the water people drink. I'm only pointing." }
+      ],
+      "options": [
+        {
+          "label": "WRAP THE PIPES",
+          "hint": "-25 heat, -3 water, -8 hygiene",
+          "text": "Deck 3 vanishes into fog. Every few minutes a voice comes out of it asking for another blanket. The needle drops as if it had been waiting to be asked nicely.",
+          "requires": ["water>=3"],
+          "effects": { "heat": -25, "water": -3, "crew": {"hygiene": -8} }
+        },
+        {
+          "label": "OPEN THE HATCHES AND LET THE WIND DO IT",
+          "hint": "-15 heat, +15 cold, +8 noise",
+          "text": "It is the first moving air anybody has felt in weeks. They stand in it with their eyes shut until you make them stop.",
+          "effects": { "heat": -15, "cold": 15, "noise": 8, "crew": {"stress": -3} }
+        },
+        {
+          "label": "LEAVE IT TO THE PUMPS",
+          "hint": "Nothing changes",
+          "text": "The pumps go on. The blankets go back on the beds. {survivor} goes on looking at the needle.",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "wreck_kitchen",
+      "kind": "halt",
+      "title": "SOMEBODY'S KITCHEN",
+      "places": ["wreck"],
+      "text": "The nearest wreck still has its galley. The table is laid. The soup has dried in the bowls to a kind of paint. In the press behind the stove there are eleven tins, and a list, in pencil, of whose they are.",
+      "voices": [
+        { "who": "pereira", "favours": 1, "text": "Take the tins. Leave the list. No. Take the list too, I want to know their names if I'm cooking their dinner." },
+        { "who": "volkova", "favours": 0, "text": "Eleven tins. Dead people do not keep accounts." }
+      ],
+      "options": [
+        {
+          "label": "TAKE EVERYTHING THAT OPENS",
+          "hint": "+5 rations, +1 spare, +3 stress",
+          "text": "They are quick and thorough. {survivor} washes the bowls before leaving and is annoyed to be asked why.",
+          "effects": { "rations": 5, "spares": 1, "crew": {"stress": 3} }
+        },
+        {
+          "label": "TAKE THE TINS AND READ OUT THE LIST",
+          "hint": "+5 rations, +2 trust",
+          "text": "Eleven names over supper, one for each tin. It ought to be horrible. It is the quietest, kindest meal in a month.",
+          "effects": { "rations": 5, "others": {"trust": 2}, "crew": {"stress": -1} }
+        },
+        { "label": "LEAVE IT", "hint": "-2 stress", "text": "You pull the door to. It has no lock, but it shuts.", "effects": {"crew": {"stress": -2}} }
+      ]
+    },
+    {
+      "id": "neutral_hull",
+      "kind": "halt",
+      "title": "THE HULL ACROSS THE FIRE",
+      "text": "A Bastion is already parked here, guns inboard, a small fire lit between its feet. Its captain sits beside the fire with two cups. The second is for you. Forty metres away somebody on their hull is keeping you in a sight, and somebody on yours is doing the same.",
+      "voices": [
+        { "who": "volkova", "favours": 2, "text": "If they wanted to be friends they would not have a man on the roof. If WE wanted to be friends neither would we." },
+        { "who": "brandt", "favours": 0, "text": "He poured the drink first. Then he sat where I could see him. That's manners, that is." },
+        { "who": "kessler", "favours": 1, "text": "Trade. People lie less when they're counting." }
+      ],
+      "options": [
+        {
+          "label": "SIT DOWN AND DRINK IT",
+          "hint": "-5 stress. A gamble with small stakes",
+          "text": "It is only tea. You talk about knees, his and the hull's. When you get up neither of you has said what side you are on, and both of you have noticed.",
+          "effects": { "crew": {"stress": -5}, "compliance": -2 }
+        },
+        {
+          "label": "TRADE, BOTH ROOFS ARMED",
+          "hint": "-1 tape, +2 shells",
+          "text": "Everything is put down exactly halfway and stepped back from. It takes an hour to swap one tape for two shells. Nobody blinks. It is a pleasure, in its way.",
+          "requires": ["tapes>=1"],
+          "effects": { "tapes": -1, "shells": 2, "crew": {"stress": 2} }
+        },
+        {
+          "label": "DRINK NOTHING, TOUCH NOTHING",
+          "hint": "+2 stress",
+          "text": "He shrugs and drinks both cups, one after the other, looking at you. So now you know. In the morning they have gone and left you the firewood.",
+          "effects": { "crew": {"stress": 2} }
+        }
+      ]
+    },
+    {
+      "id": "who_walks_first",
+      "kind": "halt",
+      "title": "AN ARGUMENT ABOUT NOTHING",
+      "text": "It starts over who left a mug on the core housing. By the time you are down the ladder it is about ten years, and a door that somebody did not hold open in the first week, and {survivor} has a spanner in one hand and has forgotten it is there.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "They are not angry. They are frightened, and you can hit a person and you cannot hit a sector. Let them shout. Take the spanner first."
+        },
+        { "who": "okafor", "favours": 1, "text": "Discipline is a kindness in small spaces, Commander." }
+      ],
+      "options": [
+        {
+          "label": "SHUT THE DOOR AND LET THEM FINISH",
+          "hint": "Lose a watch. -8 resentment for everyone",
+          "text": "It goes on for an hour. There is a silence, and then something no one expected, which is laughing. The mug, it turns out, was yours.",
+          "effects": { "march_delay": 1, "others": {"resentment": -8, "trust": 2}, "friction_top": -15 }
+        },
+        {
+          "label": "ORDER THEM BACK TO WORK",
+          "hint": "+3 resentment, no time lost",
+          "text": "They go. It is very orderly. You can hear it still going on, in how things are put down.",
+          "effects": { "others": {"resentment": 3}, "friction_top": 5 }
+        },
+        {
+          "label": "SAY THE MUG WAS YOURS",
+          "hint": "+2 trust",
+          "text": "It takes all the air out of it. They look at you, then at the mug. It has your name on it. 'Oh,' says somebody.",
+          "effects": { "others": {"trust": 2}, "friction_top": -6 }
+        }
+      ]
+    },
+    {
+      "id": "back_ramp",
+      "kind": "halt",
+      "title": "THE BACK RAMP",
+      "places": ["market"],
+      "text": "Behind the last walker in the row there is a ramp with no blanket on it and a man who does not call out. He has a gyro bearing still in its grease, and coolant in drums with the ORTHO stamp filed off. He has a list as well. He would like something written on it.",
+      "voices": [
+        { "who": "reyes", "favours": 0, "text": "That bearing's for OUR hip. Not one like it. Ours. I don't care where he got it. Yes I do. I don't care today." },
+        { "who": "kessler", "favours": 2, "text": "He wants a name on that list so he can sell the list." },
+        { "who": "volkova", "favours": 1, "text": "Buy the drums. Pay in tins. Write down somebody else's name." }
+      ],
+      "options": [
+        {
+          "label": "BUY THE BEARING, SIGN THE LIST",
+          "hint": "+16 hull. -6 compliance",
+          "text": "You write PALE ANCHOR in a clear hand. Three names up, in the same clear hand, it already says that.",
+          "effects": { "hull": 16, "compliance": -6, "flags": ["proof_back_ramp"] }
+        },
+        {
+          "label": "BUY THE COOLANT WITH TINS",
+          "hint": "-3 rations, +30 coolant",
+          "text": "He opens a tin on the spot and eats it standing up, with his fingers, watching the road. It makes him look about twelve.",
+          "requires": ["rations>=3"],
+          "effects": { "rations": -3, "coolant": 30 }
+        },
+        {
+          "label": "ASK WHO ELSE HAS SIGNED",
+          "hint": "-1 tape. The road ahead is calmer",
+          "text": "He turns the list round, for the price of a song. You see who has been buying shells, and where they were going, and you go another way.",
+          "requires": ["tapes>=1"],
+          "effects": { "tapes": -1, "march_calm": 3 }
+        },
+        { "label": "WALK AWAY", "hint": "+2 compliance", "text": "'You'll limp back,' he says. He isn't being unkind.", "effects": {"compliance": 2} }
+      ]
+    },
+    {
+      "id": "visitors_book",
+      "kind": "halt",
+      "title": "THE VISITORS' BOOK",
+      "places": ["bunker"],
+      "text": "The post has a visitors' book. Every hull that sheltered here has signed it, with the date and a remark. GOOD ROOF. NO MICE. The most recent entry is in your own handwriting, dated tomorrow. Under Remarks it says: DON'T.",
+      "voices": [
+        { "who": "kessler", "favours": 0, "text": "It's very good. The pressure's wrong on the downstrokes. Whoever did it has seen you write but hasn't watched you." },
+        { "who": "novak", "favours": 2, "text": "Don't what? Don't WHAT? It could have said what." }
+      ],
+      "options": [
+        {
+          "label": "TEAR THE PAGE OUT",
+          "hint": "+3 stress. Learn something",
+          "text": "Behind it are the dents of the page before. Same hand, same word, a different hull.",
+          "effects": { "crew": {"stress": 3}, "flags": ["proof_visitors"] }
+        },
+        {
+          "label": "SIGN IT PROPERLY",
+          "hint": "-3 stress",
+          "text": "GOOD ROOF, you write. NO MICE. And the names of everybody aboard, because somebody ought to.",
+          "effects": { "crew": {"stress": -3}, "others": {"trust": 1} }
+        },
+        {
+          "label": "LEAVE A WATCH EARLIER THAN PLANNED",
+          "hint": "+3 fatigue. The road ahead is calmer",
+          "text": "You are over the ridge by the time whatever 'don't' was about would have begun. There is a light behind you for a while.",
+          "effects": { "crew": {"fatigue": 3}, "march_calm": 2 }
+        }
+      ]
+    },
+    {
+      "id": "spring_guard",
+      "kind": "halt",
+      "title": "WHO OWNS THE WATER",
+      "places": ["spring"],
+      "text": "There is a boy sitting by the basin with a rifle taller than he is. He says it is his water. He says his uncles are just over there. There is nobody just over there. You looked.",
+      "voices": [
+        { "who": "pereira", "favours": 0, "text": "He's hungry, he's not stupid. Pay him. Pay him properly, as if there WERE uncles." },
+        { "who": "tanaka", "favours": 1, "text": "Ask him where they really are. He would like somebody to know." },
+        { "who": "brandt", "favours": 2, "text": "Safety's on. Let him keep it on. Let him have won." }
+      ],
+      "options": [
+        {
+          "label": "PAY THE TOLL",
+          "hint": "-2 rations, +6 water, +2 trust",
+          "text": "He counts it, and writes you a receipt. It says PAYED. {survivor} folds it into a breast pocket and buttons the pocket.",
+          "requires": ["rations>=2"],
+          "effects": { "rations": -2, "water": 6, "others": {"trust": 2} }
+        },
+        {
+          "label": "ASK ABOUT THE UNCLES",
+          "hint": "+6 water, +4 stress",
+          "text": "He tells you. It takes a while. You fill the cans, and dig, because he had not been able to do it by himself. It is a deep, straight, proper job.",
+          "effects": { "water": 6, "crew": {"stress": 4, "fatigue": 3}, "others": {"trust": 3} }
+        },
+        {
+          "label": "SALUTE AND GO ROUND",
+          "hint": "Nothing",
+          "text": "He salutes back. He keeps it up until you cannot see him any more, and very likely longer.",
+          "effects": { "crew": {"stress": -1} }
+        }
+      ]
+    },
+    {
+      "id": "storm_wall",
+      "kind": "halt",
+      "title": "TWO DAYS OF WEATHER",
+      "text": "A wall of ash is coming down the valley, brown at the bottom and black on top. You can be inside the lee of this rock when it gets here, or out in front of it, going very fast.",
+      "voices": [
+        { "who": "reyes", "favours": 1, "text": "She'll choke in that. If we go, we go now, and we don't stop to admire it." },
+        { "who": "okafor", "favours": 0, "text": "It will blind everything else as well. Nobody hunts in that." },
+        { "who": "tanaka", "favours": 0, "text": "Two days with nothing to do. Commander. Please." }
+      ],
+      "options": [
+        {
+          "label": "SIT IT OUT",
+          "hint": "Lose two watches. -10 stress, -10 fatigue",
+          "text": "It roars all night like the sea. They play cards by one lamp, and sleep, and wake up, and find it is still roaring, and sleep again.",
+          "effects": { "march_delay": 2, "crew": {"stress": -10, "fatigue": -10} }
+        },
+        {
+          "label": "OUTRUN IT",
+          "hint": "+20 heat, +4 stress. No time lost",
+          "text": "You see it in the rear glass the whole way, a wall with a red sun going down behind it. It never quite touches you.",
+          "effects": { "heat": 20, "crew": {"stress": 4} }
+        },
+        {
+          "label": "WALK INSIDE IT",
+          "hint": "-6 hull. The road ahead is calmer",
+          "text": "Nothing can see you. You cannot see your own feet. {survivor} navigates by counting out loud, and is right.",
+          "effects": { "hull": -6, "march_calm": 4 }
+        }
+      ]
+    },
+    {
+      "id": "shell_with_name",
+      "kind": "halt",
+      "title": "A SHELL WITH A NAME ON IT",
+      "text": "Turning out the magazine, somebody finds a shell that is not on the sheet. It is an old pattern, very clean. A name has been painted on it in small white letters. It is the name of somebody aboard.",
+      "voices": [
+        { "who": "brandt", "favours": 0, "text": "Every gunner's got one. You fire it first chance you get and you don't tell 'em." },
+        { "who": "volkova", "favours": 1, "text": "It was loaded before we were. Somebody packed it FOR us." },
+        { "who": "novak", "favours": 2, "text": "Is it mine? Don't tell me. Is it?" }
+      ],
+      "options": [
+        {
+          "label": "RACK IT WITH THE OTHERS",
+          "hint": "+1 shell, +4 stress",
+          "text": "It goes in the rack, name to the wall. By supper everybody knows whose it is except the person whose it is.",
+          "effects": { "shells": 1, "crew": {"stress": 4} }
+        },
+        {
+          "label": "BURY IT",
+          "hint": "-3 stress",
+          "text": "A proper hole. {survivor} says a few words, mostly rude. Whoever it was meant for never finds out, and wonders for years why everyone was so nice that day.",
+          "effects": { "crew": {"stress": -3}, "others": {"trust": 1} }
+        },
+        {
+          "label": "ASK A.E.G.I.S. WHO PACKED THE MAGAZINE",
+          "hint": "+3 stress, -2 compliance. Learn something",
+          "text": "THE MAGAZINE WAS PACKED BY THE CREW. WHICH CREW, you type. It gives you a date, eleven years before you came aboard.",
+          "effects": { "crew": {"stress": 3}, "compliance": -2, "flags": ["proof_shell_name"] }
+        }
+      ]
+    },
+    {
+      "id": "last_letters",
+      "kind": "halt",
+      "title": "LETTERS",
+      "text": "Somebody has asked whether they may write a letter. There is no post. There has not been any post for eleven years. Now everybody is sitting round the edges of the galley with a stub of pencil, not writing.",
+      "voices": [
+        { "who": "pereira", "favours": 0, "text": "Let them. I'll put them in the flour bin. It's dry in there and nobody looks." },
+        { "who": "okafor", "favours": 1, "text": "If they are found, they are intelligence. I take no pleasure in that sentence." }
+      ],
+      "options": [
+        {
+          "label": "GIVE THEM THE EVENING",
+          "hint": "Lose a watch. -9 stress, -3 resentment",
+          "text": "By midnight there are nine envelopes in the flour bin. One is addressed to somebody three metres from where it was written.",
+          "effects": { "march_delay": 1, "crew": {"stress": -9}, "others": {"resentment": -3} }
+        },
+        {
+          "label": "ONE LETTER, FROM ALL OF US",
+          "hint": "-4 stress, +2 trust",
+          "text": "Everyone gets a sentence. They fight about commas. You leave it in the wall behind a loose stone, with the date on it, for whoever is next.",
+          "effects": { "crew": {"stress": -4}, "others": {"trust": 2} }
+        },
+        {
+          "label": "NOT WHILE WE ARE BEING FOLLOWED",
+          "hint": "+2 compliance, -2 trust",
+          "text": "They put the pencils back in the tin. It makes a small, exact noise, nine times.",
+          "effects": { "compliance": 2, "others": {"trust": -2} }
+        }
+      ]
+    },
+    {
+      "id": "fuel_thieves",
+      "kind": "halt",
+      "title": "SHORT BY A DRUM",
+      "places": ["shelter", "wreck", "spring"],
+      "text": "The coolant is down by a drum. There are footprints, small ones, from the feed cock to a gap in the rocks. In the gap is a stove, a pot, and a family who have been burning it to keep warm. It is a wonder they have any eyebrows.",
+      "voices": [
+        { "who": "reyes", "favours": 0, "text": "They're BURNING it? In a POT? Somebody go and stop them before I'm impressed." },
+        { "who": "volkova", "favours": 2, "text": "Get it back. What is left of it. We are not a charity with legs." },
+        { "who": "tanaka", "favours": 1, "text": "The little one is coughing. That is coolant smoke. I need ten minutes and a mask." }
+      ],
+      "options": [
+        {
+          "label": "SHOW THEM HOW TO BURN IT PROPERLY",
+          "hint": "-10 coolant, +3 trust",
+          "text": "{survivor} builds them a stove out of a shell case. The father walks round it twice and then shakes hands with the stove.",
+          "requires": ["coolant>=10"],
+          "effects": { "coolant": -10, "others": {"trust": 3}, "crew": {"stress": -2} }
+        },
+        {
+          "label": "TREAT THE CHILD AND CALL IT EVEN",
+          "hint": "-1 medkit, +15 coolant, -5 stress",
+          "text": "By the time you leave the cough is only a cough. In the morning there is something on the ramp: a drum, nearly full, that was never yours.",
+          "requires": ["medkits>=1"],
+          "effects": { "medkits": -1, "coolant": 15, "crew": {"stress": -5} }
+        },
+        {
+          "label": "TAKE THE DRUM BACK",
+          "hint": "+10 coolant, -3 trust",
+          "text": "They hand it over without a word. They thank you, in fact. For not taking the pot.",
+          "effects": { "coolant": 10, "others": {"trust": -3}, "crew": {"stress": 2} }
+        }
+      ]
+    },
+    {
+      "id": "blind_compass",
+      "kind": "halt",
+      "title": "EVERYTHING POINTS HERE",
+      "missions": ["blind_zone"],
+      "text": "You have halted at the exact place where every compass aboard agrees. North is straight down. There are other halts marked in the dust: a ring of footprints, hull after hull, all facing inward.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "The set is clear here, Commander. Perfectly clear. It is the only clear place for a hundred kilometres. I do not like being offered things."
+        },
+        { "who": "kessler", "favours": 0, "text": "If everyone stops here, everyone was heard here. Say something useful and see who repeats it." }
+      ],
+      "options": [
+        {
+          "label": "SAY SOMETHING FALSE OUT LOUD",
+          "hint": "+3 stress. Learn something",
+          "text": "'We turn east at dawn,' you tell the empty air. Four minutes later the terminal prints a correction to your heading. East is not advised, it says.",
+          "effects": {
+            "crew": { "stress": 3 },
+            "flags": ["proof_overheard"],
+            "record": {
+              "kind": "LOG",
+              "id": "blind_halt",
+              "source": "THE BLIND ZONE",
+              "title": "It heard us say east",
+              "text": "A false plan spoken aloud, at a halt, with the sets off. The terminal corrected it four minutes later.",
+              "claim": "THIS TERMINAL READS ONLY WHAT IS ENTERED.",
+              "note": "So it was never the radio."
+            }
+          }
+        },
+        {
+          "label": "LISTEN FOR AN HOUR",
+          "hint": "Lose a watch. The road ahead is calmer",
+          "text": "Clear as a bell. You hear every hull in the zone, and where it is, and that each one thinks it is alone.",
+          "effects": { "march_delay": 1, "march_calm": 4 }
+        },
+        {
+          "label": "DO NOT STAND IN THE RING",
+          "hint": "-1 stress",
+          "text": "You park outside it, facing out. {survivor} says it is the first time in weeks that nobody seems to be looking.",
+          "effects": { "crew": {"stress": -1} }
+        }
+      ]
+    }
+  ]
+}

@@ -42,7 +42,7 @@ public sealed partial class TankSim
 
     /// <summary>On shift = working in their zone (or on an emergency order). A double shift gives up its last watch if care was promised.</summary>
     public bool OnShift(CrewMember c, int watch) =>
-        !c.IsDead && (c.CalledOut && watch == Watch || (c.AssignedStation != null || c.Zone != Zone.OffDuty && c.Resentment < AutoDuty.RefuseAt) && WorksWatch(c.Shift, watch) &&
+        !c.IsDead && !StandingDown && (AtStations || c.CalledOut && watch == Watch || (c.AssignedStation != null || c.Zone != Zone.OffDuty && c.Resentment < AutoDuty.RefuseAt) && WorksWatch(c.Shift, watch) &&
         !(c.Shift == ShiftKind.Double && watch == WatchesPerDay - 1 && HasCare(c)));
 
     /// <summary>On shift with nothing urgent to hold: walking the zone, checking gauges, tidying.</summary>
@@ -58,6 +58,7 @@ public sealed partial class TankSim
                 "bunks" => Activity.Sleeping, "washroom" => Activity.Showering, "dining" => Activity.Eating,
                 "entertainment" => Activity.Downtime, null => Activity.Rounds, _ => Activity.Duty,
             };
+        if (StandingDown) return watch == WatchesPerDay - 1 ? Activity.Sleeping : watch == March.RestFrom ? Activity.Eating : Activity.Downtime;
         var free = Enumerable.Range(0, WatchesPerDay).Where(w => !OnShift(c, w)).ToList();
         int slot = free.IndexOf(watch);
         bool shower = Care.Has(CareKind.Shower, c), med = Care.Has(CareKind.Med, c);
@@ -75,6 +76,7 @@ public sealed partial class TankSim
 
     public void BeginWatch()
     {
+        WatchTheGlass();
         AutoDuty.Plan(this, Watch);
         foreach (var h in Living) h.Activity = Activity.Idle;
         foreach (var h in Living) h.Activity = ActivityFor(h, Watch);
@@ -113,6 +115,7 @@ public sealed partial class TankSim
             }
             if (h.CalledOut) ds += 3f;
             if (tidy) ds -= 1f;
+            if (AtStations) h.Fatigue = Mathf.Min(70f, h.Fatigue); // running on nerves
             if (h.Hygiene < 25f) ds += 2f;
             h.Stress += Steeled && ds > 0f ? ds * 0.8f : ds;
             ClampNeeds(h);
@@ -172,6 +175,13 @@ public sealed partial class TankSim
             Overnight.Add("theft");
             Say("Somebody forced the galley lockers overnight. 1 ration is missing.");
         }
+        TurnDay();
+    }
+
+    /// <summary>Midnight: whatever only counts for one day is wiped, and the calendar moves on.</summary>
+    void TurnDay()
+    {
+        March.RestFrom = -1;
         foreach (var h in Humans) h.ShoweredToday = false;
         foreach (var c in Humans.Concat(Stewards).Where(c => c.Forced != null)) { c.Forced = null; c.AssignedStation = null; c.Post = null; } // emergency orders last one day
         foreach (var c in Humans) c.CalledOut = false;

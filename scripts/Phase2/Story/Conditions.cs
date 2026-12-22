@@ -11,12 +11,12 @@ namespace IronCoffin.Phase2;
 public static class Conditions
 {
     static readonly Regex Test = new(@"^([a-z_]+)(<=|>=|==|<|>)(-?\d+(?:\.\d+)?)$", RegexOptions.Compiled);
-    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope", "walking", "halted", "on_range" };
+    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope", "walking", "halted", "on_range", "at_stations", "standing_down", "radar_jammed" };
     public static readonly string[] Numbers =
-        { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks", "ammo", "spares", "noise", "cold" };
+        { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks", "ammo", "spares", "noise", "cold", "missions", "tour", "road_left", "halts_made" };
     /// <summary>Numbers about whoever is speaking.</summary>
     public static readonly string[] Personal = { "their_trust", "their_resentment", "their_stress", "their_strain", "their_health", "their_stage" };
-    static readonly string[] Prefixes = { "track", "alive", "lost", "belief" };
+    static readonly string[] Prefixes = { "track", "alive", "lost", "belief", "mission", "done" };
 
     public static bool All(IEnumerable<string> requires, TankSim s, CrewMember speaker = null) => requires.All(r => Met(r, s, speaker));
 
@@ -39,6 +39,8 @@ public static class Conditions
                 "alive" => s.Living.Any(h => h.Id == arg),
                 "lost" => s.Lost.Any(h => h.Id == arg),
                 "belief" => speaker?.Belief == arg,
+                "mission" => s.March.MissionId == arg,
+                "done" => s.March.Done.Contains(arg),
                 _ => false,
             };
         }
@@ -60,6 +62,9 @@ public static class Conditions
             "walking" => s.March.Walking(s),
             "halted" => s.March.HasMission && !s.March.Walking(s),
             "on_range" => s.OnRange,
+            "at_stations" => s.AtStations,
+            "standing_down" => s.StandingDown,
+            "radar_jammed" => s.RadarJammed,
             _ => s.Story.Has(c),
         };
     }
@@ -75,7 +80,7 @@ public static class Conditions
         "day" => s.Day, "compliance" => s.Compliance, "alignment" => s.Story.Alignment, "hull" => s.Hull, "heat" => s.Heat,
         "rations" => s.Rations, "water" => s.Water, "crew" => s.Living.Count(), "lost" => s.Lost.Count(), "proof" => s.Story.Proofs,
         "friction" => s.TopRivals() is { } r ? s.Story.FrictionOf(r.a.Id, r.b.Id) : 0f, "stage" => (int)s.Story.Stage,
-        "coolant" => s.Coolant, "shells" => s.Shells, "morale" => s.Morale, "medkits" => s.Medkits, "batteries" => s.Batteries, "tapes" => s.Tapes, "pucks" => s.Pucks, "ammo" => s.Ammo, "spares" => s.SpareParts, "noise" => s.Noise, "cold" => s.Cold,
+        "coolant" => s.Coolant, "shells" => s.Shells, "morale" => s.Morale, "medkits" => s.Medkits, "batteries" => s.Batteries, "tapes" => s.Tapes, "pucks" => s.Pucks, "ammo" => s.Ammo, "spares" => s.SpareParts, "noise" => s.Noise, "cold" => s.Cold, "missions" => s.March.Done.Count, "tour" => s.March.Tour, "road_left" => s.March.WatchesLeft, "halts_made" => s.March.Rested.Count,
         "deferred" => s.Story.Flags.Count(f => f.StartsWith("deferred_")), _ => 0f,
     };
 
@@ -93,7 +98,7 @@ public static class Conditions
             var crew = CrewRoster.Crewmates().Append(CrewRoster.Commander()).ToList();
             bool ok = head switch
             {
-                "track" => arg is "system" or "defiant" or "undecided", "belief" => crew.Any(k => k.Belief == arg), _ => crew.Any(k => k.Id == arg),
+                "track" => arg is "system" or "defiant" or "undecided", "belief" => crew.Any(k => k.Belief == arg), "mission" or "done" => RouteData.Mission(arg) != null, _ => crew.Any(k => k.Id == arg),
             };
             return ok ? null : $"'{arg}' is not a valid {head}";
         }

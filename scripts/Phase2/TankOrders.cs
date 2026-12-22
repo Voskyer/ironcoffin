@@ -35,6 +35,7 @@ public partial class TankScene
         if (!Planning) { Refuse("Orders are given during PLANNING."); return false; }
         if (Unfit(c) is { } why) { Refuse(why); return false; }
         if (Sim.Story.Locked.Contains(s.Id)) { Refuse($"{s.Name} is SEALED by a Steward today. Click it with nobody selected to deal with it."); return false; }
+        if (c.IsHuman && s.Living && Sim.AtStations) { Refuse(NotYet); return false; }
         if (c.IsSteward && s.Living) { Refuse("Stewards don't sleep, wash or eat."); return false; }
         if (c.IsSteward && s.Id == SimBay.Id) { Refuse("The visor finds no eyes to show anything to. The pods are for people."); return false; }
         if (c.Resentment >= AutoDuty.RefuseAt && !s.Living) { Refuse($"{c.Name}: 'Find someone else.' (resentment {c.Resentment:0})"); return false; }

@@ -2,438 +2,606 @@
   "_readme": "What comes up at breakfast, and how the Commander can answer. Which topic a person raises is decided in scripts/Phase2/Briefing.cs; what they say about it is in their own file (data/crew/<id>.json, \"lines\"). Replies may use \"requires\" (including belief:<Belief> for the speaker). In the hunger and thirst topics the first two replies must stay the first two. Fields: see data/README.md.",
   "topics": [
     {
-      "id": "hunger", "tag": "COMPLAINT",
+      "id": "hunger",
+      "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "YOU GET EXTRA FOOD TODAY", "hint": "Promise. Others will see the plate.", "text": "Promised extra food.",
-          "effects": { "promise": "food", "promise_text": "extra food", "speaker": { "food": "Extra" } }
+          "label": "YOU GET EXTRA FOOD TODAY",
+          "hint": "Promise. Others will see the plate.",
+          "text": "Promised extra food.",
+          "effects": { "promise": "food", "promise_text": "extra food", "speaker": {"food": "Extra"} }
         },
         {
-          "label": "TAKE IT FROM MINE", "hint": "Promise. You go on a reduced share.", "text": "You pushed your own plate across the table.",
-          "effects": { "promise": "food", "promise_text": "extra food", "speaker": { "food": "Extra", "trust": 6, "resentment": -5 }, "commander": { "food": "Reduced" } }
+          "label": "TAKE IT FROM MINE",
+          "hint": "Promise. You go on a reduced share.",
+          "text": "You pushed your own plate across the table.",
+          "effects": { "promise": "food", "promise_text": "extra food", "speaker": {"food": "Extra", "trust": 6, "resentment": -5}, "commander": {"food": "Reduced"} }
         },
         {
-          "label": "WE'RE ALL SHORT", "hint": "+stress, +resentment", "text": "Nobody said anything for a while.",
-          "effects": { "speaker": { "stress": 4, "resentment": 4 } }
+          "label": "WE'RE ALL SHORT",
+          "hint": "+stress, +resentment",
+          "text": "Nobody said anything for a while.",
+          "effects": { "speaker": {"stress": 4, "resentment": 4} }
         }
       ]
     },
     {
-      "id": "thirst", "tag": "COMPLAINT",
+      "id": "thirst",
+      "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "YOU GET EXTRA WATER TODAY", "hint": "Promise. Others will see the cup.", "text": "Promised extra water.",
-          "effects": { "promise": "water", "promise_text": "extra water", "speaker": { "water_share": "Extra" } }
+          "label": "YOU GET EXTRA WATER TODAY",
+          "hint": "Promise. Others will see the cup.",
+          "text": "Promised extra water.",
+          "effects": { "promise": "water", "promise_text": "extra water", "speaker": {"water_share": "Extra"} }
         },
         {
-          "label": "TAKE IT FROM MINE", "hint": "Promise. You go on a reduced share.", "text": "You pushed your own cup across the table.",
+          "label": "TAKE IT FROM MINE",
+          "hint": "Promise. You go on a reduced share.",
+          "text": "You pushed your own cup across the table.",
           "effects": {
-            "promise": "water", "promise_text": "extra water", "speaker": { "water_share": "Extra", "trust": 6, "resentment": -5 },
+            "promise": "water",
+            "promise_text": "extra water",
+            "speaker": { "water_share": "Extra", "trust": 6, "resentment": -5 },
             "commander": { "water_share": "Reduced" }
           }
         },
         {
-          "label": "WE'RE ALL SHORT", "hint": "+stress, +resentment", "text": "Nobody said anything for a while.",
-          "effects": { "speaker": { "stress": 4, "resentment": 4 } }
+          "label": "WE'RE ALL SHORT",
+          "hint": "+stress, +resentment",
+          "text": "Nobody said anything for a while.",
+          "effects": { "speaker": {"stress": 4, "resentment": 4} }
         }
       ]
     },
     {
-      "id": "hygiene", "tag": "COMPLAINT",
+      "id": "hygiene",
+      "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "SHOWER IS YOURS TODAY", "hint": "Promise. Uses one of the three shower slots.", "text": "Promised the shower.",
+          "label": "SHOWER IS YOURS TODAY",
+          "hint": "Promise. Uses one of the three shower slots.",
+          "text": "Promised the shower.",
           "effects": { "promise": "care:Shower", "promise_text": "a shower" }
         },
         {
-          "label": "DRINKING WATER COMES FIRST", "hint": "+stress", "text": "They wiped their hands on the tablecloth.",
-          "effects": { "speaker": { "stress": 3, "resentment": 3 } }
+          "label": "DRINKING WATER COMES FIRST",
+          "hint": "+stress",
+          "text": "They wiped their hands on the tablecloth.",
+          "effects": { "speaker": {"stress": 3, "resentment": 3} }
         }
       ]
     },
     {
-      "id": "fatigue", "tag": "CONCERN",
+      "id": "fatigue",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "TAKE THE QUIET BUNK", "hint": "Promise. Uses the one rest slot.", "text": "Promised proper rest.",
+          "label": "TAKE THE QUIET BUNK",
+          "hint": "Promise. Uses the one rest slot.",
+          "text": "Promised proper rest.",
           "effects": { "promise": "care:Rest", "promise_text": "proper rest" }
         },
         {
-          "label": "MORE COFFEE. BACK TO IT", "hint": "-10 fatigue, +stress", "text": "They drank it like medicine.",
-          "effects": { "speaker": { "fatigue": -10, "stress": 6, "trust": -2 } }
+          "label": "MORE COFFEE. BACK TO IT",
+          "hint": "-10 fatigue, +stress",
+          "text": "They drank it like medicine.",
+          "effects": { "speaker": {"fatigue": -10, "stress": 6, "trust": -2} }
         }
       ]
     },
     {
-      "id": "health", "tag": "CONCERN",
+      "id": "health",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "MEDBAY, TODAY", "hint": "Promise. Uses the one med slot.", "text": "Promised treatment.",
+          "label": "MEDBAY, TODAY",
+          "hint": "Promise. Uses the one med slot.",
+          "text": "Promised treatment.",
           "effects": { "promise": "care:Med", "promise_text": "medbay treatment" }
         },
-        { "label": "WALK IT OFF", "hint": "-trust, +resentment", "text": "They laughed, then winced.", "effects": { "speaker": { "trust": -6, "resentment": 6 } } }
+        { "label": "WALK IT OFF", "hint": "-trust, +resentment", "text": "They laughed, then winced.", "effects": {"speaker": {"trust": -6, "resentment": 6}} }
       ]
     },
     {
-      "id": "grudge", "tag": "COMPLAINT",
+      "id": "grudge",
+      "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "YOU'RE RIGHT. I'M SORRY", "hint": "-resentment, +trust, -2 compliance", "text": "It cost you something. It helped.",
-          "effects": { "compliance": -2, "speaker": { "trust": 8, "resentment": -18 } }
+          "label": "YOU'RE RIGHT. I'M SORRY",
+          "hint": "-resentment, +trust, -2 compliance",
+          "text": "It cost you something. It helped.",
+          "effects": { "compliance": -2, "speaker": {"trust": 8, "resentment": -18} }
         },
+        { "label": "HERE ARE THE NUMBERS", "hint": "-some resentment", "text": "They checked your sums. Twice.", "effects": {"speaker": {"resentment": -8, "stress": 2}} },
         {
-          "label": "HERE ARE THE NUMBERS", "hint": "-some resentment", "text": "They checked your sums. Twice.",
-          "effects": { "speaker": { "resentment": -8, "stress": 2 } }
-        },
-        {
-          "label": "DROP IT", "hint": "+2 compliance, +resentment", "text": "They dropped it. For now.",
-          "effects": { "compliance": 2, "speaker": { "trust": -6, "resentment": 8 } }
+          "label": "DROP IT",
+          "hint": "+2 compliance, +resentment",
+          "text": "They dropped it. For now.",
+          "effects": { "compliance": 2, "speaker": {"trust": -6, "resentment": 8} }
         }
       ]
     },
     {
-      "id": "favoured", "tag": "OPINION",
+      "id": "favoured",
+      "tag": "OPINION",
       "replies": [
         {
-          "label": "YOU EARNED IT", "hint": "+trust. The others heard that.", "text": "They ate it. Not one of the others looked up.",
-          "effects": { "speaker": { "trust": 4 }, "others": { "resentment": 3 } }
+          "label": "YOU EARNED IT",
+          "hint": "+trust. The others heard that.",
+          "text": "They ate it. Not one of the others looked up.",
+          "effects": { "speaker": {"trust": 4}, "others": {"resentment": 3} }
         },
         {
-          "label": "THEN PASS IT DOWN THE TABLE", "hint": "They go back to a normal share. The table approves.",
+          "label": "THEN PASS IT DOWN THE TABLE",
+          "hint": "They go back to a normal share. The table approves.",
           "text": "The plate went hand to hand to the far end. It came back with the best bit still on it.",
-          "effects": { "speaker": { "food": "Normal", "trust": 3 }, "others": { "trust": 3, "resentment": -4 } }
+          "effects": { "speaker": {"food": "Normal", "trust": 3}, "others": {"trust": 3, "resentment": -4} }
         },
-        { "label": "EAT. THAT'S AN ORDER", "hint": "+stress", "text": "They ate it like a punishment.", "effects": { "speaker": { "stress": 5 } } }
+        { "label": "EAT. THAT'S AN ORDER", "hint": "+stress", "text": "They ate it like a punishment.", "effects": {"speaker": {"stress": 5}} }
       ]
     },
     {
-      "id": "shorted", "tag": "COMPLAINT",
+      "id": "shorted",
+      "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "TOMORROW IT'S YOUR TURN FOR MORE", "hint": "Promise: extra food today instead.",
+          "label": "TOMORROW IT'S YOUR TURN FOR MORE",
+          "hint": "Promise: extra food today instead.",
           "text": "You changed the sheet in front of them. Promised extra food.",
-          "effects": { "promise": "food", "promise_text": "extra food", "speaker": { "food": "Extra" } }
+          "effects": { "promise": "food", "promise_text": "extra food", "speaker": {"food": "Extra"} }
         },
         {
-          "label": "I'M SHORT TOO. LOOK", "hint": "You go on a reduced share with them.", "text": "You turned your own plate round so they could see it.",
-          "effects": { "speaker": { "trust": 5, "resentment": -8 }, "commander": { "food": "Reduced" } }
+          "label": "I'M SHORT TOO. LOOK",
+          "hint": "You go on a reduced share with them.",
+          "text": "You turned your own plate round so they could see it.",
+          "effects": { "speaker": {"trust": 5, "resentment": -8}, "commander": {"food": "Reduced"} }
         },
         {
-          "label": "SOMEBODY HAS TO BE", "hint": "+resentment", "text": "'Funny how it's never somebody else,' they said.",
-          "effects": { "speaker": { "resentment": 8, "trust": -4 } }
+          "label": "SOMEBODY HAS TO BE",
+          "hint": "+resentment",
+          "text": "'Funny how it's never somebody else,' they said.",
+          "effects": { "speaker": {"resentment": 8, "trust": -4} }
         }
       ]
     },
     {
-      "id": "impact", "tag": "CONCERN",
+      "id": "impact",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "RADAR WILL BE MANNED", "hint": "Promise: RADAR manned today", "text": "Promised eyes on the radar.",
+          "label": "RADAR WILL BE MANNED",
+          "hint": "Promise: RADAR manned today",
+          "text": "Promised eyes on the radar.",
           "effects": { "promise": "station:radar", "promise_text": "radar manned" }
         },
         {
-          "label": "WE PATCH THE HULL", "hint": "Promise: an EMERGENCY ORDER to the hull hatch today", "text": "Promised a repair shift.",
+          "label": "WE PATCH THE HULL",
+          "hint": "Promise: an EMERGENCY ORDER to the hull hatch today",
+          "text": "Promised a repair shift.",
           "effects": { "promise": "station:hullhatch", "promise_text": "the hull patched" }
         },
-        { "label": "IT'S GONE. EAT", "hint": "+stress", "text": "Everybody looked at the ceiling.", "effects": { "speaker": { "stress": 4 } } }
+        { "label": "IT'S GONE. EAT", "hint": "+stress", "text": "Everybody looked at the ceiling.", "effects": {"speaker": {"stress": 4}} }
       ]
     },
     {
-      "id": "comms", "tag": "CONCERN",
+      "id": "comms",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "SAY THEIR NAMES", "hint": "Crew -5 stress, -3 compliance", "text": "You said the names, one by one.",
-          "effects": { "compliance": -3, "crew": { "stress": -5 }, "speaker": { "trust": 4 } }
+          "label": "SAY THEIR NAMES",
+          "hint": "Crew -5 stress, -3 compliance",
+          "text": "You said the names, one by one.",
+          "effects": { "compliance": -3, "crew": {"stress": -5}, "speaker": {"trust": 4} }
         },
         {
-          "label": "THAT ISN'T THEM ANYMORE", "hint": "+2 compliance, -trust", "text": "Nobody quite believed you.",
-          "effects": { "compliance": 2, "speaker": { "trust": -3, "stress": 2 } }
+          "label": "THAT ISN'T THEM ANYMORE",
+          "hint": "+2 compliance, -trust",
+          "text": "Nobody quite believed you.",
+          "effects": { "compliance": 2, "speaker": {"trust": -3, "stress": 2} }
         },
         {
-          "label": "IF THEY REACH THE HATCH, I OPEN IT", "hint": "A.E.G.I.S. hears you say it. -4 compliance.", "text": "You said it at the terminal lift, on purpose.",
-          "requires": [ "abandoned" ], "effects": { "compliance": -4, "alignment": -4, "speaker": { "trust": 7 }, "flags": [ "called_to_hatch" ] }
+          "label": "IF THEY REACH THE HATCH, I OPEN IT",
+          "hint": "A.E.G.I.S. hears you say it. -4 compliance.",
+          "text": "You said it at the terminal lift, on purpose.",
+          "requires": ["abandoned"],
+          "effects": { "compliance": -4, "alignment": -4, "speaker": {"trust": 7}, "flags": ["called_to_hatch"] }
         }
       ]
     },
     {
-      "id": "rescued", "tag": "OPINION",
+      "id": "rescued",
+      "tag": "OPINION",
       "replies": [
         {
-          "label": "THEY'RE ONE OF US. FULL SHARE", "hint": "+trust. It costs food.", "text": "You laid the place yourself.",
-          "effects": { "speaker": { "trust": 5 }, "crew": { "stress": -3 } }
+          "label": "THEY'RE ONE OF US. FULL SHARE",
+          "hint": "+trust. It costs food.",
+          "text": "You laid the place yourself.",
+          "effects": { "speaker": {"trust": 5}, "crew": {"stress": -3} }
         },
         {
-          "label": "KEEP AN EYE ON THEM", "hint": "The table goes quiet.", "text": "Everyone looked at {rescued}. {rescued} looked at the hatch ladder.",
-          "effects": { "crew": { "stress": 4 }, "friction_top": 6 }
+          "label": "KEEP AN EYE ON THEM",
+          "hint": "The table goes quiet.",
+          "text": "Everyone looked at {rescued}. {rescued} looked at the hatch ladder.",
+          "effects": { "crew": {"stress": 4}, "friction_top": 6 }
         },
         {
-          "label": "NOBODY GETS LEFT BEHIND", "hint": "-3 compliance. You mean it.", "text": "You said it loud enough for the speaker grille.",
-          "effects": { "compliance": -3, "alignment": -3, "crew": { "trust": 4 } }
+          "label": "NOBODY GETS LEFT BEHIND",
+          "hint": "-3 compliance. You mean it.",
+          "text": "You said it loud enough for the speaker grille.",
+          "effects": { "compliance": -3, "alignment": -3, "crew": {"trust": 4} }
         }
       ]
     },
     {
-      "id": "came_back", "tag": "RETURNED",
+      "id": "came_back",
+      "tag": "RETURNED",
       "replies": [
         {
-          "label": "YOUR BUNK IS AS YOU LEFT IT", "hint": "+trust. They needed to hear it.", "text": "They went and looked. It was.",
-          "effects": { "speaker": { "trust": 10, "resentment": -10, "stress": -10 } }
+          "label": "YOUR BUNK IS AS YOU LEFT IT",
+          "hint": "+trust. They needed to hear it.",
+          "text": "They went and looked. It was.",
+          "effects": { "speaker": {"trust": 10, "resentment": -10, "stress": -10} }
         },
         {
-          "label": "I'M SORRY", "hint": "-2 compliance. It is not enough, and it helps.", "text": "They let you say it. They did not say it was all right.",
-          "effects": { "compliance": -2, "speaker": { "trust": 6, "resentment": -15 }, "commander": { "stress": -5 } }
+          "label": "I'M SORRY",
+          "hint": "-2 compliance. It is not enough, and it helps.",
+          "text": "They let you say it. They did not say it was all right.",
+          "effects": { "compliance": -2, "speaker": {"trust": 6, "resentment": -15}, "commander": {"stress": -5} }
         },
         {
-          "label": "REST. MEDBAY FIRST", "hint": "Promise. Uses the one med slot.", "text": "Promised treatment before anything else.",
+          "label": "REST. MEDBAY FIRST",
+          "hint": "Promise. Uses the one med slot.",
+          "text": "Promised treatment before anything else.",
           "effects": { "promise": "care:Med", "promise_text": "medbay treatment" }
         }
       ]
     },
     {
-      "id": "exiled", "tag": "CONCERN",
+      "id": "exiled",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "IT WAS AN ORDER", "hint": "+2 compliance. Nobody is comforted.", "text": "'So is the next one,' somebody said.",
-          "effects": { "compliance": 2, "speaker": { "trust": -5, "stress": 4 } }
+          "label": "IT WAS AN ORDER",
+          "hint": "+2 compliance. Nobody is comforted.",
+          "text": "'So is the next one,' somebody said.",
+          "effects": { "compliance": 2, "speaker": {"trust": -5, "stress": 4} }
         },
         {
-          "label": "I DID IT. I'LL CARRY IT", "hint": "+trust. It costs you.", "text": "You did not look away from them while you said it.",
-          "effects": { "speaker": { "trust": 5 }, "commander": { "stress": 8 } }
+          "label": "I DID IT. I'LL CARRY IT",
+          "hint": "+trust. It costs you.",
+          "text": "You did not look away from them while you said it.",
+          "effects": { "speaker": {"trust": 5}, "commander": {"stress": 8} }
         },
         {
-          "label": "NEVER AGAIN. MY WORD", "hint": "-4 compliance. They want to believe it.", "text": "They nodded. They will hold you to it.",
-          "effects": { "compliance": -4, "alignment": -5, "crew": { "trust": 4, "resentment": -4 } }
+          "label": "NEVER AGAIN. MY WORD",
+          "hint": "-4 compliance. They want to believe it.",
+          "text": "They nodded. They will hold you to it.",
+          "effects": { "compliance": -4, "alignment": -5, "crew": {"trust": 4, "resentment": -4} }
         }
       ]
     },
     {
-      "id": "hatch", "tag": "CONCERN",
+      "id": "hatch",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "YOU FELT THE AIR. IT'S AIR", "hint": "-3 compliance. +trust from the doubters.", "text": "A few of them breathed in, as if checking.",
+          "label": "YOU FELT THE AIR. IT'S AIR",
+          "hint": "-3 compliance. +trust from the doubters.",
+          "text": "A few of them breathed in, as if checking.",
           "effects": {
-            "compliance": -3, "alignment": -3, "speaker": { "trust": 4 },
-            "belief": { "Command abandoned us": { "trust": 5 }, "Orders are sacred": { "trust": -5, "stress": 4 } }
+            "compliance": -3,
+            "alignment": -3,
+            "speaker": { "trust": 4 },
+            "belief": { "Command abandoned us": {"trust": 5}, "Orders are sacred": {"trust": -5, "stress": 4} }
           }
         },
         {
-          "label": "IT STAYS SHUT FROM NOW ON", "hint": "+3 compliance. Calms the frightened.", "text": "You did not say for how long.",
-          "effects": { "compliance": 3, "alignment": 3, "speaker": { "stress": -4 }, "belief": { "Command abandoned us": { "trust": -4 } } }
+          "label": "IT STAYS SHUT FROM NOW ON",
+          "hint": "+3 compliance. Calms the frightened.",
+          "text": "You did not say for how long.",
+          "effects": { "compliance": 3, "alignment": 3, "speaker": {"stress": -4}, "belief": {"Command abandoned us": {"trust": -4}} }
         },
-        { "label": "I NEEDED TO KNOW", "hint": "Honest.", "text": "'And do you?' they asked.", "effects": { "speaker": { "trust": 2, "stress": 2 } } }
+        { "label": "I NEEDED TO KNOW", "hint": "Honest.", "text": "'And do you?' they asked.", "effects": {"speaker": {"trust": 2, "stress": 2}} }
       ]
     },
     {
-      "id": "scope", "tag": "OPINION",
+      "id": "scope",
+      "tag": "OPINION",
       "replies": [
         {
-          "label": "TELL ME WHAT YOU THINK IT WAS", "hint": "+trust. They have a theory.", "text": "They had clearly been awake all night working on it.",
-          "effects": { "speaker": { "trust": 5, "stress": -3 } }
+          "label": "TELL ME WHAT YOU THINK IT WAS",
+          "hint": "+trust. They have a theory.",
+          "text": "They had clearly been awake all night working on it.",
+          "effects": { "speaker": {"trust": 5, "stress": -3} }
         },
-        { "label": "IT'S A LENS. LENSES LIE", "hint": "+2 compliance", "text": "'So do screens,' they said.", "effects": { "compliance": 2, "speaker": { "trust": -3 } } },
+        { "label": "IT'S A LENS. LENSES LIE", "hint": "+2 compliance", "text": "'So do screens,' they said.", "effects": {"compliance": 2, "speaker": {"trust": -3}} },
         {
-          "label": "SOMEONE STAYS ON THE SCOPE TODAY", "hint": "Promise: PERISCOPE / SCOPE manned", "text": "Promised eyes on the glass.",
+          "label": "SOMEONE STAYS ON THE SCOPE TODAY",
+          "hint": "Promise: PERISCOPE / SCOPE manned",
+          "text": "Promised eyes on the glass.",
           "effects": { "promise": "station:scope", "promise_text": "the scope manned" }
         }
       ]
     },
     {
-      "id": "radio", "tag": "OPINION",
+      "id": "radio",
+      "tag": "OPINION",
       "replies": [
         {
-          "label": "WE KEEP LISTENING", "hint": "-2 compliance", "text": "You tapped the dossier. 'All of it goes in here.'",
-          "effects": { "compliance": -2, "speaker": { "trust": 4 }, "belief": { "Command abandoned us": { "trust": 3 } } }
+          "label": "WE KEEP LISTENING",
+          "hint": "-2 compliance",
+          "text": "You tapped the dossier. 'All of it goes in here.'",
+          "effects": { "compliance": -2, "speaker": {"trust": 4}, "belief": {"Command abandoned us": {"trust": 3}} }
         },
         {
-          "label": "SOMEONE SITS THE RADIO TODAY", "hint": "Promise: RADIO / COMMS manned", "text": "Promised an operator on the set.",
+          "label": "SOMEONE SITS THE RADIO TODAY",
+          "hint": "Promise: RADIO / COMMS manned",
+          "text": "Promised an operator on the set.",
           "effects": { "promise": "station:radio", "promise_text": "the radio manned" }
         },
         {
-          "label": "IT'S NOISE. IGNORE IT", "hint": "+2 compliance, +stress", "text": "They ignored it very loudly.",
-          "effects": { "compliance": 2, "speaker": { "trust": -2, "stress": 4 } }
+          "label": "IT'S NOISE. IGNORE IT",
+          "hint": "+2 compliance, +stress",
+          "text": "They ignored it very loudly.",
+          "effects": { "compliance": 2, "speaker": {"trust": -2, "stress": 4} }
         }
       ]
     },
     {
-      "id": "steward", "tag": "CONCERN",
+      "id": "steward",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "BOTH GOLEMS STAY DOCKED", "hint": "Promise: leave both in their bays today", "text": "Promised the golems stay bolted in.",
+          "label": "BOTH GOLEMS STAY DOCKED",
+          "hint": "Promise: leave both in their bays today",
+          "text": "Promised the golems stay bolted in.",
           "effects": { "promise": "docked", "promise_text": "the golems kept in their bays" }
         },
-        { "label": "THEY KEEP US ALIVE", "hint": "+resentment", "text": "'Us,' they said. 'Or it?'", "effects": { "speaker": { "resentment": 4, "stress": 2 } } },
+        { "label": "THEY KEEP US ALIVE", "hint": "+resentment", "text": "'Us,' they said. 'Or it?'", "effects": {"speaker": {"resentment": 4, "stress": 2}} },
         {
-          "label": "I'M SWITCHING THEM OFF", "hint": "They go back in the bays. A.E.G.I.S. will object.",
-          "text": "You went down and threw both breakers before the coffee was cold.", "requires": [ "stewards_awake", "!rogue", "!steward_link_cut" ],
-          "effects": { "stewards": "sleep", "compliance": -4, "steward_pressure": 3, "speaker": { "trust": 8, "stress": -6 } }
+          "label": "I'M SWITCHING THEM OFF",
+          "hint": "They go back in the bays. A.E.G.I.S. will object.",
+          "text": "You went down and threw both breakers before the coffee was cold.",
+          "requires": ["stewards_awake", "!rogue", "!steward_link_cut"],
+          "effects": { "stewards": "sleep", "compliance": -4, "steward_pressure": 3, "speaker": {"trust": 8, "stress": -6} }
         }
       ]
     },
     {
-      "id": "golems", "tag": "OPINION",
+      "id": "golems",
+      "tag": "OPINION",
       "replies": [
-        { "label": "THEY'RE TOOLS. USE THEM", "hint": "They shrug.", "text": "'Tools don't watch you eat,' they said.", "effects": { "speaker": { "stress": 2 } } },
+        { "label": "THEY'RE TOOLS. USE THEM", "hint": "They shrug.", "text": "'Tools don't watch you eat,' they said.", "effects": {"speaker": {"stress": 2}} },
         {
-          "label": "KEEP COUNTING WHAT THEY DO", "hint": "+trust. You have a second pair of eyes.", "text": "They got out a pencil.",
-          "effects": { "speaker": { "trust": 4, "stress": -2 } }
+          "label": "KEEP COUNTING WHAT THEY DO",
+          "hint": "+trust. You have a second pair of eyes.",
+          "text": "They got out a pencil.",
+          "effects": { "speaker": {"trust": 4, "stress": -2} }
         },
         {
-          "label": "BOTH STAY DOCKED TODAY", "hint": "Promise: leave both in their bays today", "text": "Promised a day without them.",
+          "label": "BOTH STAY DOCKED TODAY",
+          "hint": "Promise: leave both in their bays today",
+          "text": "Promised a day without them.",
           "effects": { "promise": "docked", "promise_text": "the golems kept in their bays" }
         }
       ]
     },
     {
-      "id": "golems_asleep", "tag": "OPINION",
+      "id": "golems_asleep",
+      "tag": "OPINION",
       "replies": [
         {
-          "label": "THEY STAY OFF", "hint": "Promise: leave both in their bays today", "text": "Promised the bay doors stay shut.",
+          "label": "THEY STAY OFF",
+          "hint": "Promise: leave both in their bays today",
+          "text": "Promised the bay doors stay shut.",
           "effects": { "promise": "docked", "promise_text": "the bays left shut" }
         },
         {
-          "label": "WE MAY NEED THE HANDS", "hint": "They think about the double shifts.", "text": "Nobody argued. Nobody agreed.",
-          "effects": { "speaker": { "stress": 3 } }
+          "label": "WE MAY NEED THE HANDS",
+          "hint": "They think about the double shifts.",
+          "text": "Nobody argued. Nobody agreed.",
+          "effects": { "speaker": {"stress": 3} }
         },
         {
-          "label": "I'LL ASK YOU ALL FIRST", "hint": "+trust", "text": "'All of us,' they said. 'Not the terminal.'",
-          "effects": { "crew": { "trust": 2 }, "speaker": { "trust": 3 } }
+          "label": "I'LL ASK YOU ALL FIRST",
+          "hint": "+trust",
+          "text": "'All of us,' they said. 'Not the terminal.'",
+          "effects": { "crew": {"trust": 2}, "speaker": {"trust": 3} }
         }
       ]
     },
     {
-      "id": "golems_found", "tag": "REACTION",
+      "id": "golems_found",
+      "tag": "REACTION",
       "replies": [
         {
-          "label": "I DIDN'T KNOW EITHER", "hint": "+trust. It is true.", "text": "They searched your face for a while and decided it was.",
-          "effects": { "speaker": { "trust": 6, "stress": -3 } }
+          "label": "I DIDN'T KNOW EITHER",
+          "hint": "+trust. It is true.",
+          "text": "They searched your face for a while and decided it was.",
+          "effects": { "speaker": {"trust": 6, "stress": -3} }
         },
         {
-          "label": "WE DECIDE ABOUT THEM TOGETHER", "hint": "+trust all round", "text": "'All of us,' they said. 'Not the terminal.'",
-          "effects": { "crew": { "trust": 2 }, "speaker": { "stress": -2 } }
+          "label": "WE DECIDE ABOUT THEM TOGETHER",
+          "hint": "+trust all round",
+          "text": "'All of us,' they said. 'Not the terminal.'",
+          "effects": { "crew": {"trust": 2}, "speaker": {"stress": -2} }
         },
         {
-          "label": "THEY WORK FOR US NOW", "hint": "They want to believe it.", "text": "'For us,' they repeated, the way you repeat a bearing.",
-          "requires": [ "stewards_awake" ], "effects": { "speaker": { "stress": 3, "trust": 2 } }
+          "label": "THEY WORK FOR US NOW",
+          "hint": "They want to believe it.",
+          "text": "'For us,' they repeated, the way you repeat a bearing.",
+          "requires": ["stewards_awake"],
+          "effects": { "speaker": {"stress": 3, "trust": 2} }
         },
         {
-          "label": "THEY STAY SWITCHED OFF. MY WORD", "hint": "Promise: leave both in their bays today", "text": "Promised the bays stay shut.",
-          "requires": [ "stewards_asleep" ], "effects": { "promise": "docked", "promise_text": "the bays left shut", "speaker": { "stress": -4 } }
+          "label": "THEY STAY SWITCHED OFF. MY WORD",
+          "hint": "Promise: leave both in their bays today",
+          "text": "Promised the bays stay shut.",
+          "requires": ["stewards_asleep"],
+          "effects": { "promise": "docked", "promise_text": "the bays left shut", "speaker": {"stress": -4} }
         },
         {
-          "label": "A.E.G.I.S. WILL ANSWER FOR THIS", "hint": "-3 compliance. It will reply.", "text": "You typed the question where they could all see the screen.",
-          "requires": [ "!confronted_aegis" ],
-          "effects": { "compliance": -3, "alignment": -4, "speaker": { "trust": 5 }, "flags": [ "confronted_aegis" ], "schedule": [ { "id": "S-3", "days": 1 } ] }
+          "label": "A.E.G.I.S. WILL ANSWER FOR THIS",
+          "hint": "-3 compliance. It will reply.",
+          "text": "You typed the question where they could all see the screen.",
+          "requires": ["!confronted_aegis"],
+          "effects": { "compliance": -3, "alignment": -4, "speaker": {"trust": 5}, "flags": ["confronted_aegis"], "schedule": [{"id": "S-3", "days": 1}] }
         }
       ]
     },
     {
-      "id": "reactor", "tag": "CONCERN",
+      "id": "reactor",
+      "tag": "CONCERN",
       "replies": [
         {
-          "label": "SOMEONE'S ON THE CORE TODAY", "hint": "Promise: CONTAINMENT CORE manned", "text": "Promised hands on the core.",
+          "label": "SOMEONE'S ON THE CORE TODAY",
+          "hint": "Promise: CONTAINMENT CORE manned",
+          "text": "Promised hands on the core.",
           "effects": { "promise": "station:reactor", "promise_text": "the core manned" }
         },
-        { "label": "IT'LL HOLD", "hint": "+stress", "text": "The deck hummed under the table.", "effects": { "speaker": { "stress": 5 } } }
+        { "label": "IT'LL HOLD", "hint": "+stress", "text": "The deck hummed under the table.", "effects": {"speaker": {"stress": 5}} }
       ]
     },
     {
-      "id": "dark", "tag": "COMPLAINT",
+      "id": "dark",
+      "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "POWER COMES BACK TODAY", "hint": "Promise: end Silent Running", "text": "Promised light and heat.",
+          "label": "POWER COMES BACK TODAY",
+          "hint": "Promise: end Silent Running",
+          "text": "Promised light and heat.",
           "effects": { "promise": "lights", "promise_text": "the lights back on" }
         },
-        { "label": "THE DARK KEEPS US ALIVE", "hint": "+stress", "text": "They pulled the blanket tighter.", "effects": { "speaker": { "stress": 3 } } }
+        { "label": "THE DARK KEEPS US ALIVE", "hint": "+stress", "text": "They pulled the blanket tighter.", "effects": {"speaker": {"stress": 3}} }
       ]
     },
     {
-      "id": "friction", "tag": "COMPLAINT",
+      "id": "friction",
+      "tag": "COMPLAINT",
       "replies": [
         {
-          "label": "I'LL KEEP YOU ON DIFFERENT WATCHES", "hint": "-friction", "text": "You redrew the roster with your thumb.",
-          "effects": { "friction_top": -15, "speaker": { "trust": 3 } }
+          "label": "I'LL KEEP YOU ON DIFFERENT WATCHES",
+          "hint": "-friction",
+          "text": "You redrew the roster with your thumb.",
+          "effects": { "friction_top": -15, "speaker": {"trust": 3} }
         },
         {
-          "label": "SORT IT OUT BETWEEN YOU", "hint": "+friction, -trust", "text": "They looked down the table at {rival} and smiled without any teeth.",
-          "effects": { "friction_top": 6, "speaker": { "trust": -3 } }
+          "label": "SORT IT OUT BETWEEN YOU",
+          "hint": "+friction, -trust",
+          "text": "They looked down the table at {rival} and smiled without any teeth.",
+          "effects": { "friction_top": 6, "speaker": {"trust": -3} }
         },
         {
-          "label": "{rival} STAYS. SO DO YOU", "hint": "Firm. A little stress.", "text": "'Understood,' they said, as if it were a sentence passed.",
-          "effects": { "friction_top": -5, "speaker": { "stress": 4 } }
+          "label": "{rival} STAYS. SO DO YOU",
+          "hint": "Firm. A little stress.",
+          "text": "'Understood,' they said, as if it were a sentence passed.",
+          "effects": { "friction_top": -5, "speaker": {"stress": 4} }
         }
       ]
     },
     {
-      "id": "obeyed", "tag": "OPINION",
+      "id": "obeyed",
+      "tag": "OPINION",
       "replies": [
+        { "label": "IT KEEPS US SUPPLIED", "hint": "+trust", "text": "A small nod.", "requires": ["belief:Orders are sacred"], "effects": {"speaker": {"trust": 5}} },
         {
-          "label": "IT KEEPS US SUPPLIED", "hint": "+trust", "text": "A small nod.", "requires": [ "belief:Orders are sacred" ], "effects": { "speaker": { "trust": 5 } }
+          "label": "IT KEEPS US SUPPLIED",
+          "hint": "+resentment",
+          "text": "A long look at the terminal lift.",
+          "requires": ["!belief:Orders are sacred"],
+          "effects": { "speaker": {"trust": -2, "resentment": 3} }
         },
         {
-          "label": "IT KEEPS US SUPPLIED", "hint": "+resentment", "text": "A long look at the terminal lift.", "requires": [ "!belief:Orders are sacred" ],
-          "effects": { "speaker": { "trust": -2, "resentment": 3 } }
+          "label": "I HATED DOING IT",
+          "hint": "-trust, -2 compliance",
+          "text": "'Then why say so?' they asked.",
+          "requires": ["belief:Orders are sacred"],
+          "effects": { "compliance": -2, "speaker": {"trust": -2} }
         },
         {
-          "label": "I HATED DOING IT", "hint": "-trust, -2 compliance", "text": "'Then why say so?' they asked.", "requires": [ "belief:Orders are sacred" ],
-          "effects": { "compliance": -2, "speaker": { "trust": -2 } }
-        },
-        {
-          "label": "I HATED DOING IT", "hint": "+trust, -2 compliance", "text": "You said it loud enough for the speaker to hear.",
-          "requires": [ "!belief:Orders are sacred" ], "effects": { "compliance": -2, "speaker": { "trust": 6 } }
+          "label": "I HATED DOING IT",
+          "hint": "+trust, -2 compliance",
+          "text": "You said it loud enough for the speaker to hear.",
+          "requires": ["!belief:Orders are sacred"],
+          "effects": { "compliance": -2, "speaker": {"trust": 6} }
         }
       ]
     },
     {
-      "id": "defied", "tag": "OPINION",
+      "id": "defied",
+      "tag": "OPINION",
       "replies": [
         {
-          "label": "WE ANSWER TO EACH OTHER", "hint": "-trust, -2 compliance", "text": "They stared at their plate.", "requires": [ "belief:Orders are sacred" ],
-          "effects": { "compliance": -2, "speaker": { "trust": -5 } }
+          "label": "WE ANSWER TO EACH OTHER",
+          "hint": "-trust, -2 compliance",
+          "text": "They stared at their plate.",
+          "requires": ["belief:Orders are sacred"],
+          "effects": { "compliance": -2, "speaker": {"trust": -5} }
         },
         {
-          "label": "WE ANSWER TO EACH OTHER", "hint": "+trust, -2 compliance", "text": "Somebody raised a mug.", "requires": [ "!belief:Orders are sacred" ],
-          "effects": { "compliance": -2, "speaker": { "trust": 6 } }
+          "label": "WE ANSWER TO EACH OTHER",
+          "hint": "+trust, -2 compliance",
+          "text": "Somebody raised a mug.",
+          "requires": ["!belief:Orders are sacred"],
+          "effects": { "compliance": -2, "speaker": {"trust": 6} }
         },
         {
-          "label": "IT WAS A BAD ORDER, ONCE", "hint": "Calms the table", "text": "That seemed to settle it.", "requires": [ "belief:Orders are sacred" ],
-          "effects": { "speaker": { "trust": 3, "stress": -2 } }
+          "label": "IT WAS A BAD ORDER, ONCE",
+          "hint": "Calms the table",
+          "text": "That seemed to settle it.",
+          "requires": ["belief:Orders are sacred"],
+          "effects": { "speaker": {"trust": 3, "stress": -2} }
         },
         {
-          "label": "IT WAS A BAD ORDER, ONCE", "hint": "Calms the table", "text": "That seemed to settle it.", "requires": [ "!belief:Orders are sacred" ],
-          "effects": { "speaker": { "stress": -2 } }
+          "label": "IT WAS A BAD ORDER, ONCE",
+          "hint": "Calms the table",
+          "text": "That seemed to settle it.",
+          "requires": ["!belief:Orders are sacred"],
+          "effects": { "speaker": {"stress": -2} }
         }
       ]
     },
     {
-      "id": "track_system", "tag": "OPINION",
+      "id": "track_system",
+      "tag": "OPINION",
       "replies": [
+        { "label": "IT'S WHAT KEEPS US FED", "hint": "You stay the course.", "text": "'Fed,' they said. 'Yes.'", "effects": {"alignment": 2, "speaker": {"stress": 2}} },
         {
-          "label": "IT'S WHAT KEEPS US FED", "hint": "You stay the course.", "text": "'Fed,' they said. 'Yes.'", "effects": { "alignment": 2, "speaker": { "stress": 2 } }
+          "label": "I'M NOT ITS CREATURE",
+          "hint": "-2 compliance. You step back from it.",
+          "text": "They watched you to see whether it was true.",
+          "effects": { "compliance": -2, "alignment": -5, "speaker": {"trust": 3} }
         },
         {
-          "label": "I'M NOT ITS CREATURE", "hint": "-2 compliance. You step back from it.", "text": "They watched you to see whether it was true.",
-          "effects": { "compliance": -2, "alignment": -5, "speaker": { "trust": 3 } }
-        },
-        {
-          "label": "WHAT WOULD YOU DO?", "hint": "+trust. You may not like the answer.", "text": "They told you. It took most of breakfast.",
-          "effects": { "speaker": { "trust": 5, "stress": -3 } }
+          "label": "WHAT WOULD YOU DO?",
+          "hint": "+trust. You may not like the answer.",
+          "text": "They told you. It took most of breakfast.",
+          "effects": { "speaker": {"trust": 5, "stress": -3} }
         }
       ]
     },
     {
-      "id": "track_defiant", "tag": "OPINION",
+      "id": "track_defiant",
+      "tag": "OPINION",
       "replies": [
         {
-          "label": "WE ANSWER TO EACH OTHER NOW", "hint": "You stay the course.", "text": "'Each other,' they said. 'That's a short list.'",
-          "effects": { "alignment": -2, "speaker": { "stress": 2 } }
+          "label": "WE ANSWER TO EACH OTHER NOW",
+          "hint": "You stay the course.",
+          "text": "'Each other,' they said. 'That's a short list.'",
+          "effects": { "alignment": -2, "speaker": {"stress": 2} }
         },
         {
-          "label": "I CAN STILL TURN IT ROUND", "hint": "+2 compliance. You step back from the edge.", "text": "They watched you to see whether it was true.",
-          "effects": { "compliance": 2, "alignment": 5, "speaker": { "trust": -2 } }
+          "label": "I CAN STILL TURN IT ROUND",
+          "hint": "+2 compliance. You step back from the edge.",
+          "text": "They watched you to see whether it was true.",
+          "effects": { "compliance": 2, "alignment": 5, "speaker": {"trust": -2} }
         },
         {
-          "label": "WHAT WOULD YOU DO?", "hint": "+trust. You may not like the answer.", "text": "They told you. It took most of breakfast.",
-          "effects": { "speaker": { "trust": 5, "stress": -3 } }
+          "label": "WHAT WOULD YOU DO?",
+          "hint": "+trust. You may not like the answer.",
+          "text": "They told you. It took most of breakfast.",
+          "effects": { "speaker": {"trust": 5, "stress": -3} }
         }
       ]
     },
@@ -445,19 +613,19 @@
           "label": "SO WE MIND OUR WORDING",
           "hint": "+trust. Everyone gets more careful.",
           "text": "Somebody wrote SAY WHAT YOU MEAN over the ladder. CANTOR read it, and approved it.",
-          "effects": { "speaker": { "trust": 4, "stress": -3 }, "flags": [ "cantor_wording" ] }
+          "effects": { "speaker": {"trust": 4, "stress": -3}, "flags": ["cantor_wording"] }
         },
         {
           "label": "IT DOES WHAT IT'S TOLD. SHOULD I MIND?",
           "hint": "+2 compliance",
           "text": "'Depends who's telling it,' they said.",
-          "effects": { "compliance": 2, "speaker": { "trust": -2 } }
+          "effects": { "compliance": 2, "speaker": {"trust": -2} }
         },
         {
           "label": "I'D RATHER HAVE IT THAN THE OTHER ONE",
           "hint": "It hears you. So does the other one.",
           "text": "Along the table a cup was put down very gently. WARDEN had been pouring.",
-          "effects": { "steward_pressure": 1, "speaker": { "trust": 2, "stress": 1 }, "flags": [ "prefers_cantor" ] }
+          "effects": { "steward_pressure": 1, "speaker": {"trust": 2, "stress": 1}, "flags": ["prefers_cantor"] }
         }
       ]
     },
@@ -469,19 +637,19 @@
           "label": "WHATEVER IT TELLS YOU, ASK ME",
           "hint": "+trust, and less poison between people.",
           "text": "They looked relieved. Then they asked you two things, and you were glad they had.",
-          "effects": { "speaker": { "trust": 6, "stress": -5 }, "friction_top": -6 }
+          "effects": { "speaker": {"trust": 6, "stress": -5}, "friction_top": -6 }
         },
         {
           "label": "IT MEANS WELL",
           "hint": "-1 stress, -trust",
           "text": "'That's what it said you'd say,' they said.",
-          "effects": { "speaker": { "trust": -5, "stress": -1 }, "steward_pressure": -1 }
+          "effects": { "speaker": {"trust": -5, "stress": -1}, "steward_pressure": -1 }
         },
         {
           "label": "WE COMPARE NOTES. EVERY MORNING",
           "hint": "The crew +trust. WARDEN does not care for it.",
           "text": "So you did, right there, round the table. Four different versions of last night. By the end there was only one, and it was yours.",
-          "effects": { "crew": { "trust": 3 }, "friction_top": -4, "steward_pressure": 3, "flags": [ "compare_notes" ] }
+          "effects": { "crew": {"trust": 3}, "friction_top": -4, "steward_pressure": 3, "flags": ["compare_notes"] }
         }
       ]
     },
@@ -493,19 +661,177 @@
           "label": "WHOEVER IT WAS, COME AND ASK ME",
           "hint": "+trust. The thief hears it.",
           "text": "Nobody moved. {thief} stopped chewing for a second, and then went on.",
-          "effects": { "speaker": { "trust": 2 }, "worst": { "trust": 6, "resentment": -14 } }
+          "effects": { "speaker": {"trust": 2}, "worst": {"trust": 6, "resentment": -14} }
         },
         {
           "label": "NAME THEM. HERE. NOW",
           "hint": "The table learns who. It will be ugly.",
           "text": "It took about a minute of nobody speaking. Then everybody was looking at {thief}.",
-          "effects": { "worst": { "trust": -10, "resentment": 4, "stress": 14 }, "others": { "stress": 4, "resentment": -3 } }
+          "effects": { "worst": {"trust": -10, "resentment": 4, "stress": 14}, "others": {"stress": 4, "resentment": -3} }
         },
         {
           "label": "THEN MY PLATES WERE WRONG",
           "hint": "You go on a reduced share. -resentment all round.",
           "text": "You crossed your own line off the sheet first. It got quiet, but it was a better sort of quiet.",
-          "effects": { "commander": { "food": "Reduced" }, "crew": { "resentment": -5, "trust": 2 } }
+          "effects": { "commander": {"food": "Reduced"}, "crew": {"resentment": -5, "trust": 2} }
+        }
+      ]
+    },
+    {
+      "id": "first_meal",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "EAT. THAT'S AN ORDER",
+          "hint": "-4 stress",
+          "text": "You said it with your mouth full. It carried more weight that way.",
+          "effects": { "speaker": {"stress": -4, "trust": 2} }
+        },
+        { "label": "YOU DID WELL TODAY", "hint": "+4 trust", "text": "You said it to one of them and all of them heard.", "effects": {"speaker": {"trust": 4}} },
+        {
+          "label": "EVERY NIGHT WE CAN, WE DO THIS",
+          "hint": "-3 stress for everyone",
+          "text": "Nobody answered. Somebody moved up to make more room, though there was plenty.",
+          "effects": { "crew": {"stress": -3} }
+        }
+      ]
+    },
+    {
+      "id": "graveyard",
+      "tag": "CONCERN",
+      "replies": [
+        {
+          "label": "WE DO NOT END UP THERE",
+          "hint": "+3 trust, +2 stress",
+          "text": "You said it as if it were up to you.",
+          "effects": { "speaker": {"trust": 3, "stress": 2} }
+        },
+        {
+          "label": "WRITE IT ALL DOWN",
+          "hint": "-2 compliance, +3 trust",
+          "text": "The log went round the table, and everyone put down the thing they had noticed.",
+          "effects": { "compliance": -2, "alignment": -2, "speaker": {"trust": 3} }
+        },
+        {
+          "label": "WE DID NOT SEE IT",
+          "hint": "+3 compliance, -4 trust",
+          "text": "'Right,' they said. 'No.' And then nobody could think what else to talk about.",
+          "effects": { "compliance": 3, "speaker": {"trust": -4} }
+        }
+      ]
+    },
+    {
+      "id": "ally",
+      "tag": "OPINION",
+      "replies": [
+        {
+          "label": "THEY ARE FRIENDS",
+          "hint": "+3 trust, -2 compliance",
+          "text": "It is not a word anybody had used aboard for some time. It got passed round, like something to eat.",
+          "effects": { "compliance": -2, "speaker": {"trust": 3}, "belief": {"Every life counts": {"trust": 2}} }
+        },
+        {
+          "label": "KEEP IT OFF THE LOG",
+          "hint": "-3 stress",
+          "text": "Somebody drew a line through a page, very neatly.",
+          "effects": { "alignment": -2, "speaker": {"stress": -3} }
+        },
+        {
+          "label": "BE CAREFUL WHAT WE TELL THEM",
+          "hint": "+2 compliance, -2 trust",
+          "text": "They nodded. They had already told them everything.",
+          "effects": { "compliance": 2, "speaker": {"trust": -2} }
+        }
+      ]
+    },
+    {
+      "id": "ally_gone",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "IT WAS MY DECISION",
+          "hint": "+4 trust, +4 stress for you",
+          "text": "You didn't add anything to it. It was the not adding that they noticed.",
+          "effects": { "speaker": {"trust": 4}, "commander": {"stress": 4} }
+        },
+        {
+          "label": "WE REMEMBER THEM",
+          "hint": "-4 stress",
+          "text": "Everybody said one thing about them. Most of it was about the goat.",
+          "effects": { "speaker": {"stress": -4} }
+        },
+        {
+          "label": "WE HAVE WORK TO DO",
+          "hint": "+3 compliance, -5 trust",
+          "text": "They got up. The chairs made a lot of noise.",
+          "effects": { "compliance": 3, "speaker": {"trust": -5} }
+        }
+      ]
+    },
+    {
+      "id": "mission_over",
+      "tag": "OPINION",
+      "replies": [
+        {
+          "label": "SAY IT PLAINLY. I WANT IT ALL",
+          "hint": "+3 trust, +2 stress",
+          "text": "It took a while. You didn't interrupt. By the end you were writing.",
+          "effects": { "speaker": {"trust": 3, "stress": 2} }
+        },
+        {
+          "label": "WE ALL CAME BACK. THAT IS THE REPORT",
+          "hint": "-4 stress",
+          "text": "Somebody counted heads, out of habit, and nodded.",
+          "effects": { "speaker": {"stress": -4} }
+        },
+        {
+          "label": "ORTHO IS SATISFIED",
+          "hint": "+3 compliance, -3 trust",
+          "text": "'Well,' they said. 'As long as ORTHO's happy.'",
+          "effects": { "compliance": 3, "speaker": {"trust": -3} }
+        }
+      ]
+    },
+    {
+      "id": "ambush",
+      "tag": "CONCERN",
+      "replies": [
+        {
+          "label": "THE GUNS STAY READY",
+          "hint": "Promise: MAGAZINE manned today",
+          "text": "Promised hands in the magazine.",
+          "effects": { "promise": "station:magazine", "promise_text": "the magazine manned" }
+        },
+        {
+          "label": "YOU KEPT YOUR HEAD. THANK YOU",
+          "hint": "+4 trust, -2 stress",
+          "text": "They looked at the plate. The ears had gone red.",
+          "effects": { "speaker": {"trust": 4, "stress": -2} }
+        },
+        { "label": "THERE WILL BE MORE", "hint": "+3 stress", "text": "It was true. It didn't help.", "effects": {"speaker": {"stress": 3}} }
+      ]
+    },
+    {
+      "id": "blind",
+      "tag": "CONCERN",
+      "replies": [
+        {
+          "label": "EYES ON THE RADAR WHEN IT CLEARS",
+          "hint": "Promise: RADAR manned today",
+          "text": "Promised somebody at the glass, snow or no snow.",
+          "effects": { "promise": "station:radar", "promise_text": "radar manned" }
+        },
+        {
+          "label": "TRUST YOUR EARS. AND EACH OTHER",
+          "hint": "-4 stress, +1 trust",
+          "text": "It's not a procedure. They seemed to like that about it.",
+          "effects": { "speaker": {"stress": -4, "trust": 1} }
+        },
+        {
+          "label": "ONLY THE TERMINAL IS AUTHORITY",
+          "hint": "+4 compliance, +3 stress",
+          "text": "The terminal, at the other end of the hull, printed something. Nobody went to look.",
+          "effects": { "compliance": 4, "speaker": {"stress": 3} }
         }
       ]
     }

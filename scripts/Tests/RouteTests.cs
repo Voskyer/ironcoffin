@@ -139,20 +139,30 @@ public static class RouteTests
         Check("march: work at a halt costs the watch it says", quiet.Sim.March.Delay == 0 && quiet.Sim.March.At == at && quiet.Sim.March.Walked == walked);
 
         int done = 0, halts = 0, longOnes = 0, met = 0;
-        var kinds = new HashSet<string>();
         for (int seed = 0; seed < 24; seed++)
         {
             var x = Rig(seed);
             x.Sim.March.Take(seed % 2 == 0 ? x.Sim.March.Map.Safest : x.Sim.March.Map.Shortest);
             bool needs = x.Sim.March.Must.Count > 0;
             var seen = Walk(x, c => c.Kind == "target" ? c.Options.FindIndex(o => o.Enabled) : -1);
-            kinds.UnionWith(seen);
             if (x.Sim.March.Done.Contains("live_fire")) done++;
             if (needs) { longOnes++; if (seen.Contains("halt")) halts++; }
-            if (seen.Any(k => k is "ambush" or "hail" or "anomaly" or "breakdown")) met++;
+            if (seen.Contains("anomaly") && !seen.Any(k => k is "ambush" or "contact" or "impact" or "hail") && x.Sim.Story.Has("proof_dump")) met++;
         }
         Check("mission 1: from the order to the shot, whatever the road, in every run", done == 24 && halts == longOnes && longOnes > 0, $"{done} of 24 finished, {halts} of {longOnes} long roads stopped");
-        Check("march: every journey meets something, and all four kinds turn up", met == 24 && new[] { "ambush", "hail", "anomaly", "breakdown" }.All(kinds.Contains), $"{met} met, {string.Join(" ", kinds)}");
+        Check("mission 1: every run passes the dumping ground, and in none of them does anybody attack", met == 24, $"{met} of 24");
+        var kinds = new HashSet<string>();
+        int later = 0;
+        for (int seed = 0; seed < 16; seed++)
+        {
+            var x = Rig(seed);
+            x.Sim.GiveMission("relay_mast");
+            x.Sim.March.Take(x.Sim.March.Map.Shortest);
+            var seen = Walk(x);
+            kinds.UnionWith(seen);
+            if (seen.Any(k => k is "ambush" or "hail" or "anomaly" or "breakdown")) later++;
+        }
+        Check("march: every later journey meets something, and all four kinds turn up", later == 16 && new[] { "ambush", "hail", "anomaly", "breakdown" }.All(kinds.Contains), $"{later} of 16, {string.Join(" ", kinds)}");
 
         var next = Rig(8);
         next.Sim.March.Take(next.Sim.March.Map.Shortest);
@@ -160,12 +170,14 @@ public static class RouteTests
         bool gone = next.Sim.March.Done.Contains("live_fire") && next.Sim.Story.Has("guns_proved");
         if (next.Cycle.Phase != DayPhase.Morning) next.Night();
         var got = next.Sim.March;
-        bool second = got.Mission?.Id == "relay_mast" && next.Aegis.Traffic.Any(t => t.Contains("MISSION 2"));
+        bool second = got.Mission?.Id == "relay_mast" && next.Sim.Story.Has("ally_met") && next.Sim.Story.Dossier.Any(d => d.Id == "mission_relay_mast");
         got.Take(got.Map.Shortest); Walk(next);
         got.Take(got.HasMission ? got.Map.Shortest : _ => new List<int>());
-        bool third = got.Mission?.Id == "long_patrol";
+        if (next.Cycle.Phase != DayPhase.Morning) next.Night();
+        bool third = got.Mission?.Id == "blind_zone" && next.Aegis.Traffic.Any(t => t.Contains("MISSION 3"));
+        if (got.HasMission) got.Take(got.Map.Shortest);
         Walk(next);
-        Check("missions: the next one comes with the morning traffic, and after the last the patrol goes on", gone && second && third && got.Done.Count >= 3 && (got.Mission?.Id ?? got.Following) == "long_patrol", string.Join(",", got.Done));
+        Check("missions: the second is given on the spot after the test, the third with the morning traffic, and after the last the patrol goes on", gone && second && third && got.Done.Count >= 3 && (got.Mission?.Id ?? got.Following) == "long_patrol", string.Join(",", got.Done));
         var idle = new StoryRig(3);
         Check("march: a run without a mission rolls no extra dice and never walks", !idle.Sim.March.HasMission && idle.Sim.MissionMorning() == "" && idle.Sim.March.Status(idle.Sim) == "HALTED");
         var late = Rig(5);
@@ -214,12 +226,12 @@ public static class RouteTests
             for (int i = 0; i < e.Options.Count; i++)
             {
                 var s = Rig(20 + i).Sim;
-                s.Ammo = 5f; s.SpareParts = 2f;
+                s.Ammo = 5f; s.SpareParts = 2f; s.Rations = 20f; s.Shells = 6f; s.Coolant = 40f;
                 var card = s.EncounterCard(e);
                 if (card.Voices.Count < 2 || card.Voices.Any(v => v.Who.IsCommander)) bad.Add($"{e.Id}: {card.Voices.Count} voices");
                 if (!card.Options[i].Enabled) { bad.Add($"{e.Id}: option {i + 1} shut with full stores"); continue; }
                 if (card.Options[i].Apply() == "") bad.Add($"{e.Id}: nothing said");
-                if (e.Options[i].Effects.ContainsKey("contact") && !(s.Threat.Active && s.Events.Count == 1)) bad.Add($"{e.Id}: no contact");
+                if (e.Options[i].Effects.ContainsKey("contact") && e.Options[i].Gun == "" && !(s.Threat.Active && s.Events.Count == 1)) bad.Add($"{e.Id}: no contact");
             }
         Check("encounters: every option of every one works, with at least two of the crew speaking first", bad.Count == 0, $"{RouteData.Encounters.Count} written. {string.Join("; ", bad.Take(4))}");
         var h = Rig(30).Sim;

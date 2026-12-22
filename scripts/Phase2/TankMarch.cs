@@ -25,12 +25,6 @@ public partial class TankScene
     int _groanIn = 3;
     public const float IncomingTime = 9f;
 
-    static readonly (string who, string station)[] BattlePosts =
-    {
-        ("hale", "wartable"), ("okafor", "radar"), ("brandt", "cannon"), ("volkova", "cannon2"), ("kessler", "radio"),
-        ("reyes", "reactor"), ("novak", "coolant"), ("tanaka", "medbay"), ("pereira", "magazine"),
-    };
-
     // ---------- the opening ----------
     public void BeginOpening()
     {
@@ -47,29 +41,14 @@ public partial class TankScene
         Sfx?.Play("klaxon", -8f);
     }
 
-    /// <summary>Everybody runs from under the hatch to a post. For show: the day has not begun and nobody is assigned anything.</summary>
-    void BattleStations()
-    {
-        _alarm = 0f;
-        Sfx?.Play("klaxon", -4f, 0.85f);
-        foreach (var (who, id) in BattlePosts)
-        {
-            if (LivingCrew.FirstOrDefault(c => c.Id == who) is not { } c) continue;
-            var st = StationById(id);
-            c.Speed = ShiftChangeSpeed;
-            c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, GridPos.Of(st.Deck, st.Access[0])));
-        }
-        SetDeck(0);
-    }
-
-    /// <summary>The map is put away for the first time: the ordinary day begins at the morning terminal.</summary>
+    /// <summary>The map is put away for the first time: the crew stay at their stations until the test is done.</summary>
     void EndOpening()
     {
         Opening.Close();
         Opening = null;
         _alarm = -1f;
-        foreach (var c in LivingCrew) { c.FinishPath(); c.Speed = WalkSpeed; }
-        Cycle.StartMorning();
+        Sim.HoldStations();
+        Cycle.HoldStations();
     }
 
     // ---------- the sector map ----------
@@ -114,7 +93,7 @@ public partial class TankScene
         if (!AtMap || !Sim.Commit()) { Sfx?.Play("denied"); return false; }
         Sfx?.Play("bank", -6f);
         Hint = RouteData.Line("committed");
-        if (Opening != null) CloseRoute(); else Replan();
+        if (Opening != null) CloseRoute(); else if (Sim.AtStations && Sim.March.Done.Count > 0) { RouteOpen = false; Cycle.StandDown(); } else Replan();
         return true;
     }
 

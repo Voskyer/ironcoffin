@@ -67,7 +67,7 @@ public partial class BriefingPanel : CanvasLayer
 
     void Rebuild(Briefing b)
     {
-        _title.Text = $"{Tank.Sim.DayLabel}  0630  -  BREAKFAST IN THE GALLEY";
+        _title.Text = Tank.Sim.StandingDown ? $"{Tank.Sim.DayLabel}  -  STAND-DOWN AT THE GALLEY TABLE" : $"{Tank.Sim.DayLabel}  0630  -  BREAKFAST IN THE GALLEY";
         foreach (var c in _cards.GetChildren().Concat(_replies.GetChildren())) c.QueueFree();
         var active = Active;
         if (b.Thought != "") _cards.AddChild(Wrapped($"(You, over the rim of the mug: {b.Thought})", 12, UiKit.AmberDim, Width - 60));
@@ -87,7 +87,7 @@ public partial class BriefingPanel : CanvasLayer
             btn.Pressed += () => Reply(idx);
             _replies.AddChild(btn);
         }
-        _done.Text = b.Unanswered == 0 ? "[ENTER] BREAK HUDDLE, PLAN THE DAY >" : $"LEAVE THE TABLE  ({b.Unanswered} UNANSWERED: -TRUST)";
+        _done.Text = b.Unanswered == 0 ? Tank.Sim.StandingDown ? "[ENTER] LET THEM REST UNTIL MORNING >" : "[ENTER] BREAK HUDDLE, PLAN THE DAY >" : $"LEAVE THE TABLE  ({b.Unanswered} UNANSWERED: -TRUST)";
         _done.AddThemeColorOverride("font_color", b.Unanswered == 0 ? UiKit.Phosphor : UiKit.Alarm);
     }
 

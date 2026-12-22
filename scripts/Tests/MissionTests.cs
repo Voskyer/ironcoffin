@@ -61,12 +61,8 @@ public static class MissionTests
         bool set = panel.Commit.IsVisibleInTree(); // the key itself, pressed the way a player does
         panel.Commit.EmitSignal(BaseButton.SignalName.Pressed);
         Settle(t);
-        Check("opening: with the road set the first day begins at the morning terminal", set && t.Opening == null && !t.RouteOpen && t.Cycle.Phase == DayPhase.Morning && s.March.Underway && t.Cycle.CanSave && deck.All(c => !c.IsMoving));
+        Check("opening: with the road set the crew stay at battle stations: no terminal, no breakfast, straight to walking", set && t.Opening == null && !t.RouteOpen && t.Planning && s.AtStations && !t.CareOpen && s.March.Underway && t.Cycle.CanSave);
 
-        if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Obey);
-        t.Cycle.CloseTerminal();
-        foreach (var l in t.Cycle.Briefing.Lines.ToList()) if (t.Cycle.Briefing.Current is { } line) t.Cycle.Briefing.Answer(line, 0);
-        t.Cycle.EndBriefing();
         Sheets(t);
         Sliders(main);
 
@@ -79,7 +75,7 @@ public static class MissionTests
             Settle(t);
             t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
         }
-        Check("march: a day's watches carry the hull along the road", t.Cycle.Phase == DayPhase.Morning && s.Day == 2 && s.March.WatchesLeft < km || !s.March.HasMission, $"{km} -> {s.March.WatchesLeft} watches, {s.March.Km} km");
+        Check("march: a day's watches carry the hull along the road", t.Planning && s.Day == 2 && s.March.WatchesLeft < km || s.March.Done.Count > 0, $"{km} -> {s.March.WatchesLeft} watches, {s.March.Km} km");
 
         // save on the road
         t.CallDeck(2);
@@ -90,13 +86,13 @@ public static class MissionTests
         bool back = main.ContinueRun();
         var n = main.Tank;
         Check("save/load: the mission, the sector, the road, the halts and the intercom come back exactly, without playing the opening again", wrote && back && n != t && Json.Stringify(n.Sim.March.Capture()) + Json.Stringify(n.Intercom.Capture()) == want
-            && string.Join("|", n.Sim.March.Map?.Legs ?? new()) == map && n.Opening == null && n.Cycle.Phase == DayPhase.Morning);
+            && string.Join("|", n.Sim.March.Map?.Legs ?? new()) == map && n.Opening == null && n.Planning && n.Sim.AtStations);
 
         var skip = Board(main);
         skip.Opening.Skip();
         bool boosted = skip.Sim.March.SteelUntil > 0 && skip.Opening.Step == OpeningStep.Route;
         skip.CloseRoute();
-        Check("opening: it can be skipped without losing the boost, and the road can be left for later", boosted && skip.Cycle.Phase == DayPhase.Morning && !skip.Sim.March.Underway && skip.Sim.March.HasMission);
+        Check("opening: it can be skipped without losing the boost, and the road can be left for later", boosted && skip.Planning && skip.Sim.AtStations && !skip.Sim.March.Underway && skip.Sim.March.HasMission);
         SaveGame.Delete();
     }
 

@@ -48,7 +48,7 @@ public sealed partial class TankSim
     public int NextSeed() => _rng.Next();
 
     public bool Staffed(string id) => StaffCount(id) > 0;
-    public bool RadarOnline => Staffed("radar") && !SilentRunning;
+    public bool RadarOnline => Staffed("radar") && !SilentRunning && !RadarJammed;
     public float ReactorStability => Mathf.Clamp(100f - Mathf.Max(0f, Heat - 30f) * 1.25f, 0f, 100f);
     public float Morale => !Living.Any() ? 0f : 100f - Living.Average(h => h.Stress);
     public string DayLabel => $"DAY {Day}";
@@ -121,7 +121,7 @@ public sealed partial class TankSim
 
     void ResolveReactor()
     {
-        float d = Staffed("reactor") ? -12f : (SilentRunning ? 5f : 12f) * (RoundsIn(Zone.Engineering) ? 0.5f : 1f); // rounds halve the drift
+        float d = Staffed("reactor") || StandingDown ? -12f : (SilentRunning ? 5f : 12f) * (RoundsIn(Zone.Engineering) ? 0.5f : 1f); // rounds halve the drift
         if (Staffed("coolant") && Coolant > 0f) { d -= 12f; Coolant = Mathf.Max(0f, Coolant - 5f); }
         Heat = Mathf.Clamp(Heat + d, 20f, 120f);
         if (Heat >= 100f)

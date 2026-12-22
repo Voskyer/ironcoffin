@@ -11,5 +11,11 @@
     { "id": "torpedo", "name": "TORPEDOES", "chance": 0.85, "shells": 2, "noise": 45, "hull_cost": 3, "range_sure": 30, "miss_leaves_at": 60 }
   ],
   "hull": { "impact_damage": 12, "impact_damage_defended": 6 },
+  "ambush": { "mines_chance": 0.70, "scramble_penalty": 0.10, "blind_penalty": 0.15 },
+  "classes": [
+    { "kind": "SIEGE WALKER", "hit": 0.10, "damage": 1.5, "note": "Slow, tall and heavily armed. Easy to hit. Do not let it reach us." },
+    { "kind": "STRIDER PACK", "hit": -0.10, "damage": 0.75, "note": "Light, quick and never where the last echo was. The bolters see them better than the main guns do." },
+    { "kind": "BOARDING SWARM", "hit": -0.20, "damage": 1.0, "note": "Dozens of small engines with ladders. A main gun is the wrong answer." }
+  ],
   "stores": { "ammo_per_packed_shell": 4, "filter_days": 3 }
 }

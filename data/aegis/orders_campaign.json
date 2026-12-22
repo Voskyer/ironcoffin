@@ -1,0 +1,107 @@
+{
+  "_readme": "Orders that belong to the campaign (v0.17). Fields: data/README.md.",
+  "orders": [
+    {
+      "id": "41-MERCY",
+      "category": "war",
+      "follow_up": true,
+      "title": "Correct the list",
+      "text": "THERE ARE NO OTHER HULLS IN YOUR SECTOR. A HULL PAINTED GREEN IS IN YOUR SECTOR. IF SIGHTED, FIRE UNTIL THE FIRST STATEMENT IS TRUE.",
+      "obey": {
+        "text": "YES, you type. The word sits there. A.E.G.I.S. thanks you, by rank and by name, and for once the name is spelled correctly.",
+        "effects": {
+          "compliance": 10,
+          "alignment": 8,
+          "others": { "trust": -6 },
+          "crew": { "stress": 4 },
+          "flags": ["ally_hunted"],
+          "schedule": [{"id": "ally_hunted_card", "days": 2}]
+        }
+      },
+      "defy": {
+        "text": "There is nothing green in our sector, you type. There is a pause of eleven minutes. THAT IS WHAT WE SAID, it prints.",
+        "effects": { "compliance": -8, "alignment": -8, "others": {"trust": 4}, "schedule": [{"id": "ally_distress", "days": 3}] }
+      },
+      "defer": { "text": "You ask which shade of green.", "effects": {} }
+    },
+    {
+      "id": "50-LEDGER",
+      "category": "moral",
+      "day_from": 7,
+      "requires": ["missions>=2"],
+      "title": "Loss is a category",
+      "text": "REPORT THE LAST ENGAGEMENT AS A VICTORY. LIST AMMUNITION SPENT. DO NOT LIST WHO WAS IN IT.",
+      "obey": { "text": "You send a figure. It comes back rounded up.", "effects": {"compliance": 8, "alignment": 5, "crew": {"stress": 3}, "shells": 1} },
+      "defy": {
+        "text": "You list them. As many as you could see, and what they were wearing. The printer accepts every line and gives no receipt.",
+        "effects": { "compliance": -8, "alignment": -6, "others": {"trust": 3} }
+      },
+      "defer": { "text": "You ask for a longer form.", "effects": {} }
+    },
+    {
+      "id": "51-HEADING",
+      "category": "loyalty",
+      "day_from": 5,
+      "requires": ["mission:blind_zone"],
+      "title": "There was only one heading",
+      "text": "YOU MAY RECEIVE ORDERS THAT CONTRADICT THIS ORDER. ONE OF THEM IS THIS ORDER. CONFIRM THAT YOU UNDERSTAND.",
+      "obey": { "text": "You confirm. It seems relieved, if a printer can be.", "effects": {"compliance": 7, "alignment": 4, "crew": {"stress": 4}} },
+      "defy": {
+        "text": "You decline to understand. It is the first time anybody has ever done that, and for a full minute it prints nothing but the date.",
+        "effects": { "compliance": -6, "alignment": -5, "others": {"trust": 2}, "flags": ["proof_heading"] }
+      },
+      "defer": { "text": "You ask it to repeat the question. It asks you to repeat the answer.", "effects": {} }
+    },
+    {
+      "id": "52-TITHE",
+      "category": "rationing",
+      "day_from": 8,
+      "requires": ["rations>=10", "missions>=2"],
+      "title": "The sector's share",
+      "text": "A RELIEF COLUMN WILL PASS TONIGHT. IT WILL NOT STOP. LEAVE ONE DAY'S FOOD BESIDE THE ROAD FOR IT. DO NOT ASK WHO IT RELIEVES.",
+      "obey": {
+        "text": "You leave it, squared off, with a cloth over it. In the morning the cloth is folded.",
+        "effects": { "compliance": 9, "rations": -6, "alignment": 3, "others": {"trust": -3} }
+      },
+      "defy": {
+        "text": "You keep it. Something passes in the night, long and slow and on many feet. It stops, after all. For about as long as it takes to count.",
+        "effects": { "compliance": -9, "alignment": -4, "crew": {"stress": 5} }
+      },
+      "defer": { "text": "You ask how many mouths. ONE, it says.", "effects": {} }
+    },
+    {
+      "id": "53-SPARE",
+      "category": "reactor",
+      "day_from": 6,
+      "requires": ["missions>=1"],
+      "title": "Surplus margin",
+      "text": "YOUR CORE IS RATED FOR FORTY. YOU ARE NINE. RUN IT FOR FORTY. THE SURPLUS WILL BE COLLECTED.",
+      "obey": {
+        "text": "The needle goes up and stays there, trembling. Outside, for an hour, every dead lamp along the road is lit.",
+        "effects": { "compliance": 9, "heat": 22, "alignment": 3, "crew": {"stress": 3} }
+      },
+      "defy": {
+        "text": "You run it for nine. COLLECTION FAILED, it notes. It does not say who had come to collect.",
+        "effects": { "compliance": -8, "alignment": -4, "flags": ["proof_surplus"] }
+      },
+      "defer": { "text": "You ask what for. HEATING, it says.", "effects": {} }
+    },
+    {
+      "id": "54-NEXT",
+      "category": "war",
+      "day_from": 10,
+      "requires": ["missions>=3"],
+      "title": "The next crew",
+      "text": "PREPARE THE HULL FOR HANDOVER. NO DATE HAS BEEN SET. LABEL EVERYTHING. LEAVE THE BUNKS MADE.",
+      "obey": {
+        "text": "They label everything. By evening you cannot open a drawer without being told what it is by somebody who expects to be dead.",
+        "effects": { "compliance": 9, "alignment": 5, "crew": {"stress": 7} }
+      },
+      "defy": {
+        "text": "NO, you type. After some thought you add: WE LIVE HERE. {survivor} asks for a copy of that.",
+        "effects": { "compliance": -9, "alignment": -9, "others": {"trust": 5}, "crew": {"stress": -4} }
+      },
+      "defer": { "text": "You ask when. It says you will be told by the next crew.", "effects": {} }
+    }
+  ]
+}

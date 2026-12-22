@@ -34,6 +34,14 @@ public static class GunTable
     /// <summary>One number of one weapon (0 if it has none). A weapon may borrow another's: "same_as".</summary>
     public static float N(string id, string key) => !Guns.TryGetValue(id, out var g) ? 0f : g.ContainsKey(key) ? Sv.F(g, key) : g.ContainsKey("same_as") ? N(Sv.S(g, "same_as"), key) : 0f;
     public static float Hull(string key) => Sv.F(Sv.D(Root, "hull"), key);
+    /// <summary>A shot fired from an ambush card, by whoever reaches the gun first.</summary>
+    public static float Ambush(string key) => Sv.F(Sv.D(Root, "ambush"), key);
+    static Dict Class(string kind) => DataFile.Objects(Root, "classes").FirstOrDefault(c => Sv.S(c, "kind") == kind) ?? new Dict();
+    /// <summary>What makes one kind of contact different: how easy it is to hit, how hard it hits, and a line for the card.</summary>
+    public static float ClassHit(string kind) => Sv.F(Class(kind), "hit");
+    public static float ClassDamage(string kind) => Sv.F(Class(kind), "damage", 1f);
+    public static string ClassNote(string kind) => Sv.S(Class(kind), "note");
+    public static IEnumerable<string> Classes => DataFile.Objects(Root, "classes").Select(c => Sv.S(c, "kind"));
     public static float Stores(string key) => Sv.F(Sv.D(Root, "stores"), key);
 
     /// <summary>Read the file again. A file that does not pass is refused and the old numbers stay; the problem comes back as text.</summary>
@@ -68,6 +76,9 @@ public static class GunTable
         }
         foreach (string key in new[] { "impact_damage", "impact_damage_defended" }) if (Hull(key) <= 0f) bad.Add($"gunnery: hull.{key} must be above 0");
         foreach (string key in new[] { "ammo_per_packed_shell", "filter_days" }) if (Stores(key) < 1f) bad.Add($"gunnery: stores.{key} must be 1 or more");
+        foreach (string key in new[] { "mines_chance", "scramble_penalty", "blind_penalty" }) if (Ambush(key) is <= 0f or > 1f) bad.Add($"gunnery: ambush.{key} must be between 0 and 1");
+        foreach (var c in DataFile.Objects(Root, "classes"))
+            if (Sv.S(c, "kind") == "" || Sv.S(c, "note") == "" || Sv.F(c, "damage", 1f) is < 0.25f or > 3f || System.Math.Abs(Sv.F(c, "hit")) > 0.5f) bad.Add($"gunnery: class '{Sv.S(c, "kind")}' needs kind, note, hit (-0.5 to 0.5) and damage (0.25 to 3)");
         bad.AddRange(Errors);
         return bad;
     }

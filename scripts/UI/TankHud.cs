@@ -169,8 +169,9 @@ public partial class TankHud : CanvasLayer
         string phase = c.Phase switch
         {
             DayPhase.Morning => "MORNING TERMINAL",
-            DayPhase.Briefing => "BREAKFAST BRIEFING",
-            DayPhase.Planning => "PLANNING (PAUSED)",
+            DayPhase.Briefing => s.StandingDown ? "STAND-DOWN: FIRST MEAL" : "BREAKFAST BRIEFING",
+            DayPhase.Planning => s.AtStations ? "BATTLE STATIONS (PAUSED)" : "PLANNING (PAUSED)",
+            DayPhase.Resolving when s.StandingDown => $"STAND-DOWN - {c.WatchLabel}",
             DayPhase.Resolving => $"RESOLVING - {c.WatchLabel}",
             DayPhase.Event => $"EVENT - {c.WatchLabel}",
             DayPhase.Opening => "BATTLE STATIONS",
@@ -187,9 +188,9 @@ public partial class TankHud : CanvasLayer
         _deckName.Text = "> " + TankLayout.DeckNames[Tank.CurrentDeck];
         bool plan = Tank.Planning;
         _left.Visible = _right.Visible = c.Phase is not (DayPhase.Briefing or DayPhase.Opening);
-        _care.Disabled = !plan;
+        _care.Disabled = !plan || s.AtStations;
         UiKit.Lit(_care, plan && Tank.CareOpen);
-        _issue.Text = $"Food {s.FoodIssue:0.#}/{s.Rations:0.#}   Water {s.WaterIssue:0.#}/{s.Water:0.#}" +
+        _issue.Text = s.AtStations ? "Galley shut: battle stations" : $"Food {s.FoodIssue:0.#}/{s.Rations:0.#}   Water {s.WaterIssue:0.#}/{s.Water:0.#}" +
                       (s.QuotaDays > 0 ? $"\nA.E.G.I.S. quota {s.FoodQuota:0.##}{(s.OverQuota ? "  OVER" : "")}" : "");
         _issue.AddThemeColorOverride("font_color", s.OverQuota || s.FoodIssue > s.Rations || s.WaterIssue > s.Water ? UiKit.Alarm : UiKit.PhosphorDim);
         _duty.Disabled = !plan;
@@ -198,8 +199,8 @@ public partial class TankHud : CanvasLayer
         UiKit.Lit(_radio, plan && Tank.RadioOpen);
         _scope.Disabled = !plan;
         UiKit.Lit(_scope, plan && Tank.ScopeOpen);
-        _guns.Disabled = !plan;
-        UiKit.Lit(_guns, plan && Tank.GunsOpen);
+        _guns.Disabled = !(plan || c.Phase == DayPhase.Resolving);
+        UiKit.Lit(_guns, Tank.GunsOpen);
         _map.Disabled = !(plan || c.Phase == DayPhase.Resolving) || !s.March.HasMission;
         UiKit.Lit(_map, Tank.RouteOpen);
         _pipe.Disabled = !(plan || c.Phase == DayPhase.Resolving);
@@ -209,6 +210,7 @@ public partial class TankHud : CanvasLayer
         UiKit.Lit(_silent, s.SilentRunning, UiKit.Alarm);
         _silentStripe.Visible = s.SilentRunning;
         _endDay.Disabled = !plan;
+        _endDay.Text = s.MustPlot ? "PLOT THE COURSE [M]" : s.AtStations ? "WALK ON [ENTER]" : "END DAY [ENTER]";
         _progress.Text = c.Phase is DayPhase.Resolving or DayPhase.Event
             ? $"WATCH {Mathf.Min(s.Watch + 1, s.WatchesPerDay)}/{s.WatchesPerDay}  " + new string('#', s.Watch * 4).PadRight(s.WatchesPerDay * 4, '.')
             : "";

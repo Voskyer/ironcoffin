@@ -41,6 +41,8 @@ public partial class TankScene
 
         CloseSheets();
         SetDeck(Sv.I(tank, "deck", 1));
-        Hint = Planning ? "RESUMED. Set crew care [C], duty board [Z], END DAY when ready." : "";
+        _heldDay = Sim.Day;
+        if (Planning && Sim.MustPlot) RouteOpen = true;
+        Hint = Planning && Sim.AtStations ? Sim.MustPlot ? PlotFirst : "RESUMED at battle stations. WALK ON [ENTER] when you are ready." : Planning ? "RESUMED. Set crew care [C], duty board [Z], END DAY when ready." : "";
     }
 }

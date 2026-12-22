@@ -124,6 +124,34 @@
     "theft": [
       "One ration, between two and four this morning. I know who. I'd sooner know why, and I'd rather hear you ask than hear me tell.",
       "Someone took food. Three people at this table have been too loud about it, and one's been too quiet. Look at the quiet one."
+    ],
+    "first_meal": [
+      "Watch them. First ten minutes, nobody speaks. Then everybody does. That is what it looks like when people find out they lived.",
+      "I used to sit people down to a hot meal before I asked them things. I'd like it noted that tonight I'm only eating."
+    ],
+    "graveyard": [
+      "I wrote dispatch notes for hulls 'withdrawn for refit'. A hundred and nine of them. I always wondered who had such a large workshop.",
+      "They took the plates and left one. That's not carelessness. Somebody in that work party wanted us to find it."
+    ],
+    "ally": [
+      "Marrow doesn't lie. It's extraordinary. I keep listening for it. She just says things.",
+      "Renn times the replies. Eleven years I sat at the other end of that, and a girl with one headphone found the hole in it."
+    ],
+    "ally_gone": [
+      "I know how that report will be worded. 'Contact ceased.' I invented that wording.",
+      "Everybody at this table is composing a sentence and not saying it. I'll give you mine: I'd have lied for them."
+    ],
+    "mission_over": [
+      "They thanked us by name. They only do that when they're about to stop using it.",
+      "The report was accepted without a query. I've written thousands. There is always a query."
+    ],
+    "ambush": [
+      "Somebody sold our road. It's a short list. One of the names on it is bolted to the floor of Deck 1.",
+      "They hesitated. Did you hear? Half a second on the band before they fired. They'd been told there would be nobody in here."
+    ],
+    "blind": [
+      "The voices out here contradict each other, but they breathe in the same places. One throat, several scripts.",
+      "I'd stop answering your own name on the radio for a few days, if I were you."
     ]
   },
   "requests": [
@@ -140,9 +168,21 @@
           "label": "GOOD. WE'LL DO IT",
           "hint": "Promise: RADIO / COMMS manned today",
           "text": "Agreed: the radio gets someone today.",
-          "effects": { "promise": "station:radio", "promise_text": "radio / comms staffed" }
+          "effects": {
+            "promise": "station:radio",
+            "promise_text": "radio / comms staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
@@ -158,15 +198,34 @@
           "label": "TEN MINUTES",
           "hint": "-friction between the worst pair. +stress for both.",
           "text": "They came out of the washroom together, pale and polite. They've been holding doors for each other since.",
-          "effects": { "friction_top": -14, "rivals": { "stress": 6 }, "speaker": { "trust": 3 } }
+          "effects": {
+            "friction_top": -14,
+            "rivals": {
+              "stress": 6
+            },
+            "speaker": {
+              "trust": 3
+            }
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
       "id": "burn_my_file",
       "tag": "REQUEST",
-      "requires": [ "day>=3" ],
+      "requires": [
+        "day>=3"
+      ],
       "lines": [
         "There's a file on me in the terminal. What I did before the ship. I'd like you to hear it from me before it decides you should hear it from it."
       ],
@@ -176,9 +235,17 @@
           "hint": "It is not a nice story. +trust.",
           "text": "She told it standing up, without adjectives. She made crews agree that things had not happened. She was good at it. 'That's all,' she said. 'That's the whole of it. I wanted one person to have the original.'",
           "effects": {
-            "speaker": { "trust": 14, "stress": -10, "resentment": -6 },
-            "commander": { "stress": 5 },
-            "flags": [ "kessler_told_you" ],
+            "speaker": {
+              "trust": 14,
+              "stress": -10,
+              "resentment": -6
+            },
+            "commander": {
+              "stress": 5
+            },
+            "flags": [
+              "kessler_told_you"
+            ],
             "record": {
               "kind": "LOG",
               "id": "kessler_file",
@@ -194,15 +261,31 @@
           "label": "I DON'T NEED TO KNOW",
           "hint": "She files that away. It may come back.",
           "text": "'You do,' she said. 'But I've noted that you said so.'",
-          "effects": { "speaker": { "trust": -3, "stress": 4 }, "schedule": [ { "id": "kessler_file_printed", "days": 2 } ] }
+          "effects": {
+            "speaker": {
+              "trust": -3,
+              "stress": 4
+            },
+            "schedule": [
+              {
+                "id": "kessler_file_printed",
+                "days": 2
+              }
+            ]
+          }
         }
       ]
     },
     {
       "id": "question_warden",
       "tag": "REQUEST",
-      "requires": [ "stewards_awake", "!rogue" ],
-      "lines": [ "I want an hour with WARDEN. Alone, door shut. It thinks it's the best listener aboard. I'd like to correct that." ],
+      "requires": [
+        "stewards_awake",
+        "!rogue"
+      ],
+      "lines": [
+        "I want an hour with WARDEN. Alone, door shut. It thinks it's the best listener aboard. I'd like to correct that."
+      ],
       "options": [
         {
           "label": "AN HOUR",
@@ -210,8 +293,13 @@
           "text": "Fifty-eight minutes. She came out and washed her face. 'It broke first,' she said. 'It said the thing it's most afraid of is a crew that compares notes. Then it asked me if I was sleeping.'",
           "effects": {
             "steward_pressure": 4,
-            "speaker": { "stress": 10, "trust": 8 },
-            "flags": [ "proof_warden_interview" ],
+            "speaker": {
+              "stress": 10,
+              "trust": 8
+            },
+            "flags": [
+              "proof_warden_interview"
+            ],
             "record": {
               "kind": "LOG",
               "id": "warden_interview",
@@ -227,13 +315,24 @@
           "label": "NOT ALONE",
           "hint": "CANTOR sits in, and writes it all down.",
           "text": "It went badly. WARDEN was charming, and CANTOR read out every pause. Kessler came out almost smiling. 'I'd hire the other one,' she said.",
-          "effects": { "speaker": { "trust": 3, "stress": 2 }, "steward_pressure": 1 }
+          "effects": {
+            "speaker": {
+              "trust": 3,
+              "stress": 2
+            },
+            "steward_pressure": 1
+          }
         },
         {
           "label": "LEAVE IT BE",
           "hint": "-trust",
           "text": "'It said you'd say that,' she said. 'It said it an hour ago.'",
-          "effects": { "speaker": { "trust": -5, "stress": 4 } }
+          "effects": {
+            "speaker": {
+              "trust": -5,
+              "stress": 4
+            }
+          }
         }
       ]
     }
@@ -320,6 +419,42 @@
     "order_bad": [
       "Anger's a tell. Now I know what you're afraid of. So does anybody else who was listening.",
       "I'll do it. If you raise your voice, though, raise it on purpose."
+    ],
+    "mission_test": [
+      "You fired, and somebody took a photograph. There was a flash on the ridge before ours. I've been waiting for you to ask.",
+      "A test is only a test if they'd mind you failing. Did you feel they would have minded?"
+    ],
+    "mission_ops": [
+      "I've worked out what the missions have in common. Nobody we meet is ever asked about afterwards.",
+      "You're giving orders more quietly than you did. They lean in to hear. It's effective. Is it on purpose?"
+    ],
+    "ally_new": [
+      "Two printers, two lies, same second. That's the first time anybody has ever been able to hold both sheets. They won't let it happen again.",
+      "The big one, Hask. He stood between her and our guns the whole time and talked about cheese. That's training. Or it's love."
+    ],
+    "ally_good": [
+      "I've been burying things for Command all my life. It's a novelty to be hiding something that's alive.",
+      "If they ask me about the Small Mercy, I've got nine different stories and they all check. I was very good at my job."
+    ],
+    "ally_bad": [
+      "I won't tell you it's not your fault. You'd hear me say it, and you'd know the tone.",
+      "They have her voice now. I know how that's done. I know how long it takes. Don't ask me."
+    ],
+    "ortho_known": [
+      "In eleven years I never had a superior with a face. One gets used to it. That's the frightening part.",
+      "ORTHO never makes a mistake. I know, because correcting the record was my department."
+    ],
+    "ortho_far": [
+      "We were told to put 'ORBIT' in every document. Nobody ever told us which. I should have asked. People who asked got moved.",
+      "So who answers in the meantime? The terminal replies in a second. ORTHO needs eleven minutes. Someone is guessing what it would say."
+    ],
+    "mission_unfired": [
+      "You lied to them in nine words. Good. The mistake people make is the tenth.",
+      "They accepted it. Not believed, accepted. There's a folder for that. Congratulations, you're in a folder."
+    ],
+    "ally_shame": [
+      "I used to be on the other end of that order. I never saw what it landed on. I would have liked to go on not seeing.",
+      "You'll look for a way to say it that you can live with. I can sell you several. None of them lasts."
     ]
   }
 }

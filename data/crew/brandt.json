@@ -7,8 +7,15 @@
       "I dreamed about a sausage, boss. It left me. For another man.",
       "I've started reading the label on the pucks. For the plot."
     ],
-    "thirst": [ "Coffee doesn't count as water. I checked.", "I'd kill for a drink. A proper one. I'd maim for water.", "My tongue's a boot. Left one." ],
-    "hygiene": [ "I smell like the inside of the gun. The gun smells better.", "I scraped my neck with a spoon this morning. Got enough for a second Brandt." ],
+    "thirst": [
+      "Coffee doesn't count as water. I checked.",
+      "I'd kill for a drink. A proper one. I'd maim for water.",
+      "My tongue's a boot. Left one."
+    ],
+    "hygiene": [
+      "I smell like the inside of the gun. The gun smells better.",
+      "I scraped my neck with a spoon this morning. Got enough for a second Brandt."
+    ],
     "fatigue": [
       "I nodded off on the trigger, boss. Lucky it wasn't loaded.",
       "Saw two of you just now. Didn't like either of them. I need a kip.",
@@ -23,8 +30,14 @@
       "I shoot who you point at, boss. Lately I look at who you're standing next to.",
       "I'm not sulking. Sulking's free. I'd be doing more of it."
     ],
-    "favoured": [ "Extra on my plate. What do you want shot?", "Either you like me or there's something I'm meant to do for this. I'll eat it while you decide." ],
-    "shorted": [ "Short plate. That's all right. I'll just aim short.", "I see. The gunner eats when there's something to shoot. Bring me something to shoot." ],
+    "favoured": [
+      "Extra on my plate. What do you want shot?",
+      "Either you like me or there's something I'm meant to do for this. I'll eat it while you decide."
+    ],
+    "shorted": [
+      "Short plate. That's all right. I'll just aim short.",
+      "I see. The gunner eats when there's something to shoot. Bring me something to shoot."
+    ],
     "impact": [
       "Something knocked on my hull last night. I'd like to knock back.",
       "It hit us and I had a shell in the rack and nobody at the glass. Don't do that to me again.",
@@ -47,12 +60,18 @@
       "You put one of ours up the ladder. I've shot people for less and felt better about it.",
       "I keep looking at the gun and thinking: that's the honest way. You point it, it goes off. Not a form. Not a ladder."
     ],
-    "hatch": [ "You opened it. Good. I've been staring at that wheel for a week like a dog at a door.", "So what's it like? No, don't. Yes. Go on. What's it like?" ],
+    "hatch": [
+      "You opened it. Good. I've been staring at that wheel for a week like a dog at a door.",
+      "So what's it like? No, don't. Yes. Go on. What's it like?"
+    ],
     "scope": [
       "'{last_scope}'. Through my scope. That's my glass, boss. Next time something's worth seeing, I want to be the one squinting.",
       "I've been told for ten years what's out there to shoot. First time anyone's let me look."
     ],
-    "radio": [ "'{last_radio}'. Great. Now the wireless has opinions as well.", "Whoever that was, they sounded more scared than us. I didn't think that was allowed." ],
+    "radio": [
+      "'{last_radio}'. Great. Now the wireless has opinions as well.",
+      "Whoever that was, they sounded more scared than us. I didn't think that was allowed."
+    ],
     "steward": [
       "One of the tin-heads was looking at the shell rack. Just looking.",
       "Tin-head opened the breech last night. Closed it again. Didn't load. Just wanted me to know it can.",
@@ -70,19 +89,34 @@
       "Ten years on that ship and the whole time there's two of THOSE packed in the hold like tinned ham? What do they eat? Don't tell me. I know what they eat.",
       "Right. So that's why there were eleven seats and nine of us. I've been putting my feet up on that thing's chair."
     ],
-    "reactor": [ "It's hot enough to cook on down there. Not a joke. I cooked on it.", "The core's humming flat. I've a good ear. Ask the gun." ],
-    "dark": [ "I can see my breath and I can't see my hands. Lovely home.", "Silent running. I've had girlfriends do this to me. It was warmer." ],
+    "reactor": [
+      "It's hot enough to cook on down there. Not a joke. I cooked on it.",
+      "The core's humming flat. I've a good ear. Ask the gun."
+    ],
+    "dark": [
+      "I can see my breath and I can't see my hands. Lovely home.",
+      "Silent running. I've had girlfriends do this to me. It was warmer."
+    ],
     "friction": [
       "Keep {rival} off my watch, boss. I'm a patient man with a very small patience.",
       "{rival} looked at my hands this morning. The way you look at a dog's. I didn't care for it."
     ],
-    "obeyed": [ "So A.E.G.I.S. says jump and we jump. Great.", "'{last_order}.' Fine. I've followed worse. Not much worse." ],
-    "defied": [ "Told the terminal where to stick it, did you? I'd have paid to watch.", "You said no to '{last_order}'. Do it again tomorrow. It's good for my digestion." ],
+    "obeyed": [
+      "So A.E.G.I.S. says jump and we jump. Great.",
+      "'{last_order}.' Fine. I've followed worse. Not much worse."
+    ],
+    "defied": [
+      "Told the terminal where to stick it, did you? I'd have paid to watch.",
+      "You said no to '{last_order}'. Do it again tomorrow. It's good for my digestion."
+    ],
     "track_system": [
       "We're the terminal's good dog now, are we? Tell me when it's time to roll over.",
       "I'm a soldier, boss. I'll follow. I'd just like to follow something with a face."
     ],
-    "track_defiant": [ "So it's mutiny. Good. Always wanted to be in one. Do we get hats?", "No Command, no orders, no pension. I've had worse postings. This one's got you in it." ],
+    "track_defiant": [
+      "So it's mutiny. Good. Always wanted to be in one. Do we get hats?",
+      "No Command, no orders, no pension. I've had worse postings. This one's got you in it."
+    ],
     "cantor": [
       "Told CANTOR to hold this shell. Went for a leak, had a coffee, forgot. Two hours later it's still holding the shell. Arms straight out. I respect that. I'm scared of that.",
       "CANTOR's all right. You point it, it goes. It's a gun. I know where I am with a gun, boss. It's all in who's pointing."
@@ -94,82 +128,264 @@
     "theft": [
       "Somebody's nicked a tin. Wasn't me. If it was me it'd have been a bottle.",
       "Locker's been jimmied. Neat job. I'd shake their hand, and then I'd break it. We're all hungry, boss."
+    ],
+    "first_meal": [
+      "Right. Nobody talk to me until I've finished this. ...It's terrible. Is there more?",
+      "Hands have stopped. Look at that. Took a whole bowl of soup. Someone write down the dose."
+    ],
+    "graveyard": [
+      "A hundred and twelve hulls and not one shell hole I'd call honest. They weren't fought, boss. They were put down.",
+      "I looked at the breeches going past. All open. All clean. They never got a round off, any of 'em."
+    ],
+    "ally": [
+      "That Hask can lift a breech block on his own. I'm not jealous. I'd just like it known that I could too, once.",
+      "I like the Mercy. Four people, one gun, no sense at all. Proper crew."
+    ],
+    "ally_gone": [
+      "I owe Hask a drink. Bad thing to owe a man. You end up carrying it.",
+      "Don't say it was the right call. Don't say it was the wrong one either. Just pass the bottle, boss."
+    ],
+    "mission_over": [
+      "Job done. Nobody's clapping. I've noticed nobody's ever clapping.",
+      "Did we win? I can never tell. What was it, again?"
+    ],
+    "ambush": [
+      "They got the drop on us and we got the rest. Check the log, it's all in there. I even spelled things.",
+      "You want to know what I think in an ambush? Nothing. It's lovely. It's afterwards I don't care for."
+    ],
+    "blind": [
+      "Can't shoot what I can't see. I mean I CAN. I'd just be doing it for the exercise.",
+      "Give me a bearing, give me a smell, give me anything. This is like playing darts in a cupboard."
     ]
   },
   "requests": [
     {
-      "id": "scope_watch", "tag": "SUGGESTION", "repeat": true,
-      "lines": [ "Give me a body on the scope today. If it comes back I want to be ready.", "Somebody at the glass today, boss. A gun without eyes is a very heavy ornament." ],
+      "id": "scope_watch",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Give me a body on the scope today. If it comes back I want to be ready.",
+        "Somebody at the glass today, boss. A gun without eyes is a very heavy ornament."
+      ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: PERISCOPE / SCOPE manned today", "text": "Agreed: the scope gets someone today.",
-          "effects": { "promise": "station:scope", "promise_text": "periscope / scope staffed" }
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: PERISCOPE / SCOPE manned today",
+          "text": "Agreed: the scope gets someone today.",
+          "effects": {
+            "promise": "station:scope",
+            "promise_text": "periscope / scope staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "tape_corner", "tag": "SUGGESTION", "repeat": true,
-      "lines": [ "There's a tape player in the corner. One night, Commander. One tape.", "Downtime corner, tonight, a body in it having a good time. Morale. I read about it." ],
+      "id": "tape_corner",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "There's a tape player in the corner. One night, Commander. One tape.",
+        "Downtime corner, tonight, a body in it having a good time. Morale. I read about it."
+      ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: somebody OFF DUTY today", "text": "Agreed: somebody gets the downtime corner today.",
-          "effects": { "promise": "station:entertainment", "promise_text": "downtime corner staffed" }
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: somebody OFF DUTY today",
+          "text": "Agreed: somebody gets the downtime corner today.",
+          "effects": {
+            "promise": "station:entertainment",
+            "promise_text": "downtime corner staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "the_bottle", "tag": "REQUEST", "requires": [ "day>=2" ],
-      "lines": [ "Volkova's got my bottle in the locker. It came down in my boot from the ship and it's mine. I'm asking nicely. Look at me asking nicely." ],
+      "id": "the_bottle",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=2"
+      ],
+      "lines": [
+        "Volkova's got my bottle in the locker. It came down in my boot from the ship and it's mine. I'm asking nicely. Look at me asking nicely."
+      ],
       "options": [
         {
-          "label": "GIVE HIM THE BOTTLE", "hint": "Brandt: calm, grateful, useless tomorrow. Volkova is overruled.",
+          "label": "GIVE HIM THE BOTTLE",
+          "hint": "Brandt: calm, grateful, useless tomorrow. Volkova is overruled.",
           "text": "He held it up to the light like a relic. He was no good to anyone until the dog watch.",
-          "effects": { "speaker": { "stress": -18, "trust": 10, "fatigue": 15 }, "who": { "volkova": { "trust": -5 } }, "friction": { "brandt|volkova": 10, "brandt|tanaka": 8 } }
+          "effects": {
+            "speaker": {
+              "stress": -18,
+              "trust": 10,
+              "fatigue": 15
+            },
+            "who": {
+              "volkova": {
+                "trust": -5
+              }
+            },
+            "friction": {
+              "brandt|volkova": 10,
+              "brandt|tanaka": 8
+            }
+          }
         },
         {
-          "label": "ONE MEASURE A NIGHT. TANAKA POURS", "hint": "Fair. Slow. Nobody loves it.",
+          "label": "ONE MEASURE A NIGHT. TANAKA POURS",
+          "hint": "Fair. Slow. Nobody loves it.",
           "text": "Tanaka measured it with a syringe. Brandt watched every drop like a gunner.",
-          "effects": { "speaker": { "stress": -8, "trust": 4 }, "who": { "tanaka": { "trust": 3 } } }
+          "effects": {
+            "speaker": {
+              "stress": -8,
+              "trust": 4
+            },
+            "who": {
+              "tanaka": {
+                "trust": 3
+              }
+            }
+          }
         },
         {
-          "label": "IT GOES IN THE MEDICAL STORES", "hint": "+0.5 medkit. Brandt takes it hard.",
+          "label": "IT GOES IN THE MEDICAL STORES",
+          "hint": "+0.5 medkit. Brandt takes it hard.",
           "text": "'Disinfectant,' he read off the new label. 'That's the nicest thing anyone's ever called it.'",
-          "effects": { "medkits": 0.5, "speaker": { "trust": -8, "resentment": 12, "stress": 8 }, "who": { "tanaka": { "trust": 4 } } }
+          "effects": {
+            "medkits": 0.5,
+            "speaker": {
+              "trust": -8,
+              "resentment": 12,
+              "stress": 8
+            },
+            "who": {
+              "tanaka": {
+                "trust": 4
+              }
+            }
+          }
         }
       ]
     },
     {
-      "id": "one_up_the_spout", "tag": "REQUEST", "requires": [ "shells>=1", "day>=4" ],
-      "lines": [ "I want one shell kept in the breech. Always. If it comes through that wall I don't want to be loading while it's introducing itself." ],
+      "id": "one_up_the_spout",
+      "tag": "REQUEST",
+      "requires": [
+        "shells>=1",
+        "day>=4"
+      ],
+      "lines": [
+        "I want one shell kept in the breech. Always. If it comes through that wall I don't want to be loading while it's introducing itself."
+      ],
       "options": [
         {
-          "label": "KEEP IT LOADED", "hint": "Brandt sleeps better. Tanaka does not.",
+          "label": "KEEP IT LOADED",
+          "hint": "Brandt sleeps better. Tanaka does not.",
           "text": "He loaded it like tucking a child in. Tanaka moved his bunk a metre further from the turret well.",
-          "effects": { "speaker": { "trust": 8, "stress": -8 }, "who": { "tanaka": { "trust": -5, "stress": 5 } }, "friction": { "brandt|tanaka": 12 }, "flags": [ "gun_loaded" ] }
+          "effects": {
+            "speaker": {
+              "trust": 8,
+              "stress": -8
+            },
+            "who": {
+              "tanaka": {
+                "trust": -5,
+                "stress": 5
+              }
+            },
+            "friction": {
+              "brandt|tanaka": 12
+            },
+            "flags": [
+              "gun_loaded"
+            ]
+          }
         },
         {
-          "label": "EMPTY UNTIL I SAY", "hint": "Safe. He stews.", "text": "'Until you say,' he said. 'Say it quick, when it's time.'",
-          "effects": { "speaker": { "trust": -4, "stress": 4 }, "who": { "tanaka": { "trust": 3 } } }
+          "label": "EMPTY UNTIL I SAY",
+          "hint": "Safe. He stews.",
+          "text": "'Until you say,' he said. 'Say it quick, when it's time.'",
+          "effects": {
+            "speaker": {
+              "trust": -4,
+              "stress": 4
+            },
+            "who": {
+              "tanaka": {
+                "trust": 3
+              }
+            }
+          }
         }
       ]
     },
     {
-      "id": "off_the_gun", "tag": "REQUEST", "weight": 20, "requires": [ "kane_dead" ],
-      "lines": [ "Take me off the gun, boss. That shell at 118. I heard it land. I've been hearing it land. Put me on pots. Put me anywhere." ],
+      "id": "off_the_gun",
+      "tag": "REQUEST",
+      "weight": 20,
+      "requires": [
+        "kane_dead"
+      ],
+      "lines": [
+        "Take me off the gun, boss. That shell at 118. I heard it land. I've been hearing it land. Put me on pots. Put me anywhere."
+      ],
       "options": [
         {
-          "label": "YOU'RE OFF IT. REST", "hint": "Promise. Uses the one rest slot.", "text": "Promised him a day with his back to the turret.",
-          "effects": { "promise": "care:Rest", "promise_text": "proper rest", "speaker": { "trust": 8 } }
+          "label": "YOU'RE OFF IT. REST",
+          "hint": "Promise. Uses the one rest slot.",
+          "text": "Promised him a day with his back to the turret.",
+          "effects": {
+            "promise": "care:Rest",
+            "promise_text": "proper rest",
+            "speaker": {
+              "trust": 8
+            }
+          }
         },
         {
-          "label": "I GAVE THE ORDER. IT'S MINE", "hint": "You take it from him.", "text": "He looked at you for a long time. 'Halves, then,' he said.",
-          "effects": { "speaker": { "trust": 10, "stress": -12 }, "commander": { "stress": 12 } }
+          "label": "I GAVE THE ORDER. IT'S MINE",
+          "hint": "You take it from him.",
+          "text": "He looked at you for a long time. 'Halves, then,' he said.",
+          "effects": {
+            "speaker": {
+              "trust": 10,
+              "stress": -12
+            },
+            "commander": {
+              "stress": 12
+            }
+          }
         },
         {
-          "label": "YOU'RE THE ONLY GUNNER I'VE GOT", "hint": "-trust. He goes back.", "text": "He went back to the gun. He cleans it now with his eyes shut.",
-          "effects": { "speaker": { "trust": -8, "resentment": 6, "stress": 10 } }
+          "label": "YOU'RE THE ONLY GUNNER I'VE GOT",
+          "hint": "-trust. He goes back.",
+          "text": "He went back to the gun. He cleans it now with his eyes shut.",
+          "effects": {
+            "speaker": {
+              "trust": -8,
+              "resentment": 6,
+              "stress": 10
+            }
+          }
         }
       ]
     }
@@ -256,6 +472,42 @@
     "order_bad": [
       "Bark at me again and I'll fetch you a stick.",
       "I'll do it. I'm doing it for the others. You just happened to be stood there shouting."
+    ],
+    "mission_test": [
+      "Beautiful gun. She kicks like she means it. I went and said thank you to her after. Don't tell the others.",
+      "It was kneeling, boss. I've shot a lot of things. I'd never shot one that was kneeling."
+    ],
+    "mission_ops": [
+      "I've started recognising the wrecks. That one there, that's one of ours. I mean we made it.",
+      "I'm all right as long as there's a next one. That's not a good sign, is it? That's what my old sergeant used to say."
+    ],
+    "ally_new": [
+      "First new faces in ten years and one of 'em's a goat. I've been to worse parties.",
+      "Marrow looked up both my barrels and asked if we'd eaten. I'd follow that woman off a cliff."
+    ],
+    "ally_good": [
+      "Still going, are they? Good. Somebody ought to be.",
+      "If they need shells, they've got shells. I'll say I missed a few. Everyone believes a gunner who says he missed."
+    ],
+    "ally_bad": [
+      "I dream about the table. Him throwing that table. That's how to go, though. Isn't it? Isn't it.",
+      "I'd have made that shot, boss. Any shot. That's the bit I can't put down."
+    ],
+    "ortho_known": [
+      "Never met it. Never had a drink off it. That's all I need to know about anybody.",
+      "It gives us shells. The man who gives you shells isn't always your friend. He's just got something he wants shot."
+    ],
+    "ortho_far": [
+      "Eleven minutes there and back. So it's telling us what to shoot at and it doesn't even get to see. That's just sad.",
+      "You can't aim at something eleven minutes off. Believe me. I sat up all night trying."
+    ],
+    "mission_unfired": [
+      "First gun I've ever loved and we never fired her. Story of my life, boss.",
+      "Best shot I never took. I'll be telling it wrong for years."
+    ],
+    "ally_shame": [
+      "I've stopped sleeping on the gun side. Don't make anything of it.",
+      "Marrow looked down my barrels that first day and asked if we'd eaten. That's all. That's all I've got."
     ]
   }
 }

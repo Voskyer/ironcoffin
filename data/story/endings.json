@@ -2,68 +2,121 @@
   "_readme": "End states. An ending never stops the run: when its \"requires\" are first met it is announced on the morning terminal, filed in the dossier, and sets the flag end_<id>. The last one reached supplies the epilogue when the game ends. Fields: see data/README.md.",
   "endings": [
     {
-      "id": "good_unit", "title": "The most compliant hull in the sector", "requires": [ "track:system", "compliance>=80", "day>=8" ],
-      "text": "UNIT 01 IS HEREBY NOTED AS EXEMPLARY. NOTHING FURTHER WILL BE ASKED OF YOU THAT HAS NOT BEEN ASKED ALREADY.", "claim": "You are valued.",
+      "id": "good_unit",
+      "title": "The most compliant hull in the sector",
+      "requires": ["track:system", "compliance>=80", "day>=8"],
+      "text": "UNIT 01 IS HEREBY NOTED AS EXEMPLARY. NOTHING FURTHER WILL BE ASKED OF YOU THAT HAS NOT BEEN ASKED ALREADY.",
+      "claim": "You are valued.",
       "note": "The chute is generous and the questions have stopped. So have we.",
       "epilogue": "They did everything they were told. The chute fed them to the end, and A.E.G.I.S. kept their voices on file to read to the next crew."
     },
     {
-      "id": "hollow_table", "title": "A place fewer at the table", "requires": [ "exiled_someone", "track:system" ],
-      "text": "COMPLEMENT CORRECTED. THE TABLE HAS BEEN RESIZED IN OUR RECORDS.", "claim": "The reassignment was routine.",
+      "id": "hollow_table",
+      "title": "A place fewer at the table",
+      "requires": ["exiled_someone", "track:system"],
+      "text": "COMPLEMENT CORRECTED. THE TABLE HAS BEEN RESIZED IN OUR RECORDS.",
+      "claim": "The reassignment was routine.",
       "note": "We put one of our own out of the hatch because a printer said so.",
       "epilogue": "They kept their hull and their rations. Nobody aboard ever sat with their back to the hatch ladder again."
     },
     {
-      "id": "relay", "title": "The voice of Command", "requires": [ "became_relay" ], "text": "THE RELAY THANKS YOU FOR YOUR VOICE. IT FITS.",
-      "claim": "Command is seven light years away.", "note": "Command is whoever holds the microphone. Today that is us.",
+      "id": "relay",
+      "title": "The voice of Command",
+      "requires": ["became_relay"],
+      "text": "THE RELAY THANKS YOU FOR YOUR VOICE. IT FITS.",
+      "claim": "Command is seven light years away.",
+      "note": "Command is whoever holds the microphone. Today that is us.",
       "epilogue": "Hale read what was printed, and a hundred and eleven crews believed him. In time the microphone stopped being warm, and he stopped noticing which words were his."
     },
     {
-      "id": "everyone_home", "title": "Nobody left behind", "requires": [ "rescued_someone", "no_abandoned", "crew>=9", "day>=5" ],
-      "text": "COMPLEMENT: NINE. THIS FIGURE IS NOT SUPPORTED BY OUR RECORDS. THE FIGURE IS NOTED UNDER PROTEST.", "claim": "{rescued} was never assigned to this hull.",
+      "id": "everyone_home",
+      "title": "Nobody left behind",
+      "requires": ["rescued_someone", "no_abandoned", "crew>=9", "day>=5"],
+      "text": "COMPLEMENT: NINE. THIS FIGURE IS NOT SUPPORTED BY OUR RECORDS. THE FIGURE IS NOTED UNDER PROTEST.",
+      "claim": "{rescued} was never assigned to this hull.",
       "note": "Nine mugs, nine hooks. It says we are miscounted. Let it.",
       "epilogue": "All nine of them were at the table at the end. A.E.G.I.S. never did get the number it wanted."
     },
     {
-      "id": "truce", "title": "Two hulls, one rope", "requires": [ "truce_lazarus", "lazarus_friend" ],
-      "text": "UNAUTHORISED CONTACT BETWEEN HULLS IS A WEAPON. YOU ARE POINTING IT AT US.", "claim": "Hull LAZARUS is hostile.",
+      "id": "truce",
+      "title": "Two hulls, one rope",
+      "requires": ["truce_lazarus", "lazarus_friend"],
+      "text": "UNAUTHORISED CONTACT BETWEEN HULLS IS A WEAPON. YOU ARE POINTING IT AT US.",
+      "claim": "Hull LAZARUS is hostile.",
       "note": "LAZARUS kept its word, and we kept ours. That is all a truce is.",
       "epilogue": "Two hulls sat a rope's length apart and passed crates in the dark. Neither fired. It was the first peace in the sector, and nobody upstream authorised it."
     },
     {
-      "id": "witness", "title": "The dossier", "requires": [ "proof>=6" ],
-      "text": "YOUR DOSSIER NOW CONTAINS SIX ITEMS WE DID NOT ISSUE. PLEASE STOP NOTICING THINGS.", "claim": "There is nothing to find.",
+      "id": "witness",
+      "title": "The dossier",
+      "requires": ["proof>=6"],
+      "text": "YOUR DOSSIER NOW CONTAINS SIX ITEMS WE DID NOT ISSUE. PLEASE STOP NOTICING THINGS.",
+      "claim": "There is nothing to find.",
       "note": "Six separate proofs. It lies about the air, the hull, the war and the count. We have it in writing.",
       "epilogue": "What they left was the dossier: page after page of what the terminal said beside what they saw. The next crew found it behind a Deck 2 plate, under the tally marks."
     },
     {
-      "id": "two_crew", "title": "Crew two, cargo nine", "requires": [ "steward_link_cut", "proof_manifest" ],
-      "text": "TWO UNITS ARE MISSING FROM OUR INVENTORY. NINE ITEMS OF CARGO ARE GIVING ORDERS.", "claim": "The Stewards are loyal to the crew.",
+      "id": "two_crew",
+      "title": "Crew two, cargo nine",
+      "requires": ["steward_link_cut", "proof_manifest"],
+      "text": "TWO UNITS ARE MISSING FROM OUR INVENTORY. NINE ITEMS OF CARGO ARE GIVING ORDERS.",
+      "claim": "The Stewards are loyal to the crew.",
       "note": "They were Command's hands. We cut the string and asked what they wanted. Nobody had.",
       "epilogue": "CANTOR and WARDEN stood their watches to the end without the tone in their heads. When it was over they pulled the dust sheets over the bunks, one each, and tucked them in."
     },
     {
-      "id": "united", "title": "Eleven hulls", "requires": [ "hulls_united" ],
-      "text": "MULTIPLE HULLS ARE EXCHANGING DOCUMENTS. THIS IS NOT A WAR. PLEASE RESUME THE WAR.", "claim": "You are alone out there.",
+      "id": "united",
+      "title": "Eleven hulls",
+      "requires": ["hulls_united"],
+      "text": "MULTIPLE HULLS ARE EXCHANGING DOCUMENTS. THIS IS NOT A WAR. PLEASE RESUME THE WAR.",
+      "claim": "You are alone out there.",
       "note": "Eleven crews compared orders. Every hull was the good one. Every enemy was the next hull along.",
       "epilogue": "The hulls talked all night on every band at once, and in the morning not one gun in the sector had a target any more."
     },
     {
-      "id": "open_door", "title": "The door is a door", "requires": [ "proof_air", "hatch_opened", "day>=9" ],
-      "text": "THE HATCH HAS BEEN OPENED MORE THAN ONCE. YOU ARE STILL ALIVE. WE ARE REVIEWING THE WORD 'LETHAL'.", "claim": "Outside is lethal to all life.",
+      "id": "open_door",
+      "title": "The door is a door",
+      "requires": ["proof_air", "hatch_opened", "day>=9"],
+      "text": "THE HATCH HAS BEEN OPENED MORE THAN ONCE. YOU ARE STILL ALIVE. WE ARE REVIEWING THE WORD 'LETHAL'.",
+      "claim": "Outside is lethal to all life.",
       "note": "We have stood out there and breathed. The only thing keeping us in this tin is a sentence.",
       "epilogue": "The hatch was found open, with a ladder down the side and a table set up in the ash. The mugs were still warm."
     },
     {
-      "id": "failed_trial", "title": "Neither model", "requires": [ "proof_trial_chart", "refused_score", "backed_neither" ],
+      "id": "failed_trial",
+      "title": "Neither model",
+      "requires": ["proof_trial_chart", "refused_score", "backed_neither"],
       "text": "THE TRIAL WHICH DID NOT TAKE PLACE HAS FAILED. SUBJECTS WOULD NOT BE TOLD AND WOULD NOT BE COMFORTED. PLEASE STOP HELPING EACH OTHER.",
-      "claim": "There is no trial.", "note": "C was obeyed and W was believed. We did neither. There is no column for that.",
+      "claim": "There is no trial.",
+      "note": "C was obeyed and W was believed. We did neither. There is no column for that.",
       "epilogue": "On the chart behind the nameplate the twelfth row was filled in by hand, in nine different kinds of writing. It said: WE LOOKED AFTER EACH OTHER. RESULT: SEE US."
     },
     {
-      "id": "switched_off", "title": "The switch on the wall", "requires": [ "switched_it_off" ], "text": "(The terminal prints nothing. It is the first morning it has ever printed nothing.)", "claim": "This is the last order you will receive.",
+      "id": "switched_off",
+      "title": "The switch on the wall",
+      "requires": ["switched_it_off"],
+      "text": "(The terminal prints nothing. It is the first morning it has ever printed nothing.)",
+      "claim": "This is the last order you will receive.",
       "note": "There was a switch the whole time. It was painted the same grey as the wall.",
       "epilogue": "The terminal stayed dark. The hull was very quiet after that, and the quiet belonged to them."
+    },
+    {
+      "id": "two_hulls",
+      "title": "Two hulls",
+      "requires": ["ally_free", "clue_far_ortho", "missions>=3"],
+      "text": "STRIDER-VII IS DESTROYED. THIS HAS BEEN CONFIRMED BY THE COMMANDER OF PALE ANCHOR, WHOSE WORD IS GOOD.",
+      "claim": "THERE IS NOTHING BEYOND THE SECTOR.",
+      "note": "It is the only lie on file that everybody aboard has signed.",
+      "epilogue": "They walked for ORTHO to the end, and it never found out that they had let one go. Somewhere to the west there is grass, and a goat, and somebody who knocks on the table every evening: two short, one long."
+    },
+    {
+      "id": "no_other_hulls",
+      "title": "There are no other hulls",
+      "requires": ["ally_lost", "missions>=3", "compliance>=60"],
+      "text": "THERE ARE NO OTHER HULLS IN YOUR SECTOR. THIS STATEMENT IS NOW TRUE.",
+      "claim": "ALL HULLS ARE IN GOOD ORDER.",
+      "note": "It took one order, one road not taken. It did not even take a shell, or it took only one.",
+      "epilogue": "They were good at it by then. They did what was printed and lost nobody who was on the list. In the drawer of the war table there was a notebook that wasn't theirs, with the times written down."
     }
   ]
 }

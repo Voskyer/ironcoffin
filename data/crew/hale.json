@@ -7,36 +7,107 @@
       "They look to me. They'd do it if I were made of cardboard. Some mornings I think that's what they're looking at.",
       "Coffee's foul. Somebody made it properly anyway, with the good mug put out for me. I don't know who. I should know who."
     ],
-    "hunger": [ "I'm hungry. Good. The day I'm the only one who isn't, I've got something badly wrong." ],
-    "thirst": [ "Dry mouth. I gave the order to close that hatch with a dry mouth, as well." ],
-    "fatigue": [ "I can't afford to be tired where they can see it. I'll be tired on the ladder, between decks." ], "health": [ "It hurts. Add it to the bill." ],
-    "impact": [ "It touched the hull last night. I lay there working out which bunk I'd go to first. I didn't like how quickly I knew." ],
+    "hunger": [
+      "I'm hungry. Good. The day I'm the only one who isn't, I've got something badly wrong."
+    ],
+    "thirst": [
+      "Dry mouth. I gave the order to close that hatch with a dry mouth, as well."
+    ],
+    "fatigue": [
+      "I can't afford to be tired where they can see it. I'll be tired on the ladder, between decks."
+    ],
+    "health": [
+      "It hurts. Add it to the bill."
+    ],
+    "impact": [
+      "It touched the hull last night. I lay there working out which bunk I'd go to first. I didn't like how quickly I knew."
+    ],
     "comms": [
       "{abandoned}. I closed that hatch with my own hand. Ninety seconds, and I counted them wrong.",
       "Nobody gets left behind. I had that painted over my bunk on the ship. I wonder if it's still there."
     ],
-    "rescued": [ "{rescued} is at the table. Six days late. I'll take six days late. I'll take it and not ask what it cost them." ],
-    "exiled": [ "I sent one of mine up that ladder. There isn't a word for what I am now. The terminal has one. It's 'exemplary'." ],
+    "rescued": [
+      "{rescued} is at the table. Six days late. I'll take six days late. I'll take it and not ask what it cost them."
+    ],
+    "exiled": [
+      "I sent one of mine up that ladder. There isn't a word for what I am now. The terminal has one. It's 'exemplary'."
+    ],
     "hatch": [
       "I've had my head outside. Everything it told me about that door was wrong, and I closed it on {abandoned_last} because of what it told me.",
       "I opened it. My hands knew how. They'd been practising without me."
     ],
-    "scope": [ "'{last_scope}'. I saw it. I'm going to go on having seen it, whatever gets printed tomorrow." ],
-    "radio": [ "'{last_radio}'. Somebody else out there, counting plates." ], "steward": [ "They watch me the way I watch the crew. Looking for the one who'll break." ],
-    "golems": [ "CANTOR calls me Commander. So does everyone. It's the only one who sounds as if it's checking." ],
-    "cantor": [ "CANTOR does what I say. Exactly what I say. I've never had to listen to myself this carefully." ],
-    "warden": [ "WARDEN told me I'm doing well. I'd waited ten years for somebody to say it. I wish it had been a person." ],
-    "theft": [ "Somebody at this table is hungry enough to steal from the others. I set the plates. So I know whose fault that is." ],
-    "golems_asleep": [ "Two of them standing in the dark under our feet. I left people outside and kept those. I haven't decided what that makes me." ],
-    "golems_found": [ "Ten years in command of that ship and I never opened those bays. It never occurred to me. I wonder what else it never occurred to me to open." ],
-    "reactor": [ "The deck's warm through my boots. Reyes hasn't joked about it this morning. That's the gauge I watch." ],
-    "dark": [ "In the dark I can't see their faces. It's restful. That's a terrible thing to find restful." ],
-    "obeyed": [ "I said yes to it. It's easy. That's the thing nobody warns you about. It's so much easier." ],
-    "defied": [ "I said no. My voice didn't shake. I'd rehearsed it in the washroom." ],
-    "track_system": [ "I'm a good officer. I keep saying it. It's started to sound like something printed." ],
-    "track_defiant": [ "No orders left to hide behind. Whatever happens in here now, I did it." ],
-    "friction": [ "Two of them aren't speaking. I closed a hatch on one of us. I've no standing to tell anyone to be kind." ],
-    "grudge": [ "Someone at this table hates me this morning. They're right to. I'll find out who and give them a reason not to." ]
+    "scope": [
+      "'{last_scope}'. I saw it. I'm going to go on having seen it, whatever gets printed tomorrow."
+    ],
+    "radio": [
+      "'{last_radio}'. Somebody else out there, counting plates."
+    ],
+    "steward": [
+      "They watch me the way I watch the crew. Looking for the one who'll break."
+    ],
+    "golems": [
+      "CANTOR calls me Commander. So does everyone. It's the only one who sounds as if it's checking."
+    ],
+    "cantor": [
+      "CANTOR does what I say. Exactly what I say. I've never had to listen to myself this carefully."
+    ],
+    "warden": [
+      "WARDEN told me I'm doing well. I'd waited ten years for somebody to say it. I wish it had been a person."
+    ],
+    "theft": [
+      "Somebody at this table is hungry enough to steal from the others. I set the plates. So I know whose fault that is."
+    ],
+    "golems_asleep": [
+      "Two of them standing in the dark under our feet. I left people outside and kept those. I haven't decided what that makes me."
+    ],
+    "golems_found": [
+      "Ten years in command of that ship and I never opened those bays. It never occurred to me. I wonder what else it never occurred to me to open."
+    ],
+    "reactor": [
+      "The deck's warm through my boots. Reyes hasn't joked about it this morning. That's the gauge I watch."
+    ],
+    "dark": [
+      "In the dark I can't see their faces. It's restful. That's a terrible thing to find restful."
+    ],
+    "obeyed": [
+      "I said yes to it. It's easy. That's the thing nobody warns you about. It's so much easier."
+    ],
+    "defied": [
+      "I said no. My voice didn't shake. I'd rehearsed it in the washroom."
+    ],
+    "track_system": [
+      "I'm a good officer. I keep saying it. It's started to sound like something printed."
+    ],
+    "track_defiant": [
+      "No orders left to hide behind. Whatever happens in here now, I did it."
+    ],
+    "friction": [
+      "Two of them aren't speaking. I closed a hatch on one of us. I've no standing to tell anyone to be kind."
+    ],
+    "grudge": [
+      "Someone at this table hates me this morning. They're right to. I'll find out who and give them a reason not to."
+    ],
+    "first_meal": [
+      "They're eating. All of them, at once, at one table. I didn't say anything. I thought if I did it'd stop."
+    ],
+    "graveyard": [
+      "One of them had our name on it. I read the plate, and I looked for a hand like mine on the ladder rail."
+    ],
+    "ally": [
+      "Marrow asked me how many I'd started with. I told her. She didn't say anything. She's the first captain I've met in ten years, and she knew not to say anything."
+    ],
+    "ally_gone": [
+      "Nobody gets left behind. That's what I say. I've said it again this morning, to the mirror, to see if it still would."
+    ],
+    "mission_over": [
+      "We did as we were told, and we all came back. I should be able to stop there."
+    ],
+    "ambush": [
+      "I gave the order before I'd finished thinking it. It was the right one. I'd like to know who's giving them, then."
+    ],
+    "blind": [
+      "I can't see where I'm taking them. I look as if I can. It's most of the job."
+    ]
   },
   "requests": [],
   "abandoned": {},

@@ -12,7 +12,10 @@
       "Water state, personal: low. I mention it because I mispronounced 'starboard' twice last watch.",
       "I am rationing my own spit, Commander. For the log."
     ],
-    "hygiene": [ "Permission to wash, Commander? The headset is sticking to me.", "Regulation says a clean operator is an accurate operator. I am currently inaccurate." ],
+    "hygiene": [
+      "Permission to wash, Commander? The headset is sticking to me.",
+      "Regulation says a clean operator is an accurate operator. I am currently inaccurate."
+    ],
     "fatigue": [
       "I haven't slept. Every time I close my eyes I hear a contact.",
       "Hours awake: fifty-one. I can still do the job. I just can't stop doing it.",
@@ -86,8 +89,14 @@
       "They're on the manifest. They must be. I signed for this hull and I read every line. I READ every line, Commander.",
       "Two crew I wasn't told about. Then what else is in the orders that I haven't been shown? I've been vouching for this chain of command."
     ],
-    "reactor": [ "The core is so loud I can't separate it from the sonar.", "Core noise is up six decibels on my set. Anything listening for us has less work to do than I have." ],
-    "dark": [ "It's quiet, at least. I can hear all of us breathing.", "With the set dead I've nothing to listen to but the hull. I'd honestly rather have the contacts." ],
+    "reactor": [
+      "The core is so loud I can't separate it from the sonar.",
+      "Core noise is up six decibels on my set. Anything listening for us has less work to do than I have."
+    ],
+    "dark": [
+      "It's quiet, at least. I can hear all of us breathing.",
+      "With the set dead I've nothing to listen to but the hull. I'd honestly rather have the contacts."
+    ],
     "friction": [
       "Formal complaint, Commander. {rival} has called my log 'the snitch book'. Twice. In front of people.",
       "I can't stand a watch with {rival}. I'll do it if ordered. I'd rather you didn't order it."
@@ -119,100 +128,268 @@
     "theft": [
       "One ration is unaccounted for. I'm required to report it upward. I've decided to report it to you, and stop there.",
       "There has been a theft. Regulations are clear on the penalty. I read them again last night, hoping they'd be less clear."
+    ],
+    "first_meal": [
+      "Hot food at a table with the watch set and the course laid. I had forgotten that those go together. They do, you know. One is what the other is for.",
+      "We were sent out at dawn, we met strangers at noon, and we are at supper. I have logged all three. I underlined the last."
+    ],
+    "graveyard": [
+      "One hundred and twelve. I counted them twice, because the first time I hoped I was wrong.",
+      "The sector log says no hull has been lost here. I am the sector log, Commander. Nobody asked me."
+    ],
+    "ally": [
+      "The Small Mercy keeps very poor radio discipline. I find that I have started listening for it.",
+      "Renn sends a clean fist. Untrained, but clean. If I were allowed to know she existed I would say she had promise."
+    ],
+    "ally_gone": [
+      "117.6 is quiet. I check it on the hour. There is no procedure that says I should, and none that says I should stop.",
+      "I have entered them in the log. Four names and an animal. If anybody objects they will have to object in writing."
+    ],
+    "mission_over": [
+      "Mission closed, report sent, receipt received. The receipt was printed before the report. I thought you should hear that sitting down.",
+      "We did what was asked. I used to find that sentence restful."
+    ],
+    "ambush": [
+      "They were waiting on our exact road, at our exact hour. I plotted that road. Only I and the terminal had it.",
+      "Contact to first shot, nineteen seconds. That is good. I should like never to be good at it again."
+    ],
+    "blind": [
+      "The set shows snow. I have been staring at it for so long that I have begun to report on the snow.",
+      "When the picture drops out, please do not ask me what I think is there. I will tell you, and it will be worse."
     ]
   },
   "requests": [
     {
-      "id": "radar_watch", "tag": "SUGGESTION", "repeat": true,
+      "id": "radar_watch",
+      "tag": "SUGGESTION",
+      "repeat": true,
       "lines": [
         "Put someone on radar today. I'd sleep better knowing somebody's listening.",
         "Request: the radar manned for the full day. I'll take it myself if nobody else will."
       ],
       "options": [
         {
-          "label": "GOOD. WE'LL DO IT", "hint": "Promise: RADAR manned today", "text": "Agreed: radar gets someone today.",
-          "effects": { "promise": "station:radar", "promise_text": "radar staffed" }
+          "label": "GOOD. WE'LL DO IT",
+          "hint": "Promise: RADAR manned today",
+          "text": "Agreed: radar gets someone today.",
+          "effects": {
+            "promise": "station:radar",
+            "promise_text": "radar staffed"
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "read_log", "tag": "SUGGESTION", "repeat": true,
+      "id": "read_log",
+      "tag": "SUGGESTION",
+      "repeat": true,
       "lines": [
         "I'd like to read the day's log aloud at breakfast. People should know where we stand.",
         "Permission to read the log to the table. Facts steady people. They steady me."
       ],
       "options": [
         {
-          "label": "READ IT OUT", "hint": "Crew -3 stress", "text": "They read the log. It was steadying.",
-          "effects": { "crew": { "stress": -3 }, "speaker": { "trust": 4 } }
+          "label": "READ IT OUT",
+          "hint": "Crew -3 stress",
+          "text": "They read the log. It was steadying.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "speaker": {
+              "trust": 4
+            }
+          }
         },
-        { "label": "NOT TODAY", "hint": "-trust", "text": "A shrug. They'll remember asking.", "effects": { "speaker": { "trust": -2 } } }
+        {
+          "label": "NOT TODAY",
+          "hint": "-trust",
+          "text": "A shrug. They'll remember asking.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
       ]
     },
     {
-      "id": "file_report", "tag": "REQUEST", "requires": [ "day>=3" ],
+      "id": "file_report",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=3"
+      ],
       "lines": [
         "I've drafted a full status report for Command. Everything. Stores, morale, who said what about the terminal. It is my duty to send it. I'm asking first because it's you."
       ],
       "options": [
         {
-          "label": "SEND IT AS WRITTEN", "hint": "+6 compliance. Volkova will never forgive her.", "text": "She sent it. Volkova watched her do it from the ladder.",
-          "effects": { "compliance": 6, "alignment": 3, "speaker": { "trust": 6 }, "who": { "volkova": { "trust": -6, "resentment": 6 } }, "friction": { "okafor|volkova": 15 } }
+          "label": "SEND IT AS WRITTEN",
+          "hint": "+6 compliance. Volkova will never forgive her.",
+          "text": "She sent it. Volkova watched her do it from the ladder.",
+          "effects": {
+            "compliance": 6,
+            "alignment": 3,
+            "speaker": {
+              "trust": 6
+            },
+            "who": {
+              "volkova": {
+                "trust": -6,
+                "resentment": 6
+              }
+            },
+            "friction": {
+              "okafor|volkova": 15
+            }
+          }
         },
         {
-          "label": "WE WRITE IT TOGETHER", "hint": "+2 compliance. Some things get left out.",
+          "label": "WE WRITE IT TOGETHER",
+          "hint": "+2 compliance. Some things get left out.",
           "text": "You crossed out four lines. She initialled each crossing out, as regulation requires.",
-          "effects": { "compliance": 2, "speaker": { "trust": 2, "stress": 4 } }
+          "effects": {
+            "compliance": 2,
+            "speaker": {
+              "trust": 2,
+              "stress": 4
+            }
+          }
         },
         {
-          "label": "NO REPORTS LEAVE THIS HULL", "hint": "-trust from Okafor, +trust from Volkova.",
+          "label": "NO REPORTS LEAVE THIS HULL",
+          "hint": "-trust from Okafor, +trust from Volkova.",
           "text": "'Aye,' she said, and filed the draft under her mattress, where reports go to be remembered.",
-          "effects": { "alignment": -3, "speaker": { "trust": -6, "resentment": 5 }, "who": { "volkova": { "trust": 4 } } }
+          "effects": {
+            "alignment": -3,
+            "speaker": {
+              "trust": -6,
+              "resentment": 5
+            },
+            "who": {
+              "volkova": {
+                "trust": 4
+              }
+            }
+          }
         }
       ]
     },
     {
-      "id": "sleep_draught", "tag": "REQUEST", "requires": [ "day>=4" ],
+      "id": "sleep_draught",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=4"
+      ],
       "lines": [
         "I'm asking for a sedative from the medical stores. I've not slept since the hatch closed. Tanaka says no. I'm going over his head, which I've never done to anyone."
       ],
       "options": [
         {
-          "label": "ISSUE IT", "hint": "-0.5 medkit. She sleeps. Tanaka objects.",
-          "text": "She slept eleven hours with the headset on. Tanaka counted what was left in the cabinet, out loud.", "requires": [ "medkits>=1" ],
-          "effects": { "medkits": -0.5, "speaker": { "fatigue": -40, "trust": 6, "stress": -8 }, "who": { "tanaka": { "trust": -4 } }, "friction": { "okafor|tanaka": 8 } }
+          "label": "ISSUE IT",
+          "hint": "-0.5 medkit. She sleeps. Tanaka objects.",
+          "text": "She slept eleven hours with the headset on. Tanaka counted what was left in the cabinet, out loud.",
+          "requires": [
+            "medkits>=1"
+          ],
+          "effects": {
+            "medkits": -0.5,
+            "speaker": {
+              "fatigue": -40,
+              "trust": 6,
+              "stress": -8
+            },
+            "who": {
+              "tanaka": {
+                "trust": -4
+              }
+            },
+            "friction": {
+              "okafor|tanaka": 8
+            }
+          }
         },
         {
-          "label": "QUIET BUNK INSTEAD", "hint": "Promise. Uses the one rest slot.", "text": "Promised her the quiet bunk and somebody else on the set.",
-          "effects": { "promise": "care:Rest", "promise_text": "proper rest" }
+          "label": "QUIET BUNK INSTEAD",
+          "hint": "Promise. Uses the one rest slot.",
+          "text": "Promised her the quiet bunk and somebody else on the set.",
+          "effects": {
+            "promise": "care:Rest",
+            "promise_text": "proper rest"
+          }
         },
         {
-          "label": "TANAKA'S WORD IS FINAL", "hint": "+trust from Tanaka.",
+          "label": "TANAKA'S WORD IS FINAL",
+          "hint": "+trust from Tanaka.",
           "text": "'Understood,' she said. Her eyes were open in the dark at 0300. You know because yours were.",
-          "effects": { "speaker": { "trust": -4, "stress": 4 }, "who": { "tanaka": { "trust": 4 } } }
+          "effects": {
+            "speaker": {
+              "trust": -4,
+              "stress": 4
+            },
+            "who": {
+              "tanaka": {
+                "trust": 4
+              }
+            }
+          }
         }
       ]
     },
     {
-      "id": "verify_bearing", "tag": "REQUEST", "requires": [ "used_scope" ],
+      "id": "verify_bearing",
+      "tag": "REQUEST",
+      "requires": [
+        "used_scope"
+      ],
       "lines": [
         "Commander, my screen and that periscope disagree. One of them has to be wrong, and until I know which I can't call a bearing with a clear conscience. I want an hour on the scope with you."
       ],
       "options": [
         {
-          "label": "WE'LL CHECK IT TOGETHER", "hint": "Promise: PERISCOPE / SCOPE manned today", "text": "Promised an hour at the glass.",
-          "effects": { "promise": "station:scope", "promise_text": "the scope manned", "speaker": { "trust": 4 } }
+          "label": "WE'LL CHECK IT TOGETHER",
+          "hint": "Promise: PERISCOPE / SCOPE manned today",
+          "text": "Promised an hour at the glass.",
+          "effects": {
+            "promise": "station:scope",
+            "promise_text": "the scope manned",
+            "speaker": {
+              "trust": 4
+            }
+          }
         },
         {
-          "label": "TRUST THE SCREEN", "hint": "+2 compliance",
+          "label": "TRUST THE SCREEN",
+          "hint": "+2 compliance",
           "text": "'Aye,' she said. She tapped the glass of the radar, twice, the way you check a barometer you no longer believe.",
-          "effects": { "compliance": 2, "speaker": { "stress": 5 } }
+          "effects": {
+            "compliance": 2,
+            "speaker": {
+              "stress": 5
+            }
+          }
         },
         {
-          "label": "TRUST YOUR EARS", "hint": "She needed someone to say it.",
+          "label": "TRUST YOUR EARS",
+          "hint": "She needed someone to say it.",
           "text": "She sat up straighter. 'Then there's something at minimum range,' she said. 'There has been for days.'",
-          "effects": { "speaker": { "trust": 6, "stress": -4 }, "ghost": true }
+          "effects": {
+            "speaker": {
+              "trust": 6,
+              "stress": -4
+            },
+            "ghost": true
+          }
         }
       ]
     }
@@ -299,6 +476,42 @@
     "order_bad": [
       "Yes, Commander. I'll carry it out. I'll also remember how it was given.",
       "Acknowledged. I'd have done it for a please. For the record."
+    ],
+    "mission_test": [
+      "We hit it. The mathematics was correct. I keep returning to the weld on that hatch, which was not in the mathematics.",
+      "A gun is a kind of sentence, Commander. We have now said ours out loud. Somebody will have been listening."
+    ],
+    "mission_ops": [
+      "The orders are coming faster. Not more urgent. Only faster. As though somebody were working through a list.",
+      "I compare each order with the one before. The grammar is identical. The reasons have stopped."
+    ],
+    "ally_new": [
+      "Four people in a hull with paint on it. By the book I should have reported them. I have the book here. I am leaning on it.",
+      "She asked where ORTHO is. I have worked on that signal for eleven years and it had never occurred to me that it was a question."
+    ],
+    "ally_good": [
+      "They are still out there. I hear it every few days, two short, one long, and I write down 'static'. It is my first false entry.",
+      "I had thought the chain of command was what kept people alive. It turns out it can be done with a goat and a good ear."
+    ],
+    "ally_bad": [
+      "I replay the last transmission. I am trying to find the point at which we could still have answered. There are several.",
+      "I can do her voice from memory now. I would rather have done without the skill."
+    ],
+    "ortho_known": [
+      "ORTHO is the top of the chain. I have never minded that I could not see it. One does not see the top of a ladder from the bottom rung.",
+      "I trust the routing. I trust it as one trusts a stair in the dark. One does not test each step. Perhaps one should."
+    ],
+    "ortho_far": [
+      "Eleven minutes. I had the numbers all along. I wrote them down every day in the column marked DELAY and I never once added it up.",
+      "If it is that far away then it cannot see us, Commander. It has only ever had what we told it. I told it everything."
+    ],
+    "mission_unfired": [
+      "We reported a result that did not happen. The form had a box for it. I keep thinking about the box.",
+      "The shell is still in the rack. I find that I am glad, and I have not decided what to log that as."
+    ],
+    "ally_shame": [
+      "I acknowledged that order in my own hand. I have the carbon.",
+      "They answered to our signal, Commander. That is why they were standing where they were."
     ]
   }
 }

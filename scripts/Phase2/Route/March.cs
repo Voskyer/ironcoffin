@@ -37,6 +37,17 @@ public sealed class March
     public int NextDay;
     /// <summary>The last day Hale's words still hold: people take strain better until then.</summary>
     public int SteelUntil;
+    /// <summary>Everybody is held at battle stations: from the first dispatch until the course after the weapons test is set.</summary>
+    public bool Stations;
+    /// <summary>The first watch of a stand-down (the hull halted, everybody off duty until morning), or -1.</summary>
+    public int RestFrom = -1;
+    public bool Resting => RestFrom >= 0;
+    /// <summary>Standing orders carried out so far. The road gets worse with every one (RouteData.Escalation).</summary>
+    public int Tour => Done.Count(id => RouteData.Mission(id) is { Repeat: true });
+    public int Escalated => Mission is { Repeat: true } ? Mathf.Min(Tour, RouteData.Escalation("cap")) : 0;
+    public float RiskFactor => (Mission?.Risk ?? 1f) * (1f + Escalated * RouteData.Climb("risk"));
+    public float WearFactor => 1f + Escalated * RouteData.Climb("wear");
+    public float ExtraStress => Escalated * RouteData.Climb("stress");
 
     public bool HasMission => Mission != null;
     public int At => Plan.Count > 0 ? Plan[0] : 0;
@@ -47,11 +58,11 @@ public sealed class March
     /// <summary>Everywhere the hull will stop on the road ahead.</summary>
     public HashSet<int> Halts { get { var all = Must; all.UnionWith(Chosen.Where(Plan.Skip(1).Contains)); return all; } }
     /// <summary>Is the hull walking right now?</summary>
-    public bool Walking(TankSim s) => Underway && Delay == 0 && !s.SilentRunning && Leg != null;
+    public bool Walking(TankSim s) => Underway && Delay == 0 && !Resting && !s.SilentRunning && Leg != null;
 
     /// <summary>One line for the HUD.</summary>
     public string Status(TankSim s) => !HasMission ? "HALTED" : OnTarget ? "AT " + Mission.Target : !Underway ? Plan.Count > 1 && Committed ? "HALTED" : "NO ROAD SET"
-        : s.SilentRunning ? "STANDING SILENT" : Delay > 0 ? "HALTED, WORK UNDER WAY" : $"WALKING: {Leg?.Terrain.Name}, {WatchesLeft} WATCH{(WatchesLeft == 1 ? "" : "ES")} LEFT";
+        : s.SilentRunning ? "STANDING SILENT" : Resting ? "HALTED, CREW RESTING" : Delay > 0 ? "HALTED, WORK UNDER WAY" : $"WALKING: {Leg?.Terrain.Name}, {WatchesLeft} WATCH{(WatchesLeft == 1 ? "" : "ES")} LEFT";
 
     public void Give(string id, int day)
     {
@@ -126,14 +137,22 @@ public sealed class March
         NextDay = day + 1;
     }
 
-    /// <summary>The next mission in the book: the first that has not been done, else the one that repeats.</summary>
-    public string Following => (RouteData.Missions.FirstOrDefault(m => !m.Repeat && !Done.Contains(m.Id)) ?? RouteData.Missions.FirstOrDefault(m => m.Repeat))?.Id ?? "";
+    /// <summary>The next mission in the book: the first that has not been done, else the standing orders, in turn.</summary>
+    public string Following
+    {
+        get
+        {
+            if (RouteData.Missions.FirstOrDefault(m => !m.Repeat && !Done.Contains(m.Id)) is { } next) return next.Id;
+            var standing = RouteData.Missions.Where(m => m.Repeat).ToList();
+            return standing.Count == 0 ? "" : standing[Tour % standing.Count].Id;
+        }
+    }
 
     public Dict Capture() => new()
     {
         ["seed"] = RunSeed, ["mission"] = MissionId, ["plan"] = new Godot.Collections.Array(Plan.Select(p => (Variant)p)), ["chosen"] = new Godot.Collections.Array(Chosen.OrderBy(c => c).Select(p => (Variant)p)),
         ["underway"] = Underway, ["on_target"] = OnTarget, ["walked"] = Walked, ["since"] = Since, ["delay"] = Delay, ["calm"] = Calm, ["km"] = Km, ["met"] = Met,
-        ["given"] = GivenDay, ["late"] = Late, ["committed"] = Committed, ["used"] = Sv.Strings(Used.OrderBy(u => u, StringComparer.Ordinal)), ["done"] = Sv.Strings(Done), ["next_day"] = NextDay, ["steel"] = SteelUntil,
+        ["given"] = GivenDay, ["late"] = Late, ["committed"] = Committed, ["used"] = Sv.Strings(Used.OrderBy(u => u, StringComparer.Ordinal)), ["done"] = Sv.Strings(Done), ["next_day"] = NextDay, ["steel"] = SteelUntil, ["stations"] = Stations, ["rest_from"] = RestFrom,
         ["trail"] = new Godot.Collections.Array(Trail.Select(p => (Variant)p)), ["rested"] = new Godot.Collections.Array(Rested.OrderBy(c => c).Select(p => (Variant)p)),
     };
 
@@ -151,5 +170,6 @@ public sealed class March
         Underway = Sv.B(d, "underway"); OnTarget = Sv.B(d, "on_target"); Late = Sv.B(d, "late"); Committed = Sv.B(d, "committed");
         Walked = Sv.I(d, "walked"); Since = Sv.I(d, "since"); Delay = Sv.I(d, "delay"); Calm = Sv.I(d, "calm"); Km = Sv.I(d, "km"); Met = Sv.I(d, "met");
         GivenDay = Sv.I(d, "given"); NextDay = Sv.I(d, "next_day"); SteelUntil = Sv.I(d, "steel");
+        Stations = Sv.B(d, "stations"); RestFrom = Sv.I(d, "rest_from", -1);
     }
 }
