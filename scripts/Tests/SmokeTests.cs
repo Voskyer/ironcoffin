@@ -45,6 +45,7 @@ public static class SmokeTests
             TitanTests.Pure();
             HullTests.Pure();
             PolishTests.Pure();
+            RouteTests.Run();
             CrewAnimTests.Pure();
             StewardAnimTests.Pure();
             StoryTests.Run();
@@ -57,6 +58,7 @@ public static class SmokeTests
             Scramble(main);
             TankSmokeTests.Run(main);
             TitanTests.Opening(main);
+            MissionTests.Run(main);
         }
         catch (Exception e)
         {

@@ -58,15 +58,17 @@ public partial class TankScene : Node2D
         Radio = new RadioSet(Sim);
         Scope = new Periscope(Sim);
         Hatch = new HullHatch(Sim);
+        Intercom = new Intercom(Sim);
         Sim.OnRescue = Rescue;
         Sim.OnExile = Exile;
         Cycle.Lost += msg => Lost?.Invoke(msg);
         Cycle.ResolutionStarted += LockInPlan;
         Cycle.MorningStarted += PutCrewInBunks;
-        Cycle.MorningStarted += () => { Radio.NewDay(); Scope.NewDay(); DayStarted?.Invoke(); };
+        Cycle.MorningStarted += () => { Radio.NewDay(); Scope.NewDay(); Intercom.NewDay(); DayStarted?.Invoke(); };
         Cycle.BriefingStarted += GatherAtTable;
         Cycle.WatchStarted += SendToWatch;
         Cycle.WatchSettled += SettleWatch;
+        Cycle.WatchResolved += ListenIn;
         Cycle.PlanningStarted += BeginPlanning;
         Cycle.PlanningResumed += Replan; // a card may have woken a Steward, sealed a door or put someone outside
 
@@ -80,7 +82,7 @@ public partial class TankScene : Node2D
         Sim.Humans.AddRange(humans);
         Sim.Stewards.AddRange(stewards);
         Sim.StaffCount = id => Crew.Count(c => c.AssignedStation == id && c.OnStation && !c.Inert && !Sim.Story.Locked.Contains(id));
-        Sim.Thud += () => { _shake = 12f; Sfx?.Play("thud", 2f); };
+        Sim.Thud += () => { _shake = 12f * Settings.Rumble; Sfx?.Play("thud", 2f); };
         Sim.Ping += () => Sfx?.Play("ping", -16f);
         Sim.Logged += _ => Sfx?.Play("print", -18f);
 
@@ -94,6 +96,8 @@ public partial class TankScene : Node2D
         AddChild(_carePanel = new CarePanel { Tank = this });
         AddChild(new DutyPanel { Tank = this });
         AddChild(new GunneryPanel { Tank = this });
+        AddChild(new RoutePanel { Tank = this });
+        AddChild(new IntercomPanel { Tank = this });
         AddChild(new RadioPanel { Tank = this });
         AddChild(new PeriscopePanel { Tank = this });
         AddChild(new DossierPanel { Tank = this });
@@ -103,7 +107,7 @@ public partial class TankScene : Node2D
         SetDeck(2);
         Sim.Say(Lore.Hull("welcome"));
         Sim.Say($"Boarded: {humans.Count} crew (incl. Commander). Abandoned at the hatch: {Run.Abandoned.Count()}.");
-        Cycle.StartMorning();
+        if (OpenOnDispatch) BeginOpening(); else Cycle.StartMorning();
     }
 
     /// <summary>A new run: the boarding party stands under the hull hatch, the Stewards are bolted into their bays.</summary>
@@ -132,8 +136,8 @@ public partial class TankScene : Node2D
         if (!RadioOpen && !ScopeOpen) View.Pan(move, (float)delta); // A/D turn the dial or the periscope while one is open
         if (App.I != null) App.I.Ambience.Throttled = Sim.SilentRunning;
         _shake = Mathf.MoveToward(_shake, 0f, 30f * (float)delta);
-        _cam.Offset = _shake > 0 ? new Vector2((float)GD.RandRange(-_shake, _shake), (float)GD.RandRange(-_shake, _shake)) : Vector2.Zero;
-        _dark.Color = Sim.SilentRunning ? new Color(0.45f, 0.5f, 0.65f) : Colors.White;
+        _cam.Offset = TickWalk((float)delta) + (_shake > 0 ? new Vector2((float)GD.RandRange(-_shake, _shake), (float)GD.RandRange(-_shake, _shake)) : Vector2.Zero);
+        _dark.Color = Lighting();
         QueueRedraw();
     }
 
@@ -152,6 +156,8 @@ public partial class TankScene : Node2D
             // outside planning, posts are taken by the shift schedule (TankRoutine), not by arriving
             if (c.StepMove(dt) && c.AssignedStation != null && Planning) c.OnStation = true;
         }
+        Opening?.Tick((float)dt);
+        TickIncoming((float)dt);
         Voice?.Tick((float)dt);
         Patrol((float)dt);
         Animate((float)dt);
@@ -165,9 +171,7 @@ public partial class TankScene : Node2D
         foreach (var c in Crew.Where(c => !c.Inert))
             if (c.FinishPath() && c.AssignedStation != null) c.OnStation = true;
         Hint = "";
-        CareOpen = RadioOpen = DutyOpen = GunsOpen = false;
-        CloseFile();
-        CloseScope();
+        CloseSheets();
     }
 
     public void EndDay()
@@ -189,7 +193,7 @@ public partial class TankScene : Node2D
     // ---------- Input ----------
     public override void _UnhandledInput(InputEvent e)
     {
-        if (_over || Cycle.Phase == DayPhase.Event) return;
+        if (_over || Cycle.Phase == DayPhase.Event || Opening is { Step: < OpeningStep.Route }) return; // OpeningView has the keys until the map is up
         var k = e as InputEventKey;
         if (k is { Pressed: true, Echo: false } && (k.PhysicalKeycode is Key.Tab or Key.Backtab || k.Keycode is Key.Tab or Key.Backtab))
         {
@@ -206,11 +210,15 @@ public partial class TankScene : Node2D
             if (Cycle.Phase == DayPhase.Briefing && k.PhysicalKeycode is >= Key.Key1 and <= Key.Key4) return;
             switch (k.PhysicalKeycode)
             {
-                case Key.C when Planning: CareOpen = !CareOpen; DutyOpen = GunsOpen = false; Sfx?.Play("toggle", -8f); break;
+                case Key.C when Planning: ToggleCare(); break;
                 case Key.Enter or Key.KpEnter when CareOpen: CareOpen = false; break;
                 case Key.Enter or Key.KpEnter when DutyOpen: DutyOpen = false; break;
                 case Key.Enter or Key.KpEnter when GunsOpen: GunsOpen = false; break;
+                case Key.Enter or Key.KpEnter when RouteOpen: CloseRoute(); break;
+                case Key.Enter or Key.KpEnter when IntercomOpen: ToggleIntercom(); break;
                 case Key.G when Planning: ToggleGuns(); break;
+                case Key.M when Planning: ToggleRoute(); break;
+                case Key.I: ToggleIntercom(); break;
                 case Key.F when Selected != null: OpenFile(Selected); break;
                 case Key.Z when Planning: ToggleDuty(); break;
                 case Key.T when Planning: ToggleRadio(); break;

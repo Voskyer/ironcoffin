@@ -90,6 +90,7 @@ public partial class OptionsPanel : PanelContainer
         p.AddChild(Row("CRT POST-FX", Toggle("crt", () => Settings.Crt, b => Settings.Crt = b)));
         p.AddChild(Row("SCANLINES", Slide("scanlines", 0f, 1f, 0.05f, () => Settings.Scanlines, f => Settings.Scanlines = f, Percent)));
         p.AddChild(Row("FLICKER", Slide("flicker", 0f, 1f, 0.05f, () => Settings.Flicker, f => Settings.Flicker = f, Percent)));
+        p.AddChild(Row("HULL RUMBLE / SHAKE", Slide("rumble", 0f, 1f, 0.05f, () => Settings.Rumble, f => Settings.Rumble = f, f => f <= 0.001f ? "OFF" : Percent(f))));
         p.AddChild(Note("RESOLUTION sets the window size. FULLSCREEN and BORDERLESS use the monitor's own resolution. [F11] swaps windowed / borderless."));
         return p;
     }
@@ -101,7 +102,7 @@ public partial class OptionsPanel : PanelContainer
         p.AddChild(Row("SFX", Slide("sfx", 0f, 1f, 0.05f, () => Settings.Sfx, f => Settings.Sfx = f, Percent, "bank")));
         p.AddChild(Row("AMBIENCE / HUM", Slide("ambience", 0f, 1f, 0.05f, () => Settings.Ambience, f => Settings.Ambience = f, Percent, "farthud")));
         p.AddChild(Row("UI / TERMINAL", Slide("ui", 0f, 1f, 0.05f, () => Settings.Ui, f => Settings.Ui = f, Percent, "key")));
-        p.AddChild(Note("SFX: hull impacts, guns, klaxons, Stewards.  AMBIENCE: reactor hum and the hull settling.  UI: keys, relays, printer, radio."));
+        p.AddChild(Note("SFX: hull impacts, guns, klaxons, Stewards.  AMBIENCE: reactor hum, the hull settling, footfalls and walking machinery (they change with the deck you are on).  UI: keys, relays, printer, radio, intercom."));
         return p;
     }
 
@@ -128,6 +129,8 @@ public partial class OptionsPanel : PanelContainer
             "C               crew care sheet\n" +
             "T               radio console\n" +
             "V               periscope\n" +
+            "M               sector map (route)\n" +
+            "I               intercom\n" +
             "L               comms log / dossier\n" +
             "K               codex (hull, Titan tiers)\n" +
             "SPACE           silent running\n" +

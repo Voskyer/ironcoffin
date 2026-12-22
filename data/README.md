@@ -13,6 +13,8 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
 | `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`) | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
 | `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines | `Phase1/Prologue.cs` |
+| `missions/` | `missions.json` (dispatch, pep talk, target, arrival), `terrain.json` (ground, stopping places, what a halt offers), `encounters.json` (what happens on the road), `opinions.json` (what the crew say about a road) | `Phase2/Route/RouteData.cs` |
+| `intercom/` | `intercom.json`: everything said over the voice pipes between decks | `Phase2/Intercom.cs` |
 | `balance/` | `gunnery.json`: every number the guns use (chances, costs, ranges, noise). Not story, but tuned the same way: edit, save, check | `Phase2/GunTable.cs` |
 
 **After any edit, run the checks** (`godot --headless --path . -- --smoke`). `Phase2/Story/DataCheck.cs` reads every file and fails with the file name and id if anything is wrong: broken JSON, a `null`, a missing or misspelt key, a repeated id, a `requires` that mentions a flag nothing ever sets, a follow-up nothing schedules, an unknown `{token}`, two radio signals on the same frequency at the same time.
@@ -34,12 +36,13 @@ A list of short tests. All of them must be true. Put `!` in front to mean "not".
 | Test | Meaning |
 |---|---|
 | `some_flag`, `!some_flag` | A flag is set / not set |
-| `day>=4`, `compliance<40`, `hull<=50` | Number tests with `<= >= == < >`. Numbers: `day compliance alignment hull heat rations water pucks coolant shells medkits batteries tapes morale crew` (people alive) `lost` (people abandoned) `proof` (flags that start `proof_`) `friction` (worst grudge) `stage` (Stewards: 0 offline, 1 docile, 2 watchful, 3 interfering, 4 rogue) `deferred` (orders put off) |
+| `day>=4`, `compliance<40`, `hull<=50` | Number tests with `<= >= == < >`. Numbers: `day compliance alignment hull heat rations water pucks coolant shells medkits batteries tapes ammo spares noise cold morale crew` (people alive) `lost` (people abandoned) `proof` (flags that start `proof_`) `friction` (worst grudge) `stage` (Stewards: 0 offline, 1 docile, 2 watchful, 3 interfering, 4 rogue) `deferred` (orders put off) |
 | `track:system`, `track:defiant`, `track:undecided` | Where the Trust / Alignment needle stands (system at +25, defiant at -25) |
 | `alive:okafor`, `lost:volkova` | That person is aboard / was abandoned |
 | `belief:Every life counts` | Crew lines and replies only: the speaker holds that belief |
 | `abandoned`, `no_abandoned` | Somebody / nobody is outside |
 | `rogue`, `quota`, `silent`, `radar_contact`, `stewards_awake`, `stewards_asleep`, `stewards_known`, `last_obeyed`, `last_defied` (this morning's order), `has_radio`, `has_scope` (something is on file) | Built-in words |
+| `walking`, `halted`, `on_range` | The hull is on the road / stopped at a place on it / at the mission's target |
 | `their_trust<30` | Lines and talk only: a number about the speaker. `their_trust their_resentment their_stress their_health their_strain` (worst of stress, tiredness, hunger, thirst and injury) `their_stage` (a Steward's own stage) |
 
 Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (order id in lower case, `-` becomes `_`), `heard_<radio id>`, `talk_<crosstalk id>`, `saw_<sighting id>`, `hatch_<opening id>`, `end_<ending id>`, `asked_<crew>_<request>`, and `hatch_opened`, `used_scope`, `stewards_discovered`, `stewards_activated`, `steward_reaction_due`, `steward_link_cut`, `stewards_remote_started`, `rescued_someone`, `exiled_someone`.
@@ -49,8 +52,9 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 ```json
 "effects": {
   "compliance": -8, "alignment": -10, "steward_pressure": 4,
-  "rations": 4, "water": -2, "pucks": 0, "coolant": -10, "shells": -1, "medkits": 1, "batteries": -1, "tapes": 1, "spares": 1,
+  "rations": 4, "water": -2, "pucks": 0, "coolant": -10, "shells": -1, "medkits": 1, "batteries": -1, "tapes": 1, "spares": 1, "ammo": 2,
   "noise": 15, "heat": 10, "hull": -5, "cold": 20, "quota_days": 3, "threat": 10,
+  "march_delay": 1, "march_calm": 2, "contact": { "kind": "ENEMY WALKER", "range": 65 },
   "crew": { "stress": 5, "trust": -3 },
   "who": { "okafor": { "trust": -10, "resentment": 8 } },
   "belief": { "Every life counts": { "trust": 6 } },
@@ -68,6 +72,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `steward_pressure` makes the Stewards behave as if Compliance were that much lower (it fades by 2 a day).
 - `stewards`: `discover` (found, left off), `activate`, `sleep`, `cut` (control cable pulled: they obey the Commander for good).
 - `rescue` brings the abandoned crewmate aboard, `exile` puts the least trusting crewmate out, `ghost` puts a false contact on the radar for the day, `threat` moves the real contact closer, `unlock` reopens stations a Steward sealed.
+- `march_delay` keeps the hull standing for that many watches, `march_calm` makes encounters rarer for that many, `contact` puts a new contact on the radar at that range (nothing happens if there already is one).
 - `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
 - `record` files a page in the COMMS LOG / DOSSIER: `claim` is the official version, `text` is what was seen or heard.
 
@@ -161,7 +166,7 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
 | Number | Meaning |
 |---|---|
 | `chance_scope`, `chance_breech` | Main gun laid through the scope / by hand at a breech |
-| `bonus_scope_and_breech`, `bonus_wartable`, `bonus_magazine`, `bonus_drilled` | Added when those are manned too (`bonus_drilled`: a drill was run in the simulator pods today or yesterday); `chance_cap` is the most it can reach |
+| `bonus_scope_and_breech`, `bonus_wartable`, `bonus_magazine`, `bonus_drilled` | Added when those are manned too (`bonus_drilled`: a drill was run in the simulator pods today or yesterday; `bonus_stationary`: the target of a weapons test, which cannot move); `chance_cap` is the most it can reach |
 | `chance_blind`, `blind_hit_drives_off` | Firing with the radar dark |
 | `chance` | Mortar, torpedo, raking with a bolter or the belly gun |
 | `shells`, `ammo`, `noise`, `hull_cost` | What one use costs |
@@ -171,6 +176,17 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
 | `same_as` | Borrow every number from another weapon (the second cannon) |
 | `hull.impact_damage`, `hull.impact_damage_defended` | Hull lost to something on the plating, without and with a gunner on it |
 | `stores.ammo_per_packed_shell`, `stores.filter_days` | The loader's exchange rate; how long suit filters last |
+
+## Missions and the route map (`missions/`)
+
+- **`missions.json`**: given in file order, `repeat: true` ones for ever after. `columns` = rows of stopping places between here and the target, `test: true` = the target has to be shot (the game builds the firing card and its odds; write `success`, `miss`, `miss_both`, `faked`, `refused`), otherwise write `options` for the arrival. `accept` = effects when it is given. `stations`, `boost`, `boost_text`, `steel_days` belong to the opening of Mission 1 (an empty `who` is a caption). `late` = what A.E.G.I.S. says when it is taking too long.
+- **`terrain.json`**: each ground has `pace` (km a watch), `risk` (chance of an encounter each watch, 0 to 1), `wear`, `heat`, `noise`, `stress` a watch, `rad`, a map sign `look` and a one-line `hazard`. Difficulty and the risk word are worked out from these. `halts` are kinds of stopping place with the `services` they offer; each service is one button with ordinary `requires` and `effects`, costs a watch, and has an `advocate` who asks for it with `say` when `when` holds.
+- **`encounters.json`**: `kind` is `enemy`, `hail` (with a `stance`), `anomaly` or `breakdown`; `ground` limits it to some terrains. `voices` are the team: who speaks, which option they are for (`favours`, counted from 0) and their words. Two or three of those aboard are heard. The last option must always be open. Going with somebody pleases them, going against them does not.
+- **`opinions.json`**: `about` is something true of a road (`short long risky quiet rad hot rough market stops nostops`), `stance` is `for` or `against`.
+
+## Intercom (`intercom/intercom.json`)
+
+`{ "id", "deck", "kind", "who", "requires", "weight", "text", "reply" }`. `deck` 1-3 = somebody on that deck says it, 0 = any deck. `kind`: `checkin` answers the Commander's call, `banter` is somebody calling through for no good reason, and the warnings `hit core contact hurt hatch range walk halt` come at most once a day each. `reply` is what the Commander says back. Anything about the Stewards needs `stewards_known`.
 
 ## Endings (`story/endings.json`)
 

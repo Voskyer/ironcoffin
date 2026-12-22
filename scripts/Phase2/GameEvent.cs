@@ -16,6 +16,8 @@ public sealed class GameEvent
 {
     public string Kind, Title, Body;
     public readonly List<EventOption> Options = new();
+    /// <summary>What the crew have to say about it before the Commander decides.</summary>
+    public readonly List<Counsel> Voices = new();
     /// <summary>Show the outcome on a card of its own instead of only in the log.</summary>
     public bool ShowOutcome;
     /// <summary>Opens straight after this card is answered. Usually set by an option.</summary>

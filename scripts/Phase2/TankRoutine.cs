@@ -16,8 +16,7 @@ public partial class TankScene
     /// <summary>Dawn: everyone wakes in a bunk (day 1 they are still standing under the hull hatch).</summary>
     void PutCrewInBunks()
     {
-        CareOpen = DutyOpen = false;
-        CloseFile();
+        CloseSheets();
         if (Sim.Day == 1) return;
         var taken = new HashSet<GridPos>();
         foreach (var c in LivingCrew)

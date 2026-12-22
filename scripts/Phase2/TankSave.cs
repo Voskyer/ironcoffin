@@ -28,7 +28,7 @@ public sealed partial class TankSim
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind },
             ["log"] = Sv.Strings(Log), ["report"] = Sv.Strings(DayReport), ["overnight"] = Sv.Strings(Overnight),
             ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care, ["recent"] = Sv.Strings(Recent), ["gunlog"] = Gunlog.Capture(),
-            ["story"] = Story.Capture(),
+            ["story"] = Story.Capture(), ["march"] = March.Capture(),
             ["promises"] = new Godot.Collections.Array(Promises.Where(p => p.Rule != "").Select(p =>
                 (Variant)new Dict { ["to"] = p.To.Id, ["text"] = p.Text, ["rule"] = p.Rule })),
         };
@@ -57,6 +57,7 @@ public sealed partial class TankSim
             if (Enum.TryParse<CareKind>(kind.AsString(), out var k))
                 foreach (var name in ids.AsGodotArray()) if (who(name.AsString()) is { } c) Care.Give(k, c);
         Story.Restore(Sv.D(d, "story"));
+        March.Restore(Sv.D(d, "march"));
         Promises.Clear();
         if (!d.ContainsKey("promises")) return;
         foreach (var entry in d["promises"].AsGodotArray())

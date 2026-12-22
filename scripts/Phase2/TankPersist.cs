@@ -12,7 +12,7 @@ public partial class TankScene
     {
         ["deck"] = CurrentDeck,
         ["stewards"] = new Godot.Collections.Array(Crew.Where(c => c.IsSteward).Select(c => (Variant)SaveGame.CaptureCrew(c))),
-        ["sim"] = Sim.Capture(), ["aegis"] = Aegis.Capture(), ["cycle"] = Cycle.Capture(), ["radio"] = Radio.Capture(), ["scope"] = Scope.Capture(), ["hatch"] = Hatch.Capture(),
+        ["sim"] = Sim.Capture(), ["aegis"] = Aegis.Capture(), ["cycle"] = Cycle.Capture(), ["radio"] = Radio.Capture(), ["scope"] = Scope.Capture(), ["hatch"] = Hatch.Capture(), ["intercom"] = Intercom.Capture(),
     };
 
     /// <summary>Called from _Ready instead of the new-run arrival. The humans were already restored with the run state.</summary>
@@ -30,6 +30,7 @@ public partial class TankScene
         Radio.Restore(Sv.D(tank, "radio"));
         Scope.Restore(Sv.D(tank, "scope"));
         Hatch.Restore(Sv.D(tank, "hatch"));
+        Intercom.Restore(Sv.D(tank, "intercom"), Who);
 
         // anyone caught mid-walk carries on to where they were going
         records.Add(Sv.D(run, "commander"));
@@ -38,8 +39,7 @@ public partial class TankScene
             if (Who(Sv.S(rec, "id")) is { Inert: false } c)
                 c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, Sv.Pos(rec["dest"])));
 
-        CareOpen = RadioOpen = DutyOpen = false;
-        CloseFile();
+        CloseSheets();
         SetDeck(Sv.I(tank, "deck", 1));
         Hint = Planning ? "RESUMED. Set crew care [C], duty board [Z], END DAY when ready." : "";
     }

@@ -1,0 +1,30 @@
+{
+  "_readme": "What people say about a road before the Commander commits to it. about = something true of the road (short long risky quiet rad hot rough market stops nostops), stance = for / against..",
+  "opinions": [
+    { "who": "okafor", "about": "quiet", "stance": "for", "text": "Ground I can hear across. If something is coming I will have minutes instead of seconds." },
+    { "who": "okafor", "about": "risky", "stance": "against", "text": "I get two or three returns a sweep off that ground, and none of them are rocks. I would go round." },
+    { "who": "okafor", "about": "short", "stance": "for", "text": "The order said immediate. This is the road that treats it like an order." },
+    { "who": "brandt", "about": "risky", "stance": "for", "text": "Something out there wants to meet us? Good. I would sooner test the guns on that than on a corpse." },
+    { "who": "brandt", "about": "long", "stance": "against", "text": "Every extra day is a day somebody else gets to pick the fight. Short road, loaded guns." },
+    { "who": "brandt", "about": "market", "stance": "for", "text": "Stop where they sell shells. That is all I have." },
+    { "who": "reyes", "about": "hot", "stance": "against", "text": "The core hates hot ground. I can hold her, but I will not be doing anything else, and nor will Novak." },
+    { "who": "reyes", "about": "rough", "stance": "against", "text": "These legs have not walked in years and you want to start them on that? I will do it. I will also say I told you so." },
+    { "who": "reyes", "about": "short", "stance": "for", "text": "Fewer steps, less wear. The arithmetic likes this one, and so do I." },
+    { "who": "reyes", "about": "stops", "stance": "for", "text": "Somewhere to shut her down and look at the hips. Yes. This one." },
+    { "who": "tanaka", "about": "rad", "stance": "against", "text": "I can treat burns. I would rather not have to treat the whole table for the same one. Check the filters or pick another road." },
+    { "who": "tanaka", "about": "stops", "stance": "for", "text": "They need to stand on a floor that is not moving, once. This road allows it." },
+    { "who": "tanaka", "about": "risky", "stance": "against", "text": "You are choosing how many people I have to patch up. Please choose fewer." },
+    { "who": "volkova", "about": "market", "stance": "for", "text": "A market. Nobody there reports to Command. I like it already." },
+    { "who": "volkova", "about": "nostops", "stance": "against", "text": "Not one place to fill up. I have counted what we have. Count it with me." },
+    { "who": "volkova", "about": "short", "stance": "against", "text": "The quick road is the one they expect us on. I do not like being where I am expected." },
+    { "who": "pereira", "about": "long", "stance": "against", "text": "That is two more dinners than I have planned for. I can plan. I am only saying." },
+    { "who": "pereira", "about": "market", "stance": "for", "text": "Beans, Commander. Actual beans. I am not above begging." },
+    { "who": "pereira", "about": "quiet", "stance": "for", "text": "Quiet ground means the pans stay on the hooks. I vote for the pans." },
+    { "who": "novak", "about": "rough", "stance": "against", "text": "I have been in the leg housings. There is a lot holding us up and not much holding that up. Softer ground, please." },
+    { "who": "novak", "about": "hot", "stance": "against", "text": "It is forty degrees down here already, Commander. I am not complaining. It is forty-one now." },
+    { "who": "novak", "about": "quiet", "stance": "for", "text": "Slow and boring. I would really like slow and boring." },
+    { "who": "kessler", "about": "risky", "stance": "against", "text": "I know who works that ground. They let you in. It is the coming out they charge for." },
+    { "who": "kessler", "about": "stops", "stance": "for", "text": "People talk at stopping places. I can learn more at one of those than in a week on the set." },
+    { "who": "kessler", "about": "rad", "stance": "for", "text": "Nobody follows you across dead ground. With good filters it is the safest road there is." }
+  ]
+}

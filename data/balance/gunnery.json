@@ -1,7 +1,7 @@
 {
   "_readme": "Every number the guns use. Change one, save, then press RELOAD NUMBERS in the gunnery log ([G] in planning) or restart. Chances are 0 to 1 (0.55 = 55%). Costs are per use. Ranges run from 0 (on the hull) to about 100. What each number means: data/README.md, 'Gun numbers'.",
   "weapons": [
-    { "id": "cannon", "name": "MAIN CANNON I", "chance_scope": 0.55, "chance_breech": 0.40, "bonus_scope_and_breech": 0.20, "bonus_wartable": 0.25, "bonus_magazine": 0.10, "bonus_drilled": 0.05, "chance_cap": 0.95, "chance_blind": 0.15, "shells": 1, "noise": 35, "miss_draws_in": 10, "blind_hit_drives_off": 30 },
+    { "id": "cannon", "name": "MAIN CANNON I", "chance_scope": 0.55, "chance_breech": 0.40, "bonus_scope_and_breech": 0.20, "bonus_wartable": 0.25, "bonus_magazine": 0.10, "bonus_drilled": 0.05, "bonus_stationary": 0.25, "chance_cap": 0.95, "chance_blind": 0.15, "shells": 1, "noise": 35, "miss_draws_in": 10, "blind_hit_drives_off": 30 },
     { "id": "cannon2", "name": "MAIN CANNON II", "same_as": "cannon" },
     { "id": "salvo", "name": "BOTH GUNS", "chance_cap": 0.98, "shells": 2, "noise": 55, "miss_draws_in": 10 },
     { "id": "mortar", "name": "SIEGE MORTAR", "chance": 0.60, "shells": 1, "noise": 16, "range_min": 40, "miss_drives_off": 10 },

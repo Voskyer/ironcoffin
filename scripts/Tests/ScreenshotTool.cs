@@ -62,8 +62,11 @@ public partial class ScreenshotTool : Node
         main.InstantTransitions = true;
         st.Commander.PlaceAt(0, new Vector2I(27, 8));
         foreach (var c in st.Crew.Where(c => c.Id != "volkova" || OS.GetCmdlineUserArgs().Contains("--all-aboard"))) c.Status = CrewStatus.Boarded;
+        bool mission = OS.GetCmdlineUserArgs().Contains("--mission-only");
+        main.PlayOpening = mission;
         ship.Seal();
         var t = main.Tank;
+        if (mission) { await MissionShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         t.Cycle.WatchDelay = 0.05f;
         t.SetDeck(2);
         for (int i = 0; i < 20; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

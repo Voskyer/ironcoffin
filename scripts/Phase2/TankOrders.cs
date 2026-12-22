@@ -83,9 +83,10 @@ public partial class TankScene
     public void ToggleRadio()
     {
         if (!Planning) return;
-        RadioOpen = !RadioOpen;
+        bool open = !RadioOpen;
+        CloseSheets();
+        RadioOpen = open;
         ShowDossier = ShowCodex = false;
-        if (RadioOpen) { CloseFile(); CareOpen = DutyOpen = GunsOpen = false; CloseScope(); }
         Sfx?.Play("toggle", -6f);
     }
 
@@ -112,9 +113,9 @@ public partial class TankScene
         if (ScopeOpen) { CloseScope(); Sfx?.Play("toggle", -6f); return; }
         if (!Planning) return;
         if (!Scope.Raise()) { Refuse(Scope.Refusal); return; }
-        ScopeOpen = true;
-        CareOpen = RadioOpen = DutyOpen = GunsOpen = false;
+        CareOpen = RadioOpen = DutyOpen = GunsOpen = RouteOpen = IntercomOpen = false;
         CloseFile();
+        ScopeOpen = true;
         Sfx?.Play("servo", -8f, 0.7f);
     }
 
@@ -131,6 +132,7 @@ public partial class TankScene
         {
             case "radio": ToggleRadio(); break;
             case "scope": ToggleScope(); break;
+            case "wartable": ToggleRoute(); break;
             case "hullhatch": Interrupt(Hatch.Approach()); break;
             case "bay1" or "bay2": InspectBay(); break;
             default: Hint = $"{s.Name}: {s.Effect}. Select a crewmate and click a deck to post them to its zone."; break;
@@ -145,9 +147,7 @@ public partial class TankScene
     void Interrupt(GameEvent card)
     {
         if (!Cycle.Interrupt(card)) return;
-        CareOpen = RadioOpen = DutyOpen = GunsOpen = false;
-        CloseFile();
-        CloseScope();
+        CloseSheets();
     }
 
     // ---------- People coming and going ----------
@@ -212,7 +212,7 @@ public partial class TankScene
             .FirstOrDefault(c => (Iso.ToScreen(c.Anim.At) + new Vector2(0, -16 - c.Anim.Lift)).DistanceTo(world) < 22f);
         if (hit is { Deactivated: true }) { if (Planning && !CareOpen) InspectBay(); return; }
         if (hit != null) { Select(hit); return; }
-        if (!Planning || CareOpen || DutyOpen || GunsOpen) return;
+        if (!Planning || CareOpen || DutyOpen || GunsOpen || RouteOpen || IntercomOpen) return;
         var cell = Iso.ToCell(world);
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)

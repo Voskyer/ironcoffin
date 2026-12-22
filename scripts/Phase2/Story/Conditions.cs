@@ -11,9 +11,9 @@ namespace IronCoffin.Phase2;
 public static class Conditions
 {
     static readonly Regex Test = new(@"^([a-z_]+)(<=|>=|==|<|>)(-?\d+(?:\.\d+)?)$", RegexOptions.Compiled);
-    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope" };
+    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope", "walking", "halted", "on_range" };
     public static readonly string[] Numbers =
-        { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks" };
+        { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks", "ammo", "spares", "noise", "cold" };
     /// <summary>Numbers about whoever is speaking.</summary>
     public static readonly string[] Personal = { "their_trust", "their_resentment", "their_stress", "their_strain", "their_health", "their_stage" };
     static readonly string[] Prefixes = { "track", "alive", "lost", "belief" };
@@ -57,6 +57,9 @@ public static class Conditions
             "last_defied" => s.LastReply?.Invoke() == OrderReply.Defy,
             "has_radio" => s.Story.LastTitle("RADIO") != "it",
             "has_scope" => s.Story.LastTitle("SCOPE") != "it",
+            "walking" => s.March.Walking(s),
+            "halted" => s.March.HasMission && !s.March.Walking(s),
+            "on_range" => s.OnRange,
             _ => s.Story.Has(c),
         };
     }
@@ -72,7 +75,7 @@ public static class Conditions
         "day" => s.Day, "compliance" => s.Compliance, "alignment" => s.Story.Alignment, "hull" => s.Hull, "heat" => s.Heat,
         "rations" => s.Rations, "water" => s.Water, "crew" => s.Living.Count(), "lost" => s.Lost.Count(), "proof" => s.Story.Proofs,
         "friction" => s.TopRivals() is { } r ? s.Story.FrictionOf(r.a.Id, r.b.Id) : 0f, "stage" => (int)s.Story.Stage,
-        "coolant" => s.Coolant, "shells" => s.Shells, "morale" => s.Morale, "medkits" => s.Medkits, "batteries" => s.Batteries, "tapes" => s.Tapes, "pucks" => s.Pucks,
+        "coolant" => s.Coolant, "shells" => s.Shells, "morale" => s.Morale, "medkits" => s.Medkits, "batteries" => s.Batteries, "tapes" => s.Tapes, "pucks" => s.Pucks, "ammo" => s.Ammo, "spares" => s.SpareParts, "noise" => s.Noise, "cold" => s.Cold,
         "deferred" => s.Story.Flags.Count(f => f.StartsWith("deferred_")), _ => 0f,
     };
 

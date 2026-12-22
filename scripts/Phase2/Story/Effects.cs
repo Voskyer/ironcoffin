@@ -12,13 +12,13 @@ public static class Effects
 {
     public static readonly string[] Numbers =
     {
-        "compliance", "alignment", "steward_pressure", "rations", "water", "pucks", "coolant", "shells", "medkits", "batteries", "tapes", "spares",
-        "noise", "heat", "hull", "cold", "quota_days", "friction_top",
+        "compliance", "alignment", "steward_pressure", "rations", "water", "pucks", "coolant", "shells", "medkits", "batteries", "tapes", "spares", "ammo",
+        "noise", "heat", "hull", "cold", "quota_days", "friction_top", "march_delay", "march_calm",
     };
     public static readonly string[] Scopes = { "speaker", "commander", "crew", "others", "worst", "random", "expendable", "rivals", "deck3" };
     public static readonly string[] Person = { "trust", "resentment", "stress", "health", "fatigue", "hunger", "thirst", "hygiene", "food", "water_share" };
     public static readonly string[] Other =
-        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock" };
+        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact" };
     public static readonly string[] StewardOrders = { "discover", "activate", "sleep", "cut" };
 
     public static void Apply(TankSim s, Dict e, CrewMember speaker = null)
@@ -35,7 +35,8 @@ public static class Effects
         s.Story.Pressure = Mathf.Max(0f, s.Story.Pressure + N("steward_pressure"));
         s.Rations = Store(s.Rations, N("rations")); s.Water = Store(s.Water, N("water")); s.Pucks = Store(s.Pucks, N("pucks"));
         s.Coolant = Store(s.Coolant, N("coolant")); s.Shells = Store(s.Shells, N("shells")); s.Medkits = Store(s.Medkits, N("medkits"));
-        s.Batteries = Store(s.Batteries, N("batteries")); s.Tapes = Store(s.Tapes, N("tapes")); s.SpareParts = Store(s.SpareParts, N("spares"));
+        s.Batteries = Store(s.Batteries, N("batteries")); s.Tapes = Store(s.Tapes, N("tapes")); s.SpareParts = Store(s.SpareParts, N("spares")); s.Ammo = Store(s.Ammo, N("ammo"));
+        s.March.Delay += Sv.I(e, "march_delay"); s.March.Calm = Mathf.Max(s.March.Calm, Sv.I(e, "march_calm"));
         s.NoiseSpike = Store(s.NoiseSpike, N("noise"));
         s.Heat = Mathf.Clamp(s.Heat + N("heat"), 20f, 120f); s.Hull = Mathf.Clamp(s.Hull + N("hull"), 0f, 100f); s.Cold = Mathf.Clamp(s.Cold + N("cold"), 0f, 100f);
         if (e.ContainsKey("quota_days")) s.QuotaDays = Sv.I(e, "quota_days");
@@ -58,6 +59,7 @@ public static class Effects
         if (e.ContainsKey("silent")) s.SetSilentRunning(Sv.B(e, "silent"));
         if (Sv.B(e, "ghost")) { s.Story.GhostDay = s.Day; s.Story.GhostBearing = Mathf.Round((float)(s.Roll() * 359.0)); }
         if (e.ContainsKey("threat")) s.NudgeThreat(N("threat"));
+        if (e.ContainsKey("contact")) { var c = Sv.D(e, "contact"); s.SpawnContact(Sv.S(c, "kind"), Sv.F(c, "range", 60f)); }
         switch (Sv.S(e, "stewards"))
         {
             case "discover": s.DiscoverStewards(); break;

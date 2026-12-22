@@ -44,6 +44,17 @@ public static class Synth
         One("farthud", Amb, 1.3f, t => (Sin(t, 44 - 14 * t) * 0.9f + Noise() * 0.3f) * Decay(t, 4.5f), 180f);
         One("creak", Amb, 0.9f, t => Saw(t, 340 + 180 * Mathf.Sin(t * 13) * Decay(t, 2f)) * 0.25f * Swell(t, 0.9f), 700f);
 
+        // ---- walking: the same foot heard from three decks, and what it sets going ----
+        One("step_far", Amb, 1.2f, t => (Sin(t, 46 - 10 * t) * 0.9f + Noise() * 0.25f) * Decay(t, 5.5f), 130f);
+        One("step_mid", Amb, 1.3f, t => (Sin(t, 40 - 10 * t) * 0.95f + Noise() * 0.35f * Decay(t, 10f)) * Decay(t, 4.6f), 260f);
+        One("step_deep", Amb, 1.6f, t => Sin(t, 34 - 9 * t) * Decay(t, 3.2f) + Sin(t, 68 - 20 * t) * 0.4f * Decay(t, 6f) + Noise() * 0.5f * Decay(t, 16f)
+                                         + (Sin(t, 311) + Sin(t, 467)) * 0.07f * Decay(t, 5f));
+        One("rattle", Amb, 0.8f, t => (Sin(t, 2350) + Sin(t, 3120) * 0.7f + Sin(t, 1810) * 0.5f) * 0.16f * Mathf.Pow(Mathf.Abs(Sin(t, 9.5f)), 14f) * Decay(t, 4.5f) + Noise() * 0.05f * Decay(t, 9f));
+        One("hydraulic", Amb, 1.9f, t => (Saw(t, 74 + 38 * Mathf.Sin(t * 1.7f)) * 0.35f + Noise() * 0.28f) * Swell(t, 1.9f), 480f);
+        Loop("march", Amb, 4f, t => (Saw(t, 27) * 0.3f + Sin(t, 54) * 0.3f + Noise() * 0.3f) * (0.75f + 0.25f * Sin(t, 0.5f)), 240f, noisy: true);
+        Loop("console", Amb, 2f, t => Sin(t, 120) * 0.2f + Sin(t, 240) * 0.1f + Sin(t, 1980) * 0.012f + (t % 0.5f < 0.012f ? Noise() * 0.25f : 0f), 2600f);
+        Loop("pistons", Amb, 1.9f, t => (Noise() * 0.5f + Saw(t, 40) * 0.4f) * (0.35f + 0.65f * Mathf.Pow(Mathf.Abs(Sin(t, 1f / 1.9f)), 3f)) + Sin(t, 40) * 0.25f, 340f, noisy: true);
+
         // ---- interface hardware ----
         One("beep", Ui, 0.07f, t => Sq(t, 880) * Env(t, 0.07f));
         One("beephi", Ui, 0.06f, t => Sq(t, 1320) * Env(t, 0.06f));
@@ -57,6 +68,8 @@ public static class Synth
         Loop("printloop", Ui, 0.5f, PrintHead);
         One("lock", Ui, 0.32f, t => Sin(t, t < 0.12f ? 880 : 1320) * 0.5f * Env(t, 0.32f));
         One("tune", Ui, 0.22f, t => (Sin(t, 300 + 4200 * t * t) * 0.3f + Noise() * 0.12f) * Env(t, 0.22f));
+        One("squelch", Ui, 0.28f, t => (t < 0.05f ? Noise() * 0.7f : Noise() * 0.16f * Decay(t - 0.05f, 9f)) * Env(t, 0.28f) + Sin(t, 1420) * 0.12f * (t is > 0.05f and < 0.11f ? 1f : 0f), 3800f);
+        One("squelch_end", Ui, 0.16f, t => Noise() * (t < 0.1f ? 0.3f : 0.6f) * Env(t, 0.16f), 3200f);
         Loop("static", Ui, 2f, t => Noise() * (0.42f + 0.18f * Mathf.Sin(t * 37)) + (Rng.NextDouble() < 0.0015 ? 0.9f : 0f), 5200f, noisy: true);
         Loop("carrier", Ui, 1f, t => Sin(t, 620) * (0.32f + 0.06f * Sin(t, 6)) + Sin(t, 1240) * 0.05f);
         Loop("garble", Ui, 2f, t => Saw(t, 118 + 22 * Sin(t, 1.5f)) * (0.5f + 0.5f * Sin(t, 3.5f)) * Mathf.Abs(Sin(t, 0.5f)) * 0.5f

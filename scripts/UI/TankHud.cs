@@ -13,7 +13,7 @@ public partial class TankHud : CanvasLayer
     Label _vitals, _stores, _phase, _deckName, _hint, _log, _aegis, _progress, _issue;
     Button[] _tabs;
     PanelContainer _left, _right;
-    Button _silent, _endDay, _care, _duty, _radio, _scope, _guns;
+    Button _silent, _endDay, _care, _duty, _radio, _scope, _guns, _map, _pipe;
     CrewBar _bar;
     UiRoot _strip;
     public const int StripLayer = 17;
@@ -41,7 +41,7 @@ public partial class TankHud : CanvasLayer
         left.Position = new Vector2(8, 104);
         left.CustomMinimumSize = new Vector2(LeftPanelWidth, 0);
         var lv = new VBoxContainer();
-        lv.AddThemeConstantOverride("separation", 5);
+        lv.AddThemeConstantOverride("separation", 2);
         left.AddChild(lv);
         lv.AddChild(UiKit.Label("DECK SELECT  [1] [2] [3]  [TAB]", 11, UiKit.PhosphorDim));
         _tabs = new Button[3];
@@ -56,10 +56,20 @@ public partial class TankHud : CanvasLayer
         }
         _deckName = UiKit.Label("", 11, UiKit.Amber);
         lv.AddChild(_deckName);
+        _map = UiKit.Button("MAP [M]", 13);
+        _map.TooltipText = "The sector map: set the road, add halts, hear the crew";
+        _map.Pressed += () => Tank.ToggleRoute();
+        _pipe = UiKit.Button("INTERCOM [I]", 13);
+        _pipe.TooltipText = "Call another deck, or go there";
+        _pipe.Pressed += () => Tank.ToggleIntercom();
+        var pipes = new HBoxContainer();
+        pipes.AddThemeConstantOverride("separation", 5);
+        foreach (var b in new[] { _map, _pipe }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; pipes.AddChild(b); }
+        lv.AddChild(pipes);
         lv.AddChild(new HSeparator());
 
         _care = UiKit.Button("CREW CARE & RATIONS [C]", 13);
-        _care.Pressed += () => { if (Tank.Planning) { Tank.CareOpen = !Tank.CareOpen; Tank.RadioOpen = Tank.DutyOpen = Tank.GunsOpen = false; } };
+        _care.Pressed += () => Tank.ToggleCare();
         lv.AddChild(_care);
         _issue = UiKit.Label("", 11, UiKit.PhosphorDim);
         lv.AddChild(_issue);
@@ -92,7 +102,7 @@ public partial class TankHud : CanvasLayer
         _silent.Pressed += () => Tank.ToggleSilent();
         lv.AddChild(_silent);
         _endDay = UiKit.HardKey("END DAY [ENTER]", CrtSkin.Amber3, 17);
-        _endDay.CustomMinimumSize = new Vector2(0, 50);
+        _endDay.CustomMinimumSize = new Vector2(0, 44);
         _endDay.Pressed += () => Tank.EndDay();
         lv.AddChild(_endDay);
         _progress = UiKit.Label("", 12, UiKit.Amber);
@@ -163,9 +173,10 @@ public partial class TankHud : CanvasLayer
             DayPhase.Planning => "PLANNING (PAUSED)",
             DayPhase.Resolving => $"RESOLVING - {c.WatchLabel}",
             DayPhase.Event => $"EVENT - {c.WatchLabel}",
+            DayPhase.Opening => "BATTLE STATIONS",
             _ => "LOST",
         };
-        _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? "SILENT RUNNING" : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
+        _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? "SILENT RUNNING" : s.March.HasMission ? s.March.Status(s) : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
         _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.GaugeHeat:0}  STABILITY {s.ReactorStability:0}%   " +
                        $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
         _stores.Text = $"RATIONS {s.Rations:0.#}  WATER {s.Water:0.#}  PUCKS {s.Pucks:0}  COOLANT {s.Coolant:0}  SHELLS {s.Shells:0}  " +
@@ -175,7 +186,7 @@ public partial class TankHud : CanvasLayer
         for (int i = 0; i < _tabs.Length; i++) UiKit.Lit(_tabs[i], i == Tank.CurrentDeck);
         _deckName.Text = "> " + TankLayout.DeckNames[Tank.CurrentDeck];
         bool plan = Tank.Planning;
-        _left.Visible = _right.Visible = c.Phase != DayPhase.Briefing;
+        _left.Visible = _right.Visible = c.Phase is not (DayPhase.Briefing or DayPhase.Opening);
         _care.Disabled = !plan;
         UiKit.Lit(_care, plan && Tank.CareOpen);
         _issue.Text = $"Food {s.FoodIssue:0.#}/{s.Rations:0.#}   Water {s.WaterIssue:0.#}/{s.Water:0.#}" +
@@ -189,6 +200,10 @@ public partial class TankHud : CanvasLayer
         UiKit.Lit(_scope, plan && Tank.ScopeOpen);
         _guns.Disabled = !plan;
         UiKit.Lit(_guns, plan && Tank.GunsOpen);
+        _map.Disabled = !plan || !s.March.HasMission;
+        UiKit.Lit(_map, plan && Tank.RouteOpen);
+        _pipe.Disabled = !(plan || c.Phase == DayPhase.Resolving);
+        UiKit.Lit(_pipe, Tank.IntercomOpen || Tank.Incoming != null);
         _silent.Disabled = !plan;
         _silent.Text = s.SilentRunning ? "RESTORE POWER [SPACE]" : "SILENT RUNNING [SPACE]";
         UiKit.Lit(_silent, s.SilentRunning, UiKit.Alarm);

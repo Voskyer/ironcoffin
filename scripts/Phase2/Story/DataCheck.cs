@@ -63,16 +63,16 @@ public static partial class DataCheck
         StationIds.UnionWith(TankLayout.BuildStations().Select(s => s.Id));
 
         var roots = new List<(string file, Dict root)>();
-        foreach (string dir in Kinds.Select(k => k.Dir).Distinct()) roots.AddRange(DataFile.Files(dir, _bad));
-        foreach (var k in Kinds) Lists[k.List] = new();
+        foreach (string dir in AllKinds.Select(k => k.Dir).Distinct()) roots.AddRange(DataFile.Files(dir, _bad));
+        foreach (var k in AllKinds) Lists[k.List] = new();
         foreach (var (file, root) in roots)
         {
             Nulls(file, root, "");
-            foreach (var k in Kinds.Where(k => file.StartsWith(k.Dir) && root.ContainsKey(k.List)))
+            foreach (var k in AllKinds.Where(k => file.StartsWith(k.Dir) && root.ContainsKey(k.List)))
                 foreach (var d in DataFile.Objects(root, k.List)) { Lists[k.List].Add((file, d)); Keys(file, k.List, d, k.Need, k.May.Concat(When)); }
         }
 
-        foreach (var k in Kinds.Where(k => k.List != "requests")) Unique(k.List, Lists[k.List].Select(e => Sv.S(e.entry, "id")));
+        foreach (var k in AllKinds.Where(k => k.List is not ("requests" or "opinions"))) Unique(k.List, Lists[k.List].Select(e => Sv.S(e.entry, "id")));
         var orders = Lists["orders"]; var events = Lists["events"];
         Unique("orders + events", orders.Concat(events).Select(e => Sv.S(e.entry, "id")));
         var sendable = orders.Concat(events).Select(e => Sv.S(e.entry, "id")).ToHashSet();
@@ -103,7 +103,7 @@ public static partial class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Moods(); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Moods(); Road(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 

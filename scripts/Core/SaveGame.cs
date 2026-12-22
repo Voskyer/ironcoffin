@@ -10,7 +10,7 @@ namespace IronCoffin.Core;
 /// The file is plain JSON built from Godot dictionaries: no reflection, so it survives an exported build.</summary>
 public static class SaveGame
 {
-    public const int Version = 7;
+    public const int Version = 8;
     public static string Path = "user://savegame.json";
     public static string LastError = "";
 

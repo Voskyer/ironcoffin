@@ -4,7 +4,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-public enum DayPhase { Morning, Briefing, Planning, Resolving, Event, GameOver }
+public enum DayPhase { Morning, Briefing, Planning, Resolving, Event, GameOver, Opening }
 
 /// <summary>Turn-based daily loop: Morning terminal -> Briefing (galley breakfast) -> Planning (paused) -> Resolution (4 watches, pausing on every event).</summary>
 public sealed partial class DayCycle
@@ -18,7 +18,7 @@ public sealed partial class DayCycle
     public event Action<string> Lost;
     public event Action MorningStarted, BriefingStarted, PlanningStarted, PlanningResumed, ResolutionStarted;
     /// <summary>A watch begins (crew set off to post or bunk) / ends (everyone is where they should be, just before it resolves).</summary>
-    public event Action WatchStarted, WatchSettled;
+    public event Action WatchStarted, WatchSettled, WatchResolved;
     public Briefing Briefing { get; }
 
     readonly TankSim _sim;
@@ -37,6 +37,9 @@ public sealed partial class DayCycle
         ? TankSim.WatchNames[Math.Max(0, _sim.Watch - 1)] // the watch that raised the event
         : _sim.Watch < _sim.WatchesPerDay ? TankSim.WatchNames[_sim.Watch] : "LIGHTS OUT";
     public float Progress => _sim.Watch / (float)_sim.WatchesPerDay;
+
+    /// <summary>A new run opens with the dispatch, battle stations and the first road (Opening.cs) instead of the terminal.</summary>
+    public void StartOpening() => Phase = DayPhase.Opening;
 
     public void StartMorning()
     {
@@ -109,6 +112,7 @@ public sealed partial class DayCycle
         WatchSettled?.Invoke();
         int w = _sim.Watch;
         _sim.ResolveWatch();
+        WatchResolved?.Invoke();
         if (w == _broadcastWatch && _aegis.MaybeBroadcast(1f) is { } b) _sim.Events.Enqueue(b);
         if (w == _storyWatch) _sim.Events.Enqueue(_story);
         CheckLoss();

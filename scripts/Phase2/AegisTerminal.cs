@@ -42,6 +42,7 @@ public sealed partial class AegisTerminal
         if (Live) DeliverDue();
         Traffic.AddRange(_sim.StewardMorning());
         if (Live) CheckEndings();
+        if (_sim.MissionMorning() is { Length: > 0 } mission) Traffic.Add(mission);
         if (Pending == null) { Deferrals = 0; Pending = Next(); }
         MorningComms = "";
         if (_sim.Lost.ToList() is not { Count: > 0 } lost) return;

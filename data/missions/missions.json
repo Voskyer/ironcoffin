@@ -1,0 +1,74 @@
+{
+  "_readme": "The missions, in the order they are given. A mission has a dispatch, a target and an arrival. test: true = the target must be shot (the firing card is built from the guns). columns = how many rows of stopping places lie between here and the target.",
+  "missions": [
+    {
+      "id": "live_fire", "code": "MISSION 1", "title": "LIVE-FIRE WEAPONS TEST", "columns": 2, "test": true, "steel_days": 2,
+      "target": "RANGE MARKER 9", "target_text": "A derelict Bastion walker, kneeling on open ground. Stationary. Listed as unmanned.",
+      "dispatch": [
+        "FLASH TRAFFIC. AUTHORITY: ORTHO. RELAY: A.E.G.I.S. PRIORITY: IMMEDIATE.",
+        "COLOSSUS-IV // PALE ANCHOR IS ABOARD, SEALED AND UNPROVEN. ITS MAIN BATTERY HAS NOT BEEN FIRED UNDER THIS CREW.",
+        "MISSION 1: LIVE-FIRE WEAPONS TEST. PROCEED OVERLAND TO RANGE MARKER 9. DESTROY THE TARGET.",
+        "THE TARGET IS STATIONARY. THE TARGET IS UNMANNED. THE TARGET WILL NOT RETURN FIRE.",
+        "ONE PROOF SHELL HAS BEEN RACKED FOR THE PURPOSE. IT IS NOT TO BE SPENT ON ANYTHING ELSE.",
+        "CALL YOUR CREW TO STATIONS, COMMANDER. THEN CHOOSE YOUR ROAD."
+      ],
+      "accept": { "shells": 1 },
+      "stations": [
+        { "who": "", "text": "Battle stations. Everybody runs for a place most of them have only ever sat at in a simulator." },
+        { "who": "hale", "text": "All decks, this is Hale. Breathe out. Now listen." },
+        { "who": "hale", "text": "An hour ago we were asleep on a ship with nothing to do. I know. I was there. But we have run this drill two thousand times, and the drill does not know what year it is." },
+        { "who": "brandt", "text": "Both breeches closed. They are bigger than the ones in the pod." },
+        { "who": "reyes", "text": "Deck 3. She is lit, she is steady, and she is beautiful. Nobody touch anything." },
+        { "who": "hale", "text": "Then here is all of it. Keep calm. Do the next small thing, then the one after that. If your hands shake, let them, and work anyway." },
+        { "who": "hale", "text": "Watch each other's backs. If somebody goes quiet, go and stand next to them. That is an order, and it is the only one I care about today." },
+        { "who": "hale", "text": "The target is a dead hull that cannot shoot back. We walk there, we knock on it once, and we come home knowing what this machine can do. Set the road." }
+      ],
+      "boost": { "crew": { "stress": -8 }, "others": { "trust": 3 } },
+      "boost_text": "The crew are steadier for it: less shaken by anything until tomorrow night.",
+      "arrival": {
+        "title": "RANGE MARKER 9", "text": "The target kneels on the plain exactly where the chart puts it: a Bastion walker with its head down and its guns pointing at the ground. It does not move. It is not going to.",
+        "scope": "Through the scope: no lamps, no heat, no tracks. Somebody has welded the crew hatch shut. The weld is on the outside.",
+        "effects": { "crew": { "stress": 2 }, "flags": ["proof_range_weld"], "record": { "kind": "SCOPE", "id": "range_weld", "source": "RANGE MARKER 9", "title": "The hatch on the target", "text": "The crew hatch of the test target is welded shut. The weld is on the outside.", "claim": "THE TARGET IS UNMANNED.", "note": "Unmanned now. Since when?" } }
+      },
+      "miss": "Short. The dust takes a long time to come down, and the target is still kneeling in it.",
+      "miss_both": "Two holes in the plain, one each side of it. Somebody on Deck 1 is swearing very quietly.",
+      "success": { "text": "The hulk takes the shell, thinks about it, and folds. Sixty tonnes of plate go down without a sound, and then the sound arrives. Somewhere below somebody is cheering, and somebody else is telling them to stop.", "effects": { "compliance": 8, "alignment": 3, "crew": { "stress": -6 }, "others": { "trust": 3 }, "rations": 4, "coolant": 15, "flags": ["guns_proved"] } },
+      "faked": { "text": "You log a hit. A.E.G.I.S. takes eleven seconds to answer, which is ten more than usual. RESULT ACCEPTED, it prints. RESULT NOTED.", "effects": { "compliance": -4, "alignment": -6, "others": { "trust": 2 }, "flags": ["faked_test"] } },
+      "refused": { "text": "You leave it kneeling there. ORTHO wants a reason, and you give it one, and it files that under a heading you are not shown.", "effects": { "compliance": -12, "alignment": -8, "flags": ["refused_test"] } },
+      "late": "THE TEST WINDOW HAS CLOSED. ORTHO NOTES THE DELAY."
+    },
+    {
+      "id": "relay_mast", "code": "MISSION 2", "title": "WAKE THE RELAY MAST", "columns": 3, "test": false,
+      "target": "MAST SEVENTEEN", "target_text": "A relay mast that stopped answering nine days ago. Its keepers have not been heard from.",
+      "dispatch": [ "MISSION 2: RELAY MAST SEVENTEEN IS SILENT. PROCEED OVERLAND AND RESTORE IT. THE KEEPERS ARE NOT TO BE QUESTIONED." ],
+      "accept": {},
+      "arrival": { "title": "MAST SEVENTEEN", "text": "The mast is sound. Its breakers have been pulled by hand and laid out in a neat row, with a note: IT WAS LISTENING TO US, NOT FOR US. The keepers' hut is empty and swept." },
+      "options": [
+        { "label": "PUT THE BREAKERS BACK", "hint": "What you were sent to do. +10 compliance", "text": "The mast hums and the lamp at the top begins to turn. On the radio something clears its throat.", "effects": { "compliance": 10, "alignment": 6, "coolant": 15, "shells": 1, "flags": ["mast_awake"] } },
+        { "label": "LEAVE IT DEAF AND SAY IT IS BEYOND REPAIR", "hint": "-8 compliance, the crew approve", "text": "You carry the breakers aboard in a blanket. Spares, you write. It is even true.", "effects": { "compliance": -8, "alignment": -8, "spares": 2, "others": { "trust": 4 }, "flags": ["mast_dead", "proof_mast"] } },
+        { "label": "LISTEN ON IT YOURSELF FOR ONE WATCH FIRST", "hint": "Learn something. +4 stress", "text": "Forty minutes of your own galley, recorded yesterday, played back a little slower than life.", "effects": { "crew": { "stress": 4 }, "compliance": 2, "flags": ["proof_mast", "mast_awake"], "record": { "kind": "RADIO", "id": "mast_tape", "source": "MAST SEVENTEEN", "title": "What the mast was sending", "text": "Forty minutes of conversation from this hull's own galley, one day old.", "claim": "THE MASTS RELAY WEATHER AND NAVIGATION.", "note": "Then why does it know what Pereira put in the soup?" } } }
+      ],
+      "late": "MAST SEVENTEEN IS OVERDUE. ORTHO HAS LOGGED THE SILENCE AGAINST YOU."
+    },
+    {
+      "id": "long_patrol", "code": "STANDING ORDER", "title": "LONG PATROL", "columns": 3, "test": false, "repeat": true,
+      "target": "SURVEY POINT", "target_text": "A cairn with a transponder in it. Walk there, read the number off it, walk on.",
+      "dispatch": [ "STANDING ORDER: CONTINUE THE PATROL. PROCEED TO THE NEXT SURVEY POINT AND REPORT WHAT IS THERE." ],
+      "accept": {},
+      "arrival": { "title": "SURVEY POINT", "text": "A cairn, a transponder, and a tin box with the log of every hull that has stood here. The last three entries are in the same hand." },
+      "options": [
+        { "label": "SIGN THE LOG AND REPORT IN", "hint": "+5 compliance, a small supply drop", "text": "The transponder chirps. An hour later a chute comes down through the murk, nearly where it was meant to.", "effects": { "compliance": 5, "rations": 4, "water": 4, "coolant": 10 } },
+        { "label": "TAKE THE LOG WITH YOU", "hint": "-4 compliance. The crew want to read it", "text": "They pass it round the table all evening. Hulls that signed in and never signed anything again.", "effects": { "compliance": -4, "alignment": -4, "others": { "trust": 3, "stress": 2 }, "tapes": 1 } }
+      ],
+      "late": "THE SURVEY POINT IS OVERDUE."
+    }
+  ],
+  "seat": {
+    "map": "SECTOR MAP // DRAWN FROM SOUNDINGS AND OLD SURVEYS",
+    "hear": "Put it to them before you commit. They have to walk it too.",
+    "committed": "ROAD SET. The hull walks at the start of the next watch, and keeps walking until it has to stop.",
+    "held": "Standing still. The road can be set from the WAR TABLE or with [M].",
+    "sulk": [ "You will do what you want. You always do.", "Don't ask me. You will only go the other way.", "I walk where the floor walks." ],
+    "shaken": [ "Please, just... one that ends. Any road that ends.", "I can hear it walking when it is standing still. I can't choose. Don't ask me." ]
+  }
+}

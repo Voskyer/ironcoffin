@@ -114,7 +114,7 @@ public sealed partial class TankSim
             if (h.CalledOut) ds += 3f;
             if (tidy) ds -= 1f;
             if (h.Hygiene < 25f) ds += 2f;
-            h.Stress += ds;
+            h.Stress += Steeled && ds > 0f ? ds * 0.8f : ds;
             ClampNeeds(h);
         }
         foreach (var c in Humans.Concat(Stewards))

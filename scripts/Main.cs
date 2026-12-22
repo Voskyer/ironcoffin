@@ -18,6 +18,8 @@ public partial class Main : Node
     public PauseMenu Pause { get; private set; }
     public Sfx Sfx => App.I?.Sfx;
     public bool InstantTransitions;
+    /// <summary>Play the dispatch and battle stations although transitions are instant (the checks and the screenshots of them).</summary>
+    public bool PlayOpening;
     /// <summary>True when this run began from the save file.</summary>
     public bool Continued { get; private set; }
     CanvasLayer _overlay;
@@ -90,7 +92,7 @@ public partial class Main : Node
         if (Ship != null) { Ship.QueueFree(); Ship = null; }
         State.Phase = GamePhase.Tank;
         if (App.I != null) App.I.Ambience.Mood = AmbienceMood.Tank;
-        Tank = new TankScene { Run = State, Sfx = Sfx, Name = "TankScene", Loaded = loaded, DayStarted = AutoSave };
+        Tank = new TankScene { Run = State, Sfx = Sfx, Name = "TankScene", Loaded = loaded, DayStarted = AutoSave, OpenOnDispatch = loaded == null && (PlayOpening || !InstantTransitions) };
         Tank.Lost += msg => { State.Phase = GamePhase.GameOver; ShowOverlay(msg, true); };
         AddChild(Tank);
     }

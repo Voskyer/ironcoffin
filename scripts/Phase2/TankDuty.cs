@@ -12,19 +12,30 @@ public partial class TankScene
     public bool GunsOpen; // the gunnery log (planning)
     const float StewardShiftSpeed = 4f;
 
+    public void ToggleCare()
+    {
+        if (!Planning) return;
+        bool open = !CareOpen;
+        CloseSheets();
+        CareOpen = open;
+        Sfx?.Play("toggle", -8f);
+    }
+
     public void ToggleDuty()
     {
         if (!Planning) return;
-        DutyOpen = !DutyOpen;
-        if (DutyOpen) { CloseFile(); CareOpen = RadioOpen = GunsOpen = false; CloseScope(); }
+        bool open = !DutyOpen;
+        CloseSheets();
+        DutyOpen = open;
         Sfx?.Play("toggle", -8f);
     }
 
     public void ToggleGuns()
     {
         if (!Planning) return;
-        GunsOpen = !GunsOpen;
-        if (GunsOpen) { CloseFile(); CareOpen = RadioOpen = DutyOpen = false; CloseScope(); }
+        bool open = !GunsOpen;
+        CloseSheets();
+        GunsOpen = open;
         Sfx?.Play("toggle", -8f);
     }
 

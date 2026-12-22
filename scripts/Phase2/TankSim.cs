@@ -32,7 +32,9 @@ public sealed partial class TankSim
     public readonly Queue<GameEvent> Events = new();  // pending decisions for the resolution phase
 
     Random _rng;
-    bool _sabotagedToday;
+    bool _sabotagedToday, _resolving;
+    /// <summary>The watch that is being lived through: cards opened after a watch has resolved still belong to it.</summary>
+    string WatchName => WatchNames[Mathf.Clamp(_resolving ? Watch : Watch - 1, 0, WatchNames.Length - 1)];
 
     /// <summary>Things the crew will talk about tomorrow morning (impact, spike, steward, broadcast, theft).</summary>
     public readonly HashSet<string> Overnight = new();
@@ -58,6 +60,7 @@ public sealed partial class TankSim
     public static TankSim FromRun(GameState st)
     {
         var s = new TankSim(FixedSeed ?? (int)(GD.Randi() & 0x7fffffff)) { Run = st };
+        s.March.RunSeed = FixedSeed ?? (int)(GD.Randi() & 0x7fffffff);
         s.Story.AddFriction("okafor", "volkova", 25f);
         s.Story.AddFriction("brandt", "tanaka", 20f);
         s.Story.AddFriction("pereira", "volkova", 20f);
@@ -100,17 +103,20 @@ public sealed partial class TankSim
     public void ResolveWatch()
     {
         float heatBefore = Heat;
+        _resolving = true;
         ResolveReactor();
         ResolvePowerNoise();
         ResolveStations();
         ResolveArmoury();
         ResolveCrew();
+        ResolveMarch();
         ResolveStewards();
         ResolveMinds();
         ResolveThreat();
         if (Watch == WatchesPerDay - 1) MindsLog();
         if (heatBefore < 85f && Heat >= 85f) { Events.Enqueue(ReactorSpikeEvent()); Overnight.Add("spike"); }
         Watch++;
+        _resolving = false;
     }
 
     void ResolveReactor()
@@ -129,7 +135,7 @@ public sealed partial class TankSim
     {
         Power = SilentRunning ? 15f : Heat > 90f ? 60f : 100f;
         float target = SilentRunning ? 5f
-            : 25f + (Staffed("replicator") ? 8f : 0f) + (Staffed("entertainment") ? 10f : 0f) + (Heat > 85f ? 10f : 0f);
+            : 25f + WalkNoise + (Staffed("replicator") ? 8f : 0f) + (Staffed("entertainment") ? 10f : 0f) + (Heat > 85f ? 10f : 0f);
         Noise = Mathf.Clamp(target + NoiseSpike, 0f, 100f);
         NoiseSpike = Mathf.Max(0f, NoiseSpike * 0.4f - 5f);
         Cold = Mathf.Clamp(Cold + (SilentRunning ? 25f : -40f), 0f, 100f);
