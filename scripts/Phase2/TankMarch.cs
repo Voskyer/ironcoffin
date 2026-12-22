@@ -115,20 +115,41 @@ public partial class TankScene
     }
 
     // ---------- walking ----------
+    /// <summary>What the hull is doing now. Everything that sways, steps or thumps follows this.</summary>
+    public HullState Motion => HullMotion.Of(Sim, Cycle);
+    /// <summary>Everything that only sounds while the hull walks.</summary>
+    public static readonly string[] MarchSounds = { "step_far", "step_mid", "step_deep", "step_sub", "rattle", "hydraulic", "march", "pistons" };
+    bool _wasMoving;
+
+    /// <summary>Esc stops the clock; the sound player runs on through a pause, so the march has to be told.</summary>
+    public override void _Notification(int what)
+    {
+        if (what == NotificationPaused) Sfx?.Hush(0.12f, MarchSounds);
+    }
+
     /// <summary>Camera offset, footfalls and the machinery under them, all from one clock.</summary>
     Vector2 TickWalk(float dt)
     {
         bool power = !Sim.SilentRunning;
-        bool step = Walk.Tick(dt, WalkCycle.Wanted(Sim.March.Walking(Sim), Cycle.Phase));
-        var mix = DeckMix.For(CurrentDeck, Walk.Force, power, Sim.GaugeHeat);
+        float wanted = HullMotion.Force(Motion);
+        bool step = Walk.Tick(dt, wanted);
+        var mix = DeckMix.For(CurrentDeck, Walk.Force, power, Sim.GaugeHeat, Settings.Rumble);
         if (Sfx != null)
         {
-            Sfx.Loop("march", mix.Engine, mix.EnginePitch);
+            if (_wasMoving && wanted <= 0f) Sfx.Hush(WalkCycle.Settle, MarchSounds); // the last echo and the engines die with the sway
+            _wasMoving = wanted > 0f;
+            if (_wasMoving)
+            {
+                Sfx.Loop("march", mix.Engine, mix.EnginePitch);
+                Sfx.Loop("pistons", mix.Piston, 0.8f + 0.2f * Walk.Force);
+            }
             Sfx.Loop("console", mix.Console);
-            Sfx.Loop("pistons", mix.Piston, 0.8f + 0.2f * Walk.Force);
+            Sfx.Loop("core", mix.Core);
             if (step)
             {
-                Sfx.Play(mix.Step, DeckMix.Db(mix.StepLevel), mix.StepPitch * (Walk.Steps % 2 == 0 ? 1f : 0.94f)); // one leg is a little heavier than the other
+                float leg = mix.StepPitch * (Walk.Steps % 2 == 0 ? 1f : 0.94f); // one leg is a little heavier than the other
+                Sfx.Play(mix.Step, DeckMix.Db(mix.StepLevel), leg);
+                if (mix.Sub > 0f) Sfx.Play("step_sub", DeckMix.Db(mix.Sub), leg);
                 if (mix.Rattle > 0f) Sfx.Play("rattle", DeckMix.Db(mix.Rattle), 0.9f + 0.05f * (Walk.Steps % 4));
                 if (--_groanIn <= 0) { _groanIn = 3 + Walk.Steps % 3; Sfx.Play("hydraulic", DeckMix.Db(mix.Groan), 0.85f + 0.1f * (Walk.Steps % 3)); }
             }
@@ -141,7 +162,11 @@ public partial class TankScene
         return Walk.Offset(CurrentDeck, Settings.Rumble);
     }
 
-    public override void _ExitTree() => Sfx?.StopLoops("march", "console", "pistons");
+    public override void _ExitTree()
+    {
+        Sfx?.StopLoops("console", "core");
+        Sfx?.Hush(0.12f, MarchSounds);
+    }
 
     /// <summary>Lights: cold in Silent Running, a slow crimson breath at battle stations.</summary>
     Color Lighting()

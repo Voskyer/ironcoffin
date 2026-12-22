@@ -41,40 +41,54 @@ public static class HoloTests
         int halt = m.Plan.Skip(1).First(n => m.Map.Node(n).CanHalt), after = m.Plan[m.Plan.IndexOf(halt) + 1];
         m.Chosen.Add(halt);
         var track = new HoloTrack();
-        void Run(float sec) { for (float t = 0; t < sec; t += Dt) track.Tick(m, false, Dt); }
-        Run(1f);
-        bool still = track.State == HoloState.Standing && track.Shown == 0f && track.Gait == 0f;
-        s.Commit();
-        Run(0.2f);
-        bool set = track.State == HoloState.UnderWay && track.Gait == 0f;
-        m.Walked = 1;
-        track.Tick(m, false, Dt);
-        bool creeps = track.State == HoloState.Walking && track.Shown is > 0f and < 0.1f;
-        Run(4f);
-        Check("hologram: stands until the road is set, then walks out the watch instead of jumping", still && set && creeps && Mathf.IsEqualApprox(track.Shown, HoloTrack.Covered(m)) && track.Gait == 0f, $"{track.State} at {track.Shown}");
-
-        // two legs go by with the map shut, with a stop between them; opened again, the walker makes up the ground and stops where the hull did
-        while (m.At != halt) m.Step();
-        m.Rested.Add(halt);
-        float stop = HoloTrack.Covered(m);
-        m.Step();
-        float before = track.Shown, longest = 0f, held = 0f, last = before;
-        bool forward = true, named = false;
-        for (float t = 0; t < 20f && track.Shown < HoloTrack.Covered(m); t += Dt)
+        var walk = new WalkCycle();
+        float into = 0f;
+        void Run(float sec, HullState hull, float watch = 0f)
         {
-            track.Tick(m, false, Dt);
-            forward &= track.Shown >= last;
-            longest = Mathf.Max(longest, track.Shown - last);
-            if (Mathf.IsEqualApprox(track.Shown, stop)) { held += Dt; named |= track.State == HoloState.Halted && track.Place == halt; }
-            last = track.Shown;
+            for (float t = 0; t < sec; t += Dt)
+            {
+                walk.Tick(Dt, HullMotion.Force(hull));
+                into = watch > 0f ? Mathf.Min(1f, into + Dt / watch) : 0f;
+                track.Tick(m, hull, into, walk);
+            }
         }
-        Check("hologram: ground covered while the map was shut is walked, not skipped, with a pause at every halt on it", forward && named && held >= HoloTrack.Pause * 0.9f && longest < 0.2f && m.At == after, $"held {held:0.0} s, longest step {longest:0.00} watches");
+        Run(1f, HullState.Standing);
+        bool still = track is { State: HoloState.Standing, Shown: 0f, Gait: 0f, Step: 0f };
+        s.Commit();
+        Run(5f, HullState.Ready);
+        Check("hologram: a road that is set moves nothing; it stands by, a still picture, until a watch runs", still && track is { State: HoloState.StandingBy, Shown: 0f, Gait: 0f, Step: 0f }, $"{track.State} at {track.Shown}");
 
-        Run(3f);
+        // three watches of road, one after the other: it covers each in step with the hull and never jumps
+        float last = 0f, longest = 0f;
+        bool forward = true, instep = true;
+        for (int w = 0; w < 3; w++)
+        {
+            into = 0f;
+            for (float t = 0; t < 2.4f; t += Dt)
+            {
+                Run(Dt * 0.5f, HullState.Marching, 2.4f);
+                forward &= track.Shown >= last;
+                longest = Mathf.Max(longest, track.Shown - last);
+                last = track.Shown;
+                instep &= track.State == HoloState.Walking && track.Gait == walk.Force && track.Step == walk.Stride;
+            }
+            m.Walked++;
+            if (m.Walked >= m.Leg.Watches) m.Step();
+        }
+        Check("hologram: while a watch runs it covers that stretch of road on the hull's own footfalls, without a jump", forward && instep && longest < 0.1f && Mathf.IsEqualApprox(last, HoloTrack.Covered(m), 0.02f), $"at {last:0.00} of {HoloTrack.Covered(m)}, longest step {longest:0.00} watches");
+
+        while (m.At != halt) m.Step();
+        m.Walked = 0;
+        m.Rested.Add(halt);
+        Run(1f, HullState.Halted);
+        bool rests = track.State == HoloState.Halted && track.Place == halt && track.Gait == 0f && track.Shown == HoloTrack.Covered(m);
+        m.Step();
+        Run(1f, HullState.Halted);
         var (from, to, along) = track.On(m);
+        Check("hologram: it halts where the hull halts, on both feet, facing the road ahead", rests && from == after && along == 0f && m.At == after, $"{from}>{to}, at {m.At}, halt {halt}, after {after}");
         var fresh = new HoloTrack();
-        fresh.Tick(m, true, Dt);
-        Check("hologram: a loaded game shows it where the hull stands, dimmed when running silent", fresh.Shown == HoloTrack.Covered(m) && fresh.State == HoloState.Silent && from == after && along == 0f, $"{fresh.State} {fresh.Shown}, {from}>{to}");
+        fresh.Tick(m, HullState.Silent, 0f, new WalkCycle());
+        Check("hologram: a loaded game shows it where the hull stands, and says so when Silent Running holds it", fresh.Shown == HoloTrack.Covered(m) && fresh is { State: HoloState.Silent, Gait: 0f } && fresh.Label.Contains("SILENT RUNNING"), $"{fresh.State} {fresh.Shown}");
 
         var copy = new March();
         copy.Restore(m.Capture());

@@ -12,8 +12,10 @@ public partial class RouteView : Control
 {
     public March March;
     public Action<int> Picked;
-    /// <summary>The hull is running silent: the projection is turned down.</summary>
-    public bool Silent;
+    /// <summary>What the hull is doing, how much of the present watch has gone by, and her walking rhythm: all the hologram goes by.</summary>
+    public HullState Motion;
+    public float Into;
+    public WalkCycle Walk;
     public readonly HoloTrack Track = new();
     int _over = -1;
     float _t;
@@ -36,7 +38,7 @@ public partial class RouteView : Control
     public int Under(Vector2 p) => March?.Map?.Nodes.Where(n => At(n).DistanceTo(p) < Reach).OrderBy(n => At(n).DistanceTo(p)).Select(n => n.Id).DefaultIfEmpty(-1).First() ?? -1;
     public int Over => _over;
 
-    public override void _Process(double delta) { if (!IsVisibleInTree()) return; _t += (float)delta; Track.Tick(March, Silent, (float)delta); QueueRedraw(); }
+    public override void _Process(double delta) { if (!IsVisibleInTree()) return; _t += (float)delta; Track.Tick(March, Motion, Into, Walk); QueueRedraw(); }
 
     public static Color RiskColour(float risk) => risk < 0.14f ? CrtSkin.Crt3 : risk < 0.26f ? CrtSkin.Amber3 : risk < 0.38f ? CrtSkin.Amber1.Lightened(0.15f) : CrtSkin.BloodLit;
 
@@ -84,7 +86,7 @@ public partial class RouteView : Control
     {
         var walked = March.Trail.Append(March.At).Select(n => At(map.Node(n))).ToList();
         for (int i = 1; i < walked.Count; i++) DrawLine(walked[i - 1], walked[i], new Color(CrtSkin.Amber1, 0.55f), 5f);
-        if (March.Leg is { } leg && March.Walked > 0) DrawLine(At(map.Node(leg.From)), At(map.Node(leg.From)).Lerp(At(map.Node(leg.To)), March.Walked / (float)leg.Watches), new Color(CrtSkin.Amber1, 0.55f), 5f);
+        if (March.Leg is { } leg && Track.On(March) is var (from, _, along) && from == leg.From && along > 0f) DrawLine(At(map.Node(leg.From)), At(map.Node(leg.From)).Lerp(At(map.Node(leg.To)), along), new Color(CrtSkin.Amber1, 0.55f), 5f);
     }
 
     void Road(RouteMap map, RouteLeg l, bool on, bool loud)
@@ -193,6 +195,6 @@ public partial class RouteView : Control
         DrawRect(plate, new Color(0.01f, 0.03f, 0.018f, 0.9f));
         DrawRect(plate, new Color(CrtSkin.Crt3, 0.55f), false, 1f);
         Text(plate.Position + new Vector2(5, 12), Lore.Designation, 11, CrtSkin.Crt3);
-        Text(plate.Position + new Vector2(5, 24), Track.Label, 10, Track.State is HoloState.Walking or HoloState.UnderWay ? CrtSkin.Crt3 : CrtSkin.Amber3);
+        Text(plate.Position + new Vector2(5, 24), Track.Label, 10, Track.State == HoloState.Silent ? CrtSkin.BloodLit : Track.State is HoloState.Walking ? CrtSkin.Crt3 : CrtSkin.Amber3);
     }
 }

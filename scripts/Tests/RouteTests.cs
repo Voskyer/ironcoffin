@@ -291,7 +291,12 @@ public static class RouteTests
                 half &= WalkCycle.Offset(1f, phase, i, time, d, 0.5f).IsEqualApprox(full * 0.5f);
             }
         Check("walk: the rumble slider scales the shake in proportion, 0 is perfectly still, and the lower the deck the harder it shakes", off && within && half && most[0] < most[1] && most[1] < most[2] && most[2] < 7f, $"{most[0]:0.0} {most[1]:0.0} {most[2]:0.0} px");
-        Check("walk: a full stride only while the watches run, less while the player reads, nothing when halted", WalkCycle.Wanted(true, DayPhase.Resolving) == 1f && WalkCycle.Wanted(true, DayPhase.Planning) is > 0f and < 1f && WalkCycle.Wanted(false, DayPhase.Resolving) == 0f && WalkCycle.Wanted(true, DayPhase.Opening) == 0f);
+        Check("walk: full stride on the march, held back in a fight, nothing in any other state", Enum.GetValues<HullState>().All(x => HullMotion.Force(x) == (x == HullState.Marching ? 1f : x == HullState.Fighting ? 0.55f : 0f)));
+        int stood = w.Steps;
+        for (int i = 0; i < 200; i++) w.Tick(1f / 60f, 1f);
+        float at = w.Phase; int count = w.Steps;
+        bool more = w.Tick(1f / 60f, 0f) | w.Tick(1f / 60f, 0f);
+        Check("walk: told to stand in the middle of a stride, the cycle stops at once and only the sway dies away", count > stood && !more && w.Phase == at && w.Steps == count && w.Force is > 0f and < 1f);
     }
 
     static void Sound()
@@ -301,9 +306,9 @@ public static class RouteTests
             && m[0].Engine < m[1].Engine && m[1].Engine < m[2].Engine && m[0].Groan < m[2].Groan && m.Select(x => x.Step).Distinct().Count() == 3, string.Join(" / ", m.Select(x => $"{DeckMix.Db(x.StepLevel):0.0} dB")));
         Check("deck audio: Deck 1 has the pings and consoles, Deck 2 the rattling mugs, Deck 3 the pistons and the core", m[0].Ping > 0f && m[0].Console > 0f && m[1].Ping == 0f && m[2].Console == 0f && m[1].Rattle > m[2].Rattle && m[0].Rattle == 0f && m[2].Piston > 0.3f && m[0].Piston == 0f && m[1].Piston == 0f);
         var still = Enumerable.Range(0, 3).Select(d => DeckMix.For(d, 0f, true)).ToArray();
-        Check("deck audio: nothing walks when the hull stands; half force is half as loud; Silent Running kills the instruments", still.All(x => x.StepLevel == 0f && x.Engine == 0f && x.Rattle == 0f) && Mathf.IsEqualApprox(DeckMix.For(2, 0.5f, true).StepLevel, m[2].StepLevel / 2f)
-            && DeckMix.For(0, 0f, false) is { Console: 0f, Ping: 0f } && DeckMix.For(2, 0f, true, 90f).Piston > DeckMix.For(2, 0f, true, 30f).Piston);
-        var need = m.Select(x => x.Step).Concat(new[] { "rattle", "march", "console", "pistons", "hydraulic" }).ToList();
+        Check("deck audio: nothing walks when the hull stands; half force is half as loud; Silent Running kills the instruments", still.All(x => x is { StepLevel: 0f, Sub: 0f, Engine: 0f, Rattle: 0f, Piston: 0f, Groan: 0f }) && Mathf.IsEqualApprox(DeckMix.For(2, 0.5f, true).StepLevel, m[2].StepLevel / 2f)
+            && DeckMix.For(0, 0f, false) is { Console: 0f, Ping: 0f } && DeckMix.For(2, 0f, true, 90f) is { Piston: 0f } hot && hot.Core > DeckMix.For(2, 0f, true, 30f).Core);
+        var need = m.Select(x => x.Step).Concat(new[] { "step_sub", "rattle", "march", "console", "core", "pistons", "hydraulic" }).ToList();
         Check("deck audio: every one of these sounds is synthesised, on the Ambience slider; the squelch is on UI", Sfx.I != null && need.All(n => Sfx.I.Has(n) && Sfx.I.BusOf(n) == AudioBuses.Ambience) && new[] { "squelch", "squelch_end" }.All(n => Sfx.I.BusOf(n) == AudioBuses.Ui));
     }
 

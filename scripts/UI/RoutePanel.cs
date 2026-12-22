@@ -102,9 +102,11 @@ public partial class RoutePanel : CanvasLayer
         var m = s.March;
         if (m.Map is not { } map) return;
         View.March = m;
-        View.Silent = s.SilentRunning;
+        (View.Motion, View.Into, View.Walk) = (Tank.Motion, Tank.Cycle.IntoWatch, Tank.Walk);
         _title.Text = $"{m.Mission.Code}: {m.Mission.Title}";
-        _status.Text = $"{m.Status(s)}   {m.Km} KM WALKED";
+        bool held = HullMotion.HeldSilent(s);
+        _status.Text = held ? $"SILENT RUNNING: HULL HELD STILL{(Tank.Planning ? "  [SPACE] RESTORES POWER" : "")}" : $"{m.Status(s, HullMotion.Force(Tank.Motion) > 0f)}   {m.Km} KM WALKED";
+        _status.AddThemeColorOverride("font_color", held ? UiKit.Alarm : UiKit.Phosphor);
         var legs = map.LegsOf(m.Plan);
         var halts = m.Halts;
         _legs.Text = legs.Count == 0

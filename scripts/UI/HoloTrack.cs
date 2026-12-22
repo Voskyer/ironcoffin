@@ -6,18 +6,13 @@ using IronCoffin.Phase2;
 namespace IronCoffin.UI;
 
 /// <summary>What the hologram on the sector map is doing.</summary>
-public enum HoloState { Standing, Walking, UnderWay, Halted, Silent, OnTarget }
+public enum HoloState { Standing, Walking, StandingBy, Halted, Silent, OnTarget }
 
-/// <summary>Where the hologram walker is on the map. It follows the hull instead of jumping to it: along the road leg by leg, standing still
-/// for a moment wherever the hull really halted. If the map was shut meanwhile, it walks the missed stretch when the map is opened again.
-/// For show only: it reads the march and changes nothing.</summary>
+/// <summary>Where the hologram walker is on the map. It has no clock of its own: it stands where the hull stands, and while a watch is
+/// running it covers that watch's stretch of road in step with the footfalls. Whenever the hull is not on the move (planning, a halt,
+/// Silent Running) it is a still picture. For show only: it reads the march and changes nothing.</summary>
 public sealed class HoloTrack
 {
-    /// <summary>Watches of road per second at an ordinary pace, the longest a catch-up may take, and how long a halt on the way is held.</summary>
-    public const float Pace = 0.5f, CatchUp = 4f, Pause = 1.1f;
-    /// <summary>Seconds for one full stride (both feet).</summary>
-    const float Stride = 1.7f;
-
     /// <summary>How far along the whole road the walker is shown, in watches from the start of the mission.</summary>
     public float Shown { get; private set; }
     /// <summary>0 = both feet planted, 1 = full stride; and how far through the stride it is.</summary>
@@ -26,40 +21,26 @@ public sealed class HoloTrack
     public HoloState State { get; private set; }
     /// <summary>The place it is passing or standing at, else -1.</summary>
     public int Place { get; private set; } = -1;
-    string _road = "";
-    float _rest;
 
     static IEnumerable<int> Path(March m) => m.Trail.Concat(m.Plan);
 
     /// <summary>Where the hull really is, on the same scale as <see cref="Shown"/>.</summary>
     public static float Covered(March m) => m.Map == null ? 0f : m.Map.LegsOf(m.Trail.Append(m.At).ToList()).Sum(l => l.Watches) + m.Walked;
 
-    public void Tick(March m, bool silent, float dt)
+    /// <summary>`into` = how much of the present watch has gone by (0-1); `walk` = the hull's own walking rhythm.</summary>
+    public void Tick(March m, HullState hull, float into, WalkCycle walk)
     {
-        if (m?.Map == null) { _road = ""; return; }
-        float goal = Covered(m);
-        string road = $"{m.RunSeed}/{m.MissionId}/{m.Done.Count}";
-        if (road != _road || Shown > goal) { _road = road; Shown = goal; _rest = 0f; }
-        bool moving = false;
-        if (_rest > 0f) _rest -= dt;
-        else if (Shown < goal)
-        {
-            moving = true;
-            float next = Mathf.Min(goal, Shown + dt * Mathf.Max(Pace, (goal - Shown) / CatchUp));
-            foreach (var (node, at) in Places(m))
-                if (at > Shown && at <= next && m.Rested.Contains(node)) { next = at; _rest = Pause; break; }
-            Shown = next;
-        }
+        if (m?.Map == null) return;
+        bool moving = HullMotion.Force(hull) > 0f;
+        Shown = Covered(m) + (hull == HullState.Marching ? Mathf.Clamp(into, 0f, 1f) : 0f);
         Place = Places(m).Where(p => Mathf.IsEqualApprox(p.at, Shown)).Select(p => p.node).DefaultIfEmpty(-1).First();
-        Gait = Mathf.MoveToward(Gait, moving ? 1f : 0f, dt * 2.5f);
-        Step = Gait > 0f ? Mathf.PosMod(Step + dt / Stride, 1f) : 0f;
-        bool there = Shown >= goal;
+        Gait = walk?.Force ?? 0f; // it settles onto both feet as the sway of the hull dies away
+        Step = Gait > 0f ? walk.Stride : 0f;
         State = moving ? HoloState.Walking
-            : Place >= 0 && m.Rested.Contains(Place) && (!there || m.Walked == 0) ? HoloState.Halted
-            : m.OnTarget ? HoloState.OnTarget
-            : silent ? HoloState.Silent
-            : m.Delay > 0 ? HoloState.Halted
-            : m.Underway ? HoloState.UnderWay : HoloState.Standing;
+            : hull == HullState.Silent ? HoloState.Silent
+            : hull == HullState.OnTarget ? HoloState.OnTarget
+            : hull == HullState.Halted || Place >= 0 && m.Rested.Contains(Place) ? HoloState.Halted
+            : hull == HullState.Ready ? HoloState.StandingBy : HoloState.Standing;
     }
 
     /// <summary>Every place on the road with its distance from the start.</summary>
@@ -86,7 +67,7 @@ public sealed class HoloTrack
 
     public string Label => State switch
     {
-        HoloState.Walking => "WALKING", HoloState.UnderWay => "UNDER WAY", HoloState.Halted => "HALTED",
-        HoloState.Silent => "STANDING SILENT", HoloState.OnTarget => "ON TARGET", _ => "STANDING",
+        HoloState.Walking => "WALKING", HoloState.StandingBy => "STANDING BY", HoloState.Halted => "HALTED",
+        HoloState.Silent => "HELD: SILENT RUNNING", HoloState.OnTarget => "ON TARGET", _ => "STANDING",
     };
 }

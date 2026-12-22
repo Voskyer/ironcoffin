@@ -12,7 +12,12 @@ public partial class Sfx : Node
     Dictionary<string, Synth.Sound> _sounds = new();
     readonly List<AudioStreamPlayer> _players = new();
     readonly Dictionary<string, AudioStreamPlayer> _loops = new();
+    /// <summary>Players being faded out, with the decibels each loses a second.</summary>
+    readonly Dictionary<AudioStreamPlayer, float> _fading = new();
+    const float Gone = -60f;
     int _next;
+    /// <summary>Raised for every one-shot, by name (the checks listen here).</summary>
+    public event System.Action<string> Played;
 
     public override void _Ready()
     {
@@ -20,7 +25,7 @@ public partial class Sfx : Node
         ProcessMode = ProcessModeEnum.Always; // menus click while the game is paused
         AudioBuses.Ensure();
         _sounds = Synth.Build();
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 16; i++)
         {
             var p = new AudioStreamPlayer();
             AddChild(p);
@@ -34,6 +39,7 @@ public partial class Sfx : Node
         foreach (var p in FindChildren("*", nameof(AudioStreamPlayer), true, false).Cast<AudioStreamPlayer>()) { p.Stop(); p.Stream = null; p.QueueFree(); }
         _players.Clear();
         _loops.Clear();
+        _fading.Clear();
         _sounds.Clear();
     }
 
@@ -48,12 +54,36 @@ public partial class Sfx : Node
         if (!_sounds.TryGetValue(name, out var s) || _players.Count == 0) return;
         var p = _players[_next];
         _next = (_next + 1) % _players.Count;
+        _fading.Remove(p);
         p.Stream = s.Stream;
         p.Bus = s.Bus;
         p.VolumeDb = volumeDb;
         p.PitchScale = pitch;
         p.Play();
+        Played?.Invoke(name);
     }
+
+    /// <summary>Fade these sounds out over a moment, loops and one-shots alike, wherever in them they are. Works while the game is paused.</summary>
+    public void Hush(float seconds, params string[] names)
+    {
+        var streams = names.Where(_sounds.ContainsKey).Select(n => _sounds[n].Stream).ToHashSet();
+        foreach (var p in _players.Concat(_loops.Values))
+            if (p.Playing && p.Stream is AudioStreamWav w && streams.Contains(w)) _fading[p] = (p.VolumeDb - Gone) / Mathf.Max(0.01f, seconds);
+    }
+
+    public override void _Process(double delta)
+    {
+        foreach (var (p, rate) in _fading.ToList())
+        {
+            p.VolumeDb -= rate * (float)delta;
+            if (p.VolumeDb > Gone && p.Playing) continue;
+            p.Stop();
+            _fading.Remove(p);
+        }
+    }
+
+    /// <summary>Is this sound to be heard, as a loop or a one-shot? One that is fading out does not count.</summary>
+    public bool Sounding(string name) => _sounds.TryGetValue(name, out var s) && _players.Concat(_loops.Values).Any(p => p.Playing && p.Stream == s.Stream && !_fading.ContainsKey(p));
 
     /// <summary>Set the level (0-1) of a looping sound; 0 stops it. Safe to call every frame.</summary>
     public void Loop(string name, float level, float pitch = 1f)
@@ -67,6 +97,7 @@ public partial class Sfx : Node
             _loops[name] = p;
         }
         if (level <= 0.001f) { if (p.Playing) p.Stop(); return; }
+        _fading.Remove(p);
         p.VolumeDb = Mathf.LinearToDb(level);
         p.PitchScale = pitch;
         if (!p.Playing) p.Play();

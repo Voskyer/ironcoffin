@@ -102,7 +102,7 @@ public partial class OptionsPanel : PanelContainer
         p.AddChild(Row("SFX", Slide("sfx", 0f, 1f, 0.05f, () => Settings.Sfx, f => Settings.Sfx = f, Percent, "bank")));
         p.AddChild(Row("AMBIENCE / HUM", Slide("ambience", 0f, 1f, 0.05f, () => Settings.Ambience, f => Settings.Ambience = f, Percent, "farthud")));
         p.AddChild(Row("UI / TERMINAL", Slide("ui", 0f, 1f, 0.05f, () => Settings.Ui, f => Settings.Ui = f, Percent, "key")));
-        p.AddChild(Note("SFX: hull impacts, guns, klaxons, Stewards.  AMBIENCE: reactor hum, the hull settling, footfalls and walking machinery (they change with the deck you are on).  UI: keys, relays, printer, radio, intercom."));
+        p.AddChild(Note("SFX: hull impacts, guns, klaxons, Stewards.  AMBIENCE: reactor hum, the hull settling, footfalls and walking machinery (they change with the deck you are on; HULL RUMBLE on the Display page sets how much sub-bass is under each step).  UI: keys, relays, printer, radio, intercom."));
         return p;
     }
 

@@ -57,12 +57,12 @@ public sealed class March
     public HashSet<int> Must => Map == null ? new() : Map.MustHalt(Plan, Since - Walked);
     /// <summary>Everywhere the hull will stop on the road ahead.</summary>
     public HashSet<int> Halts { get { var all = Must; all.UnionWith(Chosen.Where(Plan.Skip(1).Contains)); return all; } }
-    /// <summary>Is the hull walking right now?</summary>
+    /// <summary>Will the next watch carry the hull along the road? Whether she is moving at this moment is HullMotion's to say.</summary>
     public bool Walking(TankSim s) => Underway && Delay == 0 && !Resting && !s.SilentRunning && Leg != null;
 
-    /// <summary>One line for the HUD.</summary>
-    public string Status(TankSim s) => !HasMission ? "HALTED" : OnTarget ? "AT " + Mission.Target : !Underway ? Plan.Count > 1 && Committed ? "HALTED" : "NO ROAD SET"
-        : s.SilentRunning ? "STANDING SILENT" : Resting ? "HALTED, CREW RESTING" : Delay > 0 ? "HALTED, WORK UNDER WAY" : $"WALKING: {Leg?.Terrain.Name}, {WatchesLeft} WATCH{(WatchesLeft == 1 ? "" : "ES")} LEFT";
+    /// <summary>One line for the HUD. `moving` = a watch is running (HullMotion), else a hull with a road ahead is only standing on it.</summary>
+    public string Status(TankSim s, bool moving = false) => !HasMission ? "HALTED" : OnTarget ? "AT " + Mission.Target : !Underway ? Plan.Count > 1 && Committed ? "HALTED" : "NO ROAD SET"
+        : s.SilentRunning ? "STANDING SILENT" : Resting ? "HALTED, CREW RESTING" : Delay > 0 ? "HALTED, WORK UNDER WAY" : $"{(moving ? "WALKING" : "WAITING")}: {Leg?.Terrain.Name}, {WatchesLeft} WATCH{(WatchesLeft == 1 ? "" : "ES")} LEFT";
 
     public void Give(string id, int day)
     {

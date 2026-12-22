@@ -9,8 +9,8 @@ using IronCoffin.UI;
 
 namespace IronCoffin.Tests;
 
-/// <summary>v0.16 screenshots: the alarm light at the bottom and the top of a breath, and the hologram on the sector map setting off,
-/// between two places, halted and catching up. Part of `--mission-only`.</summary>
+/// <summary>v0.16 screenshots: the alarm light at the bottom and the top of a breath, and the hologram on the sector map standing by, held
+/// by Silent Running, walking and halted. Part of `--mission-only`.</summary>
 public static class HoloShots
 {
     const double Dt = 1.0 / 30.0;
@@ -27,19 +27,27 @@ public static class HoloShots
 
     public static async Task Run(TankScene t, Func<string, Task> shot)
     {
-        var m = t.Sim.March;
-        var view = t.GetChildren().OfType<RoutePanel>().First().View;
-        void Walk(float seconds) { for (float s = 0; s < seconds; s += (float)Dt) view._Process(Dt); }
+        var (s, c) = (t.Sim, t.Cycle);
+        var m = s.March;
         string keep = Json.Stringify(m.Capture());
-        t.ToggleRoute();
-        Walk(0.1f);
-        m.Walked = 1; Walk(0.7f); await shot("v16_map_walking");
-        int stop = m.Plan[1];
-        m.Step(); m.Rested.Add(stop); Walk(8f); await shot("v16_map_halted");
-        m.Step(); Walk(1.3f); await shot("v16_map_catching_up");
-        Walk(6f);
+        void Walk(float seconds) { for (float x = 0; x < seconds; x += (float)Dt) t._Process(Dt); }
+        // held by Silent Running, on the deck and on the map
+        t.ToggleSilent(); Walk(0.5f);
+        await shot("v18_silent_held");
+        t.ToggleRoute(); await shot("v18_map_silent"); t.ToggleRoute();
+        t.ToggleSilent();
+        t.ToggleRoute(); await shot("v18_map_standing_by"); t.ToggleRoute();
+        // a watch in progress, then the same place with work under way
+        c.WatchDelay = 12f; c.StoryChance = 0f; c.BroadcastChance = 0f; s.ContactChance = 0f;
+        t.EndDay(); t.ToggleRoute(); Walk(7.7f);
+        await shot("v18_map_walking");
+        m.Step(); m.Rested.Add(m.At); m.Delay = 1; Walk(1f);
+        await shot("v18_map_halted");
         t.ToggleRoute();
         m.Restore(Json.ParseString(keep).AsGodotDictionary());
-        t.ToggleRoute(); Walk(0.1f); t.ToggleRoute();
+        c.WatchDelay = 0f;
+        for (int i = 0; i < 2000 && !t.Planning; i++) { t.Tick(Dt); if (c.Phase == DayPhase.Event) c.Choose(c.Current.Options.FindLastIndex(o => o.Enabled)); }
+        m.Restore(Json.ParseString(keep).AsGodotDictionary());
+        c.WatchDelay = 2.4f;
     }
 }

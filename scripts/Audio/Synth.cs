@@ -44,16 +44,14 @@ public static class Synth
         One("farthud", Amb, 1.3f, t => (Sin(t, 44 - 14 * t) * 0.9f + Noise() * 0.3f) * Decay(t, 4.5f), 180f);
         One("creak", Amb, 0.9f, t => Saw(t, 340 + 180 * Mathf.Sin(t * 13) * Decay(t, 2f)) * 0.25f * Swell(t, 0.9f), 700f);
 
-        // ---- walking: the same foot heard from three decks, and what it sets going ----
-        One("step_far", Amb, 1.2f, t => (Sin(t, 46 - 10 * t) * 0.9f + Noise() * 0.25f) * Decay(t, 5.5f), 130f);
-        One("step_mid", Amb, 1.3f, t => (Sin(t, 40 - 10 * t) * 0.95f + Noise() * 0.35f * Decay(t, 10f)) * Decay(t, 4.6f), 260f);
-        One("step_deep", Amb, 1.6f, t => Sin(t, 34 - 9 * t) * Decay(t, 3.2f) + Sin(t, 68 - 20 * t) * 0.4f * Decay(t, 6f) + Noise() * 0.5f * Decay(t, 16f)
-                                         + (Sin(t, 311) + Sin(t, 467)) * 0.07f * Decay(t, 5f));
-        One("rattle", Amb, 0.8f, t => (Sin(t, 2350) + Sin(t, 3120) * 0.7f + Sin(t, 1810) * 0.5f) * 0.16f * Mathf.Pow(Mathf.Abs(Sin(t, 9.5f)), 14f) * Decay(t, 4.5f) + Noise() * 0.05f * Decay(t, 9f));
-        One("hydraulic", Amb, 1.9f, t => (Saw(t, 74 + 38 * Mathf.Sin(t * 1.7f)) * 0.35f + Noise() * 0.28f) * Swell(t, 1.9f), 480f);
-        Loop("march", Amb, 4f, t => (Saw(t, 27) * 0.3f + Sin(t, 54) * 0.3f + Noise() * 0.3f) * (0.75f + 0.25f * Sin(t, 0.5f)), 240f, noisy: true);
+        // ---- walking: the same foot heard from three decks, and what it sets going (Footfall.cs) ----
+        foreach (var v in Footfall.Decks) s[v.Name] = new Sound(Wav(Footfall.Step(v), false), Amb);
+        s[Footfall.Sub.Name] = new Sound(Wav(Footfall.Step(Footfall.Sub), false), Amb);
+        Footfall.Machinery((name, sec, f, cut) => One(name, Amb, sec, f, cut), (name, sec, f, cut) => Loop(name, Amb, sec, f, cut, noisy: true), Noise);
+
+        // ---- instruments and the core: these run whether she walks or not, and have no beat in them ----
         Loop("console", Amb, 2f, t => Sin(t, 120) * 0.2f + Sin(t, 240) * 0.1f + Sin(t, 1980) * 0.012f + (t % 0.5f < 0.012f ? Noise() * 0.25f : 0f), 2600f);
-        Loop("pistons", Amb, 1.9f, t => (Noise() * 0.5f + Saw(t, 40) * 0.4f) * (0.35f + 0.65f * Mathf.Pow(Mathf.Abs(Sin(t, 1f / 1.9f)), 3f)) + Sin(t, 40) * 0.25f, 340f, noisy: true);
+        Loop("core", Amb, 4f, t => Sin(t, 40) * 0.3f + Sin(t, 40.5f) * 0.2f + Sin(t, 80) * 0.14f + Noise() * 0.14f, 200f, noisy: true);
 
         // ---- interface hardware ----
         One("beep", Ui, 0.07f, t => Sq(t, 880) * Env(t, 0.07f));

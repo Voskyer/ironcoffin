@@ -18,6 +18,7 @@ public partial class TankHud : CanvasLayer
     UiRoot _strip;
     public const int StripLayer = 17;
     Control _silentStripe;
+    public SilentBanner Silent { get; private set; }
 
     public override void _Ready()
     {
@@ -139,6 +140,7 @@ public partial class TankHud : CanvasLayer
         _hint.OffsetLeft = -500; _hint.OffsetRight = 500; _hint.OffsetTop = -192; _hint.OffsetBottom = -166;
         _hint.HorizontalAlignment = HorizontalAlignment.Center;
         root.AddChild(_hint);
+        root.AddChild(Silent = new SilentBanner { Tank = Tank });
         // the strip lies over the care sheet, the duty board and the files, so a portrait can always be clicked; the terminal and cards lie over it
         var above = new CanvasLayer { Layer = StripLayer };
         AddChild(above);
@@ -177,7 +179,7 @@ public partial class TankHud : CanvasLayer
             DayPhase.Opening => "BATTLE STATIONS",
             _ => "LOST",
         };
-        _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? "SILENT RUNNING" : s.March.HasMission ? s.March.Status(s) : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
+        _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? HullMotion.HeldSilent(s) ? "SILENT RUNNING, HULL HELD STILL" : "SILENT RUNNING" : s.March.HasMission ? s.March.Status(s, HullMotion.Force(Tank.Motion) > 0f) : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
         _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.GaugeHeat:0}  STABILITY {s.ReactorStability:0}%   " +
                        $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
         _stores.Text = $"RATIONS {s.Rations:0.#}  WATER {s.Water:0.#}  PUCKS {s.Pucks:0}  COOLANT {s.Coolant:0}  SHELLS {s.Shells:0}  " +
@@ -210,7 +212,7 @@ public partial class TankHud : CanvasLayer
         UiKit.Lit(_silent, s.SilentRunning, UiKit.Alarm);
         _silentStripe.Visible = s.SilentRunning;
         _endDay.Disabled = !plan;
-        _endDay.Text = s.MustPlot ? "PLOT THE COURSE [M]" : s.AtStations ? "WALK ON [ENTER]" : "END DAY [ENTER]";
+        _endDay.Text = s.MustPlot ? "PLOT THE COURSE [M]" : HullMotion.HeldSilent(s) ? "WAIT IN SILENCE [ENTER]" : s.AtStations ? "WALK ON [ENTER]" : "END DAY [ENTER]";
         _progress.Text = c.Phase is DayPhase.Resolving or DayPhase.Event
             ? $"WATCH {Mathf.Min(s.Watch + 1, s.WatchesPerDay)}/{s.WatchesPerDay}  " + new string('#', s.Watch * 4).PadRight(s.WatchesPerDay * 4, '.')
             : "";
@@ -219,6 +221,7 @@ public partial class TankHud : CanvasLayer
         _aegis.Text = $"{Lore.Tier}\nROUTED BY {Lore.Authority}\n{AegisTerminal.Name}  OBEYED {Tank.Aegis.Obeyed}  DEFIED {Tank.Aegis.Defied}  DEFERRED {Tank.Aegis.Deferred}" +
                       (p != null ? $"\nOPEN ORDER: {p.Code}" : "");
         _log.Text = string.Join("\n", s.Log.Skip(Mathf.Max(0, s.Log.Count - 7)).Select(l => "> " + l));
-        _hint.Text = Tank.Hint;
+        Silent.Refresh();
+        _hint.Text = Silent.Visible ? "" : Tank.Hint; // the sign has the last word on why she stands
     }
 }

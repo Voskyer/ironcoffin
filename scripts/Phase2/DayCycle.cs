@@ -38,6 +38,12 @@ public sealed partial class DayCycle
     public string WatchLabel => Phase == DayPhase.Event && _back == DayPhase.Planning ? "BEFORE THE SHIFT" : Phase == DayPhase.Event
         ? TankSim.WatchNames[Math.Max(0, _sim.Watch - 1)] // the watch that raised the event
         : _sim.Watch < _sim.WatchesPerDay ? TankSim.WatchNames[_sim.Watch] : "LIGHTS OUT";
+    /// <summary>Time is passing: a watch is being walked, with no card open or about to open and no pause after one.</summary>
+    public bool WatchRunning => Phase == DayPhase.Resolving && _sim.Events.Count == 0 && _sim.Watch < _sim.WatchesPerDay && (_watchOpen || _timer <= 0f);
+    /// <summary>How much of the present watch has gone by, 0 to 1 (presentation only).</summary>
+    public float IntoWatch => WatchRunning && _watchOpen && WatchDelay > 0f ? Math.Clamp(1f - _timer / WatchDelay, 0f, 1f) : 0f;
+    /// <summary>The open card is a fight that broke into a watch.</summary>
+    public bool UnderAttack => Phase == DayPhase.Event && _back == DayPhase.Resolving && Current?.Kind is "contact" or "impact" or "ambush";
     public float Progress => _sim.Watch / (float)_sim.WatchesPerDay;
 
     /// <summary>A new run opens with the dispatch, battle stations and the first road (Opening.cs) instead of the terminal.</summary>

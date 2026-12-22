@@ -18,6 +18,8 @@ public static class AudioBuses
             AudioServer.SetBusName(i, name);
             AudioServer.SetBusSend(i, "Master");
         }
+        // engines, footfalls and guns together can go past full scale, and clipped bass is what sounds thin and harsh
+        if (AudioServer.GetBusEffectCount(0) == 0) AudioServer.AddBusEffect(0, new AudioEffectHardLimiter { CeilingDb = -0.5f });
     }
 
     public static void ApplyVolumes()

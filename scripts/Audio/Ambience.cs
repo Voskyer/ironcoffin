@@ -32,7 +32,8 @@ public partial class Ambience : Node
         if (_next > 0f) return;
         _next = _rng.RandfRange(9f, 26f);
         if (Mood == AmbienceMood.Ship) return; // the klaxon owns the scramble
-        string[] pool = { "groan", "groan2", "farthud", "creak" };
+        // aboard the hull a far-off thud would be taken for a footfall, and those belong to the march alone
+        string[] pool = Mood == AmbienceMood.Tank ? new[] { "groan", "groan2", "creak" } : new[] { "groan", "groan2", "farthud", "creak" };
         sfx.Play(pool[_rng.RandiRange(0, pool.Length - 1)], _rng.RandfRange(-16f, -9f), _rng.RandfRange(0.8f, 1.1f));
     }
 }
