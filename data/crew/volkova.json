@@ -397,6 +397,14 @@
   },
   "bio": "Quartermaster on three hulls before the ship, and on two of them the stores were short because somebody above her had sold them. She proved it both times and was moved on both times. Worked out in the second year of the drift that nobody was coming, and has been saving string ever since. She has a list of everything aboard, including the people.",
   "talk": {
+    "doors_shut": [
+      "I have packed enough magazines to know the smell of a room that was left in a hurry. It comes under all of them.",
+      "Somebody seals a door, somebody else is told not to ask. We're the second one, Commander. I don't care for it."
+    ],
+    "doors_known": [
+      "The same hull, sold three times. My uncle did that with a horse. He was also not a good man.",
+      "I'm not surprised. I'd like it written down that I'm not surprised."
+    ],
     "hull_new": [
       "I priced it. The hull, not the stores. Then I priced us: nine people off a ship marked for scrap. The sums don't sit on the same page.",
       "Nobody loses a Colossus by accident. I've seen stores go missing all my life. This is the first time I've been what went missing."

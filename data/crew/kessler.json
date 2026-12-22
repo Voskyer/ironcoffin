@@ -356,6 +356,14 @@
   },
   "bio": "Spent eleven years in signals enforcement, which meant sitting in a small room with somebody until they agreed with her. Good at it, and commended for it. One day the right answer turned out to be the wrong one, the file was buried, and she was posted to a ship with no phones. She does not ask to be forgiven. She does watch the door when other people sleep.",
   "talk": {
+    "doors_shut": [
+      "On patrol you mark a door when you've cleared the room. Nobody has marked these. Nobody cleared them.",
+      "They listen for us asking, you know. I'd ask at the table, not on the pipe."
+    ],
+    "doors_known": [
+      "Three crews. I did the sum the first day, from the paint. I hoped somebody would show me I was wrong.",
+      "Command buries its mistakes. This time it buried them in the walls and then handed us the walls."
+    ],
     "hull_new": [
       "In my old trade, if you handed a nobody the best room in the building, it was because you wanted them where you could see them.",
       "Nine people with files like ours, in a hull like this. That isn't a reward. That's a selection, and I'd like to read the criteria."

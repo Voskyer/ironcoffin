@@ -116,6 +116,18 @@
       ]
     },
     {
+      "id": "doors",
+      "for": "crew",
+      "label": "WHY DO YOU THINK THE DOORS ARE SEALED?",
+      "hint": "Everybody has a theory.",
+      "requires": ["missions>=1"],
+      "variants": [
+        { "say": "doors_known", "requires": ["proof_doors"], "effects": { "speaker": { "trust": 2, "stress": 1 } } },
+        { "say": "doors_known", "requires": ["proof_first_crew"], "effects": { "speaker": { "trust": 2, "stress": 1 } } },
+        { "say": "doors_shut", "effects": { "speaker": { "trust": 1 } } }
+      ]
+    },
+    {
       "id": "self",
       "for": "commander",
       "label": "TAKE A MINUTE ALONE",

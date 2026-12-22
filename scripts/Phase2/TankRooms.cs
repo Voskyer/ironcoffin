@@ -6,6 +6,9 @@ namespace IronCoffin.Phase2;
 /// <summary>Going through an opened door: looking at the room behind it, walking people in, and using what stands there.</summary>
 public partial class TankScene
 {
+    /// <summary>What can be heard from the shell lift while its door is shut.</summary>
+    public readonly ShaftNoise ShaftNoise = new();
+
     /// <summary>The seal is off. Join the room to the deck and go and look.</summary>
     void DoorOpened(string door)
     {
@@ -41,7 +44,7 @@ public partial class TankScene
             return;
         }
         if (Selected != null && Decks[room].Walkable(cell)) { MoveTo(Selected, GridPos.Of(room, cell)); return; }
-        if (Rooms.Under(room, world) is not { } thing) return;
+        if (Rooms.Under(Sim, room, world) is not { } thing) return;
         if (Planning) Interrupt(Rooms.Card(Sim, room, thing)); else Refuse("There is time for that during planning.");
     }
 }

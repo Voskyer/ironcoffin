@@ -147,7 +147,7 @@ def taller(im, column, rows, by):
 
 for n, i in dict(firecontrol=0, plot=1, trainer=2, lung=3, decon=4, gas=5, cage=6, chainwinch=7, shells=8, coat=9, stove=10, piano=11, drinks=12, floodpump=13, diver=14, weldcart=15).items():
     save(tray(i), f"props/room_{n}")
-for n, i in dict(relay=0, director=1, pod=2, stretcher=3, crates=4, boots=5, triple=6, kit=7, laid=8, chair=9, gear=13, winch=14, nameplates=15).items():
+for n, i in dict(relay=0, director=1, pod=2, stretcher=3, crates=4, boots=5, kit=7, laid=8, chair=9, gear=13, winch=14, nameplates=15).items():
     save(cube(i), f"props/room_{n}")
 cabinet = Image.open(ART + "props/room_drinks.png")                              # one door was cut into with the wall: plain steel again
 for y in range(6, 34):
@@ -159,9 +159,13 @@ save(cabinet, "props/room_drinks")
 save(afloat(10), "props/room_engine")
 save(afloat(11), "props/room_barrels")
 
-triple = Image.open(ART + "props/room_triple.png")
-save(tint(triple, 0.22, 0.17), "props/room_triple_b")
-save(ImageOps.mirror(tint(triple, 0.07, 0.19, value=0.92)), "props/room_triple_c")
+# ---------- who or what was living in the shell lift (v0.20): nest seed 7003, hound 7005, the two people edited from approved sprites, 7011 and 7012 ----------
+for n in ("pell", "strand", "nest", "hound"):
+    im = Image.open(f"{SRC}{n}.png").convert("RGBA")
+    if n == "strand":                                                            # she came back too clean for life in a lift shaft
+        im.putdata([(int(r * 0.74), int(g * 0.68), int(b * 0.58), a) if r + g + b > 330 else (r, g, b, a) for r, g, b, a in im.get_flattened_data()])
+    save(im, f"props/room_{n}")
+
 save(ImageOps.mirror(Image.open(ART + "props/room_laid.png")), "props/room_laid_b")
 save(ImageOps.mirror(Image.open(ART + "props/room_chair.png")), "props/room_chair_b")
 save(ImageOps.mirror(Image.open(ART + "props/room_gear.png")), "props/room_gear_b")

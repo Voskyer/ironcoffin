@@ -15,6 +15,7 @@ public static class RoomTests
     {
         var bad = new List<string>();
         var plans = TankLayout.Plan;
+        var empty = new TankSim(1);
         var used = new Dictionary<string, HashSet<string>>();
         foreach (var plan in RoomPlans.All)
         {
@@ -27,11 +28,11 @@ public static class RoomTests
             if (floor.Count < 24) bad.Add($"{plan.Door}: too cramped ({floor.Count} floor cells)");
             var reach = floor.Where(c => Pathfinder.FindPath(plans, GridPos.Of(room, plan.Exit), GridPos.Of(room, c)).Count > 0).ToHashSet();
             if (reach.Count != floor.Count) bad.Add($"{plan.Door}: {floor.Count - reach.Count} floor cells cannot be reached");
-            foreach (var f in Rooms.Features(room))
+            foreach (var f in Rooms.Features(empty, room).ToList())
             {
                 var at = new Vector2I(f["at"].AsGodotArray()[0].AsInt32(), f["at"].AsGodotArray()[1].AsInt32());
-                var cells = plan.Rows[at.Y][at.X] == 'O' ? new[] { at, at + Vector2I.Left, at + Vector2I.Up, at - Vector2I.One } : new[] { at };
-                if (cells.Any(c => Rooms.At(room, c) is not { } found || Sv.S(found, "id") != Sv.S(f, "id"))) bad.Add($"{plan.Door}: '{Sv.S(f, "id")}' does not answer on every cell it stands on");
+                var cells = plan.Rows[at.Y][at.X] == 'O' ? new[] { at, at + Vector2I.Left, at + Vector2I.Up, at - Vector2I.One } : plan.Rows[at.Y][at.X] == 'B' ? new[] { at, at + Vector2I.Up } : new[] { at };
+                if (cells.Any(c => Rooms.At(empty, room, c) is not { } found || Sv.S(found, "id") != Sv.S(f, "id"))) bad.Add($"{plan.Door}: '{Sv.S(f, "id")}' does not answer on every cell it stands on");
                 // the drowned engine is the one thing you reach over the water for
                 if (!cells.Any(c => Cells(g).Any(n => reach.Contains(n) && (n - c).Abs() is var d && Mathf.Max(d.X, d.Y) <= (Sv.S(f, "id") == "engine" ? 2 : 1)))) bad.Add($"{plan.Door}: nobody can get to '{Sv.S(f, "id")}'");
             }
@@ -54,21 +55,16 @@ public static class RoomTests
         var r = new StoryRig(5150);
         r.Morning(_ => OrderReply.Defy);
         var s = r.Sim;
-        s.SpareParts = 0f;
-        GameEvent Door(string id) => Bulkheads.Card(s, Bulkheads.All.First(d => d.Id == id));
-        bool shut = TankLayout.Doors.All(d => !Door(d.id).Options[1].Enabled && Door(d.id).Options[1].Hint != "" && Door(d.id).Options[^1].Enabled);
         s.March.Done.Clear();
-        string At(int missions, float spares)
+        string At(int missions)
         {
             while (s.March.Done.Count < missions) s.March.Done.Add("test" + s.March.Done.Count);
-            s.SpareParts = spares;
-            return string.Join(" ", TankLayout.Doors.Where(d => Door(d.id).Options[1].Enabled).Select(d => d.id));
+            return string.Join(" ", TankLayout.Doors.Where(d => DoorQuests.Stage(s, d.id) != DoorStage.Sealed).Select(d => d.id));
         }
-        var steps = new[] { At(0, 9f), At(1, 0f), At(1, 9f), At(2, 0f), At(2, 9f), At(3, 9f), At(4, 1f), At(4, 9f) };
-        Check("rooms: all shut in Mission 1, then they come open mission by mission, some only for spare parts", shut
-            && steps.SequenceEqual(new[] { "", "1c 3c", "1c 3c", "1c 3c", "1a 1c 2b 3a 3c", "1a 1b 1c 2a 2b 3a 3c", "1a 1b 1c 2a 2b 3a 3c", "1a 1b 1c 2a 2b 3a 3b 3c" }), string.Join(" / ", steps));
-        // stripping the yard's welding cart pays for a door, so a crew without spares is never locked out for good
-        Check("rooms: the first rooms can be opened with empty stores and hold the parts for the next", Rooms.Features(Rooms.IndexOf("3c")).Any(f => Sv.F(Sv.D(f, "effects"), "spares") >= 2f));
+        var steps = new[] { At(0), At(1), At(2), At(3), At(4) };
+        Check("rooms: all shut in Mission 1, then the crew may turn to them mission by mission", steps.SequenceEqual(new[] { "", "1c 3c", "1a 1c 2b 3a 3c", "1a 1b 1c 2a 2b 3a 3c", "1a 1b 1c 2a 2b 3a 3b 3c" }), string.Join(" / ", steps));
+        // stripping the yard's welding cart pays for the next doors, so a crew without spares is never locked out for good
+        Check("rooms: the yard's own welding cart holds the parts and the fuel for the next doors", Rooms.Features(Rooms.IndexOf("3c")).Any(f => Sv.F(Sv.D(f, "effects"), "spares") >= 2f && Sv.F(Sv.D(f, "effects"), "fuel") >= 2f));
 
         // the use of a thing: once, or once a day
         int mess = Rooms.IndexOf("2b"), annex = Rooms.IndexOf("1a");
@@ -109,7 +105,17 @@ public static class RoomTests
         t.SetDeck(0);
         s.March.Done.Add("weapons_test");
         t.Click(face);
-        bool asked = t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Options[1].Enabled;
+        t.Cycle.Choose(1); // ask the crew
+        bool debate = t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Title == DoorQuests.Of("1c").Title && t.Cycle.Current.Voices.Count == 3 && !Rooms.Open(s, "1c");
+        t.Cycle.Choose(0); // the torch
+        while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
+        t.Click(face);
+        bool working = t.Cycle.Phase == DayPhase.Event && !t.Cycle.Current.Options[1].Enabled && TankSigns.Under(t, face)?.Text.Contains("WORK 0 OF 1") == true;
+        t.Cycle.Choose(t.Cycle.Current.Options.Count - 1);
+        s.StaffCount = id => id == "magazine" ? 1 : 0;
+        DoorQuests.Watch(s);
+        t.Click(face);
+        bool asked = debate && working && t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Options[1].Enabled;
         t.Cycle.Choose(1);
         bool inside = t.CurrentDeck == room && s.Story.Has(Rooms.Flag("1c")) && t.Cycle.Phase == DayPhase.Event;
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);

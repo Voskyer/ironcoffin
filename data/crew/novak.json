@@ -350,6 +350,14 @@
   "flaw_unsaid": "Afraid of something he won't name",
   "bio": "Signed on at nineteen as a stoker's boy, for one run, to pay for a course he had a place on. It has been ten years. Learned the ship by crawling through the parts of it nobody else could fit in, and can tell you which pipe is knocking and what it wants. Since the drift began he has asked for permission to do things he is already doing. There is something he saw, before the ship, that he has not told anybody.",
   "talk": {
+    "doors_shut": [
+      "I put my ear on all of them, in order, before bed. It's like saying good night. Is that odd? It's a bit odd.",
+      "The shell lift is the worst one. The others are only quiet."
+    ],
+    "doors_known": [
+      "They had breakfast on the table. I can't stop thinking about that. Was it hot?",
+      "I don't knock on things any more. I used to like knocking on things."
+    ],
     "hull_new": [
       "Is it true it's a Colossus? A real one? I did a week on Striders. The instructor said a Tier Three was for people who'd done something right.",
       "I keep thinking they'll realise, sir. That it was meant for another crew and we just answered first."

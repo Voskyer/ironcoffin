@@ -1,0 +1,678 @@
+{
+  "_readme": "What the crew say before a sealed door may be opened, and the two ways of doing it. See data/README.md. A way needs its post held for some watches (post + watches), then its stores (needs), and its effects are the price. voices: favours 0 or 1 = that way, 2 = leave it shut.",
+  "debates": [
+    {
+      "id": "1c",
+      "title": "THE TABLE: WHY IS THE SHELL LIFT CHAINED?",
+      "text": "It comes up over the last of the coffee. The chain on 1-C is on our side of the door, so it was put there to keep something in, or to keep us out. And since the test, everybody has heard the noises. Nobody wants to be the first to say it.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "It taps, Commander. I've had my ear on it. Three, then a stop, then three. Pipes don't count."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "There are shells down that lift and we're short of shells. Cut the chain. If something's living in there it can help carry."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "You don't padlock an empty lift. The yard was in a hurry to hand us this hull, and somebody shut that door on the way out."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Whatever is in there has had no food from us in all this time. I'd like that to be the reason we hurry, and not the reason we don't."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "The lock has been oiled this year. We were asleep this year. So who oiled it?"
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "The yard log says the lift was chained because the cage kept moving by itself. It doesn't say they ever found out why."
+        }
+      ],
+      "ways": [
+        {
+          "id": "torch",
+          "label": "CUT THE CHAIN WITH THE TORCH",
+          "hint": "1 watch at the magazine, then 1 cutting fuel. Loud",
+          "plan": "The torch, then. First somebody has to clear the loose powder away from that wall, or we will be opening more than a lift.",
+          "post": "magazine",
+          "watches": 1,
+          "job": "Clear the powder away from the lift wall",
+          "done": "The wall by the lift is clear. The torch can go in.",
+          "open": "CUT THE CHAIN",
+          "cost": "Uses 1 cutting fuel. Noise +6",
+          "needs": [
+            "fuel>=1"
+          ],
+          "lack": "You need 1 cutting fuel. Every new mission brings some, and dead hulls have more.",
+          "effects": {
+            "fuel": -1,
+            "noise": 6
+          }
+        },
+        {
+          "id": "quiet",
+          "label": "TAKE THE LOCK APART QUIETLY",
+          "hint": "1 watch at the radio, then 1 spare part. Almost silent",
+          "plan": "No sparks and no shouting. Somebody will listen to that shaft through the radio's headset for a whole watch and tell us when it is asleep.",
+          "post": "radio",
+          "watches": 1,
+          "job": "Listen to the shaft through a headset",
+          "done": "It goes quiet for about an hour after midnight. That is when to open it.",
+          "open": "TAKE THE LOCK OFF",
+          "cost": "Uses 1 spare part. Almost silent",
+          "needs": [
+            "spares>=1"
+          ],
+          "lack": "You need 1 spare part to make a key.",
+          "effects": {
+            "spares": -1,
+            "noise": 1
+          }
+        }
+      ],
+      "shut": "LEAVE IT CHAINED FOR NOW",
+      "shut_text": "Nobody argues. On the way out, two people take the long way round so as not to pass it.",
+      "answer": {
+        "who": "novak",
+        "text": "Novak was right. It was counting."
+      }
+    },
+    {
+      "id": "3c",
+      "title": "THE TABLE: WHY DID THE YARD LOCK ITS OWN DOOR?",
+      "text": "Yard Access is where the builders came and went. When a hull is finished they weld it over and forget it. This one was chained, painted, and chained again. Somebody puts the question on the table with the bread: who paints a nameplate three times?",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "You keep a door like that if you mean to come back through it. They weren't finished with this hull."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It is yard property. The chain is a yard chain. I would feel better if we asked for the key first, even if nobody answers."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Builders leave tools. There's a welding set behind that door, I'd put money on it. If I had money."
+        },
+        {
+          "who": "pereira",
+          "favours": 2,
+          "text": "My brother-in-law painted ships. You only paint a name out for two reasons. Bad luck, or a claim on the insurance."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Three names. So three crews. I want to know what happened to two of them before I sleep here much longer."
+        }
+      ],
+      "ways": [
+        {
+          "id": "torch",
+          "label": "CUT THE CHAIN WITH THE TORCH",
+          "hint": "1 watch at the mine chute, then 1 cutting fuel",
+          "plan": "It is two metres from the mine chute, so the mines go first. One watch to make them safe, and then you can have your sparks.",
+          "post": "mines",
+          "watches": 1,
+          "job": "Make the mines beside the door safe",
+          "done": "The mines are locked down. You can cut.",
+          "open": "CUT THE CHAIN",
+          "cost": "Uses 1 cutting fuel. Noise +4",
+          "needs": [
+            "fuel>=1"
+          ],
+          "lack": "You need 1 cutting fuel. Every new mission brings some, and dead hulls have more.",
+          "effects": {
+            "fuel": -1,
+            "noise": 4
+          }
+        },
+        {
+          "id": "key",
+          "label": "ASK FOR THE KEY, THEN MAKE ONE",
+          "hint": "1 watch at the A.E.G.I.S. terminal, then 1 spare part. Compliance -3",
+          "plan": "A.E.G.I.S. will say no. But it will say which lock it is saying no about, and that is all a locksmith needs.",
+          "post": "terminal",
+          "watches": 1,
+          "job": "Ask the terminal about the yard's locks",
+          "done": "'NO KEY OF PATTERN 9 IS HELD ABOARD.' Pattern 9. Thank you.",
+          "open": "TURN THE KEY",
+          "cost": "Uses 1 spare part. Compliance -3",
+          "needs": [
+            "spares>=1"
+          ],
+          "lack": "You need 1 spare part to cut a key from.",
+          "effects": {
+            "spares": -1,
+            "compliance": -3,
+            "noise": 1
+          }
+        }
+      ],
+      "shut": "LEAVE THE YARD ITS DOOR",
+      "shut_text": "The plate stays painted. Kessler looks at it every time they pass, and so, now, do you.",
+      "answer": {
+        "who": "kessler",
+        "text": "Kessler counted right. Three names, three crews, and a rack of plates ready for the next."
+      }
+    },
+    {
+      "id": "1a",
+      "title": "THE TABLE: WHO WELDS UP A GUN ROOM?",
+      "text": "It is a fighting machine, and the room that aims the guns has been welded shut. The bead is neat. It took somebody most of a day. The gunners have been quiet all through breakfast, and now they are not.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "They took our best eye out and didn't tell us. I've been missing shots since the range and it wasn't me!"
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "Perhaps it was wrong too often. You don't weld a machine in because it's broken. You weld it in because somebody kept listening to it."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "There's power in there. I pay for every amp in this hull and I'm not paying for that. Something else is."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "Crew of six, says the plate. Six people worked in there every day. I should like to be sure that they went home."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "If you go in from the gun mount you don't touch the weld at all. I mean, if somebody was small. I'm small."
+        }
+      ],
+      "ways": [
+        {
+          "id": "torch",
+          "label": "BURN THROUGH THE WELD",
+          "hint": "2 watches at the war table, then 2 cutting fuel. Loud",
+          "plan": "Find the wiring first. The war table still has the drawings, if you scrape the tea off. Two watches, and then we burn.",
+          "post": "wartable",
+          "watches": 2,
+          "job": "Trace the wiring on the old drawings",
+          "done": "The wiring runs along the left side. Cut on the right.",
+          "open": "CUT THE WELD",
+          "cost": "Uses 2 cutting fuel. Noise +8",
+          "needs": [
+            "fuel>=2"
+          ],
+          "lack": "You need 2 cutting fuel. Every new mission brings some, and dead hulls have more.",
+          "effects": {
+            "fuel": -2,
+            "noise": 8
+          }
+        },
+        {
+          "id": "mount",
+          "label": "GO IN BEHIND THE GUN MOUNT",
+          "hint": "2 watches at the second cannon, then 2 spare parts. Quieter",
+          "plan": "The second gun sits in a ring, and behind the ring there is a hand's breadth of nothing. Take the ring off and somebody thin can be in there by supper.",
+          "post": "cannon2",
+          "watches": 2,
+          "job": "Unbolt the ring of the second gun",
+          "done": "The ring is off. There is a draught, and it is warm.",
+          "open": "PUT SOMEBODY THROUGH THE RING",
+          "cost": "Uses 2 spare parts. Noise +4",
+          "needs": [
+            "spares>=2"
+          ],
+          "lack": "You need 2 spare parts to put the gun ring back afterwards.",
+          "effects": {
+            "spares": -2,
+            "noise": 4
+          }
+        }
+      ],
+      "shut": "LEAVE IT WELDED",
+      "shut_text": "The gunners look at each other. You have a feeling that this will come up again.",
+      "answer": {
+        "who": "okafor",
+        "text": "Okafor was right. It isn't broken. It is just a long way ahead of us."
+      }
+    },
+    {
+      "id": "2b",
+      "title": "THE TABLE: WHERE DID THE OFFICERS GO?",
+      "text": "Officers eat well, so nobody at this table was surprised to hear they had a room of their own. What they do not like is the weld. It runs straight across the brass handle. Nobody ruins a brass handle unless they are in a great hurry, or very angry.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "There'll be a stove. A real one. Do you know what I could do with a real stove? I could make you people nice again."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "Good room, warm, lots of chairs, locked from outside. I have seen that done. It was not the officers who did the locking."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "A mutiny? Here? ...Well, good for them."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "If it was sickness they'd have taped it. This was welded. Somebody wanted it to be over, not to get better."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "A.E.G.I.S. says the room doesn't exist. I have asked twice, politely. It has never lied to me before about furniture."
+        }
+      ],
+      "ways": [
+        {
+          "id": "torch",
+          "label": "CUT ACROSS THE HANDLE",
+          "hint": "1 watch at the terminal, then 1 cutting fuel and 1 spare part. Loud",
+          "plan": "Before anybody cuts, I want it in writing that there is no such room. Then nobody can say we broke into it.",
+          "post": "terminal",
+          "watches": 1,
+          "job": "Get it in writing that there is no such room",
+          "done": "'THERE IS NO OFFICERS' MESS ABOARD THIS CLASS.' Signed, stamped, folded, kept.",
+          "open": "CUT THE WELD",
+          "cost": "Uses 1 cutting fuel and 1 spare part. Noise +8",
+          "needs": [
+            "fuel>=1",
+            "spares>=1"
+          ],
+          "lack": "You need 1 cutting fuel and 1 spare part.",
+          "effects": {
+            "fuel": -1,
+            "spares": -1,
+            "noise": 8
+          }
+        },
+        {
+          "id": "freeze",
+          "label": "FREEZE THE WELD AND CRACK IT",
+          "hint": "1 watch at the medbay, then 10 coolant. Quiet",
+          "plan": "Pour coolant along the seam until it squeals, then one good knock. Somebody has to bandage every hand in the party first.",
+          "post": "medbay",
+          "watches": 1,
+          "job": "Wrap the working party's hands against the cold",
+          "done": "Ten bandaged hands and one hammer. Ready when you are.",
+          "open": "CRACK THE WELD",
+          "cost": "Uses 10 coolant. Noise +3",
+          "needs": [
+            "coolant>=10"
+          ],
+          "lack": "You need 10 coolant.",
+          "effects": {
+            "coolant": -10,
+            "noise": 3
+          }
+        }
+      ],
+      "shut": "LEAVE THEM THEIR DINNER",
+      "shut_text": "The cutlery goes on rattling behind the wall. Pereira turns up the kettle.",
+      "answer": {
+        "who": "volkova",
+        "text": "Volkova was right. It was locked from this side while the plates were still warm."
+      }
+    },
+    {
+      "id": "3a",
+      "title": "THE TABLE: WHY WAS THE BILGE FLOODED?",
+      "text": "Water comes into a hull through a hole, and this hull has no hole down there. The engineers have looked. So the water was let in, with a valve, by hand, and the door was shut on it. The question goes round the table with the sugar.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "You flood a room for one reason. It's on fire, or it's about to be. ...That's two reasons. I don't like either."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "I knocked and it knocked back. I know what you're all going to say. I only knocked twice!"
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "Water carries sound and it stops radiation. I can't tell you which of those they wanted it for."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "There's a diver's lamp burning down there. You can see it move if you put your eye to the gauge."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Pump it. Pump it out, look at the floor, and then we can all stop talking about it."
+        }
+      ],
+      "ways": [
+        {
+          "id": "pump",
+          "label": "PUMP IT OUT",
+          "hint": "2 watches at the core, then 1 spare part. Heat +6, loud",
+          "plan": "The old flood pump needs steam, and steam means somebody nursing the core for two watches. It will be loud and it will be hot.",
+          "post": "reactor",
+          "watches": 2,
+          "job": "Raise steam for the flood pump",
+          "done": "There is steam at the pump. It is shaking like a dog that has heard its name.",
+          "open": "START THE PUMP",
+          "cost": "Uses 1 spare part. Heat +6, noise +10",
+          "needs": [
+            "spares>=1"
+          ],
+          "lack": "You need 1 spare part for the pump's seal.",
+          "effects": {
+            "spares": -1,
+            "noise": 10,
+            "heat": 6
+          }
+        },
+        {
+          "id": "ice",
+          "label": "FREEZE THE TOP AND WALK IN",
+          "hint": "1 watch at the suit rack, then 14 coolant. Quiet, cold",
+          "plan": "Two hoses of coolant, a skin of ice as thick as your arm, and suits for whoever goes first. Somebody check the suits.",
+          "post": "cbrn",
+          "watches": 1,
+          "job": "Check the suits for whoever goes first",
+          "done": "Two good suits, one patched. Nobody has asked who gets the patched one.",
+          "open": "POUR THE COOLANT",
+          "cost": "Uses 14 coolant. Cold +20, noise +2",
+          "needs": [
+            "coolant>=14"
+          ],
+          "lack": "You need 14 coolant.",
+          "effects": {
+            "coolant": -14,
+            "cold": 20,
+            "noise": 2
+          }
+        }
+      ],
+      "shut": "LET THE WATER KEEP IT",
+      "shut_text": "Novak goes down before bed and does not knock.",
+      "answer": {
+        "who": "reyes",
+        "text": "Reyes was right, the first time. There are scorch marks all the way up to the water line."
+      }
+    },
+    {
+      "id": "1b",
+      "title": "THE TABLE: WHO IS STILL IN QUARANTINE?",
+      "text": "Five short lines scratched under a wax seal, and none of them crossed off. Nobody at this table has to be told what that means. What they argue about is whether it was a sickness at all, and whether A.E.G.I.S. knew how it would end when it printed INDEFINITE.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "I will say this once, as your doctor. Air is going in and out of that room. Rooms do not breathe."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "The rule for a red seal is that you leave it alone. I know who writes the rules. I still think that one was written by somebody frightened."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "I nursed my mother through the grey cough. You don't lock a door on five people because they are ill. You do it because you're next."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "What if we open it and it's still in there? The sickness, I mean. Not... not the other thing."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "Use the suits, use the fans, go in, come out. I've cleaned worse than that out of a coolant line."
+        }
+      ],
+      "ways": [
+        {
+          "id": "doctor",
+          "label": "LET THE MEDBAY TEST THE AIR FIRST",
+          "hint": "2 watches at the medbay, then 8 coolant to wash down. Compliance -4",
+          "plan": "Two watches with a syringe, a rubber hose and a very small hole. Nobody touches that seal until the medbay says so.",
+          "post": "medbay",
+          "watches": 2,
+          "job": "Draw air through the seal and test it",
+          "done": "The air is clean. It is also warm, and a little damp, like breath.",
+          "open": "BREAK THE SEAL",
+          "cost": "Uses 8 coolant to wash everybody down. Compliance -4",
+          "needs": [
+            "coolant>=8"
+          ],
+          "lack": "You need 8 coolant to wash everybody down afterwards.",
+          "effects": {
+            "coolant": -8,
+            "compliance": -4,
+            "crew": {
+              "stress": 2
+            },
+            "noise": 2
+          }
+        },
+        {
+          "id": "suits",
+          "label": "GO IN SUITED, FANS RUNNING",
+          "hint": "1 watch at the suit rack, then 1 spare part. Compliance -4, everybody stress +5",
+          "plan": "Suits, tape, fans. Quick and ugly. People will not enjoy watching it.",
+          "post": "cbrn",
+          "watches": 1,
+          "job": "Tape up two suits and rig the fans",
+          "done": "The fans run. The tape holds. Somebody says a short prayer and pretends it was a cough.",
+          "open": "BREAK THE SEAL",
+          "cost": "Uses 1 spare part. Compliance -4, everybody stress +5",
+          "needs": [
+            "spares>=1"
+          ],
+          "lack": "You need 1 spare part to rig the fans.",
+          "effects": {
+            "spares": -1,
+            "compliance": -4,
+            "crew": {
+              "stress": 5
+            },
+            "noise": 3
+          }
+        }
+      ],
+      "shut": "LEAVE THE SEAL ALONE",
+      "shut_text": "Tanaka says nothing, and washes a cup that was already clean.",
+      "answer": {
+        "who": "tanaka",
+        "text": "Tanaka was right. It was breathing. It was only a machine, but nobody had ever told it that it could stop."
+      }
+    },
+    {
+      "id": "2a",
+      "title": "THE TABLE: WHO SLEPT IN THE OTHER BEDS?",
+      "text": "Berths 10 to 40. Everybody here knows their own number, and nobody here has a number above 9. The tape on that door is quarantine tape, but it was put on in a hurry, tape over tape, by somebody who did not have the right form. What were they keeping apart?",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "It says held for reinforcements. I believed that. I'd been saving places at the table, in my head. I feel rather foolish now."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Thirty-one people do not walk off a hull like this. They are carried off, or they are marched off, or they are still in there."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "I cook for nine and the stores were packed for forty. Then somebody ruled out thirty-one names in blue pencil. I'd like to see the beds."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Nobody was ill. They taped it so that we would not see how recently it was empty."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "Can't we just leave them asleep? I know there's nobody. I know."
+        }
+      ],
+      "ways": [
+        {
+          "id": "doctor",
+          "label": "LET THE MEDBAY CLEAR IT",
+          "hint": "1 watch at the medbay, then 8 coolant to wash the room down. Calm",
+          "plan": "It is quarantine tape, so we will treat it like quarantine. One watch of swabs, a bucket, and then everybody can come and look.",
+          "post": "medbay",
+          "watches": 1,
+          "job": "Take swabs from the tape and the door",
+          "done": "Nothing on the swabs. Nobody was ever ill in there.",
+          "open": "TAKE THE TAPE OFF",
+          "cost": "Uses 8 coolant to wash the room down. Everybody stress +1",
+          "needs": [
+            "coolant>=8"
+          ],
+          "lack": "You need 8 coolant to wash the room down.",
+          "effects": {
+            "coolant": -8,
+            "crew": {
+              "stress": 1
+            }
+          }
+        },
+        {
+          "id": "torch",
+          "label": "CUT THE WHEEL FREE",
+          "hint": "1 watch at the war table, then 1 cutting fuel. Everybody stress +3",
+          "plan": "The wheel is jammed from the inside. Find the old watch bill first. If we are going to meet thirty-one people, let us at least have their names.",
+          "post": "wartable",
+          "watches": 1,
+          "job": "Find the old watch bill and copy out the names",
+          "done": "Thirty-one names, copied out fair. It took a whole watch, because people kept stopping.",
+          "open": "CUT THE WHEEL",
+          "cost": "Uses 1 cutting fuel. Noise +5, everybody stress +3",
+          "needs": [
+            "fuel>=1"
+          ],
+          "lack": "You need 1 cutting fuel. Every new mission brings some, and dead hulls have more.",
+          "effects": {
+            "fuel": -1,
+            "noise": 5,
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ],
+      "shut": "LET THEM SLEEP",
+      "shut_text": "Nobody uses the washroom beside that door tonight.",
+      "answer": {
+        "who": "volkova",
+        "text": "Volkova was right. No sickness. The pillows still have dents in them."
+      }
+    },
+    {
+      "id": "3b",
+      "title": "THE TABLE: WHO IS WALKING THIS THING?",
+      "text": "Of all the doors, this is the one nobody jokes about. Behind it are the legs. We feed the core, we grease the joints, we hold on to the table, and somebody else takes the steps. The yard stamped the weld, and then ORTHO stamped the yard's stamp.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "I've been an engineer for twenty years and I'm not allowed to look at my own engine. Give me the torch. Give me a spoon!"
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "If they take the walking away from us they have a reason. If they have hidden the reason, then I want to hear it from them first."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "It's a leash. You weld up the leash so that the dog can't chew it. That's all this is."
+        },
+        {
+          "who": "brandt",
+          "favours": 2,
+          "text": "And if we open it and she stops? In the open? With company coming? Have you all thought about that?"
+        },
+        {
+          "who": "tanaka",
+          "favours": 2,
+          "text": "Ask yourselves what the second crew would have done. Then ask yourselves why there had to be a third."
+        }
+      ],
+      "ways": [
+        {
+          "id": "torch",
+          "label": "BURN THROUGH THE YARD'S WELD",
+          "hint": "3 watches at the core, then 3 cutting fuel and 2 spare parts. Very loud. Compliance -10",
+          "plan": "This is the big one. Three watches of somebody holding the core steady, all the fuel we have, and it will be heard for miles.",
+          "post": "reactor",
+          "watches": 3,
+          "job": "Hold the core steady while the drive hall is cut off",
+          "done": "The core is steady and the hall is off the main line. If you are going to do it, do it now.",
+          "open": "CUT THE WELD",
+          "cost": "Uses 3 cutting fuel and 2 spare parts. Noise +15, compliance -10",
+          "needs": [
+            "fuel>=3",
+            "spares>=2"
+          ],
+          "lack": "You need 3 cutting fuel and 2 spare parts.",
+          "effects": {
+            "fuel": -3,
+            "spares": -2,
+            "noise": 15,
+            "compliance": -10
+          },
+          "requires": [
+            "heat<=60"
+          ],
+          "unmet": "The core is too hot to cut beside. Bring it down to 60."
+        },
+        {
+          "id": "lock",
+          "label": "ARGUE WITH ORTHO'S LOCK",
+          "hint": "2 watches at the terminal, then 3 spare parts and 10 coolant. Quieter. Compliance -14",
+          "plan": "There is a lock under the weld, and the lock listens to the terminal. Two watches of somebody typing the same question in different ways.",
+          "post": "terminal",
+          "watches": 2,
+          "job": "Keep asking ORTHO's lock the same question",
+          "done": "It has stopped answering NO. It has started answering WHO IS THIS.",
+          "open": "TELL IT WE ARE ORTHO",
+          "cost": "Uses 3 spare parts and 10 coolant. Noise +5, compliance -14",
+          "needs": [
+            "spares>=3",
+            "coolant>=10"
+          ],
+          "lack": "You need 3 spare parts and 10 coolant.",
+          "effects": {
+            "spares": -3,
+            "coolant": -10,
+            "noise": 5,
+            "compliance": -14
+          }
+        }
+      ],
+      "shut": "LEAVE THE LEGS TO ORTHO",
+      "shut_text": "The deck takes another step without asking anybody. Cups slide. Nobody reaches for them.",
+      "answer": {
+        "who": "kessler",
+        "text": "Kessler was right. It was a leash. There is even a place where it hooks on."
+      }
+    }
+  ]
+}

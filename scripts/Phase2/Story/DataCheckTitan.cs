@@ -40,10 +40,9 @@ public static partial class DataCheck
             var things = DataFile.Objects(r, "features");
             Unique($"room {id}", things.Select(f => Sv.S(f, "id")));
             if (things.Count < 3) Bad(file, $"room {id}: 3+ things worth a look needed");
-            if (Sv.Strings(r, "needs").Any() && Sv.S(r, "lack") == "") Bad(file, $"room {id}: \"lack\" must say what is missing");
             foreach (var f in things)
             {
-                Keys(file, $"room {id}", f, new[] { "id", "at", "title", "text", "do", "hint", "result", "effects", "again" }, new[] { "daily" });
+                Keys(file, $"room {id}", f, new[] { "id", "at", "title", "text", "do", "hint", "result", "effects", "again" }, new[] { "daily", "requires" });
                 var at = f["at"].AsGodotArray();
                 if (RoomPlans.All.First(p => p.Door == id).Props.GetValueOrDefault(new(at[0].AsInt32(), at[1].AsInt32()), TankArt.Covered) == TankArt.Covered) Bad(file, $"room {id}: nothing stands where '{Sv.S(f, "id")}' is");
             }

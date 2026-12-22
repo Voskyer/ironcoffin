@@ -1,0 +1,102 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using IronCoffin.Core;
+using Dict = Godot.Collections.Dictionary;
+
+namespace IronCoffin.Phase2;
+
+/// <summary>What is living in the port shell lift, behind door 1-C. Fixed for a run by its map seed, never rolled: two people from the yard, a carrion
+/// nest, or a yard dog. Until the door is opened it is heard, and it leaves traces; afterwards the scenes in data/aegis/events_shaft.json take over.</summary>
+public static class Shaft
+{
+    public const string Door = "1c";
+    public static readonly string[] Kinds = { "people", "nest", "hound" };
+    /// <summary>Set by the tests and the screenshot tool.</summary>
+    public static string Force;
+
+    static Dict _data;
+    static Dict Data => _data ??= DataFile.Files(Bulkheads.Dir, Bulkheads.Errors).First(f => f.file.EndsWith("shaft.json")).root;
+
+    public static string Kind(TankSim s) => Force ?? Kind(s.March.RunSeed);
+    public static string Kind(int seed)
+    {
+        int roll = March.Mix(seed, "shaft", 1) / 7 % 100;
+        foreach (string k in Kinds) if ((roll -= Sv.I(Sv.D(Data, "chances"), k)) < 0) return k;
+        return Kinds[0];
+    }
+
+    /// <summary>Something can be heard in there: the crew are no longer alone in the world and the door is still shut.</summary>
+    public static bool Stirring(TankSim s) => !s.AtStations && !s.StandingDown && Rooms.Due(s, Door) && !Rooms.Open(s, Door);
+
+    public static List<Dict> Sounds(TankSim s) => DataFile.Objects(Sv.D(Data, "sounds"), Kind(s));
+    /// <summary>What an ear to the door gives today, or null while there is nothing but the chain.</summary>
+    public static string Listen(TankSim s) => Stirring(s) && DataFile.Strings(Sv.D(Data, "listen"), Kind(s)) is { Length: > 0 } l ? l[s.Day % l.Length] : null;
+
+    /// <summary>The scene that follows the door.</summary>
+    public static GameEvent Breach(TankSim s) => StoryData.Card(s, StoryData.Event("shaft_" + Kind(s)), "door");
+
+    /// <summary>Every third night it comes out, and something is different in the morning. Once they are guests, they earn their keep.</summary>
+    public static void Night(TankSim s)
+    {
+        if (s.Guests > 0 && !s.Story.Has("stow_hidden") && s.Hull < 100f)
+        {
+            s.Hull = Mathf.Min(100f, s.Hull + 2f);
+            s.Say("Pell and Strand went round with the torch after supper. Hull +2.");
+        }
+        if (!Stirring(s) || s.Day % 3 != 0) return;
+        var all = DataFile.Objects(Sv.D(Data, "traces"), Kind(s));
+        var t = all[s.Day / 3 % all.Count];
+        if (Sv.B(t, "food") && s.Rations < 3f) return; // it does not take the last tins
+        if (Sv.B(t, "food")) s.Rations -= 0.5f;
+        s.Say(Sv.S(t, "text"));
+    }
+
+    /// <summary>The picture of whoever is still in the room, for the cell their bed is on.</summary>
+    public static IEnumerable<(Vector2I cell, string tile)> Shown(TankSim s)
+    {
+        if (s.Guests > 0) { yield return (new(5, 1), "props/room_pell"); yield return (new(6, 1), "props/room_strand"); }
+        else if (s.Story.Has("nest_kept")) yield return (new(5, 1), "props/room_nest");
+        else if (s.Story.Has("hound_kept")) yield return (new(5, 1), "props/room_hound");
+    }
+}
+
+/// <summary>The noises themselves, for show: when one comes, how loud it is on the deck being looked at, and the words beside the door.
+/// They never roll the simulation's dice and are never saved. None of them is a thud: thuds and footfalls belong to the hull.</summary>
+public sealed class ShaftNoise
+{
+    public static readonly string[] Cues = { "shaft_tap", "shaft_scrape", "shaft_cable" };
+    public const float Shortest = 16f, Longest = 38f, CaptionFor = 3.2f;
+    /// <summary>Decibels by deck: beside the shaft, one floor off, and at the bottom of it.</summary>
+    public static readonly float[] Level = { -7f, -17f, -12f };
+
+    readonly RandomNumberGenerator _rng = new();
+    float _next = 7f, _left;
+    int _count;
+    public string Caption { get; private set; } = "";
+    public float Fade => Mathf.Clamp(_left / 0.8f, 0f, 1f);
+
+    public void Tick(TankSim s, int deck, float dt, bool quiet, System.Action<string, float, float> play)
+    {
+        _left = Mathf.Max(0f, _left - dt);
+        if (_left <= 0f) Caption = "";
+        if (quiet || !Shaft.Stirring(s)) return;
+        _next -= dt;
+        if (_next > 0f) return;
+        _next = _rng.RandfRange(Shortest, Longest);
+        var all = Shaft.Sounds(s);
+        var cue = all[_count++ % all.Count];
+        play(Sv.S(cue, "sound"), Level[Rooms.Main(deck)] + (s.SilentRunning ? 4f : 0f), _rng.RandfRange(0.92f, 1.06f));
+        Caption = Sv.S(cue, "caption");
+        _left = CaptionFor;
+    }
+
+    /// <summary>The words by the door, on the deck the door is on.</summary>
+    public void Draw(TankScene t)
+    {
+        if (Caption == "" || Bulkheads.All.First(b => b.Id == Shaft.Door) is not { } d || d.Deck != t.CurrentDeck) return;
+        var at = Iso.ToScreen(d.Cell) + new Vector2(-34f, -72f - (CaptionFor - _left) * 3f);
+        t.DrawStringOutline(UI.CrtSkin.Mono, at, Caption, HorizontalAlignment.Left, -1, 11, 5, new Color(0.03f, 0.03f, 0.03f, 0.9f * Fade));
+        t.DrawString(UI.CrtSkin.Mono, at, Caption, HorizontalAlignment.Left, -1, 11, new Color(0.8f, 0.75f, 0.61f, Fade));
+    }
+}

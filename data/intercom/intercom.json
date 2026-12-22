@@ -576,6 +576,12 @@
       "weight": 3,
       "text": "Course is laid and she is walking. You get so that you can feel the first step coming, just before.",
       "reply": "I know. I felt it too."
-    }
+    },
+    {"id": "bt_lift_tap", "deck": 1, "kind": "banter", "requires": ["missions>=1", "!door_open_1c", "!alone"], "weight": 6, "text": "It's the shell lift again. It's doing the thing with the cable. I'm not worried. I just wanted somebody else to know.", "reply": "Now two of us know."},
+    {"id": "bt_lift_two", "deck": 2, "kind": "banter", "requires": ["missions>=1", "!door_open_1c", "!alone"], "weight": 4, "text": "You can hear the shell lift from the washroom. It comes up through the plughole. I have washed very quickly.", "reply": "I had wondered why you were so punctual."},
+    {"id": "bt_lift_three", "deck": 3, "kind": "banter", "requires": ["missions>=1", "!door_open_1c", "!alone"], "weight": 4, "text": "That lift shaft goes right past me down here. Something in it just went up. Lifts go up, I know. This one's chained."},
+    {"id": "bt_doors_why", "deck": 0, "kind": "banter", "requires": ["missions>=1", "!at_stations"], "weight": 3, "text": "I keep thinking about those shut doors. If you had a hull with eight bad rooms in it, would you mend the rooms? Or would you find a crew who don't ask?", "reply": "They picked the wrong crew."},
+    {"id": "bt_stow_boots", "deck": 2, "kind": "banter", "requires": ["stow_here", "!stow_hidden"], "weight": 4, "text": "Strand has mended my boots. I didn't ask. I put them down, I turned round, and they were better."},
+    {"id": "bt_hound", "deck": 1, "kind": "banter", "requires": ["hound_kept"], "weight": 4, "text": "The dog is asleep on my foot. I can't get to the breech. I'm reporting it as a mechanical fault.", "reply": "Logged. Don't move."}
   ]
 }

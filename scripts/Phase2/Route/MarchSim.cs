@@ -138,7 +138,7 @@ public sealed partial class TankSim
         var card = new GameEvent
         {
             Kind = "halt", Title = node.Name, ShowOutcome = true,
-            Body = $"{place.Text}\n\nHULL {Hull:0}%   CORE {GaugeHeat:0}   COOLANT {Coolant:0}   SHELLS {Shells:0}   AMMO {Ammo:0}   SPARES {SpareParts:0}\nDAYS OF FOOD {Rations / people:0.#}   DAYS OF WATER {Water / people:0.#}   MORALE {Morale:0}{next}",
+            Body = $"{place.Text}\n\nHULL {Hull:0}%   CORE {GaugeHeat:0}   COOLANT {Coolant:0}   SHELLS {Shells:0}   AMMO {Ammo:0}   SPARES {SpareParts:0}   CUTTING FUEL {Fuel:0}\nDAYS OF FOOD {Rations / people:0.#}   DAYS OF WATER {Water / people:0.#}   MORALE {Morale:0}{next}",
         };
         var voices = new List<RoadVoice>();
         var offer = place.Services.Where(id => !done.Contains(id)).Select(id => RouteData.Services.First(x => x.Id == id)).ToList();

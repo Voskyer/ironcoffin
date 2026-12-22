@@ -4,20 +4,10 @@
     {
       "id": "1a",
       "label": "1-A GUNNERY ANNEX",
-      "open": "CUT THE WELD",
-      "hint": "1 spare part, and noise.",
       "requires": [
         "missions>=2"
       ],
       "refuse": "Not yet. Finish two missions first.",
-      "needs": [
-        "spares>=1"
-      ],
-      "lack": "You need 1 spare part for the cutter.",
-      "opening": {
-        "spares": -1,
-        "noise": 8
-      },
       "reveal": "The last of the bead drops off and rings on the deck. Behind it the lamps are already on. A fire-control computer the size of a car is ticking to itself, and has been for years.",
       "features": [
         {
@@ -89,20 +79,10 @@
     {
       "id": "1b",
       "label": "1-B FORWARD CREW LOCK",
-      "open": "BREAK THE SEAL",
-      "hint": "It frightens the crew. A.E.G.I.S. will know.",
       "requires": [
         "missions>=3"
       ],
       "refuse": "Nobody will touch that seal yet. Finish three missions first.",
-      "needs": [],
-      "lack": "",
-      "opening": {
-        "crew": {
-          "stress": 4
-        },
-        "compliance": -4
-      },
       "reveal": "The wax cracks. The air that comes out is warm, and it smells of soap. In the far corner an iron lung is still running: four seconds in, six seconds out.",
       "features": [
         {
@@ -177,18 +157,11 @@
     {
       "id": "1c",
       "label": "1-C PORT SHELL LIFT",
-      "open": "CUT THE CHAIN",
-      "hint": "Some noise.",
       "requires": [
         "missions>=1"
       ],
       "refuse": "No hands to spare for this until the weapons test is done.",
-      "needs": [],
-      "lack": "",
-      "opening": {
-        "noise": 6
-      },
-      "reveal": "The chain runs away through the wheel and drops down the shaft. You wait to hear it land. The lift cage is hanging level with the deck, and there are shells in it.",
+      "reveal": "The door comes open a hand's breadth and stops against something soft. The lift cage is hanging level with the deck, and there are shells in it. Beside the winch somebody has made up a bed on the floor. It is still warm.",
       "features": [
         {
           "id": "pallet",
@@ -253,38 +226,127 @@
           },
           "again": "Clean, greased, and as good as it gets today.",
           "daily": true
+        },
+        {
+          "id": "stowaways",
+          "at": [
+            5,
+            1
+          ],
+          "requires": [
+            "stow_here"
+          ],
+          "title": "PELL AND STRAND",
+          "text": "Two people who have learned to take up no room. They stand up when you come in. Pell has mended the lamp. Strand is holding a boot that belongs to somebody in your crew, and is putting a new sole on it.",
+          "do": "SIT DOWN WITH THEM",
+          "hint": "Once a day. The Commander is calmer for it.",
+          "result": "They talk about the yard, and about a street market on a Friday, and never about the lift. When you get up to go, Strand gives you the boots. 'Third bunk along. The one who drags their left foot.'",
+          "effects": {
+            "commander": {
+              "stress": -5
+            },
+            "random": {
+              "stress": -3
+            }
+          },
+          "again": "They nod to you like neighbours. You have already sat with them today.",
+          "daily": true
+        },
+        {
+          "id": "nest",
+          "at": [
+            5,
+            1
+          ],
+          "requires": [
+            "nest_kept"
+          ],
+          "title": "THE NEST",
+          "text": "Cable, straps and uniform cloth, woven as tight as a basket. The two big birds shuffle along to let you look. They have names now. Nobody will admit to having given them.",
+          "do": "TAKE AN EGG",
+          "hint": "Once a day: 1 ration. Nobody asks what is in the omelette.",
+          "result": "It is heavier than an egg should be. Pereira cracks it into the pan without looking, and puts in plenty of pepper.",
+          "effects": {
+            "rations": 1,
+            "worst": {
+              "stress": 2
+            }
+          },
+          "again": "The bigger one has its foot on the last egg. You know when you are beaten.",
+          "daily": true
+        },
+        {
+          "id": "hound",
+          "at": [
+            5,
+            1
+          ],
+          "requires": [
+            "hound_kept"
+          ],
+          "title": "THE YARD DOG",
+          "text": "It has pulled both bedrolls into one heap and lies on top of it with its chin on the collar. One ear follows you. The other listens to the shaft.",
+          "do": "SHARE YOUR SUPPER WITH IT",
+          "hint": "Once a day: half a ration. Everybody stress -3.",
+          "result": "It takes the tin out of your hand very politely and carries it behind the winch. By the evening watch there are four people sitting on the floor in there, pretending to look for a spanner.",
+          "effects": {
+            "rations": -0.5,
+            "crew": {
+              "stress": -3
+            }
+          },
+          "again": "It has been fed. It will tell you that it has not.",
+          "daily": true
+        },
+        {
+          "id": "bedding",
+          "at": [
+            6,
+            1
+          ],
+          "title": "TWO BEDROLLS",
+          "text": "Packing felt and sacking, folded in the way they teach you in a yard dormitory. There are pencil marks on the wall above them, one for every day. The last few are very faint.",
+          "do": "COUNT THE MARKS",
+          "hint": "Filed in the dossier.",
+          "result": "The first mark is the day you came aboard. You were running for the hatch, and somebody was already lying here in the dark, listening to your boots.",
+          "effects": {
+            "flags": [
+              "proof_shaft"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_lift_beds",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "MARKS ON A WALL",
+              "text": "Two beds behind the winch, and a pencil mark for every day since this hull was issued to us.",
+              "claim": "THE HULL WAS INSPECTED AND FOUND EMPTY BEFORE ISSUE.",
+              "note": "Inspected by whom? They would have had to step over the beds."
+            }
+          },
+          "again": "One mark for every day. You have stopped adding to them."
         }
       ]
     },
     {
       "id": "2a",
       "label": "2-A SECOND BUNK ROOM",
-      "open": "CUT THE TAPE",
-      "hint": "It unsettles the crew.",
       "requires": [
         "missions>=3"
       ],
       "refuse": "Leave them empty for now. Finish three missions first.",
-      "needs": [],
-      "lack": "",
-      "opening": {
-        "crew": {
-          "stress": 3
-        }
-      },
-      "reveal": "Thirty-one beds, made up tight enough to bounce a coin. The sheets are clean. Every pillow has a dent in it.",
+      "reveal": "Twenty beds for thirty-one people. Doubles along the back wall, singles down the middle, all made up tight enough to bounce a coin. They must have slept in turns. The sheets are clean, and every pillow has a dent in it.",
       "features": [
         {
           "id": "bunks",
           "at": [
             4,
-            3
+            5
           ],
           "title": "THE MIDDLE ROW",
-          "text": "Three high, one after another. There are photographs pinned inside the frames where only the sleeper could see them. All of them show the same street.",
+          "text": "Good beds, with proper mattresses. Two berth numbers are painted on every rail, because one person got in as the other got out. There are photographs pinned inside the frames where only the sleeper could see them. All of them show the same street.",
           "do": "STRIP THE BLANKETS FOR THE CREW",
           "hint": "Everybody sleeps better tonight.",
-          "result": "Clean wool, thirty-one of them. People carry them off without asking whose they were.",
+          "result": "Clean wool, twenty of them. People carry them off without asking whose they were.",
           "effects": {
             "crew": {
               "fatigue": -15,
@@ -316,8 +378,8 @@
         {
           "id": "bench",
           "at": [
-            5,
-            6
+            3,
+            8
           ],
           "title": "BOOTS AND A LANTERN",
           "text": "One pair of boots, still laced, and a lantern that somebody has left burning. The oil is nearly full.",
@@ -348,20 +410,10 @@
     {
       "id": "2b",
       "label": "2-B OFFICERS' MESS",
-      "open": "GRIND OFF THE WELD",
-      "hint": "1 spare part, and noise.",
       "requires": [
         "missions>=2"
       ],
       "refuse": "Not yet. Finish two missions first.",
-      "needs": [
-        "spares>=1"
-      ],
-      "lack": "You need 1 spare part for the grinder.",
-      "opening": {
-        "spares": -1,
-        "noise": 8
-      },
       "reveal": "Carpet. Red carpet, on a war machine. A long table is laid for dinner with the soup still in the bowls, and the stove in the corner is lit.",
       "features": [
         {
@@ -429,21 +481,10 @@
     {
       "id": "3a",
       "label": "3-A BILGE GALLERY",
-      "open": "PUMP IT DOWN",
-      "hint": "1 spare part, a hotter core, and noise.",
       "requires": [
         "missions>=2"
       ],
       "refuse": "Not yet. Finish two missions first.",
-      "needs": [
-        "spares>=1"
-      ],
-      "lack": "You need 1 spare part to get the pump turning.",
-      "opening": {
-        "spares": -1,
-        "heat": 6,
-        "noise": 10
-      },
       "reveal": "The pumps drag for an hour and the gauge falls to the grating, and will not go lower. The door swings. Black water lies on both sides of the walkway, perfectly still, with the lamps reflected in it. There is one lamp too many.",
       "features": [
         {
@@ -514,21 +555,10 @@
     {
       "id": "3b",
       "label": "3-B DRIVE HALL",
-      "open": "CUT THE YARD WELD",
-      "hint": "2 spare parts, loud, and A.E.G.I.S. will mind.",
       "requires": [
         "missions>=4"
       ],
       "refuse": "Not yet. Finish four missions first, and be sure.",
-      "needs": [
-        "spares>=2"
-      ],
-      "lack": "You need 2 spare parts for a weld this deep.",
-      "opening": {
-        "spares": -2,
-        "noise": 15,
-        "compliance": -10
-      },
       "reveal": "Two hip joints, each the height of a house, stand in the light of one amber lamp. They are wet with oil, and they are flexing, very slightly, the way you shift your weight when you have been told to wait.",
       "features": [
         {
@@ -603,17 +633,10 @@
     {
       "id": "3c",
       "label": "3-C YARD ACCESS",
-      "open": "KNOCK OFF THE CHAIN",
-      "hint": "Some noise.",
       "requires": [
         "missions>=1"
       ],
       "refuse": "No hands to spare for this until the weapons test is done.",
-      "needs": [],
-      "lack": "",
-      "opening": {
-        "noise": 4
-      },
       "reveal": "The builders' store. Tools still on the bench, a welding cart with its lamp lit, and the great red yard hatch, chained from this side. The scratches are on this side as well.",
       "features": [
         {
@@ -652,10 +675,11 @@
           "title": "WELDING CART",
           "text": "Two bottles, a torch, a box of rods and a mask with the yard's stamp. The torch is what they used on the doors.",
           "do": "TAKE THE CART APART",
-          "hint": "2 spare parts. Enough to open a welded door or two.",
+          "hint": "2 spare parts, 2 cutting fuel. Enough to open a welded door or two.",
           "result": "Regulators, hose, a good torch. This will go through a weld as easily as it made one.",
           "effects": {
-            "spares": 2
+            "spares": 2,
+            "fuel": 2
           },
           "again": "A bare cart with one flat wheel."
         },

@@ -18,6 +18,12 @@ public sealed partial class TankSim
     public Action<string> DoorOpened;
     /// <summary>What has been used in the opened rooms, and on which day.</summary>
     public readonly System.Collections.Generic.Dictionary<string, int> RoomUses = new();
+    /// <summary>What has been agreed and done about each sealed door (DoorQuests).</summary>
+    public readonly System.Collections.Generic.Dictionary<string, DoorWork> Doors = new();
+    /// <summary>People aboard who are on no list and hold no post (the two from the shell lift): they eat, and that is all the stores know of them.</summary>
+    public int Guests => Story.Has("stow_here") ? 2 : 0;
+    /// <summary>What the guests' plates come to: full ones at the table, half ones when nobody has been told.</summary>
+    public float GuestPlates => Guests * (Story.Has("stow_hidden") ? 0.5f : 1f);
     /// <summary>How the last order was answered (set by the terminal), for the people who have opinions about it.</summary>
     public Func<OrderReply?> LastReply;
     /// <summary>Who the Commander has talked to today, and about what.</summary>

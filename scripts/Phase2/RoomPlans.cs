@@ -6,7 +6,7 @@ using IronCoffin.Core;
 namespace IronCoffin.Phase2;
 
 /// <summary>One room behind a sealed door, as built: its plan, what stands on each cell, what is bolted to its two tall walls and how it is lit.
-/// 'o' = a machine on one cell, 'O' = one of the big ones on two by two (drawn from its front cell), '~' = standing water.</summary>
+/// 'o' = a machine on one cell, 'O' = one of the big ones on two by two (drawn from its front cell), '~' = standing water, 'B' = a bed one by two (drawn from its foot, the lower cell).</summary>
 public sealed class RoomPlan
 {
     public string Door;
@@ -61,7 +61,7 @@ public static class RoomPlans
         Room("1c", new(8, 5), Work, "RJSQ3HS4R", "RRH4E3SRR", new(1.26f, 1.13f, 1.00f), new[]
         {
             "  #######",
-            " ##oo..o#",
+            " ##ooooo#",
             "##......#",
             "#o.OO...#",
             "#..OO..o#",
@@ -69,23 +69,25 @@ public static class RoomPlans
             "#..o..o.#",
             "##......#",
             " ########",
-        }, "3,1 room_shells cab_shells | 7,1 room_chainwinch | 1,3 shell_trolley | 4,4 room_shaft | 7,4 room_cage | 1,5 shell_hoist | 3,6 cable_drum | 6,6 bollard",
+        }, "3,1 room_shells cab_shells room_bedroll room_bedroll_b | 7,1 room_chainwinch | 1,3 shell_trolley | 4,4 room_shaft | 7,4 room_cage | 1,5 shell_hoist | 3,6 cable_drum | 6,6 bollard",
             (new(3.6f, 2.2f), "d9952e", 60f), (new(6f, 5f), "a86a1c", 50f)),
 
-        Room("2a", new(6, 8), Quarters, "RMLPALHPLAPR", "RRPLHAPLR", new(0.88f, 0.98f, 1.20f), new[]
+        Room("2a", new(6, 10), Quarters, "RMLPALHPLAPR", "RRPLHAPLRHR", new(0.96f, 1.03f, 1.20f), new[]
         {
             "  ##########",
-            " ##oo.oo.oo#",
-            "##.........#",
-            "#o..oo.oo..#",
+            " ##B.BB.BBo#",
+            "##.B.BB.BB.#",
             "#..........#",
-            "#o..oo.oo..#",
-            "#....o.....#",
+            "#B..BB.BB..#",
+            "#B..BB.BB.o#",
+            "#..........#",
+            "#B..BB..BB.#",
+            "#B.oBB..BB.#",
             "##........o#",
             " #####.#####",
-        }, "3,1 room_triple room_triple_b | 6,1 room_triple_c room_triple | 9,1 room_triple_b room_kit | 1,3 bunk_tower_a | 4,3 room_triple_c room_triple | 7,3 room_triple_b room_triple_c "
-            + "| 1,5 bunk_tower_b | 4,5 room_triple room_triple_b | 7,5 room_triple_c cab_lamp | 5,6 room_boots | 10,7 room_coat",
-            (new(5.3f, 6.9f), "f2c45a", 74f)),
+        }, "3,2 room_double_a | 5,2 room_double_b room_double_c | 8,2 room_double_d room_double_e | 10,1 room_kit | 1,5 room_bed_a | 4,5 room_bed_b room_bed_c | 7,5 room_bed_d room_bed_e "
+            + "| 10,5 cab_lamp | 1,8 room_bed_f | 3,8 room_boots | 4,8 room_bed_g room_bed_h | 8,8 room_bed_i room_bed_j | 10,9 room_coat",
+            (new(3.2f, 8.8f), "f2c45a", 74f), (new(6.4f, 3.2f), "46586a", 60f)),
 
         Room("2b", new(9, 5), Carpet, "RMATKATQAR", "RRTAPATAR", new(1.32f, 1.15f, 0.98f), new[]
         {
@@ -150,7 +152,7 @@ public static class RoomPlans
         var room = new RoomPlan { Door = door, Exit = exit, Floor = floor, BackWall = back, LeftWall = left, Light = light, Rows = rows, Lamps = lamps };
         for (int y = 0; y < rows.Length; y++)
         for (int x = 0; x < rows[y].Length; x++)
-            if (rows[y][x] is 'O' or '~') room.Props[new(x, y)] = TankArt.Covered;
+            if (rows[y][x] is 'O' or 'B' or '~') room.Props[new(x, y)] = TankArt.Covered;
         foreach (string run in props.Split('|'))
         {
             var words = run.Split(' ', System.StringSplitOptions.RemoveEmptyEntries);

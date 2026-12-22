@@ -144,10 +144,10 @@ public static class TankSigns
             var (status, lamp, _) = State(t, on);
             return Open(t, $"{t.StationName(on)}: {status}", lamp, world);
         }
-        if (Rooms.Under(t.CurrentDeck, world) is { } thing) return Open(t, $"{Sv.S(thing, "title")}: {(Rooms.Spent(t.Sim, t.CurrentDeck, thing) ? "SEEN TO" : "CLICK TO LOOK")}", Rooms.Spent(t.Sim, t.CurrentDeck, thing) ? new Color("666c6a") : new Color("f2c45a"), world);
+        if (Rooms.Under(t.Sim, t.CurrentDeck, world) is { } thing) return Open(t, $"{Sv.S(thing, "title")}: {(Rooms.Spent(t.Sim, t.CurrentDeck, thing) ? "SEEN TO" : "CLICK TO LOOK")}", Rooms.Spent(t.Sim, t.CurrentDeck, thing) ? new Color("666c6a") : new Color("f2c45a"), world);
         if (t.OnWayOut(world)) return Open(t, $"BACK TO DECK {Rooms.Main(t.CurrentDeck) + 1}", new Color("d9952e"), world);
         if (Bulkheads.Under(t.CurrentDeck, world) is not { } door) return null;
-        return Rooms.Open(t.Sim, door.Id) ? Open(t, $"{Rooms.Label(door.Id)}: OPEN, CLICK TO GO IN", new Color("3fa356"), world) : Open(t, $"{door.Tag}: CLICK TO INSPECT", door.Lamp, world);
+        return Rooms.Open(t.Sim, door.Id) ? Open(t, $"{Rooms.Label(door.Id)}: OPEN, CLICK TO GO IN", new Color("3fa356"), world) : Open(t, $"{door.Tag}: {DoorQuests.Status(t.Sim, door.Id)}", door.Lamp, world);
     }
 
     /// <summary>Just above the pointer, inside the part of the deck the panels leave free.</summary>

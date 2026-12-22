@@ -84,6 +84,8 @@ public static class TankRenderer
         list.Sort((p, q) => p.depth.CompareTo(q.depth));
         foreach (var (_, draw) in list) draw();
 
+        t.ShaftNoise.Draw(t);
+
         // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable, then their names.
         // A name goes under the feet; if the callout or another name is already there it moves above the head instead.
         var tags = new List<Rect2>();

@@ -22,7 +22,7 @@ public static partial class DataCheck
         new(Intercom.Dir, "calls", new[] { "id", "deck", "kind", "text" }, new[] { "who", "reply" }),
     };
 
-    static IEnumerable<Kind> AllKinds => Kinds.Concat(RoadKinds);
+    static IEnumerable<Kind> AllKinds => Kinds.Concat(RoadKinds).Concat(DoorKinds);
 
     static void Road(List<(string file, Godot.Collections.Dictionary root)> roots)
     {

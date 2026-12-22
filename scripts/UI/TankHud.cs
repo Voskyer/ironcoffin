@@ -184,7 +184,7 @@ public partial class TankHud : CanvasLayer
         _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.GaugeHeat:0}  STABILITY {s.ReactorStability:0}%   " +
                        $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
         _stores.Text = $"RATIONS {s.Rations:0.#}  WATER {s.Water:0.#}  PUCKS {s.Pucks:0}  COOLANT {s.Coolant:0}  SHELLS {s.Shells:0}  " +
-                       $"MEDKITS {s.Medkits:0.#}  {(s.StewardsKnown ? "STEWARD BATT" : "S-CELLS")} {s.Batteries:0}  AMMO {s.Ammo:0}  RIFLES {s.Rifles:0}  TAPES {s.Tapes:0}  SPARES {s.SpareParts:0}";
+                       $"MEDKITS {s.Medkits:0.#}  {(s.StewardsKnown ? "STEWARD BATT" : "S-CELLS")} {s.Batteries:0}  AMMO {s.Ammo:0}  RIFLES {s.Rifles:0}  TAPES {s.Tapes:0}  SPARES {s.SpareParts:0}  FUEL {s.Fuel:0}";
         _vitals.AddThemeColorOverride("font_color", s.GaugeHeat >= 85f || s.Hull < 30f ? UiKit.Alarm : UiKit.Phosphor);
 
         for (int i = 0; i < _tabs.Length; i++) UiKit.Lit(_tabs[i], i == Rooms.Main(Tank.CurrentDeck));

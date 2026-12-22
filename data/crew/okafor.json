@@ -413,6 +413,14 @@
   },
   "bio": "Trained at the fleet signals school and passed out second. She has never said who came first. Stood the radar for ten quiet years aboard the ship and logged every one of them. She sleeps badly, so she listens instead, and she has the best ears aboard because of it. She has a sealed letter addressed to Command. It has been rewritten forty times.",
   "talk": {
+    "doors_shut": [
+      "I tell myself that they're shut for safety. Then I ask myself whose, and I go and check the radar again.",
+      "Somebody wrote a reason for every one of those doors, Commander. I should like to read it. I should like it to be a good one."
+    ],
+    "doors_known": [
+      "I kept defending the people who gave us this hull. I've stopped. I haven't told the others. I think they noticed.",
+      "We were the third crew, and nobody mentioned the other two. I keep setting out places for them, in my head."
+    ],
     "hull_new": [
       "A Colossus, Commander. I looked up the crew list for the class. Forty names, all with commendations. I have a reprimand for a mislaid pencil.",
       "The radar on this hull is three patterns newer than the manual I learned from. I keep waiting for somebody qualified to come and take it off me."

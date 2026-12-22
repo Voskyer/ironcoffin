@@ -54,33 +54,28 @@ public static class Rooms
         }
     }
 
-    // ---------- opening a door ----------
-    /// <summary>Adds the way in to a sealed door's card. Until the campaign is far enough along, or the stores allow it, the card says what is missing.</summary>
-    public static void AddOpening(GameEvent card, TankSim s, string door)
-    {
-        var w = Words[door];
-        bool time = Conditions.All(Sv.Strings(w, "requires"), s), stores = Conditions.All(Sv.Strings(w, "needs"), s);
-        card.Add(Sv.S(w, "open"), () =>
-        {
-            Effects.Apply(s, Sv.D(w, "opening"));
-            s.Story.Flags.Add(Flag(door));
-            s.DoorOpened?.Invoke(door);
-            card.ShowOutcome = true;
-            return s.Fill(Sv.S(w, "reveal"));
-        }, !time ? Sv.S(w, "refuse") : !stores ? Sv.S(w, "lack") : Sv.S(w, "hint"), time && stores);
-    }
+    // ---------- the door ----------
+    /// <summary>Is the campaign far enough along for this door to be talked about?</summary>
+    public static bool Due(TankSim s, string door) => Conditions.All(Sv.Strings(Words[door], "requires"), s);
+    /// <summary>Finished missions it waits for.</summary>
+    public static int Missions(string door) => Sv.Strings(Words[door], "requires").Where(r => r.StartsWith("missions>=")).Select(r => r["missions>=".Length..].ToInt()).DefaultIfEmpty(0).Max();
+    public static string NotYet(string door) => Sv.S(Words[door], "refuse");
+    public static string Reveal(string door) => Sv.S(Words[door], "reveal");
 
     // ---------- what is inside ----------
     public static List<Dict> Features(int room) => DataFile.Objects(Words[Plan(room).Door], "features");
+    /// <summary>What is there to look at now: some of it comes and goes with the story ("requires"), and then stands in front of the rest.</summary>
+    public static IEnumerable<Dict> Features(TankSim s, int room) => Features(room).Where(f => Conditions.All(DataFile.Strings(f, "requires"), s)).OrderByDescending(f => f.ContainsKey("requires"));
     static Vector2I Cell(Dict f) => new(f["at"].AsGodotArray()[0].AsInt32(), f["at"].AsGodotArray()[1].AsInt32());
 
-    /// <summary>The thing standing on this cell, if it is worth a closer look. A big machine answers on all four of its cells.</summary>
-    public static Dict At(int room, Vector2I cell) => Is(room)
-        ? Features(room).FirstOrDefault(f => Cell(f) == cell || Plan(room).Rows[cell.Y.Clamp(0, Plan(room).Rows.Length - 1)] is { } row && cell.X >= 0 && cell.X < row.Length && row[cell.X] == 'O'
-            && Cell(f) - cell is { X: 0 or 1, Y: 0 or 1 }) : null;
+    /// <summary>The thing standing on this cell, if it is worth a closer look. A big machine answers on all four of its cells, a bed on both.</summary>
+    public static Dict At(TankSim s, int room, Vector2I cell) => Is(room)
+        ? Features(s, room).FirstOrDefault(f => Cell(f) == cell || Kind(room, cell) == 'O' && Cell(f) - cell is { X: 0 or 1, Y: 0 or 1 } || Kind(room, cell) == 'B' && Cell(f) - cell == Vector2I.Down) : null;
+
+    static char Kind(int room, Vector2I c) => Plan(room).Rows is var rows && c.Y >= 0 && c.Y < rows.Length && c.X >= 0 && c.X < rows[c.Y].Length ? rows[c.Y][c.X] : ' ';
 
     /// <summary>The thing under a point of the screen: tall machines answer for their whole height.</summary>
-    public static Dict Under(int room, Vector2 world) => !Is(room) ? null : At(room, Iso.ToCell(world)) ?? Features(room).Where(f =>
+    public static Dict Under(TankSim s, int room, Vector2 world) => !Is(room) ? null : At(s, room, Iso.ToCell(world)) ?? Features(s, room).Where(f =>
         {
             var size = Art.Tex(Plan(room).Props[Cell(f)]).GetSize();
             var p = world - Iso.ToScreen(Cell(f));
@@ -102,6 +97,4 @@ public static class Rooms
         }, Sv.S(f, "hint"));
         return card.Add("LEAVE IT", () => { card.ShowOutcome = false; return ""; });
     }
-
-    static int Clamp(this int v, int low, int high) => Mathf.Clamp(v, low, high);
 }

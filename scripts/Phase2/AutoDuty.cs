@@ -71,6 +71,7 @@ public static class AutoDuty
         };
         // a post you gave your word on is looked after
         bool works = !s.SilentRunning && id switch { "coolant" => s.Coolant > 0f, "replicator" => s.Pucks >= 1f, _ => true } || id is "reactor" or "medbay";
+        if (works && !fight && DoorQuests.Wants(s, id)) need = Mathf.Max(need, 62f); // the crew have a door to open
         return works && s.Promises.Any(p => p.Rule == "station:" + id) ? Mathf.Max(need, 80f) : need;
     }
 

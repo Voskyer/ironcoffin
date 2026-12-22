@@ -1,0 +1,108 @@
+{
+  "_readme": "The port shell lift, 1-C, while its door is still chained. Which of the three it is (people, nest, hound) is fixed for a run by its map seed; the numbers are chances out of 100. caption = what is written by the door when a sound is heard; listen = what an ear to the door gives, one per day in turn; traces = what the night leaves behind (food: true takes half a ration).",
+  "chances": {
+    "people": 55,
+    "nest": 25,
+    "hound": 20
+  },
+  "sounds": {
+    "people": [
+      {
+        "sound": "shaft_tap",
+        "caption": "tap. tap. tap."
+      },
+      {
+        "sound": "shaft_cable",
+        "caption": "the lift cable takes up slack"
+      },
+      {
+        "sound": "shaft_scrape",
+        "caption": "something is dragged, then stops"
+      }
+    ],
+    "nest": [
+      {
+        "sound": "shaft_scrape",
+        "caption": "claws on steel"
+      },
+      {
+        "sound": "shaft_cable",
+        "caption": "the lift cable is being pulled"
+      },
+      {
+        "sound": "shaft_tap",
+        "caption": "peck. peck."
+      }
+    ],
+    "hound": [
+      {
+        "sound": "shaft_scrape",
+        "caption": "scratching, low down on the door"
+      },
+      {
+        "sound": "shaft_cable",
+        "caption": "a chain drags across the plates"
+      },
+      {
+        "sound": "shaft_tap",
+        "caption": "something shakes itself"
+      }
+    ]
+  },
+  "listen": {
+    "people": [
+      "Three taps. A stop. Three taps. When you tap back, everything in there holds its breath. You did not know that you could hear that.",
+      "Cloth on steel, going away from the door. Then a very small sound, like a lid being put back on a tin.",
+      "A cough, held in for as long as anybody could hold one."
+    ],
+    "nest": [
+      "Something heavy shuffles from one foot to the other. It has a lot of foot.",
+      "A dry rattle, like a deck of cards. After it, a smell comes under the door, and you step back.",
+      "Tearing cloth. A pause. A sound like somebody clearing their throat who has never been taught how."
+    ],
+    "hound": [
+      "Breathing. Fast, low down, right against the other side of the door. It has been there the whole time.",
+      "Claws go round and round in a small circle, and then there is a long sigh.",
+      "You scratch the steel with one finger. After a moment, something scratches back."
+    ]
+  },
+  "traces": {
+    "people": [
+      {
+        "text": "Half a ration is missing from the cold store. The lock has not been touched, and the lid has been put back straight.",
+        "food": true
+      },
+      {
+        "text": "Somebody has washed the cups. Everybody says that it was not them."
+      },
+      {
+        "text": "Half a ration is gone, and there is a button on the galley floor from a uniform nobody aboard wears.",
+        "food": true
+      }
+    ],
+    "nest": [
+      {
+        "text": "A long black feather has been found in the port magazine. It is as long as your forearm."
+      },
+      {
+        "text": "The rag bag has been emptied overnight, and the rags are gone."
+      },
+      {
+        "text": "Half a ration is missing, and the tin has been opened from the outside with something like a chisel.",
+        "food": true
+      }
+    ],
+    "hound": [
+      {
+        "text": "There is hair on the port magazine ladder. It is grey, and coarse, and nobody aboard is that grey."
+      },
+      {
+        "text": "A boot has been chewed through to the nails. Its owner is not amused."
+      },
+      {
+        "text": "Half a ration is gone from the galley, and so is the dishcloth it was under.",
+        "food": true
+      }
+    ]
+  }
+}

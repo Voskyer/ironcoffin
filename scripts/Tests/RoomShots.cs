@@ -22,7 +22,50 @@ public static class RoomShots
         foreach (string done in new[] { "m1", "m2", "m3", "m4" }) if (!s.March.Done.Contains(done)) s.March.Done.Add(done);
         s.SpareParts = 9f;
 
+        // the shell lift: heard, talked over, worked for, opened, and who was in it
+        Shaft.Force = "people";
+        void Skip() { while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.Count == 1 ? 0 : t.Cycle.Current.Options.Count - 1); }
+        Skip();
+        var lift = Bulkheads.All.First(d => d.Id == "1c");
+        var at1c = Iso.ToScreen(lift.Cell) + new Vector2(0, -30);
+        t.SetDeck(0);
+        t.View.Frame(t.Decks[0], false, recentre: true);
+        t.View.Node.Position = Iso.ToScreen(lift.Cell) + new Vector2(60, 0);
+        for (int i = 0; i < 600 && t.ShaftNoise.Caption == ""; i++) t.ShaftNoise.Tick(s, 0, 0.1f, false, (_, _, _) => { });
+        await shot("room_door_1c_noise");
+        t.Click(at1c);
+        await shot("room_door_1c_card");
+        t.Cycle.Choose(1);
+        await shot("room_door_1c_debate");
+        t.Cycle.Choose(0);
+        await shot("room_door_1c_plan");
+        Skip();
+        t.Click(at1c);
+        await shot("room_door_1c_working");
+        Skip();
+        DoorTests.Prepare(s, "1c");
+        t.Click(at1c);
+        await shot("room_door_1c_ready");
+        t.Cycle.Choose(1);
+        t.Cycle.Choose(0);
+        await shot("room_door_1c_stowaways");
+        Skip();
+        s.Story.Flags.ExceptWith(new[] { "stow_here", "stow_hidden" });
+        foreach (string kind in new[] { "nest", "hound" }) { Shaft.Force = kind; t.Cycle.Interrupt(Shaft.Breach(s)); await shot("room_door_1c_" + kind); s.Rations += 2f; t.Cycle.Choose(kind == "nest" ? 1 : 0); while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0); await Room("1c", "with_" + kind); s.Story.Flags.Remove(kind + "_kept"); }
+        s.Story.Flags.Add("stow_here");
+
+        async Task Room(string id, string name)
+        {
+            t.SetDeck(Rooms.IndexOf(id));
+            t.View.Frame(t.Decks[t.CurrentDeck], false, recentre: true);
+            t.View.Node.Zoom = Vector2.One * 2f;
+            t.Animate(0.4f);
+            await shot("room_" + id + "_" + name);
+            t.View.Node.Zoom = Vector2.One * 1.5f;
+        }
+
         var door = Bulkheads.All.First(d => d.Id == "2b");
+        DoorTests.Prepare(s, "2b");
         t.SetDeck(door.Deck);
         t.View.Frame(t.Decks[door.Deck], false, recentre: true);
         t.Click(Iso.ToScreen(door.Cell) + new Vector2(0, -30));

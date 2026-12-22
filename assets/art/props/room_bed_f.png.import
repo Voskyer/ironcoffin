@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvcoe54stxpi"
-path="res://.godot/imported/room_triple.png-af707efcd6e062c7070765b4f570d132.ctex"
+uid="uid://cqpu2pyvlb0ww"
+path="res://.godot/imported/room_bed_f.png-c42bf50643dcaf570baf9d47e8e41846.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/props/room_triple.png"
-dest_files=["res://.godot/imported/room_triple.png-af707efcd6e062c7070765b4f570d132.ctex"]
+source_file="res://assets/art/props/room_bed_f.png"
+dest_files=["res://.godot/imported/room_bed_f.png-c42bf50643dcaf570baf9d47e8e41846.ctex"]
 
 [params]
 

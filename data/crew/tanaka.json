@@ -401,6 +401,14 @@
   },
   "bio": "Was a ward surgeon in a fleet hospital until he refused to clear a wounded man for duty and was sent somewhere quieter. The ship was the quieter place. He writes to the families of everyone he has lost, though there has been nowhere to post a letter in ten years. Has never held a weapon and does not mean to start. Do not mistake that for softness.",
   "talk": {
+    "doors_shut": [
+      "In a hospital, a shut door has a note on it that tells you what to wash. These have none. I find that rather rude.",
+      "I was offered a ward behind a welded door. I would have settled for the key."
+    ],
+    "doors_known": [
+      "Two crews. No graves, no notes, no charts. A doctor notices when there are no charts.",
+      "I know now why it was all so clean when we came aboard. I had thought somebody was being kind."
+    ],
     "hull_new": [
       "A Tier Three hull carries a surgeon, two orderlies and a ward. I found the ward. It is behind a welded door. I have the cot and the cupboard.",
       "We were six weeks from being broken up for parts. One is not then handed the most expensive thing in the sector. I would call that a symptom."

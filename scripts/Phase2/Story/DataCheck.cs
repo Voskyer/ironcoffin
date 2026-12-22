@@ -33,7 +33,7 @@ public static partial class DataCheck
         new(CrewVoices.Dir, "subjects", new[] { "id", "for", "label", "hint", "variants" }, new[] { "group" }),
         new(Lore.Dir, "codex", new[] { "id", "title", "source", "text" }, new[] { "note" }),
         new(Lore.Dir, "doors", new[] { "id", "look", "tag", "name", "text", "inspect", "leave", "listen", "claim", "note" }, Array.Empty<string>()),
-        new(Lore.Dir, "rooms", new[] { "id", "label", "open", "hint", "requires", "refuse", "needs", "opening", "reveal", "features" }, new[] { "lack" }),
+        new(Lore.Dir, "rooms", new[] { "id", "label", "requires", "refuse", "reveal", "features" }, Array.Empty<string>()),
         new(Phase1.PrologueData.Dir, "beats", new[] { "id", "header", "focus", "cast", "lines" }, new[] { "asleep", "alarm" }),
         new(CrewVoices.Dir, "moods", new[] { "id", "label", "calm" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "causes", new[] { "id", "text" }, Array.Empty<string>()),
@@ -50,7 +50,7 @@ public static partial class DataCheck
         "guide_care", "used_scope", "rescued_someone", "exiled_someone",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
-    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed" };
+    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "shaft_people", "shaft_nest", "shaft_hound" };
     static readonly Regex Token = new(@"\{([^{}]*)\}", RegexOptions.Compiled);
 
     static List<string> _bad;
@@ -107,7 +107,7 @@ public static partial class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Moods(); Road(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Moods(); Road(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 

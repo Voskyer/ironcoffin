@@ -28,10 +28,10 @@ public sealed partial class TankSim
     static readonly string[] LivingRooms = { "dining", "entertainment", "washroom", "bunks" };
 
     public IEnumerable<CrewMember> Living => Humans.Where(h => !h.IsDead);
-    public float FoodIssue => Living.Sum(h => h.Food.Amount());
-    public float WaterIssue => Living.Sum(h => h.Water.Amount());
+    public float FoodIssue => Living.Sum(h => h.Food.Amount()) + GuestPlates;
+    public float WaterIssue => Living.Sum(h => h.Water.Amount()) + GuestPlates;
     public float FoodQuota => Living.Count() * QuotaFactor;
-    public bool OverQuota => QuotaDays > 0 && FoodIssue > FoodQuota + 0.01f;
+    public bool OverQuota => QuotaDays > 0 && FoodIssue - (Story.Has("stow_hidden") ? GuestPlates : 0f) > FoodQuota + 0.01f;
     public bool HasCare(CrewMember c) => Care.Any(c);
 
     // ---------- Shifts ----------
@@ -175,6 +175,7 @@ public sealed partial class TankSim
             Overnight.Add("theft");
             Say("Somebody forced the galley lockers overnight. 1 ration is missing.");
         }
+        Shaft.Night(this);
         TurnDay();
     }
 
@@ -231,7 +232,7 @@ public sealed partial class TankSim
         var mates = crew.Where(h => !h.IsCommander).ToList();
         if (mates.Count >= 2 && mates.MaxBy(PlateOf) is { } fed && mates.MinBy(PlateOf) is { } thin && PlateOf(fed) - PlateOf(thin) >= 0.5f)
             Story.AddFriction(fed.Id, thin.Id, 8f);
-        Say($"Issued {needF:0.#} food and {needW:0.#} water across {crew.Count} plates." +
+        Say($"Issued {needF:0.#} food and {needW:0.#} water across {crew.Count + (Story.Has("stow_hidden") ? 0 : Guests)} plates." +
             $"{(cutF < 1f ? " NOT ENOUGH FOOD: every plate cut." : "")}{(cutW < 1f ? " NOT ENOUGH WATER: every cup cut." : "")}");
         foreach (var h in crew.Where(h => h.Food == Share.None || h.Water == Share.None))
             Say($"{h.Name} got {(h.Food == Share.None ? "no food" : "no water")} today. Everyone saw it.");

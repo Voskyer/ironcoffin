@@ -144,8 +144,11 @@ public static class RoomArt
                 break;
             case "2a" or "2b" or "3b": // a flame, or an amber lamp on a bad supply
                 float flicker = 0.75f + 0.25f * Mathf.Sin(a * 5.1f) * Mathf.Sin(a * 3.3f);
-                var (spot, up) = Rooms.Plan(room).Door switch { "2a" => (new Vector2I(5, 6), new Vector2(11, -24)), "2b" => (new Vector2I(3, 1), new Vector2(6, -14)), _ => (new Vector2I(6, 6), new Vector2(0, -34)) };
+                var (spot, up) = Rooms.Plan(room).Door switch { "2a" => (new Vector2I(3, 8), new Vector2(11, -24)), "2b" => (new Vector2I(3, 1), new Vector2(6, -14)), _ => (new Vector2I(6, 6), new Vector2(0, -34)) };
                 On(spot, c => { for (int i = 4; i > 0; i--) IsoDraw.DrawEllipse(t, c + up, 6f * i, 5f * i, new Color(1f, 0.7f, 0.25f, 0.07f * flicker)); });
+                break;
+            case "1c": // whoever was living in there, if they still are
+                foreach (var (cell, tile) in Shaft.Shown(t.Sim)) On(cell, _ => Art.Block(t, cell, tile, tile.EndsWith("nest") ? 2f : tile.EndsWith("hound") ? 5f : 11f));
                 break;
             case "3a": // the lamp behind the faceplate, and its reflection
                 On(new(1, 6), c => { for (int i = 3; i > 0; i--) IsoDraw.DrawEllipse(t, c + new Vector2(-1, -46), 6f * i, 6f * i, new Color(1f, 0.75f, 0.3f, 0.09f + 0.03f * Mathf.Sin(a * 0.9f))); });

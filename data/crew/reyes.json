@@ -378,6 +378,14 @@
   },
   "bio": "Grew up in a yard town where the reactors were older than the people. Had her hands in a live housing at fifteen and has the scar to show anybody who asks. Kept the ship's core running four years past its scrap date and took it as flirting. Gambles with cards, with stores and with safety margins, and has won often enough to think it's a skill.",
   "talk": {
+    "doors_shut": [
+      "Good welds. That's what bothers me. You don't get good welds from somebody who's running away.",
+      "Every sealed room is a room I can't mend. If there's a leak in there I'll hear about it when it's in my bunk."
+    ],
+    "doors_known": [
+      "They washed her and painted her and sold her on. I've seen it done with cars. The cars didn't have people's photos in them.",
+      "I went back over the welds. Same hand on all of them. A good hand. I'd have liked to work with whoever did it, and I hate that."
+    ],
     "hull_new": [
       "That core downstairs is worth more than the yard town I grew up in. They'd not let me sweep the floor round one of these. And here's the key.",
       "I've kept scrap alive my whole life. First time I've had a thing that wasn't dying when I got it. I don't know what my hands are for."

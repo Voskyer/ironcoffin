@@ -17,6 +17,8 @@ public sealed partial class TankSim
     public float Power = 100f, Noise = 25f, Heat = 35f, Hull = 100f, Compliance = 60f, Cold;
     // Stores
     public float Rations = 9, Water = 9, Pucks = 4, Coolant = 30, Shells = 2, Medkits = 1, Batteries, Tapes, Ammo, Rifles, SpareParts;
+    /// <summary>Cutting fuel: bottles for the torch that opens sealed doors.</summary>
+    public float Fuel = 1;
     public bool SilentRunning { get; private set; }
     public int Day = 1, Watch;
     public float NoiseSpike;
@@ -108,6 +110,7 @@ public sealed partial class TankSim
         ResolvePowerNoise();
         ResolveStations();
         ResolveArmoury();
+        DoorQuests.Watch(this);
         ResolveCrew();
         ResolveMarch();
         ResolveStewards();

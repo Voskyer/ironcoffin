@@ -20,6 +20,15 @@ PEOPLE = {
     "kessler": (("14181b", "262d31", "3b444a", "505b62"), "band2"),
 }
 
+# the second bunk room (2-A): yard issue, faded, nobody's. Singles are one letter, doubles are (lower, upper, ladder)
+YARD = {
+    "a": (("1f262c", "36424c", "4c5c68", "657682"), "band"), "b": (("23261a", "3d4230", "565c44", "6e7558"), "quilt"), "c": (("2b1d16", "4b3428", "694a39", "82604c"), "stripes"),
+    "d": (("2c2a26", "4c4943", "6a665d", "858074"), "patch"), "e": (("1c2524", "30403e", "465a57", "5e7470"), "stripes2"), "f": (("2a1616", "472828", "613a38", "7a4e4a"), "plain"),
+    "g": (("20222b", "383c4a", "4f5566", "687080"), "patch2"), "h": (("302a1c", "524a33", "716748", "8c815f"), "band2"), "i": (("16191b", "2a2f32", "3f464a", "555d61"), "quilt"),
+    "j": (("26202a", "433a49", "5d5264", "766a7c"), "stripes"), "k": (("1b271d", "304432", "465f48", "5f7a60"), "patch"), "l": (("33241a", "573f2e", "775a43", "92735a"), "plain"),
+}
+YARD_SINGLES, YARD_DOUBLES = "abcdefghij", ("ak", "lg", "ci", "eh", "jd")
+
 # the mattress top on the 128x84 canvas: P(u, v), u from the foot (0) to the head (1), v from the far rail (0) to the near one (1). Both edges run 2:1
 FOOT, ALONG, ACROSS = (37.0, 49.0), (56.0, -28.0), (28.0, 14.0)
 HANG = 7
@@ -125,9 +134,17 @@ def pattern(kind, u, v):
     return 0
 
 
+def roll(name, who):
+    """Bedding on a bare floor, one cell: a blanket folded in two and a pillow made of something else."""
+    im = Image.new("RGBA", (128, 84))
+    blanket(im, who, 0.62)
+    im = im.crop((32, 30, 96, 82))
+    save(im.crop((0, 0, 64, 52)), "props/" + name)
+
+
 def blanket(im, who, top, body=0.0, breath=0.0):
     """From the foot up to `top`, its last strip turned back to show the sheet. `body` raises it over somebody lying under it."""
-    tones, kind = PEOPLE[who]
+    tones, kind = (PEOPLE | YARD)[who]
     seed = sum(map(ord, who)) % 17
 
     def height(u, v):
@@ -268,4 +285,11 @@ if __name__ == "__main__":
         save(asleep(who), f"people/{who}/sleep")
     double("volkova", "tanaka", "bunkbed_a", True)
     double("okafor", "novak", "bunkbed_b", False)
+    beds = {who: made(who) for who in YARD}
+    for who in YARD_SINGLES:
+        save(beds[who], f"props/room_bed_{who}")
+    for i, (low, high) in enumerate(YARD_DOUBLES):
+        double(low, high, f"room_double_{'abcde'[i]}", i % 2 == 0)
+    roll("room_bedroll", "c")
+    roll("room_bedroll_b", "e")
     print("bunks written")

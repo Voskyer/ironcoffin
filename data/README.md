@@ -11,7 +11,7 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies), `talk.json` (what can be raised from the dossier) and `moods.json` (the words on the portraits) | `Phase2/Story/CrewVoices.cs`, `Phase2/MoodSense.cs` |
 | `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
-| `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers, and pages earned in play). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`). `rooms.json`: the rooms behind them | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
+| `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers, and pages earned in play). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`). `rooms.json`: the rooms behind them. `debates.json`: what the crew say before a door may be opened, and the ways to do it. `shaft.json`: what lives in the lift 1-C | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
 | `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines | `Phase1/Prologue.cs` |
 | `missions/` | `missions.json` (dispatch, pep talk, target, arrival), `terrain.json` (ground, stopping places, what a halt offers), `encounters*.json` (what happens on the road: hails and breakdowns, `_intrigue`, `_ambush`), `halt_events.json` (choices at a halt), `guide.json` (the field manual of Mission 1), `opinions.json` (what the crew say about a road) | `Phase2/Route/RouteData.cs` |
 | `intercom/` | `intercom.json`: everything said over the voice pipes between decks | `Phase2/Intercom.cs` |
@@ -36,7 +36,7 @@ A list of short tests. All of them must be true. Put `!` in front to mean "not".
 | Test | Meaning |
 |---|---|
 | `some_flag`, `!some_flag` | A flag is set / not set |
-| `day>=4`, `compliance<40`, `hull<=50` | Number tests with `<= >= == < >`. Numbers: `day compliance alignment hull heat rations water pucks coolant shells medkits batteries tapes ammo spares noise cold morale crew` (people alive) `lost` (people abandoned) `proof` (flags that start `proof_`) `friction` (worst grudge) `stage` (Stewards: 0 offline, 1 docile, 2 watchful, 3 interfering, 4 rogue) `deferred` (orders put off) `missions` (missions finished) `tour` (sector operations finished) `road_left` (watches left to walk) `halts_made` |
+| `day>=4`, `compliance<40`, `hull<=50` | Number tests with `<= >= == < >`. Numbers: `day compliance alignment hull heat rations water pucks coolant shells medkits batteries tapes ammo spares fuel noise cold morale crew` (people alive) `lost` (people abandoned) `proof` (flags that start `proof_`) `friction` (worst grudge) `stage` (Stewards: 0 offline, 1 docile, 2 watchful, 3 interfering, 4 rogue) `deferred` (orders put off) `missions` (missions finished) `tour` (sector operations finished) `road_left` (watches left to walk) `halts_made` |
 | `track:system`, `track:defiant`, `track:undecided` | Where the Trust / Alignment needle stands (system at +25, defiant at -25) |
 | `alive:okafor`, `lost:volkova` | That person is aboard / was abandoned |
 | `mission:blind_zone`, `done:relay_mast` | That mission is the one in hand / is finished |
@@ -55,7 +55,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 ```json
 "effects": {
   "compliance": -8, "alignment": -10, "steward_pressure": 4,
-  "rations": 4, "water": -2, "pucks": 0, "coolant": -10, "shells": -1, "medkits": 1, "batteries": -1, "tapes": 1, "spares": 1, "ammo": 2,
+  "rations": 4, "water": -2, "pucks": 0, "coolant": -10, "shells": -1, "medkits": 1, "batteries": -1, "tapes": 1, "spares": 1, "fuel": 1, "ammo": 2,
   "noise": 15, "heat": 10, "hull": -5, "cold": 20, "quota_days": 3, "threat": 10,
   "march_delay": 1, "march_calm": 2, "contact": { "kind": "ENEMY WALKER", "range": 65 },
   "ping": true, "mission": "next", "overnight": ["ally"],
@@ -113,7 +113,7 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 } ] }
 ```
 
-`when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
+`when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead, what is found in the lift shaft). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
 
 `steward_acts` in `events_stewards.json` are what the Stewards do in the morning: `{ "id", "stage": "Logging" | "Interfering" | "Lockdown", "text", "effects", "requires" }`.
 
@@ -138,9 +138,21 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 
 ## Rooms behind the sealed doors (`lore/rooms.json`)
 
-`{ "id", "label", "open", "hint", "requires", "refuse", "needs", "lack", "opening", "reveal", "features" }`. `id` is the door's id. `open` and `hint` are the button. `requires` = how far the campaign must be, `refuse` = what the card says until then; `needs` = stores, `lack` = what it says without them. `opening` = effects of opening it, `reveal` = the first look inside.
+`{ "id", "label", "requires", "refuse", "reveal", "features" }`. `id` is the door's id. `requires` = how far the campaign must be, `refuse` = what the card says until then, `reveal` = the first look inside. What it takes to open the door is in `debates.json`.
 
-`features`: exactly what can be clicked in there, `{ "id", "at": [x, y], "title", "text", ... }`, with ordinary `effects`. `at` is a cell of that room's plan in `Phase2/RoomPlans.cs`. A use counts once, or once a day with `"daily": true`. Nothing here may mention the Stewards.
+`features`: exactly what can be clicked in there, `{ "id", "at": [x, y], "title", "text", ... }`, with ordinary `effects`. `at` is a cell of that room's plan in `Phase2/RoomPlans.cs`. A use counts once, or once a day with `"daily": true`. A feature with `requires` is only there while they hold; the first one that fits a cell is used. Nothing here may mention the Stewards.
+
+### Before a door opens (`lore/debates.json`)
+
+One entry for each door: `{ "id", "title", "text", "voices", "ways" }`.
+
+- `voices`: `{ "who", "favours", "text" }`. `favours` is the way they want (0 or 1), or 2 for leaving it shut. At most three who are aboard are shown.
+- `ways`, exactly two: `label hint plan` (the button, its price, what is said when it is picked), `post watches job done` (which station must be held, for how many watches, what for, and what is said at the end), `open cost needs lack effects` (the button on the door, its price in words, the stores it needs, what is said without them, the price itself). Optional `requires` + `unmet` = one more condition at the door.
+- `needs` and `effects` must agree, and `hint` / `cost` must tell the truth about them.
+
+### The lift shaft (`lore/shaft.json`)
+
+`chances` (out of 100) for `people nest hound`; for each of them `sounds` (`sound` + `caption`), `listen` (an ear to the door, one a day in turn) and `traces` (what the night leaves; `food: true` takes half a ration). The scenes after the door is open are in `aegis/events_shaft.json`.
 
 ## Hull hatch (`hatch/hatch.json`)
 
