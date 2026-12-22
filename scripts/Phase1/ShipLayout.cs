@@ -42,6 +42,14 @@ public static class ShipLayout
         ("GRATED SPINE", new(12f, 8f)),
     };
 
+    /// <summary>The hypersleep pods by the cell the head lies on; the foot is one cell further along x. Each is somebody's (props/pod_&lt;id&gt;).</summary>
+    public static readonly (string id, Vector2I head)[] Pods =
+    {
+        ("okafor", new(2, 2)), ("hale", new(5, 2)), ("novak", new(8, 2)), ("kessler", new(2, 4)), ("tanaka", new(5, 4)), ("brandt", new(8, 4)),
+    };
+    public static string PodOwner(Vector2I head) => System.Array.Find(Pods, p => p.head == head).id;
+    /// <summary>The head cell of somebody's pod, or (-1, -1) if they sleep elsewhere.</summary>
+    public static Vector2I PodOf(string id) => System.Array.Find(Pods, p => p.id == id) is { id: not null } p ? p.head : new Vector2I(-1, -1);
 
     public static readonly (string id, Vector2I cell)[] Loot =
     {

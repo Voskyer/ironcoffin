@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfrxkpmrerj1"
-path="res://.godot/imported/pod_foot.png-9d541c3efa066f087da5afddfbbcc123.ctex"
+uid="uid://5gywnlapwhw"
+path="res://.godot/imported/pod_novak.png-56e99ef9a8aa3035f3748a6eac72ae9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/props/pod_foot.png"
-dest_files=["res://.godot/imported/pod_foot.png-9d541c3efa066f087da5afddfbbcc123.ctex"]
+source_file="res://assets/art/props/pod_novak.png"
+dest_files=["res://.godot/imported/pod_novak.png-56e99ef9a8aa3035f3748a6eac72ae9e.ctex"]
 
 [params]
 

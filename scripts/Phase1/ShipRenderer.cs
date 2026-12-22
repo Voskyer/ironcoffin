@@ -33,10 +33,20 @@ public static class ShipRenderer
     public static string PropTile(char ch, Vector2I cell, DeckGrid g)
     {
         if (ch == 'V') return g.At(cell.X - 1, cell.Y) == 'V' ? "simpod_c" : "simpod_b"; // two drill pods, wired to the holo table
-        if (ch == 'P') return "props/" + (g.At(cell.X - 1, cell.Y) == 'P' ? "pod_foot" : "pod_head");
+        if (ch == 'P') return g.At(cell.X - 1, cell.Y) == 'P' ? "props/pod_" + ShipLayout.PodOwner(cell + Vector2I.Left) : Phase2.TankArt.Covered; // one 1x2 picture, drawn from the foot
         if (!Stations.TryGetValue(ch, out var tiles)) return "props/" + (g.At(cell.X - 1, cell.Y) == ch ? "crate_rust" : "crate_steel");
         var (min, max) = g.PropBounds(ch);
         return "props/" + tiles[(cell.Y - min.Y) * (max.X - min.X + 1) + cell.X - min.X];
+    }
+
+    /// <summary>A hypersleep pod, with its owner breathing in it until somebody wakes them.</summary>
+    static void Pod(ShipScene s, GameState st, Vector2I foot, string tile, float t)
+    {
+        var who = s.Opening is { Staged: true } ? null : st.Crew.FirstOrDefault(c => c.Status == CrewStatus.Asleep && ShipLayout.PodOf(c.Id) == foot + Vector2I.Left);
+        if (who == null) { Art.Block(s, foot, tile); return; }
+        var sheet = Art.Tex($"people/{who.Id}/sleep_pod");
+        int frames = sheet.GetWidth() / 128, step = (int)(t * 2.5f) % (2 * frames - 2);
+        s.DrawTextureRectRegion(sheet, new Rect2(Iso.ToScreen(foot) - new Vector2(64, 68), 128, 84), new Rect2((step < frames ? step : 2 * frames - 2 - step) * 128, 0, 128, 84));
     }
 
     public static void Draw(ShipScene s, GameState st, float t)
@@ -73,6 +83,8 @@ public static class ShipRenderer
             {
                 // per-cell blocks keep depth sorting correct against crew; seams read as bolted panels
                 string tile = PropTile(ch, cell, g);
+                if (tile == Phase2.TankArt.Covered) continue;
+                if (ch == 'P') { list.Add((x + y, () => Pod(s, st, cell, tile, t))); continue; }
                 if (ch != 'V') { list.Add((x + y, () => Art.Block(s, cell, tile))); continue; }
                 var rider = st.Crew.FirstOrDefault(c => c.Anim.Action == CrewAction.Simulate && c.Cell == cell);
                 Phase2.SimBay.Pod(s, cell, tile, Facing.SW, rider, 1f, t, list);
@@ -102,9 +114,7 @@ public static class ShipRenderer
             bool slumped = !staged && cm.Status is CrewStatus.Asleep or CrewStatus.Lax, inPod = !staged && cm.Status == CrewStatus.Asleep;
             list.Add((cm.Pos.X + cm.Pos.Y + 0.05f, () =>
             {
-                // sleepers lie in the pod just behind the cell they are woken from
-                if (inPod) Art.Lying(s, cm.Pos + new Vector2(0.5f, -1f), Art.SpriteOf(cm), true, Art.BlockHeight("props/pod_head") + 2f);
-                else CrewDraw.Draw(s, cm, false, t);
+                if (!inPod) CrewDraw.Draw(s, cm, false, t); // a sleeper is part of their pod's picture
                 if (slumped)
                 {
                     IsoDraw.Marker(s, cm.Pos, new Color(1f, 0.85f, 0.2f), Mathf.Sin(t * 5f), inPod ? 34f : 62f);

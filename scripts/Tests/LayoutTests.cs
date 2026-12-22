@@ -34,6 +34,8 @@ public static class LayoutTests
         Walls(ship, "ship", ShipRenderer.WallTile, bad);
         Check("layout: the ship deck follows the same rule", bad.Count == 0, string.Join("; ", bad.Take(6)));
 
+        Pods(ship);
+
         var tiles = new List<string>();
         for (int d = 0; d < decks.Count; d++)
         for (int y = 0; y < decks[d].Height; y++)
@@ -48,6 +50,25 @@ public static class LayoutTests
         var scope = TankLayout.BuildStations().First(s => s.Id == "scope");
         var cells = Cells(decks[scope.Deck]).Where(c => decks[scope.Deck].At(c) == scope.Prop).ToList();
         Check("layout: the periscope is one hero block inside its station", cells.Count(c => TankArt.PropTile(scope.Deck, c) == "props/periscope") == 1 && cells.Count >= 3);
+    }
+
+    /// <summary>The starting ship's beds: six different 1x2 pictures the size of a Deck 2 bunk, whoever is still asleep has a sheet to match,
+    /// and is woken from the floor cell beside their own pillow.</summary>
+    static void Pods(DeckGrid ship)
+    {
+        var bad = new List<string>();
+        var bunk = Art.Tex("props/bunk_hale").GetSize();
+        var cells = Cells(ship).Where(c => ship.At(c) == 'P').ToHashSet();
+        foreach (var (id, head) in ShipLayout.Pods)
+        {
+            var foot = head + Vector2I.Right;
+            if (!cells.Remove(head) || !cells.Remove(foot)) bad.Add($"{id}: no pod at {head}");
+            if (ShipRenderer.PropTile('P', head, ship) != TankArt.Covered || ShipRenderer.PropTile('P', foot, ship) != "props/pod_" + id) bad.Add($"{id}: drawn in pieces");
+            else if (!Art.Exists("props/pod_" + id) || Art.Tex("props/pod_" + id).GetSize() != bunk) bad.Add($"{id}: not the size of a bunk");
+        }
+        foreach (var c in CrewRoster.Crewmates().Where(c => c.Status == CrewStatus.Asleep))
+            if (ShipLayout.PodOf(c.Id) + Vector2I.Down != ShipLayout.CrewSpawn(c.Id) || !Art.Exists($"people/{c.Id}/sleep_pod")) bad.Add($"{c.Id} is not asleep in a pod of their own");
+        Check("ship: six hypersleep pods, each one whole 1x2 bed, no two alike, sleepers in their own", bad.Count == 0 && cells.Count == 0 && ShipLayout.Pods.Select(p => p.id).Distinct().Count() == 6, string.Join("; ", bad));
     }
 
     static IEnumerable<Vector2I> Cells(DeckGrid g)

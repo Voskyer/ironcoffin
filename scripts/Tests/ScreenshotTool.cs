@@ -9,6 +9,7 @@ namespace IronCoffin.Tests;
 
 /// <summary>Dev helper: `godot --path . -- --shots=<dir>` walks the menu, Phase 1 and the tank, saves PNGs, quits.
 /// Add `--poses-only` to stop after the crew-pose shots, or `--stewards-only` for Phase 1 and the Steward states alone.
+/// `--pods-only` stops after the hypersleep bay of the starting ship (v0.17).
 /// `--polish-only` stops after the plates, drill pods, table and speaking portraits (v0.14).
 /// It hangs off the root window so it survives the menu -> game scene change.</summary>
 public partial class ScreenshotTool : Node
@@ -47,6 +48,20 @@ public partial class ScreenshotTool : Node
             await Shot("phase1_cold_open_" + scene);
         }
         ship.SkipOpening();
+        // the hypersleep bay, before and after the sleepers are pulled out of it
+        var own = st.Commander.Pos;
+        st.Commander.Pos = new Vector2(6, 3);
+        for (int i = 0; i < 60; i++) ship.Tick(1.0 / 30.0);
+        await Shot("phase1_pods_asleep");
+        if (OS.GetCmdlineUserArgs().Contains("--pods-only"))
+        {
+            foreach (var c in st.Crew.Where(c => c.Status == CrewStatus.Asleep).ToList()) ship.Wake(c);
+            for (int i = 0; i < 45; i++) ship.Tick(1.0 / 30.0);
+            await Shot("phase1_pods_awake");
+            App.I.Quit();
+            return;
+        }
+        st.Commander.Pos = own;
         // stage: grab a few items, wake someone, mid-countdown
         ship.TryPickUp(ship.Loot.First(l => l.Def.Id == "shells"));
         ship.TryPickUp(ship.Loot.First(l => l.Def.Id == "pucks"));

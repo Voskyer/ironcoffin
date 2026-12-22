@@ -261,10 +261,11 @@ def double(low, high, name, ladder):
     save(im, "props/" + name)
 
 
-beds = {who: made(who) for who in PEOPLE}
-for who, im in beds.items():
-    save(im, f"props/bunk_{who}")
-    save(asleep(who), f"people/{who}/sleep")
-double("volkova", "tanaka", "bunkbed_a", True)
-double("okafor", "novak", "bunkbed_b", False)
-print("bunks written")
+if __name__ == "__main__":
+    beds = {who: made(who) for who in PEOPLE}
+    for who, im in beds.items():
+        save(im, f"props/bunk_{who}")
+        save(asleep(who), f"people/{who}/sleep")
+    double("volkova", "tanaka", "bunkbed_a", True)
+    double("okafor", "novak", "bunkbed_b", False)
+    print("bunks written")
