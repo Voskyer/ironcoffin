@@ -33,6 +33,8 @@ public sealed class RouteMap
     /// <summary>Watches the hull can walk before somebody has to stop and look it over.</summary>
     public const int Stretch = 4;
 
+    /// <summary>A one-day march: one watch a leg, a halt at every place.</summary>
+    public bool Brisk { get; private init; }
     public readonly List<RouteNode> Nodes = new();
     public readonly List<RouteLeg> Legs = new();
     public RouteNode Start => Nodes[0];
@@ -41,10 +43,12 @@ public sealed class RouteMap
     public IEnumerable<RouteLeg> From(int id) => Legs.Where(l => l.From == id);
     public RouteLeg Leg(int a, int b) => Legs.FirstOrDefault(l => l.From == a && l.To == b);
 
-    public static RouteMap Build(int seed, int columns, string from, string target)
+    /// <summary>`brisk` = a one-day march (every leg one watch, a halt at every place); `stops` = the kinds of place allowed on it (empty = all).</summary>
+    public static RouteMap Build(int seed, int columns, string from, string target, bool brisk = false, string[] stops = null)
     {
         var rng = new Random(seed);
-        var map = new RouteMap();
+        var map = new RouteMap { Brisk = brisk };
+        var places = RouteData.Halts.Where(h => stops is not { Length: > 0 } || stops.Contains(h.Id)).ToList();
         var names = new HashSet<string>();
         map.Nodes.Add(new RouteNode(0, 0, 0, 0f, 0.5f, from, ""));
         var rows = new List<List<RouteNode>> { new() { map.Nodes[0] } };
@@ -56,8 +60,8 @@ public sealed class RouteMap
             for (int i = 0; i < lanes; i++)
             {
                 // every kind of stopping place turns up once before any comes back
-                var fresh = RouteData.Halts.Where(h => !kinds.Contains(h.Id)).ToList();
-                var kind = Weighted(rng, fresh.Count > 0 ? fresh : RouteData.Halts, h => h.Weight);
+                var fresh = places.Where(h => !kinds.Contains(h.Id)).ToList();
+                var kind = Weighted(rng, fresh.Count > 0 ? fresh : places, h => h.Weight);
                 if (fresh.Count <= 1) kinds.Clear();
                 kinds.Add(kind.Id);
                 var free = kind.Places.Where(p => !names.Contains(p)).ToList();
@@ -101,6 +105,7 @@ public sealed class RouteMap
                 var ground = Weighted(rng, pool, t => t.Weight * Mathf.Lerp(0.4f + t.Risk * 4f, 1.7f - t.Risk * 3.2f, edge));
                 used.Add(ground.Id);
                 int km = Mathf.RoundToInt(11f + 10f * edge + (float)rng.NextDouble() * 9f);
+                if (Brisk) km = Mathf.Min(km, Mathf.FloorToInt(ground.Pace));
                 Legs.Add(new RouteLeg(a[i].Id, b[j].Id, ground.Id, km));
             }
         }
@@ -145,7 +150,7 @@ public sealed class RouteMap
         for (int i = 0; i + 1 < road.Count; i++)
         {
             int next = Leg(road[i], road[i + 1]).Watches;
-            if (i > 0 && since + next > Stretch) { stops.Add(road[i]); since = 0; }
+            if (i > 0 && (Brisk || since + next > Stretch)) { stops.Add(road[i]); since = 0; }
             since += next;
         }
         return stops;

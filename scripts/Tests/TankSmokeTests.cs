@@ -34,6 +34,7 @@ public static class TankSmokeTests
         for (int i = 0; i < 2000 && t.Cycle.Phase != DayPhase.Morning && t.Cycle.Phase != DayPhase.GameOver; i++)
         {
             t.Tick(1.0 / 30.0);
+            t.CarryOn();
             if (t.Cycle.Phase != DayPhase.Event) continue;
             events++;
             var ev = t.Cycle.Current;
@@ -154,14 +155,14 @@ public static class TankSmokeTests
         sim.ContactChance = 1f;
         t.EndDay();
         Check("planning: assignment refused while resolving", !t.Assign(okafor, t.StationById("bunks")));
-        Step(t.Tick, 1f, () => cyc.Phase == DayPhase.Event);
-        var ev = cyc.Current;
-        Check("resolution: pauses on RADAR CONTACT with radar manned", cyc.Phase == DayPhase.Event && ev?.Title == "RADAR CONTACT", $"{cyc.Phase} {ev?.Title} radar {sim.RadarOnline} okafor {okafor.AssignedStation}/{okafor.Forced}/{okafor.Shift}");
+        Step(t.Tick, 1f, () => cyc.Phase == DayPhase.Action);
+        Check("resolution: a new contact stops the clock and opens no card", cyc.Phase == DayPhase.Action && cyc.Current == null && sim.Threat.Active && sim.Sights.Report.Contains("PING"), $"{cyc.Phase} radar {sim.RadarOnline} okafor {okafor.AssignedStation}/{okafor.Forced}/{okafor.Shift}");
         int watch = sim.Watch;
         Step(t.Tick, 10f);
-        Check("event: resolution waits for the decision", cyc.Phase == DayPhase.Event && sim.Watch == watch);
-        Check("event: scope unmanned -> FIRE option disabled", ev != null && !ev.Options[0].Enabled);
-        cyc.Choose(ev.Options.FindIndex(o => o.Label == "HOLD POSITION"));
+        Check("contact: the day waits until the Commander carries on", cyc.Phase == DayPhase.Action && sim.Watch == watch);
+        Check("contact: with nobody at the scope or a breech the firing key is dead and says why", !t.Fire("cannon") && sim.Sights.Report.Contains("NOBODY"));
+        Check("contact: [PING] gives an exact fix, and the watches run on", t.PingRadar() && sim.Sights.Aim == Aim.Radar && !t.Assign(okafor, t.StationById("bunks")));
+        t.CarryOn();
         sim.ContactChance = 0f;
         int more = ResolveDay(t, e => e.Options.FindLastIndex(o => o.Enabled));
         Check("resolution: manned reactor cools", sim.Heat < 70f, $"heat {sim.Heat:0}");
@@ -196,7 +197,7 @@ public static class TankSmokeTests
         hull = sim.Hull;
         string seen = "";
         ResolveDay(t, e => { seen += e.Title + ";"; return e.Options.FindLastIndex(o => o.Enabled); });
-        Check("resolution: hull impact pauses with a decision", seen.Contains("HULL IMPACT") && sim.Hull < hull, seen);
+        Check("resolution: something on the hull costs plate and stops the clock, with no card", sim.Hull < hull && !seen.Contains("IMPACT") && sim.Log.Any(l => l.Contains("HULL IMPACT")), seen);
         ToPlanning(t);
         t.Assign(reyes, t.StationById("bunks"));
         sim.Heat = 75f;

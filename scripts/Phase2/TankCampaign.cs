@@ -69,7 +69,7 @@ public partial class TankScene
         return true;
     }
 
-    const string NotYet = "Not at battle stations. The galley and the bunks stay shut until the job is done.";
+    const string NotYet = "Not at battle stations. The galley, the bunks and the hatch stay shut until the job is done.";
 
     /// <summary>The manual is open beside the deck: what it says next depends on what has just happened.</summary>
     void TickGuide(float dt)
@@ -81,6 +81,7 @@ public partial class TankScene
         if (RouteOpen) Guide.Done(Sim, "map");
         if (IntercomOpen) Guide.Done(Sim, "intercom");
         if (CareOpen) Guide.Done(Sim, "care");
+        if (ScopeOpen) Guide.Done(Sim, "sights");
         if (Cycle.Phase == DayPhase.Resolving) Guide.Done(Sim, "walk");
     }
 }

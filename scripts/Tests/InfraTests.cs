@@ -159,7 +159,6 @@ public static class InfraTests
         sim.SetCare(CareKind.Shower, okafor, toggle: false);
         sim.Promises.Add(new Promise { To = reyes, Text = "the core manned", Rule = "station:reactor" });
         sim.Compliance = 37.5f; sim.Hull = 81f; sim.Pucks = 9f; sim.Batteries = 2f; sim.QuotaDays = 2;
-        sim.Threat.Active = true; sim.Threat.Distance = 77f; sim.Threat.Kind = "UNKNOWN MASS";
         t.Radio.SetFrequency(121.5f);
         // the story so far
         sim.ShiftAlignment(-40f);
@@ -170,12 +169,15 @@ public static class InfraTests
         sim.SuitDays = 2; sim.PackedDay = sim.DrilledDay = sim.Day;
         sim.Gunlog.Add(new Shot(sim.Day, 1, "mortar", 0.6f, false, 1f, 0f, 16f, 77f, 87f, "MISS"));
         sim.Recent.Add("impact");
+        sim.Story.Flags.Add(Rooms.Flag("2b")); sim.RoomUses["2b:piano"] = sim.Day; sim.RoomUses["2b:table"] = 1;
         Check("save: somebody has been talked to today", sim.Talks.Ask(sim, reyes, "aegis") != null);
         t.ToggleScope();
         var fix = t.Scope.Visible().First();
         t.Scope.Point(fix.Bearing);
         for (int i = 0; i < 90; i++) t.Scope.Tick(1f / 30f);
         t.CloseScope();
+        sim.Threat.Active = true; sim.Threat.Distance = 77f; sim.Threat.Kind = "UNKNOWN MASS";
+        sim.Sights.Moved(stop: false); sim.Sights.Mark(); sim.Sights.Fired("mortar"); // half laid, one tube empty
         TankSmokeTests.Answer(t); // nothing open
         t.Use(t.StationById("hullhatch"));
         TankSmokeTests.Answer(t, 1, 0);
@@ -212,7 +214,11 @@ public static class InfraTests
             && new[] { "RADIO", "SCOPE", "HATCH", "LOG" }.All(k => ns.Story.Dossier.Any(d => d.Kind == k))
             && n.Scope.Charge == t.Scope.Charge && n.Scope.Charge < 100f && n.Hatch.OpenedDay == sim.Day && n.Hatch.Refusal != "");
         Check("save/load: care slots, promises and the tracked contact", ns.Care.Of(CareKind.Shower).Any(c => c.Id == "okafor") && ns.Promises.Count == sim.Promises.Count
-            && ns.Promises.Any(p => p.To == nReyes) && ns.Threat.Active && ns.Threat.Distance == 77f && ns.Threat.Kind == "UNKNOWN MASS");
+            && ns.Promises.Any(p => p.To == nReyes) && ns.Threat.Active && ns.Threat.Distance == 77f && ns.Threat.Kind == "UNKNOWN MASS"
+            && ns.Sights is { Marked: true, Plotted: false, Aim: Aim.Radar } && !ns.Sights.Loaded("mortar") && ns.Sights.Loaded("cannon"));
+
+        Check("save/load: an opened room is still open, joined to its deck, and remembers what was used", Rooms.Open(ns, "2b") && !Rooms.Open(ns, "1a") && ns.RoomUses.Count == 2 && ns.RoomUses["2b:piano"] == sim.Day
+            && n.Decks[1].Links.Count == 1 && n.Decks[0].Links.Count == 0);
 
         // ---- the loaded run and the run that was never interrupted play out the same day ----
         foreach (var scene in new[] { t, n }) { scene.Cycle.WatchDelay = 0f; scene.Cycle.BroadcastChance = 0.5f; scene.Cycle.StoryChance = 0.45f; scene.Sim.ContactChance = 0.3f; }

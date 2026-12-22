@@ -9,6 +9,8 @@
       "test": true,
       "steel_days": 2,
       "peaceful": true,
+      "brisk": true,
+      "halts": ["shelter", "bunker", "spring"],
       "least": 2,
       "first": ["dumped_hulls"],
       "then": "ping_unknown",
@@ -20,7 +22,7 @@
         "MISSION 1: LIVE-FIRE WEAPONS TEST. PROCEED OVERLAND TO RANGE MARKER 9. DESTROY THE TARGET.",
         "THE TARGET IS STATIONARY. THE TARGET IS UNMANNED. THE TARGET WILL NOT RETURN FIRE.",
         "ONE PROOF SHELL HAS BEEN RACKED FOR THE PURPOSE. IT IS NOT TO BE SPENT ON ANYTHING ELSE.",
-        "CALL YOUR CREW TO STATIONS, COMMANDER. THEN CHOOSE YOUR ROAD. NOBODY STANDS DOWN UNTIL THE TARGET IS DESTROYED."
+        "THE ROAD IS ONE DAY LONG, WITH TWO HALTS. NO OTHER UNIT IS IN YOUR SECTOR. NOBODY STANDS DOWN UNTIL THE TARGET IS DESTROYED."
       ],
       "accept": { "shells": 1 },
       "stations": [
@@ -39,13 +41,15 @@
         },
         {
           "who": "hale",
-          "text": "The target is a dead hull that cannot shoot back. We walk there, we knock on it once, and then we eat. Nobody leaves a post until it is done. Set the road."
+          "text": "The target is a dead hull that cannot shoot back. It is one day's walk. We get there, we knock on it once, and then we eat. Nobody leaves a post until it is done. Set the road."
         }
       ],
       "boost": { "crew": {"stress": -8}, "others": {"trust": 3} },
       "boost_text": "The crew are steadier for it: less shaken by anything until tomorrow night.",
       "arrival": {
         "title": "RANGE MARKER 9",
+        "target": "DERELICT BASTION",
+        "range": 62,
         "text": "The target kneels on the plain exactly where the chart puts it: a Bastion walker with its head down and its guns pointing at the ground. It does not move. It is not going to.",
         "scope": "Through the scope: no lamps, no heat, no tracks. Somebody has welded the crew hatch shut. The weld is on the outside.",
         "effects": {
@@ -62,6 +66,7 @@
           }
         }
       },
+      "report": "The terminal has the report form up already. DATE. HULL. RESULT. The only box you can change is the last one.",
       "miss": "Short. The dust takes a long time to come down, and the target is still kneeling in it.",
       "miss_both": "Two holes in the plain, one each side of it. Somebody on Deck 1 is swearing very quietly.",
       "success": {
@@ -331,6 +336,8 @@
   ],
   "escalation": { "risk": 0.12, "wear": 0.15, "stress": 0.5, "cap": 6 },
   "seat": {
+    "fight": "TO THE GUNS",
+    "fight_hint": "Find it, mark it, fire. The gunnery station is on [V]",
     "map": "SECTOR MAP // DRAWN FROM SOUNDINGS AND OLD SURVEYS",
     "hear": "Put it to them before you commit. They have to walk it too.",
     "committed": "ROAD SET. The hull walks at the start of the next watch, and keeps walking until it has to stop.",

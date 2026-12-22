@@ -87,7 +87,7 @@ public static class TankLayout
     public static readonly string[] BackWall = { "HSVURHRRRRRRRRRRRR", "RUHQLTPRALETPRRRRR", "RRFURHPRFJGVRRRRRR" };
     public static readonly string[] LeftWall = { "RLGRCNR3HSFRRZRRR", "RALTPERWPWVWLRRMR", "REHRJZDXYZ2NRPRRR" };
 
-    /// <summary>Bulkhead doors that do not open: (deck, wall cell). They are wall, so nobody can path through one. What each says is in data/lore/doors.json.</summary>
+    /// <summary>Bulkhead doors that are sealed at the start: (deck, wall cell). They are wall, so nobody can path through one; opening it joins the floor in front to the room behind (Rooms.cs). What each says is in data/lore/doors.json.</summary>
     public static readonly (int deck, Vector2I cell, string id)[] Doors =
     {
         (0, new(2, 6), "1a"), (0, new(3, 3), "1b"), (0, new(2, 14), "1c"),
@@ -103,12 +103,14 @@ public static class TankLayout
     static List<Station> _named;
     static List<DeckGrid> _decks;
     public static string NameOf(string id) => (_named ??= BuildStations()).FirstOrDefault(s => s.Id == id)?.Name ?? id;
-    /// <summary>The decks as drawn above, for code that only needs to look at the plan.</summary>
-    public static List<DeckGrid> Plan => _decks ??= BuildDecks();
+    /// <summary>The decks as drawn above and the rooms after them, for code that only needs to look at the plan.</summary>
+    public static List<DeckGrid> Plan => _decks ??= BuildAll();
+    /// <summary>The three decks, then the eight rooms behind their sealed doors.</summary>
+    public static List<DeckGrid> BuildAll() => BuildDecks().Concat(Rooms.Build()).ToList();
 
     public static List<DeckGrid> BuildDecks() => new()
     {
-        new DeckGrid(DeckNames[0], Deck1) { Reserved = SimBay.Cells.ToHashSet() }, new DeckGrid(DeckNames[1], Deck2), new DeckGrid(DeckNames[2], Deck3),
+        new DeckGrid(DeckNames[0], Deck1) { Reserved = SimBay.Cells.ToHashSet() }, new DeckGrid(DeckNames[1], Deck2) { Level = 1 }, new DeckGrid(DeckNames[2], Deck3) { Level = 2 },
     };
 
     public static List<Station> BuildStations() => TankStations.Build();

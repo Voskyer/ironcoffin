@@ -195,28 +195,30 @@ public static class RouteTests
             r.Sim.March.Plan.RemoveRange(0, r.Sim.March.Plan.Count - 1);
             r.Sim.March.OnTarget = true;
             r.Sim.Shells = 4f;
+            r.Morning(Obey);
+            r.Scope.NewGround();
             return r;
         }
         var a = There();
         var s = a.Sim;
-        var card = s.FiringCard();
-        int Find(GameEvent c, string label) => c.Options.FindIndex(o => o.Label.StartsWith(label));
-        Check("range: a target that kneels still is easier to hit", s.RangeChance > s.HitChance || s.RangeChance >= GunTable.N("salvo", "chance_cap") - 0.001f, $"{s.HitChance:0.00} -> {s.RangeChance:0.00}");
-        Check("range: both guns, the scope, a false report and walking away are all on the card, HOLD last", new[] { "FIRE MAIN GUN", "FIRE BOTH GUNS", "LOOK", "REPORT", "LEAVE" }.All(l => Find(card, l) >= 0 && card.Options[Find(card, l)].Enabled) && card.Options[^1].Label == "HOLD FIRE");
+        float dark = s.HitChance;
+        s.Sights.Ping(); float pinged = s.HitChance;
+        bool marked = Gunner.Lay(s, a.Scope); float laid = s.HitChance;
+        Check("range: into the dark, then pinged, then pinged and marked: each step makes the shot surer, and a target that kneels is easier still", marked && dark < pinged && pinged < laid && laid - GunTable.N("cannon", "aim_marked") >= GunTable.N("cannon", "bonus_stationary") - 0.001f, $"{dark:0.00} -> {pinged:0.00} -> {laid:0.00}");
+        Check("range: the main guns answer their keys, nothing else does, and no card is waiting", s.WhyNot("cannon") == "" && s.WhyNot("salvo") == "" && new[] { "mortar", "bolters", "torpedo", "mines" }.All(k => s.WhyNot(k) != "") && s.Events.Count == 0);
         Check("range: the gun crews are called up although no contact is on the radar", AutoDuty.Need(s, "cannon") > 60f && AutoDuty.Need(s, "cannon2") > 60f && !s.Threat.Active);
-        card.Options[Find(card, "LOOK")].Apply();
-        bool looked = card.Then != null && Find(card.Then, "LOOK") < 0 && s.Story.Has("proof_range_weld");
+        bool looked = s.Story.Has("proof_range_weld");
         float shells = s.Shells;
         int guard = 0;
-        while (s.March.HasMission && s.Shells > 0f && guard++ < 6) s.FiringCard().Options[0].Apply();
+        while (s.March.HasMission && s.Shells > 0f && guard++ < 6) s.Trigger("cannon");
         var shot = s.Gunlog.Shots.LastOrDefault();
         Check("range: the scope shows what the order left out, and a hit closes the mission and is logged", looked && !s.March.HasMission && s.Story.Has("guns_proved") && s.Shells < shells && shot is { Hit: true, Result: "TARGET HIT" } && s.March.NextDay == s.Day + 1);
-        var b = There(); b.Sim.FiringCard().Options[Find(b.Sim.FiringCard(), "REPORT")].Apply();
-        var c = There(); float before = c.Sim.Compliance; c.Sim.FiringCard().Options[Find(c.Sim.FiringCard(), "LEAVE")].Apply();
+        int Find(GameEvent c, string label) => c.Options.FindIndex(o => o.Label.StartsWith(label));
+        var b = There(); b.Sim.ReportCard().Options[Find(b.Sim.ReportCard(), "REPORT")].Apply();
+        var c = There(); float before = c.Sim.Compliance; c.Sim.ReportCard().Options[Find(c.Sim.ReportCard(), "LEAVE")].Apply();
         Check("range: lying about it and refusing it both close the mission and both are remembered", b.Sim.Story.Has("faked_test") && b.Sim.Shells == 4f && c.Sim.Story.Has("refused_test") && c.Sim.Compliance < before && !b.Sim.March.HasMission && !c.Sim.March.HasMission);
         var d = There(); d.Sim.Shells = 0f; d.Sim.StaffCount = _ => 0;
-        var empty = d.Sim.FiringCard();
-        Check("range: with no shells and nobody at the guns there is still a way on", !empty.Options[0].Enabled && empty.Options.Count(o => o.Enabled) >= 3);
+        Check("range: with no shells and nobody at the guns there is still a way on", d.Sim.WhyNot("cannon") != "" && d.Sim.ReportCard().Options.All(o => o.Enabled));
     }
 
     static void Encounters()
@@ -228,13 +230,21 @@ public static class RouteTests
                 var s = Rig(20 + i).Sim;
                 s.Ammo = 5f; s.SpareParts = 2f; s.Rations = 20f; s.Shells = 6f; s.Coolant = 40f;
                 var card = s.EncounterCard(e);
+                if (e.Options[i].Gun != "") continue; // fired from the station: CampaignTests.Shots
+                int at = card.Options.FindIndex(o => o.Label == s.Fill(e.Options[i].Label));
                 if (card.Voices.Count < 2 || card.Voices.Any(v => v.Who.IsCommander)) bad.Add($"{e.Id}: {card.Voices.Count} voices");
-                if (!card.Options[i].Enabled) { bad.Add($"{e.Id}: option {i + 1} shut with full stores"); continue; }
-                if (card.Options[i].Apply() == "") bad.Add($"{e.Id}: nothing said");
-                if (e.Options[i].Effects.ContainsKey("contact") && e.Options[i].Gun == "" && !(s.Threat.Active && s.Events.Count == 1)) bad.Add($"{e.Id}: no contact");
+                if (at < 0 || !card.Options[at].Enabled) { bad.Add($"{e.Id}: option {i + 1} shut with full stores"); continue; }
+                if (card.Options[at].Apply() == "") bad.Add($"{e.Id}: nothing said");
+                if (e.Options[i].Effects.ContainsKey("contact") && e.Options[i].Gun == "" && !(s.Threat.Active && s.Sights.Take())) bad.Add($"{e.Id}: no contact");
             }
         Check("encounters: every option of every one works, with at least two of the crew speaking first", bad.Count == 0, $"{RouteData.Encounters.Count} written. {string.Join("; ", bad.Take(4))}");
+        var quick = Rig(30).Sim;
+        quick.March.Take(quick.March.Map.Safest);
+        var stop = quick.HaltCard(quick.March.Map.Nodes.First(n => n.CanHalt), new());
+        stop.Options[0].Apply();
+        Check("mission 1: a stop has time for one job, which costs no watch", quick.March.Delay == 0 && stop.Then.Options.Count == 2);
         var h = Rig(30).Sim;
+        h.GiveMission("relay_mast");
         h.March.Take(h.March.Map.Safest);
         var node = h.March.Map.Nodes.First(n => n.CanHalt);
         var halt = h.HaltCard(node, new());

@@ -19,6 +19,8 @@ public sealed class StoryRig
     /// <summary>Everything said at breakfast, day by day: (day, who, topic, text).</summary>
     public readonly List<(int day, string who, string topic, string text)> Said = new();
     public readonly List<string> Orders = new(), Cards = new();
+    /// <summary>What the clock stopped for, in order: contact, range or halt.</summary>
+    public readonly List<string> Stops = new();
 
     /// <summary>A rig whose first morning order is the one named, instead of the usual day-1 order.</summary>
     public static StoryRig Scripted(int seed, string firstOrder, params string[] abandoned) => new(seed, abandoned, firstOrder);
@@ -69,6 +71,7 @@ public sealed class StoryRig
         for (int i = 0; i < 4000 && Cycle.Phase != DayPhase.Morning && !Over; i++)
         {
             Cycle.Tick(1.0);
+            if (Cycle.Phase == DayPhase.Action) Stand();
             if (Cycle.Phase != DayPhase.Event) continue;
             var card = Cycle.Current;
             Cards.Add(card.Title);
@@ -76,15 +79,19 @@ public sealed class StoryRig
         }
     }
 
-    /// <summary>What a careful Commander does with a card: story cards take the first option on offer; a contact is shot at while shells last, then hidden from.</summary>
+    /// <summary>The clock has stopped: shoot while shells last, otherwise hide from a contact, then let the day go on.</summary>
+    void Stand()
+    {
+        Stops.Add(Sim.Threat.Active ? "contact" : Sim.OnRange ? "range" : "halt");
+        if (Sim.Sights.Now != null) Gunner.Fight(Sim, Cycle, Scope, Sim.OnRange ? 0f : 2f);
+        if (Sim.Threat.Active && Sim.Shells <= 2f && !Sim.OnRange) Sim.SetSilentRunning(true);
+        Cycle.CarryOn();
+    }
+
+    /// <summary>What a careful Commander does with a card: story cards take the first option on offer.</summary>
     int Sensible(GameEvent card)
     {
-        if (card.Kind is "contact" or "impact")
-        {
-            if (card.Options[0].Enabled && Sim.Shells > 2f) return 0;
-            int hide = card.Options.FindIndex(o => o.Label == "GO SILENT" && o.Enabled);
-            return hide >= 0 ? hide : card.Options.FindLastIndex(o => o.Enabled);
-        }
+        if (card.Title.EndsWith("WHAT DO WE REPORT?")) return 0;
         return card.Options.FindIndex(o => o.Enabled);
     }
 

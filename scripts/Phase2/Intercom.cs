@@ -46,7 +46,7 @@ public sealed class Intercom
     /// <summary>Decks (0-2) that have already had their word with the Commander today.</summary>
     public bool Heard(int deck) => _today.Contains("deck" + deck);
     /// <summary>Who could pick up on a deck.</summary>
-    public List<CrewMember> On(int deck) => _sim.Living.Where(c => !c.IsCommander && c.Deck == deck).ToList();
+    public List<CrewMember> On(int deck) => _sim.Living.Where(c => !c.IsCommander && Rooms.Main(c.Deck) == deck).ToList();
 
     public void NewDay() { _today.Clear(); _hull = _sim.Hull; }
 

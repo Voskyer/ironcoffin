@@ -178,9 +178,11 @@ public static class GaitTests
         found += Moves(6f);
         Check("silent running: ordered in the middle of a fight it stops her, and the sign says why", found == "" && _t.Motion == HullState.Silent && _hud.Silent.Visible, found);
         s.SetSilentRunning(false);
-        Open(new GameEvent { Kind = "contact", Title = "x", Body = "x" }.Add("OK", () => ""));
-        _t.Sim.March.Underway = false;
-        found = Still(4f);
+        s.March.Underway = false;
+        s.Threat.Active = true; s.Threat.Kind = "ENEMY WALKER"; s.Threat.Distance = 60f; s.Sights.Moved();
+        c.WatchDelay = 0f;
+        for (int i = 0; i < 200 && c.Phase != DayPhase.Action; i++) { c.Tick(1.0); if (c.Phase == DayPhase.Event) Shut(); }
+        found = c.Phase == DayPhase.Action ? Still(4f) : "clock never stopped ";
         Check("gating: a fight while the hull stands still does not make it walk", found == "" && _t.Motion == HullState.Halted, found);
     }
 }

@@ -23,8 +23,8 @@
     { "who": "novak", "about": "rough", "stance": "against", "text": "I have been in the leg housings. There is a lot holding us up and not much holding that up. Softer ground, please." },
     { "who": "novak", "about": "hot", "stance": "against", "text": "It is forty degrees down here already, Commander. I am not complaining. It is forty-one now." },
     { "who": "novak", "about": "quiet", "stance": "for", "text": "Slow and boring. I would really like slow and boring." },
-    { "who": "kessler", "about": "risky", "stance": "against", "text": "I know who works that ground. They let you in. It is the coming out they charge for." },
-    { "who": "kessler", "about": "stops", "stance": "for", "text": "People talk at stopping places. I can learn more at one of those than in a week on the set." },
+    { "who": "kessler", "about": "risky", "stance": "against", "text": "I have listened to that ground for years. Things walk onto it and the signal stops. Go round." },
+    { "who": "kessler", "about": "stops", "stance": "for", "text": "Standing still, I can hear properly. An hour with the legs quiet is worth a week on the set." },
     { "who": "kessler", "about": "rad", "stance": "for", "text": "Nobody follows you across dead ground. With good filters it is the safest road there is." }
   ]
 }

@@ -31,6 +31,7 @@ public partial class TankScene
         Scope.Restore(Sv.D(tank, "scope"));
         Hatch.Restore(Sv.D(tank, "hatch"));
         Intercom.Restore(Sv.D(tank, "intercom"), Who);
+        Rooms.Join(Decks, Sim);
 
         // anyone caught mid-walk carries on to where they were going
         records.Add(Sv.D(run, "commander"));

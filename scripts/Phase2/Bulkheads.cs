@@ -5,7 +5,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>A bulkhead door that does not open. It stands in a wall, so it is wall: nobody can path through it, and no order sends anyone there.</summary>
+/// <summary>A sealed bulkhead door. It stands in a wall, so it is wall: nobody can path through it until it has been opened (Rooms.cs).</summary>
 public sealed class Bulkhead
 {
     public string Id, Look, Tag, Name, Text, Listen, Inspect, Leave, Note, Claim;
@@ -51,5 +51,7 @@ public static class Bulkheads
             s.Story.File(new Record { Kind = "LOG", Id = "door_" + d.Id, Source = $"DECK {d.Deck + 1}, {d.Tag}", Title = d.Name, Text = heard, Claim = s.Fill(d.Claim), Note = s.Fill(d.Note), Day = s.Day });
             return heard;
         }, "Filed in the dossier.")
-        .Add(d.Leave, () => "", "");
+        .Opening(s, d.Id).Add(d.Leave, () => "", "");
+
+    static GameEvent Opening(this GameEvent card, TankSim s, string id) { Rooms.AddOpening(card, s, id); return card; }
 }

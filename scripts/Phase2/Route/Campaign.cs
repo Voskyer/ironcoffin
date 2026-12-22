@@ -17,6 +17,10 @@ public sealed partial class TankSim
     /// <summary>The test is behind us and the hull is standing in the open: nothing goes on until the next road is set.</summary>
     public bool MustPlot => AtStations && March.Done.Count > 0 && March.HasMission && !March.Underway;
 
+    /// <summary>Mission 1 until the test is done: there is nobody else in the world. No voices on the radio, nobody through the hatch, no other people
+    /// at the halts or in the scope. The Small Mercy is the first.</summary>
+    public bool Alone => AtStations && March.Done.Count == 0;
+
     /// <summary>Battle stations until further notice. Everybody has a post on this list, so nobody is off duty.</summary>
     public void HoldStations()
     {
@@ -26,11 +30,11 @@ public sealed partial class TankSim
             if (TankScene.BattlePost(c.Id) is { } post && AutoDuty.ZoneOf(post) is { } zone) c.Zone = zone;
     }
 
-    /// <summary>The course is set and the work is done: halt, eat, sleep. With less than two watches of the day left it takes the whole of the next.</summary>
+    /// <summary>The course is set and the work is done: halt, eat, sleep. What is left of today is theirs.</summary>
     public void StandDown()
     {
         March.Stations = false;
-        if (WatchesPerDay - Watch < 2) TurnDay();
+        if (Watch >= WatchesPerDay) TurnDay();
         March.RestFrom = Watch;
         foreach (var c in Living)
         {
@@ -68,6 +72,7 @@ public sealed partial class TankSim
         if (met == null) return;
         m.Used.Add(met.Id);
         m.Met++;
+        if (met.Vista != "") m.Vista = met.Vista;
         if (met.Kind == "enemy") Overnight.Add("ambush");
         Events.Enqueue(EncounterCard(met));
     }
@@ -81,20 +86,22 @@ public sealed partial class TankSim
         return EncounterCard(stir);
     }
 
+    /// <summary>The card of something met on the road. In a fight it holds only what can be done WITHOUT a gun, and one way to the guns: from there
+    /// it is a contact like any other, on the radar and in the scope, and the written shots wait behind the firing keys.</summary>
     public GameEvent EncounterCard(Encounter e)
     {
-        var card = new GameEvent { Kind = e.Kind == "enemy" ? "ambush" : e.Kind, Title = Fill(e.Title), Body = Fill(e.Text), ShowOutcome = true };
-        foreach (var o in e.Options)
-        {
-            string shut = o.Gun == "" ? "" : SnapReason(o.Gun), odds = o.Gun == "" ? "" : shut != "" ? shut : $"{SnapChance(o.Gun) * 100f:0}%, {SnapCost(o.Gun)}";
+        bool fight = e.Foe != "";
+        var card = new GameEvent { Kind = e.Kind == "enemy" ? "ambush" : e.Kind, Title = Fill(e.Title), Body = Fill(e.Text), ShowOutcome = !fight };
+        if (fight) card.Add(RouteData.Line("fight"), () => { SpawnContact(e.Foe, e.FoeRange, e.Id); return ""; }, RouteData.Line("fight_hint"));
+        var kept = e.Options.Where(o => o.Gun == "").ToList();
+        foreach (var o in kept)
             card.Add(Fill(o.Label), () =>
             {
-                bool good = o.Gun == "" || Snap(o.Gun);
-                Effects.Apply(this, good ? o.Effects : o.MissEffects);
-                return Fill(good ? o.Text : o.MissText);
-            }, odds == "" ? Fill(o.Hint) : o.Hint == "" ? odds : $"{odds}. {Fill(o.Hint)}", shut == "" && Conditions.All(o.Requires, this));
-        }
-        return Council.Weigh(this, card, e.Voices);
+                Effects.Apply(this, o.Effects);
+                return Fill(o.Text);
+            }, Fill(o.Hint), Conditions.All(o.Requires, this));
+        // a voice for one of the guns is a voice for the fight
+        return Council.Weigh(this, card, e.Voices.Select(v => v with { Favours = e.Options[v.Favours].Gun != "" ? 0 : kept.IndexOf(e.Options[v.Favours]) + (fight ? 1 : 0) }));
     }
 
     /// <summary>Open a written scene as soon as the present card is closed.</summary>
@@ -105,7 +112,7 @@ public sealed partial class TankSim
         Events.Enqueue(StoryData.Card(this, e));
     }
 
-    // ---------- shots fired from a card ----------
+    // ---------- who has to run where in an ambush ----------
     /// <summary>Where the crew have to run to for each weapon.</summary>
     static string[] PostsOf(string gun) => gun switch { "bolters" => new[] { "mgport", "mgstar" }, "salvo" => Breeches, _ => new[] { gun } };
     bool Manned(string gun) => gun is "cannon" or "cannon2" ? GunCrewed : gun == "salvo" ? BothCrewed : PostsOf(gun).Any(Staffed);
@@ -115,27 +122,6 @@ public sealed partial class TankSim
         : SilentRunning && gun is "cannon" or "cannon2" or "salvo" or "mortar" ? "No power" : "";
 
     string SnapCost(string gun) => string.Join(" and ", new[] { N(gun, "shells") is > 0f and var s ? $"{s:0} shell{(s > 1f ? "s" : "")}" : "", N(gun, "ammo") is > 0f and var a ? $"{a:0} ammo" : "" }.Where(x => x != "")) + (Manned(gun) ? "" : ", crew scrambling");
-
-    /// <summary>Odds of a shot in an ambush: the weapon's own, less something if its crew have to run for it or the radar is dark.</summary>
-    public float SnapChance(string gun)
-    {
-        float one = GunCrewed ? HitChance : N("cannon", "chance_breech");
-        float chance = gun switch { "cannon" or "cannon2" => one, "salvo" => 1f - (1f - one) * (1f - one), "mines" => GunTable.Ambush("mines_chance"), _ => N(gun, "chance") };
-        if (!Manned(gun)) chance -= GunTable.Ambush("scramble_penalty");
-        if (!RadarOnline && gun is "cannon" or "cannon2" or "salvo" or "mortar") chance -= GunTable.Ambush("blind_penalty");
-        return Mathf.Clamp(chance, 0.05f, N("salvo", "chance_cap"));
-    }
-
-    bool Snap(string gun)
-    {
-        float chance = SnapChance(gun), shells = N(gun, "shells"), ammo = N(gun, "ammo"), noise = N(gun, "noise");
-        Shells -= shells; Ammo -= ammo;
-        NoiseSpike += noise;
-        if (gun == "torpedo") Hull = Mathf.Max(0f, Hull - N("torpedo", "hull_cost"));
-        bool hit = Roll() < chance;
-        Record(gun, chance, hit, hit ? "HIT" : "MISS", -1f, shells: shells, ammo: ammo, noise: noise);
-        return hit;
-    }
 
     // ---------- sectors where the instruments fail ----------
     /// <summary>Is the radar drowned in interference this watch? Settled by the sector and the hour, so it is the same after loading a save.</summary>

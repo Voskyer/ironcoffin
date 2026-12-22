@@ -43,7 +43,7 @@ public static class HullShots
 
         // a short fight, then the log of it
         s.Shells = 9f; s.Ammo = 8f;
-        for (int i = 0; i < 5; i++) { s.Threat.Active = true; s.Threat.Distance = 70f - i * 6f; s.Fire(); }
+        for (int i = 0; i < 5; i++) { s.Threat.Active = true; s.Threat.Distance = 70f - i * 6f; s.Sights.Moved(false); s.Sights.Ping(); s.Trigger("cannon"); }
         t.ToggleGuns();
         await shot("phase2_gun_log");
         t.ToggleGuns();

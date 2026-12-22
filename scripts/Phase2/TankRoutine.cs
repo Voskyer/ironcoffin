@@ -75,7 +75,7 @@ public partial class TankScene
         {
             c.OnStation = false;
             bool onShift = Sim.OnShift(c, Sim.Watch) && c.Post != null;
-            if (Sim.OnRounds(c, Sim.Watch)) { c.Speed = c.Deck == c.Zone.Deck() ? WalkSpeed : ShiftChangeSpeed; if (c.IsMoving) c.Stop(); continue; } // see Patrol
+            if (Sim.OnRounds(c, Sim.Watch)) { c.Speed = Rooms.Main(c.Deck) == c.Zone.Deck() ? WalkSpeed : ShiftChangeSpeed; if (c.IsMoving) c.Stop(); continue; } // see Patrol
             var goal = onShift ? c.Post.Value : LivingSpot(c, taken);
             taken.Add(goal);
             c.Speed = ShiftChangeSpeed;
@@ -93,7 +93,7 @@ public partial class TankScene
     {
         foreach (var c in LivingCrew)
         {
-            if (Sim.OnRounds(c, Sim.Watch)) { c.OnStation = false; if (c.Deck != c.Zone.Deck()) c.FinishPath(); continue; } // still walking, and that is the job
+            if (Sim.OnRounds(c, Sim.Watch)) { c.OnStation = false; if (Rooms.Main(c.Deck) != c.Zone.Deck()) c.FinishPath(); continue; } // still walking, and that is the job
             c.FinishPath();
             c.Speed = WalkSpeed;
             c.OnStation = Sim.OnShift(c, Sim.Watch) && c.Post != null;
@@ -121,7 +121,7 @@ public partial class TankScene
     }
 
     /// <summary>Move every animation on by one tick (drawing only).</summary>
-    void Animate(float dt)
+    public void Animate(float dt)
     {
         foreach (var c in Crew)
         {

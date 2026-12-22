@@ -17,7 +17,7 @@ public static class TankRenderer
         var stations = t.Stations.Where(s => s.Deck == d).ToList();
         var access = new HashSet<Vector2I>(stations.SelectMany(s => s.Access));
 
-        HullForm.Draw(t, d);
+        if (Rooms.Is(d)) RoomArt.Hull(t, d); else HullForm.Draw(t, d);
         for (int y = 0; y < g.Height; y++)
         for (int x = 0; x < g.Width; x++)
         {
@@ -33,8 +33,9 @@ public static class TankRenderer
             }
         }
         TankDressing.Floor(t, d);
+        if (Rooms.Is(d)) RoomArt.Floor(t, d);
         var (lmin, lmax) = g.PropBounds('L');
-        IsoDraw.Stencil(t, new Vector2((lmin.X + lmax.X) / 2f, (lmin.Y + lmax.Y) / 2f), "LIFT", new Color(0.6f, 1f, 1f, 0.7f), 16);
+        if (!Rooms.Is(d)) IsoDraw.Stencil(t, new Vector2((lmin.X + lmax.X) / 2f, (lmin.Y + lmax.Y) / 2f), "LIFT", new Color(0.6f, 1f, 1f, 0.7f), 16);
 
         // someone asleep on their own sheet is drawn with the bunk around them, so that bunk's two blocks step aside
         var people = t.Crew.Where(c => c.Deck == d && t.Shown(c)).ToList();
@@ -53,7 +54,7 @@ public static class TankRenderer
             var cell = new Vector2I(x, y);
             if (ch == '#')
             {
-                string tile = TankArt.WallTile(d, cell);
+                string tile = Bulkheads.At(d, cell) is { } door && Rooms.Open(t.Sim, door.Id) ? "tank_wall/door_open" : TankArt.WallTile(d, cell);
                 list.Add((x + y - 0.01f, () => Art.Block(t, cell, tile)));
             }
             else if (g.IsProp(x, y) && !madeUp.Contains(cell))
@@ -73,6 +74,7 @@ public static class TankRenderer
         TankDressing.Seats(t, d, people, list);
         if (d == CrewPoses.Command) SimBay.Draw(t, people, list);
         TankSigns.Add(t, d, list);
+        if (Rooms.Is(d)) RoomArt.Live(t, d, list);
         foreach (var c in people)
         {
             var cm = c;

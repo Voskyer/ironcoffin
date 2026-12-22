@@ -25,13 +25,20 @@ public sealed partial class TankSim
             ["noise_spike"] = NoiseSpike, ["quota_days"] = QuotaDays, ["suit_days"] = SuitDays, ["packed_day"] = PackedDay, ["drilled_day"] = DrilledDay, ["talks"] = Talks.Capture(),
             ["rations"] = Rations, ["water"] = Water, ["pucks"] = Pucks, ["coolant"] = Coolant, ["shells"] = Shells, ["medkits"] = Medkits,
             ["batteries"] = Batteries, ["tapes"] = Tapes, ["ammo"] = Ammo, ["rifles"] = Rifles, ["spares"] = SpareParts,
-            ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind },
+            ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind, ["scene"] = Threat.Scene }, ["sights"] = Sights.Capture(),
             ["log"] = Sv.Strings(Log), ["report"] = Sv.Strings(DayReport), ["overnight"] = Sv.Strings(Overnight),
             ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care, ["recent"] = Sv.Strings(Recent), ["gunlog"] = Gunlog.Capture(),
-            ["story"] = Story.Capture(), ["march"] = March.Capture(),
+            ["story"] = Story.Capture(), ["rooms"] = Used(), ["march"] = March.Capture(),
             ["promises"] = new Godot.Collections.Array(Promises.Where(p => p.Rule != "").Select(p =>
                 (Variant)new Dict { ["to"] = p.To.Id, ["text"] = p.Text, ["rule"] = p.Rule })),
         };
+    }
+
+    Dict Used()
+    {
+        var used = new Dict();
+        foreach (var (key, day) in RoomUses) used[key] = day;
+        return used;
     }
 
     public void Restore(Dict d, Func<string, CrewMember> who)
@@ -45,7 +52,7 @@ public sealed partial class TankSim
         Shells = Sv.F(d, "shells"); Medkits = Sv.F(d, "medkits"); Batteries = Sv.F(d, "batteries"); Tapes = Sv.F(d, "tapes");
         Ammo = Sv.F(d, "ammo"); Rifles = Sv.F(d, "rifles"); SpareParts = Sv.F(d, "spares");
         var t = Sv.D(d, "threat");
-        Threat.Active = Sv.B(t, "active"); Threat.Distance = Sv.F(t, "distance"); Threat.Bearing = Sv.F(t, "bearing"); Threat.Kind = Sv.S(t, "kind");
+        Threat.Active = Sv.B(t, "active"); Threat.Distance = Sv.F(t, "distance"); Threat.Bearing = Sv.F(t, "bearing"); Threat.Kind = Sv.S(t, "kind"); Threat.Scene = Sv.S(t, "scene"); Sights.Restore(Sv.D(d, "sights"));
         Log.Clear(); Log.AddRange(Sv.Strings(d, "log"));
         DayReport.Clear(); DayReport.AddRange(Sv.Strings(d, "report"));
         Overnight.Clear(); Overnight.UnionWith(Sv.Strings(d, "overnight"));
@@ -58,6 +65,8 @@ public sealed partial class TankSim
                 foreach (var name in ids.AsGodotArray()) if (who(name.AsString()) is { } c) Care.Give(k, c);
         Story.Restore(Sv.D(d, "story"));
         March.Restore(Sv.D(d, "march"));
+        RoomUses.Clear();
+        foreach (var (key, day) in Sv.D(d, "rooms")) RoomUses[key.AsString()] = day.AsInt32();
         Promises.Clear();
         if (!d.ContainsKey("promises")) return;
         foreach (var entry in d["promises"].AsGodotArray())
@@ -179,7 +188,7 @@ public sealed partial class Periscope
         Bearing = Sv.F(d, "bearing"); Charge = Sv.F(d, "charge", 100f); NoiseToday = Sv.F(d, "noise_today");
         Field.Clear();
         foreach (var f in DataFile.Objects(d, "field"))
-            if (All.FirstOrDefault(s => s.Id == Sv.S(f, "id")) is { } what) Field.Add(new Fix { What = what, Bearing = Sv.F(f, "bearing") });
+            if (All.FirstOrDefault(s => s.Id == Sv.S(f, "id")) is { } what) Field.Add(new Fix { What = what, Bearing = Sv.F(f, "bearing"), Range = RangeAt(Sv.F(f, "bearing")) });
     }
 }
 

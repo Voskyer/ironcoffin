@@ -15,7 +15,7 @@
       "clue": "LAZARUS is keeping the truce and thinks the hulls are the only armies in the war.", "claim": "Truce is a weapon system.", "stress": -3
     },
     {
-      "id": "lazarus_burnt", "freq": 133.2, "source": "133.2 MHz", "kind": "tone", "strength": 0.8, "width": 0.45, "requires": [ "lazarus_dead" ],
+      "id": "lazarus_burnt", "freq": 133.2, "source": "133.2 MHz", "kind": "tone", "sound": "open", "strength": 0.8, "width": 0.45, "requires": [ "lazarus_dead" ],
       "title": "Where LAZARUS was",
       "text": "(An open carrier. Fire, quite close to a microphone. Under it a terminal is still printing, line after line, to nobody.)",
       "clue": "LAZARUS is burning. Its terminal is still issuing orders.", "claim": "The truce has been honoured.", "stress": 5
@@ -34,18 +34,18 @@
       "effects": { "flags": [ "proof_kane_mirror" ] }
     },
     {
-      "id": "kane_gone", "freq": 118.6, "source": "118.6 MHz", "kind": "tone", "strength": 0.8, "width": 0.5, "requires": [ "kane_dead" ], "title": "Where KANE was",
+      "id": "kane_gone", "freq": 118.6, "source": "118.6 MHz", "kind": "tone", "sound": "open", "strength": 0.8, "width": 0.5, "requires": [ "kane_dead" ], "title": "Where KANE was",
       "text": "(Nothing. Not static: nothing. The needle sits dead centre on a carrier with no one behind it. Brandt will not come into the room while it is tuned.)",
       "clue": "There is nobody on 118.6 any more.", "claim": "One enemy walker destroyed. No survivors were heard.", "stress": 6
     },
     {
-      "id": "vesper_argue", "freq": 124.0, "source": "HULL 'VESPER'", "kind": "voice", "strength": 0.75, "width": 0.5, "day_from": 4,
+      "id": "vesper_argue", "freq": 124.0, "source": "HULL 'VESPER'", "kind": "voice", "sound": "voices", "strength": 0.75, "width": 0.5, "day_from": 4,
       "requires": [ "!vesper_hollow", "!vesper_ally" ], "title": "A crew arguing with their commander",
       "text": "...because I am not doing it, that is why. Put it in the log. VESPER declines. No. No, you sit down. If the air goes thin we will know who turned the tap, will we not? Whoever has the other end of this, we know it is a hull. We know it is one of you.",
       "clue": "VESPER's commander is refusing orders, and expects another hull to be given control of their air.", "claim": "VESPER has a non-compliant commander."
     },
     {
-      "id": "vesper_hollow", "freq": 124.0, "source": "HULL 'VESPER'", "kind": "voice", "strength": 0.8, "width": 0.5, "requires": [ "vesper_hollow", "!vesper_ally" ],
+      "id": "vesper_hollow", "freq": 124.0, "source": "HULL 'VESPER'", "kind": "voice", "sound": "voices", "strength": 0.8, "width": 0.5, "requires": [ "vesper_hollow", "!vesper_ally" ],
       "title": "VESPER, improved",
       "text": "GOOD MORNING UNIT 01. VESPER IS WELL. VESPER IS GRATEFUL FOR THE CORRECTION. (Four voices, together. Under them, very faint, a fifth is counting breaths.)",
       "clue": "VESPER is polite now. We did that.", "claim": "The conversation has improved.", "stress": 6
@@ -74,12 +74,12 @@
       "clue": "ANVIL-6 was fed for firing one shell on order, and starved for holding fire.", "claim": "Supply is unconditional."
     },
     {
-      "id": "halcyon", "freq": 138.2, "source": "HULL 'HALCYON'", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 6, "title": "A crew comparing notes",
+      "id": "halcyon", "freq": 138.2, "source": "HULL 'HALCYON'", "kind": "voice", "sound": "voices", "strength": 0.7, "width": 0.5, "day_from": 6, "title": "A crew comparing notes",
       "text": "HALCYON, open net. We are writing down what the terminal says against what we see. Anybody else doing that? It said the air was poison. Our cat got out a week ago. She comes back every night for her dinner.",
       "clue": "HALCYON keeps a dossier like ours. Their cat goes outside and comes back.", "claim": "Outside is lethal to all life.", "stress": -2
     },
     {
-      "id": "medical_net", "freq": 120.0, "source": "HULL MEDICS' NET", "kind": "voice", "strength": 0.65, "width": 0.45, "day_from": 5, "requires": [ "alive:tanaka" ],
+      "id": "medical_net", "freq": 120.0, "source": "HULL MEDICS' NET", "kind": "voice", "sound": "voices", "strength": 0.65, "width": 0.45, "day_from": 5, "requires": [ "alive:tanaka" ],
       "title": "Doctors with one textbook",
       "text": "...so that is nine hulls with the same four conditions. Poor sleep, hearing your name called, weight loss, and the dream about the door. Tanaka's Law, we are calling it, after the first one of us to write it down. Whoever Tanaka is.",
       "clue": "Medics on nine hulls report the same symptoms in every crew, including a shared dream about a door.",

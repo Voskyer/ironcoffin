@@ -25,9 +25,9 @@ public static class PolishTests
         bool fight = SimBay.Need(s) == 0f;
         s.Threat.Active = false;
         s.StaffCount = id => id is SimBay.Id or "scope" ? 1 : 0;
-        float before = s.HitChance;
+        float before = s.HitChanceAt(Aim.Radar);
         s.ResolveWatch();
-        bool better = s.Drilled && Mathf.IsEqualApprox(s.HitChance, before + GunTable.N("cannon", "bonus_drilled")) && SimBay.Need(s) < 30f;
+        bool better = s.Drilled && Mathf.IsEqualApprox(s.HitChanceAt(Aim.Radar), before + GunTable.N("cannon", "bonus_drilled")) && SimBay.Need(s) < 30f;
         s.Day++;
         bool holds = s.Drilled;
         s.Day++;

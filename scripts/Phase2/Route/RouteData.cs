@@ -34,13 +34,17 @@ public sealed record RoadVoice(string Who, string Text, int Favours, string[] Re
 public sealed class Encounter : StoryEntry
 {
     public string Kind = "", Stance = "";
+    /// <summary>What the scope shows while the hull stands here ("" = the ground it is walking on), and for a fight: who it is and how far off.</summary>
+    public string Vista = "", Foe = "";
+    public float FoeRange;
     /// <summary>Kinds of ground it can happen on / missions it belongs to / stopping places it can happen at. Empty = any.</summary>
     public string[] Ground = System.Array.Empty<string>(), Missions = System.Array.Empty<string>(), Places = System.Array.Empty<string>();
     public List<RoadVoice> Voices = new();
     public List<StoryOption> Options = new();
     public static Encounter From(string file, Dict d) => new Encounter
     {
-        Kind = Sv.S(d, "kind"), Stance = Sv.S(d, "stance"), Ground = DataFile.Strings(d, "ground"), Missions = DataFile.Strings(d, "missions"), Places = DataFile.Strings(d, "places"), Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(),
+        Kind = Sv.S(d, "kind"), Stance = Sv.S(d, "stance"), Vista = Sv.S(d, "vista"), Foe = Sv.S(Sv.D(d, "foe"), "kind"), FoeRange = Sv.F(Sv.D(d, "foe"), "range"),
+        Ground = DataFile.Strings(d, "ground"), Missions = DataFile.Strings(d, "missions"), Places = DataFile.Strings(d, "places"), Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(),
         Voices = RoadVoice.List(d),
     }.Read<Encounter>(file, d);
 }
@@ -65,6 +69,10 @@ public sealed class Mission
     public bool Repeat => Sv.B(Data, "repeat");
     /// <summary>Nothing hostile happens on this one, and only what was written for it does.</summary>
     public bool Peaceful => Sv.B(Data, "peaceful");
+    /// <summary>A one-day march: every leg is one watch, the hull stops at every place on the way, and a halt costs no time. `Stops` = the only
+    /// kinds of stopping place on its map (empty = all).</summary>
+    public bool Brisk => Sv.B(Data, "brisk");
+    public string[] Stops => DataFile.Strings(Data, "halts");
     /// <summary>The fewest things met on the way, and the ones that always come first, in order.</summary>
     public int Least => Sv.I(Data, "least", 1);
     public string[] First => DataFile.Strings(Data, "first");

@@ -29,7 +29,7 @@ public static class HoloTests
     static TankSim Sim(out March m)
     {
         var r = new StoryRig(3);
-        r.Sim.GiveMission(RouteData.Missions[0].Id);
+        r.Sim.GiveMission(RouteData.Missions[1].Id);
         m = r.Sim.March;
         m.Take(m.Map.Safest);
         return r.Sim;

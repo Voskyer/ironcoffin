@@ -110,36 +110,40 @@ public static class TitanTests
         var manned = new HashSet<string>();
         s.StaffCount = id => manned.Contains(id) ? 1 : 0;
         s.Shells = 6f; s.Ammo = 6f; s.Noise = 15f;
-        GameEvent Contact(float range) { s.Threat.Active = false; s.ContactChance = 1f; s.ResolveThreat(); s.Threat.Distance = range; s.Threat.Bearing = 90f; var e = s.Events.Last(); s.ContactChance = 0f; return e; }
-        EventOption Option(GameEvent e, string word) => e.Options.FirstOrDefault(o => o.Label.Contains(word));
+        void Contact(float range) { s.Threat.Active = true; s.Threat.Kind = "ENEMY WALKER"; s.Threat.Distance = range; s.Threat.Bearing = 90f; s.Sights.Moved(false); }
 
         manned.Add("cannon2");
+        Contact(70f);
         float one = s.HitChance; bool second = s.CanFire, early = s.CanSalvo;
         manned.Add("cannon"); manned.Add("radar");
         Check("cannons: there are two; either breech can fire the gun, and both crewed can fire together",
             TankLayout.BuildStations().Count(st => st.Id is "cannon" or "cannon2" && st.Deck == 0 && st.Battle) == 2 && second && !early && s.CanSalvo && s.SalvoChance > one && s.SalvoChance <= 0.98f, $"{one} {s.SalvoChance}");
-        var card = Contact(70f);
         s.Reseed(1);
-        string fired = Option(card, "FIRE BOTH").Apply();
-        Check("cannons: FIRE BOTH GUNS is on the contact card, costs two shells, and is the loudest thing aboard", Option(card, "FIRE BOTH").Enabled && s.Shells == 4f && s.NoiseSpike >= 55f && fired != "", fired);
-        manned.Remove("cannon");
-        Check("cannons: one gunner cannot fire both", !Option(Contact(70f), "FIRE BOTH").Enabled && Option(Contact(70f), "FIRE MAIN").Enabled);
+        bool open = s.WhyNot("salvo") == "";
+        string fired = s.Trigger("salvo");
+        Check("cannons: BOTH GUNS costs two shells, is the loudest thing aboard, and has to be loaded again", open && s.Shells == 4f && s.NoiseSpike >= 55f && fired != "", fired);
+        Contact(70f);
+        s.Trigger("cannon");
+        Contact(70f); s.Sights.Fired("cannon");
+        Check("cannons: a gun that has just fired is being loaded until the target moves", s.WhyNot("salvo").StartsWith("Loading") && s.WhyNot("cannon") == "");
+        manned.Remove("cannon"); Contact(70f);
+        Check("cannons: one gunner cannot fire both", s.WhyNot("salvo") != "" && s.WhyNot("cannon") == "");
 
         manned.Clear(); manned.Add("mortar"); manned.Add("radar");
         s.NoiseSpike = 0f; s.Shells = 3f;
-        var far = Contact(70f);
-        bool offered = Option(far, "MORTAR").Enabled && !Option(far, "FIRE MAIN").Enabled;
-        Option(far, "MORTAR").Apply();
+        Contact(70f);
+        bool offered = s.WhyNot("mortar") == "" && s.WhyNot("cannon") != "";
+        s.Trigger("mortar");
         float mortarNoise = s.NoiseSpike;
-        s.Threat.Distance = 30f; bool close = s.CanMortar;
-        s.Threat.Distance = 70f; bool ready = s.CanMortar;
-        manned.Remove("radar");
-        bool blind = s.CanMortar;
-        Check("mortar: fires over the horizon with nobody on a cannon, for one shell and half the noise; not inside range 40, not without radar",
-            offered && s.Shells == 2f && mortarNoise is > 0f and < 20f && !close && ready && !blind, $"{offered} {s.Shells} {mortarNoise} {close} {blind}");
+        Contact(30f); bool close = s.CanMortar;
+        Contact(70f); bool ready = s.CanMortar; float guess = s.MortarChance;
+        s.Sights.Ping(); float surer = s.MortarChance;
+        Check("mortar: fires over the horizon with nobody on a cannon, for one shell and half the noise; not inside range 40, and no better than its instruments",
+            offered && s.Shells == 2f && mortarNoise is > 0f and < 20f && !close && ready && guess < surer, $"{offered} {s.Shells} {mortarNoise} {close} {guess} {surer}");
 
         manned.Clear(); manned.Add("mines");
         Contact(40f);
+        s.Noise = 15f;
         float ammo = s.Ammo = 6f;
         s.ResolveThreat();
         bool pushed = s.Threat.Active && s.Threat.Distance == 65f && s.Ammo == ammo - TankSim.AmmoPerMine;
@@ -151,9 +155,8 @@ public static class TitanTests
         s.Shells = 4f; s.Ammo = 4f; s.Hull = 90f; s.Noise = 40f;
         s.Threat.Active = true; s.Threat.Distance = 5f;
         s.ResolveThreat();
-        var impact = s.Events.Last();
-        Check("close range: the belly gun still halves an impact and the torpedo is still on the impact card, which offers no mortar",
-            s.Hull == 84f && Option(impact, "TORPEDO") is { Enabled: true } && Option(impact, "MORTAR") == null && Option(impact, "FIRE BOTH") == null && Option(impact, "BRACE") != null);
+        Check("close range: the belly gun still halves an impact, the torpedo can be fired, the mortar and both cannons cannot, and no card asks",
+            s.Hull == 84f && s.WhyNot("torpedo") == "" && s.WhyNot("mortar") != "" && s.WhyNot("salvo") != "" && s.Events.Count == 0 && s.Sights.Take());
         s.Threat.Active = false;
 
         // nobody has to be told: the zones find the new posts
@@ -228,10 +231,10 @@ public static class TitanTests
         var face = Iso.ToScreen(door.Cell) + new Vector2(0, -30);
         t.Select(t.Crew[1]);
         t.Click(face);
-        bool refused = t.Planning && t.Hint.Contains("does not open") && t.Crew[1].Post?.Cell != door.Cell;
+        bool refused = t.Planning && t.Hint.Contains("is shut") && t.Crew[1].Post?.Cell != door.Cell;
         t.Select(null);
         t.Click(face);
-        bool card = t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Title == door.Name && t.Cycle.Current.Options.Count == 2;
+        bool card = t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Title == door.Name && t.Cycle.Current.Options.Count == 3 && !t.Cycle.Current.Options[1].Enabled;
         if (card) t.Cycle.Choose(0);
         bool filed = t.Sim.Story.Dossier.Any(r => r.Id == "door_" + door.Id);
         Check("doors: clicking a sealed bulkhead opens its card; nobody can be posted to one", refused && card && filed && t.Planning, $"{refused} {card} {filed}");

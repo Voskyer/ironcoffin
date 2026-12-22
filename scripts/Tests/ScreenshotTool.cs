@@ -10,6 +10,8 @@ namespace IronCoffin.Tests;
 /// <summary>Dev helper: `godot --path . -- --shots=<dir>` walks the menu, Phase 1 and the tank, saves PNGs, quits.
 /// Add `--poses-only` to stop after the crew-pose shots, or `--stewards-only` for Phase 1 and the Steward states alone.
 /// `--pods-only` stops after the hypersleep bay of the starting ship (v0.17).
+/// `--gunnery-only` is Mission 1 at the gunnery station, a contact, an ambush and the country in the scope (v0.19).
+/// `--rooms-only` stops after the eight rooms behind the sealed doors (v0.19).
 /// `--polish-only` stops after the plates, drill pods, table and speaking portraits (v0.14).
 /// It hangs off the root window so it survives the menu -> game scene change.</summary>
 public partial class ScreenshotTool : Node
@@ -79,9 +81,10 @@ public partial class ScreenshotTool : Node
         st.Commander.PlaceAt(0, new Vector2I(27, 8));
         foreach (var c in st.Crew.Where(c => c.Id != "volkova" || OS.GetCmdlineUserArgs().Contains("--all-aboard"))) c.Status = CrewStatus.Boarded;
         bool mission = OS.GetCmdlineUserArgs().Contains("--mission-only");
-        main.PlayOpening = mission;
+        main.PlayOpening = mission || OS.GetCmdlineUserArgs().Contains("--gunnery-only");
         ship.Seal();
         var t = main.Tank;
+        if (OS.GetCmdlineUserArgs().Contains("--gunnery-only")) { await GunneryShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (mission) { await MissionShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         t.Cycle.WatchDelay = 0.05f;
         t.SetDeck(2);
@@ -121,6 +124,7 @@ public partial class ScreenshotTool : Node
         t.Cycle.Choose(0);
         await Shot("phase2_sealed_door_listen");
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
+        if (OS.GetCmdlineUserArgs().Contains("--rooms-only")) { await RoomShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--polish-only")) { await PolishShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         await HullShots.Run(t, Shot);
         if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); App.I.Quit(); return; }
@@ -143,13 +147,14 @@ public partial class ScreenshotTool : Node
         t.ToggleSilent();
         t.Sim.ContactChance = 1f;
         t.EndDay();
-        for (int i = 0; i < 200 && t.Cycle.Phase != DayPhase.Event; i++) t.Tick(1.0 / 30.0);
-        await Shot("phase2_event_modal");
+        for (int i = 0; i < 200 && t.Cycle.Phase is not (DayPhase.Event or DayPhase.Action); i++) t.Tick(1.0 / 30.0);
+        await Shot("phase2_clock_stops_for_a_contact");
         // day 2: the galley has something to say about what was in the bays
         for (int i = 0; i < 4000 && t.Cycle.Phase != DayPhase.Morning && t.Cycle.Phase != DayPhase.GameOver; i++)
         {
             t.Tick(1.0 / 30.0);
             if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
+            else if (t.Cycle.Phase == DayPhase.Action) t.CarryOn();
         }
         for (int i = 0; i < 20; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         t.GetChildren().OfType<TerminalOverlay>().First().SkipPrint();
@@ -215,6 +220,9 @@ public partial class ScreenshotTool : Node
 
     async Task Shot(string name)
     {
+        // a walk through one thing alone does not wait for the pictures of everything on the way to it
+        if (OS.GetCmdlineUserArgs().Contains("--rooms-only") && !name.StartsWith("room")) return;
+        if (OS.GetCmdlineUserArgs().Contains("--gunnery-only") && !name.StartsWith("gun_")) return;
         for (int i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
         var img = GetViewport().GetTexture().GetImage();

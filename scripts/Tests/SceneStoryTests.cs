@@ -61,7 +61,7 @@ public static class SceneStoryTests
         Check("periscope: every sighting sets A.E.G.I.S.'s claim beside what was seen", page != null && page.Claim != "" && page.Claim != page.Text);
         Check("periscope: the sighting is remembered (flag, breakfast topic) and costs battery and noise",
             sim.Story.Has("saw_" + fix.What.Id) && sim.Story.Has("used_scope") && sim.Overnight.Contains("scope")
-            && Mathf.IsEqualApprox(scope.Charge, before - Phase2.Periscope.FixCharge) && scope.NoiseToday >= Phase2.Periscope.RaiseNoise + Phase2.Periscope.FixNoise);
+            && Mathf.IsEqualApprox(scope.Charge, before - Phase2.Periscope.FixCharge) && scope.NoiseToday >= Phase2.Periscope.RaiseNoise + Phase2.Periscope.FixNoise, $"{fix.What.Id} {sim.Story.Has("saw_" + fix.What.Id)} {sim.Overnight.Contains("scope")} {before} -> {scope.Charge} noise {scope.NoiseToday}");
         int after = sim.Story.Dossier.Count;
         for (int i = 0; i < 60; i++) scope.Tick(1f / 30f);
         Check("periscope: the same shape is not filed twice", sim.Story.Dossier.Count == after);

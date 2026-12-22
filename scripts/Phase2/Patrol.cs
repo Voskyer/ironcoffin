@@ -37,7 +37,7 @@ public static class InspectSpots
                 foreach (var f in new[] { Facing.NE, Facing.NW, Facing.SE, Facing.SW })
                 {
                     var n = c + (Vector2I)f.Grid();
-                    bool good = g.IsWall(n.X, n.Y) ? TankLayout.TallWall(g, n) : g.IsProp(n.X, n.Y) && !Leave[d].Contains(g.At(n));
+                    bool good = g.IsWall(n.X, n.Y) ? TankLayout.TallWall(g, n) : g.IsProp(n.X, n.Y) && !Leave.GetValueOrDefault(d, "~").Contains(g.At(n));
                     if (!good) continue;
                     found.Add(new InspectSpot(GridPos.Of(d, c), f));
                     break;
@@ -161,6 +161,9 @@ public partial class TankScene
         var taken = Crew.Where(o => o != c).SelectMany(o => new[] { o.GridPos, o.Destination ?? o.GridPos }).ToHashSet();
         if (c.IsSteward && Sim.StageOf(c) >= StewardStage.Logging && _whim.NextDouble() < 0.6 && Stare(c, w, deck, taken)) return true;
         float reach = rounds ? 9f : 6f;
+        // once a sealed room is open, somebody on rounds looks in now and then
+        var open = Enumerable.Range(Rooms.First, Decks.Count - Rooms.First).Where(r => Rooms.Main(r) == deck && Rooms.Open(Sim, r)).ToList();
+        if (rounds && open.Count > 0 && _whim.NextDouble() < 0.3) deck = open[_whim.Next(open.Count)];
         var near = InspectSpots.On(deck).Where(s => !taken.Contains(s.At) && !w.Seen.Contains(s.At) && s.At != c.GridPos)
             .Select(s => (s, far: c.Deck == deck ? c.Pos.DistanceTo(s.At.Cell) : 0f)).Where(k => k.far <= reach && (k.far > 1.5f || c.Deck != deck)).Select(k => k.s).ToList();
         if (near.Count == 0) { w.Seen.Clear(); return false; }

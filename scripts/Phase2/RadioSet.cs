@@ -40,7 +40,7 @@ public sealed partial class RadioSet
     public bool Manned => _sim.Staffed("radio");
     public string Refusal => Powered ? "" : "SILENT RUNNING: the set is dark. Restore power to tune.";
 
-    public IEnumerable<Transmission> OnAir => _all.Where(t => t.Fits(_sim) && (t.Cast == "" || _sim.Lost.Any(c => c.Id == t.Cast)));
+    public IEnumerable<Transmission> OnAir => _all.Where(t => t.Alone == _sim.Alone && t.Fits(_sim) && (t.Cast == "" || _sim.Lost.Any(c => c.Id == t.Cast)));
 
     public float StrengthOf(Transmission t, float mhz)
     {

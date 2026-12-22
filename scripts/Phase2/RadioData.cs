@@ -9,7 +9,7 @@ namespace IronCoffin.Phase2;
 /// <summary>One broadcast on the band. Loaded from res://data/radio/*.json (see the README in that folder).</summary>
 public sealed class Transmission : StoryEntry
 {
-    public string Source = "UNKNOWN", Kind = "voice";
+    public string Source = "UNKNOWN", Kind = "voice", Sound = "voice";
     public string Clue => Note;
     public float Freq, Strength = 0.8f, Width = 0.5f, Stress, Compliance;
     /// <summary>For broadcasts written once and spoken by whichever crewmate was left behind: that crewmate's id.</summary>
@@ -23,6 +23,7 @@ public sealed class Transmission : StoryEntry
             Width = Mathf.Max(0.1f, Sv.F(d, "width", 0.5f)), Stress = Sv.F(d, "stress"), Compliance = Sv.F(d, "compliance"), Cast = Sv.S(d, "cast"),
         }.Read<Transmission>(file, d);
         t.Note = Sv.S(d, "clue");
+        t.Sound = Sv.S(d, "sound", t.Kind);
         return t;
     }
 

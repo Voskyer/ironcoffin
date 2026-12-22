@@ -31,7 +31,7 @@
       "clue": "The command band runs a daily test. Its wording is not reassuring."
     },
     {
-      "id": "relay_handshake", "freq": 121.5, "source": "COMMAND RELAY", "kind": "command", "strength": 0.75, "width": 0.5, "day_from": 2,
+      "id": "relay_handshake", "freq": 121.5, "source": "COMMAND RELAY", "kind": "command", "sound": "burst", "strength": 0.75, "width": 0.5, "day_from": 2,
       "title": "A.E.G.I.S. reporting upstream",
       "text": "RELAY HANDSHAKE. UNIT 01 REPORTS CREW COMPLIANCE {compliance}. STEWARDS ON STANDBY. REQUEST AUTHORISATION TO PROCEED. ... AUTHORISATION WITHHELD. HOLD.",
       "clue": "A.E.G.I.S. reports our compliance score to something upstream and asks permission to 'proceed'. So far it has been told to hold.",
@@ -44,13 +44,13 @@
       "effects": { "flags": [ "proof_budget" ] }
     },
     {
-      "id": "margin_ping", "freq": 125.4, "source": "ENCRYPTED BURST", "kind": "tone", "strength": 0.6, "width": 0.4, "day_from": 3, "title": "A burst that decodes",
+      "id": "margin_ping", "freq": 125.4, "source": "ENCRYPTED BURST", "kind": "tone", "sound": "burst", "strength": 0.6, "width": 0.4, "day_from": 3, "title": "A burst that decodes",
       "text": "(Three seconds of shriek. The set's decoder ticks, and types:) UNIT 01. COMPLIANCE {compliance}. STEWARD POSTURE BANDS: BELOW 40 OBSERVE. BELOW 30 CORRECT. BELOW 20 CONTAIN. ACT ONE BAND PER DAY. DO NOT INFORM CARGO.",
       "clue": "The Stewards turn on us in steps set by our Compliance: watching below 40, interfering below 30, sealing doors below 20, one step a day. We are 'cargo'.",
       "claim": "The Stewards have no standing orders regarding the crew.", "effects": { "flags": [ "proof_posture_bands" ] }
     },
     {
-      "id": "hatch_ping", "freq": 116.6, "source": "ENCRYPTED BURST", "kind": "tone", "strength": 0.62, "width": 0.4, "day_from": 4, "title": "A count of hatches",
+      "id": "hatch_ping", "freq": 116.6, "source": "ENCRYPTED BURST", "kind": "tone", "sound": "burst", "strength": 0.62, "width": 0.4, "day_from": 4, "title": "A count of hatches",
       "text": "(A burst, then the decoder:) SECTOR HATCH EVENTS THIS PERIOD: SEVENTEEN. CREW LOSSES ATTRIBUTED TO ATMOSPHERE: ZERO. RECOMMENDATION: CONTINUE TO DESCRIBE ATMOSPHERE AS LETHAL.",
       "clue": "Seventeen hulls have opened their hatches. Nobody died of the air.", "claim": "Outside is lethal to all life.",
       "effects": { "flags": [ "proof_hatch_count" ] }

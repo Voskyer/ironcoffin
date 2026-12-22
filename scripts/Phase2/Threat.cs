@@ -8,6 +8,8 @@ public sealed class Threat
     public bool Active;
     public float Distance = 100f, Bearing;
     public string Kind = "";
+    /// <summary>The ambush it came out of (an encounter's id): its guns have words of their own until it moves.</summary>
+    public string Scene = "";
     public static readonly string[] Kinds = { "HUNTER-KILLER", "SCAVENGER SWARM", "UNKNOWN MASS", "ENEMY WALKER" };
 }
 
@@ -30,13 +32,15 @@ public sealed partial class TankSim
             t.Distance = 80f + (float)Roll() * 20f;
             t.Bearing = (float)(Roll() * 360.0);
             t.Kind = Threat.Kinds[(int)(Roll() * Threat.Kinds.Length) % Threat.Kinds.Length];
-            Events.Enqueue(ContactEvent());
+            t.Scene = "";
+            Spotted();
             return;
         }
 
         // noise draws it in; silence makes it lose the scent
         t.Distance = Mathf.Clamp(t.Distance - (Noise - 15f) * 2.2f, 0f, 130f);
         t.Bearing = Mathf.PosMod(t.Bearing + 25f, 360f);
+        t.Scene = "";
         if (t.Distance >= 120f)
         {
             t.Active = false;
@@ -47,7 +51,8 @@ public sealed partial class TankSim
         {
             LayMine();
             HoldOff();
-            if (RadarOnline) Say($"RADAR: {t.Kind} holding at range {t.Distance:0}, bearing {t.Bearing:000}.", false);
+            if (RadarOnline) Say($"RADAR: the echo has moved, now {Sights.Rough(t.Bearing).ToLower()} of us. The old fix is no good.", false);
+            Sights.Moved();
             return;
         }
         float damage = ImpactDamage();
@@ -56,6 +61,15 @@ public sealed partial class TankSim
         Overnight.Add("impact");
         Thud?.Invoke();
         Say($"HULL IMPACT during the {WatchNames[Watch]}. Hull {Hull:0}%.{(damage < GunTable.Hull("impact_damage") * GunTable.ClassDamage(t.Kind) ? " The gunner kept the worst of it off." : "")}");
-        Events.Enqueue(HullImpactEvent());
+        Sights.Moved();
+        Sights.Report = "THUD. THUD. IT IS ON THE HULL. BOLTERS, OR SILENCE.";
+    }
+
+    /// <summary>A new contact. Nobody gets a menu: the clock stops, and what is done about it is done at the gunnery station.</summary>
+    void Spotted()
+    {
+        Say(RadarOnline ? $"RADAR: a new echo, roughly {Sights.Rough(Threat.Bearing).ToLower()}. It hunts by sound. Noise {Noise:0}."
+            : $"SOMETHING OUTSIDE: a long scrape down the outer hull, then nothing. {(RadarJammed ? "The radar shows nothing but snow." : "The radar is dark.")}");
+        Sights.Moved();
     }
 }

@@ -8,8 +8,8 @@ using IronCoffin.Phase2;
 
 namespace IronCoffin.Tests;
 
-/// <summary>From the firing card on (`--mission-only`): the shot, the ping, the Small Mercy, the new course, the first supper, a full
-/// personnel file, an ambush card and its after-action line, and the codex with earned pages.</summary>
+/// <summary>From the range on (`--mission-only`): the shot, the ping, the Small Mercy, the new course, the first supper, a full
+/// personnel file, an ambush at the gunnery station, and the codex with earned pages.</summary>
 public static class CampaignShots
 {
     const float Dt = 1f / 30f;
@@ -26,6 +26,7 @@ public static class CampaignShots
                 if (seen.Add(t.Cycle.Current.Title)) await shot($"twist_{seen.Count}");
                 t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled));
             }
+            else if (t.Cycle.Phase == DayPhase.Action) { if (s.Sights.Now != null) Gunner.Fight(s, t.Cycle, t.Scope); if (t.Cycle.Phase == DayPhase.Action) t.CarryOn(); t.Tick(Dt); }
             else t.Tick(Dt);
         }
         await shot("new_course");
@@ -39,6 +40,7 @@ public static class CampaignShots
         {
             t.Tick(Dt);
             if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled));
+            else if (t.Cycle.Phase == DayPhase.Action) t.CarryOn();
         }
         await shot("mission_2_morning");
         if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Obey);
@@ -52,14 +54,7 @@ public static class CampaignShots
         await shot("file_full");
         t.CloseFile();
         s.Shells = 6f; s.Ammo = 9f;
-        foreach (string id in new[] { "siege_walker_wall", "boarders" })
-        {
-            t.Cycle.Interrupt(s.EncounterCard(RouteData.Encounters.First(e => e.Id == id)));
-            await shot("ambush_" + id);
-            t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled));
-            await shot("after_" + id);
-            while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled));
-        }
+        await GunneryShots.Ambush(t, shot);
         t.OpenCodex(); await shot("codex_earned");
     }
 }

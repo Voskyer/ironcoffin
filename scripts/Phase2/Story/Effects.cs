@@ -95,7 +95,7 @@ public static class Effects
             "random" => mates.Count == 0 ? crew.Take(1) : new[] { mates[(int)(s.Roll() * mates.Count) % mates.Count] },
             "expendable" => crew.Where(c => c == s.Expendable),
             "rivals" => s.TopRivals() is { } r ? new[] { r.a, r.b } : Array.Empty<CrewMember>(),
-            "deck3" => crew.Where(c => c.Deck == 2),
+            "deck3" => crew.Where(c => Rooms.Main(c.Deck) == 2),
             _ => Array.Empty<CrewMember>(),
         };
         return pick.ToList();

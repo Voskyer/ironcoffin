@@ -68,9 +68,10 @@ public static class MissionTests
 
         float km = s.March.WatchesLeft;
         HoloTests.Watching(t); // ends the day and looks at the map while it runs
-        for (int i = 0; i < 4000 && t.Cycle.Phase is DayPhase.Resolving or DayPhase.Event; i++)
+        for (int i = 0; i < 4000 && Gunner.Running(t.Cycle); i++)
         {
             t.Tick(Dt);
+            t.CarryOn();
             if (t.Cycle.Phase != DayPhase.Event) continue;
             Settle(t);
             t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));

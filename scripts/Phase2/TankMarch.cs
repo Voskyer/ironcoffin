@@ -56,7 +56,7 @@ public partial class TankScene
 
     public void ToggleRoute()
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) return; // while the watches run the map can only be watched
+        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) return; // while the watches run the map can only be watched
         if (!Sim.March.HasMission && !RouteOpen) { Refuse("No mission on the table. The next one comes with the morning traffic."); return; }
         bool open = !RouteOpen;
         CloseSheets();
@@ -106,7 +106,7 @@ public partial class TankScene
     }
 
     /// <summary>Every sheet and console that can lie over the deck.</summary>
-    void CloseSheets()
+    public void CloseSheets()
     {
         CareOpen = RadioOpen = DutyOpen = GunsOpen = IntercomOpen = false;
         if (Opening == null) RouteOpen = false;
@@ -133,7 +133,7 @@ public partial class TankScene
         bool power = !Sim.SilentRunning;
         float wanted = HullMotion.Force(Motion);
         bool step = Walk.Tick(dt, wanted);
-        var mix = DeckMix.For(CurrentDeck, Walk.Force, power, Sim.GaugeHeat, Settings.Rumble);
+        var mix = DeckMix.For(Rooms.Main(CurrentDeck), Walk.Force, power, Sim.GaugeHeat, Settings.Rumble);
         if (Sfx != null)
         {
             if (_wasMoving && wanted <= 0f) Sfx.Hush(WalkCycle.Settle, MarchSounds); // the last echo and the engines die with the sway
@@ -159,7 +159,7 @@ public partial class TankScene
                 if (mix.Ping > 0f && Sim.RadarOnline) Sfx.Play("ping", DeckMix.Db(mix.Ping));
             }
         }
-        return Walk.Offset(CurrentDeck, Settings.Rumble);
+        return Walk.Offset(Rooms.Main(CurrentDeck), Settings.Rumble);
     }
 
     public override void _ExitTree()
@@ -172,7 +172,7 @@ public partial class TankScene
     Color Lighting()
     {
         if (Sim.SilentRunning) return new Color(0.45f, 0.5f, 0.65f);
-        return AlertGlow.Tint(Alert);
+        return Rooms.Is(CurrentDeck) ? AlertGlow.Tint(Alert) * Rooms.Plan(CurrentDeck).Light : AlertGlow.Tint(Alert);
     }
 
     void TickAlert(float dt)
@@ -185,7 +185,7 @@ public partial class TankScene
     // ---------- the intercom ----------
     public void ToggleIntercom()
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) return;
+        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) return;
         bool open = !IntercomOpen;
         CloseSheets();
         IntercomOpen = open;
@@ -196,7 +196,7 @@ public partial class TankScene
     /// <summary>Press the key for a deck and speak to whoever picks up.</summary>
     public Exchange CallDeck(int deck)
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) return null;
+        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) return null;
         var said = Intercom.Call(Mathf.Clamp(deck, 0, 2));
         Sfx?.Play("squelch", -6f);
         if (said.Who != null) Speak(said.Who, said.Text); else Voice = null;
@@ -214,7 +214,7 @@ public partial class TankScene
     /// <summary>Between watches: does another deck want something?</summary>
     void ListenIn()
     {
-        if (Intercom.Listen(CurrentDeck) is not { } call) return;
+        if (Intercom.Listen(Rooms.Main(CurrentDeck)) is not { } call) return;
         Incoming = call;
         IncomingFor = 0f;
         Sfx?.Play("squelch", -5f, Intercom.Warnings.Contains(call.Kind) ? 1.12f : 0.95f);
@@ -225,7 +225,7 @@ public partial class TankScene
     {
         if (Incoming == null || RouteOpen || Cycle.Phase == DayPhase.Event) return; // a card or the map covers it: let it be read afterwards
         IncomingFor += dt;
-        if (IncomingFor < IncomingTime && Cycle.Phase is DayPhase.Resolving or DayPhase.Planning) return;
+        if (IncomingFor < IncomingTime && Cycle.Phase is DayPhase.Resolving or DayPhase.Planning or DayPhase.Action) return;
         Incoming = null;
         Sfx?.Play("squelch_end", -14f);
     }

@@ -68,10 +68,9 @@ public static class Synth
         One("tune", Ui, 0.22f, t => (Sin(t, 300 + 4200 * t * t) * 0.3f + Noise() * 0.12f) * Env(t, 0.22f));
         One("squelch", Ui, 0.28f, t => (t < 0.05f ? Noise() * 0.7f : Noise() * 0.16f * Decay(t - 0.05f, 9f)) * Env(t, 0.28f) + Sin(t, 1420) * 0.12f * (t is > 0.05f and < 0.11f ? 1f : 0f), 3800f);
         One("squelch_end", Ui, 0.16f, t => Noise() * (t < 0.1f ? 0.3f : 0.6f) * Env(t, 0.16f), 3200f);
-        Loop("static", Ui, 2f, t => Noise() * (0.42f + 0.18f * Mathf.Sin(t * 37)) + (Rng.NextDouble() < 0.0015 ? 0.9f : 0f), 5200f, noisy: true);
+        Loop("static", Ui, 3f, t => Noise() * (0.3f + 0.05f * Sin(t, 1f / 3f)) + (Rng.NextDouble() < 0.0004 ? 0.5f : 0f), 2600f, noisy: true); // softer, duller hiss: it is on for minutes at a time
         Loop("carrier", Ui, 1f, t => Sin(t, 620) * (0.32f + 0.06f * Sin(t, 6)) + Sin(t, 1240) * 0.05f);
-        Loop("garble", Ui, 2f, t => Saw(t, 118 + 22 * Sin(t, 1.5f)) * (0.5f + 0.5f * Sin(t, 3.5f)) * Mathf.Abs(Sin(t, 0.5f)) * 0.5f
-                                    + Sin(t, 640 + 260 * Sin(t, 2.5f)) * 0.12f, 1500f);
+        RadioVoices.Build((name, sec, f, cut) => Loop(name, Ui, sec, f, cut, noisy: true), Noise);
         return s;
     }
 

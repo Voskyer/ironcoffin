@@ -115,7 +115,7 @@ public partial class RadioPanel : CanvasLayer
 
     void TuneTo(float mhz)
     {
-        if (!Tank.Planning) return;
+        if (!Tank.AtInstruments) return;
         float before = Radio.Frequency;
         if (!Radio.Tune(mhz)) { Tank.Hint = Radio.Refusal; return; }
         _blip -= Mathf.Abs(Radio.Frequency - before);
@@ -126,8 +126,8 @@ public partial class RadioPanel : CanvasLayer
 
     public override void _Process(double delta)
     {
-        bool show = Tank.Planning && Tank.RadioOpen;
-        if (_root.Visible && !show) Sfx.I?.StopLoops("static", "carrier", "garble");
+        bool show = Tank.AtInstruments && Tank.RadioOpen;
+        if (_root.Visible && !show) Sfx.I?.StopLoops(RadioVoices.Everything);
         _root.Visible = show;
         if (!show) return;
         if (Wanted != _mode) Show(Wanted);
@@ -159,12 +159,12 @@ public partial class RadioPanel : CanvasLayer
         var (tx, s) = Radio.Best();
         bool locked = Radio.LockProgress >= 1f && tx != null;
         var sfx = Sfx.I;
-        if (_mode > 0 || !Radio.Powered) sfx?.StopLoops("static", "carrier", "garble");
+        if (_mode > 0 || !Radio.Powered) sfx?.StopLoops(RadioVoices.Everything);
         else
         {
-            sfx?.Loop("static", 0.05f + 0.4f * (1f - s));
-            sfx?.Loop("carrier", s * (locked ? 0.07f : 0.22f), 0.85f + s * 0.3f);
-            sfx?.Loop("garble", locked && tx.Kind is "voice" or "distress" or "numbers" or "command" ? 0.3f : 0f, tx?.Kind == "numbers" ? 0.8f : 1f);
+            sfx?.Loop("static", RadioVoices.Static(s));
+            sfx?.Loop("carrier", RadioVoices.Carrier(s, locked), 0.85f + s * 0.3f);
+            foreach (string name in RadioVoices.Names) sfx?.Loop("rx_" + name, tx?.Sound == name ? RadioVoices.Voice(s, locked) : 0f, RadioVoices.Pitch(s, locked));
         }
         if (!Radio.Powered) { _source.Text = "SET DARK"; _speech.Text = "No power to the receiver."; return; }
         if (tx == null || s < 0.08f)
@@ -236,5 +236,5 @@ public partial class RadioPanel : CanvasLayer
         GetViewport().SetInputAsHandled();
     }
 
-    public override void _ExitTree() => Sfx.I?.StopLoops("static", "carrier", "garble");
+    public override void _ExitTree() => Sfx.I?.StopLoops(RadioVoices.Everything);
 }

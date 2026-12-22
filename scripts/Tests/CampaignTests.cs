@@ -45,11 +45,16 @@ public static class CampaignTests
                     var s = Rig(seed).Sim;
                     s.Shells = 6f; s.Ammo = 9f;
                     if (seed % 2 == 0) s.StaffCount = _ => 0; // the crew have to run for it
-                    var card = s.EncounterCard(e);
+                    // the same steps as in the game: the card says TO THE GUNS, the station does the rest
+                    s.SpawnContact(e.Foe, e.FoeRange, e.Id);
+                    s.Threat.Bearing = o.Gun == "mgbelly" ? 200f : 90f;
+                    if (o.Gun is "cannon2" or "mgbelly") s.StaffCount = id => id == o.Gun ? 1 : 0;
+                    string key = o.Gun switch { "cannon2" => "cannon", "mgbelly" => "bolters", _ => o.Gun };
+                    if (s.WhyNot(key) is { Length: > 0 } why) { bad.Add($"{e.Id}/{o.Gun}: {why}"); break; }
                     float shells = s.Shells, ammo = s.Ammo;
-                    string said = card.Options[i].Apply();
+                    s.Trigger(key);
                     var shot = s.Gunlog.Shots.LastOrDefault();
-                    if (shot == null || shot.Weapon != o.Gun || said != s.Fill(shot.Hit ? o.Text : o.MissText)) { bad.Add($"{e.Id}/{o.Gun}: not logged or wrong words"); break; }
+                    if (shot == null || shot.Weapon != o.Gun || !s.Sights.Report.StartsWith(s.Fill(shot.Hit ? o.Text : o.MissText))) { bad.Add($"{e.Id}/{o.Gun}: not logged or wrong words"); break; }
                     if (GunTable.N(o.Gun, "shells") + GunTable.N(o.Gun, "ammo") <= 0f || shot.Shells != GunTable.N(o.Gun, "shells") || shot.Ammo != GunTable.N(o.Gun, "ammo")) bad.Add($"{e.Id}/{o.Gun}: wrong price");
                     if (shot.AfterAction == "") bad.Add($"{e.Id}: no after-action line");
                     if (shot.Hit) hit = true; else miss = true;
@@ -61,11 +66,12 @@ public static class CampaignTests
         Check("ambush: all eight ways of shooting are used, at their own price, and every shot is in the gunnery log", bad.Count == 0 && all.All(guns.Contains) && hits > 0 && misses >= hits / 2, $"{hits} shots, {misses} seen to miss. {string.Join("; ", bad.Take(4))}");
         var dry = Rig(3).Sim;
         dry.Shells = 0f; dry.Ammo = 0f;
-        Check("ambush: with empty racks every gun is shut and there is still a way out", RouteData.Encounters.Where(e => e.Kind == "enemy").All(e => { var c = dry.EncounterCard(e); return e.Options.Select((o, i) => o.Gun == "" || !c.Options[i].Enabled).All(x => x) && c.Options[^1].Enabled; }));
+        Check("ambush: with empty racks every gun is shut and there is still a way out", RouteData.Encounters.Where(e => e.Foe != "").All(e => { bool out_ = dry.EncounterCard(e).Options[^1].Enabled; dry.SpawnContact(e.Foe, e.FoeRange, e.Id); return TankSim.FireKeys.All(k => dry.WhyNot(k) != "") && out_; }));
+        Check("ambush: no card offers a weapon; one option goes to the guns, the rest are ways round", RouteData.Encounters.Where(e => e.Foe != "").All(e => { var c = Rig(4).Sim.EncounterCard(e); return c.Options.Count(o => o.Label == RouteData.Line("fight")) == 1 && c.Options.All(o => !o.Label.Contains("FIRE") && !o.Label.Contains("SHELL")); }));
         Check("ambush: eight or more new ones, fifteen or more new strange things, ten or more halts", RouteData.Encounters.Count(e => e.Kind == "enemy" && e.Options.Any(o => o.Gun != "")) >= 8 && RouteData.Encounters.Count(e => e.File.Contains("intrigue") && e.Kind == "anomaly") >= 15 && RouteData.HaltEvents.Count >= 10,
             $"{RouteData.Encounters.Count} on the road, {RouteData.HaltEvents.Count} at halts");
         var big = Rig(5).Sim;
-        big.Threat.Active = true; big.Threat.Kind = "HUNTER-KILLER"; float plain = big.HitChance;
+        big.Threat.Active = true; big.Threat.Kind = "HUNTER-KILLER"; big.Sights.Ping(); float plain = big.HitChance;
         big.Threat.Kind = "SIEGE WALKER"; float tall = big.HitChance;
         big.Threat.Kind = "BOARDING SWARM"; float small = big.HitChance;
         Check("ambush: a siege walker is easier to hit than a hunter, a swarm harder", tall >= plain && plain > small, $"{tall:0.00} {plain:0.00} {small:0.00}");
@@ -196,7 +202,9 @@ public static class CampaignTests
     public static void Run(Main main)
     {
         bool rested = false, attacked = false, held = true, saved = false;
-        int runs = 0, days = 0;
+        int runs = 0, days = 0, ranges = 0;
+        bool crowd = false;
+        var halts = new List<int>();
         for (int go = 0; go < 3; go++)
         {
             var t = MissionTests.Board(main);
@@ -205,21 +213,33 @@ public static class CampaignTests
             t.Opening.Skip();
             t.TakeRoad(go != 1);
             t.CommitRoad();
+            int stops = 0;
+            bool range = false;
             for (int i = 0; i < 60000 && !s.MustPlot; i++)
             {
                 if (t.Planning) { held &= s.AtStations; t.ToggleCare(); held &= !t.CareOpen; t.EndDay(); }
                 t.Tick(Dt);
                 rested |= AtHomeNow(t);
                 attacked |= s.Threat.Active;
-                held &= t.Cycle.Phase is DayPhase.Planning or DayPhase.Resolving or DayPhase.Event;
+                held &= t.Planning || Gunner.Running(t.Cycle);
+                if (t.Cycle.Phase == DayPhase.Action)
+                {
+                    crowd |= !s.Alone && s.March.Done.Count == 0;
+                    foreach (var tx in t.Radio.OnAir) if (!tx.Alone) crowd = true;
+                    foreach (var f in t.Scope.Visible()) if (!f.Target && !f.What.Alone) crowd = true;
+                    if (s.OnRange) { range = true; Gunner.Fight(s, t.Cycle, t.Scope); } else stops++;
+                    t.CarryOn();
+                }
                 if (t.Cycle.Phase != DayPhase.Event) continue;
-                attacked |= t.Cycle.Current.Kind is "ambush" or "contact" or "impact";
+                attacked |= t.Cycle.Current.Kind == "ambush";
                 var card = t.Cycle.Current;
                 t.Cycle.Choose(card.Kind == "target" ? card.Options.FindIndex(o => o.Enabled) : card.Options.FindLastIndex(o => o.Enabled));
             }
-            for (int i = 0; i < 400 && !t.Planning; i++) { t.Tick(Dt); if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled)); }
+            for (int i = 0; i < 400 && !t.Planning; i++) { t.Tick(Dt); t.CarryOn(); if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindIndex(o => o.Enabled)); }
             rested |= AtHomeNow(t);
             days = Math.Max(days, s.Day);
+            halts.Add(stops); // the halts and the range itself
+            if (range) ranges++;
             if (s.MustPlot && s.March.MissionId == "relay_mast" && s.Story.Has("ally_met")) runs++;
             if (go > 0) continue;
             Check("mission 1: straight after the shot comes the unknown ping, then the Small Mercy, then split orders, then the map", t.Planning && s.MustPlot && t.RouteOpen && s.Story.Has("ally_met") && s.Story.Has("clue_far_ortho") && s.Story.Dossier.Any(d => d.Id == "mission_relay_mast"));
@@ -233,6 +253,8 @@ public static class CampaignTests
             Supper(main.Tank);
         }
         Check("mission 1: from the dispatch to the new course nobody eats, sleeps, washes or rests, on any road", !rested && held && runs == 3, $"{runs} of 3 runs, up to day {days}");
+        Check("mission 1: one day, from the dispatch to the shot, with three or four stops, on any road", days == 1 && ranges == 3 && halts.All(h => h + 1 is 3 or 4), $"day {days}, stops {string.Join(" ", halts.Select(h => h + 1))}, range reached {ranges} times");
+        Check("mission 1: nobody else is out there: no voice on the radio, no living soul in the scope, until the unknown ping", !crowd);
         Check("mission 1: no ambush and no contact on the way or at the range", !attacked);
         Haul(main);
         SaveGame.Delete();
@@ -261,6 +283,9 @@ public static class CampaignTests
                     case DayPhase.Morning: if (t.Aegis.AwaitingReply) t.Aegis.Answer(s.Day % 2 == 0 ? OrderReply.Obey : OrderReply.Defy); t.Cycle.CloseTerminal(); break;
                     case DayPhase.Briefing: while (t.Cycle.Briefing.Current is { } line) t.Cycle.Briefing.Answer(line, 0); t.Cycle.EndBriefing(); break;
                     case DayPhase.Event: t.Cycle.Choose(Careful(s, t.Cycle.Current)); break;
+                    case DayPhase.Action:
+                        Gunner.Fight(s, t.Cycle, t.Scope, s.OnRange ? 0f : 1f);
+                        if (t.Cycle.Phase == DayPhase.Action && !t.Cycle.CarryOn()) t.Tick(0.1); break;
                     case DayPhase.Planning or DayPhase.Opening when s.March.HasMission && !s.March.Underway && !s.March.OnTarget:
                         if (!t.RouteOpen) t.ToggleRoute();
                         t.TakeRoad(true); t.CommitRoad(); break;
@@ -287,7 +312,6 @@ public static class CampaignTests
 
     static int Careful(TankSim s, GameEvent c)
     {
-        if (c.Kind is "contact" or "impact" && c.Options[0].Enabled) return 0;
         if (c.Options[^1].Label != "PUSH ON") return c.Options.FindIndex(o => o.Enabled);
         string[] want = { s.Hull < 60f ? "PATCH" : "-", s.Water < 30f ? "FILL" : "-", s.Heat > 75f ? "LET THE CORE" : "-", "PUSH ON" };
         return want.Select(w => c.Options.FindIndex(o => o.Enabled && o.Label.StartsWith(w))).First(i => i >= 0);
@@ -307,9 +331,10 @@ public static class CampaignTests
         int km = s.March.Km, day = s.Day;
         t.Cycle.EndBriefing();
         bool slept = false, worked = false;
-        for (int i = 0; i < 20000 && t.Cycle.Phase is DayPhase.Resolving or DayPhase.Event; i++)
+        for (int i = 0; i < 20000 && Gunner.Running(t.Cycle); i++)
         {
             t.Tick(Dt);
+            t.CarryOn();
             slept |= people.Count(c => c.Activity == Activity.Sleeping) == people.Count;
             worked |= people.Any(c => c.Activity == Activity.Duty);
             if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));

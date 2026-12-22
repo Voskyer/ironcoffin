@@ -99,7 +99,7 @@
       "claim": "You are in the heaviest fighting of the campaign.", "note": "Not one crater.", "effects": { "flags": [ "proof_scope_no_craters" ] }
     },
     {
-      "id": "figure_suit", "shape": "figure", "requires": [ "abandoned" ], "title": "A suit, walking",
+      "id": "figure_suit", "shape": "suit", "requires": [ "abandoned" ], "title": "A suit, walking",
       "text": "A pressure suit walking toward the hull with the stiff care of somebody very tired. It stops at the edge of the hull noise, sits down, and puts its helmet between its knees.",
       "claim": "There is nobody outside.", "note": "It is one of ours. The patch on the shoulder is ours.", "effects": { "crew": { "stress": 6 } }
     },
@@ -161,7 +161,7 @@
       "claim": "Radar profile: {radar}.", "note": "Radar sees it and the eye does not. Or radar has been told what to see.", "effects": { "crew": { "stress": 6 } }
     },
     {
-      "id": "ghost_suit", "shape": "figure", "ghost": true, "title": "What sent the bearing",
+      "id": "ghost_suit", "shape": "suit", "ghost": true, "title": "What sent the bearing",
       "text": "On the bearing the voice gave you, a pressure suit stands with its radio held up to its helmet. The visor is open. There is nobody in it. The radio is transmitting.",
       "claim": "The bearing is clear.", "note": "The suit is {abandoned}'s. The voice is not in it.",
       "effects": { "flags": [ "proof_ghost_suit" ], "crew": { "stress": 8 } }

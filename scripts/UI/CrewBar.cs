@@ -130,7 +130,7 @@ public partial class CrewBar : PanelContainer
         {
             card.CustomMinimumSize = new Vector2(width, 0);
             card.Visible = Tank.Shown(c);
-            where.Text = $"D{c.Deck + 1} {Tank.Doing(c)}";
+            where.Text = $"{Rooms.Short(c.Deck)} {Tank.Doing(c)}";
             where.AddThemeColorOverride("font_color", c.Forced != null || c.CalledOut ? UiKit.Alarm : UiKit.Amber);
             mood.Text = MoodSense.Label(Tank.Sim, c);
             mood.AddThemeColorOverride("font_color", MoodPortrait.ToneOf(Tank.Sim, c));

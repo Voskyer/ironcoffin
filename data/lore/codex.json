@@ -82,15 +82,15 @@
       "title": "THE DUMPING GROUND",
       "source": "LOST SECTOR  //  RANGE ROAD",
       "requires": ["proof_dump"],
-      "text": "A hundred and twelve hulls of every tier up to Colossus, on clean ground, laid in rows. No craters, no tracks but the lorries'. The builder's plates have been unscrewed. Four holes each.\n\nThe hulls at the bottom of the stack are the oldest. The ones on top still have air in the hoses.",
-      "note": "There is room at the north end for about as many again. It has been levelled."
+      "text": "Old battle tanks, half-tracks, lorries and field guns, from armies that were gone before the first Titan was built. They lie in heaps on clean ground. No craters. Nobody fought here.\n\nThe ones at the bottom are the oldest. The ones on top still have fuel in them.",
+      "note": "At the north end the ground has been levelled for something much bigger than an army tank."
     },
     {
       "id": "first_anchor",
       "title": "THE OTHER PALE ANCHOR",
       "source": "BUILDER'S PLATE  //  RECOVERED",
       "requires": ["saw_first_anchor"],
-      "text": "Brass, four screws, one bent. COLOSSUS-IV. HULL NAME: PALE ANCHOR. YARD NUMBER 0411. Yours is bolted beside the hull hatch, and says the same, except for the yard number, which is 0412.\n\nIt lay under a folded leg, where a work party in a hurry would not see it, and where a work party that wanted it found might leave it.",
+      "text": "Brass, four screw holes, one bent. COLOSSUS-IV. HULL NAME: PALE ANCHOR. YARD NUMBER 0411. Yours is bolted beside the hull hatch, and says the same, except for the yard number, which is 0412.\n\nIt lay on top of a crate of plates in the back of an army lorry, among a hundred and eleven others. A work party in a hurry might have forgotten it there. So might one that wanted it found.",
       "note": "The plate on ours has been replaced at some time. The screws are newer than the hull."
     },
     {

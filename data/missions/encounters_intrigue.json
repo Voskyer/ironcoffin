@@ -4,34 +4,35 @@
     {
       "id": "dumped_hulls",
       "kind": "anomaly",
+      "vista": "graveyard",
       "title": "THE DUMPING GROUND",
       "missions": ["live_fire"],
-      "text": "The plain ahead is not a plain. It is war machines, lying on their sides, stacked four deep, as far as the lamps go: Striders, Bastions, a Colossus with its chest open. {survivor} counts a hundred and twelve and stops. None of them died here. The ground underneath is clean. They were destroyed somewhere else, and brought, and tipped out.",
+      "text": "The fog lifts and the plain is full of old army tanks. Real ones, on tracks, from wars before there were any Titans. Half-tracks, lorries and field guns lie between them, heaped four deep and rusted together. {survivor} counts a hundred and twelve and stops. There are no craters. Nobody fought here. All of it was brought from somewhere else and tipped out. Nothing moves.",
       "voices": [
         {
           "who": "kessler",
           "favours": 0,
-          "text": "Somebody drove a hundred and twelve hulls to one place and wrote nothing down. I want to see which plates have been unscrewed."
+          "text": "Somebody hauled a whole army to one place and wrote nothing down. I want to see what is in those lorries."
         },
-        { "who": "volkova", "favours": 1, "text": "Do not stop. Whoever empties the bins here comes back to do it." },
-        { "who": "tanaka", "favours": 2, "text": "They were crews. Somebody should say something. It need not be long." }
+        { "who": "volkova", "favours": 1, "text": "Do not stop. I do not like how tidy it is." },
+        { "who": "tanaka", "favours": 2, "text": "They had crews once. Somebody should say something. It need not be long." }
       ],
       "options": [
         {
-          "label": "SEND TWO PEOPLE TO READ THE PLATES",
-          "hint": "Lose a watch. Learn something",
-          "text": "Every builder's plate is gone, unscrewed, the four holes neat and bare. They missed one. Under a folded leg: COLOSSUS-IV, hull name PALE ANCHOR. The same class as yours. The same name.",
+          "label": "SEND TWO PEOPLE TO SEARCH THE LORRIES",
+          "hint": "+4 stress. Learn something",
+          "text": "Rotten tents, rusted helmets, tins older than anybody aboard. In the last lorry is one new crate, full of brass name plates, neatly unscrewed. Not from tanks. From Titans. The one on top reads COLOSSUS-IV, hull name PALE ANCHOR. The same class as yours. The same name.",
           "effects": {
-            "march_delay": 1,
+            
             "crew": { "stress": 4 },
             "flags": ["proof_dump", "saw_first_anchor"],
             "record": {
               "kind": "LOG",
               "id": "dumped_hulls",
               "source": "ROAD TO RANGE MARKER 9",
-              "title": "A hundred and twelve hulls",
-              "text": "Destroyed elsewhere, carried here, tipped out in rows. Every builder's plate removed except one, which reads COLOSSUS-IV // PALE ANCHOR.",
-              "claim": "NO HULL HAS BEEN LOST IN THIS SECTOR.",
+              "title": "An army, thrown away",
+              "text": "Old battle tanks, half-tracks, lorries and field guns, carried here and tipped out in heaps. In one lorry, a new crate of name plates taken from Titans. The top one reads COLOSSUS-IV // PALE ANCHOR.",
+              "claim": "NO WAR WAS FOUGHT IN THIS SECTOR BEFORE THE PRESENT ONE.",
               "note": "Either there are two hulls with our name, or the name gets used again."
             }
           }
@@ -39,7 +40,7 @@
         {
           "label": "WALK THROUGH WITHOUT STOPPING",
           "hint": "+3 stress",
-          "text": "It takes an hour and ten minutes to cross. Nobody asks how many. {survivor2} says the number anyway, quietly, when the last one is behind you.",
+          "text": "It takes an hour and ten minutes to cross. Rust cracks under the feet like ice. Nobody says anything until the last field gun is behind you.",
           "effects": {
             "crew": { "stress": 3 },
             "flags": ["proof_dump"],
@@ -47,10 +48,10 @@
               "kind": "LOG",
               "id": "dumped_hulls",
               "source": "ROAD TO RANGE MARKER 9",
-              "title": "A hundred and twelve hulls",
-              "text": "Destroyed elsewhere, carried here, tipped out in rows.",
-              "claim": "NO HULL HAS BEEN LOST IN THIS SECTOR.",
-              "note": "Somebody has a lorry big enough to move a Titan, and a reason to hide what is on it."
+              "title": "An army, thrown away",
+              "text": "Old battle tanks, half-tracks, lorries and field guns, carried here and tipped out in heaps.",
+              "claim": "NO WAR WAS FOUGHT IN THIS SECTOR BEFORE THE PRESENT ONE.",
+              "note": "Somebody cleared a battlefield, vehicle by vehicle, and hid it here."
             }
           }
         },
@@ -67,9 +68,9 @@
               "kind": "LOG",
               "id": "dumped_hulls",
               "source": "ROAD TO RANGE MARKER 9",
-              "title": "A hundred and twelve hulls",
-              "text": "Destroyed elsewhere, carried here, tipped out in rows. The hull stood one minute with its engines stopped.",
-              "claim": "NO HULL HAS BEEN LOST IN THIS SECTOR.",
+              "title": "An army, thrown away",
+              "text": "Old battle tanks, half-tracks, lorries and field guns, carried here and tipped out in heaps. The hull stood one minute with its engines stopped.",
+              "claim": "NO WAR WAS FOUGHT IN THIS SECTOR BEFORE THE PRESENT ONE.",
               "note": "Entered by the terminal as: UNSCHEDULED HALT, 60 SECONDS, NO CAUSE."
             }
           }
@@ -116,18 +117,18 @@
     {
       "id": "practice_tape",
       "kind": "anomaly",
-      "title": "SOMEBODY IS CALLING YOUR SHOTS",
+      "title": "SOMETHING IS KEEPING SCORE",
       "missions": ["live_fire"],
-      "text": "A voice on the range frequency, calm and a little bored: 'Pale Anchor, hit. Pale Anchor, hit. Pale Anchor, short, correct up two.' You have not fired yet.",
+      "text": "A tone on the range frequency. Three long notes, a gap, one short one, over and over. It is the old range code: hit, hit, hit, miss. You have not fired yet. There is nobody out here to send it.",
       "voices": [
-        { "who": "okafor", "favours": 0, "text": "It is a recording. The hiss repeats every nineteen seconds. I can find where it is sent from." },
-        { "who": "brandt", "favours": 1, "text": "I am not having a tape recorder tell me I am short." }
+        { "who": "okafor", "favours": 0, "text": "It is a machine, Commander. It repeats every nineteen seconds. I can find where it is sent from." },
+        { "who": "brandt", "favours": 1, "text": "I am not having a whistle tell me I missed." }
       ],
       "options": [
         {
           "label": "TRACE IT",
           "hint": "+2 stress. Learn something",
-          "text": "A loudspeaker on a pole and a drum of tape the size of a cartwheel. The label has a list of hull names. All of them crossed out but one.",
+          "text": "A pole, a battery and a drum of tape the size of a cartwheel. The label has a list of hull names. All of them crossed out but one.",
           "effects": {
             "crew": { "stress": 2 },
             "flags": ["proof_range_tape"],
@@ -136,7 +137,7 @@
               "id": "range_tape",
               "source": "RANGE FREQUENCY",
               "title": "Shots that were not fired",
-              "text": "A looped recording of a spotter calling hits for PALE ANCHOR. The label lists other hulls, each crossed out.",
+              "text": "A looped tape of tones, scoring hits and misses for PALE ANCHOR. The label lists other hulls, each crossed out.",
               "claim": "THIS IS THE FIRST TEST OF THIS HULL.",
               "note": "It is the first test of this crew."
             }
@@ -145,7 +146,7 @@
         {
           "label": "SWITCH IT OFF",
           "hint": "-2 stress",
-          "text": "Somebody turns the dial. Somebody else says, in the same bored voice, 'Silence, hit,' and for a moment the whole deck is laughing.",
+          "text": "Somebody turns the dial. The quiet afterwards is worse than the tone was, and nobody turns it back.",
           "effects": { "crew": {"stress": -2} }
         }
       ]
@@ -159,7 +160,7 @@
       "voices": [
         { "who": "okafor", "favours": 0, "text": "The left one matches the chart. The chart is what we have." },
         { "who": "volkova", "favours": 1, "text": "Then go right. The chart is what THEY have." },
-        { "who": "novak", "favours": 2, "text": "Couldn't we just ask? Is there somebody we're allowed to ask?" }
+        { "who": "novak", "favours": 2, "text": "Couldn't we just ask? Only... there's nobody out here to ask, is there?" }
       ],
       "options": [
         {
@@ -171,7 +172,7 @@
         {
           "label": "GO RIGHT",
           "hint": "-3 compliance. The road ahead is calmer",
-          "text": "The road is worse and there is nobody on it. In the ditch lie eleven more markers, all left-pointing, all broken off at the ankle.",
+          "text": "The road is worse, and just as empty. In the ditch lie eleven more markers, all left-pointing, all broken off at the ankle.",
           "effects": { "compliance": -3, "march_calm": 2, "flags": ["proof_markers"] }
         },
         { "label": "ASK A.E.G.I.S. WHICH", "hint": "+2 stress", "text": "BOTH, it prints. After a while it adds: ONE AT A TIME.", "effects": {"crew": {"stress": 2}} }
@@ -190,9 +191,9 @@
       "options": [
         {
           "label": "STOP AND TIGHTEN EVERYTHING",
-          "hint": "Lose a watch. -10 heat",
+          "hint": "-10 heat, -5 coolant",
           "text": "Three people, one torch, two hundred and six bolts. Forty of them turn. After that the whistle does not come back.",
-          "effects": { "march_delay": 1, "heat": -10 }
+          "effects": { "coolant": -5, "heat": -10 }
         },
         {
           "label": "HOLD IT AND KEEP WALKING",

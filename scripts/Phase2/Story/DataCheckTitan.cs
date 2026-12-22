@@ -15,14 +15,14 @@ public static partial class DataCheck
     /// plan has its words, and the cold open can be staged on the ship deck.</summary>
     static void Titan(List<(string file, Dict root)> roots)
     {
-        var retired = new Regex(@"\btanks?\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        var retired = new Regex(@"\btank\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         foreach (var (file, root) in roots)
             Walk(root, (key, v) =>
             {
                 if (key.StartsWith('_') || v.VariantType != Variant.Type.String || v.AsString() is not { } text || !text.Contains(' ')) return;
                 if (text.Contains("M.O.T.H.E.R") || text.Contains("AEROS")) Bad(file, $"a retired name in \"{key}\"");
-                // the hull is a Titan, never a tank; a water or coolant tank is still a tank
-                if (retired.IsMatch(text) && !Regex.IsMatch(text, "water|coolant", RegexOptions.IgnoreCase)) Bad(file, $"\"{key}\" calls a hull a tank: \"{text[..Math.Min(60, text.Length)]}\"");
+                // the hull is a Titan, never a tank; a water or coolant tank is still a tank, and so are the old army tanks in the dumping ground
+                if (retired.IsMatch(text) && !Regex.IsMatch(text, "water|coolant|(old|army|battle|crushed) tank", RegexOptions.IgnoreCase)) Bad(file, $"\"{key}\" calls a hull a tank: \"{text[..Math.Min(60, text.Length)]}\"");
                 if ((file.StartsWith(Lore.Dir) || file.StartsWith(Phase1.PrologueData.Dir)) && new[] { "Steward", "STEWARD", "CANTOR", "WARDEN", "golem" }.Any(text.Contains))
                     Bad(file, $"\"{key}\" gives the Stewards away");
             });
@@ -32,6 +32,22 @@ public static partial class DataCheck
         var doors = Lists["doors"].Select(d => Sv.S(d.entry, "id")).ToHashSet();
         foreach (var d in TankLayout.Doors.Where(d => !doors.Contains(d.id))) _bad.Add($"lore: door {d.id} on deck {d.deck + 1} has no words in doors.json");
         foreach (var (file, d) in Lists["doors"]) if (!Art.Exists("tank_wall/" + Sv.S(d, "look"))) Bad(file, $"door {Sv.S(d, "id")}: no art for look '{Sv.S(d, "look")}'");
+
+        foreach (string id in doors.Where(id => Lists["rooms"].Count(r => Sv.S(r.entry, "id") == id) != 1)) _bad.Add($"lore: door {id} needs one room in rooms.json");
+        foreach (var (file, r) in Lists["rooms"])
+        {
+            string id = Sv.S(r, "id");
+            var things = DataFile.Objects(r, "features");
+            Unique($"room {id}", things.Select(f => Sv.S(f, "id")));
+            if (things.Count < 3) Bad(file, $"room {id}: 3+ things worth a look needed");
+            if (Sv.Strings(r, "needs").Any() && Sv.S(r, "lack") == "") Bad(file, $"room {id}: \"lack\" must say what is missing");
+            foreach (var f in things)
+            {
+                Keys(file, $"room {id}", f, new[] { "id", "at", "title", "text", "do", "hint", "result", "effects", "again" }, new[] { "daily" });
+                var at = f["at"].AsGodotArray();
+                if (RoomPlans.All.First(p => p.Door == id).Props.GetValueOrDefault(new(at[0].AsInt32(), at[1].AsInt32()), TankArt.Covered) == TankArt.Covered) Bad(file, $"room {id}: nothing stands where '{Sv.S(f, "id")}' is");
+            }
+        }
 
         var ship = Phase1.ShipLayout.Build();
         foreach (var (file, b) in Lists["beats"])

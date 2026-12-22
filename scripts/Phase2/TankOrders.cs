@@ -74,16 +74,16 @@ public partial class TankScene
 
     public void ToggleSilent()
     {
-        if (!Planning) return;
+        if (!AtInstruments) return;
         Sim.ToggleSilentRunning();
-        Replan(); // no power: the radar and galley crews find something else to do
+        if (Planning) Replan(); // no power: the radar and galley crews find something else to do
         Sfx?.Play("toggle", -4f);
         if (Sim.SilentRunning) RadioOpen = false; // the receiver has no power
     }
 
     public void ToggleRadio()
     {
-        if (!Planning) return;
+        if (!AtInstruments) return;
         bool open = !RadioOpen;
         CloseSheets();
         RadioOpen = open;
@@ -112,7 +112,7 @@ public partial class TankScene
     public void ToggleScope()
     {
         if (ScopeOpen) { CloseScope(); Sfx?.Play("toggle", -6f); return; }
-        if (!Planning) return;
+        if (!AtInstruments) return;
         if (!Scope.Raise()) { Refuse(Scope.Refusal); return; }
         CareOpen = RadioOpen = DutyOpen = GunsOpen = RouteOpen = IntercomOpen = false;
         CloseFile();
@@ -127,13 +127,15 @@ public partial class TankScene
     // ---------- Things the Commander does in person (nobody selected, during planning) ----------
     public void Use(Station s)
     {
-        if (s == null || !Planning) return;
+        if (s == null || !AtInstruments || !Planning && s.Id is not ("radio" or "scope" or "radar" or "wartable" or "terminal")) return;
         if (Sim.Story.Locked.Contains(s.Id)) { Open("bulkhead_sealed"); return; }
         switch (s.Id)
         {
             case "radio": ToggleRadio(); break;
-            case "scope": ToggleScope(); break;
+            case "scope" or "radar" or "cannon" or "cannon2": ToggleScope(); break;
+            case "terminal" when Sim.OnRange: OpenReport(); break;
             case "wartable": ToggleRoute(); break;
+            case "hullhatch" when Sim.AtStations: Refuse(NotYet); break;
             case "hullhatch": Interrupt(Hatch.Approach()); break;
             case "bay1" or "bay2": InspectBay(); break;
             default: Hint = $"{s.Name}: {s.Effect}. Select a crewmate and click a deck to post them to its zone."; break;
@@ -213,7 +215,7 @@ public partial class TankScene
             .FirstOrDefault(c => (Iso.ToScreen(c.Anim.At) + new Vector2(0, -16 - c.Anim.Lift)).DistanceTo(world) < 22f);
         if (hit is { Deactivated: true }) { if (Planning && !CareOpen) InspectBay(); return; }
         if (hit != null) { Select(hit); return; }
-        if (!Planning || CareOpen || DutyOpen || GunsOpen || RouteOpen || IntercomOpen) return;
+        if (!AtInstruments || CareOpen || DutyOpen || GunsOpen || RouteOpen || IntercomOpen) return;
         var cell = Iso.ToCell(world);
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)
@@ -221,11 +223,13 @@ public partial class TankScene
         // the face of a sealed door is drawn above its own cell, so it is only asked once no station or floor is under the pointer
         if (st == null && !grid.Walkable(cell) && Bulkheads.Under(CurrentDeck, world) is { } door)
         {
-            if (Selected == null) Interrupt(Bulkheads.Card(Sim, door));
-            else Refuse($"{door.Name} does not open. Nobody can be posted there.");
+            if (Rooms.Open(Sim, door.Id)) GoIn(door.Id);
+            else if (Selected == null) Interrupt(Bulkheads.Card(Sim, door));
+            else Refuse($"{door.Name} is shut. Click it with nobody selected to see what it would take to open it.");
             return;
         }
-        if (Selected == null) { if (st != null) Use(st); return; } // nobody picked: the Commander goes to look
+        if (Rooms.Is(CurrentDeck)) { ClickRoom(world, cell); return; }
+        if (Selected == null || !Planning) { if (st != null) Use(st); return; } // nobody picked: the Commander goes to look
         if (st is { StewardDock: true } && !Selected.IsSteward) { InspectBay(); return; }
         if (emergency && st != null)
         {

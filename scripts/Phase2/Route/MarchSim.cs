@@ -75,11 +75,13 @@ public sealed partial class TankSim
     void ResolveMarch()
     {
         var m = March;
-        if (OnRange && !SilentRunning) { Events.Enqueue(FiringCard()); return; }
+        if (OnRange && !SilentRunning) { Sights.Wait(); return; }
         if (!m.Underway || SilentRunning || StandingDown) return;
         if (m.Delay > 0) { m.Delay--; return; }
         if (m.Leg is not { } leg) { m.Underway = false; return; }
         var ground = leg.Terrain;
+        m.Vista = ""; m.Ground = ground.Id;
+        Sights.Walked();
         Heat = Mathf.Clamp(Heat + ground.Heat + Sv.F(m.Mission.Upkeep, "heat"), 20f, 120f);
         Coolant = Mathf.Max(0f, Coolant - Sv.F(m.Mission.Upkeep, "coolant"));
         Hull = Mathf.Max(0f, Hull - ground.Wear * m.WearFactor);
@@ -108,7 +110,10 @@ public sealed partial class TankSim
         if (here == m.Map.Target.Id)
         {
             m.OnTarget = true; m.Underway = false; m.Since = 0;
-            Say($"{node.Name} REACHED after {m.Km} km.{(m.Mission.Test ? " Gun crews to the breeches. We fire next watch." : "")}");
+            Say($"{node.Name} REACHED after {m.Km} km.{(m.Mission.Test ? " Gun crews to the breeches." : "")}");
+            m.Vista = "";
+            Sights.Stopped(node.Name);
+            if (m.Mission.Test) Sights.Report = $"{node.Name}\n{Fill(Sv.S(m.Mission.D("arrival"), "text"))}";
             if (!m.Mission.Test) Events.Enqueue(TargetCard());
             return;
         }
@@ -118,6 +123,7 @@ public sealed partial class TankSim
         m.Rested.Add(here);
         Say($"HALT at {node.Name}. Engines idling while the hull is looked over.");
         if (AtHalt(node.Halt) is { } stir) Events.Enqueue(stir);
+        Sights.Stopped(node.Name);
         Events.Enqueue(HaltCard(node, new()));
     }
 
@@ -136,17 +142,18 @@ public sealed partial class TankSim
         };
         var voices = new List<RoadVoice>();
         var offer = place.Services.Where(id => !done.Contains(id)).Select(id => RouteData.Services.First(x => x.Id == id)).ToList();
-        if (done.Count < WorkPerHalt)
+        bool brisk = m.Mission.Brisk; // a one-day march: one quick job, and it costs no time
+        if (done.Count < (brisk ? 1 : WorkPerHalt))
             foreach (var x in offer)
             {
                 if (x.Say != "" && Conditions.All(x.When, this)) voices.Add(new RoadVoice(x.Advocate, x.Say, card.Options.Count, System.Array.Empty<string>()));
                 card.Add(x.Option.Label, () =>
                 {
                     Effects.Apply(this, x.Option.Effects);
-                    m.Delay++;
+                    if (!brisk) m.Delay++;
                     card.Then = HaltCard(node, new HashSet<string>(done) { x.Id });
                     return Fill(x.Option.Text);
-                }, x.Option.Hint + ". Takes a watch", Conditions.All(x.Option.Requires, this));
+                }, x.Option.Hint + (brisk ? ". There is time for one job" : ". Takes a watch"), Conditions.All(x.Option.Requires, this));
             }
         card.Add("STAY HERE FOR NOW", () => { m.Underway = false; return "The hull stays where it is until you set it walking again at the map."; }, "Walk on later, or change the road");
         card.Add("PUSH ON", () => "", m.Delay > 0 ? $"The hull walks again in {m.Delay} watch{(m.Delay == 1 ? "" : "es")}" : "The hull walks at the next watch");
@@ -177,53 +184,16 @@ public sealed partial class TankSim
 
     string Ending(string which) { var d = March.Mission.D(which); return Close(Sv.S(d, "text"), Sv.D(d, "effects")); }
 
-    /// <summary>A target that kneels still is easier to hit than one that hunts you.</summary>
-    public float RangeChance => !GunCrewed ? 0f : Mathf.Min(N("salvo", "chance_cap"), HitChance + N("cannon", "bonus_stationary"));
-
-    /// <summary>The firing card: every way of dealing with a target that cannot move. It comes back each watch until the matter is closed.</summary>
-    public GameEvent FiringCard()
-    {
-        var at = March.Mission.D("arrival");
-        var card = new GameEvent { Kind = "target", Title = Sv.S(at, "title"), Body = $"{Fill(Sv.S(at, "text"))}\n\nSHELLS {Shells:0}. The gun crews are waiting for the word.", ShowOutcome = true };
-        string Shoot(string gun, float chance, float shells, float noise, string miss)
-        {
-            Shells -= shells;
-            NoiseSpike += noise;
-            bool hit = Roll() < chance;
-            Record(gun, chance, hit, hit ? "TARGET HIT" : "MISS", -1f, shells: shells, noise: noise);
-            if (hit) return Ending("success");
-            card.Then = FiringCard();
-            return miss;
-        }
-        float one = RangeChance, two = Mathf.Min(N("salvo", "chance_cap"), 1f - (1f - one) * (1f - one));
-        card.Add("FIRE MAIN GUN", () => Shoot(FiringGun, one, N(FiringGun, "shells"), N(FiringGun, "noise"), March.Mission.S("miss")),
-            FireReason != "" ? FireReason : $"{one * 100f:0}% to hit. {N("cannon", "shells"):0} shell. Loud.", CanFire);
-        bool both = BothCrewed && FireReason == "" && Shells >= N("salvo", "shells");
-        card.Add("FIRE BOTH GUNS", () => Shoot("salvo", two, N("salvo", "shells"), N("salvo", "noise"), March.Mission.S("miss_both")),
-            both ? $"{two * 100f:0}% that one hits. {N("salvo", "shells"):0} shells." : !BothCrewed ? "Needs a gunner at BOTH main cannons" : FireReason != "" ? FireReason : $"Needs {N("salvo", "shells"):0} shells", both);
-        if (!Story.Has("looked_" + March.MissionId) && Sv.S(at, "scope") != "")
-            card.Add("LOOK THROUGH THE SCOPE FIRST", () =>
-            {
-                Effects.Apply(this, Sv.D(at, "effects"));
-                Story.Flags.Add("looked_" + March.MissionId);
-                card.Then = FiringCard();
-                return Fill(Sv.S(at, "scope"));
-            }, Staffed("scope") ? "Costs nothing" : "Nobody at the scope", Staffed("scope"));
-        card.Add("REPORT A HIT WITHOUT FIRING", () => Ending("faked"), "Keep the shells. A.E.G.I.S. may check");
-        card.Add("LEAVE IT ALONE", () => Ending("refused"), "Refuse the test. ORTHO will want a reason");
-        card.Add("HOLD FIRE", () => "", "Wait a watch: more hands on the guns, a better shot");
-        return card;
-    }
-
     // ---------- effects that only make sense on the road ----------
-    /// <summary>Something met on the road turns into a contact, with the usual card.</summary>
-    internal void SpawnContact(string kind, float range)
+    /// <summary>Something met on the road turns into a contact, to be dealt with at the gunnery station.</summary>
+    internal void SpawnContact(string kind, float range, string scene = "")
     {
         if (Threat.Active) { Threat.Distance = Mathf.Min(Threat.Distance, range); return; }
+        Threat.Scene = scene;
         Threat.Active = true;
         Threat.Kind = kind;
         Threat.Distance = range;
         Threat.Bearing = Mathf.Floor((float)Roll() * 360f);
-        Events.Enqueue(ContactEvent());
+        Spotted();
     }
 }

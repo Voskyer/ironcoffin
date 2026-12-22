@@ -189,35 +189,30 @@ public static class HullTests
         var manned = new HashSet<string> { "radar", "scope" };
         s.StaffCount = id => manned.Contains(id) ? 1 : 0;
         var log = s.Gunlog;
-        GameEvent Card(float range) { s.Noise = 15f; s.NoiseSpike = 0f; s.Threat.Active = true; s.Threat.Kind = "ENEMY WALKER"; s.Threat.Distance = range; s.Threat.Bearing = 90f; s.Events.Clear(); s.ResolveThreat(); return s.Events.LastOrDefault(); }
-        GameEvent Contact() { s.Threat.Active = false; s.ContactChance = 1f; s.Events.Clear(); s.ResolveThreat(); s.Threat.Bearing = 90f; return s.Events.Last(); }
-        void Clear() { for (int i = 0; i < 6 && r.Cycle.Phase == DayPhase.Event; i++) r.Cycle.Choose(r.Cycle.Current.Options.FindLastIndex(o => o.Enabled)); }
-        void Pick(GameEvent card, string label) { r.Cycle.Interrupt(card); r.Cycle.Choose(card.Options.FindIndex(o => o.Label.Contains(label))); }
+        void Card(float range) { s.Noise = 15f; s.NoiseSpike = 0f; s.Threat.Active = true; s.Threat.Kind = "ENEMY WALKER"; s.Threat.Distance = range; s.Threat.Bearing = 90f; s.Events.Clear(); s.ResolveThreat(); }
+        void Contact(float range = 70f) { s.Threat.Active = true; s.Threat.Kind = "ENEMY WALKER"; s.Threat.Distance = range; s.Threat.Bearing = 90f; s.Sights.Moved(false); }
 
         s.Shells = 20f; s.Ammo = 20f;
-        float odds = s.HitChance;
+        float odds = s.HitChanceAt(Aim.Radar);
         int fired = 0;
-        for (; fired < 12; fired++) { s.Threat.Active = true; s.Threat.Distance = 70f; s.Fire(); }
+        for (; fired < 12; fired++) { Contact(); s.Sights.Ping(); s.Trigger("cannon"); }
         var gun = log.Of("cannon");
         Check("gunnery: every main-gun shot is written down with its odds, its cost and where the contact ended up", gun.Shots == 12 && gun.Shells == 12f && s.Shells == 8f && Mathf.IsEqualApprox(gun.Promised, odds * 12f)
             && gun.Hits == log.Shots.Count(x => x.Hit) && gun.Kills == gun.Hits && gun.Hits is > 0 and < 12 && log.Shots.All(x => x.From == 70f && (x.Hit ? x.To == -1f && x.Result == "HIT" : x.To == 60f && x.Result == "MISS")),
             $"{gun.Shots} shots {gun.Hits} hits, {gun.Actual} against {gun.Expected}");
         manned.Remove("scope"); manned.Add("cannon2");
-        s.Threat.Active = true; s.Fire();
-        Check("gunnery: the gun that fired is the one somebody is standing at", log.Shots[^1].Weapon == "cannon2" && log.Of("cannon2").Shots == 1 && Mathf.IsEqualApprox(log.Shots[^1].Chance, GunTable.N("cannon", "chance_breech")));
+        Contact(); s.Trigger("cannon");
+        Check("gunnery: the gun that fired is the one somebody is standing at", log.Shots[^1].Weapon == "cannon2" && log.Of("cannon2").Shots == 1 && Mathf.IsEqualApprox(log.Shots[^1].Chance, GunTable.N("cannon", "aim_blind")));
 
         manned.Clear(); manned.UnionWith(new[] { "radar", "cannon", "cannon2", "mortar" });
-        var contact = Contact();
-        Pick(contact, "FIRE BOTH GUNS");
-        var after = r.Cycle.Current;
-        Check("gunnery: firing from a card shows the after-action line under the outcome, then carries on", log.Shots[^1] is { Weapon: "salvo", Shells: 2f } && after != null && after.Body.Contains("AFTER ACTION  BOTH GUNS") && after.Body.Contains("2 shells")
-            && after.Options.Count == 1, after?.Body ?? "no card");
-        r.Cycle.Choose(0);
-        Pick(Contact(), "MORTAR");
-        Clear();
+        Contact();
+        s.Sights.Ping();
+        string said = s.Trigger("salvo");
+        Check("gunnery: firing opens no card; the after-action line is on the station's own readout", log.Shots[^1] is { Weapon: "salvo", Shells: 2f } && said == s.Sights.Report && said.Contains("AFTER ACTION  BOTH GUNS") && said.Contains("2 shells")
+            && r.Cycle.Phase == DayPhase.Planning && s.Events.Count == 0, said);
+        Contact();
+        s.Trigger("mortar");
         Check("gunnery: the mortar is logged, and a miss drives the contact off", log.Shots[^1].Weapon == "mortar" && log.Shots[^1].Shells == 1f && (log.Shots[^1].Hit ? log.Shots[^1].Kill : log.Shots[^1].To == Mathf.Min(115f, log.Shots[^1].From + 10f)), log.Shots[^1].AfterAction);
-        Pick(Contact(), "HOLD");
-        Check("gunnery: a card answered without shooting shows no after-action line", r.Cycle.Phase == DayPhase.Planning);
 
         manned.Clear(); manned.Add("mines");
         float ammo = s.Ammo;
@@ -227,16 +222,15 @@ public static class HullTests
         Card(40f);
         var burst = log.Shots[^1];
         manned.Clear(); manned.Add("mgbelly"); manned.Add("torpedo");
-        var impact = Card(5f);
+        Card(5f);
         var belly = log.Shots[^1];
         Check("gunnery: mines, the side bolters and the belly gun log what they did by themselves during a watch", mine is { Weapon: "mines", Ammo: 2f, From: 40f, To: 65f, Chance: 1f } && burst is { Weapon: "bolters", From: 40f, To: 54f }
             && belly is { Weapon: "mgbelly", Result: "HULL SAVED 6%" } && s.Ammo == ammo - 4f, $"{mine?.AfterAction} / {burst?.AfterAction} / {belly?.AfterAction}");
         float hull = s.Hull;
-        Pick(impact, "TORPEDO");
-        Clear();
+        s.Trigger("torpedo");
         Check("gunnery: the torpedo is logged with its two shells; the hull pays for it", log.Shots[^1] is { Weapon: "torpedo", Shells: 2f } && log.Of("torpedo").Shots == 1 && s.Hull == hull - GunTable.N("torpedo", "hull_cost"));
-        Pick(Card(5f), "RAKE");
-        Clear();
+        Card(5f);
+        s.Trigger("bolters");
         Check("gunnery: raking the hull is logged against the gun that did it", log.Shots[^1] is { Weapon: "mgbelly", Ammo: 1f } && log.Shots[^1].Result is "TORN OFF" or "LET GO");
 
         var copy = new GunLog();

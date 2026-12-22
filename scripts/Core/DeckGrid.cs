@@ -12,6 +12,11 @@ public sealed class DeckGrid
     /// <summary>Floor cells somebody may end up in but never cut across: the seat of a machine that is bolted there.</summary>
     public System.Collections.Generic.HashSet<Vector2I> Reserved = new();
 
+    /// <summary>Which of the stacked decks this plan is on.</summary>
+    public int Level;
+    /// <summary>Open doors: stepping off this cell leads to a cell of another plan (Phase2/Rooms.cs).</summary>
+    public readonly System.Collections.Generic.Dictionary<Vector2I, GridPos> Links = new();
+
     public DeckGrid(string name, string[] rows)
     {
         Name = name;

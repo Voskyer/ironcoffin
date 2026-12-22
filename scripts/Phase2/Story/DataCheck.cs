@@ -22,16 +22,18 @@ public static partial class DataCheck
         new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices" }),
         new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, Array.Empty<string>()),
-        new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost" }),
+        new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost", "alone" }),
+        new(Periscope.Dir, "targets", new[] { "id", "shape", "title", "text", "claim", "note" }, Array.Empty<string>()),
         new(HullHatch.Dir, "openings", new[] { "id", "priority", "title", "text", "claim", "note" }, new[] { "repeat", "options" }),
         new(HullHatch.Dir, "listen", new[] { "id", "text" }, Array.Empty<string>()),
-        new(RadioData.Dir, "transmissions", new[] { "id", "source", "kind", "title", "text", "clue" }, new[] { "freq", "strength", "width", "claim", "stress", "compliance", "cast" }),
+        new(RadioData.Dir, "transmissions", new[] { "id", "source", "kind", "title", "text", "clue" }, new[] { "freq", "strength", "width", "claim", "stress", "compliance", "cast", "sound", "alone" }),
         new(StewardData.Dir, "zone_acts", new[] { "id", "zone", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StewardData.Dir, "crosstalk", new[] { "id", "lines" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "topics", new[] { "id", "tag", "replies" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "subjects", new[] { "id", "for", "label", "hint", "variants" }, new[] { "group" }),
         new(Lore.Dir, "codex", new[] { "id", "title", "source", "text" }, new[] { "note" }),
         new(Lore.Dir, "doors", new[] { "id", "look", "tag", "name", "text", "inspect", "leave", "listen", "claim", "note" }, Array.Empty<string>()),
+        new(Lore.Dir, "rooms", new[] { "id", "label", "open", "hint", "requires", "refuse", "needs", "opening", "reveal", "features" }, new[] { "lack" }),
         new(Phase1.PrologueData.Dir, "beats", new[] { "id", "header", "focus", "cast", "lines" }, new[] { "asleep", "alarm" }),
         new(CrewVoices.Dir, "moods", new[] { "id", "label", "calm" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "causes", new[] { "id", "text" }, Array.Empty<string>()),
@@ -39,12 +41,13 @@ public static partial class DataCheck
     };
     static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next" };
     static readonly string[] Categories = { "rationing", "moral", "war", "reactor", "loyalty", "steward", "hatch" };
-    static readonly string[] RadioKinds = { "voice", "numbers", "beacon", "command", "distress", "music", "tone" };
+    static string[] RadioKinds => Audio.RadioVoices.Kinds;
     /// <summary>Flags the code sets by itself (see data/README.md).</summary>
     static readonly string[] CodeFlags =
     {
         "hatch_opened", "stewards_discovered", "stewards_activated", "steward_reaction_due", "steward_link_cut", "stewards_remote_started",
-        "used_scope", "rescued_someone", "exiled_someone",
+        "door_open_1a", "door_open_1b", "door_open_1c", "door_open_2a", "door_open_2b", "door_open_3a", "door_open_3b", "door_open_3c",
+        "guide_care", "used_scope", "rescued_someone", "exiled_someone",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
     static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed" };
@@ -89,7 +92,7 @@ public static partial class DataCheck
         foreach (var (file, root) in roots)
         {
             foreach (var r in DataFile.Objects(root, "requests")) Flags.Add($"asked_{Sv.S(root, "id")}_{Sv.S(r, "id")}");
-            Walk(root, (key, v) => { if (key is "effects" or "miss_effects" && v.VariantType == Variant.Type.Dictionary) Flags.UnionWith(Sv.Strings(v.AsGodotDictionary(), "flags")); });
+            Walk(root, (key, v) => { if (key is "effects" or "miss_effects" or "opening" && v.VariantType == Variant.Type.Dictionary) Flags.UnionWith(Sv.Strings(v.AsGodotDictionary(), "flags")); });
         }
 
         Scenes();
@@ -97,8 +100,8 @@ public static partial class DataCheck
         foreach (var (file, root) in roots)
             Walk(root, (key, v) =>
             {
-                if (key is "effects" or "miss_effects" && v.VariantType == Variant.Type.Dictionary) Effect(file, v.AsGodotDictionary(), sendable);
-                else if (key == "requires" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
+                if (key is "effects" or "miss_effects" or "opening" && v.VariantType == Variant.Type.Dictionary) Effect(file, v.AsGodotDictionary(), sendable);
+                else if (key is "requires" or "needs" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
                 if (v.VariantType == Variant.Type.String)
                     foreach (Match m in Token.Matches(v.AsString()))
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
@@ -194,7 +197,12 @@ public static partial class DataCheck
     {
         var sights = Lists["sightings"];
         foreach (var (file, s) in sights)
-            if (!UI.PeriscopeView.Shapes.ContainsKey(Sv.S(s, "shape"))) Bad(file, $"{Sv.S(s, "id")}: no periscope shape '{Sv.S(s, "shape")}'");
+            if (!UI.ScopeArt.Shapes.ContainsKey(Sv.S(s, "shape"))) Bad(file, $"{Sv.S(s, "id")}: no periscope shape '{Sv.S(s, "shape")}'");
+        foreach (var (file, s) in Lists["targets"])
+            if (!UI.ScopeArt.Shapes.ContainsKey(Sv.S(s, "shape"))) Bad(file, $"{Sv.S(s, "id")}: no periscope shape '{Sv.S(s, "shape")}'");
+        foreach (string kind in Threat.Kinds.Concat(GunTable.Classes)) if (Periscope.Targets.All(t => t.Id != kind)) _bad.Add($"nothing says what a {kind} looks like in the scope");
+        foreach (string list in new[] { "sightings", "transmissions" }) if (Lists[list].Count(e => Sv.B(e.entry, "alone")) < 4) _bad.Add($"{list}: Mission 1 needs at least 4 marked alone");
+        foreach (string kind in RouteData.Terrains.Select(t => t.Id).Append("graveyard")) if (!Phase2.Outside.Exists(kind)) _bad.Add($"scope: no picture and skyline for '{kind}'");
         if (!sights.Any(s => Sv.B(s.entry, "contact"))) _bad.Add("no periscope sighting for the radar contact");
         if (!sights.Any(s => Sv.B(s.entry, "ghost"))) _bad.Add("no periscope sighting for a false radar return");
         if (sights.Count(s => !Sv.B(s.entry, "contact") && !Sv.B(s.entry, "ghost")) < 12) _bad.Add("fewer than 12 ordinary periscope sightings");
@@ -214,6 +222,7 @@ public static partial class DataCheck
             string id = Sv.S(t, "id"), cast = Sv.S(t, "cast");
             float f = Sv.F(t, "freq");
             if (!RadioKinds.Contains(Sv.S(t, "kind"))) Bad(file, $"{id}: unknown kind '{Sv.S(t, "kind")}'");
+            if (!Audio.RadioVoices.Names.Contains(Sv.S(t, "sound", Sv.S(t, "kind")))) Bad(file, $"{id}: nothing sounds like '{Sv.S(t, "sound")}'");
             if (cast is not ("" or "abandoned")) Bad(file, $"{id}: cast must be \"abandoned\"");
             if (cast == "" && f is < RadioSet.Min or > RadioSet.Max) Bad(file, $"{id}: freq must be 88.0 - 148.0");
             if (cast == "" && f > lo && f < hi) Bad(file, $"{id}: {f:0.0} MHz is inside the suit-radio band");
@@ -224,6 +233,7 @@ public static partial class DataCheck
         {
             Dict a = all[i].entry, b = all[j].entry;
             bool both = Sv.S(a, "cast") != "" && Sv.S(b, "cast") != "";
+            if (Sv.B(a, "alone") != Sv.B(b, "alone")) continue; // the two bands are never on the air together
             if (!both && (Sv.S(a, "cast") != "" || Sv.S(b, "cast") != "" || Mathf.Abs(Sv.F(a, "freq") - Sv.F(b, "freq")) >= 1f)) continue;
             bool apart = Sv.I(a, "day_to", 9999) < Sv.I(b, "day_from", 1) || Sv.I(b, "day_to", 9999) < Sv.I(a, "day_from", 1);
             if (!apart && !Exclusive(DataFile.Strings(a, "requires"), DataFile.Strings(b, "requires")))

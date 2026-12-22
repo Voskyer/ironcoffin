@@ -1,0 +1,131 @@
+{
+  "_readme": "The only things to be seen while the crew is alone (Mission 1): nobody alive, nobody talking. \"alone\": true keeps them there. Fields: data/README.md.",
+  "sightings": [
+    {
+      "id": "alone_old_armour",
+      "shape": "oldtank",
+      "title": "An army tank from before all this",
+      "text": "Riveted sides, two little turrets, a gun no longer than a broom. The driver's flap is propped open with a boot. There is no driver, and the boot is full of ash.",
+      "claim": "Obsolete ground vehicle. No interest.",
+      "note": "There are hundreds like it. Somebody drove every one of them here and parked them in rows.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "alone_field_guns",
+      "shape": "guns",
+      "title": "Field guns, still in line",
+      "text": "Six guns, wheel to wheel, muzzles down. The shells beside them are stacked as neatly as firewood. The seats have rusted to the shape of the people who sat in them.",
+      "claim": "Abandoned ordnance. No interest.",
+      "note": "They never fired. The stacks are full.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "alone_crane",
+      "shape": "crane",
+      "title": "A crane that has not finished",
+      "text": "A breaker's crane over the ash, its magnet still holding half of a troop carrier. It swings a few degrees and swings back. There is no wind where it is standing.",
+      "claim": "Salvage facility, inactive since Year 1.",
+      "note": "Something is still paying its electricity.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "alone_hand",
+      "shape": "hand",
+      "title": "A hand the size of a truck",
+      "text": "Five steel fingers standing out of the ash, half closed, taller than a troop carrier. Whatever it belongs to is underneath, and it is not a small depth down.",
+      "claim": "Terrain feature.",
+      "note": "It was reaching up, not falling over.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "alone_face",
+      "shape": "face",
+      "title": "The ground has a face",
+      "text": "The slope catches the light at the wrong angle, and for a second there is a brow, a cheek, an open mouth filled with drifted ash. A step later it is only a slope. The mouth is still there.",
+      "claim": "Terrain feature.",
+      "note": "Nobody else at the scope could find it again. We all agreed to stop looking.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "alone_crosses",
+      "shape": "crosses",
+      "title": "Markers, all the way to the horizon",
+      "text": "Old tank tracks welded into crosses, one every few metres, in lines ruled with great care. There are no names on them. There are numbers, and the numbers are in order.",
+      "claim": "Survey stakes.",
+      "note": "The lowest one we could read was a little over nine thousand.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "alone_empty_suit",
+      "shape": "suit",
+      "title": "A suit, standing",
+      "text": "A pressure suit standing upright by itself, lamp burning, visor open. There is nothing inside. It is facing the way we came.",
+      "claim": "Discarded equipment.",
+      "note": "The lamp takes a battery that lasts two days.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "alone_eye",
+      "shape": "eye",
+      "title": "Something looks back",
+      "text": "A round light, low on the plain. It narrows as the scope settles on it, the way an eye does. Then it goes out, and the ash above it falls in.",
+      "claim": "Optical fault. Clean the lens.",
+      "note": "We cleaned the lens.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 5
+        }
+      }
+    },
+    {
+      "id": "alone_nothing",
+      "shape": "empty",
+      "title": "A place with nothing in it",
+      "text": "Flat ash, no tracks, no wrecks, no drift. A perfect circle of it, two hundred metres across. Everything else on this plain is covered in dead machines. They stop at the edge.",
+      "claim": "Clear ground.",
+      "note": "Hale had us walk around it.",
+      "alone": true,
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    }
+  ]
+}

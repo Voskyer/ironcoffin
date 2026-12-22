@@ -1,0 +1,70 @@
+{
+  "_readme": "All that is on the air while the crew is alone (Mission 1): machines, weather and one record. Nobody speaks. Fields: README.md.",
+  "transmissions": [
+    {
+      "id": "alone_sweep",
+      "freq": 89.7,
+      "source": "NO SOURCE",
+      "kind": "tone",
+      "sound": "tone",
+      "alone": true,
+      "title": "A note that will not settle",
+      "text": "(Two tones, one climbing, one falling. They pass each other and for a moment they are the same note. Then the speaker cone ticks, once, and it begins again.)",
+      "clue": "It comes from every bearing at once, a little louder on the side nobody is sitting on.",
+      "claim": "Atmospheric effect.",
+      "stress": 2
+    },
+    {
+      "id": "alone_record",
+      "freq": 101.6,
+      "source": "UNATTENDED TRANSMITTER",
+      "kind": "music",
+      "sound": "music",
+      "alone": true,
+      "title": "A dance tune, bleeding through",
+      "text": "(A dance band on a melted record, very slow. The tune sags once a turn as if somebody were leaning on it. There is nobody at the microphone. There is not even a room.)",
+      "clue": "A transmitter that was left running. The needle has worn through to the other side.",
+      "claim": "No civilian broadcasts exist.",
+      "stress": 0
+    },
+    {
+      "id": "alone_pips",
+      "freq": 112.0,
+      "source": "AUTOMATIC MARKER",
+      "kind": "beacon",
+      "sound": "beacon",
+      "alone": true,
+      "title": "Still marking the road",
+      "text": "(Three pips and a gap. Three pips and a gap. It marks the edge of a road. The road is under eleven metres of ash.)",
+      "clue": "A road marker, switched on by hand once and never since.",
+      "claim": "Legacy navigation aid.",
+      "stress": 2
+    },
+    {
+      "id": "alone_burst",
+      "freq": 123.4,
+      "source": "DECODER: NO MATCH",
+      "kind": "tone",
+      "sound": "burst",
+      "alone": true,
+      "title": "Machines, talking about weight",
+      "text": "(A shriek of data. The decoder thinks for a while, then types one line.) TONNAGE RECEIVED THIS PERIOD: 0. PLEASE SEND MORE.",
+      "clue": "The breaker's yard is still asking for tanks to melt.",
+      "claim": "Unlicensed telemetry.",
+      "stress": 2
+    },
+    {
+      "id": "alone_open",
+      "freq": 137.0,
+      "source": "OPEN CARRIER",
+      "kind": "tone",
+      "sound": "open",
+      "alone": true,
+      "title": "A microphone in an empty cabin",
+      "text": "(Wind through a hole about the size of a fist. A strap buckle tapping on steel. Every so often the hull that holds the microphone settles a little deeper.)",
+      "clue": "One of the army tanks out there still has a battery. Its radio has been open for ten years.",
+      "claim": "No transmission recorded.",
+      "stress": 2
+    }
+  ]
+}

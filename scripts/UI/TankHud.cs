@@ -80,7 +80,7 @@ public partial class TankHud : CanvasLayer
         _radio = UiKit.Button("RADIO / COMMS [T]", 13);
         _radio.Pressed += () => Tank.ToggleRadio();
         lv.AddChild(_radio);
-        _scope = UiKit.Button("SCOPE [V]", 13);
+        _scope = UiKit.Button("GUNNERY [V]", 13);
         _scope.Pressed += () => Tank.ToggleScope();
         _guns = UiKit.Button("GUN LOG [G]", 13);
         _guns.TooltipText = "Every shot fired, what it cost, and the numbers each weapon runs on";
@@ -104,7 +104,7 @@ public partial class TankHud : CanvasLayer
         lv.AddChild(_silent);
         _endDay = UiKit.HardKey("END DAY [ENTER]", CrtSkin.Amber3, 17);
         _endDay.CustomMinimumSize = new Vector2(0, 44);
-        _endDay.Pressed += () => Tank.EndDay();
+        _endDay.Pressed += () => { if (Tank.Cycle.Phase == DayPhase.Action) Tank.CarryOn(); else Tank.EndDay(); };
         lv.AddChild(_endDay);
         _progress = UiKit.Label("", 12, UiKit.Amber);
         lv.AddChild(_progress);
@@ -122,7 +122,7 @@ public partial class TankHud : CanvasLayer
         right.AddChild(rv);
         _aegis = UiKit.Label("", 11);
         rv.AddChild(_aegis);
-        var radar = new RadarDisplay { Sim = Tank.Sim, MouseFilter = Control.MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(150, 150) };
+        var radar = new RadarDisplay { Sim = Tank.Sim, Scope = Tank.Scope, MouseFilter = Control.MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(150, 150) };
         radar.SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter;
         rv.AddChild(radar);
         rv.AddChild(new HSeparator());
@@ -175,6 +175,7 @@ public partial class TankHud : CanvasLayer
             DayPhase.Planning => s.AtStations ? "BATTLE STATIONS (PAUSED)" : "PLANNING (PAUSED)",
             DayPhase.Resolving when s.StandingDown => $"STAND-DOWN - {c.WatchLabel}",
             DayPhase.Resolving => $"RESOLVING - {c.WatchLabel}",
+            DayPhase.Action => $"CLOCK STOPPED - {c.WatchLabel}",
             DayPhase.Event => $"EVENT - {c.WatchLabel}",
             DayPhase.Opening => "BATTLE STATIONS",
             _ => "LOST",
@@ -186,9 +187,9 @@ public partial class TankHud : CanvasLayer
                        $"MEDKITS {s.Medkits:0.#}  {(s.StewardsKnown ? "STEWARD BATT" : "S-CELLS")} {s.Batteries:0}  AMMO {s.Ammo:0}  RIFLES {s.Rifles:0}  TAPES {s.Tapes:0}  SPARES {s.SpareParts:0}";
         _vitals.AddThemeColorOverride("font_color", s.GaugeHeat >= 85f || s.Hull < 30f ? UiKit.Alarm : UiKit.Phosphor);
 
-        for (int i = 0; i < _tabs.Length; i++) UiKit.Lit(_tabs[i], i == Tank.CurrentDeck);
-        _deckName.Text = "> " + TankLayout.DeckNames[Tank.CurrentDeck];
-        bool plan = Tank.Planning;
+        for (int i = 0; i < _tabs.Length; i++) UiKit.Lit(_tabs[i], i == Rooms.Main(Tank.CurrentDeck));
+        _deckName.Text = "> " + Tank.Decks[Tank.CurrentDeck].Name;
+        bool plan = Tank.Planning, hands = c.AtInstruments;
         _left.Visible = _right.Visible = c.Phase is not (DayPhase.Briefing or DayPhase.Opening);
         _care.Disabled = !plan || s.AtStations;
         UiKit.Lit(_care, plan && Tank.CareOpen);
@@ -197,23 +198,23 @@ public partial class TankHud : CanvasLayer
         _issue.AddThemeColorOverride("font_color", s.OverQuota || s.FoodIssue > s.Rations || s.WaterIssue > s.Water ? UiKit.Alarm : UiKit.PhosphorDim);
         _duty.Disabled = !plan;
         UiKit.Lit(_duty, plan && Tank.DutyOpen);
-        _radio.Disabled = !plan;
-        UiKit.Lit(_radio, plan && Tank.RadioOpen);
-        _scope.Disabled = !plan;
-        UiKit.Lit(_scope, plan && Tank.ScopeOpen);
-        _guns.Disabled = !(plan || c.Phase == DayPhase.Resolving);
+        _radio.Disabled = !hands;
+        UiKit.Lit(_radio, hands && Tank.RadioOpen);
+        _scope.Disabled = !hands;
+        UiKit.Lit(_scope, hands && Tank.ScopeOpen);
+        _guns.Disabled = !(hands || c.Phase == DayPhase.Resolving);
         UiKit.Lit(_guns, Tank.GunsOpen);
-        _map.Disabled = !(plan || c.Phase == DayPhase.Resolving) || !s.March.HasMission;
+        _map.Disabled = !(hands || c.Phase == DayPhase.Resolving) || !s.March.HasMission;
         UiKit.Lit(_map, Tank.RouteOpen);
-        _pipe.Disabled = !(plan || c.Phase == DayPhase.Resolving);
+        _pipe.Disabled = !(hands || c.Phase == DayPhase.Resolving);
         UiKit.Lit(_pipe, Tank.IntercomOpen || Tank.Incoming != null);
-        _silent.Disabled = !plan;
+        _silent.Disabled = !hands;
         _silent.Text = s.SilentRunning ? "RESTORE POWER [SPACE]" : "SILENT RUNNING [SPACE]";
         UiKit.Lit(_silent, s.SilentRunning, UiKit.Alarm);
         _silentStripe.Visible = s.SilentRunning;
-        _endDay.Disabled = !plan;
-        _endDay.Text = s.MustPlot ? "PLOT THE COURSE [M]" : HullMotion.HeldSilent(s) ? "WAIT IN SILENCE [ENTER]" : s.AtStations ? "WALK ON [ENTER]" : "END DAY [ENTER]";
-        _progress.Text = c.Phase is DayPhase.Resolving or DayPhase.Event
+        _endDay.Disabled = !hands;
+        _endDay.Text = c.Phase == DayPhase.Action ? s.OnRange ? "WAIT A WATCH [ENTER]" : "CARRY ON [ENTER]" : s.MustPlot ? "PLOT THE COURSE [M]" : HullMotion.HeldSilent(s) ? "WAIT IN SILENCE [ENTER]" : s.AtStations ? "WALK ON [ENTER]" : "END DAY [ENTER]";
+        _progress.Text = c.Phase is DayPhase.Resolving or DayPhase.Event or DayPhase.Action
             ? $"WATCH {Mathf.Min(s.Watch + 1, s.WatchesPerDay)}/{s.WatchesPerDay}  " + new string('#', s.Watch * 4).PadRight(s.WatchesPerDay * 4, '.')
             : "";
 

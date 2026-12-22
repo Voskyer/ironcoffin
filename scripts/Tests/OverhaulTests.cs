@@ -79,15 +79,15 @@ public static class OverhaulTests
         s.StaffCount = id => manned.Contains(id) ? 1 : 0;
         s.Shells = 5f; s.Ammo = 3f;
         bool none = s.CanFire;
-        manned.Add("scope"); float eye = s.HitChance; bool byEye = s.CanFire;
-        manned.Add("cannon"); float both = s.HitChance;
-        manned.Remove("scope"); float hand = s.HitChance;
+        manned.Add("scope"); float eye = s.HitChanceAt(Aim.Marked); bool byEye = s.CanFire;
+        manned.Add("cannon"); float both = s.HitChanceAt(Aim.Marked);
+        manned.Remove("scope"); float hand = s.HitChanceAt(Aim.Radar);
         Check("cannon: nobody on it cannot fire; the scope or the breech can; both together shoot best", !none && byEye && s.CanFire && both > eye && eye > hand && hand > 0f, $"{hand} {eye} {both}");
         manned.Add("magazine");
-        Check("magazine: a loader makes the gun quicker on target", s.HitChance > hand);
+        Check("magazine: a loader makes the gun quicker on target", s.HitChanceAt(Aim.Radar) > hand);
 
         Check("bolters: each covers its own half of the horizon", TankSim.BolterFor(270f) == "mgport" && TankSim.BolterFor(90f) == "mgstar" && TankSim.BolterFor(-10f) == "mgport");
-        GameEvent Hit() { s.Noise = 40f; s.Threat.Active = true; s.Threat.Distance = 5f; s.Threat.Bearing = 90f; s.ResolveThreat(); return s.Events.Last(); }
+        void Hit() { s.Noise = 40f; s.Threat.Active = true; s.Threat.Distance = 5f; s.Threat.Bearing = 90f; s.ResolveThreat(); }
         float Lost() { float hull = s.Hull = 90f; Hit(); return hull - s.Hull; }
         manned.Clear();
         float open = Lost();
@@ -97,11 +97,12 @@ public static class OverhaulTests
         manned.Clear(); manned.Add("mgbelly");
         Check("belly gun: reaches anything on the hull", Lost() == 6f);
         manned.Clear(); manned.Add("torpedo");
-        var card = Hit();
-        var torpedo = card.Options.First(o => o.Label.Contains("TORPEDO"));
+        Hit();
+        string torpedo = s.WhyNot("torpedo");
         s.Shells = 1f;
-        var dry = Hit().Options.First(o => o.Label.Contains("TORPEDO"));
-        Check("torpedo: offered with somebody at the rack and two shells, not with one", torpedo.Enabled && !dry.Enabled);
+        Hit();
+        string dry = s.WhyNot("torpedo");
+        Check("torpedo: its key works with somebody at the rack and two shells, not with one", torpedo == "" && dry != "");
         s.Threat.Active = false;
 
         // people find the guns by themselves

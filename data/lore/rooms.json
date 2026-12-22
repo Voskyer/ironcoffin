@@ -1,0 +1,686 @@
+{
+  "_readme": "The rooms behind the eight sealed doors. See data/README.md. Where the machines stand is Phase2/RoomPlans.cs.",
+  "rooms": [
+    {
+      "id": "1a",
+      "label": "1-A GUNNERY ANNEX",
+      "open": "CUT THE WELD",
+      "hint": "1 spare part, and noise.",
+      "requires": [
+        "missions>=2"
+      ],
+      "refuse": "Not yet. Finish two missions first.",
+      "needs": [
+        "spares>=1"
+      ],
+      "lack": "You need 1 spare part for the cutter.",
+      "opening": {
+        "spares": -1,
+        "noise": 8
+      },
+      "reveal": "The last of the bead drops off and rings on the deck. Behind it the lamps are already on. A fire-control computer the size of a car is ticking to itself, and has been for years.",
+      "features": [
+        {
+          "id": "computer",
+          "at": [
+            5,
+            4
+          ],
+          "title": "FIRE-CONTROL COMPUTER",
+          "text": "Forty dials, all moving. It is working out a shot. The range on the last dial is eleven thousand metres and closing, and there is nothing on the radar.",
+          "do": "CONNECT IT TO THE GUNS",
+          "hint": "Both main guns hit more often, for good.",
+          "result": "You throw the big switch. The ticking stops. Up on Deck 1 both gun mounts turn a few degrees, together, and settle. It has been waiting for somebody to listen to it.",
+          "effects": {
+            "flags": [
+              "annex_running"
+            ]
+          },
+          "again": "It ticks along beside you now, a little ahead of whatever the gunners are about to ask."
+        },
+        {
+          "id": "trainer",
+          "at": [
+            1,
+            4
+          ],
+          "title": "GUNNER'S TRAINING SEAT",
+          "text": "The leather has worn to the shape of one person. Someone kept a tally of practice kills on the armrest, in pencil. It passes four hundred, then the marks change to little drawings of houses.",
+          "do": "SIT DOWN AND PRACTISE",
+          "hint": "Once a day. The Commander is calmer for it.",
+          "result": "Twenty minutes of paper targets. Nobody asks you for anything.",
+          "effects": {
+            "commander": {
+              "stress": -6
+            }
+          },
+          "again": "The seat is still warm from this morning. Enough for one day.",
+          "daily": true
+        },
+        {
+          "id": "plot",
+          "at": [
+            4,
+            6
+          ],
+          "title": "PLOTTING TABLE",
+          "text": "A chart of the last action this room fought. The enemy track is drawn in red. It starts outside the hull, crosses the plating, and carries on through the decks.",
+          "do": "KEEP THE CHART",
+          "hint": "Filed in the dossier as evidence.",
+          "result": "You roll it up. The red line ends in this room, at the chair.",
+          "effects": {
+            "flags": [
+              "proof_annex_chart"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_annex_chart",
+              "source": "ROOM 1-A, GUNNERY ANNEX",
+              "title": "THE LAST PLOT",
+              "text": "The enemy track crosses the armour without slowing down and goes on through three decks. The gun crew went on plotting it the whole way.",
+              "claim": "THE GUNNERY ANNEX WAS NEVER MANNED.",
+              "note": "Six sets of initials in the margin. The last one stops halfway through."
+            }
+          },
+          "again": "A clean rectangle in the dust where the chart was."
+        }
+      ]
+    },
+    {
+      "id": "1b",
+      "label": "1-B FORWARD CREW LOCK",
+      "open": "BREAK THE SEAL",
+      "hint": "It frightens the crew. A.E.G.I.S. will know.",
+      "requires": [
+        "missions>=3"
+      ],
+      "refuse": "Nobody will touch that seal yet. Finish three missions first.",
+      "needs": [],
+      "lack": "",
+      "opening": {
+        "crew": {
+          "stress": 4
+        },
+        "compliance": -4
+      },
+      "reveal": "The wax cracks. The air that comes out is warm, and it smells of soap. In the far corner an iron lung is still running: four seconds in, six seconds out.",
+      "features": [
+        {
+          "id": "lung",
+          "at": [
+            4,
+            3
+          ],
+          "title": "IRON LUNG",
+          "text": "The bellows go in, and out. The glass is fogged from the inside. There is no name on the chart, only a column of ticks, one for every day. The last tick is today's.",
+          "do": "SWITCH IT OFF",
+          "hint": "It cannot be switched on again.",
+          "result": "You turn the valve. It breathes out once, for a long time. When the fog clears there is a pillow, a blanket folded square, and nobody.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "lung_off"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_lock_lung",
+              "source": "ROOM 1-B, FORWARD CREW LOCK",
+              "title": "THE IRON LUNG",
+              "text": "It had been breathing for somebody since before you came aboard. It was empty. Someone had been keeping the chart up to date.",
+              "claim": "QUARANTINE LOCK 1-B IS UNOCCUPIED.",
+              "note": "Then who made this morning's tick?"
+            }
+          },
+          "again": "It is quiet in here now. You had stopped noticing the sound until it was gone."
+        },
+        {
+          "id": "locker",
+          "at": [
+            6,
+            1
+          ],
+          "title": "MEDICAL CABINET",
+          "text": "The glass is unbroken and the shelves are full. Whoever shut this room left everything a doctor would need, and did not leave a doctor.",
+          "do": "TAKE THE SUPPLIES",
+          "hint": "2 medkits.",
+          "result": "Two full kits, sealed, in date. You check the date again.",
+          "effects": {
+            "medkits": 2
+          },
+          "again": "Empty shelves, and one roll of bandage nobody wants to touch."
+        },
+        {
+          "id": "coats",
+          "at": [
+            2,
+            6
+          ],
+          "title": "FIVE COATS",
+          "text": "Five coats on five hooks, one of them child-sized. Under each a pair of boots, toes to the wall.",
+          "do": "GO THROUGH THE POCKETS",
+          "hint": "Something was left for whoever opened the door.",
+          "result": "String. A tram ticket. And a note, folded small: 'We were not ill. We asked where we were going.'",
+          "effects": {
+            "flags": [
+              "proof_quarantine"
+            ],
+            "others": {
+              "trust": 2
+            }
+          },
+          "again": "You did up the buttons. It seemed right."
+        }
+      ]
+    },
+    {
+      "id": "1c",
+      "label": "1-C PORT SHELL LIFT",
+      "open": "CUT THE CHAIN",
+      "hint": "Some noise.",
+      "requires": [
+        "missions>=1"
+      ],
+      "refuse": "No hands to spare for this until the weapons test is done.",
+      "needs": [],
+      "lack": "",
+      "opening": {
+        "noise": 6
+      },
+      "reveal": "The chain runs away through the wheel and drops down the shaft. You wait to hear it land. The lift cage is hanging level with the deck, and there are shells in it.",
+      "features": [
+        {
+          "id": "pallet",
+          "at": [
+            3,
+            1
+          ],
+          "title": "SHELLS ON A PALLET",
+          "text": "Main gun shells, greased and stacked, with a yard inspector's chalk mark. They were never put on any list you were given.",
+          "do": "ROLL THEM TO THE MAGAZINE",
+          "hint": "3 shells.",
+          "result": "It takes four people and a good deal of swearing. Three shells, and no paperwork.",
+          "effects": {
+            "shells": 3
+          },
+          "again": "A greasy square on the plates, and three round marks."
+        },
+        {
+          "id": "shaft",
+          "at": [
+            4,
+            4
+          ],
+          "title": "THE LIFT SHAFT",
+          "text": "The counter on the wall has a stop for every deck. One, two, three. Under the three the paint is worn through to bare metal, where a lot of fingers have pressed a button that is not there.",
+          "do": "SEND THE EMPTY CAGE DOWN",
+          "hint": "The crew will hear it.",
+          "result": "It passes Deck 3 and keeps going. The cable runs out for eleven minutes. When it comes back up there is a tin mug in it, half full, still hot.",
+          "effects": {
+            "commander": {
+              "stress": 6
+            },
+            "rations": 2,
+            "flags": [
+              "proof_below"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_lift_mug",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "A HOT DRINK",
+              "text": "The cage went down empty and came back with a mug of tea and two tins of meat. There is no deck below Deck 3.",
+              "claim": "LIFT 1-C SERVES THREE DECKS.",
+              "note": "Two sugars. Somebody down there knows how you take it."
+            }
+          },
+          "again": "The cage hangs where you left it. Now and then the cable takes up a little slack by itself."
+        },
+        {
+          "id": "winch",
+          "at": [
+            7,
+            1
+          ],
+          "title": "CHAIN WINCH",
+          "text": "It has been oiled this year. There is a rag tucked behind the brake, washed and folded.",
+          "do": "GREASE IT AND TEST THE BRAKE",
+          "hint": "Once a day. Moving shells by hand gets easier: 2 ammo from the scrap bin.",
+          "result": "You clear the feed and tip two good belts out of the scrap bin.",
+          "effects": {
+            "ammo": 2
+          },
+          "again": "Clean, greased, and as good as it gets today.",
+          "daily": true
+        }
+      ]
+    },
+    {
+      "id": "2a",
+      "label": "2-A SECOND BUNK ROOM",
+      "open": "CUT THE TAPE",
+      "hint": "It unsettles the crew.",
+      "requires": [
+        "missions>=3"
+      ],
+      "refuse": "Leave them empty for now. Finish three missions first.",
+      "needs": [],
+      "lack": "",
+      "opening": {
+        "crew": {
+          "stress": 3
+        }
+      },
+      "reveal": "Thirty-one beds, made up tight enough to bounce a coin. The sheets are clean. Every pillow has a dent in it.",
+      "features": [
+        {
+          "id": "bunks",
+          "at": [
+            4,
+            3
+          ],
+          "title": "THE MIDDLE ROW",
+          "text": "Three high, one after another. There are photographs pinned inside the frames where only the sleeper could see them. All of them show the same street.",
+          "do": "STRIP THE BLANKETS FOR THE CREW",
+          "hint": "Everybody sleeps better tonight.",
+          "result": "Clean wool, thirty-one of them. People carry them off without asking whose they were.",
+          "effects": {
+            "crew": {
+              "fatigue": -15,
+              "stress": -4
+            }
+          },
+          "again": "Bare mattresses. The dents in the pillows have not filled out."
+        },
+        {
+          "id": "kit",
+          "at": [
+            10,
+            1
+          ],
+          "title": "KIT RACK",
+          "text": "Packs, rolled tight and labelled. The labels have berth numbers and no names. Berths 1 to 9 are missing.",
+          "do": "OPEN THE PACKS",
+          "hint": "2 medkits, 4 rations.",
+          "result": "Field dressings, tinned fruit, a mouth organ. All of it issued on one day, for a crew that never drew any more.",
+          "effects": {
+            "medkits": 2,
+            "rations": 4,
+            "others": {
+              "stress": -3
+            }
+          },
+          "again": "Empty packs. You rolled them up again."
+        },
+        {
+          "id": "bench",
+          "at": [
+            5,
+            6
+          ],
+          "title": "BOOTS AND A LANTERN",
+          "text": "One pair of boots, still laced, and a lantern that somebody has left burning. The oil is nearly full.",
+          "do": "READ THE BOOK UNDER THE BENCH",
+          "hint": "Filed in the dossier as evidence.",
+          "result": "A berth log. 'Nine of us left. They say a fresh crew is coming aboard. They say we should give them the good bunks.'",
+          "effects": {
+            "flags": [
+              "proof_first_crew"
+            ],
+            "others": {
+              "stress": 4
+            },
+            "record": {
+              "kind": "LOG",
+              "id": "room_bunks_log",
+              "source": "ROOM 2-A, SECOND BUNK ROOM",
+              "title": "BERTH LOG, LAST PAGE",
+              "text": "Nine of us left. They say a fresh crew is coming aboard. They say we should give them the good bunks.",
+              "claim": "BERTHS 10 TO 40 ARE HELD FOR REINFORCEMENTS.",
+              "note": "You are sleeping in the good bunks."
+            }
+          },
+          "again": "The lantern is still burning. You have not found where the oil comes from."
+        }
+      ]
+    },
+    {
+      "id": "2b",
+      "label": "2-B OFFICERS' MESS",
+      "open": "GRIND OFF THE WELD",
+      "hint": "1 spare part, and noise.",
+      "requires": [
+        "missions>=2"
+      ],
+      "refuse": "Not yet. Finish two missions first.",
+      "needs": [
+        "spares>=1"
+      ],
+      "lack": "You need 1 spare part for the grinder.",
+      "opening": {
+        "spares": -1,
+        "noise": 8
+      },
+      "reveal": "Carpet. Red carpet, on a war machine. A long table is laid for dinner with the soup still in the bowls, and the stove in the corner is lit.",
+      "features": [
+        {
+          "id": "piano",
+          "at": [
+            5,
+            1
+          ],
+          "title": "PIANO",
+          "text": "Bolted to the deck by all four feet. It is in tune. One key near the top has been worn hollow.",
+          "do": "LET SOMEBODY PLAY",
+          "hint": "Once a day. The whole crew is calmer.",
+          "result": "It comes up through the deck plates and people stop what they are doing. Nobody asks who taught them that one.",
+          "effects": {
+            "crew": {
+              "stress": -5
+            }
+          },
+          "again": "The lid is down. Once a day is what the neighbours will stand for.",
+          "daily": true
+        },
+        {
+          "id": "table",
+          "at": [
+            4,
+            3
+          ],
+          "title": "THE LONG TABLE",
+          "text": "Places set for six, and a seventh chair pulled out. The soup is cold, but it has not dried. The napkin at the head of the table has blood on it, folded so that it would not show.",
+          "do": "CLEAR THE TABLE",
+          "hint": "4 rations, and silverware nobody will miss.",
+          "result": "Bread, cheese under a glass dome, a tin of real coffee. You eat the evidence.",
+          "effects": {
+            "rations": 4,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "mess_cleared"
+            ]
+          },
+          "again": "A clean table. By morning someone has straightened the chairs, and nobody will say who."
+        },
+        {
+          "id": "drinks",
+          "at": [
+            8,
+            1
+          ],
+          "title": "DRINKS CABINET",
+          "text": "Six glasses, one bottle, and a card in good handwriting: 'For the last one out.'",
+          "do": "SHARE THE BOTTLE",
+          "hint": "It brings people closer.",
+          "result": "One mouthful each. It tastes of smoke and plums. For about a quarter of an hour this is a ship with officers in it.",
+          "effects": {
+            "others": {
+              "trust": 4,
+              "stress": -4
+            }
+          },
+          "again": "One empty bottle. Someone has put the card back."
+        }
+      ]
+    },
+    {
+      "id": "3a",
+      "label": "3-A BILGE GALLERY",
+      "open": "PUMP IT DOWN",
+      "hint": "1 spare part, a hotter core, and noise.",
+      "requires": [
+        "missions>=2"
+      ],
+      "refuse": "Not yet. Finish two missions first.",
+      "needs": [
+        "spares>=1"
+      ],
+      "lack": "You need 1 spare part to get the pump turning.",
+      "opening": {
+        "spares": -1,
+        "heat": 6,
+        "noise": 10
+      },
+      "reveal": "The pumps drag for an hour and the gauge falls to the grating, and will not go lower. The door swings. Black water lies on both sides of the walkway, perfectly still, with the lamps reflected in it. There is one lamp too many.",
+      "features": [
+        {
+          "id": "pump",
+          "at": [
+            4,
+            1
+          ],
+          "title": "FLOOD PUMP",
+          "text": "It has been running backwards. For how long, nobody can say. It was never keeping the water out.",
+          "do": "TURN IT ROUND",
+          "hint": "The hull is sounder for it: hull +6.",
+          "result": "The note changes, and the walls stop ticking. Somewhere below, something large is let go of.",
+          "effects": {
+            "hull": 6
+          },
+          "again": "Running the right way. You check it more often than you need to."
+        },
+        {
+          "id": "diver",
+          "at": [
+            1,
+            6
+          ],
+          "title": "DIVER'S SUIT",
+          "text": "Standing up by itself on its stand, helmet on, dripping. The rest of the room has been dry for an hour.",
+          "do": "LOOK IN THROUGH THE GLASS",
+          "hint": "The Commander will wish they had not.",
+          "result": "Water, right up to the top of the faceplate. A lamp behind it. A slate is tied to the wrist: 'NOT A LEAK. IT IS BEING LET IN.'",
+          "effects": {
+            "commander": {
+              "stress": 8
+            },
+            "flags": [
+              "proof_bilge"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_bilge_slate",
+              "source": "ROOM 3-A, BILGE GALLERY",
+              "title": "THE DIVER'S SLATE",
+              "text": "NOT A LEAK. IT IS BEING LET IN.",
+              "claim": "BILGE GALLERY 3-A IS DRY.",
+              "note": "There was no body in the suit. There was no suit missing from the list, either."
+            }
+          },
+          "again": "You turned it to face the wall. It has turned back."
+        },
+        {
+          "id": "engine",
+          "at": [
+            2,
+            4
+          ],
+          "title": "THE DROWNED ENGINE",
+          "text": "An auxiliary engine, up to its shoulders in black water. The water round it is warm. Its coolant tank is above the line, and full.",
+          "do": "DRAW OFF THE COOLANT",
+          "hint": "Once a day: 2 coolant.",
+          "result": "Two cans of good coolant. You keep your eyes on the can.",
+          "effects": {
+            "coolant": 2
+          },
+          "again": "The level needs a day to settle. You do not ask what is topping it up.",
+          "daily": true
+        }
+      ]
+    },
+    {
+      "id": "3b",
+      "label": "3-B DRIVE HALL",
+      "open": "CUT THE YARD WELD",
+      "hint": "2 spare parts, loud, and A.E.G.I.S. will mind.",
+      "requires": [
+        "missions>=4"
+      ],
+      "refuse": "Not yet. Finish four missions first, and be sure.",
+      "needs": [
+        "spares>=2"
+      ],
+      "lack": "You need 2 spare parts for a weld this deep.",
+      "opening": {
+        "spares": -2,
+        "noise": 15,
+        "compliance": -10
+      },
+      "reveal": "Two hip joints, each the height of a house, stand in the light of one amber lamp. They are wet with oil, and they are flexing, very slightly, the way you shift your weight when you have been told to wait.",
+      "features": [
+        {
+          "id": "hip",
+          "at": [
+            4,
+            4
+          ],
+          "title": "PORT HIP",
+          "text": "You could stand up inside the gear. Handprints in the grease run all the way round it, at every height, and some of them are very high.",
+          "do": "GREASE THE JOINT",
+          "hint": "Once a day: core heat -8.",
+          "result": "Two buckets of grease and an hour on a ladder. The core feels it first. The whole hull sits a little easier.",
+          "effects": {
+            "heat": -8
+          },
+          "again": "Black and shining. It will want doing again tomorrow.",
+          "daily": true
+        },
+        {
+          "id": "starboard",
+          "at": [
+            8,
+            4
+          ],
+          "title": "STARBOARD HIP",
+          "text": "The brake on this side has been filed through, neatly, by somebody with plenty of time. She could always have walked without being told to.",
+          "do": "LEAVE THE BRAKE OFF",
+          "hint": "A.E.G.I.S. likes you less. The crew like you more.",
+          "result": "You put the cover back and say nothing. By supper all of them know.",
+          "effects": {
+            "compliance": -4,
+            "alignment": -6,
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "brake_off"
+            ]
+          },
+          "again": "The cover is on. The brake is off. Nobody has reported it."
+        },
+        {
+          "id": "gears",
+          "at": [
+            4,
+            1
+          ],
+          "title": "GEAR TRAIN",
+          "text": "Every tooth on this wheel is stamped with a serial number. The numbers are not in order. They come from eleven different hulls.",
+          "do": "COPY DOWN THE NUMBERS",
+          "hint": "Filed in the dossier as evidence.",
+          "result": "Eleven hulls. You know nine of the names. You walked past them in the dumping ground on your first day.",
+          "effects": {
+            "flags": [
+              "proof_drive"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_drive_serials",
+              "source": "ROOM 3-B, DRIVE HALL",
+              "title": "ELEVEN SERIAL NUMBERS",
+              "text": "The legs were built from the legs of eleven other hulls. The oldest number is older than the yard.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
+              "note": "What is left of you will walk in something else one day."
+            }
+          },
+          "again": "The wheel turns a tooth at a time, even standing still."
+        }
+      ]
+    },
+    {
+      "id": "3c",
+      "label": "3-C YARD ACCESS",
+      "open": "KNOCK OFF THE CHAIN",
+      "hint": "Some noise.",
+      "requires": [
+        "missions>=1"
+      ],
+      "refuse": "No hands to spare for this until the weapons test is done.",
+      "needs": [],
+      "lack": "",
+      "opening": {
+        "noise": 4
+      },
+      "reveal": "The builders' store. Tools still on the bench, a welding cart with its lamp lit, and the great red yard hatch, chained from this side. The scratches are on this side as well.",
+      "features": [
+        {
+          "id": "plates",
+          "at": [
+            4,
+            4
+          ],
+          "title": "BLANK NAMEPLATES",
+          "text": "A stack of brass plates, cut to size for a door or a grave. The top nine are blank. The next nine have been engraved and then filed flat.",
+          "do": "RUB CHALK OVER THE FILED ONES",
+          "hint": "Filed in the dossier as evidence.",
+          "result": "Nine names come up white. You do not know any of them. Beside each one is a berth number, one to nine.",
+          "effects": {
+            "flags": [
+              "proof_plates"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_yard_plates",
+              "source": "ROOM 3-C, YARD ACCESS",
+              "title": "NINE NAMEPLATES",
+              "text": "Nine names filed off, berths 1 to 9. Nine blanks on top of them, cut and ready.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
+              "note": "The blanks are for you."
+            }
+          },
+          "again": "You turned the blanks face down."
+        },
+        {
+          "id": "cart",
+          "at": [
+            1,
+            3
+          ],
+          "title": "WELDING CART",
+          "text": "Two bottles, a torch, a box of rods and a mask with the yard's stamp. The torch is what they used on the doors.",
+          "do": "TAKE THE CART APART",
+          "hint": "2 spare parts. Enough to open a welded door or two.",
+          "result": "Regulators, hose, a good torch. This will go through a weld as easily as it made one.",
+          "effects": {
+            "spares": 2
+          },
+          "again": "A bare cart with one flat wheel."
+        },
+        {
+          "id": "hatch",
+          "at": [
+            6,
+            2
+          ],
+          "title": "THE YARD HATCH",
+          "text": "This is how the hull was fitted out, and how the crew came aboard. The chain is on the inside. The bolts are on the outside.",
+          "do": "KNOCK ON IT",
+          "hint": "Nothing should answer.",
+          "result": "You knock three times. After a while, from the far side, someone slides the last bolt home.",
+          "effects": {
+            "commander": {
+              "stress": 5
+            },
+            "others": {
+              "stress": 2
+            }
+          },
+          "again": "You put a crate against it. It is not that kind of door, but it helps."
+        }
+      ]
+    }
+  ]
+}

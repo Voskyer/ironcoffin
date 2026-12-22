@@ -8,7 +8,7 @@ using IronCoffin.Phase2;
 namespace IronCoffin.Tests;
 
 /// <summary>The mission screenshot walk (`--shots=DIR --mission-only`): the dispatch, battle stations, the sector map empty and drawn, an
-/// encounter, a halt, the firing card, the intercom and an incoming call, then `CampaignShots`.</summary>
+/// encounter, a halt, the gunnery station on the range, the intercom and an incoming call, then `CampaignShots`.</summary>
 public static class MissionShots
 {
     public static async Task Run(TankScene t, Func<string, Task> shot)
@@ -42,7 +42,7 @@ public static class MissionShots
             while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
         }
         s.Hull = 70f; s.Heat = 60f;
-        t.Cycle.Interrupt(s.HaltCard(s.March.Map.Nodes.First(n => n.Halt == "market"), new()));
+        t.Cycle.Interrupt(s.HaltCard(s.March.Map.Nodes.First(n => n.Halt != ""), new()));
         await shot("halt");
         t.Cycle.Choose(t.Cycle.Current.Options.Count - 1);
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
@@ -52,18 +52,20 @@ public static class MissionShots
         {
             t.Tick(1.0 / 30.0);
             if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
+            else if (t.Cycle.Phase == DayPhase.Action) t.CarryOn();
         }
         Pass(1f);
         await shot("incoming_call");
         while (s.March.Plan.Count > 1) s.March.Plan.RemoveAt(0);
         s.March.OnTarget = true; s.Events.Clear();
-        for (int i = 0; i < 6000 && !(t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Kind == "target"); i++)
+        for (int i = 0; i < 6000 && !(t.Cycle.Phase == DayPhase.Action && s.OnRange); i++)
         {
             t.Tick(1.0 / 30.0);
-            if (t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Kind != "target") t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
+            if (t.Cycle.Phase == DayPhase.Action) { if (!s.OnRange) t.CarryOn(); }
+            else if (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.FindLastIndex(o => o.Enabled));
             else if (t.Cycle.Phase == DayPhase.Morning) { if (t.Aegis.AwaitingReply) t.Aegis.Answer(OrderReply.Obey); t.Cycle.CloseTerminal(); t.Cycle.EndBriefing(); t.EndDay(); }
         }
-        await shot("firing_card");
+        await GunneryShots.Range(t, shot);
         await CampaignShots.Run(t, shot);
     }
 }

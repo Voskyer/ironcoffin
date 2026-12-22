@@ -12,6 +12,8 @@ public abstract class StoryEntry
     public string Id = "", File = "", Title = "", Text = "", Claim = "", Note = "";
     public int DayFrom = 1, DayTo = 9999;
     public float Weight = 1f;
+    /// <summary>Written for the empty first day (TankSim.Alone): it only turns up then, and nothing else on the radio or in the scope does.</summary>
+    public bool Alone;
     public string[] Requires = System.Array.Empty<string>();
     public Dict Effects = new();
 
@@ -20,7 +22,7 @@ public abstract class StoryEntry
     protected T Read<T>(string file, Dict d) where T : StoryEntry
     {
         File = file; Id = Sv.S(d, "id"); Title = Sv.S(d, "title"); Text = Sv.S(d, "text"); Claim = Sv.S(d, "claim"); Note = Sv.S(d, "note");
-        DayFrom = Sv.I(d, "day_from", 1); DayTo = Sv.I(d, "day_to", 9999); Weight = Sv.F(d, "weight", 1f);
+        DayFrom = Sv.I(d, "day_from", 1); DayTo = Sv.I(d, "day_to", 9999); Weight = Sv.F(d, "weight", 1f); Alone = Sv.B(d, "alone");
         Requires = DataFile.Strings(d, "requires"); Effects = Sv.D(d, "effects");
         return (T)this;
     }

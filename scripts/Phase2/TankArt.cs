@@ -16,7 +16,8 @@ public static class TankArt
     };
 
     public static string FloorTile(int deck, Vector2I cell) =>
-        Grates.TryGetValue((deck, cell.X, cell.Y), out var grate) ? grate : Floors[deck][Art.Hash(cell, deck) % Floors[deck].Length];
+        Grates.TryGetValue((deck, cell.X, cell.Y), out var grate) ? grate : Laid(deck)[Art.Hash(cell, deck) % Laid(deck).Length];
+    static string[] Laid(int deck) => Rooms.Is(deck) ? Rooms.Plan(deck).Floor : Floors[deck];
 
     /// <summary>Open grating worked into a station's footprint.</summary>
     static readonly Dictionary<(int deck, int x, int y), string> Grates = Floor(
@@ -46,7 +47,7 @@ public static class TankArt
         if (TankLayout.IsScreen(deck, cell)) return "tank_wall/ribbed"; // plain plate: ForwardScreen draws the slit over it
         if (Bulkheads.At(deck, cell) is { } door) return "tank_wall/" + door.Look;
         bool left = g.At(cell + Vector2I.Right) is not ('#' or ' ');
-        char ch = left ? TankLayout.LeftWall[deck][cell.Y] : TankLayout.BackWall[deck][cell.X];
+        char ch = left ? (Rooms.Is(deck) ? Rooms.Plan(deck).LeftWall : TankLayout.LeftWall[deck])[cell.Y] : (Rooms.Is(deck) ? Rooms.Plan(deck).BackWall : TankLayout.BackWall[deck])[cell.X];
         return "tank_wall/" + ch switch
         {
             'L' => "lockers", 'F' => "fuse_panel", 'V' => "coolant_valves", 'P' => "vents", 'C' => "crt", 'A' => "amber_lamp",
@@ -104,8 +105,8 @@ public static class TankArt
     /// <summary>A cell under a machine two cells wide or a bed two cells long. It is drawn once, from its front cell.</summary>
     public const string Covered = "+";
 
-    public static bool HasProp(int deck, Vector2I cell) => Props.ContainsKey((deck, cell.X, cell.Y));
-    public static string PropTile(int deck, Vector2I cell) => Props[(deck, cell.X, cell.Y)];
+    public static bool HasProp(int deck, Vector2I cell) => Rooms.Is(deck) ? Rooms.Plan(deck).Props.ContainsKey(cell) : Props.ContainsKey((deck, cell.X, cell.Y));
+    public static string PropTile(int deck, Vector2I cell) => Rooms.Is(deck) ? Rooms.Plan(deck).Props[cell] : Props[(deck, cell.X, cell.Y)];
 
     /// <summary>The tile to draw now: a Steward bay keeps its door shut until somebody has opened it.</summary>
     public static string PropTile(int deck, Vector2I cell, bool baysOpen)

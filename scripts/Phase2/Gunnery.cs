@@ -40,53 +40,36 @@ public sealed partial class TankSim
     public bool GunCrewed => Staffed("scope") || BreechCrewed;
     public bool CanFire => FireReason == "";
     string FireReason => !GunCrewed ? "Nobody at the scope or the breech" : SilentRunning ? "No power" : Shells < N("cannon", "shells") ? "No shells" : "";
-    /// <summary>The gun that answers: the second one only when it alone has somebody at the breech.</summary>
-    string FiringGun => Staffed("cannon2") && !Staffed("cannon") ? "cannon2" : "cannon";
+    /// <summary>The gun that answers: the second one when it alone has somebody at the breech, or the first has just been fired.</summary>
+    string FiringGun => Staffed("cannon2") && (!Staffed("cannon") || !Sights.Loaded("cannon")) ? "cannon2" : "cannon";
 
-    /// <summary>Chance that an aimed shot connects, from who is where.</summary>
-    public float HitChance => !GunCrewed ? 0f : Mathf.Min(N("cannon", "chance_cap"), (Threat.Active ? GunTable.ClassHit(Threat.Kind) : 0f) +
-        N("cannon", Staffed("scope") ? "chance_scope" : "chance_breech") + (Staffed("scope") && BreechCrewed ? N("cannon", "bonus_scope_and_breech") : 0f)
-        + (Staffed("wartable") ? N("cannon", "bonus_wartable") : 0f) + (Staffed("magazine") ? N("cannon", "bonus_magazine") : 0f) + (Drilled ? N("cannon", "bonus_drilled") : 0f));
+    /// <summary>Chance that one main gun hits the present target, as well as it is known now (FireControl.cs).</summary>
+    public float HitChance => HitChanceAt(Sights.Aim);
 
-    string FireHint => FireReason != "" ? FireReason : RadarOnline ? $"{HitChance * 100f:0}% to hit. {N("cannon", "shells"):0} shell. Loud." : "Blind fire: likely wasted, very loud.";
-
-    /// <summary>Fire one main gun. Needs someone at the scope or a breech, power and shells.</summary>
-    public string Fire()
+    /// <summary>One main gun at a contact. It hits or it does not; a miss tells the contact where we are.</summary>
+    string Fire(string gun)
     {
-        if (!GunCrewed) return "NOBODY ON THE GUN - CANNOT FIRE.";
-        if (SilentRunning) return "GUNS ARE DEAD - SILENT RUNNING.";
-        if (!CanFire) return "NO SHELLS LEFT.";
         var t = Threat;
-        string gun = FiringGun;
-        float shells = N(gun, "shells"), noise = N(gun, "noise"), from = t.Distance;
+        float shells = N(gun, "shells"), noise = N(gun, "noise"), from = t.Distance, chance = HitChance;
+        bool blind = Sights.Aim == Aim.Blind;
         Shells -= shells;
         NoiseSpike += noise;
-        void Log(float chance, bool hit, string result, float at) => Record(gun, chance, hit, result, at, shells: shells, noise: noise);
-        if (!RadarOnline)
-        {
-            float blind = t.Active ? N(gun, "chance_blind") : 0f;
-            if (t.Active && Roll() < blind) { t.Distance += N(gun, "blind_hit_drives_off"); Log(blind, true, "BLIND HIT?", -1f); return "BLIND SHOT... a shriek on the hull. Maybe a hit? Our position is exposed."; }
-            Log(blind, false, "BLIND MISS", -1f);
-            return "BLIND FIRE: shell wasted. Everything out there heard that.";
-        }
-        if (!t.Active) { Log(0f, false, "NOTHING THERE", -1f); return "Fired at empty radar. Shell wasted and noise spiked."; }
-        float chance = HitChance;
-        if (Roll() < chance) { string how = Destroyed("DIRECT HIT"); Log(chance, true, "HIT", from); return how; }
-        t.Distance = Mathf.Max(0f, t.Distance - N(gun, "miss_draws_in"));
-        Log(chance, false, "MISS", from);
-        return "MISS. The contact is closing on our noise.";
+        bool hit = Roll() < chance;
+        string said = hit ? Destroyed(blind ? "BLIND LUCK. A HIT" : "DIRECT HIT") : blind ? "The shell goes off into the dark. Everything out there heard that." : "MISS. The contact is closing on our noise.";
+        if (!hit) t.Distance = Mathf.Max(0f, t.Distance - N(gun, "miss_draws_in"));
+        Record(gun, chance, hit, blind ? hit ? "BLIND HIT" : "BLIND MISS" : hit ? "HIT" : "MISS", from, shells: shells, noise: noise);
+        if (!hit) Sights.Moved(stop: false);
+        return said;
     }
 
     // ---------- both guns at once ----------
     public bool CanSalvo => SalvoReason == "";
     /// <summary>Two aimed shots: the chance that at least one of them connects.</summary>
     public float SalvoChance => Mathf.Min(N("salvo", "chance_cap"), 1f - (1f - HitChance) * (1f - HitChance));
-    string SalvoReason => !BothCrewed ? "Needs a gunner at BOTH main cannons" : FireReason != "" ? FireReason : Shells < N("salvo", "shells") ? $"Needs {N("salvo", "shells"):0} shells" : !RadarOnline ? "Needs the radar" : "";
-    string SalvoHint => SalvoReason != "" ? SalvoReason : $"{SalvoChance * 100f:0}% that one hits. {N("salvo", "shells"):0} shells. The loudest thing you own.";
+    string SalvoReason => !BothCrewed ? "Needs a gunner at BOTH main cannons" : FireReason != "" ? FireReason : Shells < N("salvo", "shells") ? $"Needs {N("salvo", "shells"):0} shells" : "";
 
-    public string Salvo()
+    string Salvo()
     {
-        if (!CanSalvo) return "THE SECOND GUN IS NOT READY.";
         float shells = N("salvo", "shells"), noise = N("salvo", "noise"), chance = SalvoChance, from = Threat.Distance;
         Shells -= shells;
         NoiseSpike += noise;
@@ -94,31 +77,29 @@ public sealed partial class TankSim
         string said = hit ? Destroyed("BOTH GUNS, ONE SHUDDER. HIT") : "Two shells, two misses. The deck is still ringing, and the contact is closing on it.";
         if (!hit) Threat.Distance = Mathf.Max(0f, Threat.Distance - N("salvo", "miss_draws_in"));
         Record("salvo", chance, hit, hit ? "HIT" : "MISS", from, shells: shells, noise: noise);
+        if (!hit) Sights.Moved(stop: false);
         return said;
     }
 
     // ---------- the siege mortar ----------
-    string MortarReason => !Staffed("mortar") ? "Nobody at the SIEGE MORTAR" : SilentRunning ? "No power" : !RadarOnline ? "Needs the radar" : Shells < N("mortar", "shells") ? "No shells"
+    string MortarReason => !Staffed("mortar") ? "Nobody at the SIEGE MORTAR" : SilentRunning ? "No power" : Shells < N("mortar", "shells") ? "No shells"
         : Threat.Distance < MortarRange ? $"Too close: it cannot drop inside range {MortarRange:0}" : "";
     public bool CanMortar => MortarReason == "";
+    /// <summary>It drops where the instruments say, so it is only as good as they are.</summary>
+    public float MortarChance => AimChance("mortar", Sights.Aim);
 
-    public string Mortar()
+    string Mortar()
     {
-        if (!CanMortar) return $"{MortarReason.ToUpper()}.";
-        float shells = N("mortar", "shells"), noise = N("mortar", "noise"), chance = N("mortar", "chance"), from = Threat.Distance;
+        float shells = N("mortar", "shells"), noise = N("mortar", "noise"), chance = MortarChance, from = Threat.Distance;
         Shells -= shells;
         NoiseSpike += noise;
         bool hit = Roll() < chance;
         string said = hit ? Destroyed("A long wait, then a thump a long way off. MORTAR ON TARGET") : "The bomb falls wide. The contact shies away from where it landed.";
         if (!hit) Threat.Distance = Mathf.Min(115f, Threat.Distance + N("mortar", "miss_drives_off"));
         Record("mortar", chance, hit, hit ? "HIT" : "MISS", from, shells: shells, noise: noise);
+        if (!hit) Sights.Moved(stop: false);
         return said;
     }
-
-    /// <summary>The long guns, offered while a contact is still out there.</summary>
-    GameEvent LongRange(GameEvent e) => e
-        .Add("FIRE BOTH GUNS", Salvo, SalvoHint, CanSalvo)
-        .Add("DROP A MORTAR BOMB", Mortar, MortarReason is { Length: > 0 } no ? no : $"{N("mortar", "chance") * 100f:0}%. {N("mortar", "shells"):0} shell, much quieter than a main gun.", CanMortar);
 
     // ---------- the mine chute ----------
     /// <summary>A manned chute leaves a contact mine in the way of whatever is following. Gravity does the work, so it needs neither power nor radar.</summary>
@@ -183,6 +164,7 @@ public sealed partial class TankSim
         bool hit = Roll() < chance;
         if (hit) Threat.Active = false; else Threat.Distance = N(gun, "miss_leaves_at");
         Record(gun, chance, hit, hit ? "TORN OFF" : "LET GO", from, ammo: ammo, noise: noise);
+        if (!hit) Sights.Moved(stop: false);
         return hit ? "The bolter chews along the plating until nothing is holding on to it." : "It lets go. You can hear it circling, out past the end of the tracers.";
     }
 
@@ -199,13 +181,9 @@ public sealed partial class TankSim
         string said = hit ? Destroyed("The deck jumps. TORPEDO AWAY, and then nothing left to hear") : "The torpedo runs wide. Whatever it is has learned to keep its distance.";
         if (!hit) Threat.Distance = N("torpedo", "miss_leaves_at");
         Record("torpedo", chance, hit, hit ? "HIT" : "MISS", from, shells: shells, noise: noise);
+        if (!hit) Sights.Moved(stop: false);
         return said;
     }
-
-    /// <summary>The close-in weapons, offered while something is on the hull.</summary>
-    GameEvent CloseIn(GameEvent e) => e
-        .Add("RAKE IT WITH THE BOLTERS", Rake, BolterReason(true) is { Length: > 0 } why ? why : $"{N(CloseGun, "chance") * 100f:0}% to tear it off. {N(CloseGun, "ammo"):0} ammo.", BolterReason(true) == "")
-        .Add("LAUNCH A TORPEDO", Torpedo, TorpedoReason is { Length: > 0 } no ? no : $"{N("torpedo", "chance") * 100f:0}%. {N("torpedo", "shells"):0} shells, -{N("torpedo", "hull_cost"):0} hull, and everything hears it. Works blind and dark.", TorpedoReason == "");
 
     /// <summary>Whether a weapon would work this moment, in a few words, for the gunnery log.</summary>
     public (bool ready, string say) Ready(string gun)
@@ -214,13 +192,13 @@ public sealed partial class TankSim
         string why = gun switch
         {
             "cannon" or "cannon2" => !Staffed(gun) && !Staffed("scope") ? "Nobody on it" : FireReason,
-            "salvo" => !BothCrewed ? "Needs both breeches" : SalvoReason, "mortar" => !Staffed("mortar") ? "Nobody on it" : !Threat.Active && Shells >= N(gun, "shells") && RadarOnline ? "" : Threat.Active && Threat.Distance < MortarRange ? "Contact too close" : MortarReason,
+            "salvo" => !BothCrewed ? "Needs both breeches" : SalvoReason, "mortar" => !Staffed("mortar") ? "Nobody on it" : !Threat.Active && Shells >= N(gun, "shells") && !SilentRunning ? "" : Threat.Active && Threat.Distance < MortarRange ? "Contact too close" : MortarReason,
             "mines" => Close(Staffed("mines")), "bolters" => Close(Staffed("mgport") || Staffed("mgstar")), "mgbelly" => Close(Staffed("mgbelly")),
             _ => !Staffed("torpedo") ? "Nobody on it" : TorpedoReason,
         };
         if (why != "") return (false, why);
-        float chance = gun switch { "cannon" or "cannon2" => RadarOnline ? HitChance : N(gun, "chance_blind"), "salvo" => SalvoChance, _ => N(gun, "chance") };
-        return (true, chance > 0f ? $"READY, {chance * 100f:0}%{(gun is "cannon" or "cannon2" && !RadarOnline ? " BLIND" : "")}" : "READY");
+        float chance = gun switch { "cannon" or "cannon2" => HitChance, "salvo" => SalvoChance, "mortar" => MortarChance, _ => N(gun, "chance") };
+        return (true, chance > 0f ? $"READY, {chance * 100f:0}%{(gun is "cannon" or "cannon2" or "salvo" or "mortar" && Sights.Aim == Aim.Blind ? " BLIND" : "")}" : "READY");
     }
 
     // ---------- quiet-watch work ----------

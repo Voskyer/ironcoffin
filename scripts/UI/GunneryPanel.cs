@@ -82,7 +82,7 @@ public partial class GunneryPanel : CanvasLayer
         return "   " + string.Join("   ", need.Select(k =>
         {
             float n = GunTable.N(id, k);
-            return $"{k.Replace('_', ' ')} {(k.StartsWith("chance") || k.StartsWith("bonus") ? $"{n * 100f:0}%" : $"{n:0.##}")}";
+            return $"{k.Replace('_', ' ')} {(k.StartsWith("chance") || k.StartsWith("bonus") || k.StartsWith("aim_") ? $"{n * 100f:0}%" : $"{n:0.##}")}";
         }));
     }
 

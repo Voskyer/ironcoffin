@@ -41,7 +41,7 @@ public sealed partial class TankSim
     /// <summary>What Overnight held at breakfast: still on everybody's mind today (MoodSense).</summary>
     public readonly HashSet<string> Recent = new();
 
-    public TankSim(int seed = 1337) { _rng = new Random(seed); }
+    public TankSim(int seed = 1337) { _rng = new Random(seed); Sights = new Sights(this); }
 
     /// <summary>Restart the dice from a known seed. A save stores the seed, so a loaded day rolls exactly as it would have.</summary>
     public void Reseed(int seed) => _rng = new Random(seed);

@@ -4,9 +4,10 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-public enum DayPhase { Morning, Briefing, Planning, Resolving, Event, GameOver, Opening }
+public enum DayPhase { Morning, Briefing, Planning, Resolving, Event, GameOver, Opening, Action }
 
-/// <summary>Turn-based daily loop: Morning terminal -> Briefing (galley breakfast) -> Planning (paused) -> Resolution (4 watches, pausing on every event).</summary>
+/// <summary>Turn-based daily loop: Morning terminal -> Briefing (galley breakfast) -> Planning (paused) -> Resolution (4 watches, pausing on every event).
+/// Action = the clock has stopped in the middle of the day with no card open: a contact, a halt or the range. The player looks, listens, fires, and carries on.</summary>
 public sealed partial class DayCycle
 {
     public DayPhase Phase { get; private set; } = DayPhase.Morning;
@@ -19,6 +20,8 @@ public sealed partial class DayCycle
     public event Action MorningStarted, BriefingStarted, PlanningStarted, PlanningResumed, ResolutionStarted;
     /// <summary>The crew are held at stations and wait for the word (Mission 1) / the test is over and a new course has to be set.</summary>
     public event Action StationsHeld, CourseWanted;
+    /// <summary>The clock has stopped and the stations are the player's / runs again.</summary>
+    public event Action ActionStarted, ActionEnded;
     /// <summary>A watch begins (crew set off to post or bunk) / ends (everyone is where they should be, just before it resolves).</summary>
     public event Action WatchStarted, WatchSettled, WatchResolved;
     public Briefing Briefing { get; }
@@ -35,15 +38,17 @@ public sealed partial class DayCycle
 
     public DayCycle(TankSim sim, AegisTerminal aegis) { _sim = sim; _aegis = aegis; Briefing = new Briefing(sim, aegis); }
 
-    public string WatchLabel => Phase == DayPhase.Event && _back == DayPhase.Planning ? "BEFORE THE SHIFT" : Phase == DayPhase.Event
+    public string WatchLabel => Phase == DayPhase.Event && _back == DayPhase.Planning ? "BEFORE THE SHIFT" : Phase is DayPhase.Event or DayPhase.Action
         ? TankSim.WatchNames[Math.Max(0, _sim.Watch - 1)] // the watch that raised the event
         : _sim.Watch < _sim.WatchesPerDay ? TankSim.WatchNames[_sim.Watch] : "LIGHTS OUT";
     /// <summary>Time is passing: a watch is being walked, with no card open or about to open and no pause after one.</summary>
     public bool WatchRunning => Phase == DayPhase.Resolving && _sim.Events.Count == 0 && _sim.Watch < _sim.WatchesPerDay && (_watchOpen || _timer <= 0f);
     /// <summary>How much of the present watch has gone by, 0 to 1 (presentation only).</summary>
     public float IntoWatch => WatchRunning && _watchOpen && WatchDelay > 0f ? Math.Clamp(1f - _timer / WatchDelay, 0f, 1f) : 0f;
-    /// <summary>The open card is a fight that broke into a watch.</summary>
-    public bool UnderAttack => Phase == DayPhase.Event && _back == DayPhase.Resolving && Current?.Kind is "contact" or "impact" or "ambush";
+    /// <summary>A fight has broken into a watch: a contact is being answered at the guns, or an ambush card is open.</summary>
+    public bool UnderAttack => Phase == DayPhase.Action && _sim.Threat.Active || Phase == DayPhase.Event && _back != DayPhase.Planning && Current?.Kind == "ambush";
+    /// <summary>The instruments and the guns are free to use: planning, or the clock stopped in mid-day.</summary>
+    public bool AtInstruments => Phase is DayPhase.Planning or DayPhase.Action;
     public float Progress => _sim.Watch / (float)_sim.WatchesPerDay;
 
     /// <summary>A new run opens with the dispatch, battle stations and the first road (Opening.cs) instead of the terminal.</summary>
@@ -113,6 +118,7 @@ public sealed partial class DayCycle
         _timer = 0f;
         _watchOpen = false;
         _broadcastWatch = _sim.Roll() < BroadcastChance ? (int)(_sim.Roll() * _sim.WatchesPerDay) : -1;
+        if (_sim.Alone) _broadcastWatch = -1; // nobody else is out there yet
         _story = _sim.AtStations ? null : _aegis.WatchStory(StoryChance);
         _storyWatch = _story == null ? -1 : (int)(_sim.Roll() * _sim.WatchesPerDay) % _sim.WatchesPerDay;
         _sim.Say($"--- {_sim.DayLabel}: SHIFT ORDERS LOCKED. Food {_sim.FoodIssue:0.#}, water {_sim.WaterIssue:0.#}." +
@@ -123,8 +129,10 @@ public sealed partial class DayCycle
 
     public void Tick(double dt)
     {
-        if (Phase != DayPhase.Resolving) return;
-        if (_sim.Events.Count > 0) { Current = _sim.Events.Dequeue(); _back = DayPhase.Resolving; Phase = DayPhase.Event; return; }
+        if (Phase is not (DayPhase.Resolving or DayPhase.Action or DayPhase.Planning)) return;
+        if (_sim.Events.Count > 0) { Current = _sim.Events.Dequeue(); _back = Phase; Phase = DayPhase.Event; return; }
+        if (AtInstruments) { if (_sim.Hull <= 0f) CheckLoss(); return; } // a torpedo costs hull too
+        if (!_watchOpen && _sim.Sights.Take()) { Phase = DayPhase.Action; ActionStarted?.Invoke(); return; }
         if (_sim.MustPlot && !_watchOpen) { Phase = DayPhase.Planning; CourseWanted?.Invoke(); return; }
         _timer -= (float)dt;
         if (_timer > 0f) return;
@@ -157,12 +165,22 @@ public sealed partial class DayCycle
         CheckLoss();
     }
 
-    /// <summary>Open a decision card during planning (hatch, Steward bay, sealed bulkhead). Planning resumes once it is answered.</summary>
+    /// <summary>Done here: the clock runs again.</summary>
+    public bool CarryOn()
+    {
+        if (Phase != DayPhase.Action || _sim.Events.Count > 0) return false;
+        Phase = DayPhase.Resolving;
+        _timer = WatchDelay * 0.5f;
+        ActionEnded?.Invoke();
+        return true;
+    }
+
+    /// <summary>Open a decision card during planning or with the clock stopped (hatch, Steward bay, sealed bulkhead). Planning resumes once it is answered.</summary>
     public bool Interrupt(GameEvent card)
     {
-        if (Phase != DayPhase.Planning || card == null) return false;
+        if (!AtInstruments || card == null) return false;
         Current = card;
-        _back = DayPhase.Planning;
+        _back = Phase;
         Phase = DayPhase.Event;
         return true;
     }
@@ -183,8 +201,8 @@ public sealed partial class DayCycle
         string report = _sim.Gunlog.Latest is { } shot ? "\n\n" + shot.AfterAction : "";
         Current = (card.ShowOutcome || report != "") && LastOutcome != "" ? GameEvent.Outcome(card, LastOutcome + report) : card.Then;
         if (Current != null) return;
-        Phase = _back;
-        if (_back == DayPhase.Planning) PlanningResumed?.Invoke();
+        Phase = _back == DayPhase.Action && _sim.MustPlot ? DayPhase.Resolving : _back; // the test is over: on to the next course
+        if (_back == DayPhase.Planning) { PlanningResumed?.Invoke(); if (_sim.MustPlot) CourseWanted?.Invoke(); }
         _timer = WatchDelay * 0.5f;
     }
 

@@ -118,7 +118,7 @@ public partial class IntercomPanel : CanvasLayer
         {
             var there = Tank.Intercom.On(i);
             _who[i].Text = $"{TankLayout.DeckNames[i]}\n{(there.Count == 0 ? "nobody there" : string.Join(", ", there.Select(TankSim.Last)))}{(Tank.Intercom.Heard(i) ? "" : "   first call today: they will be glad of it")}";
-            UiKit.Lit(_go[i], Tank.CurrentDeck == i);
+            UiKit.Lit(_go[i], Rooms.Main(Tank.CurrentDeck) == i);
         }
         var last = _shown ?? Tank.Intercom.Log.LastOrDefault();
         if (last != _drawn)

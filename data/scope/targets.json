@@ -1,0 +1,69 @@
+{
+  "_readme": "What each kind of target looks like in the scope. The id is the kind the radar gives it (Threat.Kinds, `foe.kind` on an encounter, `target` on a mission arrival). Never filed in the dossier. Fields: data/README.md.",
+  "targets": [
+    {
+      "id": "HUNTER-KILLER",
+      "shape": "hunter",
+      "title": "It stands on its hind legs to look",
+      "text": "Four legs, no cabin, one lens the size of a door. It sinks when the wind drops and rises again when it gusts, so that its joints are never heard alone.",
+      "claim": "Hostile autonomous unit.",
+      "note": "Nobody is driving it. Nobody has driven it for a long time."
+    },
+    {
+      "id": "SCAVENGER SWARM",
+      "shape": "swarm",
+      "title": "Forty small machines and one path",
+      "text": "They run low, in file, each stepping where the first one stepped. The ones at the back are carrying pieces of the ones that used to be at the front.",
+      "claim": "Vermin. Expend no main-gun rounds.",
+      "note": "They strip whatever stops moving. We have stopped moving."
+    },
+    {
+      "id": "UNKNOWN MASS",
+      "shape": "mass",
+      "title": "A hill that was not there at noon",
+      "text": "No edges. Ash slides off it as it breathes. Halfway up, something wet turns over and looks in our direction.",
+      "claim": "No such object is catalogued.",
+      "note": "The range finder gives a different number every time, and every number is smaller."
+    },
+    {
+      "id": "ENEMY WALKER",
+      "shape": "enemy",
+      "title": "A Titan with its lamps put out",
+      "text": "A hull our own size, walking blind, with rags of somebody's colours frozen to the gun shields. One arm drags. It has turned its bow toward our engine heat.",
+      "claim": "Enemy hull. Engage.",
+      "note": "The rivets are our rivets."
+    },
+    {
+      "id": "SIEGE WALKER",
+      "shape": "siege",
+      "title": "A tower that has learned to walk",
+      "text": "Slab-sided, taller than our mast, a single gun carried like a battering ram. It puts each foot down as if it owned what was under it.",
+      "claim": "Enemy siege unit. Engage at range.",
+      "note": "Slow, and very hard to miss. So are we."
+    },
+    {
+      "id": "STRIDER PACK",
+      "shape": "pack",
+      "title": "Three of them, spaced like wolves",
+      "text": "Three light walkers on long legs, keeping station on each other. When one stops, all three stop. The nearest has skulls wired along its rail, small ones, from birds. We hope from birds.",
+      "claim": "Enemy skirmishers.",
+      "note": "The third one always stands where our bolters are not."
+    },
+    {
+      "id": "BOARDING SWARM",
+      "shape": "ladders",
+      "title": "Ladders, and no lights",
+      "text": "Hooks, ladders, cutting gear on sledges. They crouch under the ash line and come on in short rushes, all together, without one word between them.",
+      "claim": "Unlicensed salvors. Repel.",
+      "note": "They are counting our hatches."
+    },
+    {
+      "id": "DERELICT BASTION",
+      "shape": "hulk",
+      "title": "A dead Bastion on its knees",
+      "text": "A Tier II walker, kneeling, long cold. The hatches have been cut from outside. Ash has drifted up to the gun deck. Somebody has whitewashed a cross on it for us to aim at.",
+      "claim": "Range target, unoccupied.",
+      "note": "Unoccupied is the word they use for it now."
+    }
+  ]
+}

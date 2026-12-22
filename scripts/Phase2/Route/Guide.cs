@@ -15,7 +15,7 @@ public sealed class GuidePage : StoryEntry
 /// never stops the clock or takes a key. Which pages have been read is kept with the story flags, so it is in the save.</summary>
 public sealed class Guide
 {
-    public static readonly string[] Whens = { "planning", "watch", "table" }, Endings = { "", "duty", "walk", "intercom", "map", "guns", "care" };
+    public static readonly string[] Whens = { "planning", "watch", "action", "table" }, Endings = { "", "duty", "walk", "intercom", "map", "guns", "care", "sights" };
     /// <summary>Seconds a page stays up while the watches run / the pause before the next.</summary>
     public const float Shown = 14f, Gap = 1.2f;
     const string Off = "guide_off";
@@ -25,7 +25,7 @@ public sealed class Guide
     float _up, _wait = Gap;
 
     static string Flag(GuidePage p) => "guide_" + p.Id;
-    static bool At(GuidePage p, DayPhase phase) => p.When switch { "planning" => phase == DayPhase.Planning, "watch" => phase == DayPhase.Resolving, _ => phase == DayPhase.Briefing };
+    static bool At(GuidePage p, DayPhase phase) => p.When switch { "planning" => phase == DayPhase.Planning, "watch" => phase == DayPhase.Resolving, "action" => phase == DayPhase.Action, _ => phase == DayPhase.Briefing };
 
     /// <summary>`covered` = a sheet or a call is in the way: the page waits for it.</summary>
     public void Tick(TankSim s, DayPhase phase, bool covered, float dt)

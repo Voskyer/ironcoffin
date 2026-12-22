@@ -46,7 +46,7 @@ public static class HoloShots
         t.ToggleRoute();
         m.Restore(Json.ParseString(keep).AsGodotDictionary());
         c.WatchDelay = 0f;
-        for (int i = 0; i < 2000 && !t.Planning; i++) { t.Tick(Dt); if (c.Phase == DayPhase.Event) c.Choose(c.Current.Options.FindLastIndex(o => o.Enabled)); }
+        for (int i = 0; i < 2000 && !t.Planning; i++) { t.Tick(Dt); t.CarryOn(); if (c.Phase == DayPhase.Event) c.Choose(c.Current.Options.FindLastIndex(o => o.Enabled)); }
         m.Restore(Json.ParseString(keep).AsGodotDictionary());
         c.WatchDelay = 2.4f;
     }

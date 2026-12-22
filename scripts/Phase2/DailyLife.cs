@@ -98,7 +98,7 @@ public sealed partial class TankSim
             float ds = 3f; // the tank wears on everyone; rest, meals and tapes push back
             if (SilentRunning) ds += 5f;
             if (Cold > 50f) ds += 4f;
-            if (Heat > 85f && h.Deck == 2) { ds += 8f; h.Health -= RadiationDose; }
+            if (Heat > 85f && Rooms.Main(h.Deck) == 2) { ds += 8f; h.Health -= RadiationDose; }
             switch (h.Activity)
             {
                 case Activity.Duty:

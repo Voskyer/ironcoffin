@@ -11,7 +11,7 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies), `talk.json` (what can be raised from the dossier) and `moods.json` (the words on the portraits) | `Phase2/Story/CrewVoices.cs`, `Phase2/MoodSense.cs` |
 | `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
-| `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers, and pages earned in play). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`) | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
+| `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers, and pages earned in play). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`). `rooms.json`: the rooms behind them | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
 | `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines | `Phase1/Prologue.cs` |
 | `missions/` | `missions.json` (dispatch, pep talk, target, arrival), `terrain.json` (ground, stopping places, what a halt offers), `encounters*.json` (what happens on the road: hails and breakdowns, `_intrigue`, `_ambush`), `halt_events.json` (choices at a halt), `guide.json` (the field manual of Mission 1), `opinions.json` (what the crew say about a road) | `Phase2/Route/RouteData.cs` |
 | `intercom/` | `intercom.json`: everything said over the voice pipes between decks | `Phase2/Intercom.cs` |
@@ -44,6 +44,7 @@ A list of short tests. All of them must be true. Put `!` in front to mean "not".
 | `abandoned`, `no_abandoned` | Somebody / nobody is outside |
 | `rogue`, `quota`, `silent`, `radar_contact`, `stewards_awake`, `stewards_asleep`, `stewards_known`, `last_obeyed`, `last_defied` (this morning's order), `has_radio`, `has_scope` (something is on file) | Built-in words |
 | `walking`, `halted`, `on_range` | The hull is on the road / stopped at a place on it / at the mission's target |
+| `alone` | Mission 1, before anybody else has been met |
 | `at_stations`, `standing_down`, `radar_jammed` | Mission 1 before the new course is set (nobody eats or sleeps) / the first evening after it / the radar is dark this watch from interference |
 | `their_trust<30` | Lines and talk only: a number about the speaker. `their_trust their_resentment their_stress their_health their_strain` (worst of stress, tiredness, hunger, thirst and injury) `their_stage` (a Steward's own stage) |
 
@@ -131,6 +132,16 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 
 `{ "id", "shape", "title", "text", "claim", "note", "effects", "requires", "contact": false, "ghost": false }`. `shape` picks the silhouette drawn in the glass (`UI/PeriscopeView.cs`). Three unseen sightings are scattered round the horizon each day. `contact: true` sightings stand on the radar contact's bearing; `ghost: true` ones are what a false radar return really is.
 
+`alone: true` = only to be seen while nobody else exists (Mission 1 before the Small Mercy), and then nothing else is. Keep living people out of those. `shape` must be one `UI/ScopeArt.cs` knows.
+
+`targets.json`: what each kind of target looks like (`id` = the kind the radar gives it, then `shape title text claim note`). `skylines.json` is written by `tools/make_scope.py`: do not edit it.
+
+## Rooms behind the sealed doors (`lore/rooms.json`)
+
+`{ "id", "label", "open", "hint", "requires", "refuse", "needs", "lack", "opening", "reveal", "features" }`. `id` is the door's id. `open` and `hint` are the button. `requires` = how far the campaign must be, `refuse` = what the card says until then; `needs` = stores, `lack` = what it says without them. `opening` = effects of opening it, `reveal` = the first look inside.
+
+`features`: exactly what can be clicked in there, `{ "id", "at": [x, y], "title", "text", ... }`, with ordinary `effects`. `at` is a cell of that room's plan in `Phase2/RoomPlans.cs`. A use counts once, or once a day with `"daily": true`. Nothing here may mention the Stewards.
+
 ## Hull hatch (`hatch/hatch.json`)
 
 `openings`: `{ "id", "priority", "repeat", "title", "text", "claim", "note", "effects", "requires", "options" }`. The highest priority opening that fits is used; keep one with no `requires` and `repeat: true` as the fallback. `listen`: `{ "id", "text", "requires", "effects" }`, free to hear.
@@ -169,14 +180,13 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
 
 | Number | Meaning |
 |---|---|
-| `chance_scope`, `chance_breech` | Main gun laid through the scope / by hand at a breech |
-| `bonus_scope_and_breech`, `bonus_wartable`, `bonus_magazine`, `bonus_drilled` | Added when those are manned too (`bonus_drilled`: a drill was run in the simulator pods today or yesterday; `bonus_stationary`: the target of a weapons test, which cannot move); `chance_cap` is the most it can reach |
-| `chance_blind`, `blind_hit_drives_off` | Firing with the radar dark |
-| `chance` | Mortar, torpedo, raking with a bolter or the belly gun |
+| `aim_blind`, `aim_radar`, `aim_marked` | Main gun and mortar: no fix at all / one instrument (a ping or a scope mark) / both. They must rise in that order |
+| `bonus_scope_and_breech`, `bonus_wartable`, `bonus_magazine`, `bonus_drilled`, `bonus_annex`, `bonus_stationary` | Added when those are manned too (`bonus_drilled`: a drill today or yesterday; `bonus_annex`: the computer in room 1-A runs; `bonus_stationary`: the target of a weapons test, which cannot move). None of them helps a blind shot. `chance_cap` is the most it can reach |
+| `chance` | Torpedo, raking with a bolter or the belly gun |
 | `shells`, `ammo`, `noise`, `hull_cost` | What one use costs |
 | `range_min`, `range_max`, `range_sure` | Mortar cannot drop inside `range_min`; mines work between min and max; bolters reach `range_max`; the crew go to the torpedoes inside `range_sure` |
 | `miss_draws_in`, `miss_drives_off`, `drives_off`, `watch_drives_off`, `miss_leaves_at` | What happens to the contact's range |
-| `ambush.mines_chance`, `ambush.scramble_penalty`, `ambush.blind_penalty` | On an ambush card: the odds of a mine rolled out astern; taken off when nobody was at the gun, and when the radar is dark |
+| `ambush.mines_chance`, `ambush.scramble_penalty` | In an ambush: the odds of a mine rolled out astern; taken off when nobody was at the gun |
 | `classes` | Per kind of enemy: `hit` added to every chance, `damage` multiplies what it does to the hull, `note` is printed on the contact card |
 | `watch_noise` | Bolters holding a contact off during a watch |
 | `same_as` | Borrow every number from another weapon (the second cannon) |
@@ -185,13 +195,16 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
 
 ## Missions and the route map (`missions/`)
 
-- **`missions.json`**: given in file order, `repeat: true` ones for ever after. `columns` = rows of stopping places between here and the target, `test: true` = the target has to be shot (the game builds the firing card and its odds; write `success`, `miss`, `miss_both`, `faked`, `refused`), otherwise write `options` for the arrival. `accept` = effects when it is given. `stations`, `boost`, `boost_text`, `steel_days` belong to the opening of Mission 1 (an empty `who` is a caption). `late` = what A.E.G.I.S. says when it is taking too long.
+- **`missions.json`**: given in file order, `repeat: true` ones for ever after. `columns` = rows of stopping places between here and the target, `test: true` = the target has to be shot (at the gunnery station; write `report` for the terminal's question, and `success`, `miss`, `miss_both`, `faked`, `refused`), otherwise write `options` for the arrival. `accept` = effects when it is given. `stations`, `boost`, `boost_text`, `steel_days` belong to the opening of Mission 1 (an empty `who` is a caption). `late` = what A.E.G.I.S. says when it is taking too long.
   - What makes a mission feel different: `peaceful` (no ambush, no contact: Mission 1 only), `least` (at least this many encounters on the road), `first` (encounters that must come, in this order), `then` (the event raised the moment the mission is done), `risk` (multiplies the ground's risk), `blind` (percent of watches in which the radar is jammed), `pressure` (Steward pressure a day), `upkeep` (extra `heat` and `coolant` a watch).
+  - `brisk`: a march of one day: every leg fits in one watch, every place on it is a stop, work at a stop costs no time. `halts` limits the kinds of stopping place.
   - `escalation`: what each finished sector operation adds to `risk`, `wear` and `stress`, up to `cap` of them.
 - **`terrain.json`**: each ground has `pace` (km a watch), `risk` (chance of an encounter each watch, 0 to 1), `wear`, `heat`, `noise`, `stress` a watch, `rad`, a map sign `look` and a one-line `hazard`. Difficulty and the risk word are worked out from these. `halts` are kinds of stopping place with the `services` they offer; each service is one button with ordinary `requires` and `effects`, costs a watch, and has an `advocate` who asks for it with `say` when `when` holds.
 - **`encounters.json`**: `kind` is `enemy`, `hail` (with a `stance`), `anomaly` or `breakdown`; `ground` limits it to some terrains. `voices` are the team: who speaks, which option they are for (`favours`, counted from 0) and their words. Two or three of those aboard are heard. The last option must always be open. Going with somebody pleases them, going against them does not.
   - `missions` limits an encounter to some missions; `day_from`, `weight` and `requires` work as in events. A `peaceful` mission only draws encounters that name it, and none of those may be `enemy`.
-  - An option with a `gun` (`cannon cannon2 salvo mortar mines bolters mgbelly torpedo`) is a shot: the game works out the odds from who is on the gun, prints them, takes the shells, writes the gunnery log and the after-action line. `effects` and `text` are for a hit, `miss_effects` and `miss` for a miss. What the gun costs is already in `gunnery.json`: do not take it twice.
+  - `vista` puts a picture of its own in the scope (`graveyard`).
+  - An ambush carries `"foe": { "kind", "range" }` and never opens as a card: the clock stops, the foe stands on the radar and in the scope, and each option with a `gun` is what is said when that weapon hits or misses. The last option (no gun) is what happens when the player carries on.
+  - An option with a `gun` (`cannon cannon2 salvo mortar mines bolters mgbelly torpedo`) is a shot: the game works out the odds from who is on the gun, shows them on the firing key, takes the shells, writes the gunnery log and the after-action line. `effects` and `text` are for a hit, `miss_effects` and `miss` for a miss. What the gun costs is already in `gunnery.json`: do not take it twice.
   - People can be dead or left behind: name crew in card text with `{survivor}`, never outright. A voice whose speaker is not aboard is not heard.
 - **`halt_events.json`**: same shape, `kind` `halt`, optional `places` (kinds of stopping place). At most one comes up when the hull stops, before the ordinary halt card, each once a journey.
 - **`guide.json`**: `{ "id", "when", "title", "requires", "ends", "text" }`, small pages that explain a thing at the moment it happens. `when`: `planning`, `watch` or `table`. `ends`: the act that closes it by itself (`duty walk intercom map guns care`). Each is shown once; NO MORE OF THESE stops them all.

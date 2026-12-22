@@ -1,9 +1,10 @@
 {
-  "_readme": "Ambushes and skirmishes (v0.17). An option with gun fires that weapon at once: odds and cost come from data/balance/gunnery.json, the shot is written in the gunnery log, and miss / miss_effects say what happens when it goes wide. Fields: data/README.md.",
+  "_readme": "Ambushes and skirmishes (v0.17). foe = what is out there and how far: TO THE GUNS puts it on the radar and in the scope, and the crew fight it from the gunnery station. An option with gun is never a button on the card: it is what happens when that weapon hits (text / effects) or goes wide (miss / miss_effects), and the voices who favour it speak for fighting. Fields: data/README.md.",
   "encounters": [
     {
       "id": "siege_walker_wall",
       "kind": "enemy",
+      "foe": { "kind": "SIEGE WALKER", "range": 50 },
       "title": "A WALL THAT WAS NOT THERE YESTERDAY",
       "weight": 2,
       "day_from": 4,
@@ -43,6 +44,7 @@
     {
       "id": "strider_wolves",
       "kind": "enemy",
+      "foe": { "kind": "STRIDER PACK", "range": 40 },
       "title": "FIVE STRIDERS, NO LAMPS",
       "weight": 3,
       "day_from": 3,
@@ -89,6 +91,7 @@
     {
       "id": "rolling_barrage",
       "kind": "enemy",
+      "foe": { "kind": "SIEGE WALKER", "range": 80 },
       "title": "RANGING SHOTS",
       "weight": 2,
       "day_from": 4,
@@ -126,6 +129,7 @@
     {
       "id": "minefield_walkers",
       "kind": "enemy",
+      "foe": { "kind": "SCAVENGER SWARM", "range": 45 },
       "title": "MINES WITH LEGS",
       "weight": 2,
       "day_from": 3,
@@ -165,6 +169,7 @@
     {
       "id": "boarders",
       "kind": "enemy",
+      "foe": { "kind": "BOARDING SWARM", "range": 12 },
       "title": "LADDERS",
       "weight": 3,
       "day_from": 4,
@@ -211,6 +216,7 @@
     {
       "id": "twin_hunters",
       "kind": "enemy",
+      "foe": { "kind": "HUNTER-KILLER", "range": 35 },
       "title": "ONE IN FRONT, ONE BEHIND",
       "weight": 2,
       "day_from": 5,
@@ -250,6 +256,7 @@
     {
       "id": "ash_swarm",
       "kind": "enemy",
+      "foe": { "kind": "BOARDING SWARM", "range": 55 },
       "title": "THE ASH GETS UP",
       "weight": 2,
       "day_from": 4,
@@ -294,6 +301,7 @@
     {
       "id": "bridge_gun",
       "kind": "enemy",
+      "foe": { "kind": "ENEMY WALKER", "range": 60 },
       "title": "THE GUN ON THE BRIDGE",
       "weight": 2,
       "day_from": 4,
@@ -330,6 +338,7 @@
     {
       "id": "stalker_in_wake",
       "kind": "enemy",
+      "foe": { "kind": "ENEMY WALKER", "range": 40 },
       "title": "SOMETHING IN OUR FOOTPRINTS",
       "weight": 2,
       "day_from": 3,
@@ -369,6 +378,7 @@
     {
       "id": "dead_gunner",
       "kind": "enemy",
+      "foe": { "kind": "ENEMY WALKER", "range": 55 },
       "title": "A HULL THAT KEEPS FIRING",
       "weight": 2,
       "day_from": 3,
@@ -408,6 +418,7 @@
     {
       "id": "false_convoy",
       "kind": "enemy",
+      "foe": { "kind": "SCAVENGER SWARM", "range": 45 },
       "title": "RELIEF CONVOY",
       "weight": 2,
       "day_from": 3,

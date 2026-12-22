@@ -10,7 +10,7 @@
         { "who": "commander", "at": [ 6, 14 ], "face": "ne", "act": "idle" }
       ],
       "lines": [
-        { "who": "", "text": "Ten years on the same loop. The ship stopped expecting anything in the second." },
+        { "who": "", "text": "Ten years into their 'mission.' Ten years on standby, waiting. The crew has gotten lax." },
         { "who": "pereira", "text": "Same pan. Same burnt corner. I'm told a man can get attached." },
         { "who": "volkova", "text": "Four hundred and twelve tins. Four hundred and twelve yesterday. I count them so that something aboard is certain." }
       ]

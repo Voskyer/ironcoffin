@@ -42,6 +42,8 @@ public sealed class March
     /// <summary>The first watch of a stand-down (the hull halted, everybody off duty until morning), or -1.</summary>
     public int RestFrom = -1;
     public bool Resting => RestFrom >= 0;
+    /// <summary>What the scope shows here instead of the open ground ("" = nothing special), and the last ground the hull walked on.</summary>
+    public string Vista = "", Ground = "";
     /// <summary>Standing orders carried out so far. The road gets worse with every one (RouteData.Escalation).</summary>
     public int Tour => Done.Count(id => RouteData.Mission(id) is { Repeat: true });
     public int Escalated => Mission is { Repeat: true } ? Mathf.Min(Tour, RouteData.Escalation("cap")) : 0;
@@ -75,7 +77,7 @@ public sealed class March
         GivenDay = day;
     }
 
-    void Lay() => Map = Mission is { } m ? RouteMap.Build(Mix(RunSeed, m.Id, Done.Count), m.Columns, Done.Count == 0 ? "DROP POINT" : "HERE", m.Target) : null;
+    void Lay() => Map = Mission is { } m ? RouteMap.Build(Mix(RunSeed, m.Id, Done.Count), m.Columns, Done.Count == 0 ? "DROP POINT" : "HERE", m.Target, m.Brisk, m.Stops) : null;
 
     /// <summary>The same everywhere and every time, unlike string.GetHashCode.</summary>
     public static int Mix(int seed, string id, int n)
@@ -152,7 +154,7 @@ public sealed class March
     {
         ["seed"] = RunSeed, ["mission"] = MissionId, ["plan"] = new Godot.Collections.Array(Plan.Select(p => (Variant)p)), ["chosen"] = new Godot.Collections.Array(Chosen.OrderBy(c => c).Select(p => (Variant)p)),
         ["underway"] = Underway, ["on_target"] = OnTarget, ["walked"] = Walked, ["since"] = Since, ["delay"] = Delay, ["calm"] = Calm, ["km"] = Km, ["met"] = Met,
-        ["given"] = GivenDay, ["late"] = Late, ["committed"] = Committed, ["used"] = Sv.Strings(Used.OrderBy(u => u, StringComparer.Ordinal)), ["done"] = Sv.Strings(Done), ["next_day"] = NextDay, ["steel"] = SteelUntil, ["stations"] = Stations, ["rest_from"] = RestFrom,
+        ["given"] = GivenDay, ["late"] = Late, ["committed"] = Committed, ["used"] = Sv.Strings(Used.OrderBy(u => u, StringComparer.Ordinal)), ["done"] = Sv.Strings(Done), ["next_day"] = NextDay, ["steel"] = SteelUntil, ["stations"] = Stations, ["rest_from"] = RestFrom, ["vista"] = Vista, ["ground"] = Ground,
         ["trail"] = new Godot.Collections.Array(Trail.Select(p => (Variant)p)), ["rested"] = new Godot.Collections.Array(Rested.OrderBy(c => c).Select(p => (Variant)p)),
     };
 
@@ -170,6 +172,6 @@ public sealed class March
         Underway = Sv.B(d, "underway"); OnTarget = Sv.B(d, "on_target"); Late = Sv.B(d, "late"); Committed = Sv.B(d, "committed");
         Walked = Sv.I(d, "walked"); Since = Sv.I(d, "since"); Delay = Sv.I(d, "delay"); Calm = Sv.I(d, "calm"); Km = Sv.I(d, "km"); Met = Sv.I(d, "met");
         GivenDay = Sv.I(d, "given"); NextDay = Sv.I(d, "next_day"); SteelUntil = Sv.I(d, "steel");
-        Stations = Sv.B(d, "stations"); RestFrom = Sv.I(d, "rest_from", -1);
+        Stations = Sv.B(d, "stations"); RestFrom = Sv.I(d, "rest_from", -1); Vista = Sv.S(d, "vista"); Ground = Sv.S(d, "ground");
     }
 }

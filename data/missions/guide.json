@@ -1,95 +1,105 @@
 {
-  "_readme": "The field manual: one short page at a time at the top of the deck, each once a run, never stopping anything. when: planning, watch or table. ends = doing this closes the page: duty, walk, intercom, map, guns, care. Shown in this order when requires hold.",
+  "_readme": "The field manual: one short page at a time at the top of the deck, each once a run, never stopping anything. Plain English only: say what to press and what happens. when: planning, watch, action (the clock has stopped at a halt or a contact) or table. ends = doing this closes the page: duty, walk, intercom, map, guns, care, sights. Shown in this order when requires hold.",
   "guide": [
     {
       "id": "posts",
       "when": "planning",
-      "title": "EVERYBODY HAS A PLACE",
+      "title": "YOUR CREW KNOW THEIR JOBS",
       "requires": ["at_stations"],
-      "text": "Your crew are already at work. You give people a ZONE (a deck) and they pick the post there that matters most. The 1, 2 and 3 keys on a crew card move somebody. The Duty Board [Z] shows it all at once."
+      "text": "Everyone is already working. You choose which DECK each person works on, and they pick the most useful job there. To move someone, press 1, 2 or 3 on their card at the bottom of the screen."
     },
     {
       "id": "walk",
       "when": "planning",
       "ends": "walk",
-      "title": "WALKING",
+      "title": "HOW A DAY WORKS",
       "requires": ["at_stations", "!on_range", "road_left>0"],
-      "text": "The clock is stopped. Press ENTER and the hull walks for one day: four watches. It stops by itself whenever something needs you."
+      "text": "Time is stopped while you plan. Press ENTER to start the day. A day has four parts, called watches: morning, afternoon, evening and night. The clock stops by itself when you are needed."
     },
     {
       "id": "intercom",
       "when": "watch",
       "ends": "intercom",
-      "title": "THE VOICE PIPES",
+      "title": "TALKING TO OTHER DECKS",
       "requires": ["at_stations"],
-      "text": "Press I to call a deck, and somebody who is really there will answer. When they call you, a card drops down here: ANSWER, or go and look."
+      "text": "Press I, then 1, 2 or 3, to speak to a deck. If a deck calls you, a small card appears at the top of the screen. Press ANSWER to reply."
     },
     {
       "id": "map",
       "when": "watch",
       "ends": "map",
-      "title": "WHERE WE ARE",
+      "title": "WHERE ARE WE?",
       "requires": ["walking", "at_stations"],
-      "text": "M opens the sector map. The green walker on it is us. Ringed places are halts: the hull stops there, and you can spend a watch on repairs, cooling or rest."
+      "text": "Press M to see the map. The green walking figure is us, and the lit line is our route. The ringed places on it are halts, where we stop."
     },
     {
       "id": "decks",
       "when": "watch",
       "title": "THREE DECKS",
       "requires": ["at_stations"],
-      "text": "Press 1, 2 or 3, or TAB, to change decks. The guns are on Deck 1, the bunks on Deck 2, the core on Deck 3. The deeper you go, the louder she walks."
+      "text": "Press 1, 2 or 3 to change deck, or TAB for the next one. Deck 1 has the guns and the radar. Deck 2 has the beds and the kitchen. Deck 3 has the engine."
     },
     {
       "id": "halts",
-      "when": "watch",
-      "title": "AFTER A HALT",
-      "requires": ["halts_made>=1"],
-      "text": "Work done at a halt costs a watch. Long roads force a halt whether you want one or not, because nobody has ever walked a hull into the ground and been glad of the time saved."
+      "when": "action",
+      "title": "WE HAVE STOPPED",
+      "requires": ["halts_made>=1", "!on_range"],
+      "text": "This is a halt. The clock is stopped, so take your time: look around with the scope and radar [V], or listen to the radio [T]. Press ENTER when you want to walk on."
+    },
+    {
+      "id": "sights",
+      "when": "action",
+      "ends": "sights",
+      "requires": ["on_range"],
+      "title": "LOOK BEFORE YOU SHOOT",
+      "text": "Press V for the gunnery station. PING the radar to find out where things are. Then turn the scope to the same bearing, hold it steady and press E to mark. Ping and mark both, and the guns are at their most accurate."
     },
     {
       "id": "guns",
-      "when": "planning",
+      "when": "action",
       "ends": "guns",
       "title": "ARE THE GUNS READY?",
       "requires": ["at_stations", "on_range"],
-      "text": "Press G for the gunnery log. It says which weapon is ready, and why not if it is not. With crew at the scope, a breech and the war table, the odds are as good as they get."
+      "text": "Press G to see every weapon, whether it is ready, and what is missing if it is not. Each gun needs somebody at it and a shell to fire."
     },
     {
       "id": "guns_watch",
       "when": "watch",
       "ends": "guns",
       "title": "ARE THE GUNS READY?",
-      "requires": ["at_stations", "!on_range", "road_left<=2"],
-      "text": "Range Marker 9 is close. Press G for the gunnery log: which weapon is ready, and why not if it is not. Every shot you fire will be written in it."
+      "requires": ["at_stations", "!on_range", "road_left<=1"],
+      "text": "The target is close. Press G to see every weapon, whether it is ready, and what is missing if it is not."
     },
     {
       "id": "new_course",
       "when": "planning",
       "ends": "map",
-      "title": "ONE MORE THING BEFORE SUPPER",
+      "title": "CHOOSE THE NEXT ROUTE",
       "requires": ["at_stations", "missions>=1"],
-      "text": "Set the road for the new mission on the map [M]. SAFEST and SHORTEST are honest: they are exactly that. The crew stand down as soon as it is set."
+      "text": "We have a new mission. Press M, choose a route and confirm it. SAFEST has the least danger. SHORTEST takes the least time. Once it is set, the crew can finally eat and sleep."
     },
     {
       "id": "table",
       "when": "table",
-      "title": "THE TABLE",
-      "text": "Everybody says one thing. What you answer is remembered, and a promise is checked at lights out. People who get no answer notice that too."
+      "title": "MEALS",
+      "text": "Everyone at the table tells you one thing. Click an answer, or press its number. If you make a promise, keep it before the day ends. People also remember being ignored."
     },
     {
       "id": "care",
       "when": "planning",
       "ends": "care",
-      "title": "AN ORDINARY DAY",
+      "title": "A NORMAL DAY",
       "requires": ["!at_stations", "!standing_down", "missions>=1"],
-      "text": "From here on each day has a morning order, breakfast and a plan. The care sheet [C] sets plates, showers and rest. Everyone can see everybody else's plate."
+      "text": "Each morning brings one order from A.E.G.I.S. You can obey it, refuse it, or put it off once. Then comes breakfast, then your plan. Press C to share out food, water, showers and rest."
     },
     {
       "id": "file",
       "when": "planning",
-      "title": "TALK TO THEM",
+      "title": "TALK TO PEOPLE",
       "requires": ["!at_stations", "missions>=1", "day>=3"],
-      "text": "Click a portrait to open that person's file and talk. Each subject works once a day. Somebody you never speak to will still have an opinion of you."
-    }
+      "text": "Click a portrait to see how that person is doing and to talk to them. You can bring up each subject once a day. Talking calms people down and earns their trust."
+    },
+    { "id": "doors", "when": "planning", "title": "SEALED DOORS", "requires": ["!at_stations", "missions>=1", "guide_care"],
+      "text": "Some of the sealed doors can now be opened. Click one with nobody selected to see what it needs. Each hides a real room with things worth finding. More doors open up as you finish missions." }
   ]
 }

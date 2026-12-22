@@ -49,7 +49,7 @@ public partial class TankScene : Node2D
     public override void _Ready()
     {
         TextureFilter = TextureFilterEnum.Nearest;
-        Decks = TankLayout.BuildDecks();
+        Decks = TankLayout.BuildAll();
         Stations = TankLayout.BuildStations();
         bool loading = Loaded != null;
         Sim = loading ? new TankSim { Run = Run } : TankSim.FromRun(Run);
@@ -61,6 +61,7 @@ public partial class TankScene : Node2D
         Intercom = new Intercom(Sim);
         Sim.OnRescue = Rescue;
         Sim.OnExile = Exile;
+        Sim.DoorOpened = DoorOpened;
         Cycle.Lost += msg => Lost?.Invoke(msg);
         Cycle.ResolutionStarted += LockInPlan;
         Cycle.MorningStarted += PutCrewInBunks;
@@ -72,6 +73,8 @@ public partial class TankScene : Node2D
         Cycle.PlanningStarted += BeginPlanning;
         Cycle.StationsHeld += HoldAtStations;
         Cycle.CourseWanted += WantCourse;
+        Cycle.ActionStarted += StopClock;
+        Sim.Arrived += NewGround;
         Cycle.PlanningResumed += Replan; // a card may have woken a Steward, sealed a door or put someone outside
 
         var humans = new List<CrewMember> { Run.Commander };
@@ -189,12 +192,13 @@ public partial class TankScene : Node2D
     // ---------- Commands ----------
     public void SetDeck(int d)
     {
-        CurrentDeck = Mathf.Clamp(d, 0, Decks.Count - 1);
+        // the three decks, or a room whose door has been opened
+        CurrentDeck = Rooms.Is(d) && d < Decks.Count && Rooms.Open(Sim, d) ? d : Mathf.Clamp(d, 0, Rooms.First - 1);
         View.Frame(Decks[CurrentDeck], Cycle.Phase == DayPhase.Briefing); // the zoom is the player's: it never changes here
         Sfx?.Play("click");
     }
 
-    public void CycleDeck(int step) => SetDeck((CurrentDeck + step + Decks.Count) % Decks.Count);
+    public void CycleDeck(int step) => SetDeck((Rooms.Main(CurrentDeck) + step + Rooms.First) % Rooms.First);
 
     // ---------- Input ----------
     public override void _UnhandledInput(InputEvent e)
@@ -222,21 +226,23 @@ public partial class TankScene : Node2D
                 case Key.Enter or Key.KpEnter when GunsOpen: GunsOpen = false; break;
                 case Key.Enter or Key.KpEnter when RouteOpen: CloseRoute(); break;
                 case Key.Enter or Key.KpEnter when IntercomOpen: ToggleIntercom(); break;
-                case Key.G when Planning || Cycle.Phase == DayPhase.Resolving: ToggleGuns(); break;
+                case Key.G when AtInstruments || Cycle.Phase == DayPhase.Resolving: ToggleGuns(); break;
                 case Key.M: ToggleRoute(); break;
                 case Key.I: ToggleIntercom(); break;
                 case Key.F when Selected != null: OpenFile(Selected); break;
                 case Key.Z when Planning: ToggleDuty(); break;
-                case Key.T when Planning: ToggleRadio(); break;
+                case Key.T when AtInstruments: ToggleRadio(); break;
                 case Key.L when Planning: OpenDossier(); break;
                 case Key.K when Planning: OpenCodex(); break;
-                case Key.V when Planning: ToggleScope(); break;
+                case Key.V when AtInstruments: ToggleScope(); break;
+                case Key.P when AtInstruments: PingRadar(); break;
                 case Key.Key1: case Key.Kp1: SetDeck(0); break;
                 case Key.Key2: case Key.Kp2: SetDeck(1); break;
                 case Key.Key3: case Key.Kp3: SetDeck(2); break;
-                case Key.Up: case Key.Pageup: SetDeck(CurrentDeck - 1); break;
-                case Key.Down: case Key.Pagedown: SetDeck(CurrentDeck + 1); break;
-                case Key.Space when Planning: ToggleSilent(); break;
+                case Key.Up: case Key.Pageup: SetDeck(Rooms.Main(CurrentDeck) - 1); break;
+                case Key.Down: case Key.Pagedown: SetDeck(Rooms.Main(CurrentDeck) + 1); break;
+                case Key.Space when AtInstruments: ToggleSilent(); break;
+                case Key.Enter or Key.KpEnter when Cycle.Phase == DayPhase.Action: CarryOn(); break;
                 case Key.Enter or Key.KpEnter when Planning: EndDay(); break;
                 case Key.Enter or Key.KpEnter when Cycle.Phase == DayPhase.Morning: Cycle.CloseTerminal(); break;
             }

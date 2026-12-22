@@ -11,11 +11,11 @@ public static partial class DataCheck
     static readonly Kind[] RoadKinds =
     {
         new(RouteData.Dir, "missions", new[] { "id", "code", "title", "columns", "test", "target", "target_text", "dispatch", "accept", "arrival", "late" },
-            new[] { "steel_days", "stations", "boost", "boost_text", "options", "miss", "miss_both", "success", "faked", "refused", "repeat", "peaceful", "least", "first", "then", "risk", "blind", "pressure", "upkeep" }),
+            new[] { "steel_days", "stations", "boost", "boost_text", "options", "miss", "miss_both", "success", "faked", "refused", "repeat", "peaceful", "least", "first", "then", "risk", "blind", "pressure", "upkeep", "brisk", "halts", "report" }),
         new(RouteData.Dir, "terrain", new[] { "id", "name", "weight", "pace", "risk", "wear", "heat", "noise", "stress", "rad", "look", "hazard" }, Array.Empty<string>()),
         new(RouteData.Dir, "halts", new[] { "id", "name", "weight", "text", "services", "places" }, Array.Empty<string>()),
         new(RouteData.Dir, "services", new[] { "id", "label", "hint", "text", "effects", "advocate", "say", "when" }, Array.Empty<string>()),
-        new(RouteData.Dir, "encounters", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "stance", "ground", "missions" }),
+        new(RouteData.Dir, "encounters", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "stance", "ground", "missions", "vista", "foe" }),
         new(RouteData.Dir, "halt_events", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "missions", "places" }),
         new(RouteData.Dir, "guide", new[] { "id", "when", "title", "text" }, new[] { "ends" }),
         new(RouteData.Dir, "opinions", new[] { "who", "about", "stance", "text" }, Array.Empty<string>()),
@@ -53,6 +53,8 @@ public static partial class DataCheck
             Has(e.File, e.Id, "unknown kind", RouteData.Kinds.Contains(e.Kind));
             Has(e.File, e.Id, "a hail needs a stance: friendly, neutral or hostile", e.Kind != "hail" || e.Stance is "friendly" or "neutral" or "hostile");
             Has(e.File, e.Id, "unknown ground", e.Ground.All(ids.Contains));
+            Has(e.File, e.Id, "an ambush with guns, and nothing else, needs a foe with a known kind and a range of 5 to 100", e.Options.Any(o => o.Gun != "") ? e.Kind == "enemy" && Threat.Kinds.Concat(GunTable.Classes).Contains(e.Foe) && e.FoeRange is >= 5f and <= 100f : e.Foe == "");
+            Has(e.File, e.Id, "no picture for its vista", e.Vista == "" || IronCoffin.Phase2.Outside.Exists(e.Vista));
             Has(e.File, e.Id, "needs two options and the last must always be open", e.Options.Count >= 2 && e.Options[^1].Requires.Length == 0);
             Has(e.File, e.Id, "needs two voices, each for an option that exists", e.Voices.Count >= 2 && e.Voices.All(v => Crew.Contains(v.Who) && v.Favours >= 0 && v.Favours < e.Options.Count));
         }
@@ -61,8 +63,9 @@ public static partial class DataCheck
         foreach (var m in RouteData.Missions)
         {
             Has("missions.json", m.Id, "needs 1 to 4 columns", m.Columns is >= 1 and <= 4);
-            Has("missions.json", m.Id, "a test needs success, faked, refused and both misses", !m.Test || new[] { "success", "faked", "refused" }.All(k => Sv.S(m.D(k), "text") != "") && m.S("miss") != "" && m.S("miss_both") != "");
+            Has("missions.json", m.Id, "a test needs success, faked, refused, both misses, a report, and an arrival with a target and a range", !m.Test || new[] { "success", "faked", "refused" }.All(k => Sv.S(m.D(k), "text") != "") && m.S("miss") != "" && m.S("miss_both") != "" && m.S("report") != "" && Sv.S(m.D("arrival"), "target") != "" && Sv.F(m.D("arrival"), "range") is >= 20f and <= 100f);
             Has("missions.json", m.Id, "needs two options, the last always open", m.Test || m.Options.Count >= 2 && m.Options[^1].Requires.Length == 0);
+            Has("missions.json", m.Id, "names a kind of halt that does not exist, or fewer than two", m.Stops.Length == 0 || m.Stops.Length > 1 && m.Stops.All(h => RouteData.Place(h) != null));
             Has("missions.json", m.Id, "a line for somebody who is not aboard", m.Stations.All(l => l.Who == "" || Crew.Contains(l.Who)));
         }
         if (RouteData.Missions.Count == 0 || !RouteData.Missions[0].Test) _bad.Add("missions: the first one has to be the weapons test");

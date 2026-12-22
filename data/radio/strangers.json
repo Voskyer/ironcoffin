@@ -29,7 +29,7 @@
       "clue": "A trader called Magpie sells food for coolant to sealed hulls, at the hatch.", "claim": "Scavengers are extinct in this sector."
     },
     {
-      "id": "scavenger_chatter", "freq": 127.8, "source": "OPEN CHANNEL", "kind": "voice", "strength": 0.8, "width": 0.5, "day_from": 5,
+      "id": "scavenger_chatter", "freq": 127.8, "source": "OPEN CHANNEL", "kind": "voice", "sound": "voices", "strength": 0.8, "width": 0.5, "day_from": 5,
       "title": "It goes for the loud ones",
       "text": "...it goes for the loud ones. Kill your engines and it walks right past you. We lost RAMPART because the cook would not shut the replicator off...",
       "clue": "Whatever is outside hunts by sound. A running replicator was loud enough to get a hull called RAMPART killed.", "claim": 0.7
@@ -48,14 +48,14 @@
       "stress": 3
     },
     {
-      "id": "choir_0200", "freq": 109.5, "source": "THE CONGREGATION OF THE QUIET", "kind": "music", "strength": 0.7, "width": 0.5, "day_from": 6,
+      "id": "choir_0200", "freq": 109.5, "source": "THE CONGREGATION OF THE QUIET", "kind": "music", "sound": "choir", "strength": 0.7, "width": 0.5, "day_from": 6,
       "title": "The names of the hulls",
       "text": "(Many voices, unaccompanied, slow.) RAMPART... VESPER... ANVIL... KANE... HALCYON... LAZARUS... (A breath.) ...and the one that calls itself the First, which is the hundred and twelfth. (They hold the last note a long time.)",
       "clue": "The Choir sings a list of hulls at 0200. We are on it, as the hundred and twelfth.", "claim": "There is one hull.", "stress": 4,
       "effects": { "flags": [ "proof_choir_count" ] }
     },
     {
-      "id": "cups_invite", "freq": 110.9, "source": "THE CONGREGATION OF THE QUIET", "kind": "voice", "strength": 0.75, "width": 0.5, "requires": [ "drank_the_cups" ],
+      "id": "cups_invite", "freq": 110.9, "source": "THE CONGREGATION OF THE QUIET", "kind": "voice", "sound": "choir", "strength": 0.75, "width": 0.5, "requires": [ "drank_the_cups" ],
       "title": "To the hull that drank",
       "text": "To the hull that drank the water: thank you. It is the only prayer we have that anyone has ever answered. There is a town past the red mast. There are beds. Nobody will make you come out. The cups will be full either way.",
       "clue": "The Congregation say there is a town with beds beyond the relay mast.", "claim": "The Congregation is an enemy psychological operation.", "stress": -4

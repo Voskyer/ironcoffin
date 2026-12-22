@@ -35,39 +35,22 @@ public static class SmokeTests
     public static int Run(Main main)
     {
         GD.Print("=== IRON COFFIN SMOKE TESTS ===");
-        try
+        TankSim.FixedSeed = 1337; // the same dice every run
+        var parts = new (string name, Action run)[]
         {
-            TankSim.FixedSeed = 1337; // the same dice every run
-            DataTests.Run();
-            LayoutTests.Run();
-            PlateTests.Run();
-            OverhaulTests.Run();
-            TitanTests.Pure();
-            HullTests.Pure();
-            PolishTests.Pure();
-            RouteTests.Run();
-            CampaignTests.Pure();
-            HoloTests.Pure();
-            GaitTests.Pure();
-            CrewAnimTests.Pure();
-            StewardAnimTests.Pure();
-            StoryTests.Run();
-            DutyTests.Pure();
-            DutyTests.Week();
-            StewardMindTests.Run();
-            InfraTests.Launch(main);
-            CarryMath();
-            Layouts();
-            Scramble(main);
-            TankSmokeTests.Run(main);
-            TitanTests.Opening(main);
-            MissionTests.Run(main);
-            GaitTests.Run(main);
-            CampaignTests.Run(main);
-        }
-        catch (Exception e)
+            ("data", DataTests.Run), ("layout", LayoutTests.Run), ("plates", PlateTests.Run), ("overhaul", OverhaulTests.Run), ("titan", TitanTests.Pure), ("hull", HullTests.Pure),
+            ("polish", PolishTests.Pure), ("route", RouteTests.Run), ("campaign", CampaignTests.Pure), ("holo", HoloTests.Pure), ("gait", GaitTests.Pure), ("crew", CrewAnimTests.Pure),
+            ("stewards", StewardAnimTests.Pure), ("story", StoryTests.Run), ("duty", DutyTests.Pure), ("week", DutyTests.Week), ("minds", StewardMindTests.Run),
+            ("rooms", RoomTests.Pure), ("sights", SightTests.Run), ("launch", () => InfraTests.Launch(main)), ("ship", () => { CarryMath(); Layouts(); Scramble(main); TankSmokeTests.Run(main); }), ("opening", () => TitanTests.Opening(main)),
+            ("doors", () => RoomTests.Run(main)), ("mission", () => MissionTests.Run(main)), ("walking", () => GaitTests.Run(main)), ("mission1", () => CampaignTests.Run(main)),
+        };
+        // `--only=route,campaign` runs those parts alone, for working on one thing; the whole list is what counts
+        string only = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--only="))?["--only=".Length..];
+        foreach (var (name, run) in parts)
         {
-            Check("no exceptions", false, e.ToString());
+            if (only != null && !only.Split(',').Contains(name)) continue;
+            try { run(); }
+            catch (Exception e) { Check($"no exceptions in '{name}'", false, e.ToString()); }
         }
         GD.Print($"=== {_pass} passed, {_fail} failed ===");
         return _fail;

@@ -81,7 +81,7 @@ public partial class PauseMenu : CanvasLayer
         GetTree().Paused = open;
         ShowOptions(false);
         if (!open) return;
-        Sfx.I?.StopLoops("printloop", "static", "carrier", "garble");
+        Sfx.I?.StopLoops("printloop"); Sfx.I?.StopLoops(RadioVoices.Everything);
         bool tank = Main?.Tank != null && Main.State?.Phase == GamePhase.Tank;
         _save.Disabled = !tank || !Main.Tank.Cycle.CanSave;
         _status.Text = !tank ? "Nothing to save during the scramble. The run is saved at the start of each day aboard the hull."

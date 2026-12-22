@@ -14,6 +14,10 @@ public sealed partial class TankSim
     public readonly StoryState Story = new();
     /// <summary>Set by the scene: bring an abandoned crewmate in through the hatch / put someone out of it.</summary>
     public Action<CrewMember> OnRescue, OnExile;
+    /// <summary>A sealed door has just been opened (its id).</summary>
+    public Action<string> DoorOpened;
+    /// <summary>What has been used in the opened rooms, and on which day.</summary>
+    public readonly System.Collections.Generic.Dictionary<string, int> RoomUses = new();
     /// <summary>How the last order was answered (set by the terminal), for the people who have opinions about it.</summary>
     public Func<OrderReply?> LastReply;
     /// <summary>Who the Commander has talked to today, and about what.</summary>
@@ -64,13 +68,13 @@ public sealed partial class TankSim
         if (!Threat.Active)
         {
             if (closer <= 0f) return;
-            Threat.Active = true;
+            Threat.Active = true; Threat.Scene = "";
             Threat.Bearing = Mathf.Round((float)(Roll() * 359.0));
             Threat.Kind = Threat.Kinds[(int)(Roll() * Threat.Kinds.Length) % Threat.Kinds.Length];
             Threat.Distance = 100f;
         }
         Threat.Distance = Mathf.Max(20f, Threat.Distance - closer);
-        if (Threat.Distance >= 120f) Threat.Active = false;
+        if (Threat.Distance >= 120f) Threat.Active = false; else Sights.Moved();
     }
 
     public void MakePromise(CrewMember to, string rule, string text)

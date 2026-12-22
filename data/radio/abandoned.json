@@ -7,7 +7,7 @@
       "clue": "{abandoned} is alive at the hatch ring, on suit air, and can hear us through the hull.", "claim": "No one has asked to come in.", "stress": 3
     },
     {
-      "id": "suit_plead_2", "source": "SUIT RADIO", "kind": "distress", "strength": 0.75, "width": 0.5, "cast": "abandoned", "day_from": 3, "day_to": 3,
+      "id": "suit_plead_2", "source": "SUIT RADIO", "kind": "distress", "sound": "knock", "strength": 0.75, "width": 0.5, "cast": "abandoned", "day_from": 3, "day_to": 3,
       "title": "{abandoned}, still there",
       "text": "(Wind. A glove thumping on steel in threes.) {personal} ...I can hear {survivor} laughing in there. Do not stop on my account.",
       "clue": "{abandoned} is still outside on day three, and can hear us laughing.", "claim": "No one has asked to come in.", "stress": 4
