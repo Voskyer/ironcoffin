@@ -49,6 +49,8 @@ public partial class GuideCard : CanvasLayer
         var page = Tank.Guide.Now;
         bool sheet = Tank.CareOpen || Tank.RadioOpen || Tank.DutyOpen || Tank.GunsOpen || Tank.RouteOpen || Tank.IntercomOpen || Tank.ScopeOpen || Tank.FileOn != null;
         _card.Visible = page != null && !sheet && Tank.Incoming == null && Tank.Cycle.Phase != DayPhase.Event;
+        float aside = Tank.Cycle.Phase == DayPhase.Briefing ? -150f : 0f; // the table's panel takes the right-hand side
+        _card.OffsetLeft = aside - 320f; _card.OffsetRight = aside + 320f;
         if (page == null || page == _shown) return;
         _shown = page;
         _title.Text = "FIELD MANUAL  //  " + page.Title;

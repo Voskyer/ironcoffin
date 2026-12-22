@@ -198,7 +198,7 @@ public partial class TankScene
 
     void TickIncoming(float dt)
     {
-        if (Incoming == null || Cycle.Phase == DayPhase.Event) return; // a card covers it: let it be read afterwards
+        if (Incoming == null || RouteOpen || Cycle.Phase == DayPhase.Event) return; // a card or the map covers it: let it be read afterwards
         IncomingFor += dt;
         if (IncomingFor < IncomingTime && Cycle.Phase is DayPhase.Resolving or DayPhase.Planning) return;
         Incoming = null;

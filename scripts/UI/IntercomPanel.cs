@@ -112,7 +112,7 @@ public partial class IntercomPanel : CanvasLayer
     {
         bool can = Tank.Cycle.Phase is DayPhase.Planning or DayPhase.Resolving;
         _root.Visible = can && Tank.IntercomOpen;
-        Toast(can && !Tank.IntercomOpen && Tank.FileOn == null ? Tank.Incoming : null);
+        Toast(can && !Tank.IntercomOpen && !Tank.RouteOpen && Tank.FileOn == null ? Tank.Incoming : null);
         if (!_root.Visible) { _shown = null; return; }
         for (int i = 0; i < 3; i++)
         {
