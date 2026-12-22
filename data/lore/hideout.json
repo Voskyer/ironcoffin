@@ -1,5 +1,5 @@
 {
-  "_readme": "The port shell lift, 1-C, while its door is still chained. Which of the three it is (people, nest, hound) is fixed for a run by its map seed; the numbers are chances out of 100. caption = what is written by the door when a sound is heard; listen = what an ear to the door gives, one per day in turn; traces = what the night leaves behind (food: true takes half a ration).",
+  "_readme": "Yard Access, 3-C, while it is still shut from the inside. Which of the three is in there (people, nest, hound) is fixed for a run by its map seed; the numbers are chances out of 100. caption = what is written by the door when a sound is heard; listen = what an ear to the door gives, one per day in turn; traces = what the night leaves behind (food: true takes half a ration).",
   "chances": {
     "people": 55,
     "nest": 25,
@@ -8,52 +8,52 @@
   "sounds": {
     "people": [
       {
-        "sound": "shaft_tap",
+        "sound": "hide_tap",
         "caption": "tap. tap. tap."
       },
       {
-        "sound": "shaft_cable",
-        "caption": "the lift cable takes up slack"
+        "sound": "hide_chain",
+        "caption": "a chain is pulled tight"
       },
       {
-        "sound": "shaft_scrape",
-        "caption": "something is dragged, then stops"
+        "sound": "hide_scrape",
+        "caption": "something heavy is pushed against the door"
       }
     ],
     "nest": [
       {
-        "sound": "shaft_scrape",
+        "sound": "hide_scrape",
         "caption": "claws on steel"
       },
       {
-        "sound": "shaft_cable",
-        "caption": "the lift cable is being pulled"
+        "sound": "hide_chain",
+        "caption": "a chain swings, and swings back"
       },
       {
-        "sound": "shaft_tap",
+        "sound": "hide_tap",
         "caption": "peck. peck."
       }
     ],
     "hound": [
       {
-        "sound": "shaft_scrape",
+        "sound": "hide_scrape",
         "caption": "scratching, low down on the door"
       },
       {
-        "sound": "shaft_cable",
+        "sound": "hide_chain",
         "caption": "a chain drags across the plates"
       },
       {
-        "sound": "shaft_tap",
+        "sound": "hide_tap",
         "caption": "something shakes itself"
       }
     ]
   },
   "listen": {
     "people": [
-      "Three taps. A stop. Three taps. When you tap back, everything in there holds its breath. You did not know that you could hear that.",
-      "Cloth on steel, going away from the door. Then a very small sound, like a lid being put back on a tin.",
-      "A cough, held in for as long as anybody could hold one."
+      "Three taps. A stop. Then three taps from a different corner of the room. It is not meant for you. It is two people telling each other that they are still there.",
+      "Cloth on steel, coming towards the door. It stops on the other side, exactly where you have stopped. You both listen to nothing for a while.",
+      "A whisper, very fast, more breath than voice: 'Don't answer. Whatever it says. Don't answer.'"
     ],
     "nest": [
       "Something heavy shuffles from one foot to the other. It has a lot of foot.",
@@ -69,20 +69,20 @@
   "traces": {
     "people": [
       {
-        "text": "Half a ration is missing from the cold store. The lock has not been touched, and the lid has been put back straight.",
+        "text": "Half a ration is missing from the cold store. There is a cable duct behind it, about as wide as a thin person's shoulders.",
         "food": true
       },
       {
         "text": "Somebody has washed the cups. Everybody says that it was not them."
       },
       {
-        "text": "Half a ration is gone, and there is a button on the galley floor from a uniform nobody aboard wears.",
+        "text": "Half a ration is gone, and there is a brass button on the galley floor. It is off a crew uniform like yours. Nobody is missing one.",
         "food": true
       }
     ],
     "nest": [
       {
-        "text": "A long black feather has been found in the port magazine. It is as long as your forearm."
+        "text": "A long black feather has been found beside the mine chute. It is as long as your forearm."
       },
       {
         "text": "The rag bag has been emptied overnight, and the rags are gone."
@@ -94,7 +94,7 @@
     ],
     "hound": [
       {
-        "text": "There is hair on the port magazine ladder. It is grey, and coarse, and nobody aboard is that grey."
+        "text": "There is hair in the cable duct on Deck 3. It is grey, and coarse, and nobody aboard is that grey."
       },
       {
         "text": "A boot has been chewed through to the nails. Its owner is not amused."

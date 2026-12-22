@@ -161,7 +161,7 @@
         "missions>=1"
       ],
       "refuse": "No hands to spare for this until the weapons test is done.",
-      "reveal": "The door comes open a hand's breadth and stops against something soft. The lift cage is hanging level with the deck, and there are shells in it. Beside the winch somebody has made up a bed on the floor. It is still warm.",
+      "reveal": "The chain comes off in one piece and weighs as much as a person. Behind it there is hardly any room to stand. Shells, on every side, from the deck to the roof.",
       "features": [
         {
           "id": "pallet",
@@ -169,8 +169,8 @@
             3,
             1
           ],
-          "title": "SHELLS ON A PALLET",
-          "text": "Main gun shells, greased and stacked, with a yard inspector's chalk mark. They were never put on any list you were given.",
+          "title": "LOOSE SHELLS",
+          "text": "Three main gun shells that the wire does not reach. There is a chalk mark on each of them, and a date from before you ever saw this hull.",
           "do": "ROLL THEM TO THE MAGAZINE",
           "hint": "3 shells.",
           "result": "It takes four people and a good deal of swearing. Three shells, and no paperwork.",
@@ -180,13 +180,62 @@
           "again": "A greasy square on the plates, and three round marks."
         },
         {
+          "id": "racks",
+          "at": [
+            5,
+            1
+          ],
+          "requires": [
+            "vault_found",
+            "!vault_sealed"
+          ],
+          "title": "THE BIG RACK",
+          "text": "Shells as tall as a child, standing shoulder to shoulder behind a chain. Each one has a wire through its nose. You can take the wire off, if you are slow about it, and if nobody sneezes.",
+          "do": "FREE ONE SHELL FROM THE WIRE",
+          "hint": "Once a day: 1 shell. Compliance -1: something upstairs keeps count.",
+          "result": "An hour of small movements. The shell comes away from the rack as if it had been asked nicely. Two decks up the terminal prints a number, one lower than yesterday's.",
+          "effects": {
+            "shells": 1,
+            "compliance": -1
+          },
+          "again": "One a day. After that your hands shake.",
+          "daily": true
+        },
+        {
+          "id": "seals",
+          "at": [
+            6,
+            1
+          ],
+          "title": "THE FUZE CABINET",
+          "text": "Forty small drawers, forty lead seals. Every seal has a date and a set of initials. The dates are from before your crew was woken.",
+          "do": "READ THE LAST SEAL",
+          "hint": "Filed in the dossier.",
+          "result": "Closed nineteen days before this hull was issued to you. The initials are A.P. and I.S. Somebody has scratched a word beside them with a nail, very small: WHY.",
+          "effects": {
+            "flags": [
+              "proof_seals"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_lift_seals",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "THE LAST SEAL",
+              "text": "The shells in 1-C were sealed in nineteen days before we were given this hull. Signed A.P. and I.S. Beside it, scratched with a nail: WHY.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
+              "note": "Whoever loaded this room asked the same question."
+            }
+          },
+          "again": "Forty drawers. You have stopped wanting to know what is in the other thirty-nine."
+        },
+        {
           "id": "shaft",
           "at": [
             4,
             4
           ],
           "title": "THE LIFT SHAFT",
-          "text": "The counter on the wall has a stop for every deck. One, two, three. Under the three the paint is worn through to bare metal, where a lot of fingers have pressed a button that is not there.",
+          "text": "The counter on the wall has a stop for every deck. One, two, three. Under the three the paint is worn through to bare metal, where a lot of fingers have pressed a button that is not there. All these shells came up this way. From where?",
           "do": "SEND THE EMPTY CAGE DOWN",
           "hint": "The crew will hear it.",
           "result": "It passes Deck 3 and keeps going. The cable runs out for eleven minutes. When it comes back up there is a tin mug in it, half full, still hot.",
@@ -217,7 +266,7 @@
             1
           ],
           "title": "CHAIN WINCH",
-          "text": "It has been oiled this year. There is a rag tucked behind the brake, washed and folded.",
+          "text": "It has been oiled this year. It lifted every shell in this room, and the drum is worn bright with it.",
           "do": "GREASE IT AND TEST THE BRAKE",
           "hint": "Once a day. Moving shells by hand gets easier: 2 ammo from the scrap bin.",
           "result": "You clear the feed and tip two good belts out of the scrap bin.",
@@ -226,104 +275,6 @@
           },
           "again": "Clean, greased, and as good as it gets today.",
           "daily": true
-        },
-        {
-          "id": "stowaways",
-          "at": [
-            5,
-            1
-          ],
-          "requires": [
-            "stow_here"
-          ],
-          "title": "PELL AND STRAND",
-          "text": "Two people who have learned to take up no room. They stand up when you come in. Pell has mended the lamp. Strand is holding a boot that belongs to somebody in your crew, and is putting a new sole on it.",
-          "do": "SIT DOWN WITH THEM",
-          "hint": "Once a day. The Commander is calmer for it.",
-          "result": "They talk about the yard, and about a street market on a Friday, and never about the lift. When you get up to go, Strand gives you the boots. 'Third bunk along. The one who drags their left foot.'",
-          "effects": {
-            "commander": {
-              "stress": -5
-            },
-            "random": {
-              "stress": -3
-            }
-          },
-          "again": "They nod to you like neighbours. You have already sat with them today.",
-          "daily": true
-        },
-        {
-          "id": "nest",
-          "at": [
-            5,
-            1
-          ],
-          "requires": [
-            "nest_kept"
-          ],
-          "title": "THE NEST",
-          "text": "Cable, straps and uniform cloth, woven as tight as a basket. The two big birds shuffle along to let you look. They have names now. Nobody will admit to having given them.",
-          "do": "TAKE AN EGG",
-          "hint": "Once a day: 1 ration. Nobody asks what is in the omelette.",
-          "result": "It is heavier than an egg should be. Pereira cracks it into the pan without looking, and puts in plenty of pepper.",
-          "effects": {
-            "rations": 1,
-            "worst": {
-              "stress": 2
-            }
-          },
-          "again": "The bigger one has its foot on the last egg. You know when you are beaten.",
-          "daily": true
-        },
-        {
-          "id": "hound",
-          "at": [
-            5,
-            1
-          ],
-          "requires": [
-            "hound_kept"
-          ],
-          "title": "THE YARD DOG",
-          "text": "It has pulled both bedrolls into one heap and lies on top of it with its chin on the collar. One ear follows you. The other listens to the shaft.",
-          "do": "SHARE YOUR SUPPER WITH IT",
-          "hint": "Once a day: half a ration. Everybody stress -3.",
-          "result": "It takes the tin out of your hand very politely and carries it behind the winch. By the evening watch there are four people sitting on the floor in there, pretending to look for a spanner.",
-          "effects": {
-            "rations": -0.5,
-            "crew": {
-              "stress": -3
-            }
-          },
-          "again": "It has been fed. It will tell you that it has not.",
-          "daily": true
-        },
-        {
-          "id": "bedding",
-          "at": [
-            6,
-            1
-          ],
-          "title": "TWO BEDROLLS",
-          "text": "Packing felt and sacking, folded in the way they teach you in a yard dormitory. There are pencil marks on the wall above them, one for every day. The last few are very faint.",
-          "do": "COUNT THE MARKS",
-          "hint": "Filed in the dossier.",
-          "result": "The first mark is the day you came aboard. You were running for the hatch, and somebody was already lying here in the dark, listening to your boots.",
-          "effects": {
-            "flags": [
-              "proof_shaft"
-            ],
-            "record": {
-              "kind": "LOG",
-              "id": "room_lift_beds",
-              "source": "ROOM 1-C, PORT SHELL LIFT",
-              "title": "MARKS ON A WALL",
-              "text": "Two beds behind the winch, and a pencil mark for every day since this hull was issued to us.",
-              "claim": "THE HULL WAS INSPECTED AND FOUND EMPTY BEFORE ISSUE.",
-              "note": "Inspected by whom? They would have had to step over the beds."
-            }
-          },
-          "again": "One mark for every day. You have stopped adding to them."
         }
       ]
     },
@@ -637,7 +588,7 @@
         "missions>=1"
       ],
       "refuse": "No hands to spare for this until the weapons test is done.",
-      "reveal": "The builders' store. Tools still on the bench, a welding cart with its lamp lit, and the great red yard hatch, chained from this side. The scratches are on this side as well.",
+      "reveal": "A steel bar drops on the other side, and the door swings in. The builders' store: tools still on the bench, a welding cart with its lamp lit, and at the far end the great red yard hatch. Everything heavy in the room has been dragged in front of it. Somebody has lived here, and has not wanted company.",
       "features": [
         {
           "id": "plates",
@@ -646,10 +597,10 @@
             4
           ],
           "title": "BLANK NAMEPLATES",
-          "text": "A stack of brass plates, cut to size for a door or a grave. The top nine are blank. The next nine have been engraved and then filed flat.",
+          "text": "A stack of brass plates, cut to size for a bunk or a grave. The top nine are blank. The next nine have been engraved and then filed flat, by hand, by somebody in a hurry.",
           "do": "RUB CHALK OVER THE FILED ONES",
           "hint": "Filed in the dossier as evidence.",
-          "result": "Nine names come up white. You do not know any of them. Beside each one is a berth number, one to nine.",
+          "result": "Nine names come up white. You do not know them yet. Beside each one is a berth number, one to nine. Nobody was trying to forget them. The file marks are all on the names, and the numbers have been left alone, as if it was only the names that were dangerous.",
           "effects": {
             "flags": [
               "proof_plates"
@@ -659,9 +610,9 @@
               "id": "room_yard_plates",
               "source": "ROOM 3-C, YARD ACCESS",
               "title": "NINE NAMEPLATES",
-              "text": "Nine names filed off, berths 1 to 9. Nine blanks on top of them, cut and ready.",
+              "text": "Nine names filed off, berths 1 to 9, by somebody shut in this room. Nine blank plates on top of them, cut and ready.",
               "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
-              "note": "The blanks are for you."
+              "note": "It called them by name. So they took the names away. The blanks came later. The blanks are for us."
             }
           },
           "again": "You turned the blanks face down."
@@ -673,7 +624,7 @@
             3
           ],
           "title": "WELDING CART",
-          "text": "Two bottles, a torch, a box of rods and a mask with the yard's stamp. The torch is what they used on the doors.",
+          "text": "Two bottles, a torch, a box of rods and a mask with IVY S. painted on it. The rods are nearly all gone. This is what shut the doors.",
           "do": "TAKE THE CART APART",
           "hint": "2 spare parts, 2 cutting fuel. Enough to open a welded door or two.",
           "result": "Regulators, hose, a good torch. This will go through a weld as easily as it made one.",
@@ -690,10 +641,10 @@
             2
           ],
           "title": "THE YARD HATCH",
-          "text": "This is how the hull was fitted out, and how the crew came aboard. The chain is on the inside. The bolts are on the outside.",
+          "text": "The only door in this hull that opens from outside. The bolts on the far side do not matter any more: it has been welded from in here, and barred, and then barred again. The scratches round the lock are on the outside edge.",
           "do": "KNOCK ON IT",
           "hint": "Nothing should answer.",
-          "result": "You knock three times. After a while, from the far side, someone slides the last bolt home.",
+          "result": "You knock three times. After a while, from the far side, somebody knocks three times. Then a voice you know very well asks you to open up. The person it belongs to is standing behind you.",
           "effects": {
             "commander": {
               "stress": 5
@@ -702,7 +653,105 @@
               "stress": 2
             }
           },
-          "again": "You put a crate against it. It is not that kind of door, but it helps."
+          "again": "You have put your own crate against it. There were nine there already."
+        },
+        {
+          "id": "stowaways",
+          "at": [
+            1,
+            5
+          ],
+          "requires": [
+            "stow_here"
+          ],
+          "title": "PELL AND STRAND",
+          "text": "Two people who have learned to take up no room. They look at your shadow first, every time, and then they say good evening. Pell has mended the lamp. Strand is putting a new sole on a boot that belongs to somebody in your crew.",
+          "do": "SIT DOWN WITH THEM",
+          "hint": "Once a day. The Commander is calmer for it.",
+          "result": "They talk about the seven others. What Lena used to sing, and how the captain took his tea. They never use the names. 'Not in here,' says Strand, and looks at the hatch. When you get up to go, she gives you the boots. 'Third bunk along. The one who drags their left foot.'",
+          "effects": {
+            "commander": {
+              "stress": -5
+            },
+            "random": {
+              "stress": -3
+            }
+          },
+          "again": "They nod to you like neighbours. You have already sat with them today.",
+          "daily": true
+        },
+        {
+          "id": "nest",
+          "at": [
+            1,
+            5
+          ],
+          "requires": [
+            "nest_kept"
+          ],
+          "title": "THE NEST",
+          "text": "Cable, straps and uniform cloth, woven as tight as a basket. The two big birds shuffle along to let you look. They have names now. Nobody will admit to having given them.",
+          "do": "TAKE AN EGG",
+          "hint": "Once a day: 1 ration. Nobody asks what is in the omelette.",
+          "result": "It is heavier than an egg should be. Pereira cracks it into the pan without looking, and puts in plenty of pepper.",
+          "effects": {
+            "rations": 1,
+            "worst": {
+              "stress": 2
+            }
+          },
+          "again": "The bigger one has its foot on the last egg. You know when you are beaten.",
+          "daily": true
+        },
+        {
+          "id": "hound",
+          "at": [
+            1,
+            5
+          ],
+          "requires": [
+            "hound_kept"
+          ],
+          "title": "THE SHIP'S DOG",
+          "text": "It has pulled both bedrolls into one heap and lies on top of it with its chin on the collar. BERTH TEN. One ear follows you. The other listens to the hatch.",
+          "do": "SHARE YOUR SUPPER WITH IT",
+          "hint": "Once a day: half a ration. Everybody stress -3.",
+          "result": "It takes the tin out of your hand very politely and carries it behind the winch. By the evening watch there are four people sitting on the floor in there, pretending to look for a spanner.",
+          "effects": {
+            "rations": -0.5,
+            "crew": {
+              "stress": -3
+            }
+          },
+          "again": "It has been fed. It will tell you that it has not.",
+          "daily": true
+        },
+        {
+          "id": "bedding",
+          "at": [
+            1,
+            6
+          ],
+          "title": "TWO BEDROLLS",
+          "text": "Packing felt and sacking, folded in the way they teach you in crew school. There are pencil marks on the wall above them, one for every day, in two different hands.",
+          "do": "COUNT THE MARKS",
+          "hint": "Filed in the dossier.",
+          "result": "One hundred and forty-one marks. The first few are in rows of nine. Then eight. Then six. The last hundred and twenty are in twos, and underneath is written: STILL SHUT. STILL US.",
+          "effects": {
+            "flags": [
+              "proof_hideout"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_yard_beds",
+              "source": "ROOM 3-C, YARD ACCESS",
+              "title": "MARKS ON A WALL",
+              "text": "Two beds behind a door barred from the inside, and 141 pencil marks. The rows start at nine and shrink to two. STILL SHUT. STILL US.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW. THERE WAS NO CREW BEFORE YOU.",
+              "note": "They were not locked in. They were holding it shut."
+            }
+          },
+          "again": "A hundred and forty-one. You have stopped looking for the place where nine turns into eight."
         }
       ]
     }

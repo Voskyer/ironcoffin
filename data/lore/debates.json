@@ -3,38 +3,38 @@
   "debates": [
     {
       "id": "1c",
-      "title": "THE TABLE: WHY IS THE SHELL LIFT CHAINED?",
-      "text": "It comes up over the last of the coffee. The chain on 1-C is on our side of the door, so it was put there to keep something in, or to keep us out. And since the test, everybody has heard the noises. Nobody wants to be the first to say it.",
+      "title": "THE TABLE: WHO CHAINS UP A SHELL LIFT?",
+      "text": "The lift scales are on the Deck 1 wall, where anybody can read them. Nobody had, until this morning. The cage is empty and chained, and the scales say nineteen tonnes. The question comes up over the last of the coffee: what weighs nineteen tonnes, and why did nobody mention it?",
       "voices": [
         {
-          "who": "novak",
+          "who": "volkova",
           "favours": 1,
-          "text": "It taps, Commander. I've had my ear on it. Three, then a stop, then three. Pipes don't count."
+          "text": "Nineteen tonnes. I can tell you what comes in nineteen tonnes and gets left off a list. We were issued six shells, Commander. Six."
         },
         {
           "who": "brandt",
           "favours": 0,
-          "text": "There are shells down that lift and we're short of shells. Cut the chain. If something's living in there it can help carry."
+          "text": "It's a SHELL lift. What do you think's in it, turnips? Cut the chain. I'm firing one a week out here like it's my birthday."
         },
         {
           "who": "kessler",
           "favours": 1,
-          "text": "You don't padlock an empty lift. The yard was in a hurry to hand us this hull, and somebody shut that door on the way out."
-        },
-        {
-          "who": "tanaka",
-          "favours": 0,
-          "text": "Whatever is in there has had no food from us in all this time. I'd like that to be the reason we hurry, and not the reason we don't."
-        },
-        {
-          "who": "volkova",
-          "favours": 1,
-          "text": "The lock has been oiled this year. We were asleep this year. So who oiled it?"
+          "text": "The lock faces us. You don't point a lock at your own crew unless they're the ones you're worried about."
         },
         {
           "who": "okafor",
           "favours": 2,
-          "text": "The yard log says the lift was chained because the cage kept moving by itself. It doesn't say they ever found out why."
+          "text": "It was sealed before we were ever told about this hull. If it matters, we'd have been told. ...That's what I used to say."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "Somebody decided that we were safer not knowing. I have done that to patients. I was not always right."
+        },
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "She's been leaning to port since the day we got her. I've been blaming the left hip. I owe that hip an apology."
         }
       ],
       "ways": [
@@ -61,12 +61,12 @@
         {
           "id": "quiet",
           "label": "TAKE THE LOCK APART QUIETLY",
-          "hint": "1 watch at the radio, then 1 spare part. Almost silent",
-          "plan": "No sparks and no shouting. Somebody will listen to that shaft through the radio's headset for a whole watch and tell us when it is asleep.",
-          "post": "radio",
+          "hint": "1 watch at the war table, then 1 spare part. Almost silent",
+          "plan": "No sparks near nineteen tonnes of anything. The yard's drawings are under the war table. Somebody will find that lock on them, and then we will make it a key.",
+          "post": "wartable",
           "watches": 1,
-          "job": "Listen to the shaft through a headset",
-          "done": "It goes quiet for about an hour after midnight. That is when to open it.",
+          "job": "Find the lock on the yard's drawings",
+          "done": "Page forty. Pattern 9, port side. In the margin somebody has written NOT FOR CREW.",
           "open": "TAKE THE LOCK OFF",
           "cost": "Uses 1 spare part. Almost silent",
           "needs": [
@@ -80,54 +80,59 @@
         }
       ],
       "shut": "LEAVE IT CHAINED FOR NOW",
-      "shut_text": "Nobody argues. On the way out, two people take the long way round so as not to pass it.",
+      "shut_text": "Nobody argues. But that evening somebody has chalked a 6 on the magazine door, and somebody else has put a question mark after it.",
       "answer": {
-        "who": "novak",
-        "text": "Novak was right. It was counting."
+        "who": "volkova",
+        "text": "Volkova was right, and does not enjoy it. 'Six,' she says, to nobody."
       }
     },
     {
       "id": "3c",
-      "title": "THE TABLE: WHY DID THE YARD LOCK ITS OWN DOOR?",
-      "text": "Yard Access is where the builders came and went. When a hull is finished they weld it over and forget it. This one was chained, painted, and chained again. Somebody puts the question on the table with the bread: who paints a nameplate three times?",
+      "title": "THE TABLE: WHO SHUT THE YARD DOOR FROM INSIDE?",
+      "text": "It comes up with the bread. Yard Access has no lock on our side. The wheel turns a finger's width and stops against something, and that something is on the other side of the door. So somebody shut it from in there. And since the test, everybody has heard the noises. Nobody wants to be the first to say what follows from that.",
       "voices": [
         {
-          "who": "reyes",
-          "favours": 0,
-          "text": "You keep a door like that if you mean to come back through it. They weren't finished with this hull."
-        },
-        {
-          "who": "okafor",
+          "who": "novak",
           "favours": 1,
-          "text": "It is yard property. The chain is a yard chain. I would feel better if we asked for the key first, even if nobody answers."
-        },
-        {
-          "who": "volkova",
-          "favours": 0,
-          "text": "Builders leave tools. There's a welding set behind that door, I'd put money on it. If I had money."
-        },
-        {
-          "who": "pereira",
-          "favours": 2,
-          "text": "My brother-in-law painted ships. You only paint a name out for two reasons. Bad luck, or a claim on the insurance."
+          "text": "It taps, Commander. I've had my ear on it. Three, then a stop, then three from somewhere else. Pipes don't take turns."
         },
         {
           "who": "kessler",
           "favours": 1,
-          "text": "Three names. So three crews. I want to know what happened to two of them before I sleep here much longer."
+          "text": "Three names on that plate. So there were crews before us. And a door that was barred from the inside was barred by somebody who stayed."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Whatever is in there has had no food from us in all this time. I'd like that to be the reason we hurry, and not the reason we don't."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "People bar a door to keep something out. I should like to know what, before we open it for them."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Tins go missing. I thought it was one of you. I've been rude to all of you about it. Open that door."
+        },
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "That's a fresh bead round the frame. Welded from the other side, and welded well. You don't take that much care if you mean to come out again."
         }
       ],
       "ways": [
         {
           "id": "torch",
-          "label": "CUT THE CHAIN WITH THE TORCH",
+          "label": "CUT THE BAR WITH THE TORCH",
           "hint": "1 watch at the mine chute, then 1 cutting fuel",
-          "plan": "It is two metres from the mine chute, so the mines go first. One watch to make them safe, and then you can have your sparks.",
+          "plan": "It is two metres from the mine chute, so the mines go first. One watch to make them safe, and then you can have your sparks. And we shout first, so that whatever is in there can stand back.",
           "post": "mines",
           "watches": 1,
           "job": "Make the mines beside the door safe",
           "done": "The mines are locked down. You can cut.",
-          "open": "CUT THE CHAIN",
+          "open": "CUT THE BAR",
           "cost": "Uses 1 cutting fuel. Noise +4",
           "needs": [
             "fuel>=1"
@@ -140,19 +145,19 @@
         },
         {
           "id": "key",
-          "label": "ASK FOR THE KEY, THEN MAKE ONE",
+          "label": "LIFT THE BAR WITH A HOOK",
           "hint": "1 watch at the A.E.G.I.S. terminal, then 1 spare part. Compliance -3",
-          "plan": "A.E.G.I.S. will say no. But it will say which lock it is saying no about, and that is all a locksmith needs.",
+          "plan": "There is a gap for the hinge, as wide as a finger. With the builder's drawing we can bend a hook that fits. The terminal has the drawing. It will say no, and it will say which page it is saying no about.",
           "post": "terminal",
           "watches": 1,
-          "job": "Ask the terminal about the yard's locks",
-          "done": "'NO KEY OF PATTERN 9 IS HELD ABOARD.' Pattern 9. Thank you.",
-          "open": "TURN THE KEY",
+          "job": "Get the drawing of the door out of the terminal",
+          "done": "'DRAWING 3-C, SHEET 4, IS NOT AVAILABLE.' Sheet 4. Thank you.",
+          "open": "LIFT THE BAR",
           "cost": "Uses 1 spare part. Compliance -3",
           "needs": [
             "spares>=1"
           ],
-          "lack": "You need 1 spare part to cut a key from.",
+          "lack": "You need 1 spare part to bend a hook from.",
           "effects": {
             "spares": -1,
             "compliance": -3,
@@ -160,11 +165,11 @@
           }
         }
       ],
-      "shut": "LEAVE THE YARD ITS DOOR",
-      "shut_text": "The plate stays painted. Kessler looks at it every time they pass, and so, now, do you.",
+      "shut": "LEAVE IT BARRED",
+      "shut_text": "Nobody argues. On the way out, two people knock on it, very quietly, one after the other, and pretend that they did not.",
       "answer": {
-        "who": "kessler",
-        "text": "Kessler counted right. Three names, three crews, and a rack of plates ready for the next."
+        "who": "novak",
+        "text": "Novak was right. It was taking turns."
       }
     },
     {

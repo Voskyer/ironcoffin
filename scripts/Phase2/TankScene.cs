@@ -167,7 +167,7 @@ public partial class TankScene : Node2D
         TickAlert((float)dt);
         TickGuide((float)dt);
         Voice?.Tick((float)dt);
-        ShaftNoise.Tick(Sim, CurrentDeck, (float)dt, Opening is { Step: < OpeningStep.Over } || Cycle.Phase is DayPhase.Morning or DayPhase.Event or DayPhase.GameOver, (name, db, pitch) => Sfx?.Play(name, db, pitch));
+        HideNoise.Tick(Sim, CurrentDeck, (float)dt, Opening is { Step: < OpeningStep.Over } || Cycle.Phase is DayPhase.Morning or DayPhase.Event or DayPhase.GameOver, (name, db, pitch) => Sfx?.Play(name, db, pitch));
         Patrol((float)dt);
         Animate((float)dt);
         if (Cycle.Phase == DayPhase.GameOver) _over = true;

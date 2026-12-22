@@ -352,7 +352,7 @@
   "talk": {
     "doors_shut": [
       "I put my ear on all of them, in order, before bed. It's like saying good night. Is that odd? It's a bit odd.",
-      "The shell lift is the worst one. The others are only quiet."
+      "Yard Access is the worst one. The others are only quiet."
     ],
     "doors_known": [
       "They had breakfast on the table. I can't stop thinking about that. Was it hot?",
@@ -457,6 +457,14 @@
     "ally_shame": [
       "I haven't told anyone, but I've stopped practising the code.",
       "I did what I was told. You did what you were told. So who... Sorry. I'll go and check the pipes."
+    ],
+    "vault": [
+      "I leaned on one. Before we knew about the wire. I keep thinking about it. I had a biscuit.",
+      "They were on the other side of my wall. The whole time. I used to hum at that wall!"
+    ],
+    "old_crew": [
+      "There was a boy in berth nine, same as me. Strand told me. She said he was good at his job. She said it twice.",
+      "It was them tapping. They were checking on each other. I've asked if I can be in it. I'm third now."
     ]
   }
 }

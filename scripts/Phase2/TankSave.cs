@@ -66,6 +66,7 @@ public sealed partial class TankSim
         Story.Restore(Sv.D(d, "story"));
         March.Restore(Sv.D(d, "march"));
         DoorQuests.Restore(this, Sv.D(d, "doors"));
+        Hideout.Moved(this);
         RoomUses.Clear();
         foreach (var (key, day) in Sv.D(d, "rooms")) RoomUses[key.AsString()] = day.AsInt32();
         Promises.Clear();

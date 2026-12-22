@@ -16,10 +16,10 @@
     },
     {
       "id": "1c", "look": "door_chained", "tag": "CHAINED", "name": "BULKHEAD 1-C: PORT SHELL LIFT",
-      "text": "The hand lift for the port magazine, chained through the wheel. The padlock is bigger than your fist and has been oiled this year.",
-      "inspect": "RATTLE THE CHAIN AND LISTEN", "leave": "LEAVE IT",
-      "listen": "It rings all the way down, past Deck 2 and past Deck 3. It goes on ringing after that. This hull has three decks.",
-      "claim": "LIFT 1-C SERVES THREE DECKS.", "note": "You counted. It is a longer drop than that."
+      "text": "The hand lift for the port magazine, chained through the wheel on our side. The padlock is bigger than your fist, and there is a lead seal on it with a date from before your time.",
+      "inspect": "READ THE LIFT SCALES", "leave": "LEAVE IT",
+      "listen": "The scales beside the door say what the lift is carrying. The cage is empty. The needle stands at nineteen tonnes and does not move when you tap the glass.",
+      "claim": "LIFT 1-C IS EMPTY. SHELL STOCK AT ISSUE: 6.", "note": "Nineteen tonnes of empty. Somebody did not want us to ask."
     },
     {
       "id": "2a", "look": "door_quarantine", "tag": "QUARANTINE", "name": "BULKHEAD 2-A: SECOND BUNK ROOM",
@@ -50,10 +50,10 @@
       "claim": "DRIVE CONTROL IS HELD BY ROUTING. THE CREW DO NOT REQUIRE ACCESS TO THE LEGS.", "note": "So you live in it, and ORTHO walks it."
     },
     {
-      "id": "3c", "look": "door_chained", "tag": "CHAINED", "name": "BULKHEAD 3-C: YARD ACCESS",
-      "text": "The door the builders used, chained on this side. The chain is newer than the door. Somebody has painted over the nameplate and missed a corner.",
-      "inspect": "RUB THE PAINT OFF THE CORNER", "leave": "LEAVE THE PAINT ALONE",
-      "listen": "PALE ANCHOR is on top. Under it is another coat, and another name, too worn to read, and under that one more. All in the same lettering.",
+      "id": "3c", "look": "door_barred", "tag": "BARRED FROM INSIDE", "name": "BULKHEAD 3-C: YARD ACCESS",
+      "text": "The door the builders used. There is no lock on this side. The wheel turns a finger's width and stops against a bar on the other side. Somebody has painted over the nameplate and missed a corner.",
+      "inspect": "RUB THE PAINT OFF, AND LISTEN", "leave": "LEAVE IT ALONE",
+      "listen": "PALE ANCHOR is on top. Under it is another coat, and another name: GREY LANTERN. Under that there is one more, too worn to read. Behind the door it is very quiet, the way a room is quiet when somebody in it is keeping still.",
       "claim": "THIS HULL WAS ISSUED TO YOU NEW.", "note": "Three names on one plate. You are the third crew, at least."
     }
   ]

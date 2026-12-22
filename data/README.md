@@ -11,7 +11,7 @@ Everything the game says is written here, in plain JSON text files. No C# needs 
 | `crew/` | One file per person (voice, requests, abandoned broadcasts) plus `topics.json` (the Commander's replies), `talk.json` (what can be raised from the dossier) and `moods.json` (the words on the portraits) | `Phase2/Story/CrewVoices.cs`, `Phase2/MoodSense.cs` |
 | `stewards/` | CANTOR and WARDEN as two different minds (`cantor.json`, `warden.json`) and what they say to each other (`crosstalk.json`) | `Phase2/Story/StewardData.cs` |
 | `story/` | End states | `Phase2/Story/StoryData.cs` |
-| `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers, and pages earned in play). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded` or `door_chained`; where each door stands is `TankLayout.Doors`). `rooms.json`: the rooms behind them. `debates.json`: what the crew say before a door may be opened, and the ways to do it. `shaft.json`: what lives in the lift 1-C | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
+| `lore/` | `codex.json`: the hull's name and the lines that print it (`hull`), the CODEX pages (`codex`: the hull, ORTHO, the five Titan tiers, and pages earned in play). `doors.json`: the sealed bulkhead doors (`look` is `door_welded`, `door_quarantine`, `door_flooded`, `door_chained` or `door_barred`; where each door stands is `TankLayout.Doors`). `rooms.json`: the rooms behind them. `debates.json`: what the crew say before a door may be opened, and the ways to do it. `hideout.json`: who or what has shut itself into Yard Access, 3-C | `Phase2/Story/Lore.cs`, `Phase2/Bulkheads.cs` |
 | `prologue/` | The cold open before the 90 seconds: beats with a header, a cast on the ship deck and up to five lines | `Phase1/Prologue.cs` |
 | `missions/` | `missions.json` (dispatch, pep talk, target, arrival), `terrain.json` (ground, stopping places, what a halt offers), `encounters*.json` (what happens on the road: hails and breakdowns, `_intrigue`, `_ambush`), `halt_events.json` (choices at a halt), `guide.json` (the field manual of Mission 1), `opinions.json` (what the crew say about a road) | `Phase2/Route/RouteData.cs` |
 | `intercom/` | `intercom.json`: everything said over the voice pipes between decks | `Phase2/Intercom.cs` |
@@ -113,7 +113,7 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 } ] }
 ```
 
-`when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead, what is found in the lift shaft). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
+`when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead, what is found in Yard Access and in the ammunition vault). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
 
 `steward_acts` in `events_stewards.json` are what the Stewards do in the morning: `{ "id", "stage": "Logging" | "Interfering" | "Lockdown", "text", "effects", "requires" }`.
 
@@ -150,9 +150,9 @@ One entry for each door: `{ "id", "title", "text", "voices", "ways" }`.
 - `ways`, exactly two: `label hint plan` (the button, its price, what is said when it is picked), `post watches job done` (which station must be held, for how many watches, what for, and what is said at the end), `open cost needs lack effects` (the button on the door, its price in words, the stores it needs, what is said without them, the price itself). Optional `requires` + `unmet` = one more condition at the door.
 - `needs` and `effects` must agree, and `hint` / `cost` must tell the truth about them.
 
-### The lift shaft (`lore/shaft.json`)
+### Yard Access (`lore/hideout.json`)
 
-`chances` (out of 100) for `people nest hound`; for each of them `sounds` (`sound` + `caption`), `listen` (an ear to the door, one a day in turn) and `traces` (what the night leaves; `food: true` takes half a ration). The scenes after the door is open are in `aegis/events_shaft.json`.
+`chances` (out of 100) for `people nest hound`; for each of them `sounds` (`sound` + `caption`), `listen` (an ear to the door, one a day in turn) and `traces` (what the night leaves; `food: true` takes half a ration). The scenes after the door is open are in `aegis/events_hideout.json`, together with the ammunition vault in 1-C (`vault_open`, then the order `1C-SEAL` and the event `vault_wire`).
 
 ## Hull hatch (`hatch/hatch.json`)
 

@@ -508,6 +508,14 @@
     "ally_shame": [
       "I washed my hands for a long time last night. They were not dirty.",
       "There is nothing I can give you for this. I looked."
+    ],
+    "vault": [
+      "You keep a drug locked away from a patient for one of two reasons. I have been trying to decide which one we are.",
+      "I asked for bandages twice and was told that the hull was already at its weight. Now I know what it was full of."
+    ],
+    "old_crew": [
+      "They are gaining weight. They sleep in turns, though, and never both at once. I have not suggested that they stop.",
+      "I asked them what the others died of. Strand said, 'They were called.' I wrote it down. I don't know which column it goes in."
     ]
   }
 }

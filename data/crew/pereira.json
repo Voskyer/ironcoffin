@@ -464,6 +464,14 @@
     "ally_shame": [
       "I don't want to talk about them, Commander. I've peeled the same potato twice.",
       "They'd have fed us. That's what I can't get round. If it was the other way about, they'd have fed us."
+    ],
+    "vault": [
+      "You could feed a village for a year for what that room cost. I did the sum on the back of a menu. I shouldn't have.",
+      "Somebody packs a lunch like that for you, Commander, you ask where it is they think you're going."
+    ],
+    "old_crew": [
+      "The old one knew where the good ladle was. I hadn't told him. It's his ladle, isn't it? I've been cooking with a dead crew's ladle, and he let me.",
+      "I lay eleven places now. She counts them every time. When it comes out right she eats."
     ]
   }
 }

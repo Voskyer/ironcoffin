@@ -69,14 +69,14 @@ public static class RoomPlans
             "#..o..o.#",
             "##......#",
             " ########",
-        }, "3,1 room_shells cab_shells room_bedroll room_bedroll_b | 7,1 room_chainwinch | 1,3 shell_trolley | 4,4 room_shaft | 7,4 room_cage | 1,5 shell_hoist | 3,6 cable_drum | 6,6 bollard",
+        }, "3,1 room_shellbox room_shellcage room_shellrack room_fuzes room_chainwinch | 1,3 room_charges | 4,4 room_shaft | 7,4 room_junction | 1,5 room_shellcrates | 3,6 room_greatshell | 6,6 shell_trolley",
             (new(3.6f, 2.2f), "d9952e", 60f), (new(6f, 5f), "a86a1c", 50f)),
 
         Room("2a", new(6, 10), Quarters, "RMLPALHPLAPR", "RRPLHAPLRHR", new(0.96f, 1.03f, 1.20f), new[]
         {
             "  ##########",
             " ##B.BB.BBo#",
-            "##.B.BB.BB.#",
+            "##oB.BB.BB.#",
             "#..........#",
             "#B..BB.BB..#",
             "#B..BB.BB.o#",
@@ -85,8 +85,8 @@ public static class RoomPlans
             "#B.oBB..BB.#",
             "##........o#",
             " #####.#####",
-        }, "3,2 room_double_a | 5,2 room_double_b room_double_c | 8,2 room_double_d room_double_e | 10,1 room_kit | 1,5 room_bed_a | 4,5 room_bed_b room_bed_c | 7,5 room_bed_d room_bed_e "
-            + "| 10,5 cab_lamp | 1,8 room_bed_f | 3,8 room_boots | 4,8 room_bed_g room_bed_h | 8,8 room_bed_i room_bed_j | 10,9 room_coat",
+        }, "2,2 room_lockers room_double_a | 5,2 room_double_b room_double_c | 8,2 room_double_d room_double_e | 10,1 room_kitshelf | 1,5 room_bed_a | 4,5 room_bed_b room_bed_c | 7,5 room_bed_d room_bed_e "
+            + "| 10,5 room_washstand | 1,8 room_bed_f | 3,8 room_bench | 4,8 room_bed_g room_bed_h | 8,8 room_bed_i room_bed_j | 10,9 room_footlocker",
             (new(3.2f, 8.8f), "f2c45a", 74f), (new(6.4f, 3.2f), "46586a", 60f)),
 
         Room("2b", new(9, 5), Carpet, "RMATKATQAR", "RRTAPATAR", new(1.32f, 1.15f, 0.98f), new[]
@@ -137,13 +137,13 @@ public static class RoomPlans
             "  ########",
             " ##o.OO.o#",
             "##...OO..#",
-            "#o.......#",
+            "#o...oo..#",
             "#...o....#",
             "#o........",
             "#o...o...#",
             "##......o#",
             " #########",
-        }, "3,1 cab_tools | 6,2 room_yarddoor | 8,1 room_winch | 1,3 room_weldcart | 4,4 room_nameplates | 1,5 room_crates | 1,6 crate_rust | 5,6 cable_drum | 8,7 bollard",
+        }, "3,1 cab_tools | 6,2 room_yarddoor | 8,1 room_winch | 1,3 room_weldcart | 4,4 room_nameplates | 5,3 crate_rust room_crates | 1,5 room_bedroll | 1,6 room_bedroll_b | 5,6 cable_drum | 8,7 bollard",
             (new(2f, 4f), "f2c45a", 56f), (new(6.4f, 3.6f), "a52522", 60f)),
     };
 

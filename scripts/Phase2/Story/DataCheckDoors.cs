@@ -42,15 +42,15 @@ public static partial class DataCheck
             }
         }
 
-        var (from, shaft) = roots.FirstOrDefault(r => r.file.EndsWith("/shaft.json"));
-        if (shaft == null) { _bad.Add("lore: shaft.json is missing"); return; }
-        if (Shaft.Kinds.Sum(k => Sv.I(Sv.D(shaft, "chances"), k)) != 100) Bad(from, "chances must add up to 100");
-        foreach (string k in Shaft.Kinds)
+        var (from, hideout) = roots.FirstOrDefault(r => r.file.EndsWith("/hideout.json"));
+        if (hideout == null) { _bad.Add("lore: hideout.json is missing"); return; }
+        if (Hideout.Kinds.Sum(k => Sv.I(Sv.D(hideout, "chances"), k)) != 100) Bad(from, "chances must add up to 100");
+        foreach (string k in Hideout.Kinds)
         {
-            var sounds = DataFile.Objects(Sv.D(shaft, "sounds"), k);
-            if (sounds.Count < 3 || sounds.Any(s => !ShaftNoise.Cues.Contains(Sv.S(s, "sound")) || Sv.S(s, "caption") == "")) Bad(from, $"sounds.{k}: 3+ needed, each a known cue with a caption");
-            if (DataFile.Strings(Sv.D(shaft, "listen"), k).Length < 3 || DataFile.Objects(Sv.D(shaft, "traces"), k).Count < 3) Bad(from, $"{k}: 3+ things to hear and 3+ traces needed");
-            if (!sendable.Contains("shaft_" + k)) Bad(from, $"no scene 'shaft_{k}' for when the door is opened");
+            var sounds = DataFile.Objects(Sv.D(hideout, "sounds"), k);
+            if (sounds.Count < 3 || sounds.Any(s => !HideoutNoise.Cues.Contains(Sv.S(s, "sound")) || Sv.S(s, "caption") == "")) Bad(from, $"sounds.{k}: 3+ needed, each a known cue with a caption");
+            if (DataFile.Strings(Sv.D(hideout, "listen"), k).Length < 3 || DataFile.Objects(Sv.D(hideout, "traces"), k).Count < 3) Bad(from, $"{k}: 3+ things to hear and 3+ traces needed");
+            if (!sendable.Contains("hide_" + k)) Bad(from, $"no scene 'hide_{k}' for when the door is opened");
         }
     }
 }

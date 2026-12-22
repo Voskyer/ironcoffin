@@ -50,7 +50,7 @@ public static partial class DataCheck
         "guide_care", "used_scope", "rescued_someone", "exiled_someone",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
-    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "shaft_people", "shaft_nest", "shaft_hound" };
+    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open" };
     static readonly Regex Token = new(@"\{([^{}]*)\}", RegexOptions.Compiled);
 
     static List<string> _bad;

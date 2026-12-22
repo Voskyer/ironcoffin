@@ -169,6 +169,14 @@
       "hint": "They may know. They may even say.",
       "requires": ["missions>=1"],
       "variants": [{"say": "mission_wrong", "requires": ["their_stage>=3"], "effects": {}}, {"say": "mission_calm", "effects": {}}]
+    },
+    {
+      "id": "vault", "for": "crew", "label": "WHAT DO YOU MAKE OF THE SHELLS IN 1-C?", "hint": "Two hundred and twelve of them.", "requires": ["vault_found"],
+      "variants": [{ "say": "vault", "effects": { "speaker": { "trust": 2, "stress": 1 } } }]
+    },
+    {
+      "id": "old_crew", "for": "crew", "label": "HOW ARE YOU GETTING ON WITH PELL AND STRAND?", "hint": "The last two of the crew before us.", "requires": ["stow_here"],
+      "variants": [{ "say": "old_crew", "effects": { "speaker": { "trust": 2, "stress": -2 } } }]
     }
   ]
 }

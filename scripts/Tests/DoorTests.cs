@@ -8,7 +8,7 @@ using static IronCoffin.Tests.SmokeTests;
 
 namespace IronCoffin.Tests;
 
-/// <summary>Sealed doors since v0.20: no way in before the crew have talked it over, done a job and paid; the beds of 2-A; and what lives in the shell lift.</summary>
+/// <summary>Sealed doors since v0.20: no way in before the crew have talked it over, done a job and paid; the beds of 2-A; and who shut themselves into Yard Access; and the shells in 1-C.</summary>
 public static class DoorTests
 {
     static GameEvent Card(TankSim s, string id) => Bulkheads.Card(s, Bulkheads.All.First(d => d.Id == id));
@@ -35,13 +35,14 @@ public static class DoorTests
 
     public static void Pure()
     {
-        Shaft.Force = null;
+        Hideout.Force = null;
         Gating();
         Mornings();
         Beds();
         Noises();
         Payoff();
-        Shaft.Force = null;
+        VaultTests.Run();
+        Hideout.Force = null;
     }
 
     static void Gating()
@@ -122,13 +123,13 @@ public static class DoorTests
         r.Sim.March.Done.Add("live_fire");
         r.Morning(_ => OrderReply.Defy);
         r.Cycle.Tick(0.1);
-        bool lift = r.Cycle.Phase == DayPhase.Event && r.Cycle.Current.Title == DoorQuests.Of("1c").Title;
+        bool yard = r.Cycle.Phase == DayPhase.Event && r.Cycle.Current.Title == DoorQuests.Of("3c").Title;
         r.Cycle.Choose(2);
         r.Cycle.Choose(0);
         r.Cycle.Tick(0.1);
         bool one = r.Cycle.Phase == DayPhase.Planning;
         r.Sim.Day++;
-        bool yard = DoorQuests.Morning(r.Sim)?.Title == DoorQuests.Of("3c").Title, done = DoorQuests.Morning(r.Sim) == null;
+        bool lift = DoorQuests.Morning(r.Sim)?.Title == DoorQuests.Of("1c").Title, done = DoorQuests.Morning(r.Sim) == null;
         r.Sim.March.Stations = true;
         r.Sim.March.Done.Add("another");
         Check("doors: the crew bring a new door up by themselves after breakfast, one a morning, never at battle stations", lift && one && yard && done && DoorQuests.Morning(r.Sim) == null, $"{lift} {one} {yard} {done}");
@@ -161,110 +162,110 @@ public static class DoorTests
 
     static void Noises()
     {
-        var count = Shaft.Kinds.ToDictionary(k => k, _ => 0);
-        for (int i = 0; i < 3000; i++) count[Shaft.Kind(i * 7919 + 13)]++;
-        Check("shell lift: most runs hide two people, some a nest, some a dog, and one run never changes its mind",
-            count["people"] is > 1350 and < 1950 && count["nest"] is > 500 and < 1000 && count["hound"] is > 350 and < 850 && Shaft.Kind(4242) == Shaft.Kind(4242), string.Join(" ", count));
+        var count = Hideout.Kinds.ToDictionary(k => k, _ => 0);
+        for (int i = 0; i < 3000; i++) count[Hideout.Kind(i * 7919 + 13)]++;
+        Check("yard access: most runs hide two people, some a nest, some a dog, and one run never changes its mind",
+            count["people"] is > 1350 and < 1950 && count["nest"] is > 500 and < 1000 && count["hound"] is > 350 and < 850 && Hideout.Kind(4242) == Hideout.Kind(4242), string.Join(" ", count));
 
         var s = Rich(0);
         var heard = new List<(string name, float db)>();
-        var noise = new ShaftNoise();
-        void Listen(float seconds, int deck = 0, bool quiet = false) { heard.Clear(); for (float t = 0f; t < seconds; t += 0.1f) noise.Tick(s, deck, 0.1f, quiet, (n, db, _) => heard.Add((n, db))); }
+        var noise = new HideoutNoise();
+        void Listen(float seconds, int deck = 2, bool quiet = false) { heard.Clear(); for (float t = 0f; t < seconds; t += 0.1f) noise.Tick(s, deck, 0.1f, quiet, (n, db, _) => heard.Add((n, db))); }
         Listen(120f);
-        bool lonely = heard.Count == 0 && Shaft.Listen(s) == null;
+        bool lonely = heard.Count == 0 && Hideout.Listen(s) == null;
         s.March.Done.Add("test");
         Listen(120f);
-        bool stirs = heard.Count is >= 3 and <= 9 && Shaft.Listen(s) != null && Card(s, "1c").Options[0].Enabled;
+        bool stirs = heard.Count is >= 3 and <= 9 && Hideout.Listen(s) != null && Card(s, "3c").Options[0].Enabled;
         float near = heard.Max(h => h.db);
-        Listen(120f, 1);
+        Listen(120f, 0);
         bool fainter = heard.Count > 0 && heard.Max(h => h.db) < near;
-        Listen(60f, 0, quiet: true);
+        Listen(60f, 2, quiet: true);
         bool held = heard.Count == 0;
         s.March.Stations = true;
         Listen(60f);
         held &= heard.Count == 0;
         s.March.Stations = false;
-        s.Story.Flags.Add(Rooms.Flag("1c"));
+        s.Story.Flags.Add(Rooms.Flag("3c"));
         Listen(120f);
-        Check("shell lift: silent until the test is over, then heard now and then, faint on other decks, gone once the door is open", lonely && stirs && fainter && held && heard.Count == 0, $"{lonely} {stirs} {fainter} {held}");
+        Check("yard access: silent until the test is over, then heard now and then, faint on other decks, gone once the door is open", lonely && stirs && fainter && held && heard.Count == 0, $"{lonely} {stirs} {fainter} {held}");
 
         var sounds = Synth.Build();
-        Check("shell lift: three sounds of its own on the ambience slider, none of them one of the hull's footfalls",
-            ShaftNoise.Cues.All(c => sounds.TryGetValue(c, out var x) && x.Bus == AudioBuses.Ambience && !TankScene.MarchSounds.Contains(c)));
+        Check("yard access: three sounds of its own on the ambience slider, none of them one of the hull's footfalls",
+            HideoutNoise.Cues.All(c => sounds.TryGetValue(c, out var x) && x.Bus == AudioBuses.Ambience && !TankScene.MarchSounds.Contains(c)));
 
         var bad = new List<string>();
-        foreach (string kind in Shaft.Kinds)
+        foreach (string kind in Hideout.Kinds)
         {
-            Shaft.Force = kind;
+            Hideout.Force = kind;
             var n = Rich(1);
             n.Rations = 20f;
             int log = n.Log.Count;
-            for (int d = 0; d < 9; d++) { n.Day = 3 + d; Shaft.Night(n); }
+            for (int d = 0; d < 9; d++) { n.Day = 3 + d; Hideout.Night(n); }
             if (n.Log.Count != log + 3 || n.Rations is >= 20f or < 18.5f) bad.Add($"{kind}: {n.Log.Count - log} traces, {n.Rations} rations");
         }
-        Check("shell lift: whatever it is leaves a trace every third night and never takes more than half a ration", bad.Count == 0, string.Join("; ", bad));
+        Check("yard access: whatever it is leaves a trace every third night and never takes more than half a ration", bad.Count == 0, string.Join("; ", bad));
     }
 
     static void Payoff()
     {
         var bad = new List<string>();
-        foreach (string kind in Shaft.Kinds)
+        foreach (string kind in Hideout.Kinds)
         {
-            Shaft.Force = kind;
-            int options = StoryData.Event("shaft_" + kind).Options.Count;
+            Hideout.Force = kind;
+            int options = StoryData.Event("hide_" + kind).Options.Count;
             for (int pick = 0; pick < options; pick++)
             {
                 var r = new StoryRig(6300 + pick);
                 r.Morning(_ => OrderReply.Defy);
                 var s = r.Sim;
                 s.March.Done.Add("test"); s.Rations = 40f; s.Water = 80f; s.Ammo = 5f;
-                Prepare(s, "1c");
-                s.Doors["3c"] = new DoorWork(); // that one can wait
-                var shown = r.Play(Card(s, "1c"), 1, pick);
-                if (!shown.Contains(StoryData.Event("shaft_" + kind).Title)) { bad.Add($"{kind}: the door opens on {string.Join(" / ", shown)}"); continue; }
+                Prepare(s, "3c");
+                s.Doors["1c"] = new DoorWork(); // that one can wait
+                var shown = r.Play(Card(s, "3c"), 1, pick);
+                if (!shown.Contains(StoryData.Event("hide_" + kind).Title)) { bad.Add($"{kind}: the door opens on {string.Join(" / ", shown)}"); continue; }
                 bool stay = kind == "people" && pick is 0 or 3 && kind == "people";
                 if (s.Guests != (stay ? 2 : 0)) bad.Add($"{kind}/{pick}: {s.Guests} guests");
                 for (int d = 0; d < 6 && !r.Over; d++) { r.Night(); if (!r.Over) r.Morning(_ => d % 2 == 0 ? OrderReply.Obey : OrderReply.Defy); }
                 if (r.Over) bad.Add($"{kind}/{pick}: the run ended");
             }
         }
-        Check("shell lift: people, nest or dog, every choice can be made and none of them ends the run", bad.Count == 0, string.Join("; ", bad.Take(5)));
+        Check("yard access: people, nest or dog, every choice can be made and none of them ends the run", bad.Count == 0, string.Join("; ", bad.Take(5)));
 
-        Shaft.Force = "people";
+        Hideout.Force = "people";
         TankSim After(int pick)
         {
             var s = Rich(1);
             s.Rations = s.Water = 60f; s.QuotaDays = 3;
             foreach (var c in s.Living) c.Food = c.Water = Share.Normal;
-            Shaft.Breach(s).Options[pick].Apply();
+            Hideout.Breach(s).Options[pick].Apply();
             return s;
         }
         var (taken, off, told, hidden) = (After(0), After(1), After(2), After(3));
         int crew = taken.Living.Count();
-        Check("stowaways: at the table they eat two plates that count against the quota; hidden, two half plates that do not",
+        Check("last crew: at the table they eat two plates that count against the quota; hidden, two half plates that do not",
             taken.FoodIssue == crew + 2f && taken.WaterIssue == crew + 2f && hidden.FoodIssue == crew + 1f && off.FoodIssue == crew && off.Rations == 57f && told.FoodIssue == crew
-            && taken.Story.Due.Any(d => d.id == "1C-MASS") && hidden.Story.Due.Any(d => d.id == "stow_pantry"));
-        Check("stowaways: reporting them pleases A.E.G.I.S. and costs the crew's trust; taking them in does the reverse",
+            && taken.Story.Due.Any(d => d.id == "3C-AIR") && hidden.Story.Due.Any(d => d.id == "stow_pantry"));
+        Check("last crew: reporting them pleases A.E.G.I.S. and costs the crew's trust; taking them in does the reverse",
             told.Compliance > taken.Compliance && told.Living.Where(c => !c.IsCommander).Average(c => c.Trust) < taken.Living.Where(c => !c.IsCommander).Average(c => c.Trust) - 5f);
-        var order = StoryData.Order("1C-MASS");
+        var order = StoryData.Order("3C-AIR");
         var sent = After(0);
         Effects.Apply(sent, order.Obey.Effects);
         Effects.Apply(taken, order.Defy.Effects);
-        Check("stowaways: the order about the weight in the lift takes them away if obeyed, and only then", order.Fits(After(0)) && !order.Fits(off) && sent.Guests == 0 && sent.Story.Due.All(d => d.id is not ("stow_story" or "stow_pantry")) && taken.Guests == 2);
+        Check("last crew: the order about the air in 3-C takes them away if obeyed, and only then", order.Fits(After(0)) && !order.Fits(off) && sent.Guests == 0 && sent.Story.Due.All(d => d.id is not ("stow_story" or "stow_pantry")) && taken.Guests == 2);
 
         var help = Rich(4);
         DoorQuests.Debate(help, "1a").Options[0].Apply();
         int alone = DoorQuests.Watches(help, DoorQuests.Way(help, "1a"));
         help.Story.Flags.Add("stow_here");
         help.Hull = 50f;
-        Shaft.Night(help);
-        Check("stowaways: they know these doors: the work takes a watch less, and the hull is mended a little every night", alone == 2 && DoorQuests.Watches(help, DoorQuests.Way(help, "1a")) == 1 && help.Hull == 52f);
+        Hideout.Night(help);
+        Check("last crew: they know these doors: the work takes a watch less, and the hull is mended a little every night", alone == 2 && DoorQuests.Watches(help, DoorQuests.Way(help, "1a")) == 1 && help.Hull == 52f);
 
-        int lift = Rooms.IndexOf("1c");
-        string There(TankSim s) => Rooms.At(s, lift, new(5, 1)) is { } f ? Sv.S(f, "id") : "";
+        int lift = Rooms.IndexOf("3c");
+        string There(TankSim s) => Rooms.At(s, lift, new(1, 5)) is { } f ? Sv.S(f, "id") : "";
         var dog = Rich(1); dog.Story.Flags.Add("hound_kept");
         var nest = Rich(1); nest.Story.Flags.Add("nest_kept");
-        Check("shell lift: whoever stays is there to be visited, and nobody else is", There(hidden) == "stowaways" && There(dog) == "hound" && There(nest) == "nest" && There(off) == ""
-            && Shaft.Shown(hidden).Count() == 2 && Shaft.Shown(dog).Count() == 1 && !Shaft.Shown(off).Any() && new[] { hidden, dog, nest }.SelectMany(Shaft.Shown).All(x => Art.Exists(x.tile)));
+        Check("yard access: whoever stays is there to be visited, and nobody else is", There(hidden) == "stowaways" && There(dog) == "hound" && There(nest) == "nest" && There(off) == ""
+            && Hideout.Shown(hidden).Count() == 2 && Hideout.Shown(dog).Count() == 1 && !Hideout.Shown(off).Any() && new[] { hidden, dog, nest }.SelectMany(Hideout.Shown).All(x => Art.Exists(x.tile)));
     }
 }

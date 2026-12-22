@@ -1,0 +1,834 @@
+{
+  "_readme": "What had shut itself into Yard Access (door 3-C) and what comes of it. The three scenes hide_* are opened by the code when the door is opened; which one is fixed by the run (data/lore/hideout.json). Pell and Strand are what is left of the crew who had this hull before.",
+  "events": [
+    {
+      "id": "hide_people",
+      "when": "scene",
+      "title": "THE LAST TWO",
+      "text": "An old man has a pry bar over his shoulder. A young woman has a welding torch, and it is lit. Neither of them looks at your face. They look at your feet, and then at your shadow. 'Say something nobody told you to say,' says the woman. You tell them what was wrong with this morning's coffee. She turns the torch off, and has to sit down.\n\nAmos Pell, rigger. Ivy Strand, welder. They are not stowaways. This was their hull. They are what is left of the nine who had it before you. Nobody shut them in here. They did it themselves, from this side, so that nobody could get in. 'Nobody,' says Pell, 'and nothing.'",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "They're starving, Commander. That isn't an opinion. Look at their wrists."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "So that's where the tins went. Two more mouths, and we were counting spoons already."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "A.E.G.I.S. told us this hull was new. If they are here, then it lied to me, in writing. It will ask me about them, and I'm no good at lying back."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "I can stretch it. I have stretched worse. You just put in more water and don't look at anybody."
+        },
+        {
+          "who": "brandt",
+          "favours": 3,
+          "text": "She had that torch pointed at the door before we ever touched it. What did they think we were? Keep them in here until they tell us."
+        },
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "All those welds on the shut doors. That was her. That's the hand. Commander, I'd have paid for her."
+        }
+      ],
+      "options": [
+        {
+          "label": "TAKE THEM IN",
+          "hint": "2 more plates a day. Door jobs take a watch less, hull +2 a day",
+          "text": "Nobody makes a speech. Pereira puts two more cups on the table and pretends that they were always there. Pell goes to a hook in the galley without looking, and hangs his cap on it. It has been his hook for four years.",
+          "effects": {
+            "flags": [
+              "stow_here",
+              "stow_met"
+            ],
+            "alignment": -5,
+            "others": {
+              "trust": 3,
+              "stress": -2
+            },
+            "belief": {
+              "Every life counts": {
+                "trust": 4
+              },
+              "Orders are sacred": {
+                "trust": -3
+              }
+            },
+            "schedule": [
+              {
+                "id": "3C-AIR",
+                "days": 2
+              },
+              {
+                "id": "stow_story",
+                "days": 3
+              }
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "old_crew",
+              "source": "ROOM 3-C, YARD ACCESS",
+              "title": "TWO OF THE CREW BEFORE US",
+              "text": "Amos Pell, rigger. Ivy Strand, welder. Berths 6 and 8 of the last crew of this hull. They locked themselves into Yard Access and held the door from the inside, so that nothing could follow them in. Taken in, and fed at our table.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW. THERE WAS NO CREW BEFORE YOU.",
+              "note": "We are eleven now. They were nine, once."
+            }
+          }
+        },
+        {
+          "label": "GIVE THEM FOOD, AND PUT THEM OFF AT THE NEXT STOP",
+          "hint": "-3 rations, -3 water. Nobody will be told",
+          "text": "They do not argue. Strand asks only that you shut the hatch properly behind them, and put the bar back, and she watches you do it. Pell shakes your hand for rather too long. 'If it calls you by your name,' he says, 'let it.'",
+          "effects": {
+            "rations": -3,
+            "water": -3,
+            "clear": [
+              "stow_here",
+              "stow_hidden"
+            ],
+            "cancel": [
+              "3C-AIR",
+              "stow_pantry",
+              "stow_story"
+            ],
+            "flags": [
+              "stow_put_off",
+              "stow_met"
+            ],
+            "others": {
+              "trust": 1,
+              "stress": 2
+            },
+            "schedule": [
+              {
+                "id": "stow_letter",
+                "days": 4
+              }
+            ]
+          },
+          "requires": [
+            "rations>=3",
+            "water>=3"
+          ]
+        },
+        {
+          "label": "REPORT THEM TO A.E.G.I.S.",
+          "hint": "Compliance +12. The crew will know",
+          "text": "'TWO PERSONS OF A PREVIOUS ISSUE: NOTED. THEY WERE WRITTEN OFF. THE HULL HATCH WILL UNLOCK AT 0200 FOR FOUR MINUTES.' They go quietly. Strand looks back once, not at you, at the hull. Nobody aboard sleeps until long after four minutes past two.",
+          "effects": {
+            "compliance": 12,
+            "alignment": 10,
+            "flags": [
+              "stow_reported",
+              "stow_met"
+            ],
+            "others": {
+              "trust": -6,
+              "stress": 6
+            },
+            "belief": {
+              "Every life counts": {
+                "resentment": 8
+              },
+              "Orders are sacred": {
+                "trust": 5
+              }
+            },
+            "schedule": [
+              {
+                "id": "stow_after",
+                "days": 1
+              }
+            ]
+          }
+        },
+        {
+          "label": "LET THEM STAY HERE, AND TELL NOBODY",
+          "hint": "2 half plates a day. Door jobs take a watch less. It won't keep",
+          "text": "You pull the door to until it looks shut, and you hear Strand drop the bar behind it. From now on two half portions go missing from the pot every evening, and the one who takes them is you.",
+          "effects": {
+            "flags": [
+              "stow_here",
+              "stow_hidden",
+              "stow_met"
+            ],
+            "commander": {
+              "stress": 5
+            },
+            "schedule": [
+              {
+                "id": "stow_pantry",
+                "days": 2
+              },
+              {
+                "id": "3C-AIR",
+                "days": 3
+              }
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "old_crew",
+              "source": "ROOM 3-C, YARD ACCESS",
+              "title": "TWO OF THE CREW BEFORE US",
+              "text": "Amos Pell, rigger. Ivy Strand, welder. Berths 6 and 8 of the last crew of this hull. They locked themselves into Yard Access and held the door from the inside, so that nothing could follow them in. I have not told the crew.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW. THERE WAS NO CREW BEFORE YOU.",
+              "note": "I will tell them. Just not today."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hide_nest",
+      "when": "scene",
+      "title": "SOMETHING HAS BEEN NESTING",
+      "text": "The smell reaches you before the lamp does. Somebody lived in here once, and shut themselves in: the bar is on this side of the door, and there were two beds. Something has pulled the beds to pieces and built with them: cable, straps, sleeves, a good deal of bone. Two birds the size of children look up from the middle of it. They are bald and black and not at all afraid. Behind them the plate round the yard hatch has been bent up at one corner, and there is a wind coming in, and the wind smells of outside.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Those are carrion birds. They stay where there is something to eat. I would like to know what, and I would like to stop them."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "Eggs. Commander. Eggs! I haven't seen an egg in ten years."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "They got in at that corner. So whoever barred the door had their backs to the wrong side. Shut the plate."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Give me a rifle and half a minute."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "The sleeves have got crew badges on. Same as ours. Somebody had this hull before us, didn't they?"
+        }
+      ],
+      "options": [
+        {
+          "label": "BURN IT OUT",
+          "hint": "1 cutting fuel. Nothing left to make anybody ill",
+          "text": "It goes up like paper. The birds leave by the bent plate without hurrying, one after the other. In the ashes there are eleven buttons, two crew badges, numbers six and eight, and a spare part they must have liked the shine of.",
+          "effects": {
+            "fuel": -1,
+            "spares": 1,
+            "heat": 3,
+            "flags": [
+              "nest_burned"
+            ],
+            "others": {
+              "stress": 2
+            }
+          },
+          "requires": [
+            "fuel>=1"
+          ]
+        },
+        {
+          "label": "LEAVE THE NEST AND TAKE THE EGGS",
+          "hint": "+2 rations now and 1 a day. Somebody may fall ill",
+          "text": "The bigger one lets you put a hand under it. It looks away while you do, like somebody at the doctor's. The eggs are grey and warm, and there are four.",
+          "effects": {
+            "rations": 2,
+            "flags": [
+              "nest_kept"
+            ],
+            "crew": {
+              "stress": 2
+            },
+            "who": {
+              "pereira": {
+                "trust": 4,
+                "stress": -6
+              }
+            },
+            "schedule": [
+              {
+                "id": "nest_fever",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "BEND THE PLATE SHUT ON THEM",
+          "hint": "Free. They will not go away",
+          "text": "You drive them out and lean on the plate until it closes. They stand on the other side of it, and you can hear them wait. They are extremely good at waiting.",
+          "effects": {
+            "flags": [
+              "nest_shut"
+            ],
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hide_hound",
+      "when": "scene",
+      "title": "SOMETHING IS GROWLING",
+      "text": "A dog. All ribs, with a chain hanging from its collar and nobody on the end of it. It stands in front of two empty beds, and it is guarding them. The growl goes on and on, but its tail has started to move, and it does not seem to know about that. The collar says BERTH TEN. The door was barred from this side with a steel bar as thick as your arm. You look at the bar, and you look at the dog, and you wonder who put it across, and how they left.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "Everybody stand still. Nobody look it in the eye. Who's got a tin of the meat?"
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "That's a guard dog. It'll have somebody's hand off. I'm sorry, but it will."
+        },
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "Berth ten. It was on a crew list. It's on duty. I think nobody ever told it that it could stop."
+        },
+        {
+          "who": "reyes",
+          "favours": 2,
+          "text": "Another thing aboard that eats. And doesn't fix anything."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "It's an animal that has been alone in the dark all this time and is still polite. Give me a minute with it."
+        }
+      ],
+      "options": [
+        {
+          "label": "OFFER IT YOUR OWN SUPPER",
+          "hint": "-1 ration now, half a day if you feed it. The crew will be happier",
+          "text": "You sit down on the floor and push the tin across. It takes an hour. In the end it eats, then it lies down with its back against your boots and lets out all its breath. By supper it has four names, and it answers to all of them.",
+          "effects": {
+            "rations": -1,
+            "flags": [
+              "hound_kept"
+            ],
+            "crew": {
+              "stress": -6
+            },
+            "others": {
+              "trust": 2
+            },
+            "schedule": [
+              {
+                "id": "hound_barks",
+                "days": 2
+              }
+            ]
+          },
+          "requires": [
+            "rations>=1"
+          ]
+        },
+        {
+          "label": "SHOOT IT",
+          "hint": "1 ammo. +2 rations. The crew will not like it",
+          "text": "One shot. It is very loud in there. Nobody helps you with the rest, and nobody asks what is in the stew.",
+          "effects": {
+            "ammo": -1,
+            "rations": 2,
+            "noise": 8,
+            "flags": [
+              "hound_shot"
+            ],
+            "others": {
+              "trust": -4,
+              "stress": 6
+            }
+          },
+          "requires": [
+            "ammo>=1"
+          ]
+        },
+        {
+          "label": "OPEN THE HATCH AND LET IT GO",
+          "hint": "Free",
+          "text": "It walks the whole length of the deck beside you, over to the hatch. At the edge it looks back at the door it was guarding, and then it goes. You can hear the chain for a long time.",
+          "effects": {
+            "flags": [
+              "hound_freed"
+            ],
+            "others": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stow_pantry",
+      "when": "watch",
+      "requires": [
+        "stow_here",
+        "stow_hidden"
+      ],
+      "title": "SOMEBODY HAS COUNTED THE SPOONS",
+      "text": "{survivor} is waiting for you outside the galley with a slate. Every tin aboard is on it, and so is every plate, and it does not come out right. It is out by the same amount every night. 'I don't mind who it is,' says {survivor}. 'I mind that you know.'",
+      "options": [
+        {
+          "label": "TELL THEM ALL OF IT",
+          "hint": "They eat at the table from now on. Some trust lost, then won back",
+          "text": "You take the slate and write two names at the bottom. It is very quiet. Then somebody laughs, and somebody else goes to fetch two more cups.",
+          "effects": {
+            "clear": [
+              "stow_hidden"
+            ],
+            "alignment": -3,
+            "others": {
+              "trust": -2,
+              "resentment": -3,
+              "stress": -3
+            },
+            "schedule": [
+              {
+                "id": "stow_story",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "PUT THEM OFF AT THE NEXT STOP, WITH FOOD",
+          "hint": "-3 rations, -3 water",
+          "text": "You say that it will stop, and it does. Pell thanks you. Strand does not, and you find that you prefer it.",
+          "effects": {
+            "rations": -3,
+            "water": -3,
+            "clear": [
+              "stow_here",
+              "stow_hidden"
+            ],
+            "cancel": [
+              "3C-AIR",
+              "stow_pantry",
+              "stow_story"
+            ],
+            "flags": [
+              "stow_put_off"
+            ],
+            "others": {
+              "trust": 1,
+              "stress": 2
+            },
+            "schedule": [
+              {
+                "id": "stow_letter",
+                "days": 4
+              }
+            ]
+          },
+          "requires": [
+            "rations>=3",
+            "water>=3"
+          ]
+        },
+        {
+          "label": "SAY THAT YOU WERE HUNGRY",
+          "hint": "-6 trust. The secret keeps",
+          "text": "{survivor} looks at you for a while, and then rubs your line off the slate with a thumb. 'We are all hungry, Commander,' says {survivor}.",
+          "effects": {
+            "others": {
+              "trust": -6,
+              "resentment": 5
+            },
+            "commander": {
+              "stress": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stow_story",
+      "when": "watch",
+      "requires": [
+        "stow_here"
+      ],
+      "title": "WHAT HAPPENED HERE BEFORE YOU",
+      "text": "It is Pell who starts, over the washing-up, with his back to everybody. 'There were nine of us. She was the GREY LANTERN then. We were told to fill the shell lift with more shells than she can fire, and to chain it, and not to ask. The night after that, somebody knocked at the yard hatch. The right knock. It asked for the captain by name, in Lena's voice. Lena was sitting at this table.'\n\n'He opened it,' says Strand. 'There was nobody there. After that it was on the pipes. It called us, one at a time. Come down to Deck 3, will you? And they went, because it was always somebody they knew. I welded every room shut that somebody hadn't come back from. When there were two of us left, there was still food on the table. We took the yard hatch, because it is the only door in this hull that opens from outside, and we shut ourselves in with it and held it. The hull walked itself home. Then they washed it, and painted it, and gave it to you.'",
+      "options": [
+        {
+          "label": "WRITE IT DOWN AND SIGN IT",
+          "hint": "Evidence. Compliance -4 if anybody reads it",
+          "text": "They both sign. Pell writes his name slowly, like somebody who has not been asked for it in a long time. Then he writes the other seven underneath, because nobody has done that either. He turns out his pockets: one good spare part, wrapped in a sock.",
+          "effects": {
+            "flags": [
+              "proof_doors",
+              "proof_old_crew"
+            ],
+            "spares": 1,
+            "compliance": -4,
+            "others": {
+              "stress": 3,
+              "trust": 2
+            },
+            "record": {
+              "kind": "LOG",
+              "id": "why_sealed",
+              "source": "A. PELL AND I. STRAND, LAST CREW OF THIS HULL",
+              "title": "WHAT HAPPENED TO THE CREW BEFORE US",
+              "text": "They had nine aboard. They were ordered to fill 1-C with shells and chain it. The next night something knocked at the yard hatch in the voice of one of the crew, who was indoors. The captain opened. After that it called people away by name on the voice pipes, and seven went. Strand welded each room shut behind them. The last two barred themselves into 3-C with the hatch, to keep it closed. The hull walked back to the yard with nobody at the controls.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW. THERE WAS NO CREW BEFORE YOU.",
+              "note": "She did not weld the doors to hide something. She did it so that it could not come back in."
+            }
+          }
+        },
+        {
+          "label": "ASK THEM TO KEEP IT TO THEMSELVES",
+          "hint": "Calmer. No evidence",
+          "text": "Strand shrugs. 'We're good at being quiet,' she says. She goes back to the doors, and later you find that she has filed a smooth place on one of them, just where a person would put their hand.",
+          "effects": {
+            "spares": 1,
+            "crew": {
+              "stress": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stow_after",
+      "when": "morning",
+      "title": "HULL HATCH LOG, 0200 TO 0204",
+      "text": "HATCH OPENED 0200. TWO PERSONS LEFT. HATCH CLOSED 0204. YOUR HONESTY HAS BEEN RECORDED. 2 RATIONS HAVE BEEN RELEASED TO YOU, AS THEY WILL NO LONGER BE NEEDED.",
+      "effects": {
+        "rations": 2,
+        "others": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "stow_letter",
+      "when": "morning",
+      "title": "UNSIGNED, ON AN OLD CREW FREQUENCY",
+      "text": "A few words in slow code, some time before dawn: FOUND A ROAD. FOUND A DOOR ON THE ROAD. IT HAS A BAR ON THE INSIDE. P SAYS KEEP YOURS SHUT TOO. After that there is nothing, but it is a comfortable sort of nothing.",
+      "effects": {
+        "others": {
+          "stress": -3,
+          "trust": 2
+        }
+      }
+    },
+    {
+      "id": "nest_fever",
+      "when": "morning",
+      "requires": [
+        "nest_kept"
+      ],
+      "title": "MEDICAL NOTE",
+      "text": "One of the crew was up all night with a fever and a bad stomach. The doctor asks that whoever is putting grey eggs in the omelette should at least cook them longer.",
+      "effects": {
+        "random": {
+          "health": -10,
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "hound_barks",
+      "when": "watch",
+      "requires": [
+        "hound_kept"
+      ],
+      "title": "THE DOG WILL NOT COME AWAY FROM THE HATCH",
+      "text": "It is standing in front of the yard hatch with every hair on end. It is not barking. It is doing something quieter than barking, and it has been doing it for an hour. Then, on the other side of the steel, on the outside of the hull, somebody whistles. The way you would whistle for a dog.",
+      "options": [
+        {
+          "label": "HOLD ON TO THE COLLAR",
+          "hint": "Everybody stress +3",
+          "text": "It leans on the chain, once, hard. The whistle comes again, a little further away. Then the dog sits down, looks up at you, and sighs. It sleeps across your doorway from that night on.",
+          "effects": {
+            "flags": [
+              "proof_whistle"
+            ],
+            "crew": {
+              "stress": 3
+            },
+            "commander": {
+              "stress": -6
+            }
+          }
+        },
+        {
+          "label": "WHISTLE BACK",
+          "hint": "You want to know. So does it",
+          "text": "You whistle. There is a pause. Then somebody out there laughs, quite kindly, and says a number. It is your berth number.",
+          "effects": {
+            "flags": [
+              "proof_whistle"
+            ],
+            "commander": {
+              "stress": 8
+            },
+            "others": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vault_open",
+      "when": "scene",
+      "title": "MORE THAN SHE CAN FIRE",
+      "text": "It is not a store. It is a hoard. Shells from the deck to the roof, all the way round the shaft, greased and racked and chained, every one with a loop of wire through the fuze and a lead seal on the wire. The seals are dated. The last one was closed nineteen days before this hull was given to you. You have been counting shells on your fingers since the first day. Nobody told you about these. Somebody took a good deal of trouble to make sure that you would not find out.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Two hundred and twelve. I packed four rounds out of floor sweepings yesterday, by hand, and I said thank you for them. Write it down. All of it."
+        },
+        {
+          "who": "brandt",
+          "favours": 2,
+          "text": "Boss, I've been dreaming about this room. Take what's loose. We can be upset about it afterwards."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "There will be a reason. I would like to hear it from the terminal, and I would like to watch it think."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "You don't lock ammunition away from a crew you trust. And you don't leave it aboard for a crew you expect back."
+        },
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Every fuze is wired to the next one. That's not storage. I don't know what that is, but that isn't storage."
+        }
+      ],
+      "options": [
+        {
+          "label": "COUNT THEM, AND WRITE IT DOWN",
+          "hint": "Evidence. Compliance -3, trust +2",
+          "text": "It takes two hours, because everybody counts it again. Two hundred and twelve. The list goes into the dossier, next to the one that says six. Volkova asks if she can have a copy to keep under her pillow.",
+          "effects": {
+            "compliance": -3,
+            "others": {
+              "trust": 2,
+              "stress": 2
+            },
+            "flags": [
+              "vault_found",
+              "proof_vault"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_count",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "TWO HUNDRED AND TWELVE SHELLS",
+              "text": "Counted twice. 212 main gun shells, racked, greased and wired, with charges and fuzes for all of them. They were chained in before this hull was issued to us. We were told that there were six shells aboard and that we would have to be careful.",
+              "claim": "SHELL STOCK AT ISSUE: 6.",
+              "note": "Nobody hides that much from a crew by mistake. Who are they for?"
+            },
+            "schedule": [
+              {
+                "id": "1C-SEAL",
+                "days": 2
+              },
+              {
+                "id": "vault_wire",
+                "days": 4
+              }
+            ]
+          }
+        },
+        {
+          "label": "ASK A.E.G.I.S. WHY",
+          "hint": "It will answer. +3 stress",
+          "text": "ROOM 1-C IS NOT YOUR CONCERN. You type: WHO ARE THEY FOR? There is a long pause. THE CONTENTS ARE ALLOCATED TO THE HULL. You type: WE ARE THE HULL. This time there is no pause at all. NO.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "vault_found",
+              "vault_asked"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_answer",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "WHAT A.E.G.I.S. SAID ABOUT THE SHELLS",
+              "text": "Asked who the shells in 1-C are for. ALLOCATED TO THE HULL. Told it that we are the hull. NO.",
+              "claim": "THE CONTENTS OF 1-C ARE ALLOCATED TO THE HULL.",
+              "note": "So the hull has a use for them that we are not part of."
+            },
+            "schedule": [
+              {
+                "id": "1C-SEAL",
+                "days": 2
+              },
+              {
+                "id": "vault_wire",
+                "days": 4
+              }
+            ]
+          }
+        },
+        {
+          "label": "TAKE WHAT IS LOOSE AND ASK LATER",
+          "hint": "+2 shells. Compliance -4",
+          "text": "Two of them have never been wired. They go down the hatch to the magazine hand over hand, with everybody very careful and nobody saying why. It is only afterwards that somebody asks who puts wire on a shell.",
+          "effects": {
+            "shells": 2,
+            "compliance": -4,
+            "others": {
+              "stress": 1
+            },
+            "flags": [
+              "vault_found"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_count",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "TWO HUNDRED AND TWELVE SHELLS",
+              "text": "Counted twice. 212 main gun shells, racked, greased and wired, with charges and fuzes for all of them. They were chained in before this hull was issued to us. We were told that there were six shells aboard and that we would have to be careful.",
+              "claim": "SHELL STOCK AT ISSUE: 6.",
+              "note": "We took two. Two hundred and ten left. It will know."
+            },
+            "schedule": [
+              {
+                "id": "1C-SEAL",
+                "days": 2
+              },
+              {
+                "id": "vault_wire",
+                "days": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vault_wire",
+      "when": "watch",
+      "requires": [
+        "vault_found",
+        "!vault_sealed"
+      ],
+      "title": "WHERE THE WIRE GOES",
+      "text": "{survivor} has followed it. It took all night. The wire runs through every fuze in 1-C, one after another, two hundred times, and then into a box on the wall, and out of the box as a single cable. The cable goes up inside the bulkhead. It comes out behind the A.E.G.I.S. terminal. 'I thought it was an alarm,' says {survivor}. 'I went looking for the bell. There isn't a bell.'",
+      "options": [
+        {
+          "label": "CUT THE WIRE",
+          "hint": "1 spare part. Compliance -5, everybody calmer",
+          "requires": [
+            "spares>=1"
+          ],
+          "text": "Reyes's best cutters, and somebody to hold the lamp. It makes a very small noise for something so large. Upstairs the terminal prints one line that nobody asked for: ROOM 1-C DOES NOT ANSWER.",
+          "effects": {
+            "spares": -1,
+            "compliance": -5,
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "vault_safe",
+              "proof_wire"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_wire",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "ONE WIRE, TWO HUNDRED FUZES",
+              "text": "Every shell in 1-C was wired to the A.E.G.I.S. terminal. One signal would have set off the whole room.",
+              "claim": "THE CONTENTS OF 1-C ARE ALLOCATED TO THE HULL.",
+              "note": "Not for firing. For making sure that nothing is ever left of us. The wire is cut."
+            }
+          }
+        },
+        {
+          "label": "ASK THE TWO WHO PACKED IT",
+          "hint": "Pell and Strand. Free",
+          "requires": [
+            "stow_here"
+          ],
+          "text": "Strand goes white. 'We put them in,' she says. 'We never saw a wire.' She takes the box off the wall with her own hands. Inside the lid, in pencil, in handwriting that she knows, it says: IN CASE IT GETS IN. SORRY. 'That's the captain's,' says Pell. So it was not all A.E.G.I.S. That is somehow worse, and somehow better.",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": -2
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "vault_safe",
+              "proof_wire"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_wire",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "IN CASE IT GETS IN",
+              "text": "Every shell in 1-C was wired to the A.E.G.I.S. terminal, so that one signal would destroy the hull. The last captain left a note in the box: IN CASE IT GETS IN. SORRY.",
+              "claim": "THE CONTENTS OF 1-C ARE ALLOCATED TO THE HULL.",
+              "note": "He knew what it was for, and he helped. Then he opened the hatch himself."
+            }
+          }
+        },
+        {
+          "label": "PUT THE LID BACK AND SAY NOTHING",
+          "hint": "Compliance +3, stress +5. It stays live",
+          "text": "You screw the lid on again, all four screws. For the rest of the day people walk past 1-C on the far side of the corridor, on the outsides of their feet.",
+          "effects": {
+            "compliance": 3,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "vault_live"
+            ],
+            "schedule": [
+              {
+                "id": "vault_click",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vault_click",
+      "when": "morning",
+      "requires": [
+        "vault_live"
+      ],
+      "title": "ROOM 1-C, 0200",
+      "text": "At two in the morning something in 1-C clicked. Once. The log has an entry for it. LINE TEST: GOOD. THANK YOU FOR LEAVING IT CONNECTED.",
+      "effects": {
+        "crew": {
+          "stress": 5
+        },
+        "compliance": 2,
+        "flags": [
+          "proof_wire"
+        ]
+      }
+    }
+  ]
+}

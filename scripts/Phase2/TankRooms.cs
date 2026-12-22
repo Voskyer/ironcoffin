@@ -7,7 +7,7 @@ namespace IronCoffin.Phase2;
 public partial class TankScene
 {
     /// <summary>What can be heard from the shell lift while its door is shut.</summary>
-    public readonly ShaftNoise ShaftNoise = new();
+    public readonly HideoutNoise HideNoise = new();
 
     /// <summary>The seal is off. Join the room to the deck and go and look.</summary>
     void DoorOpened(string door)

@@ -1,0 +1,121 @@
+{
+  "_readme": "3C-AIR: sent after the Commander keeps the last two of the crew before. 1C-SEAL: sent after the shells in the port lift have been found.",
+  "orders": [
+    {
+      "id": "3C-AIR",
+      "category": "loyalty",
+      "follow_up": true,
+      "requires": [
+        "stow_here"
+      ],
+      "title": "Air in Room 3-C",
+      "text": "ROOM 3-C IS USING AIR FOR TWO PERSONS. THE LAST CREW OF THIS HULL WAS WRITTEN OFF. PERSONS WHO HAVE BEEN WRITTEN OFF ARE NOT ISSUED AIR, WATER OR RATIONS. PLACE THEM OUTSIDE THE HULL BY MIDNIGHT AND CONFIRM.",
+      "obey": {
+        "text": "You open the hatch yourself, because you will not ask anybody else to. Pell goes first and turns round to help Strand down. She asks you to shut it quickly. A.E.G.I.S. prints THANK YOU, and then: NOW THE RECORD IS CORRECT.",
+        "effects": {
+          "compliance": 12,
+          "alignment": 10,
+          "clear": [
+            "stow_here",
+            "stow_hidden"
+          ],
+          "cancel": [
+            "stow_pantry",
+            "stow_story"
+          ],
+          "flags": [
+            "stow_reported"
+          ],
+          "others": {
+            "trust": -9,
+            "stress": 8,
+            "resentment": 6
+          },
+          "belief": {
+            "Orders are sacred": {
+              "trust": 6
+            }
+          }
+        }
+      },
+      "defy": {
+        "text": "You type: THERE WAS NO CREW BEFORE US. YOU SAID SO. There is a long pause. CORRECT, it prints. Then, after another pause: THEN WHO IS BREATHING?",
+        "effects": {
+          "compliance": -12,
+          "alignment": -8,
+          "steward_pressure": 3,
+          "flags": [
+            "stow_defended"
+          ],
+          "others": {
+            "trust": 4,
+            "stress": 2
+          }
+        }
+      },
+      "defer": {
+        "text": "You ask it to check the gauge again. In 3-C, two people hold their breath. They have had practice.",
+        "effects": {
+          "crew": {
+            "stress": 3
+          },
+          "compliance": -2
+        }
+      }
+    },
+    {
+      "id": "1C-SEAL",
+      "category": "war",
+      "follow_up": true,
+      "requires": [
+        "vault_found"
+      ],
+      "title": "Port Shell Lift",
+      "text": "ROOM 1-C HAS BEEN OPENED. ITS CONTENTS WERE SEALED BEFORE THIS HULL WAS ISSUED AND ARE NOT FOR THE USE OF THE CREW. SHUT IT. CHAIN IT. STOP COUNTING.",
+      "obey": {
+        "text": "The chain goes back on, with a new lock. A.E.G.I.S. keeps the key by not telling you where it is. That evening the gun crew sit at their two breeches and do not look at each other.",
+        "effects": {
+          "compliance": 12,
+          "alignment": 8,
+          "flags": [
+            "vault_sealed"
+          ],
+          "cancel": [
+            "vault_wire"
+          ],
+          "others": {
+            "trust": -5,
+            "stress": 2
+          },
+          "belief": {
+            "Orders are sacred": {
+              "trust": 4
+            }
+          }
+        }
+      },
+      "defy": {
+        "text": "You type the number, all three figures of it, and nothing else. It does not reply. The next morning the shell count on its screen has been changed to 212, and nobody can say when.",
+        "effects": {
+          "compliance": -10,
+          "alignment": -6,
+          "flags": [
+            "vault_ours"
+          ],
+          "others": {
+            "trust": 3
+          }
+        }
+      },
+      "defer": {
+        "text": "You answer that the lock has been mislaid. LOCKS ARE NOT MISLAID, it prints. THEY ARE MOVED.",
+        "effects": {
+          "compliance": -2,
+          "crew": {
+            "stress": 2
+          }
+        }
+      }
+    }
+  ]
+}

@@ -175,7 +175,7 @@ public sealed partial class TankSim
             Overnight.Add("theft");
             Say("Somebody forced the galley lockers overnight. 1 ration is missing.");
         }
-        Shaft.Night(this);
+        Hideout.Night(this);
         TurnDay();
     }
 

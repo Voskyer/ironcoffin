@@ -22,36 +22,37 @@ public static class RoomShots
         foreach (string done in new[] { "m1", "m2", "m3", "m4" }) if (!s.March.Done.Contains(done)) s.March.Done.Add(done);
         s.SpareParts = 9f;
 
-        // the shell lift: heard, talked over, worked for, opened, and who was in it
-        Shaft.Force = "people";
+        // Yard Access: heard, talked over, worked for, opened, and who was in it
+        Hideout.Force = "people";
         void Skip() { while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(t.Cycle.Current.Options.Count == 1 ? 0 : t.Cycle.Current.Options.Count - 1); }
         Skip();
-        var lift = Bulkheads.All.First(d => d.Id == "1c");
-        var at1c = Iso.ToScreen(lift.Cell) + new Vector2(0, -30);
-        t.SetDeck(0);
-        t.View.Frame(t.Decks[0], false, recentre: true);
+        var lift = Bulkheads.All.First(d => d.Id == "3c");
+        var face = Iso.ToScreen(lift.Cell) + new Vector2(0, -30);
+        t.SetDeck(2);
+        t.View.Frame(t.Decks[2], false, recentre: true);
         t.View.Node.Position = Iso.ToScreen(lift.Cell) + new Vector2(60, 0);
-        for (int i = 0; i < 600 && t.ShaftNoise.Caption == ""; i++) t.ShaftNoise.Tick(s, 0, 0.1f, false, (_, _, _) => { });
-        await shot("room_door_1c_noise");
-        t.Click(at1c);
-        await shot("room_door_1c_card");
+        for (int i = 0; i < 600 && t.HideNoise.Caption == ""; i++) t.HideNoise.Tick(s, 2, 0.1f, false, (_, _, _) => { });
+        await shot("room_door_3c_noise");
+        t.Click(face);
+        await shot("room_door_3c_card");
         t.Cycle.Choose(1);
-        await shot("room_door_1c_debate");
+        await shot("room_door_3c_debate");
         t.Cycle.Choose(0);
-        await shot("room_door_1c_plan");
+        await shot("room_door_3c_plan");
         Skip();
-        t.Click(at1c);
-        await shot("room_door_1c_working");
+        t.Click(face);
+        await shot("room_door_3c_working");
         Skip();
-        DoorTests.Prepare(s, "1c");
-        t.Click(at1c);
-        await shot("room_door_1c_ready");
+        DoorTests.Prepare(s, "3c");
+        t.Click(face);
+        await shot("room_door_3c_ready");
         t.Cycle.Choose(1);
         t.Cycle.Choose(0);
-        await shot("room_door_1c_stowaways");
+        await shot("room_door_3c_stowaways");
         Skip();
-        s.Story.Flags.ExceptWith(new[] { "stow_here", "stow_hidden" });
-        foreach (string kind in new[] { "nest", "hound" }) { Shaft.Force = kind; t.Cycle.Interrupt(Shaft.Breach(s)); await shot("room_door_1c_" + kind); s.Rations += 2f; t.Cycle.Choose(kind == "nest" ? 1 : 0); while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0); await Room("1c", "with_" + kind); s.Story.Flags.Remove(kind + "_kept"); }
+        void Forget() => s.Story.Flags.RemoveWhere(f => f.StartsWith("stow_") || f.StartsWith("nest_") || f.StartsWith("hound_"));
+        Forget();
+        foreach (string kind in new[] { "nest", "hound" }) { Forget(); Hideout.Force = kind; t.Cycle.Interrupt(Hideout.Breach(s)); await shot("room_door_3c_" + kind); s.Rations += 2f; t.Cycle.Choose(kind == "nest" ? 1 : 0); while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0); await Room("3c", "with_" + kind); s.Story.Flags.Remove(kind + "_kept"); }
         s.Story.Flags.Add("stow_here");
 
         async Task Room(string id, string name)

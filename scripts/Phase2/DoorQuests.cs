@@ -29,6 +29,8 @@ public enum DoorStage { Sealed, Undiscussed, Working, Short, Ready, Open }
 /// Never a free click, and never a dead end: every door has two ways with different prices. Words and prices: data/lore/debates.json.</summary>
 public static class DoorQuests
 {
+    /// <summary>The ammunition nobody was told about.</summary>
+    public const string Vault = "1c";
     static List<DoorDebate> _all;
     public static List<DoorDebate> All => _all ??= DataFile.List(Bulkheads.Dir, "debates", Bulkheads.Errors).Select(e => e.entry).Select(d => new DoorDebate(Sv.S(d, "id"), Sv.S(d, "title"), Sv.S(d, "text"),
         RoadVoice.List(d), DataFile.Objects(d, "ways").Select(DoorWay.From).ToList(), Sv.S(d, "shut"), Sv.S(d, "shut_text"), Sv.S(Sv.D(d, "answer"), "who"), Sv.S(Sv.D(d, "answer"), "text"))).ToList();
@@ -36,7 +38,7 @@ public static class DoorQuests
     public static DoorDebate Of(string door) => All.First(d => d.Id == door);
     static DoorWork Work(TankSim s, string door) => s.Doors.GetValueOrDefault(door);
     public static DoorWay Way(TankSim s, string door) => Work(s, door) is { Way.Length: > 0 } w ? Of(door).Ways.FirstOrDefault(x => x.Id == w.Way) : null;
-    /// <summary>Watches the job takes. The two from the shell lift know how these doors were shut, so with them it goes faster.</summary>
+    /// <summary>Watches the job takes. Strand welded these doors shut herself, so with them it goes faster.</summary>
     public static int Watches(TankSim s, DoorWay way) => System.Math.Max(1, way.Watches - (s.Guests > 0 ? 1 : 0));
 
     public static DoorStage Stage(TankSim s, string door)
@@ -85,7 +87,7 @@ public static class DoorQuests
         s.Story.Flags.Add(Rooms.Flag(door));
         s.DoorOpened?.Invoke(door);
         card.ShowOutcome = true;
-        card.Then = door == Shaft.Door ? Shaft.Breach(s) : null;
+        card.Then = door == Hideout.Door ? Hideout.Breach(s) : door == Vault ? StoryData.Card(s, StoryData.Event("vault_open"), "door") : null;
         string said = s.Fill(Rooms.Reveal(door));
         var talk = Of(door);
         if (s.Living.FirstOrDefault(c => c.Id == talk.RightWho) is not { } right) return said;
@@ -120,11 +122,11 @@ public static class DoorQuests
         return s.Fill(way.Plan) + $"\n\nNEXT: {way.Job}. {TankLayout.NameOf(way.Post)}, {Watches(s, way)} watch{(Watches(s, way) == 1 ? "" : "es")}. Somebody in that zone will see to it.";
     }
 
-    /// <summary>The door the crew bring up by themselves after breakfast: one a morning, each door once, the shell lift first because it makes noises.</summary>
+    /// <summary>The door the crew bring up by themselves after breakfast: one a morning, each door once, Yard Access first because something in it makes noises.</summary>
     public static GameEvent Morning(TankSim s)
     {
         if (s.AtStations || s.StandingDown) return null;
-        var next = TankLayout.Doors.Select(d => d.id).Where(id => Stage(s, id) == DoorStage.Undiscussed && !s.Doors.ContainsKey(id)).OrderBy(id => id != Shaft.Door).ThenBy(Rooms.Missions).FirstOrDefault();
+        var next = TankLayout.Doors.Select(d => d.id).Where(id => Stage(s, id) == DoorStage.Undiscussed && !s.Doors.ContainsKey(id)).OrderBy(id => id != Hideout.Door).ThenBy(Rooms.Missions).FirstOrDefault();
         if (next == null) return null;
         Asked(s, next);
         return Debate(s, next);

@@ -45,9 +45,9 @@ public static class Synth
         One("creak", Amb, 0.9f, t => Saw(t, 340 + 180 * Mathf.Sin(t * 13) * Decay(t, 2f)) * 0.25f * Swell(t, 0.9f), 700f);
 
         // ---- the shell lift behind door 1-C: steel, cloth and cable, high and dry, so that nobody takes them for a step ----
-        One("shaft_tap", Amb, 1.5f, t => { float u = t % 0.42f; return t < 1.26f ? (Sin(t, 610) * 0.5f + Sin(t, 1730) * 0.25f + Noise() * 0.2f * Decay(u, 90f)) * Decay(u, 26f) * (1f - t * 0.25f) : 0f; }, 2400f);
-        One("shaft_scrape", Amb, 1.9f, t => (Noise() * 0.5f + Saw(t, 520 + 90 * Mathf.Sin(t * 5f)) * 0.14f) * Swell(t, 1.9f) * (0.55f + 0.45f * Mathf.Sin(t * 21f + 3f * Mathf.Sin(t * 4f))), 1500f);
-        One("shaft_cable", Amb, 2.4f, t => (Saw(t, 196 + 40 * t) * 0.16f + Sin(t, 392 + 80 * t) * 0.2f) * Swell(t, 2.4f) + Sin(t, 1240) * 0.16f * Decay(t % 0.6f, 18f) * Decay(t, 1f), 1800f);
+        One("hide_tap", Amb, 1.5f, t => { float u = t % 0.42f; return t < 1.26f ? (Sin(t, 610) * 0.5f + Sin(t, 1730) * 0.25f + Noise() * 0.2f * Decay(u, 90f)) * Decay(u, 26f) * (1f - t * 0.25f) : 0f; }, 2400f);
+        One("hide_scrape", Amb, 1.9f, t => (Noise() * 0.5f + Saw(t, 520 + 90 * Mathf.Sin(t * 5f)) * 0.14f) * Swell(t, 1.9f) * (0.55f + 0.45f * Mathf.Sin(t * 21f + 3f * Mathf.Sin(t * 4f))), 1500f);
+        One("hide_chain", Amb, 2.4f, t => (Saw(t, 196 + 40 * t) * 0.16f + Sin(t, 392 + 80 * t) * 0.2f) * Swell(t, 2.4f) + Sin(t, 1240) * 0.16f * Decay(t % 0.6f, 18f) * Decay(t, 1f), 1800f);
 
         // ---- walking: the same foot heard from three decks, and what it sets going (Footfall.cs) ----
         foreach (var v in Footfall.Decks) s[v.Name] = new Sound(Wav(Footfall.Step(v), false), Amb);

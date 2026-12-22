@@ -89,7 +89,7 @@ public static class TitanTests
         }
         Check("doors: eight sealed bulkheads over three decks, each on a tall wall with floor in front, and no path leads through one",
             bad.Count == 0 && Bulkheads.All.Count == 8 && TankLayout.Doors.Length == 8 && Enumerable.Range(0, 3).All(d => Bulkheads.All.Count(b => b.Deck == d) >= 2), string.Join("; ", bad.Take(4)));
-        Check("doors: welded, quarantined, flooded and chained, each with its own nameplate", Bulkheads.All.Select(d => d.Look).Distinct().Count() == 4 && Bulkheads.All.Select(d => d.Name).Distinct().Count() == 8);
+        Check("doors: welded, quarantined, flooded, chained and barred from inside, each with its own nameplate", Bulkheads.All.Select(d => d.Look).Distinct().Count() == 5 && Bulkheads.All.Select(d => d.Name).Distinct().Count() == 8);
 
         var r = new StoryRig(8181);
         r.Morning(_ => OrderReply.Defy);
