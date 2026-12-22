@@ -7,7 +7,8 @@ using Dict = Godot.Collections.Dictionary;
 
 namespace IronCoffin.Mercy;
 
-public enum SoulState { Trapped, AtDoor, Coming, Carried, Out }
+/// <summary>Gone = dead before anybody got there. Nobody is told so until they have been found.</summary>
+public enum SoulState { Trapped, AtDoor, Coming, Carried, Out, Gone }
 
 /// <summary>One of the crew of the Small Mercy during the run.</summary>
 public sealed class Soul
@@ -16,6 +17,9 @@ public sealed class Soul
     public Dict Words;
     public CrewMember Body;
     public SoulState State;
+    /// <summary>Somebody has got near enough to see how they are.</summary>
+    public bool Found;
+    public bool Beyond => MercyPlan.Places[Id].at.Y < MercyPlan.Bulkhead;
     public string Name => Sv.S(Words, "name");
 }
 
@@ -30,11 +34,11 @@ public sealed class MercyJob
     public float Part => Mathf.Clamp(Worked / Seconds, 0f, 1f);
 }
 
-/// <summary>The rules of the 90 seconds inside the Small Mercy. No nodes, no dice: the scene feeds it a direction and whether [E] is held.
+/// <summary>The rules of the 90 seconds inside the Small Mercy. No nodes, no dice (who is alive and what is lying about comes in with the MercyRoll): the scene feeds it a direction and whether [E] is held.
 /// Two of the crew cut the lift door by themselves; everything else is where the Commander chooses to stand.</summary>
-public sealed class MercyRun
+public sealed partial class MercyRun
 {
-    public const float Duration = 90f, Reach = 1.5f, Last = 20f;
+    public const float Duration = 90f, Reach = 1.5f, Last = 20f, Sight = 4.6f;
     /// <summary>The door: how much there is to cut, and what each pair of hands does to it in a second.</summary>
     public const float DoorWork = 100f, CutterRate = 1f, CommanderRate = 1.5f, HaskRate = 1.5f;
     /// <summary>What it costs when Wick lets go of the valve, and how fast somebody runs with Marrow over a shoulder.</summary>
@@ -67,18 +71,21 @@ public sealed class MercyRun
     int _lurch;
     bool _last;
 
-    public MercyRun(IEnumerable<string> with)
+    public MercyRun(IEnumerable<string> with, MercyRoll roll = null)
     {
+        roll ??= MercyRoll.Everyone();
+        Result.Alive.IntersectWith(roll.Alive);
         var all = CrewRoster.Crewmates();
         Party = with.Select(id => all.First(c => c.Id == id)).ToList();
         Result.With = Party.Select(c => c.Id).ToArray();
         Cmdr.PlaceAt(0, MercyPlan.Start);
         for (int i = 0; i < Party.Count; i++) { Party[i].PlaceAt(0, MercyPlan.Hatch[i * 2]); Party[i].Speed = 3.8f; }
         Souls = MercyBook.People.Select(p => new Soul { Id = Sv.S(p, "id"), Words = p, Body = new CrewMember { Id = "mercy_" + Sv.S(p, "id"), Name = Sv.S(p, "name"), Speed = Sv.S(p, "id") == "goat" ? 5f : 3.4f } }).ToList();
-        foreach (var s in Souls) s.Body.PlaceAt(0, MercyPlan.Places[s.Id].at);
-        void Job(string id, float seconds, string need = null) => Jobs.Add(new MercyJob { Id = id, Cell = MercyPlan.Places[id].at, Seconds = seconds, Need = need ?? Sv.S(MercyBook.Person(id), "need"), Beyond = MercyPlan.Places[id].at.Y < MercyPlan.Bulkhead });
+        foreach (var s in Souls) { s.Body.PlaceAt(0, MercyPlan.Places[s.Id].at); if (!roll.Alive.Contains(s.Id)) s.State = SoulState.Gone; }
+        foreach (var (item, cell) in roll.Loot) Loot.Add(new MercyLoot { Def = Items.Get(item), Cell = cell });
+        void Job(string id, float seconds, string need = null) { if (need != null || roll.Alive.Contains(id)) Jobs.Add(new MercyJob { Id = id, Cell = MercyPlan.Places[id].at, Seconds = seconds, Need = need ?? Sv.S(MercyBook.Person(id), "need"), Beyond = MercyPlan.Places[id].at.Y < MercyPlan.Bulkhead }); }
         Job("hask", 7f); Job("renn", 5f); Job("marrow", 2f); Job("wick", 2f); Job("goat", 1f);
-        Job("log", 2f, Sv.S(Sv.D(MercyBook.Data, "log"), "name"));
+        foreach (string book in new[] { "log", "ledger" }) Job(book, book == "log" ? 2f : 4f, Sv.S(Sv.D(MercyBook.Data, book), "need"));
     }
 
     public void Start()
@@ -89,7 +96,8 @@ public sealed class MercyRun
         for (int i = 0; i < Party.Count; i++) Send(Party[i], MercyPlan.Cutters[i]);
     }
 
-    public MercyJob Job(string id) => Jobs.First(j => j.Id == id);
+    /// <summary>Null for somebody who is past helping.</summary>
+    public MercyJob Job(string id) => Jobs.FirstOrDefault(j => j.Id == id);
     public Soul Soul(string id) => Souls.First(s => s.Id == id);
     public bool InHatch(Vector2 at) => Grid.At(Iso.Round(at)) == 'H';
     static string DoorWord(string key) => Sv.S(Sv.D(MercyBook.Data, "door"), key);
@@ -99,7 +107,10 @@ public sealed class MercyRun
         if (!Started || Done) return;
         TimeLeft = Mathf.Max(0f, TimeLeft - dt);
         Look();
-        Working = !hold ? null : NearDoor ? "door" : Near?.Id;
+        bool press = hold && !_held;
+        _held = hold;
+        if (press && NearLoot is { } it) Take(it);
+        Working = !hold || NearLoot != null ? null : NearDoor ? "door" : Near?.Id;
         if (Working == null) Move(dt, dir);
         else if (Near is { } job && !NearDoor) { Cmdr.Face(MercyPlan.Places[job.Id].by - Cmdr.Pos); Work(job, dt); }
         else Cmdr.Face(MercyPlan.Door - Cmdr.Pos);
@@ -107,6 +118,8 @@ public sealed class MercyRun
         foreach (var c in Party) c.StepMove(dt);
         foreach (var s in Souls) Follow(s, dt);
         if (Carried is { } load && InHatch(Cmdr.Pos)) Free(load);
+        Bank();
+        foreach (var s in Souls.Where(s => !s.Found && Seen(s))) Find(s);
         if (_lurch < MercyPlan.Lurches.Length && TimeLeft <= MercyPlan.Lurches[_lurch].at) Lurch();
         if (!_last && TimeLeft <= Last)
         {
@@ -123,13 +136,26 @@ public sealed class MercyRun
         float D(Vector2I c) => Cmdr.Pos.DistanceTo(c);
         Near = Carried != null ? null : Jobs.Where(j => !j.Finished && (!j.Beyond || DoorOpen) && D(j.Cell) < Reach).OrderBy(j => D(j.Cell)).FirstOrDefault();
         NearDoor = !DoorOpen && Near == null && D(MercyPlan.Door) < Reach + 0.4f;
+        LookForLoot();
+    }
+
+    bool Seen(Soul s) => s.State != SoulState.Trapped && s.State != SoulState.Gone || TimeLeft < Duration - 2.5f && (!s.Beyond || DoorOpen)
+        && (!s.Beyond || Cmdr.Pos.DistanceTo(s.Body.Pos) < Sight || Party.Any(p => p.Pos.DistanceTo(s.Body.Pos) < 1.3f));
+
+    /// <summary>Near enough to see them: they shout, or they do not.</summary>
+    void Find(Soul s)
+    {
+        s.Found = true;
+        if (s.State == SoulState.Trapped) Said?.Invoke(Sv.S(s.Words, "call"));
+        else if (s.State == SoulState.Gone) Said?.Invoke(Sv.S(s.Words, "gone"));
+        if (s.Id == "renn" && s.State == SoulState.Gone && !_last && Party.Count > 1) Send(Party[1], MercyPlan.Cutters[1]); // nothing to be done here: back to the door
     }
 
     void Move(float dt, Vector2 dir)
     {
         if (dir == Vector2.Zero) return;
         Cmdr.Face(dir);
-        var step = dir * (Carried != null ? CarrySpeed : Cmdr.Speed) * dt;
+        var step = dir * (Carried != null ? CarrySpeed : Cmdr.Speed * (1f - SlotDrag * Carry.UsedSlots)) * dt;
         var p = Cmdr.Pos;
         if (Clear(new Vector2(p.X + step.X, p.Y))) p.X += step.X;
         if (Clear(new Vector2(p.X, p.Y + step.Y))) p.Y += step.Y;
@@ -173,10 +199,10 @@ public sealed class MercyRun
     void Release(MercyJob job)
     {
         job.Worked = job.Seconds;
-        if (job.Id == "log")
+        if (job.Id is "log" or "ledger")
         {
-            Result.Log = true;
-            Said?.Invoke(Sv.S(Sv.D(MercyBook.Data, "log"), "say"));
+            Coat.Add(job.Id);
+            Said?.Invoke(Sv.S(Sv.D(MercyBook.Data, job.Id), "say"));
             Heard?.Invoke("pickup", -4f, 1f);
             return;
         }
@@ -185,7 +211,7 @@ public sealed class MercyRun
         Heard?.Invoke(job.Id == "goat" ? "pickup" : "bark", -6f, 1f);
         switch (job.Id)
         {
-            case "marrow": s.State = SoulState.Carried; return;
+            case "marrow": PutDown(); s.State = SoulState.Carried; return;
             case "wick": TimeLeft = Mathf.Max(5f, TimeLeft - ValveCost); Heard?.Invoke("groan", 0f, 1.3f); Shook?.Invoke(); break;
             case "hask" when !DoorOpen: s.State = SoulState.AtDoor; Send(s.Body, MercyPlan.Cutters[2]); return;
         }
@@ -201,7 +227,7 @@ public sealed class MercyRun
     void Follow(Soul s, float dt)
     {
         if (s.State == SoulState.Carried) { s.Body.Pos = Cmdr.Pos; return; }
-        if (s.State is SoulState.Trapped or SoulState.Out) { if (s.Id == "renn" && s.State == SoulState.Trapped) HelpRenn(dt); return; }
+        if (s.State is SoulState.Trapped or SoulState.Out or SoulState.Gone) { if (s.Id == "renn" && s.State == SoulState.Trapped) HelpRenn(dt); return; }
         s.Body.StepMove(dt);
         if (s.State == SoulState.Coming && !s.Body.IsMoving && InHatch(s.Body.Pos)) Free(s);
     }
@@ -229,7 +255,7 @@ public sealed class MercyRun
         var bodies = Party.Concat(Souls.Where(s => s.State != SoulState.Out).Select(s => s.Body)).Append(Cmdr).ToList();
         foreach (var (cell, piece) in MercyPlan.Lurches[_lurch].falls)
         {
-            if (bodies.Any(b => b.Pos.DistanceTo(cell) < 1f)) continue; // it never lands on anybody
+            if (bodies.Any(b => b.Pos.DistanceTo(cell) < 1f) || Loot.Any(l => l.Cell == cell)) continue; // it never lands on anybody, or buries what was put down there
             Fallen[cell] = piece;
             FellAt[cell] = TimeLeft;
         }
@@ -264,7 +290,9 @@ public sealed class MercyRun
     void End()
     {
         Done = true;
-        Result.Dragged = !InHatch(Cmdr.Pos);
+        Result.Dragged = !InHatch(Cmdr.Pos); // and whatever was in hand or coat stays behind
+        Result.Gone.UnionWith(Souls.Where(s => s.Found && s.State == SoulState.Gone).Select(s => s.Id));
+        Result.Unseen.UnionWith(Souls.Where(s => !s.Found).Select(s => s.Id));
         Ended?.Invoke();
     }
 }

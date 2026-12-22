@@ -12,8 +12,7 @@ public partial class ShipHud : CanvasLayer
     TextureRect _glow;
     UiRoot _root;
     Label _timer, _prompt, _flash, _roll, _banked;
-    readonly PanelContainer[] _slots = new PanelContainer[CarryInventory.Capacity];
-    readonly Label[] _slotLabels = new Label[CarryInventory.Capacity];
+    CarryBar _bar;
 
     public override void _Ready()
     {
@@ -66,21 +65,7 @@ public partial class ShipHud : CanvasLayer
         _prompt.HorizontalAlignment = HorizontalAlignment.Center;
         bottom.AddChild(_prompt);
 
-        var bar = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
-        bar.AddThemeConstantOverride("separation", 4);
-        bottom.AddChild(bar);
-        for (int i = 0; i < _slots.Length; i++)
-        {
-            var p = UiKit.Card(UiKit.PhosphorDim, 2);
-            p.CustomMinimumSize = new Vector2(104, 52);
-            _slotLabels[i] = UiKit.Label("", 11);
-            _slotLabels[i].HorizontalAlignment = HorizontalAlignment.Center;
-            _slotLabels[i].VerticalAlignment = VerticalAlignment.Center;
-            _slotLabels[i].AutowrapMode = TextServer.AutowrapMode.WordSmart;
-            p.AddChild(_slotLabels[i]);
-            bar.AddChild(p);
-            _slots[i] = p;
-        }
+        bottom.AddChild(_bar = new CarryBar());
     }
 
     public override void _Process(double delta)
@@ -97,16 +82,7 @@ public partial class ShipHud : CanvasLayer
         _prompt.Text = Ship.Prompt;
         _flash.Text = Ship.FlashTime > 0 ? Ship.Flash : "";
 
-        var view = Ship.Carry.SlotView();
-        for (int i = 0; i < view.Length; i++)
-        {
-            var it = view[i];
-            bool first = it != null && (i == 0 || view[i - 1] != it || StartsNew(view, i));
-            _slotLabels[i].Text = it == null ? $"[{i + 1}]" : first ? it.Def().ToUpper() : "...";
-            var col = it?.Color ?? new Color(0.06f, 0.09f, 0.07f);
-            _slots[i].AddThemeStyleboxOverride("panel",
-                CrtSkin.Card(it == null ? CrtSkin.Crt1 : col, 2, it == null ? CrtSkin.Glass : new Color(col.Darkened(0.6f), 0.96f)));
-        }
+        _bar.Show(Ship.Carry);
 
         var st = Ship.State;
         _roll.Text = "CREW ROLL CALL\n" + string.Join("\n", st.Crew.Select(c => $"{c.Name,-15} {c.StatusLabel}"));
@@ -114,17 +90,4 @@ public partial class ShipHud : CanvasLayer
                        (st.Banked.Count == 0 ? "  (nothing yet)" :
                            string.Join("\n", st.Banked.Select(kv => $"  {Items.Get(kv.Key).Name} x{kv.Value}")));
     }
-
-    // Two identical items side by side: a new copy starts every Slots cells.
-    static bool StartsNew(ItemDef[] view, int i)
-    {
-        int run = 0;
-        for (int j = i - 1; j >= 0 && view[j] == view[i]; j--) run++;
-        return run % view[i].Slots == 0;
-    }
-}
-
-static class ItemDefText
-{
-    public static string Def(this ItemDef d) => $"{d.Name}\n({d.Slots})";
 }

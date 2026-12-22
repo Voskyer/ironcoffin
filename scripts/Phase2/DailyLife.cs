@@ -29,7 +29,7 @@ public sealed partial class TankSim
 
     public IEnumerable<CrewMember> Living => Humans.Where(h => !h.IsDead);
     public float FoodIssue => Living.Sum(h => h.Food.Amount()) + GuestPlates;
-    public float WaterIssue => Living.Sum(h => h.Water.Amount()) + GuestPlates;
+    public float WaterIssue => Living.Sum(h => h.Water.Amount()) + GuestPlates - MercyPlates + MercyCups;
     public float FoodQuota => Living.Count() * QuotaFactor;
     public bool OverQuota => QuotaDays > 0 && FoodIssue - (Story.Has("stow_hidden") ? GuestPlates - MercyPlates : 0f) > FoodQuota + 0.01f;
     public bool HasCare(CrewMember c) => Care.Any(c);
@@ -237,6 +237,8 @@ public sealed partial class TankSim
             $"{(cutF < 1f ? " NOT ENOUGH FOOD: every plate cut." : "")}{(cutW < 1f ? " NOT ENOUGH WATER: every cup cut." : "")}");
         foreach (var h in crew.Where(h => h.Food == Share.None || h.Water == Share.None))
             Say($"{h.Name} got {(h.Food == Share.None ? "no food" : "no water")} today. Everyone saw it.");
+
+        FeedGuests(cutF, cutW);
 
         if (QuotaDays <= 0) return;
         Compliance = Mathf.Clamp(Compliance + (over ? -8f : 2f), 0f, 100f);

@@ -138,6 +138,10 @@
       "Dov does the same job as me. He's younger than me! Nobody's ever younger than me."
     ],
     "mercy": ["We went and GOT them. We just went and got them! And then I was sick. Both of those."],
+    "ledger": [
+      "I read the bit about the ford. I thought I'd got it the wrong way round. I read it with my finger. I hadn't got it the wrong way round.",
+      "Do you think the other people read theirs out as well? The enemy ones? Do you think they've got somebody who asks a lot of questions?"
+    ],
     "ally_gone": [
       "I tapped it on the pipe last night. Two short, one long. I know. I just thought, if they were near a pipe.",
       "Was somebody in charge of them? Is it... is it better if somebody was, or worse?"
@@ -466,6 +470,14 @@
     "old_crew": [
       "There was a boy in berth nine, same as me. Strand told me. She said he was good at his job. She said it twice.",
       "It was them tapping. They were checking on each other. I've asked if I can be in it. I'm third now."
+    ],
+    "ledger": [
+      "If they're from the same yard, then there's somebody over there who does my job. With the same shovel. I hope they've got better boots.",
+      "Nobody told us we couldn't ask who the war's with. I checked. It's just that nobody ever has. Is that worse?"
+    ],
+    "ledger_names": [
+      "She was called something else and she had other people in her, and she still lets me feed her. I said sorry to her for not knowing. Then I said thank you.",
+      "The Lantern called four nights and nobody came. We went on the first one. I'm not showing off. I just keep thinking about it when I can't sleep, and then I can."
     ],
     "mercy": [
       "They stayed! They're here! Sorry. I know it's sad. It is sad. But they're HERE.",

@@ -24,7 +24,7 @@ public sealed partial class Briefing
     {
         "hunger", "thirst", "hygiene", "fatigue", "health", "grudge", "favoured", "shorted", "impact", "comms", "rescued", "came_back", "exiled", "hatch",
         "scope", "radio", "steward", "golems", "golems_asleep", "golems_found", "reactor", "dark", "friction", "obeyed", "defied", "track_system", "track_defiant",
-        "cantor", "warden", "theft", "first_meal", "graveyard", "ally", "ally_gone", "mission_over", "ambush", "blind",
+        "cantor", "warden", "theft", "first_meal", "graveyard", "ally", "ally_gone", "mission_over", "ambush", "blind", "ledger",
     };
     public readonly List<BriefingLine> Lines = new();
     /// <summary>What the Commander is thinking while the others talk.</summary>
@@ -87,6 +87,7 @@ public sealed partial class Briefing
         if (night.Contains("mission")) yield return ("mission_over", 86f + Cares("Orders are sacred"));
         if (night.Contains("ambush")) yield return ("ambush", 76f + Cares("Shoot first"));
         if (night.Contains("ally")) yield return (story.Has("ally_lost") || story.Has("ally_turned") ? "ally_gone" : story.Has("mercy_down") ? "mercy" : "ally", 80f + Cares("Every life counts"));
+        if (night.Contains("ledger")) yield return ("ledger", 84f + Cares("Command buries its mistakes", "Command abandoned us", "Orders are sacred"));
         if (_sim.March.Mission is { Blind: > 0 }) yield return ("blind", 60f + Cares("Machines don't lie"));
         if (c.Hunger >= 45f) yield return ("hunger", c.Hunger + 10f);
         if (c.Thirst >= 45f) yield return ("thirst", c.Thirst + 15f);

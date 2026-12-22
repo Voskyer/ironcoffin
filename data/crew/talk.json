@@ -80,6 +80,17 @@
       ]
     },
     {
+      "id": "ledger",
+      "for": "crew",
+      "label": "WHAT DO YOU MAKE OF THE CAPTAIN'S LEDGER?",
+      "hint": "Red leather. Nobody will sit next to it.",
+      "requires": ["mercy_ledger"],
+      "variants": [
+        { "say": "ledger_names", "requires": ["ledger_names"], "effects": {"speaker": {"trust": 2, "stress": 1}} },
+        { "say": "ledger", "effects": {"speaker": {"trust": 2, "stress": 1}} }
+      ]
+    },
+    {
       "id": "ortho",
       "for": "crew",
       "label": "WHO DO YOU THINK ORTHO IS?",

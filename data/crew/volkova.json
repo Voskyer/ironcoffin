@@ -140,6 +140,10 @@
       "I counted what they've got. It's nothing. It took me four minutes. They gave us some of it."
     ],
     "mercy": ["I timed it from the hatch. Ninety. It was exactly ninety. I have never hated a round number before."],
+    "ledger": [
+      "I checked her sums. I was hoping for a mistake. She's better than me.",
+      "Fifty-eight shells. I know what a shell costs. Somebody is paying for both sides of this out of one purse, and they're not even asking for a discount."
+    ],
     "ally_gone": [
       "I have crossed them out. I did it in pencil.",
       "They were off the books. That is the only safe place there is, and it was not safe."
@@ -513,6 +517,14 @@
     "old_crew": [
       "I was rude about the tins. So I gave the girl one of mine. Don't tell anybody. It was peaches.",
       "They lasted a hundred and forty-one days behind that door on what was in the room. I've asked them to teach me."
+    ],
+    "ledger": [
+      "Twenty-seven out of thirty-one. That isn't luck. I don't get twenty-seven out of thirty-one with a set of loaded dice, and I've had a set.",
+      "If two crews compare stores, they find out who's been short-changed. That's the first thing I'd stop, if I was running it. I'd have stopped it sooner."
+    ],
+    "ledger_names": [
+      "There's an empty line under our name. It's already ruled. I keep wanting to put something in it, so that nobody else can.",
+      "She put down that she didn't answer. In ink. I've read a great many books with things left out of them, and I've never seen anybody put that in."
     ],
     "mercy": [
       "I said I would shut the hatch. I had my hand on it the whole time. I want you to know that I wouldn't have.",

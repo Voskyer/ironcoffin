@@ -1,5 +1,5 @@
 {
-  "_readme": "The last day of the Small Mercy (v0.21). mercy_arrival opens when the march there is over (\"detour\" in ally_distress); the option with \"board\" starts the 90-second run inside her (scripts/Mercy), and the code then opens mercy_after_all, _some or _none. Whatever knocks her down is never described: no shape, no colour, no name. {saved} and {lost_line} are filled in from the run.",
+  "_readme": "The last day of the Small Mercy (v0.21). mercy_arrival opens when the march there is over (\"detour\" in ally_distress); the option with \"board\" starts the 90-second run inside her (scripts/Mercy), and the code then opens mercy_after_all, _some or _none. Whatever knocks her down is never described: no shape, no colour, no name. {saved}, {lost_line} and {haul} are filled in from the run. The captain's ledger has its own file, events_ledger.json.",
   "events": [
     {
       "id": "mercy_arrival",
@@ -152,7 +152,7 @@
       "id": "mercy_after_all",
       "when": "scene",
       "title": "EVERYBODY WHO COULD BE CARRIED",
-      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the lamps go out, and come on again. You are lying on Deck 3 in a heap of people, and one of the heap is a stranger who keeps saying thank you in a very small voice. {saved} are aboard. {lost_line}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. Everybody looks at it. Then everybody looks at the people on the floor.",
+      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the lamps go out, and come on again. You are lying on Deck 3 in a heap of people, and one of the heap is a stranger who keeps saying thank you in a very small voice. {saved} are aboard. {lost_line} {haul}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. Everybody looks at it. Then everybody looks at the people on the floor.",
       "options": [
         {
           "label": "FIND THEM A BED",
@@ -243,7 +243,7 @@
       "id": "mercy_after_some",
       "when": "scene",
       "title": "NOT ALL OF THEM",
-      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell. {saved} got out. {lost_line} Nobody asks why it was not more. They will ask later, one at a time, and what they will want to know is where you were standing.\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT.",
+      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell. {saved} got out. {lost_line} Nobody asks why it was not more. They will ask later, one at a time, and what they will want to know is where you were standing. {haul}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT.",
       "options": [
         {
           "label": "FIND THEM A BED",
@@ -334,7 +334,7 @@
       "id": "mercy_after_none",
       "when": "scene",
       "title": "NOBODY CAME OUT",
-      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the tapping stops. You are lying on Deck 3 with soot to the elbows and nobody beside you who was not there before. {lost_line}\n\n117.6 stays open. There is no one on it.",
+      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the tapping stops. You are lying on Deck 3 with soot to the elbows and nobody beside you who was not there before. {lost_line} {haul}\n\n117.6 stays open. There is no one on it.",
       "options": [
         {
           "label": "READ THEIR NAMES OUT, ON ALL DECKS",

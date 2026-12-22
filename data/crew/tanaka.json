@@ -140,6 +140,10 @@
       "They share a cup, the four of them. I ought to disapprove."
     ],
     "mercy": ["Everybody who came through that hatch was breathing. I wanted that on record. I shall say the other part to you later, by myself."],
+    "ledger": [
+      "I have treated shell wounds all my life. It never occurred to me to ask where the shell went to school.",
+      "Two people have asked me for something to help them sleep, and one has asked me for something to help her stay awake. It's the same complaint."
+    ],
     "ally_gone": [
       "I keep a list of the people I could not reach. I do not show it to anyone. It has four more on it. Five.",
       "People will want to be angry with you, Commander. Let them, for a little. It is a stage. It is not the last one."
@@ -517,6 +521,14 @@
     "old_crew": [
       "They are gaining weight. They sleep in turns, though, and never both at once. I have not suggested that they stop.",
       "I asked them what the others died of. Strand said, 'They were called.' I wrote it down. I don't know which column it goes in."
+    ],
+    "ledger": [
+      "In a ward, you keep patients apart when they are infectious. I keep asking myself what it is that we have, that they do not want another crew to catch.",
+      "She writes the price in the middle, very small. I do that too, on my charts. I did not know that anyone else did."
+    ],
+    "ledger_names": [
+      "I have seen this kind of list. It is how one draws an epidemic: who was near whom. Only here the contact is a call for help. I have never seen that one before.",
+      "You answered. I want you to know that I have thought it through, medically and otherwise, and that I would prescribe it again."
     ],
     "mercy": [
       "You asked what I was for, once. That was what I was for.",

@@ -38,7 +38,7 @@ public static class MercyTests
 
         public void Hold(System.Func<bool> until, float most = 60f) { for (float t = 0f; t < most && !Run.Done && !until(); t += Dt) Run.Tick(Dt, Vector2.Zero, true); }
         public void Wait(System.Func<bool> until, float most = 120f) { for (float t = 0f; t < most && !Run.Done && !until(); t += Dt) Run.Tick(Dt, Vector2.Zero, false); }
-        public void Do(string id) { Go(MercyPlan.Places[id].at); Hold(() => Run.Job(id).Finished); }
+        public void Do(string id) { if (Run.Job(id) == null) return; Go(MercyPlan.Places[id].at); Hold(() => Run.Job(id).Finished); }
 
         /// <summary>Hask first, then the door, then everybody, the captain last.</summary>
         public Bot Best()
@@ -46,7 +46,7 @@ public static class MercyTests
             Do("hask");
             Go(MercyPlan.Door + Vector2I.Down);
             Hold(() => Run.DoorOpen);
-            foreach (string id in new[] { "renn", "wick", "goat", "log", "marrow" }) Do(id);
+            foreach (string id in new[] { "renn", "log", "wick", "goat", "marrow" }) Do(id);
             Go(MercyPlan.Hatch[1]);
             Wait(() => Run.Wait == "");
             Run.Seal();
@@ -54,7 +54,7 @@ public static class MercyTests
         }
     }
 
-    static StoryRig Rig(int seed)
+    public static StoryRig Rig(int seed)
     {
         var r = new StoryRig(seed);
         r.Sim.ContactChance = 0f; r.Cycle.StoryChance = 0f; r.Cycle.BroadcastChance = 0f;
@@ -67,7 +67,9 @@ public static class MercyTests
         Plan();
         Runs();
         Road();
+        MercyRoll.Force = MercyRoll.Everyone(); // who is alive is MercyLootTests' business
         After();
+        MercyRoll.Force = null;
     }
 
     static void Plan()
@@ -76,8 +78,8 @@ public static class MercyTests
         var open = MercyPlan.Build(true, MercyPlan.Lurches.SelectMany(l => l.falls).ToDictionary(f => f.cell, f => f.piece));
         bool Reach(DeckGrid g, Vector2I to) => Pathfinder.FindPath(new[] { g }, GridPos.Of(0, MercyPlan.Start), GridPos.Of(0, to)).Count > 0;
         var beyond = MercyPlan.Places.Where(p => p.Value.at.Y < MercyPlan.Bulkhead).Select(p => p.Key).ToList();
-        Check("small mercy: only the lift door leads forward, and three of them, the goat and the log book are behind it",
-            beyond.Count == 5 && beyond.All(id => !Reach(shut, MercyPlan.Places[id].at)) && Reach(shut, MercyPlan.Places["hask"].at) && MercyPlan.Cutters.All(c => Reach(shut, c)));
+        Check("small mercy: only the lift door leads forward, and three of them, the goat and both books are behind it",
+            beyond.Count == 6 && beyond.All(id => !Reach(shut, MercyPlan.Places[id].at)) && Reach(shut, MercyPlan.Places["hask"].at) && MercyPlan.Cutters.All(c => Reach(shut, c)));
         Check("small mercy: with the door cut and everything that falls on the floor, everybody can still be reached",
             MercyPlan.Places.Values.All(p => Reach(open, p.at) && open.IsProp(p.by.X, p.by.Y)) && MercyPlan.Hatch.Take(3).All(h => open.At(h) == 'H'));
         var bad = new List<string>();
@@ -96,7 +98,7 @@ public static class MercyTests
         Check("small mercy: every wall and piece of wreckage has its picture, and no two neighbours are the same", bad.Count == 0, string.Join("; ", bad.Take(5)));
         var words = MercyBook.People;
         Check("small mercy: five to bring out, each with something to shout, to say aboard and to do at night",
-            words.Count == 5 && words.All(p => new[] { "call", "need", "done", "out", "lost", "work" }.All(k => Sv.S(p, k) != "") && DataFile.Strings(p, "talk").Length >= 3));
+            words.Count == 5 && words.All(p => new[] { "call", "need", "done", "out", "lost", "gone", "was_gone", "called", "work" }.All(k => Sv.S(p, k) != "") && DataFile.Strings(p, "talk").Length >= 3));
         string seen = Json.Stringify(DataFile.Files("res://data/aegis/", new()).First(f => f.file.EndsWith("events_mercy.json")).root).ToLowerInvariant();
         Check("the thing outside: no card ever says what it looks like", new[] { "its legs", "its head", "its arm", "its eye", "silhouette", "its shape was", "we saw it", "its guns" }.All(w => !seen.Contains(w)) && seen.Contains("you do not see it"));
     }
@@ -221,6 +223,12 @@ public static class MercyTests
 
     // ---------- through the real scene ----------
     public static void Run(Main main)
+    {
+        MercyRoll.Force = MercyRoll.Everyone();
+        try { Scene(main); } finally { MercyRoll.Force = null; }
+    }
+
+    static void Scene(Main main)
     {
         main.StartScramble();
         foreach (var c in main.State.Crew) c.Status = CrewStatus.Boarded;

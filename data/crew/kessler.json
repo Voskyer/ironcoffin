@@ -138,6 +138,10 @@
       "Renn times the replies. Eleven years I sat at the other end of that, and a girl with one headphone found the hole in it."
     ],
     "mercy": ["It let us come right up to it. It let us take what we could carry. I have run enough interviews to know when I am being watched to see what I do."],
+    "ledger": [
+      "I used to write contact reports. 'Enemy walker, bearing, range.' The bearing came to me already typed. I never asked who had been standing there to measure it.",
+      "I've seen this ledger before. Not this one. Four others, in four other hands, in a box marked FOR BURNING. I was the one with the matches."
+    ],
     "ally_gone": [
       "I know how that report will be worded. 'Contact ceased.' I invented that wording.",
       "Everybody at this table is composing a sentence and not saying it. I'll give you mine: I'd have lied for them."
@@ -472,6 +476,14 @@
     "old_crew": [
       "I questioned them, separately. Politely. The stories match everywhere except on how long it was before they stopped answering the pipe. He says a day. She says it was him who answered.",
       "They did the right thing. Seven people went to a voice they knew. Two sat still and hated themselves. I'd have wanted those two on my watch."
+    ],
+    "ledger": [
+      "We had a phrase for it at the office. 'Cross-talk.' Two hulls within earshot was a cross-talk incident. I thought that it was about interference.",
+      "She doesn't draw a conclusion. That's what makes it dangerous. A theory can be denied. You can't deny a column of figures; you can only ask for the book."
+    ],
+    "ledger_names": [
+      "Think about who can see a list like this from the other end. Each time it is told where to go next, because somebody has just given their position and asked for help. I don't say that it's listening. I say that somebody is.",
+      "GREY LANTERN crossed my desk. 'Hull recovered in good order. Reissue.' I initialled it. It was a Thursday. I had fish."
     ],
     "mercy": [
       "It could have killed them any day for a week. It waited until they called somebody. Next time, ask yourself who is meant to hear.",

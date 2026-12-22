@@ -142,6 +142,10 @@
       "I like the Mercy. Four people, one gun, no sense at all. Proper crew."
     ],
     "mercy": ["I had both guns on it and all the lamps, and I couldn't have told you which way up it was. I don't want to talk about it. I'd like to stand near somebody, if that's all right."],
+    "ledger": [
+      "Fifty-eight out of sixty-one. I've been shot at with my own stuff, boss. I've probably shot at somebody with it as well.",
+      "I went and looked at the bottom of a shell. Yard 12. I put it back very gently. I don't know why. It didn't do anything."
+    ],
     "ally_gone": [
       "I owe Hask a drink. Bad thing to owe a man. You end up carrying it.",
       "Don't say it was the right call. Don't say it was the wrong one either. Just pass the bottle, boss."
@@ -525,6 +529,14 @@
     "old_crew": [
       "I told the old boy a joke. He said they'd had it on this hull before, same joke, same seat. Then he laughed anyway. I like him.",
       "She keeps the torch by her bed. I asked what for. She said, 'Manners.' I'm not going to ask again."
+    ],
+    "ledger": [
+      "Every walker I ever hit, I painted a little mark on the breech. I've been looking at the marks. I'm not going to say anything about the marks.",
+      "Those three with no stamp. I can live with the fifty-eight. I'm a gunner, I know people are idiots. It's the three I don't like."
+    ],
+    "ledger_names": [
+      "It goes for whoever you rang. That's clever. That's how you'd do it if you wanted people to stop ringing. I hate that I think that's good gunnery.",
+      "I'd still pick up. If somebody rang. You would as well, I've seen you. So that's us told."
     ],
     "mercy": [
       "We got people OUT, boss. Out of a burning hull, in a minute and a half. I've been a gunner for twenty years and I never once got anybody out of anything.",

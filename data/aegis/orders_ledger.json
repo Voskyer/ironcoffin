@@ -1,0 +1,54 @@
+{
+  "_readme": "41-LEDGER: sent the day after the back page of the captain's ledger has been found.",
+  "orders": [
+    {
+      "id": "41-LEDGER",
+      "category": "loyalty",
+      "follow_up": true,
+      "requires": [
+        "ledger_names",
+        "!ledger_given"
+      ],
+      "title": "Unissued reading matter",
+      "text": "A BOOK HAS BEEN READ ABOARD PALE ANCHOR. NO BOOK WAS ISSUED TO PALE ANCHOR. FIGURES THAT ARE ADDED UP BY UNQUALIFIED PERSONS GIVE THE WRONG TOTAL. PLACE IT IN THE SLOT BELOW THIS TERMINAL. DO NOT DISCUSS THE TOTAL.",
+      "obey": {
+        "text": "It goes in with the strap done up. The slot closes, and you cannot find the edges of it afterwards. That night there are eight different copies of page 40 aboard, in eight different hands, and nobody mentions it to you.",
+        "effects": {
+          "compliance": 10,
+          "alignment": 6,
+          "others": {
+            "trust": -5
+          },
+          "flags": [
+            "ledger_given"
+          ],
+          "overnight": [
+            "ledger"
+          ]
+        }
+      },
+      "defy": {
+        "text": "You type: WHAT IS THE TOTAL? It takes nine minutes. THERE IS NO TOTAL, it prints. Then the paper feeds by itself for a while, quite blank, as if it had been going to say something else.",
+        "effects": {
+          "compliance": -8,
+          "alignment": -8,
+          "others": {
+            "trust": 4
+          },
+          "flags": [
+            "ledger_shared"
+          ],
+          "overnight": [
+            "ledger"
+          ]
+        }
+      },
+      "defer": {
+        "text": "You report that the goat may have eaten it. This is not a lie. It may have.",
+        "effects": {
+          "compliance": -2
+        }
+      }
+    }
+  ]
+}

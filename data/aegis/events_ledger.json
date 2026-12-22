@@ -1,0 +1,218 @@
+{
+  "_readme": "The captain's ledger, once it has been carried out of the Small Mercy (v0.22). ledger_read comes the day after (sent by scripts/Mercy/Ledger.cs); whatever is decided, the back page is found: ledger_back_page, or ledger_receipt if the book was handed over. It sets ledger_names, which opens the third codex page. Evidence only: nobody in here may say what the war is, what ORTHO is, or what walks.",
+  "events": [
+    {
+      "id": "ledger_read",
+      "when": "watch",
+      "requires": [
+        "mercy_ledger"
+      ],
+      "title": "THE RED BOOK",
+      "text": "The captain's ledger is lying on the war table. It has been there since last night, and people have been finding reasons to walk past. On the left-hand pages it says what hit the Small Mercy, and where it was made. On the right-hand pages it says who she met, and what everybody was told about it the next day. Nobody has turned it over to see the end.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "It is an unauthorised record. I have read four pages of it standing up. I should like somebody to take it away from me."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Read it out. If one of us knows it alone, that is a secret. If nine of us know it, that is only the weather."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "I'd check her sums first. Then I'd decide who gets to be frightened."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ IT OUT, ALL OF IT, AT THE TABLE",
+          "hint": "+5 trust, +5 stress, -4 compliance",
+          "text": "It takes two hours, because people keep asking for a line again. When you get to the shell bases somebody goes down to Deck 3, and comes back, and says that the stamp on ours is the same. Nobody says anything clever. {survivor} makes tea.",
+          "effects": {
+            "compliance": -4,
+            "alignment": -6,
+            "others": {
+              "trust": 5
+            },
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "ledger_shared",
+              "proof_stamps"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "schedule": [
+              {
+                "id": "ledger_back_page",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "READ IT ALONE, WITH THE DOOR SHUT",
+          "hint": "+6 stress for you. The crew will notice",
+          "text": "You read it by yourself, and then you read it again. When you come out everybody is very busy. That evening somebody has left a cup outside your door, and it has gone cold.",
+          "effects": {
+            "others": {
+              "trust": -2
+            },
+            "commander": {
+              "stress": 6
+            },
+            "flags": [
+              "ledger_kept",
+              "proof_stamps"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "schedule": [
+              {
+                "id": "ledger_back_page",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "HAND IT TO A.E.G.I.S.",
+          "hint": "+10 compliance, -7 trust. It will not come back",
+          "text": "There is a slot under the terminal that nobody has ever seen open. It opens. It is exactly the size of a ledger. THANK YOU, it prints, nine minutes later, and then, which it has never done before, it prints it again.",
+          "effects": {
+            "compliance": 10,
+            "alignment": 8,
+            "others": {
+              "trust": -7
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "ledger_given"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "schedule": [
+              {
+                "id": "ledger_receipt",
+                "days": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ledger_back_page",
+      "when": "watch",
+      "requires": [
+        "mercy_ledger",
+        "!ledger_given"
+      ],
+      "title": "THE BACK PAGE",
+      "text": "The back board of the ledger is thicker than the front one. {survivor} slits it with a kitchen knife. Inside there is one sheet, folded once. It is a list of hulls. Beside each name it says: STOPPED ANSWERING, and a date, and then: LAST CALLED, and another name. The next line down always begins with that name.\n\nRAMPART, last called: GREY LANTERN.\nGREY LANTERN, last called: SMALL MERCY. We did not answer.\nSMALL MERCY, last called:\n\nThe last two words are in pencil, and they were written in a hurry. PALE ANCHOR. Under that she has ruled one more line, ready, and left it empty.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Grey Lantern's been painted over on every pipe down there. I've scraped it. That's us, twice, on one list."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "So it comes for whoever you ring. Fine. Then nobody rings anybody. Is that it? Is that the whole idea?"
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "She did answer in the end, though. I mean, we did. We answered. That has to count, doesn't it?"
+        }
+      ],
+      "options": [
+        {
+          "label": "PIN IT UP BY THE WAR TABLE",
+          "hint": "+4 trust, +4 stress, -4 compliance",
+          "text": "It hangs between the duty list and the tea list. By evening somebody has written a small tick beside PALE ANCHOR, and beside the tick: ANSWERED.",
+          "effects": {
+            "compliance": -4,
+            "alignment": -4,
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "ledger_names",
+              "proof_chain"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "schedule": [
+              {
+                "id": "41-LEDGER",
+                "days": 1
+              }
+            ]
+          }
+        },
+        {
+          "label": "NOBODY CALLS OUT ON AN OPEN BAND AGAIN",
+          "hint": "The road is quieter for a while. +2 stress",
+          "text": "You put a strip of tape across the sending key. It is very quiet after that. It takes most of the day before anybody says what everybody has noticed: that this is precisely what the other captain did.",
+          "effects": {
+            "march_calm": 4,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "ledger_names",
+              "ledger_silence",
+              "proof_chain"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "schedule": [
+              {
+                "id": "41-LEDGER",
+                "days": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ledger_receipt",
+      "when": "morning",
+      "requires": [
+        "mercy_ledger",
+        "ledger_given"
+      ],
+      "title": "ONE BOOK, RECEIVED",
+      "text": "RECEIVED: ONE LEDGER, RED. PAGES EXPECTED: 212. PAGES RECEIVED: 211. DO NOT LOOK FOR THE BACK PAGE. {survivor} had not known that there was a back page, and finds it before breakfast, under the war table, where the board had split. It is a list of hulls, and beside each one is the hull that it last called. RAMPART called GREY LANTERN. GREY LANTERN called the SMALL MERCY. The SMALL MERCY called PALE ANCHOR.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        },
+        "flags": [
+          "ledger_names",
+          "proof_chain"
+        ],
+        "overnight": [
+          "ledger"
+        ]
+      }
+    }
+  ]
+}

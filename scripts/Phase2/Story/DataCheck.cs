@@ -49,9 +49,10 @@ public static partial class DataCheck
         "door_open_1a", "door_open_1b", "door_open_1c", "door_open_2a", "door_open_2b", "door_open_3a", "door_open_3b", "door_open_3c",
         "guide_care", "used_scope", "rescued_someone", "exiled_someone", "mercy_log", "mercy_dragged",
         "mercy_saved_hask", "mercy_saved_wick", "mercy_saved_renn", "mercy_saved_marrow", "mercy_saved_goat",
+        "mercy_ledger",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
-    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open", "mercy_after_all", "mercy_after_some", "mercy_after_none" };
+    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open", "mercy_after_all", "mercy_after_some", "mercy_after_none", "ledger_read" };
     static readonly Regex Token = new(@"\{([^{}]*)\}", RegexOptions.Compiled);
 
     static List<string> _bad;

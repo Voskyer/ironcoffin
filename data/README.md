@@ -87,7 +87,7 @@ Station ids: `wartable radar scope terminal radio bunks replicator medbay entert
 
 ## Tokens in text
 
-`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}` `{thief}` (whoever robbed the locker last night). After the rescue: `{saved}` (the names of those brought out of the Small Mercy) and `{lost_line}` (a sentence for each one who was not). A text written all in capitals gets its names in capitals too.
+`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}` `{thief}` (whoever robbed the locker last night). After the rescue: `{saved}` (the names of those brought out of the Small Mercy), `{lost_line}` (a sentence for each one who was not) and `{haul}` (what of her stores was carried out). A text written all in capitals gets its names in capitals too.
 
 ## Orders (`aegis/orders_*.json`)
 

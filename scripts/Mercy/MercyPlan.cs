@@ -51,8 +51,12 @@ public static class MercyPlan
     public static readonly Dictionary<string, (Vector2I at, Vector2I by)> Places = new()
     {
         ["hask"] = (new(9, 13), new(10, 13)), ["renn"] = (new(3, 3), new(2, 3)), ["marrow"] = (new(6, 2), new(6, 1)), ["wick"] = (new(9, 3), new(10, 3)),
-        ["goat"] = (new(11, 6), new(10, 6)), ["log"] = (new(7, 1), new(8, 1)),
+        ["goat"] = (new(11, 6), new(10, 6)), ["log"] = (new(2, 4), new(2, 3)), ["ledger"] = (new(7, 1), new(8, 1)),
     };
+
+    /// <summary>Where her stores can have ended up: on our side of the lift door, and behind it. Never where wreckage falls or where somebody has to stand.</summary>
+    public static readonly Vector2I[] LootNear = { new(2, 9), new(10, 9), new(2, 11), new(10, 11), new(2, 12), new(9, 12), new(2, 13), new(4, 15) };
+    public static readonly Vector2I[] LootFar = { new(2, 6), new(3, 7), new(8, 6), new(9, 7), new(10, 5), new(3, 5), new(7, 4), new(4, 2), new(8, 2), new(5, 4), new(1, 7) };
 
     /// <summary>What comes down when the hull settles: (seconds left, cells).</summary>
     public static readonly (float at, (Vector2I cell, char piece)[] falls)[] Lurches =

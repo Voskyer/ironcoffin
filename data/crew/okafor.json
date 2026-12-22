@@ -142,6 +142,10 @@
       "Renn sends a clean fist. Untrained, but clean. If I were allowed to know she existed I would say she had promise."
     ],
     "mercy": ["The Small Mercy is struck off. I have struck her off myself, in my own hand, so that it was at least done neatly."],
+    "ledger": [
+      "I looked for the regulation that forbids a captain to keep accounts. There is one. It is dated the week after her first entry.",
+      "I have signed for eleven thousand orders. I went back last night to see whether any of them said who we were fighting. They say 'the enemy'. I had never noticed that it was not a name."
+    ],
     "ally_gone": [
       "117.6 is quiet. I check it on the hour. There is no procedure that says I should, and none that says I should stop.",
       "I have entered them in the log. Four names and an animal. If anybody objects they will have to object in writing."
@@ -529,6 +533,14 @@
     "old_crew": [
       "They stand up when I come in. I have asked them not to. I think that they are listening for whether my steps sound like me.",
       "Berths six and eight. I sleep across from eight. I have started saying good night to it, and now somebody answers."
+    ],
+    "ledger": [
+      "HOLD THE FORD and TAKE THE FORD. The same signature. I know that signature. I have trusted it for twenty years, and I should like to know which of the two it meant.",
+      "It is properly ruled. The columns are straight. I had hoped very much that it would be the work of a disordered mind."
+    ],
+    "ledger_names": [
+      "GREY LANTERN called for four nights and was not answered. There is a procedure for that. The procedure is not to answer. I wrote a commentary on it, once. It was well received.",
+      "If each of them had kept strict radio silence, the list would be shorter. Or it would be the same length, and nobody would have been asked. I cannot decide which is worse, and I have tried in writing."
     ],
     "mercy": [
       "There are more of us than A.E.G.I.S. will admit to. I have started leaving a space on the watch list. I have not written what it is for.",

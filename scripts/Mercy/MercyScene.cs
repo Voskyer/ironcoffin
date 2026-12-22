@@ -25,12 +25,14 @@ public partial class MercyScene : Node2D
     Camera2D _cam;
     CanvasModulate _lamps;
     float _shake, _spark, _stepIn = 4f, _closing = -1f;
+    bool _alone;
 
     public override void _Ready()
     {
         TextureFilter = TextureFilterEnum.Nearest;
         Sfx ??= App.I?.Sfx;
-        Run ??= new MercyRun(new[] { "reyes", "tanaka" }); // opened by itself with F6
+        _alone = Run == null; // opened by itself with F6: a different wreck every time
+        Run ??= new MercyRun(new[] { "reyes", "tanaka" }, MercyRoll.Force ?? MercyRoll.Of((int)(GD.Randi() & 0x7fffffff)));
         Run.Said += Say;
         Run.Heard += (name, db, pitch) => Sfx?.Play(name, db, pitch);
         Run.Shook += () => _shake = 9f * Settings.Rumble;
@@ -66,6 +68,7 @@ public partial class MercyScene : Node2D
         FlashFor = Mathf.Max(0f, FlashFor - dt);
         if (_closing >= 0f)
         {
+            if (_alone) return; // it stays on the last picture, with the count, until [Enter]
             if ((_closing -= dt) < 0f && Finished is { } done) { Finished = null; done(Run.Result); }
             return;
         }
@@ -111,23 +114,31 @@ public partial class MercyScene : Node2D
         {
             var r = Run;
             if (!r.Started) return "[E] / [ENTER] / CLICK   GO IN";
+            if (r.Done) return _alone ? $"{r.Result.Saved.Count} OF {r.Result.Alive.Count} WHO WERE ALIVE ARE OUT{(r.Result.Dragged ? ", AND YOU WERE DRAGGED" : "")}.   [ENTER] ANOTHER WRECK" : "";
             if (r.Carried != null) return r.InHatch(r.Cmdr.Pos) ? "" : "CARRYING MARROW. GET HER TO THE HATCH.";
             if (r.Near is { } job) return $"HOLD [E]  {job.Need}";
+            if (r.NearLoot is { Def: var d }) return r.Carry.CanAdd(d) ? $"[E] GRAB {d.Name.ToUpper()}  ({d.Slots} SLOT{(d.Slots > 1 ? "S" : "")})" : $"{d.Name.ToUpper()}: NEEDS {d.Slots} SLOTS, {r.Carry.FreeSlots} FREE   [Q] PUT EVERYTHING DOWN";
             if (r.NearDoor) return "HOLD [E]  HELP CUT THE LIFT DOOR";
-            return r.InHatch(r.Cmdr.Pos) ? r.Wait is { Length: > 0 } why ? why : "[ENTER] SHUT THE HATCH AND GO" : !r.DoorOpen ? "THE LIFT DOOR IS BEING CUT. HASK IS TRAPPED ON THIS SIDE." : "";
+            return r.InHatch(r.Cmdr.Pos) ? r.Wait is { Length: > 0 } why ? why : "[ENTER] SHUT THE HATCH AND GO" : !r.DoorOpen ? "THE LIFT DOOR IS BEING CUT. HELP WITH IT, OR SEE WHAT IS ON THIS SIDE." : "";
         }
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (_closing >= 0f) return;
         bool enter = e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.Enter or Key.KpEnter };
+        if (_closing >= 0f) { if (_alone && enter) GetTree().ReloadCurrentScene(); return; }
         if (!Run.Started)
         {
             if (enter || e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.E or Key.Space } or InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) Begin();
             return;
         }
         if (enter && !Run.Seal()) Sfx?.Play("denied");
+        else if (e is InputEventKey { Pressed: true, Echo: false, PhysicalKeycode: Key.Q }) Run.PutDown();
+        else if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+        {
+            var at = Iso.ToGrid(GetGlobalMousePosition());
+            if (Run.Loot.Where(l => at.DistanceTo(l.Cell) < 0.8f).OrderBy(l => at.DistanceTo(l.Cell)).FirstOrDefault() is { } it && !Run.Take(it) && Run.Cmdr.Pos.DistanceTo(it.Cell) >= MercyRun.Reach) Say("TOO FAR. GET CLOSER.");
+        }
     }
 
     public override void _ExitTree() => Sfx?.Loop("mercy_torch", 0f);

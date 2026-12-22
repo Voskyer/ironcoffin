@@ -67,18 +67,31 @@ public sealed partial class TankSim
         s.Story.AddFriction("brandt", "tanaka", 20f);
         s.Story.AddFriction("pereira", "volkova", 20f);
         s.Story.AddFriction("kessler", "okafor", 22f);
-        s.Rations += st.BankedCount("ration") * 6;
-        s.Water += st.BankedCount("water") * 6;
-        s.Medkits += st.BankedCount("medstrip") + st.BankedCount("traumakit") * 3;
-        s.Ammo += st.BankedCount("ammo") * 2;
-        s.Tapes += st.BankedCount("tape");
-        s.Rifles += st.BankedCount("rifle");
-        s.Coolant += st.BankedCount("coolant") * 25;
-        s.Pucks += st.BankedCount("pucks") * 6 + st.BankedCount("puckcrate") * 20;
-        s.Batteries += st.BankedCount("battery");
-        s.Shells += st.BankedCount("shells") * 6;
-        s.SpareParts += st.BankedCount("radarcoil");
+        foreach (var (item, n) in st.Banked) s.Stow(item, n);
         return s;
+    }
+
+    /// <summary>What a thing that was carried aboard is worth in the stores: the scramble on the ship and the Small Mercy use the same table.</summary>
+    public void Stow(string item, int n = 1)
+    {
+        switch (item)
+        {
+            case "ration": Rations += n * 6; break;
+            case "water": Water += n * 6; break;
+            case "medstrip": Medkits += n; break;
+            case "traumakit": Medkits += n * 3; break;
+            case "ammo": Ammo += n * 2; break;
+            case "tape": Tapes += n; break;
+            case "rifle": Rifles += n; break;
+            case "coolant": Coolant += n * 25; break;
+            case "pucks": Pucks += n * 6; break;
+            case "puckcrate": Pucks += n * 20; break;
+            case "battery": Batteries += n; break;
+            case "shells": Shells += n * 6; break;
+            case "radarcoil": SpareParts += n; break;
+            case "spares": SpareParts += n * 2; break;
+            case "fuel": Fuel += n * 2; break;
+        }
     }
 
     public void Say(string msg, bool report = true)

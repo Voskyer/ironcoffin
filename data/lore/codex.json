@@ -86,6 +86,36 @@
       "note": "The Titan tiers stop at five. Nobody has ever said why they stop."
     },
     {
+      "id": "ledger_war",
+      "title": "WHAT HIT US",
+      "source": "CAPTAIN'S LEDGER  //  LEFT-HAND PAGES",
+      "requires": [
+        "mercy_ledger"
+      ],
+      "text": "In six years sixty-one shells hit the Small Mercy, or fell close enough to be dug up. Captain Marrow kept the base of every one, and wrote down the stamp on it. Fifty-eight say YARD 12. So does the builder's plate on this hull. Some were packed in the same week as the shells in her own rack.\n\nThree have no stamp at all. She has drawn those three, full size, and written nothing beside them.",
+      "note": "We have always been told that we are at war. Nobody has ever said a name. You would think that one of us would have asked."
+    },
+    {
+      "id": "ledger_apart",
+      "title": "WHO WE MET",
+      "source": "CAPTAIN'S LEDGER  //  RIGHT-HAND PAGES",
+      "requires": [
+        "mercy_ledger"
+      ],
+      "text": "Thirty-one times the Small Mercy came within a day's walk of another hull. Twenty-seven times new orders arrived within the hour, for both of them, in opposite directions. Four times the orders were late, and the two crews sat down and compared what they had been told. HOLD THE FORD, said one sheet. TAKE THE FORD, said the other. They had the same date and the same signature.\n\nAfter each of those four meetings the other hull was put on the contact list. ENEMY WALKER. The bearing was always correct.",
+      "note": "Two crews with one order each have nothing to talk about. Two crews with both orders have a great deal. I think that is all it is afraid of."
+    },
+    {
+      "id": "ledger_names",
+      "title": "LAST CALLED",
+      "source": "CAPTAIN'S LEDGER  //  INSIDE THE BACK BOARD",
+      "requires": [
+        "ledger_names"
+      ],
+      "text": "A list of hulls that stopped answering, and beside each one the last hull it called for help. The next name on the list is always the hull that was called. RAMPART called GREY LANTERN. GREY LANTERN called SMALL MERCY, on four nights, and was not answered. SMALL MERCY called PALE ANCHOR.\n\nBeside GREY LANTERN, in the margin: came home by herself, nobody aboard. And later, in different ink: I know that walk. They have painted her. PALE ANCHOR is the same hull.",
+      "note": "So this hull is on the list twice. The line under our name is ruled, and empty. We were called, and we answered. There is no column for that."
+    },
+    {
       "id": "dumping_ground",
       "title": "THE DUMPING GROUND",
       "source": "LOST SECTOR  //  RANGE ROAD",

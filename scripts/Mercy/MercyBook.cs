@@ -11,8 +11,12 @@ namespace IronCoffin.Mercy;
 public sealed class MercyResult
 {
     public readonly HashSet<string> Saved = new();
-    /// <summary>The Commander did not get back to the hatch and had to be fetched / the log book was brought out.</summary>
-    public bool Dragged, Log;
+    /// <summary>Who was alive when the hatch opened; found dead; and those nobody got near enough to see.</summary>
+    public readonly HashSet<string> Alive = new(MercyBook.Ids), Gone = new(), Unseen = new();
+    /// <summary>What was carried through the hatch (item ids).</summary>
+    public readonly List<string> Loot = new();
+    /// <summary>The Commander did not get back to the hatch and had to be fetched / the log book and the captain's ledger were brought out.</summary>
+    public bool Dragged, Log, Ledger;
     /// <summary>The two of the crew who went in as well.</summary>
     public string[] With = System.Array.Empty<string>();
 }
@@ -26,7 +30,9 @@ public static class MercyBook
     public static List<Dict> People => DataFile.Objects(Data, "people");
     public static Dict Person(string id) => People.First(p => Sv.S(p, "id") == id);
     public static string[] Ids => People.Select(p => Sv.S(p, "id")).ToArray();
-    static bool Human(string id) => id != "goat";
+    /// <summary>One word for a crowded line: HASK, RENN, GOAT.</summary>
+    public static string Short(string id) => id.ToUpper();
+    public static bool Human(string id) => id != "goat";
 
     public static IEnumerable<string> Saved(TankSim s) => Ids.Where(id => s.Story.Has("mercy_saved_" + id));
 
@@ -37,10 +43,15 @@ public static class MercyBook
         return names.Count == 0 ? "NOBODY" : names.Count == 1 ? names[0] : string.Join(", ", names.SkipLast(1)) + " and " + names[^1];
     }
 
-    /// <summary>For {lost_line}: one sentence for each of them who is not here.</summary>
+    /// <summary>For {haul}: what of hers is on the floor beside the people.</summary>
+    public static string HaulLine(TankSim s) => s.Haul.Count == 0 ? "" : Sv.S(Data, "haul").Replace("%s", Named(s.Haul));
+    static string Named(IEnumerable<string> items) => string.Join(", ", items.GroupBy(i => i).Select(g => Items.Get(g.Key).Name + (g.Count() > 1 ? $" x{g.Count()}" : "")));
+
+    /// <summary>For {lost_line}: one sentence for each of them who is not here. Nobody claims to know what became of somebody they never got to.</summary>
     public static string LostLines(TankSim s)
     {
-        var gone = Ids.Except(Saved(s)).Select(id => Sv.S(Person(id), "lost")).ToList();
+        var gone = Ids.Except(Saved(s)).Select(id => s.Story.Has("mercy_gone_" + id) ? Sv.S(Person(id), "was_gone")
+            : s.Story.Has("mercy_unseen_" + id) ? Sv.S(Data, "unseen").Replace("%s", Sv.S(Person(id), "called")) : Sv.S(Person(id), "lost")).ToList();
         return gone.Count == 0 ? "That is all of them. You count again, and it is still all of them." : string.Join(" ", gone);
     }
 
@@ -56,28 +67,36 @@ public static class MercyBook
     {
         var f = s.Story.Flags;
         f.UnionWith(r.Saved.Select(id => "mercy_saved_" + id));
+        f.UnionWith(r.Gone.Select(id => "mercy_gone_" + id));
+        f.UnionWith(r.Unseen.Except(r.Saved).Select(id => "mercy_unseen_" + id));
+        s.Haul.Clear();
+        s.Haul.AddRange(r.Loot);
+        foreach (string item in r.Loot) s.Stow(item);
+        if (r.Loot.Count > 0) s.Say($"Carried out of the Small Mercy: {Named(r.Loot)}.");
         if (r.Log) f.Add("mercy_log");
         if (r.Dragged) f.Add("mercy_dragged");
-        int people = r.Saved.Count(Human), lost = Ids.Count(Human) - people;
+        int people = r.Saved.Count(Human), alive = r.Alive.Count(Human), lost = alive - people; // the dead were dead already: nobody blames the Commander for them
         foreach (var c in s.Living)
         {
-            TankSim.Mood(c, c.IsCommander ? 0f : 2f * people - lost, 0f, 2f * lost - people);
+            TankSim.Mood(c, c.IsCommander ? 0f : 2f * people - lost, 0f, 2f * lost - people + r.Gone.Count(Human));
             if (c.IsCommander || r.With.Contains(c.Id)) { c.Fatigue += 12f; c.Stress += 4f; }
             if (c.IsCommander && r.Dragged) { c.Health = Mathf.Max(20f, c.Health - 18f); c.Stress += 6f; }
             TankSim.ClampNeeds(c);
         }
         if (r.Dragged) s.Say(Sv.S(Data, "dragged"));
-        s.FileRecord("LOG", "mercy_run", "THE DRY LOCK", "NINETY SECONDS", $"We went in through her hatch and cut the lift door. Out: {SavedNames(s)}. {LostLines(s)}",
+        s.FileRecord("LOG", "mercy_run", "THE DRY LOCK", "NINETY SECONDS",
+            $"We went in through her hatch and cut the lift door. Out: {SavedNames(s)}. {LostLines(s)}{(r.Loot.Count > 0 ? $" Stores brought out: {Named(r.Loot)}." : "")}",
             "THERE ARE NO OTHER HULLS IN YOUR SECTOR.", "Whatever did it was standing over us the whole time. Nobody saw it.");
         if (r.Log && Sv.D(Data, "log") is { } log) s.FileRecord("LOG", "mercy_log", "SMALL MERCY", Sv.S(log, "title"), Sv.S(log, "text"), Sv.S(log, "claim"), Sv.S(log, "note"));
+        if (r.Ledger) Ledger.Found(s);
         s.Overnight.Add("ally");
-        s.Raise(people == Ids.Count(Human) ? "mercy_after_all" : r.Saved.Count > 0 ? "mercy_after_some" : "mercy_after_none");
+        s.Raise(people > 0 && lost == 0 ? "mercy_after_all" : r.Saved.Count > 0 ? "mercy_after_some" : "mercy_after_none");
     }
 
-    /// <summary>Lights out: they work for their plates.</summary>
+    /// <summary>Lights out: they work for their plates, unless they have been given no reason to get up.</summary>
     public static void Night(TankSim s)
     {
-        var here = s.Passengers.ToList();
+        var here = s.Passengers.Where(id => s.SpiritOf(id) >= TankSim.TooLow).ToList();
         if (here.Count == 0) return;
         float calm = 0f;
         foreach (string id in here)

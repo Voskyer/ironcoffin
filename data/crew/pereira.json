@@ -136,6 +136,10 @@
       "Marrow told me what they put in their stew. I've not slept. I'm sending them an onion."
     ],
     "mercy": ["I made too much soup. I always make too much soup when I'm frightened. Eat it, please. It's looking at me."],
+    "ledger": [
+      "I looked in the middle column. She's got the bread in there. She's got every loaf, and who it went to. I had to go and stand in the cold store for a bit.",
+      "So we've been throwing tins at people who eat out of the same tins. I don't know what to cook for that."
+    ],
     "ally_gone": [
       "I put out four cups by mistake. I just stood there. Then I washed them, though they weren't dirty.",
       "I'd promised that girl a pudding. It's a small thing. They're all small things, that's what it's made of."
@@ -473,6 +477,14 @@
     "old_crew": [
       "The old one knew where the good ladle was. I hadn't told him. It's his ladle, isn't it? I've been cooking with a dead crew's ladle, and he let me.",
       "I lay eleven places now. She counts them every time. When it comes out right she eats."
+    ],
+    "ledger": [
+      "Four times they sat down together, it says. It doesn't say what they ate. That's the one thing I'd have wanted to know, and I bet you they shared it.",
+      "You keep two kitchens apart if one of them's got something to hide about the meat. That's all I know about strategy."
+    ],
+    "ledger_names": [
+      "The last lot called for four nights. I keep thinking, on the third night somebody will have made supper anyway. Somebody will have said, well, we've got to eat.",
+      "I've laid a place for whoever's next. I know there's nobody next. It's only a plate."
     ],
     "mercy": [
       "More at the table. I've had to put the bread at both ends. Do you know how long it is since I had to put the bread at both ends?",

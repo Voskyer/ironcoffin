@@ -60,17 +60,36 @@ public static class MercyRenderer
             var who = soul;
             var at = who.Body.Pos;
             bool held = who.State == SoulState.Trapped;
+            if (!who.Found)
+            {
+                // nobody knows yet who is there: a mark on the places nobody has looked at, and no more
+                if (!who.Beyond || r.DoorOpen) list.Add((at.X + at.Y + 0.04f, () => IsoDraw.Label(s, Iso.ToScreen(at) + new Vector2(0, -34), "?", new Color(1f, 0.85f, 0.4f, 0.7f + 0.3f * Mathf.Sin(t * 1.3f)), 20)));
+                continue;
+            }
+            if (who.State == SoulState.Gone)
+            {
+                if (who.Id != "goat") list.Add((at.X + at.Y + 0.01f, () => Art.Lying(s, at, "mercy/" + who.Id, true, 0f, new Color(0.42f, 0.4f, 0.42f))));
+                continue;
+            }
             float lift = who.State == SoulState.Carried ? 20f : !held && who.Id == "goat" ? Mathf.Abs(Mathf.Sin(t * 11f)) * 5f : 0f;
             list.Add((at.X + at.Y + (who.State == SoulState.Carried ? 0.07f : 0.04f), () =>
             {
                 Passengers.Draw(s, who.Id, at, who.Body.FaceLeft, t, lift, held ? Lit(Iso.Round(at)) : null);
-                if (!held || !r.DoorOpen && r.Job(who.Id).Beyond) return;
+                if (!held) return;
                 IsoDraw.Marker(s, at, new Color(1f, 0.85f, 0.2f), Mathf.Sin(t * 5f), 60f);
                 IsoDraw.Label(s, Iso.ToScreen(at) + new Vector2(0, -74), who.Name, new Color(1f, 0.9f, 0.5f), 11);
             }));
         }
-        if (r.DoorOpen && r.Job("log") is { Finished: false } book)
-            list.Add((book.Cell.X + book.Cell.Y + 0.02f, () => { IsoDraw.Glow(s, book.Cell, new Color(0.55f, 0.9f, 0.55f), 24f + 3f * Mathf.Sin(t * 4f)); s.DrawTexture(Art.Tex("items/tape"), Iso.ToScreen(book.Cell) - new Vector2(16, 26)); }));
+        if (r.DoorOpen)
+            foreach (string id in new[] { "log", "ledger" })
+                if (r.Job(id) is { Finished: false } book)
+                    list.Add((book.Cell.X + book.Cell.Y + 0.02f, () => Thing(s, book.Cell, "items/" + (id == "log" ? "tape" : id), id == "log" ? new Color(0.55f, 0.9f, 0.55f) : new Color(0.95f, 0.3f, 0.25f), t)));
+        // put down on one cell, things stand a little beside each other
+        foreach (var (l, n) in r.Loot.GroupBy(l => l.Cell).SelectMany(g => g.Select((l, n) => (l, n))).Where(p => p.l.Cell.Y > MercyPlan.Bulkhead || r.DoorOpen))
+        {
+            var spot = l.Cell + new Vector2(0.24f, -0.2f) * n;
+            list.Add((spot.X + spot.Y + 0.02f, () => Thing(s, spot, l.Def.Sprite, l.Def.Color, t)));
+        }
 
         for (int i = 0; i < r.Party.Count; i++)
         {
@@ -110,6 +129,17 @@ public static class MercyRenderer
         }
         Bar(s, at + new Vector2(0, -92), r.Door / MercyRun.DoorWork);
         IsoDraw.Label(s, at + new Vector2(0, -98), r.DoorRate > 0f ? $"LIFT DOOR: {r.Cutting + (r.Working == "door" ? 1 : 0) + (r.HaskCuts ? 1 : 0)} CUTTING" : "LIFT DOOR", new Color(1f, 0.9f, 0.5f), 11);
+    }
+
+    /// <summary>Something that can be picked up, lying on the plates as it does on the ship.</summary>
+    static void Thing(CanvasItem ci, Vector2 g, string sprite, Color glow, float t)
+    {
+        var tex = Art.Tex(sprite);
+        var at = Iso.ToScreen(g);
+        float front = tex.GetWidth() * 0.25f;
+        IsoDraw.Glow(ci, Iso.Round(g), glow, 25f + 3f * Mathf.Sin(t * 4f));
+        IsoDraw.DrawEllipse(ci, at + new Vector2(0, 1), tex.GetWidth() * 0.5f, front, new Color(0, 0, 0, 0.45f));
+        ci.DrawTexture(tex, (at + new Vector2(-tex.GetWidth() / 2f, front - tex.GetHeight())).Round());
     }
 
     static void Bar(CanvasItem ci, Vector2 at, float part)

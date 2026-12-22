@@ -769,6 +769,30 @@
       ]
     },
     {
+      "id": "ledger",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "IT IS ONLY ONE CAPTAIN'S SUMS",
+          "hint": "+2 compliance, -1 trust",
+          "text": "'Yes,' somebody says. 'They're very neat, though.'",
+          "effects": { "compliance": 2, "speaker": {"trust": -1, "stress": -1} }
+        },
+        {
+          "label": "WRITE DOWN WHAT YOU SEE. ALL OF YOU",
+          "hint": "+3 trust, -2 compliance",
+          "text": "There is a hunt for pencils. There turn out to be more pencils aboard than anybody had admitted.",
+          "effects": { "compliance": -2, "alignment": -2, "speaker": {"trust": 3} }
+        },
+        {
+          "label": "WE ANSWERED. THAT IS WHERE WE START",
+          "hint": "-3 stress, +1 trust from everybody",
+          "text": "Nobody cheers. But they do sit up, the way people do when somebody opens a window, and there are no windows.",
+          "effects": { "speaker": {"stress": -3}, "others": {"trust": 1} }
+        }
+      ]
+    },
+    {
       "id": "ally_gone",
       "tag": "REACTION",
       "replies": [

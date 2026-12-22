@@ -1,5 +1,5 @@
 {
-  "_readme": "The 90 seconds inside the Small Mercy (scripts/Mercy) and the people who come out. people: call = shouted through the smoke; need = what [E] does; done = when they are free; out = when they are through the hatch; lost = what is said if they are not; talk = one a day when they are clicked on Deck 2; work = what they do for us every night.",
+  "_readme": "The 90 seconds inside the Small Mercy (scripts/Mercy) and the people who come out. Two to five of them are alive when the hatch opens (MercyRoll, fixed by the run's seed). people: call = shouted when you get near enough to see them; gone = what you find if they were dead before you came, was_gone = how the card afterwards says so; need = what [E] does; done = when they are free; out = when they are through the hatch; lost = what is said if they were alive and are not here; called = their name in the middle of a sentence; talk = one a day when they are clicked on Deck 2, ledger = more of those once the captain's ledger is aboard; work = what they do for us every night. unseen = for somebody nobody got near enough to see. haul = the line about her stores (%s = what was carried out). log and ledger: the two books.",
   "start": "SHE'S DOWN. HER CORE GOES IN NINETY SECONDS. THEY ARE BEHIND THE LIFT DOOR.",
   "door": {
     "cut": "\"CUTTING! STAND BACK FROM THE DOOR!\"",
@@ -18,7 +18,8 @@
     "title": "SIX YEARS IN PENCIL",
     "text": "The log book of the Small Mercy. Every place that was not on the map, every reply from ORTHO with the time beside it, and a drawing of a goat on nearly every page. The last eleven days say only: STILL BEHIND US.",
     "claim": "STRIDER-VII WAS NEVER ISSUED.",
-    "note": "Somebody wrote all of this down so that somebody else would know. Now we do."
+    "note": "Somebody wrote all of this down so that somebody else would know. Now we do.",
+    "need": "TAKE THE LOG BOOK OFF THE RADIO DESK"
   },
   "people": [
     {
@@ -35,6 +36,12 @@
         "'Your guns are very big,' says Hask. 'I don't mean anything by it. I just keep going to look at them.'",
         "He has made the table legs even. It took him an hour. It had been wobbling for as long as anyone can remember.",
         "'When it stood on us I was under the gun,' he says. 'So the gun saved me. I've been thinking about that. I never liked that gun.'"
+      ],
+      "gone": "Tobin Hask is under the gun. You put your hand on his neck, and leave it there longer than you have time for.",
+      "was_gone": "Tobin Hask was dead before we came. The gun had come down on him.",
+      "called": "Tobin Hask",
+      "ledger": [
+        "'I packed her shot for six years,' says Hask. 'She used to ask me for the empty bases back. I thought she was making ashtrays.'"
       ]
     },
     {
@@ -51,6 +58,12 @@
         "'It doesn't hurt,' says Wick, about the arm. Nobody asked.",
         "'She was a good engine,' he says. 'Yours is a good engine too. I'm not comparing. I'm not ready to compare.'",
         "He has drawn a face on your reactor in chalk. It is smiling. He says that it helps, and the gauge agrees with him."
+      ],
+      "gone": "Dov Wick is still sitting at the valve, and it is still shut. He held it for as long as it needed him.",
+      "was_gone": "Dov Wick was dead at the valve, and the valve was shut.",
+      "called": "Dov Wick",
+      "ledger": [
+        "'Same hip,' says Wick, and pats your wall. 'I heard you walk up to the lock, and I said to the captain, I know that hip. I'd oiled it, once. You were called something else.'"
       ]
     },
     {
@@ -67,6 +80,12 @@
         "'Nine minutes,' says Renn, looking at a watch. 'It used to be eleven. So it's nearer. Isn't it? That's just sums.'",
         "'I could hear it,' she says. 'On the set. It isn't a noise. It's where the noise isn't.'",
         "She has taught the whole of Deck 2 to knock. Two short, one long. It is now impossible to tell who is at the door."
+      ],
+      "gone": "The rack has come down across the radio nook. Renn's lamp is still on. You turn it off, because somebody ought to.",
+      "was_gone": "Renn was under the rack in the radio nook, and the lamp was still on.",
+      "called": "Renn",
+      "ledger": [
+        "'I sent those calls,' says Renn. 'The ones in the book, where somebody asked us and we didn't answer. I wrote down the times. She told me not to. Then she asked me for them.'"
       ]
     },
     {
@@ -83,6 +102,13 @@
         "'I'd have stayed with her,' says Marrow. 'You're supposed to. I'm not sure if I'm angry with you. Ask me next week.'",
         "'It let you come,' she says. 'It could have finished us days ago. Think about that when you've slept. Not before.'",
         "She has begun to call you 'Captain'. You are not a captain. You do not correct her, and she knows that you won't."
+      ],
+      "gone": "Ilse Marrow is lying across the levers. She had got all of them forward but one.",
+      "was_gone": "Ilse Marrow was dead at the levers, with all of them forward but one.",
+      "called": "Ilse Marrow",
+      "ledger": [
+        "'You have read it,' says Marrow. It is not a question. 'Then you know as much as I do. I kept hoping that somebody would add it up and get a different number.'",
+        "'I didn't answer the GREY LANTERN,' says Marrow. 'She called for four nights. I told my crew that it was a trick. When it was our turn to call, I thought: well, now we shall find out what I am owed.'"
       ]
     },
     {
@@ -99,7 +125,24 @@
         "The Quartermaster looks at your sleeve in the way that other people look at a menu.",
         "It has found the one warm plate on Deck 2 and is standing on it. It is prepared to share.",
         "It rings its bell once. You find that you have saluted."
+      ],
+      "gone": "The pen is open, and the rope has been bitten through. There is nobody in it.",
+      "was_gone": "The goat's pen was empty, and its rope was bitten through.",
+      "called": "the goat",
+      "ledger": [
+        "The Quartermaster has been told that it may not eat the ledger. It is standing beside the ledger. It is prepared to wait."
       ]
     }
-  ]
+  ],
+  "unseen": "Nobody got as far as %s.",
+  "haul": "Beside the people there is a heap of things that used to be hers: %s.",
+  "ledger": {
+    "name": "THE CAPTAIN'S LEDGER",
+    "need": "BREAK OPEN THE CAPTAIN'S CHEST",
+    "say": "A LEDGER, RED LEATHER, STRAPPED SHUT. IT GOES INSIDE YOUR COAT.",
+    "title": "THE CAPTAIN'S LEDGER",
+    "text": "Red leather, brass corners, kept by Ilse Marrow and shown to nobody. It looks like an account book, and it is one. On the left, everything that was ever fired at the Small Mercy. On the right, everybody she ever met. Down the middle, in very small figures, what it cost. She has not written down what she thinks it means. She has only ruled a line under it, twice.",
+    "claim": "PRIVATE RECORDS ARE NOT KEPT ABOARD HULLS. THERE IS NOTHING TO KEEP A RECORD OF.",
+    "note": "The first two parts are in the codex [K]. There is something stiff inside the back board."
+  }
 }

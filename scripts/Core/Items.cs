@@ -33,6 +33,9 @@ public static class Items
         ["coolant"] = new("coolant", "Coolant Canister", ItemSize.Medium, Tech),
         ["pucks"] = new("pucks", "Replicator Puck Bundle", ItemSize.Medium, Food),
         ["battery"] = new("battery", "S-Cell Battery", ItemSize.Medium, new Color(0.85f, 0.75f, 0.25f)),
+        // aboard the Small Mercy only
+        ["fuel"] = new("fuel", "Cutting Fuel", ItemSize.Medium, new Color(0.75f, 0.42f, 0.2f)),
+        ["spares"] = new("spares", "Tray of Spares", ItemSize.Medium, Tech),
         // Large (3 slots)
         ["puckcrate"] = new("puckcrate", "Bulk Puck Crate", ItemSize.Large, Food),
         ["shells"] = new("shells", "Heavy Cannon Shell Box", ItemSize.Large, Gun),
