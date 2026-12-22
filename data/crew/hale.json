@@ -1,6 +1,6 @@
 {
   "id": "hale",
-  "manner": "The Commander. These lines are never spoken: they are what she thinks while the others talk. Dry, decisive, and carrying the hatch.",
+  "manner": "The Commander. These lines are never spoken: they are what he thinks while the others talk. Dry, decisive, and carrying the hatch.",
   "lines": {
     "quiet": [
       "Nine places. I count them every morning before I count anything else.",
@@ -40,11 +40,11 @@
   },
   "requests": [],
   "abandoned": {},
-  "bio": "Commander of the ship for its ten years adrift, and of the Pale Anchor for as long as it lasts. Took the post because she had once followed an order that left eleven people behind, and wanted to be the one giving them. She counts the crew every morning before she counts anything else. She gave the word to shut the drop hatch. Nobody has asked her about it, and she wishes somebody would.",
+  "bio": "Commander of the ship for its ten years adrift, and of the Pale Anchor for as long as it lasts. Took the post because he had once followed an order that left eleven people behind, and wanted to be the one giving them. He counts the crew every morning before he counts anything else. He gave the word to shut the drop hatch. Nobody has asked him about it, and he wishes somebody would.",
   "talk": {
     "self_ok": [
       "Two minutes with my back against the bulkhead and nobody needing anything. It's humming. So am I, apparently. I'd forgotten I did that.",
-      "I looked at my own face in the dead side of the radar glass. She looks as if she knows what she's doing. I'll take her word for it."
+      "I looked at my own face in the dead side of the radar glass. He looks as if he knows what he's doing. I'll take his word for it."
     ],
     "self_bad": [
       "Sat on the ladder with my forehead on the third rung. Counted to sixty, then to ninety. Then I got up, because nobody else is going to.",

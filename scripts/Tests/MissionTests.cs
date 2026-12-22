@@ -71,7 +71,7 @@ public static class MissionTests
         Sliders(main);
 
         float km = s.March.WatchesLeft;
-        t.EndDay();
+        HoloTests.Watching(t); // ends the day and looks at the map while it runs
         for (int i = 0; i < 4000 && t.Cycle.Phase is DayPhase.Resolving or DayPhase.Event; i++)
         {
             t.Tick(Dt);

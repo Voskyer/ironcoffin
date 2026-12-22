@@ -73,7 +73,7 @@ public static class RouteData
     public static readonly string[] Abouts = { "short", "long", "risky", "quiet", "rad", "hot", "rough", "market", "stops", "nostops" };
     public static readonly string[] Looks = { "flat", "dots", "blocks", "ridges", "waves", "cracks", "cross", "masts" };
     public static readonly string[] Kinds = { "enemy", "hail", "anomaly", "breakdown" };
-    public static readonly string[] Seats = { "map", "hear", "committed", "held" };
+    public static readonly string[] Seats = { "map", "hear", "committed", "held", "live" };
     public static readonly List<string> Errors = new();
     static List<Terrain> _terrain;
     static List<Halt> _halts;

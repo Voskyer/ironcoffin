@@ -140,7 +140,7 @@
         },
         {
           "label": "PUT IT BACK TOGETHER", "hint": "Leave her alone.",
-          "text": "'Fine,' says Reyes, to the reactor. 'He doesn't mean it. She. She doesn't mean it.'",
+          "text": "'Fine,' says Reyes, to the reactor. 'He doesn't mean it. He never does.'",
           "effects": { "who": { "reyes": { "trust": -5, "resentment": 4 } } }
         }
       ]

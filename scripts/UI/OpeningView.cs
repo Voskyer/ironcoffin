@@ -11,6 +11,7 @@ public partial class OpeningView : CanvasLayer
 {
     public TankScene Tank;
     Control _sheet, _bars;
+    TextureRect _glow;
     Label _print, _keys, _name, _words, _go;
     HBoxContainer _said;
     MoodPortrait _face;
@@ -51,6 +52,7 @@ public partial class OpeningView : CanvasLayer
         _bars.MouseFilter = Control.MouseFilterEnum.Stop;
         _bars.GuiInput += Clicked;
         root.AddChild(_bars);
+        _bars.AddChild(_glow = UiKit.FullRect(AlertGlow.Vignette()));
         ColorRect Bar(Control.LayoutPreset at) { var b = new ColorRect { Color = CrtSkin.Ink, MouseFilter = Control.MouseFilterEnum.Ignore }; b.SetAnchorsPreset(at); _bars.AddChild(b); return b; }
         Bar(Control.LayoutPreset.TopWide).OffsetBottom = 92;
         Bar(Control.LayoutPreset.BottomWide).OffsetTop = -200;
@@ -98,6 +100,7 @@ public partial class OpeningView : CanvasLayer
             _go.Text = o.Finished && blink ? "[E] / [SPACE] / CLICK   CALL THE CREW TO BATTLE STATIONS >" : " ";
             return;
         }
+        _glow.Modulate = AlertGlow.Edge(Tank.Alert);
         if (o.Now is not { } line) return;
         if (line.Who != _who) Face(line.Who);
         _name.Text = _face == null ? "" : NameOf(line.Who);

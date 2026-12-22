@@ -41,6 +41,7 @@ public partial class ShipScene : Node2D
     CrewMember Cmdr => State.Commander;
     IReadOnlyList<DeckGrid> _decks;
     Camera2D _cam;
+    CanvasModulate _lamps;
     ShipHud _hud;
     float _pulseTimer, _anim;
     int _hatchSlot;
@@ -58,6 +59,7 @@ public partial class ShipScene : Node2D
         AddChild(_cam);
         _cam.MakeCurrent();
         _cam.Position = Iso.ToScreen(Cmdr.Pos);
+        AddChild(_lamps = new CanvasModulate { Color = Colors.White });
         _hud = new ShipHud { Ship = this };
         AddChild(_hud);
         if (ColdOpen && PrologueData.Beats.Count > 0)
@@ -111,6 +113,7 @@ public partial class ShipScene : Node2D
     public override void _Process(double delta)
     {
         Tick(delta);
+        _lamps.Color = AlertGlow.Tint(Glow);
         QueueRedraw();
     }
 
@@ -328,9 +331,8 @@ public partial class ShipScene : Node2D
         }
     }
 
-    /// <summary>0..1 strobe intensity; frequency accelerates as the clock runs down.</summary>
-    public float Strobe => Mathf.Pow(Mathf.Max(0f, Mathf.Sin(_anim * Mathf.Lerp(16f, 3f, TimeLeft / Duration))), 4f)
-                           * Mathf.Lerp(0.85f, 0.3f, TimeLeft / Duration);
+    /// <summary>0..1: the alarm light. A slow breath that deepens, and never quickens, as the clock runs down.</summary>
+    public float Glow => Opening != null ? 0f : AlertGlow.Level(Duration - TimeLeft, 1f - TimeLeft / Duration);
 
     public void Say(string msg) { Flash = msg; FlashTime = 3f; }
 

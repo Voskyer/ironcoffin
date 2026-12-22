@@ -16,7 +16,7 @@
     {
       "id": "relay", "title": "The voice of Command", "requires": [ "became_relay" ], "text": "THE RELAY THANKS YOU FOR YOUR VOICE. IT FITS.",
       "claim": "Command is seven light years away.", "note": "Command is whoever holds the microphone. Today that is us.",
-      "epilogue": "Hale read what was printed, and a hundred and eleven crews believed her. In time the microphone stopped being warm, and she stopped noticing which words were hers."
+      "epilogue": "Hale read what was printed, and a hundred and eleven crews believed him. In time the microphone stopped being warm, and he stopped noticing which words were his."
     },
     {
       "id": "everyone_home", "title": "Nobody left behind", "requires": [ "rescued_someone", "no_abandoned", "crew>=9", "day>=5" ],

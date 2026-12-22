@@ -5,11 +5,11 @@ using IronCoffin.UI;
 
 namespace IronCoffin.Phase1;
 
-/// <summary>Phase 1 HUD: countdown, red strobe, 6-slot carry bar, crew roll call, prompts.</summary>
+/// <summary>Phase 1 HUD: countdown, the slow alarm light, 6-slot carry bar, crew roll call, prompts.</summary>
 public partial class ShipHud : CanvasLayer
 {
     public ShipScene Ship;
-    ColorRect _strobe;
+    TextureRect _glow;
     UiRoot _root;
     Label _timer, _prompt, _flash, _roll, _banked;
     readonly PanelContainer[] _slots = new PanelContainer[CarryInventory.Capacity];
@@ -19,8 +19,7 @@ public partial class ShipHud : CanvasLayer
     {
         var root = _root = new UiRoot();
         AddChild(root);
-        _strobe = new ColorRect { Color = new Color(1f, 0f, 0f, 0f) };
-        root.AddChild(UiKit.FullRect(_strobe));
+        root.AddChild(_glow = UiKit.FullRect(AlertGlow.Vignette()));
 
         _timer = UiKit.Title("01:30", 48, UiKit.Alarm);
         _timer.AddThemeColorOverride("font_outline_color", CrtSkin.Ink);
@@ -91,9 +90,9 @@ public partial class ShipHud : CanvasLayer
         if (!_root.Visible) return;
         int secs = Mathf.CeilToInt(Ship.TimeLeft);
         _timer.Text = $"{secs / 60:00}:{secs % 60:00}";
-        bool blink = Ship.TimeLeft < 10f && Mathf.PosMod(Ship.TimeLeft, 0.5f) < 0.25f;
-        _timer.AddThemeColorOverride("font_color", blink ? Colors.White : UiKit.Alarm);
-        _strobe.Color = new Color(0.9f, 0.05f, 0.02f, 0.28f * Ship.Strobe);
+        // the last ten seconds: the figures go pale and stay pale
+        _timer.AddThemeColorOverride("font_color", UiKit.Alarm.Lerp(new Color("cdbf9c"), Mathf.Clamp((10f - Ship.TimeLeft) / 3f, 0f, 1f)));
+        _glow.Modulate = AlertGlow.Edge(Ship.Glow);
 
         _prompt.Text = Ship.Prompt;
         _flash.Text = Ship.FlashTime > 0 ? Ship.Flash : "";

@@ -19,7 +19,9 @@ public partial class TankScene
     public Exchange Incoming { get; private set; }
     public float IncomingFor { get; private set; }
     public readonly WalkCycle Walk = new();
-    float _ping = 3f, _strobe;
+    float _ping = 3f, _alarm = -1f;
+    /// <summary>0..1: the battle stations light, the same slow breath as in the 90 seconds.</summary>
+    public float Alert { get; private set; }
     int _groanIn = 3;
     public const float IncomingTime = 9f;
 
@@ -40,7 +42,7 @@ public partial class TankScene
             Voice = null;
             if (Opening.Now is { Who: not "" } line && Crew.FirstOrDefault(c => c.Id == line.Who) is { } who) { Speak(who, line.Text); Sfx?.Play("squelch", -14f); }
         };
-        Opening.Mapped += () => { Voice = null; _strobe = 0f; RouteOpen = true; };
+        Opening.Mapped += () => { Voice = null; _alarm = -1f; RouteOpen = true; };
         AddChild(new UI.OpeningView { Tank = this });
         Sfx?.Play("klaxon", -8f);
     }
@@ -48,7 +50,7 @@ public partial class TankScene
     /// <summary>Everybody runs from under the hatch to a post. For show: the day has not begun and nobody is assigned anything.</summary>
     void BattleStations()
     {
-        _strobe = 1f;
+        _alarm = 0f;
         Sfx?.Play("klaxon", -4f, 0.85f);
         foreach (var (who, id) in BattlePosts)
         {
@@ -65,7 +67,7 @@ public partial class TankScene
     {
         Opening.Close();
         Opening = null;
-        _strobe = 0f;
+        _alarm = -1f;
         foreach (var c in LivingCrew) { c.FinishPath(); c.Speed = WalkSpeed; }
         Cycle.StartMorning();
     }
@@ -75,7 +77,7 @@ public partial class TankScene
 
     public void ToggleRoute()
     {
-        if (!Planning) return;
+        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) return; // while the watches run the map can only be watched
         if (!Sim.March.HasMission && !RouteOpen) { Refuse("No mission on the table. The next one comes with the morning traffic."); return; }
         bool open = !RouteOpen;
         CloseSheets();
@@ -162,12 +164,18 @@ public partial class TankScene
 
     public override void _ExitTree() => Sfx?.StopLoops("march", "console", "pistons");
 
-    /// <summary>Lights: cold in Silent Running, a slow red strobe at battle stations.</summary>
+    /// <summary>Lights: cold in Silent Running, a slow crimson breath at battle stations.</summary>
     Color Lighting()
     {
         if (Sim.SilentRunning) return new Color(0.45f, 0.5f, 0.65f);
-        float red = _strobe * (0.5f + 0.5f * Mathf.Sin(_anim * 5f));
-        return new Color(1f, 1f - 0.45f * red, 1f - 0.5f * red);
+        return AlertGlow.Tint(Alert);
+    }
+
+    void TickAlert(float dt)
+    {
+        if (_alarm < 0f) { Alert = Mathf.MoveToward(Alert, 0f, dt / AlertGlow.Fade); return; }
+        _alarm += dt;
+        Alert = AlertGlow.Level(_alarm, 0.5f);
     }
 
     // ---------- the intercom ----------

@@ -200,8 +200,8 @@ public partial class TankHud : CanvasLayer
         UiKit.Lit(_scope, plan && Tank.ScopeOpen);
         _guns.Disabled = !plan;
         UiKit.Lit(_guns, plan && Tank.GunsOpen);
-        _map.Disabled = !plan || !s.March.HasMission;
-        UiKit.Lit(_map, plan && Tank.RouteOpen);
+        _map.Disabled = !(plan || c.Phase == DayPhase.Resolving) || !s.March.HasMission;
+        UiKit.Lit(_map, Tank.RouteOpen);
         _pipe.Disabled = !(plan || c.Phase == DayPhase.Resolving);
         UiKit.Lit(_pipe, Tank.IntercomOpen || Tank.Incoming != null);
         _silent.Disabled = !plan;

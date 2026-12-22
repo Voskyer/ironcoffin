@@ -36,6 +36,7 @@ public static class MissionShots
         await shot("v15_intercom");
         t.ToggleIntercom();
         t.ToggleRoute(); await shot("v15_map_under_way"); t.ToggleRoute();
+        await HoloShots.Run(t, shot);
         s.ContactChance = 0f; t.Cycle.StoryChance = 0f; t.Cycle.WatchDelay = 1.5f;
         foreach (string id in new[] { "own_call_sign", "hip_bearing", "walker_ridge" })
         {

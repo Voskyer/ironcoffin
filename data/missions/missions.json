@@ -67,6 +67,7 @@
     "map": "SECTOR MAP // DRAWN FROM SOUNDINGS AND OLD SURVEYS",
     "hear": "Put it to them before you commit. They have to walk it too.",
     "committed": "ROAD SET. The hull walks at the start of the next watch, and keeps walking until it has to stop.",
+    "live": "The watches are running. The road can only be looked at until the day is over.",
     "held": "Standing still. The road can be set from the WAR TABLE or with [M].",
     "sulk": [ "You will do what you want. You always do.", "Don't ask me. You will only go the other way.", "I walk where the floor walks." ],
     "shaken": [ "Please, just... one that ends. Any road that ends.", "I can hear it walking when it is standing still. I can't choose. Don't ask me." ]

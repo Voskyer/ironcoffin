@@ -42,7 +42,7 @@ public static class ShipRenderer
     public static void Draw(ShipScene s, GameState st, float t)
     {
         var g = s.Grid;
-        float pulse = 0.5f + 0.5f * Mathf.Sin(t * 6f);
+        float pulse = AlertGlow.Breath(t);
 
         for (int y = 0; y < g.Height; y++)
         for (int x = 0; x < g.Width; x++)

@@ -64,7 +64,7 @@ public partial class TankScene : Node2D
         Cycle.Lost += msg => Lost?.Invoke(msg);
         Cycle.ResolutionStarted += LockInPlan;
         Cycle.MorningStarted += PutCrewInBunks;
-        Cycle.MorningStarted += () => { Radio.NewDay(); Scope.NewDay(); Intercom.NewDay(); DayStarted?.Invoke(); };
+        Cycle.MorningStarted += () => { RouteOpen = false; Radio.NewDay(); Scope.NewDay(); Intercom.NewDay(); DayStarted?.Invoke(); };
         Cycle.BriefingStarted += GatherAtTable;
         Cycle.WatchStarted += SendToWatch;
         Cycle.WatchSettled += SettleWatch;
@@ -158,6 +158,7 @@ public partial class TankScene : Node2D
         }
         Opening?.Tick((float)dt);
         TickIncoming((float)dt);
+        TickAlert((float)dt);
         Voice?.Tick((float)dt);
         Patrol((float)dt);
         Animate((float)dt);
@@ -217,7 +218,7 @@ public partial class TankScene : Node2D
                 case Key.Enter or Key.KpEnter when RouteOpen: CloseRoute(); break;
                 case Key.Enter or Key.KpEnter when IntercomOpen: ToggleIntercom(); break;
                 case Key.G when Planning: ToggleGuns(); break;
-                case Key.M when Planning: ToggleRoute(); break;
+                case Key.M: ToggleRoute(); break;
                 case Key.I: ToggleIntercom(); break;
                 case Key.F when Selected != null: OpenFile(Selected); break;
                 case Key.Z when Planning: ToggleDuty(); break;

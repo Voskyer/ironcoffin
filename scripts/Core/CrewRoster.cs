@@ -8,7 +8,7 @@ public static class CrewRoster
 {
     public static CrewMember Commander() => new()
     {
-        Id = "hale", Name = "Cmdr. Hale", Role = "Commander", Gender = "F", IsCommander = true,
+        Id = "hale", Name = "Cmdr. Hale", Role = "Commander", Gender = "M", IsCommander = true,
         Trait = "Decisive", Flaw = "Guilt-ridden", Belief = "Nobody gets left behind",
         Color = new Color(0.86f, 0.70f, 0.28f), Status = CrewStatus.Commander, Speed = 5.6f, Stress = 15f, Zone = Zone.Command,
     };

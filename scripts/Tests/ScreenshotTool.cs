@@ -55,6 +55,7 @@ public partial class ScreenshotTool : Node
         for (int i = 0; i < 30 * 38; i++) ship.Tick(1.0 / 30.0);
         st.Commander.Pos = new Vector2(10, 12);
         await Shot("phase1_scramble");
+        if (OS.GetCmdlineUserArgs().Contains("--mission-only")) await HoloShots.Light(ship, Shot);
         main.Pause.Toggle();
         await Shot("pause_menu");
         main.Pause.Toggle();

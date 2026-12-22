@@ -7,11 +7,14 @@ using IronCoffin.Phase2;
 namespace IronCoffin.UI;
 
 /// <summary>The sector map itself, drawn on a tube: places, the roads between them with the ground each one crosses, the road that has been
-/// set, and where the hull is on it. An instrument, not a window: everything on it comes from old surveys.</summary>
+/// set, and the hologram of the hull walking along it (HoloTrack says where, HoloWalker draws it). An instrument, not a window: everything on it comes from old surveys.</summary>
 public partial class RouteView : Control
 {
     public March March;
     public Action<int> Picked;
+    /// <summary>The hull is running silent: the projection is turned down.</summary>
+    public bool Silent;
+    public readonly HoloTrack Track = new();
     int _over = -1;
     float _t;
     const float Reach = 24f;
@@ -33,7 +36,7 @@ public partial class RouteView : Control
     public int Under(Vector2 p) => March?.Map?.Nodes.Where(n => At(n).DistanceTo(p) < Reach).OrderBy(n => At(n).DistanceTo(p)).Select(n => n.Id).DefaultIfEmpty(-1).First() ?? -1;
     public int Over => _over;
 
-    public override void _Process(double delta) { if (!IsVisibleInTree()) return; _t += (float)delta; QueueRedraw(); }
+    public override void _Process(double delta) { if (!IsVisibleInTree()) return; _t += (float)delta; Track.Tick(March, Silent, (float)delta); QueueRedraw(); }
 
     public static Color RiskColour(float risk) => risk < 0.14f ? CrtSkin.Crt3 : risk < 0.26f ? CrtSkin.Amber3 : risk < 0.38f ? CrtSkin.Amber1.Lightened(0.15f) : CrtSkin.BloodLit;
 
@@ -49,8 +52,11 @@ public partial class RouteView : Control
         bool OnRoad(RouteLeg l) => plan.Zip(plan.Skip(1)).Any(p => p.First == l.From && p.Second == l.To);
         // roads: the ones nobody is asking about stay dim, the road and its next steps carry their figures
         var loud = map.Legs.Where(l => OnRoad(l) || l.From == plan[^1] && next.Contains(l.To) || _over >= 0 && (l.To == _over || l.From == _over)).ToHashSet();
+        Behind(map);
         foreach (var l in map.Legs.OrderBy(l => loud.Contains(l))) Road(map, l, OnRoad(l), loud.Contains(l));
         var used = new List<Rect2>(map.Nodes.Select(n => new Rect2(At(n) - new Vector2(42, March.Halts.Contains(n.Id) ? 34 : 18), new Vector2(84, March.Halts.Contains(n.Id) ? 68 : 52))));
+        var her = Walker(map);
+        used.Add(her.body); used.Add(her.plate);
         foreach (var l in map.Legs.Where(loud.Contains).OrderByDescending(OnRoad)) Figures(map, l, used, OnRoad(l));
         foreach (var n in map.Nodes) Place(n, plan.Contains(n.Id), next.Contains(n.Id));
         Hull(map);
@@ -71,6 +77,14 @@ public partial class RouteView : Control
                 DrawPolyline(ring, new Color(CrtSkin.Crt1, 0.28f), 1f);
             }
         }
+    }
+
+    /// <summary>The road already walked: a plain worn line.</summary>
+    void Behind(RouteMap map)
+    {
+        var walked = March.Trail.Append(March.At).Select(n => At(map.Node(n))).ToList();
+        for (int i = 1; i < walked.Count; i++) DrawLine(walked[i - 1], walked[i], new Color(CrtSkin.Amber1, 0.55f), 5f);
+        if (March.Leg is { } leg && March.Walked > 0) DrawLine(At(map.Node(leg.From)), At(map.Node(leg.From)).Lerp(At(map.Node(leg.To)), March.Walked / (float)leg.Watches), new Color(CrtSkin.Amber1, 0.55f), 5f);
     }
 
     void Road(RouteMap map, RouteLeg l, bool on, bool loud)
@@ -154,15 +168,31 @@ public partial class RouteView : Control
         if (stop) { string s = must ? "HALT REQUIRED" : "HALT"; Text(new Vector2(p.X - CrtSkin.Mono.GetStringSize(s, fontSize: 10).X / 2f, p.Y - 21f), s, 10, must ? CrtSkin.Amber3 : CrtSkin.Crt3); }
     }
 
-    /// <summary>Where we are: a blunt arrowhead, creeping along the leg as the watches go by.</summary>
+    /// <summary>The walker's own ground on the map, and the plate with her name: above her, or beside her where the glass ends.</summary>
+    (Vector2 at, Vector2 dir, Rect2 body, Rect2 plate) Walker(RouteMap map)
+    {
+        var (from, to, along) = Track.On(March);
+        Vector2 a = At(map.Node(from)), b = At(map.Node(to));
+        if (from == to && March.Leg is { } ahead) b = At(map.Node(ahead.To)); // standing: she faces the road she will take
+        else if (from == to && March.Trail.Count > 0) a = b - (b - At(map.Node(March.Trail[^1])));
+        var dir = b.IsEqualApprox(a) ? Vector2.Right : (b - a).Normalized();
+        var at = from == to ? At(map.Node(from)) : a.Lerp(b, along);
+        var body = new Rect2(at - new Vector2(HoloWalker.Reach, HoloWalker.Height), new Vector2(2f * HoloWalker.Reach, HoloWalker.Height + 10f));
+        var size = new Vector2(CrtSkin.Mono.GetStringSize(Lore.Designation, fontSize: 11).X + 10f, 29f);
+        var plate = new Rect2(at.X - size.X / 2f, body.Position.Y - size.Y - 3f, size);
+        if (plate.Position.Y < 4f) plate.Position = new Vector2(body.End.X + 4f, Mathf.Max(4f, body.Position.Y));
+        plate.Position = plate.Position.Clamp(new Vector2(4f, 4f), Size - size - new Vector2(4f, 4f));
+        return (at, dir, body, plate);
+    }
+
     void Hull(RouteMap map)
     {
-        var from = At(map.Node(March.At));
-        var dir = Vector2.Right;
-        if (March.Leg is { } leg) { var to = At(map.Node(leg.To)); dir = (to - from).Normalized(); from = from.Lerp(to, March.Walked / (float)leg.Watches); }
-        var side = dir.Orthogonal();
-        float s = March.Walked > 0 ? 9f : 7f;
-        DrawColoredPolygon(new[] { from + dir * s * 1.3f, from + side * s * 0.8f - dir * s * 0.8f, from - side * s * 0.8f - dir * s * 0.8f }, CrtSkin.Amber3);
-        if (Mathf.PosMod(_t, 1.2f) < 0.6f) DrawArc(from, s + 6f, 0f, Mathf.Tau, 20, new Color(CrtSkin.Amber3, 0.6f), 1.5f);
+        var (at, dir, _, plate) = Walker(map);
+        bool lit = Track.State != HoloState.Silent;
+        HoloWalker.Draw(this, at, dir, Track.Gait, Track.Step, _t, lit);
+        DrawRect(plate, new Color(0.01f, 0.03f, 0.018f, 0.9f));
+        DrawRect(plate, new Color(CrtSkin.Crt3, 0.55f), false, 1f);
+        Text(plate.Position + new Vector2(5, 12), Lore.Designation, 11, CrtSkin.Crt3);
+        Text(plate.Position + new Vector2(5, 24), Track.Label, 10, Track.State is HoloState.Walking or HoloState.UnderWay ? CrtSkin.Crt3 : CrtSkin.Amber3);
     }
 }

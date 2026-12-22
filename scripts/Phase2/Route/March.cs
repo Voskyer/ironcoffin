@@ -18,6 +18,9 @@ public sealed class March
     public RouteMap Map { get; private set; }
     /// <summary>The road, starting with the place the hull is at (or last left).</summary>
     public readonly List<int> Plan = new();
+    /// <summary>The places already left behind, in order, and the ones where the hull stood still. Only the map looks at these.</summary>
+    public readonly List<int> Trail = new();
+    public readonly HashSet<int> Rested = new();
     /// <summary>Stops the Commander added to the ones that have to be made.</summary>
     public readonly HashSet<int> Chosen = new();
     public bool Underway, OnTarget;
@@ -55,7 +58,7 @@ public sealed class March
         MissionId = id;
         Lay();
         Plan.Clear(); Plan.Add(0);
-        Chosen.Clear(); Used.Clear();
+        Chosen.Clear(); Used.Clear(); Trail.Clear(); Rested.Clear();
         Underway = OnTarget = Late = Committed = false;
         Walked = Since = Delay = Calm = Km = Met = NextDay = 0;
         GivenDay = day;
@@ -111,14 +114,14 @@ public sealed class March
     }
 
     /// <summary>The leg is behind us.</summary>
-    internal void Step() { Km += Leg.Km; Plan.RemoveAt(0); Walked = 0; }
+    internal void Step() { Km += Leg.Km; Trail.Add(Plan[0]); Plan.RemoveAt(0); Walked = 0; }
 
     internal void Finish(int day)
     {
         Done.Add(MissionId);
         MissionId = "";
         Map = null;
-        Plan.Clear(); Chosen.Clear();
+        Plan.Clear(); Chosen.Clear(); Trail.Clear(); Rested.Clear();
         Underway = OnTarget = Committed = false;
         NextDay = day + 1;
     }
@@ -131,6 +134,7 @@ public sealed class March
         ["seed"] = RunSeed, ["mission"] = MissionId, ["plan"] = new Godot.Collections.Array(Plan.Select(p => (Variant)p)), ["chosen"] = new Godot.Collections.Array(Chosen.OrderBy(c => c).Select(p => (Variant)p)),
         ["underway"] = Underway, ["on_target"] = OnTarget, ["walked"] = Walked, ["since"] = Since, ["delay"] = Delay, ["calm"] = Calm, ["km"] = Km, ["met"] = Met,
         ["given"] = GivenDay, ["late"] = Late, ["committed"] = Committed, ["used"] = Sv.Strings(Used.OrderBy(u => u, StringComparer.Ordinal)), ["done"] = Sv.Strings(Done), ["next_day"] = NextDay, ["steel"] = SteelUntil,
+        ["trail"] = new Godot.Collections.Array(Trail.Select(p => (Variant)p)), ["rested"] = new Godot.Collections.Array(Rested.OrderBy(c => c).Select(p => (Variant)p)),
     };
 
     public void Restore(Dict d)
@@ -142,6 +146,8 @@ public sealed class March
         static IEnumerable<int> Ints(Dict d, string k) => d.ContainsKey(k) ? d[k].AsGodotArray().Select(v => v.AsInt32()) : Array.Empty<int>();
         Plan.Clear(); Plan.AddRange(Ints(d, "plan"));
         Chosen.Clear(); Chosen.UnionWith(Ints(d, "chosen"));
+        Trail.Clear(); Trail.AddRange(Ints(d, "trail"));
+        Rested.Clear(); Rested.UnionWith(Ints(d, "rested"));
         Underway = Sv.B(d, "underway"); OnTarget = Sv.B(d, "on_target"); Late = Sv.B(d, "late"); Committed = Sv.B(d, "committed");
         Walked = Sv.I(d, "walked"); Since = Sv.I(d, "since"); Delay = Sv.I(d, "delay"); Calm = Sv.I(d, "calm"); Km = Sv.I(d, "km"); Met = Sv.I(d, "met");
         GivenDay = Sv.I(d, "given"); NextDay = Sv.I(d, "next_day"); SteelUntil = Sv.I(d, "steel");

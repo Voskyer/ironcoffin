@@ -77,7 +77,7 @@
       "id": "tribunal_you", "freq": 141.0, "source": "TRIBUNAL", "kind": "command", "strength": 0.8, "width": 0.5, "day_from": 7, "requires": [ "track:defiant" ],
       "title": "Your name on the roll",
       "text": "TRIBUNAL NOTICE. STRUCK FROM THE ROLL: HALE, COMMANDER, UNIT 01. CHARGE: LISTENING. SENTENCE: TO CONTINUE. (Then, quite differently, as if somebody had leaned in to the microphone:) Well done, by the way.",
-      "clue": "The tribunal struck Hale from the roll. A second voice on the same channel congratulated her.", "claim": "The tribunal is unanimous.",
+      "clue": "The tribunal struck Hale from the roll. A second voice on the same channel congratulated him.", "claim": "The tribunal is unanimous.",
       "effects": { "flags": [ "proof_tribunal_voice" ], "commander": { "stress": -4 } }
     },
     {

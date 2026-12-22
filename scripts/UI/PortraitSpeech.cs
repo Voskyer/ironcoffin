@@ -18,7 +18,7 @@ public partial class MoodPortrait
     /// <summary>The line between the lips on each 128px painting: left end, right end, row.</summary>
     static readonly Dictionary<string, (int x0, int x1, int y)> Mouths = new()
     {
-        ["hale"] = (74, 88, 74), ["okafor"] = (76, 90, 74), ["brandt"] = (76, 91, 76), ["reyes"] = (75, 89, 74), ["tanaka"] = (77, 91, 74),
+        ["hale"] = (75, 90, 73), ["okafor"] = (76, 90, 74), ["brandt"] = (76, 91, 76), ["reyes"] = (75, 89, 74), ["tanaka"] = (77, 91, 74),
         ["volkova"] = (74, 88, 75), ["pereira"] = (75, 91, 75), ["novak"] = (76, 89, 74), ["kessler"] = (77, 90, 74),
     };
     const int LipRows = 5;

@@ -134,6 +134,7 @@ public sealed partial class TankSim
         if (!halt) { Say($"PASSED {node.Name}. {m.WatchesLeft} watches to go."); return; }
         m.Since = 0;
         m.Chosen.Remove(here);
+        m.Rested.Add(here);
         Say($"HALT at {node.Name}. Engines idling while the hull is looked over.");
         Events.Enqueue(HaltCard(node, new()));
     }

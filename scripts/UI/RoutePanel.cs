@@ -89,18 +89,20 @@ public partial class RoutePanel : CanvasLayer
     public override void _Process(double delta)
     {
         bool opening = Tank.Opening is { Step: OpeningStep.Route };
-        bool show = Tank.RouteOpen && (Tank.Planning || opening) && Tank.Sim.March.HasMission;
+        bool live = Tank.Cycle.Phase == DayPhase.Resolving; // the watches are running: look, do not touch
+        bool show = Tank.RouteOpen && (Tank.Planning || opening || live) && Tank.Sim.March.HasMission;
         _root.Visible = show;
         if (!show) return;
-        Refresh(opening);
+        Refresh(opening, live);
     }
 
-    public void Refresh(bool opening = false)
+    public void Refresh(bool opening = false, bool live = false)
     {
         var s = Tank.Sim;
         var m = s.March;
         if (m.Map is not { } map) return;
         View.March = m;
+        View.Silent = s.SilentRunning;
         _title.Text = $"{m.Mission.Code}: {m.Mission.Title}";
         _status.Text = $"{m.Status(s)}   {m.Km} KM WALKED";
         var legs = map.LegsOf(m.Plan);
@@ -111,11 +113,11 @@ public partial class RoutePanel : CanvasLayer
         var sum = map.Sum(m.Plan, m.Since - m.Walked);
         _sum.Text = legs.Count == 0 ? "" : $"{(m.Complete ? "TOTAL" : "SO FAR")} {sum.Km} km, {m.WatchesLeft} watches (4 a day). DIFFICULTY {sum.Difficulty} of 5.\nRISK OVER THE WHOLE ROAD {sum.Risk * 100f:0}%.\nWEAR -{sum.Wear:0.#} hull, heat {sum.Heat:+0;-0;0}{(sum.Rad ? ", RADIATION" : "")}. Halts: {halts.Count} ({m.Must.Count} required).";
         Voices(s, m);
-        _safe.Disabled = _short.Disabled = m.OnTarget;
-        _commit.Disabled = !m.Complete || m.OnTarget;
+        _safe.Disabled = _short.Disabled = m.OnTarget || live;
+        _commit.Disabled = !m.Complete || m.OnTarget || live;
         _commit.Text = m.Underway ? "HALT THE HULL" : m.Committed ? "WALK ON" : "SET THE ROAD AND WALK";
         _close.Text = opening ? "DECIDE LATER [ENTER]" : "[ENTER] FOLD THE MAP";
-        _tip.Text = Tip(m, map);
+        _tip.Text = live ? RouteData.Line("live") : Tip(m, map);
     }
 
     /// <summary>What is known about the place under the pointer, or how to use the map.</summary>
