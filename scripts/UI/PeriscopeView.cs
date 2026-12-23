@@ -14,6 +14,8 @@ public partial class PeriscopeView : Control
     const float Mid = Res / 2f;
     public Periscope Scope;
     public TankSim Sim;
+    /// <summary>How far the walk of the hull lifts the glass at this moment, in pixels.</summary>
+    public float Bob;
     static readonly Color Fog = new("6b705c"), Line = CrtSkin.Crt3, Warm = new("f2c45a"), Blood = new("c0392b");
     readonly RandomNumberGenerator _rng = new();
 
@@ -22,49 +24,48 @@ public partial class PeriscopeView : Control
 
     /// <summary>Where a bearing falls in the glass, in pixels from the left.</summary>
     public static float XOf(float bearing, float lens) => Mid + Periscope.Off(bearing, lens) * PerDegree;
-    /// <summary>Where the feet of something at a range stand: far things on the horizon, near things below it.</summary>
-    static float Foot(float range) => Horizon + 4f + (1f - Mathf.Clamp(range / 100f, 0f, 1f)) * 40f;
 
     public override void _Draw()
     {
         float t = Time.GetTicksMsec() / 1000f;
         DrawRect(new Rect2(0, 0, Res, Res), CrtSkin.Ink);
         if (Scope == null || !Scope.Raised) { Lens(t, false); return; }
+        DrawSetTransform(new Vector2(0, Mathf.Round(Bob))); // the mast stands on a walking hull
         string vista = Outside.Of(Sim);
+        var soil = new Soil();
         if (vista != "")
         {
             float left = Mathf.PosMod(Mathf.Round(Scope.Bearing * PerDegree - Mid), 360f * PerDegree);
-            DrawTextureRectRegion(Art.Tex("scope/" + vista), new Rect2(0, 0, Res, Res), new Rect2(left, 0, Res, Res));
+            soil = new Soil(Art.Tex("scope/" + vista), left);
+            DrawTextureRectRegion(soil.Picture, new Rect2(0, 0, Res, Res), new Rect2(left, 0, Res, Res));
         }
-        Glimpse(t);
+        Glimpse(t, soil);
         foreach (var f in Scope.Visible())
         {
             float x = XOf(f.Bearing, Scope.Bearing);
             if (x < -120 || x > Res + 120) continue;
-            var foot = new Vector2(Mathf.Round(x), Foot(f.Range));
-            ScopeArt.Draw(this, f.What.Shape, foot, f.Range, t);
+            var foot = new Vector2(Mathf.Round(x), ScopeArt.Foot(f.Range));
+            ScopeArt.Draw(this, f.What.Shape, foot, f.Range, t, soil);
             // out of focus it is a shape in the fog; held steady the fog thins
             float sharp = f == Scope.InReticle || Scope.InReticle is { } r && r.What == f.What ? Scope.Focus : 0f;
             for (int i = 0; i < 7; i++) DrawCircle(foot + new Vector2(i * 21 - 63 + Mathf.Sin(t * 0.5f + i) * 6f, -20 - i * 29 % 60), 26f, new Color(Fog, 0.10f * (1f - sharp) + 0.012f));
             if (f.Target && Sim.Sights.Marked) Bracket(foot, t);
         }
         Weather(t);
+        DrawSetTransform(Vector2.Zero);
         Lens(t, true);
     }
 
-    /// <summary>Every so often, somewhere, something crosses the far haze. Nothing keeps a record of it.</summary>
-    void Glimpse(float t)
+    /// <summary>Every so often, somewhere, something walks along the far edge of the ground. Nothing keeps a record of it.</summary>
+    void Glimpse(float t, Soil soil)
     {
         const float every = 47f, lasts = 9f;
         int n = Mathf.FloorToInt(t / every);
         float into = t - n * every;
-        if (into > lasts) return;
-        float bearing = n * 137.5f % 360f + into * 1.1f, a = Mathf.Sin(into / lasts * Mathf.Pi);
-        float x = XOf(bearing, Scope.Bearing);
+        if (into > lasts || soil.Picture == null) return;
+        float x = XOf(n * 137.5f % 360f + into * 1.1f, Scope.Bearing);
         if (x < -60 || x > Res + 60) return;
-        var tex = Art.Tex("scope/" + (n % 3) switch { 0 => "s_stilt", 1 => "s_face", _ => "s_hand" });
-        var size = tex.GetSize() * (n % 3 == 1 ? 0.7f : 0.38f);
-        DrawTextureRect(tex, new Rect2(new Vector2(x - size.X / 2f, Horizon - size.Y + 2f).Round(), size), false, new Color(1f, 1f, 1f, 0.28f * a));
+        ScopeArt.Ghostly(this, (n % 3) switch { 0 => "s_stilt", 1 => "s_enemy", _ => "s_hunter" }, new Vector2(Mathf.Round(x), ScopeArt.FootFar), 0.38f, 0.45f * Mathf.Sin(into / lasts * Mathf.Pi), soil);
     }
 
     void Weather(float t)

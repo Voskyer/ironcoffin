@@ -8,12 +8,12 @@ namespace IronCoffin.Phase2;
 /// gunnery station. The rules are in Sights.cs and FireControl.cs.</summary>
 public partial class TankScene
 {
-    /// <summary>Planning, or the clock stopped in the middle of the day: the instruments and the guns are free.</summary>
-    public bool AtInstruments => Cycle.AtInstruments;
+    /// <summary>Planning, the clock stopped in the middle of the day, or a watch running: the instruments, the files and the guns are free. Using them never stops her.</summary>
+    public bool AtInstruments => Cycle.HandsFree;
 
     void StopClock()
     {
-        CloseSheets();
+        if (!ScopeOpen) CloseSheets(); // whoever is at the glass already stays there
         var s = Sim;
         Hint = s.Threat.Active ? (s.RadarOnline ? "CONTACT. The clock has stopped." : "SOMETHING IS OUT THERE. The clock has stopped.") + "  [V] GUNNERY STATION   [SPACE] GO SILENT   [ENTER] CARRY ON"
             : s.OnRange ? "RANGE MARKER 9. The guns wait for your word.  [V] GUNNERY STATION   [ENTER] WAIT A WATCH"
@@ -69,6 +69,6 @@ public partial class TankScene
     /// <summary>On the range the terminal will also take a report from somebody who has not fired.</summary>
     public void OpenReport()
     {
-        if (AtInstruments && Sim.OnRange) Interrupt(Sim.ReportCard());
+        if (Cycle.AtInstruments && Sim.OnRange) Interrupt(Sim.ReportCard());
     }
 }

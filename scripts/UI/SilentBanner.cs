@@ -36,7 +36,7 @@ public partial class SilentBanner : PanelContainer
 
     public void Refresh()
     {
-        string why = Tank.Cycle.Phase is DayPhase.Planning or DayPhase.Resolving or DayPhase.Event or DayPhase.Action ? Reason(Tank.Sim, Tank.Cycle.AtInstruments) : "";
+        string why = Tank.Cycle.Phase is DayPhase.Planning or DayPhase.Resolving or DayPhase.Event or DayPhase.Action ? Reason(Tank.Sim, Tank.AtInstruments) : "";
         Visible = why != "";
         if (why == _why.Text || why == "") return;
         _why.Text = why;

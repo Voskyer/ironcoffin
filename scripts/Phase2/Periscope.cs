@@ -15,9 +15,14 @@ public sealed class Sighting : StoryEntry
     public bool Contact;
     /// <summary>What sits where a false radar return is. Always nothing good.</summary>
     public bool Ghost;
+    /// <summary>The countries it may stand in (empty = any), and whether it only makes sense far away, on the horizon.</summary>
+    public string[] Grounds = System.Array.Empty<string>();
+    public bool Far;
+
+    public bool Belongs(string vista) => Grounds.Length == 0 || Grounds.Contains(vista);
 
     public static Sighting From(string file, Dict d) =>
-        new Sighting { Shape = Sv.S(d, "shape"), Contact = Sv.B(d, "contact"), Ghost = Sv.B(d, "ghost") }.Read<Sighting>(file, d);
+        new Sighting { Shape = Sv.S(d, "shape"), Contact = Sv.B(d, "contact"), Ghost = Sv.B(d, "ghost"), Grounds = DataFile.Strings(d, "grounds"), Far = Sv.B(d, "far") }.Read<Sighting>(file, d);
 }
 
 /// <summary>The Deck 1 periscope: the only eye outside the hull short of opening the hatch. It runs on its own small battery and the
@@ -84,24 +89,37 @@ public sealed partial class Periscope
     void Scatter()
     {
         Field.Clear();
-        for (int i = 0; i < ShapesPerDay; i++)
-        {
-            var what = StoryData.Pick(_sim, All.Where(s => s.Alone == _sim.Alone && !s.Contact && !s.Ghost && !Seen(_sim, s.Id) && s.Fits(_sim) && Field.All(f => f.What != s)));
-            if (what != null) Place(what, (float)_sim.Roll() * 360f);
-        }
+        Fill();
         if (_sim.Alone) return;
         if (StoryData.Pick(_sim, All.Where(s => s.Contact && !Seen(_sim, s.Id) && s.Fits(_sim))) is { } contact) Field.Add(new Fix { What = contact });
         if (All.FirstOrDefault(s => s.Ghost && !Seen(_sim, s.Id)) is { } ghost) Field.Add(new Fix { What = ghost });
     }
 
+    void Fill()
+    {
+        string here = Outside.Of(_sim);
+        for (int i = Field.Count(f => !f.What.Contact && !f.What.Ghost); i < ShapesPerDay; i++)
+        {
+            var what = StoryData.Pick(_sim, All.Where(s => s.Alone == _sim.Alone && !s.Contact && !s.Ghost && s.Belongs(here) && !Seen(_sim, s.Id) && s.Fits(_sim) && Field.All(f => f.What != s)));
+            if (what != null) Place(what, (float)_sim.Roll() * 360f);
+        }
+    }
+
+    /// <summary>The road has led into other country: what cannot stand here is left behind, and something that can takes its place.</summary>
+    public void Crossed()
+    {
+        string here = Outside.Of(_sim);
+        if (Field.RemoveAll(f => !f.What.Contact && !f.What.Ghost && !f.What.Belongs(here)) > 0) Fill();
+    }
+
     /// <summary>How far off a shape stands follows from its bearing, so radar and scope never have to be told twice.</summary>
     public static float RangeAt(float bearing) => 28f + bearing * 7.3f % 62f;
-    void Place(Sighting what, float at) { at = Free(at); Field.Add(new Fix { What = what, Bearing = at, Range = RangeAt(at) }); }
+    void Place(Sighting what, float at) { at = Free(at, what.Far); Field.Add(new Fix { What = what, Bearing = at, Range = RangeAt(at) }); }
 
-    /// <summary>Keep shapes far enough apart that only one can be in the reticle.</summary>
-    float Free(float at)
+    /// <summary>Keep shapes far enough apart that only one can be in the reticle, and a whole town out on the horizon.</summary>
+    float Free(float at, bool far)
     {
-        for (int i = 0; i < 24 && (Field.Any(f => !f.What.Contact && !f.What.Ghost && Mathf.Abs(Off(f.Bearing, at)) < 30f) || _sim.Sights.Now is { } t && Mathf.Abs(Off(t.Bearing, at)) < 30f); i++) at = Mathf.PosMod(at + 17f, 360f);
+        for (int i = 0; i < 48 && (far && RangeAt(Mathf.Round(at)) < 78f || Field.Any(f => !f.What.Contact && !f.What.Ghost && Mathf.Abs(Off(f.Bearing, at)) < 30f) || _sim.Sights.Now is { } t && Mathf.Abs(Off(t.Bearing, at)) < 30f); i++) at = Mathf.PosMod(at + 17f, 360f);
         return Mathf.Round(at);
     }
 

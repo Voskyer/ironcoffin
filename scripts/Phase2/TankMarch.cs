@@ -56,7 +56,7 @@ public partial class TankScene
 
     public void ToggleRoute()
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) return; // while the watches run the map can only be watched
+        if (!AtInstruments) return; // while the watches run the map can only be watched
         if (!Sim.March.HasMission && !RouteOpen) { Refuse("No mission on the table. The next one comes with the morning traffic."); return; }
         bool open = !RouteOpen;
         CloseSheets();
@@ -91,6 +91,7 @@ public partial class TankScene
     public bool CommitRoad()
     {
         if (!AtMap || !Sim.Commit()) { Sfx?.Play("denied"); return false; }
+        if (Sim.March.Walked == 0) Cycle.NewRoad();
         Sfx?.Play("bank", -6f);
         Hint = RouteData.Line("committed");
         if (Opening != null) CloseRoute(); else if (Sim.AtStations && Sim.March.Done.Count > 0) { RouteOpen = false; Cycle.StandDown(); } else Replan();
@@ -185,7 +186,7 @@ public partial class TankScene
     // ---------- the intercom ----------
     public void ToggleIntercom()
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) return;
+        if (!AtInstruments) return;
         bool open = !IntercomOpen;
         CloseSheets();
         IntercomOpen = open;
@@ -196,7 +197,7 @@ public partial class TankScene
     /// <summary>Press the key for a deck and speak to whoever picks up.</summary>
     public Exchange CallDeck(int deck)
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) return null;
+        if (!AtInstruments) return null;
         var said = Intercom.Call(Mathf.Clamp(deck, 0, 2));
         Sfx?.Play("squelch", -6f);
         if (said.Who != null) Speak(said.Who, said.Text); else Voice = null;
@@ -225,7 +226,7 @@ public partial class TankScene
     {
         if (Incoming == null || RouteOpen || Cycle.Phase == DayPhase.Event) return; // a card or the map covers it: let it be read afterwards
         IncomingFor += dt;
-        if (IncomingFor < IncomingTime && Cycle.Phase is DayPhase.Resolving or DayPhase.Planning or DayPhase.Action) return;
+        if (IncomingFor < IncomingTime && AtInstruments) return;
         Incoming = null;
         Sfx?.Play("squelch_end", -14f);
     }

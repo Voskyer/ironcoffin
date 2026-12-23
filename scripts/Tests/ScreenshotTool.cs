@@ -11,6 +11,7 @@ namespace IronCoffin.Tests;
 /// Add `--poses-only` to stop after the crew-pose shots, or `--stewards-only` for Phase 1 and the Steward states alone.
 /// `--pods-only` stops after the hypersleep bay of the starting ship (v0.17).
 /// `--gunnery-only` is Mission 1 at the gunnery station, a contact, an ambush and the country in the scope (v0.19).
+/// `--scope-only` is a contact sheet of every shape the scope can show, standing in its country (v0.24).
 /// `--mercy-only` is the Small Mercy's distress call, the 90 seconds inside her and the people aboard afterwards (v0.21).
 /// `--rooms-only` stops after the eight rooms behind the sealed doors (v0.19).
 /// `--polish-only` stops after the plates, drill pods, table and speaking portraits (v0.14).
@@ -28,6 +29,7 @@ public partial class ScreenshotTool : Node
         Settings.ApplyAll();
         TankSim.FixedSeed = 1337;
         var menu = (MainMenu)GetTree().CurrentScene;
+        if (ScopeShots.Only) { await ScopeShots.Run(menu, Shot); App.I.Quit(); return; }
         await Shot("main_menu");
         menu.ShowOptions(true);
         await Shot("options_display");

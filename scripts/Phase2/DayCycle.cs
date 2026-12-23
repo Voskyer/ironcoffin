@@ -13,7 +13,7 @@ public sealed partial class DayCycle
     public DayPhase Phase { get; private set; } = DayPhase.Morning;
     public GameEvent Current { get; private set; }
     public string LastOutcome = "";
-    /// <summary>Seconds each watch is shown during resolution (presentation only; 0 = instant).</summary>
+    /// <summary>Seconds a standing watch is shown during resolution (presentation only; 0 = instant).</summary>
     public float WatchDelay = 2.4f;
     public float BroadcastChance = 0.5f;
     public event Action<string> Lost;
@@ -43,12 +43,12 @@ public sealed partial class DayCycle
         : _sim.Watch < _sim.WatchesPerDay ? TankSim.WatchNames[_sim.Watch] : "LIGHTS OUT";
     /// <summary>Time is passing: a watch is being walked, with no card open or about to open and no pause after one.</summary>
     public bool WatchRunning => Phase == DayPhase.Resolving && _sim.Events.Count == 0 && _sim.Watch < _sim.WatchesPerDay && (_watchOpen || _timer <= 0f);
-    /// <summary>How much of the present watch has gone by, 0 to 1 (presentation only).</summary>
-    public float IntoWatch => WatchRunning && _watchOpen && WatchDelay > 0f ? Math.Clamp(1f - _timer / WatchDelay, 0f, 1f) : 0f;
     /// <summary>A fight has broken into a watch: a contact is being answered at the guns, or an ambush card is open.</summary>
     public bool UnderAttack => Phase == DayPhase.Action && _sim.Threat.Active || Phase == DayPhase.Event && _back != DayPhase.Planning && Current?.Kind == "ambush";
-    /// <summary>The instruments and the guns are free to use: planning, or the clock stopped in mid-day.</summary>
+    /// <summary>The clock stands and no card is open: planning, or stopped in mid-day. Only now can a new card be opened.</summary>
     public bool AtInstruments => Phase is DayPhase.Planning or DayPhase.Action;
+    /// <summary>The instruments, the files and the guns can be used: whenever the clock stands, and all the while the watches run.</summary>
+    public bool HandsFree => AtInstruments || Phase == DayPhase.Resolving;
     public float Progress => _sim.Watch / (float)_sim.WatchesPerDay;
 
     /// <summary>A new run opens with the dispatch, battle stations and the first road (Opening.cs) instead of the terminal.</summary>
@@ -135,8 +135,7 @@ public sealed partial class DayCycle
         if (AtInstruments) { if (_sim.Hull <= 0f) CheckLoss(); return; } // a torpedo costs hull too
         if (!_watchOpen && _sim.Sights.Take()) { Phase = DayPhase.Action; ActionStarted?.Invoke(); return; }
         if (_sim.MustPlot && !_watchOpen) { Phase = DayPhase.Planning; CourseWanted?.Invoke(); return; }
-        _timer -= (float)dt;
-        if (_timer > 0f) return;
+        if (_timer > 0f && (_timer -= (float)dt) > 0f) return;
 
         if (!_watchOpen)
         {
@@ -152,12 +151,13 @@ public sealed partial class DayCycle
             _sim.BeginWatch();
             WatchStarted?.Invoke();
             _watchOpen = true;
-            _timer = WatchDelay;
             return;
         }
+        if (!WatchOver((float)dt)) return;
         _watchOpen = false;
         WatchSettled?.Invoke();
         int w = _sim.Watch;
+        WatchDone();
         _sim.ResolveWatch();
         Lore.Unlock(_sim);
         WatchResolved?.Invoke();
@@ -204,7 +204,7 @@ public sealed partial class DayCycle
         if (Current != null) return;
         Phase = _back == DayPhase.Action && _sim.MustPlot ? DayPhase.Resolving : _back; // the test is over: on to the next course
         if (_back == DayPhase.Planning) { PlanningResumed?.Invoke(); if (_sim.MustPlot) CourseWanted?.Invoke(); }
-        _timer = WatchDelay * 0.5f;
+        if (!_watchOpen) _timer = WatchDelay * 0.5f; // a card in the middle of a watch takes nothing away from it
     }
 
     bool CheckLoss()

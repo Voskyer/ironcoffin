@@ -22,7 +22,7 @@ public static partial class DataCheck
         new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices" }),
         new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, Array.Empty<string>()),
-        new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost", "alone" }),
+        new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost", "alone", "grounds", "far" }),
         new(Periscope.Dir, "targets", new[] { "id", "shape", "title", "text", "claim", "note" }, Array.Empty<string>()),
         new(HullHatch.Dir, "openings", new[] { "id", "priority", "title", "text", "claim", "note" }, new[] { "repeat", "options" }),
         new(HullHatch.Dir, "listen", new[] { "id", "text" }, Array.Empty<string>()),
@@ -205,6 +205,11 @@ public static partial class DataCheck
         foreach (string kind in Threat.Kinds.Concat(GunTable.Classes)) if (Periscope.Targets.All(t => t.Id != kind)) _bad.Add($"nothing says what a {kind} looks like in the scope");
         foreach (string list in new[] { "sightings", "transmissions" }) if (Lists[list].Count(e => Sv.B(e.entry, "alone")) < 4) _bad.Add($"{list}: Mission 1 needs at least 4 marked alone");
         foreach (string kind in RouteData.Terrains.Select(t => t.Id).Append("graveyard")) if (!Phase2.Outside.Exists(kind)) _bad.Add($"scope: no picture and skyline for '{kind}'");
+        foreach (var (file, s) in sights)
+            foreach (string g in DataFile.Strings(s, "grounds")) if (!Phase2.Outside.Exists(g)) Bad(file, $"{Sv.S(s, "id")}: no country called '{g}'");
+        foreach (string v in Phase2.Outside.All)
+            foreach (bool alone in new[] { true, false })
+                if (Periscope.All.Count(s => s.Alone == alone && !s.Contact && !s.Ghost && s.Belongs(v)) < (alone ? 4 : 10)) _bad.Add($"scope: too few things may stand in {v} ({(alone ? "Mission 1" : "later")})");
         if (!sights.Any(s => Sv.B(s.entry, "contact"))) _bad.Add("no periscope sighting for the radar contact");
         if (!sights.Any(s => Sv.B(s.entry, "ghost"))) _bad.Add("no periscope sighting for a false radar return");
         if (sights.Count(s => !Sv.B(s.entry, "contact") && !Sv.B(s.entry, "ghost")) < 12) _bad.Add("fewer than 12 ordinary periscope sightings");

@@ -149,6 +149,7 @@ public partial class OptionsPanel : PanelContainer
         var p = Page();
         p.AddChild(Row("CAMERA PAN SPEED", Slide("pan", 0.4f, 2.5f, 0.1f, () => Settings.PanSpeed, f => Settings.PanSpeed = f, Times)));
         p.AddChild(Row("SCROLL / ZOOM SPEED", Slide("zoom", 0.4f, 2.5f, 0.1f, () => Settings.ZoomSpeed, f => Settings.ZoomSpeed = f, Times)));
+        p.AddChild(Row("TRAVEL TIME PER WATCH", Slide("travel", Settings.WatchShort, Settings.WatchLong, 5f, () => Settings.WatchSeconds, f => Settings.WatchSeconds = f, f => $"{f:0} s")));
         p.AddChild(Row("UI SCALE", Slide("uiscale", 0.8f, 1.2f, 0.05f, () => Settings.UiScale, f => Settings.UiScale = f, Percent, onRelease: true)));
         var pace = new HBoxContainer();
         pace.AddThemeConstantOverride("separation", 12);

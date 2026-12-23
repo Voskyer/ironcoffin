@@ -23,6 +23,9 @@ public static class Settings
     public static float PanSpeed, ZoomSpeed, UiScale;
     /// <summary>Hull rumble and camera shake, 0 (off) to 1.</summary>
     public static float Rumble;
+    /// <summary>How many seconds a watch of walking lasts.</summary>
+    public static float WatchSeconds;
+    public const float WatchShort = 10f, WatchLong = 120f;
     // Cold open: go on without a key, and how long a finished line stays up first
     public static bool AutoProceed;
     public static float ReadDelay;
@@ -44,7 +47,7 @@ public static class Settings
         Resolution = 2; WindowMode = 2; FpsCap = 60; VSync = true;
         Crt = true; Scanlines = 0.35f; Flicker = 0.25f;
         Master = 0.8f; Sfx = 0.8f; Ambience = 0.6f; Ui = 0.7f;
-        PanSpeed = 1f; ZoomSpeed = 1f; UiScale = 1f; Rumble = 0.6f;
+        PanSpeed = 1f; ZoomSpeed = 1f; UiScale = 1f; Rumble = 0.6f; WatchSeconds = 45f;
         AutoProceed = false; ReadDelay = 2.5f; FemaleHale = false;
     }
 
@@ -72,6 +75,7 @@ public static class Settings
         ZoomSpeed = Mathf.Clamp((float)cfg.GetValue("controls", "zoom_speed", ZoomSpeed), 0.4f, 2.5f);
         UiScale = Mathf.Clamp((float)cfg.GetValue("controls", "ui_scale", UiScale), 0.8f, 1.2f);
         Rumble = Unit(cfg, "controls", "rumble", Rumble);
+        WatchSeconds = Mathf.Clamp((float)cfg.GetValue("controls", "watch_seconds", WatchSeconds), WatchShort, WatchLong);
         AutoProceed = (bool)cfg.GetValue("story", "auto_proceed", AutoProceed);
         FemaleHale = (bool)cfg.GetValue("story", "female_hale", FemaleHale);
         ReadDelay = Mathf.Clamp((float)cfg.GetValue("story", "read_delay", ReadDelay), ReadDelayMin, ReadDelayMax);
@@ -98,6 +102,7 @@ public static class Settings
         cfg.SetValue("controls", "zoom_speed", ZoomSpeed);
         cfg.SetValue("controls", "ui_scale", UiScale);
         cfg.SetValue("controls", "rumble", Rumble);
+        cfg.SetValue("controls", "watch_seconds", WatchSeconds);
         cfg.SetValue("story", "auto_proceed", AutoProceed);
         cfg.SetValue("story", "read_delay", ReadDelay);
         cfg.SetValue("story", "female_hale", FemaleHale);

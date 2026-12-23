@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Fits the PixelLab landscapes and silhouettes in tools/src/scope/ to the periscope.
 
-Each kind of ground becomes one strip that runs right round the horizon (2160 px, 6 px to a degree) by fading three pictures into each other.
+Each kind of ground becomes one strip that runs right round the horizon (2160 px, 6 px to a degree) from three pictures joined at their edges.
 The height of the skyline every 3 degrees goes to data/scope/skylines.json, and the radar draws its ground clutter from that, so the ridge on the
-radar is the ridge in the glass. Silhouettes are drained of colour and darkened; only lamps and fire keep theirs.
+radar is the ridge in the glass. Over the foot of every strip lies a painted piece of flat ground that closes on itself without a seam, so there is
+something to stand on at every bearing; the row where it begins goes into the same file ("ground") and ScopeArt plants everything below it. Silhouettes are drained of colour and darkened; only lamps and fire keep theirs.
 Run from anywhere: python3 tools/make_scope.py, then godot --import.
 """
 import json
+import math
 import os
 
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageChops, ImageEnhance
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "tools/src/scope"), os.path.join(ROOT, "assets/art/scope")
@@ -20,13 +22,20 @@ STRIPS = {
     "ash_plain": [("ash", 0, 40), ("ash2", 0, 20), ("ash3", 0, 20)],
     "graveyard": [("grave", 0, 30), ("grave2", 0, 30), ("grave3", 0, 10)],
     "salt_flats": [("salt", 0, 20), ("salt2", 0, 40), ("salt", 1, 20)],
-    "ruined_city": [("city", 0, 10), ("city2", 0, 10), ("city", 1, 10)],
-    "canyon": [("canyon", 0, 10), ("canyon2", 0, 20), ("canyon", 1, 10)],
-    "slag_field": [("slag", 0, 20), ("slag2", 0, 60), ("slag", 1, 20)],
+    "ruined_city": [("city", 0, 10), ("city", 1, 10), ("city2", 0, 10)],
+    "canyon": [("canyon", 0, 10), ("canyon2", 0, 20), ("canyon3", 0, 30)],
+    "slag_field": [("slag", 0, 20), ("slag", 1, 20), ("slag2", 0, 60)],
     "frozen_sea": [("sea2", 0, 30), ("salt2", 0, 40), ("sea2", 1, 30)],
-    "dead_ground": [("dead", 0, 30), ("dead2", 0, 40), ("dead", 1, 30)],
+    "dead_ground": [("dead", 0, 30), ("dead", 1, 30), ("dead2", 0, 40)],
     "pylon_forest": [("pylon", 0, 20), ("pylon2", 0, 20), ("pylon", 1, 20)],
 }
+
+# ground -> (picture of open ground, how far its colours are pulled toward the landscape's own)
+GROUNDS = {
+    "ash_plain": ("ground_ash", 0.35), "graveyard": ("ground_mud", 0.55), "salt_flats": ("ground_salt", 0.3), "ruined_city": ("ground_city", 0.3), "canyon": ("canyon3", 0.2),
+    "slag_field": ("ground_slag", 0.25), "frozen_sea": ("ground_ice", 0.3), "dead_ground": ("ground_ash", 0.7), "pylon_forest": ("ground_moor", 0.45),
+}
+QUARTER, LEVEL = WIDE // 4, 160  # LEVEL: from this row down it is ground on every bearing
 
 
 def lum(p):
@@ -35,24 +44,68 @@ def lum(p):
 
 def fit(name, flip, top):
     im = Image.open(os.path.join(SRC, name + ".png")).convert("RGB").crop((0, top, W, top + H))
+    if name == "city":  # half a house at the edge would be left hanging in the fade
+        im.paste(im.crop((44, 0, 45, H)).resize((44, H)), (0, 0))
     im = im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
     return ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(0.8)).enhance(0.86)
 
 
-def strip(parts):
-    ramp = Image.new("L", (W, H), 255)
+def seam(a, b):
+    """Two pictures overlapping by FADE: whatever is dark in either of them stays solid, so no trunk or tower is left half there."""
+    dark, out = ImageChops.darker(a, b), Image.new("RGB", a.size)
     for x in range(FADE):
-        ramp.paste(int(255 * (x + 1) / (FADE + 1)), (x, 0, x + 1, H))
+        t, box = (x + 1) / (FADE + 1), (x, 0, x + 1, H)
+        mix = Image.blend(a.crop(box), dark.crop(box), min(1, t * 5)) if t < 0.5 else Image.blend(dark.crop(box), b.crop(box), max(0, t * 5 - 4))
+        out.paste(mix, box)
+    return out
+
+
+def strip(parts):
     wide = Image.new("RGB", (WIDE + FADE, H))
     for i, part in enumerate(parts):
-        wide.paste(fit(*part), (i * (W - FADE), 0), ramp if i else None)
-    # the last picture runs over the end: fade that piece into the start so the horizon closes
-    tail = wide.crop((WIDE, 0, WIDE + FADE, H))
-    back = Image.new("L", (FADE, H))
-    for x in range(FADE):
-        back.paste(255 - int(255 * (x + 1) / (FADE + 1)), (x, 0, x + 1, H))
-    wide.paste(tail, (0, 0), back)
+        im, at = fit(*part), i * (W - FADE)
+        if i:
+            im.paste(seam(wide.crop((at, 0, at + FADE, H)), im.crop((0, 0, FADE, H))), (0, 0))
+        wide.paste(im, (at, 0))
+    # the last picture runs over the end: join that piece to the start so the horizon closes
+    wide.paste(seam(wide.crop((WIDE, 0, WIDE + FADE, H)), wide.crop((0, 0, FADE, H))), (0, 0))
     return wide.crop((0, 0, WIDE, H))
+
+
+def mean(im):
+    return im.convert("RGB").resize((1, 1), Image.BOX).getpixel((0, 0))
+
+
+def ground(name):
+    """One quarter of the horizon of open ground, cut free of its sky. It is laid down four times, every second time mirrored, so both edges always meet."""
+    im = Image.open(os.path.join(SRC, name + ".png")).convert("RGB")
+    if im.height > 200:  # a whole landscape: only the floor of it, with a ragged edge
+        im = im.crop((0, im.height - 82, W, im.height))
+        cut = [int(4 + 3 * math.sin(x / 11) + 2 * math.sin(x / 3.7 + 1)) for x in range(W)]
+    else:  # the sky is one flat colour: the ground begins under the lowest pixel of it, so no scrap of sky is left under a wisp of smoke
+        sky = im.getpixel((W // 3, 2))
+        cut = [1 + max(y for y in range(66 if name == "ground_ash" else 90) if y == 0 or max(abs(a - b) for a, b in zip(im.getpixel((x, y)), sky)) < 7) for x in range(W)]
+    out = im.convert("RGBA")
+    px = out.load()
+    for x in range(W):
+        for y in range(cut[x]):
+            px[x, y] = (0, 0, 0, 0)
+        px[x, cut[x]] = (10, 10, 11, 255)
+    return out.crop((W - QUARTER, 0, W, out.height)) if name == "ground_slag" else out.crop((0, 0, QUARTER, out.height))
+
+
+def floor(im, name, pull):
+    """Lays the ground over the foot of a landscape. Returns the first row of ground every 3 degrees."""
+    piece = ImageEnhance.Brightness(ImageEnhance.Color(ground(name)).enhance(0.8)).enhance(0.86)
+    want, have = mean(im.crop((0, 170, WIDE, H))), mean(piece.crop((0, piece.height - 60, QUARTER, piece.height)))
+    bands = [b.point([max(0, min(255, int(v + (w - h) * pull))) for v in range(256)]) for b, w, h in zip(piece.split()[:3], want, have)]
+    piece = Image.merge("RGBA", bands + [piece.getchannel("A")])
+    lay = Image.new("RGBA", (WIDE, H))
+    for i in range(4):
+        lay.paste(piece.transpose(Image.FLIP_LEFT_RIGHT) if i % 2 else piece, (i * QUARTER, H - piece.height))
+    im.paste(lay, (0, 0), lay)
+    alpha = lay.getchannel("A").load()
+    return [max(next(y for y in range(H) if alpha[x + d, y]) for d in range(STEP)) for x in range(0, WIDE, STEP)]
 
 
 def skyline(im):
@@ -68,6 +121,18 @@ def skyline(im):
             y += 1
         out.append(round((160 - y) / 160, 2))
     return out
+
+
+def spokes(im):
+    """The lens hung in its ring touching nothing: six riveted spokes hold it."""
+    px, cx, cy = im.load(), 38, 34
+    for a in range(30, 390, 60):
+        dx, dy = math.cos(math.radians(a)), math.sin(math.radians(a))
+        for r2 in range(40, 70):
+            for side in range(-4, 5):
+                x, y = round(cx + dx * r2 / 2 - dy * side / 2), round(cy + dy * r2 / 2 + dx * side / 2)
+                if 0 <= x < im.width and 0 <= y < im.height and px[x, y][3] < 128:
+                    px[x, y] = (9, 11, 9, 255) if abs(side) >= 3 else (46, 50, 46, 255)
 
 
 def largest(im):
@@ -94,9 +159,16 @@ def largest(im):
 
 def silhouette(name):
     im = Image.open(os.path.join(SRC, name + ".png")).convert("RGBA")
-    if name in ("s_city", "s_crosses"):
+    if name == "s_city":
         im = im.crop((0, 0, im.width, 84))
-    if name in ("s_lander", "s_crane"):
+    if name == "s_crosses":  # only a finger of the mound: the country's own ground closes over the rest
+        im = im.crop((0, 0, 172, 78))
+    if name == "s_face":  # the head and its rubble, without the slab it was painted on
+        im = im.crop((0, 0, im.width, 62))
+    if name == "s_stilt":  # the bell hung on a rope that ended in the air
+        im.paste((0, 0, 0, 0), (0, 145, 24, im.height))
+        im.paste((0, 0, 0, 0), (0, 202, 62, im.height))
+    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face"):
         im = largest(im)
     px = im.load()
     for y in range(im.height):
@@ -119,17 +191,23 @@ def silhouette(name):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    lines = {}
-    for ground, parts in STRIPS.items():
+    lines, feet = {}, {}
+    for name, parts in STRIPS.items():
         im = strip(parts)
-        lines[ground] = skyline(im)
-        im.quantize(96, dither=0).save(os.path.join(OUT, ground + ".png"))
+        feet[name] = floor(im, *GROUNDS[name])
+        assert max(feet[name]) <= LEVEL, f"{name}: no ground at row {LEVEL} on every bearing"
+        lines[name] = skyline(im)
+        im.quantize(96, dither=0).save(os.path.join(OUT, name + ".png"))
     for f in sorted(os.listdir(SRC)):
         if f.startswith("s_") and f.endswith(".png"):
-            silhouette(f[:-4]).save(os.path.join(OUT, f))
+            shape = silhouette(f[:-4])
+            if f == "s_eye.png": spokes(shape)
+            shape.save(os.path.join(OUT, f))
     with open(os.path.join(ROOT, "data/scope/skylines.json"), "w") as out:
-        out.write('{\n  "_readme": "Written by tools/make_scope.py. How high the ground stands in the glass every 3 degrees, 0 to 1; the radar draws its clutter from it.",\n  "skylines": {\n')
+        out.write('{\n  "_readme": "Written by tools/make_scope.py. How high the ground stands in the glass every 3 degrees, 0 to 1; the radar draws its clutter from it. ground: the first row of open ground in the picture there.",\n  "skylines": {\n')
         out.write(",\n".join(f'    "{k}": {json.dumps(v)}' for k, v in lines.items()))
+        out.write("\n  },\n  \"ground\": {\n")
+        out.write(",\n".join(f'    "{k}": {json.dumps(v)}' for k, v in feet.items()))
         out.write("\n  }\n}\n")
 
 

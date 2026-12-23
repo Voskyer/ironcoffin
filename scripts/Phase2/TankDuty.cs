@@ -33,7 +33,7 @@ public partial class TankScene
 
     public void ToggleGuns()
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) return; // the log can be read while the watches run
+        if (!AtInstruments) return; // the log can be read while the watches run
         bool open = !GunsOpen;
         CloseSheets();
         GunsOpen = open;

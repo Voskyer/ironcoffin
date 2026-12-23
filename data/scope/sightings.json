@@ -25,25 +25,25 @@
       "claim": "There is nobody outside.", "note": "Count them each time. Write the number down.", "effects": { "crew": { "stress": 6 }, "threat": 5 }
     },
     {
-      "id": "relay_tower", "shape": "tower", "day_from": 3, "title": "The relay",
+      "id": "relay_tower", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "pylon_forest", "graveyard"], "shape": "tower", "day_from": 3, "title": "The relay",
       "text": "A lattice mast, taller than the periscope can frame, with one red light. Cables run from its foot into the ash in every direction. One of them runs to us.",
       "claim": "Command is seven light years away.", "note": "Command is four hundred metres away, on a pole.",
       "effects": { "flags": [ "proof_scope_relay" ], "crew": { "stress": 4 } }
     },
     {
-      "id": "our_ship", "shape": "ship", "day_from": 3, "title": "The ship we came down from",
+      "id": "our_ship", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "frozen_sea", "graveyard"], "shape": "ship", "day_from": 3, "title": "The ship we came down from",
       "text": "The drop ship. It is on the ground, canted over, its hold doors open, a few hundred metres behind us. It has been there long enough to rust through. We left it eleven days ago.",
       "claim": "Your vessel remains on station in orbit.", "note": "The pods we slept in are down here. So how long were we asleep after the drop?",
       "effects": { "flags": [ "proof_scope_ship" ], "crew": { "stress": 6 } }
     },
     {
-      "id": "city_dark", "shape": "city", "day_from": 2, "title": "A skyline",
+      "id": "city_dark", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground"], "far": true, "shape": "city", "day_from": 2, "title": "A skyline",
       "text": "Buildings. Blocks of flats, a water tower, a church, all dark, all whole. There is washing on one of the lines. It is not a battlefield. It is a town.",
       "claim": "The sector is a designated engagement zone, uninhabited.", "note": "Somebody hung that washing out.",
       "effects": { "flags": [ "proof_scope_city" ], "crew": { "stress": 4 } }
     },
     {
-      "id": "crosses", "shape": "crosses", "day_from": 5, "title": "A field of markers",
+      "id": "crosses", "grounds": ["ash_plain", "salt_flats", "dead_ground", "graveyard", "pylon_forest"], "shape": "crosses", "day_from": 5, "title": "A field of markers",
       "text": "Crosses made of track links and pipe. Hundreds, in rows too straight to be hurried. Each has a tin plate nailed to it with a hull name. One plate at the near end is blank and new.",
       "claim": "No losses have been recorded in this sector.", "note": "Somebody is keeping up with the graves. They have ours ready.",
       "effects": { "flags": [ "proof_scope_graves" ], "crew": { "stress": 7 } }
@@ -59,7 +59,7 @@
       "claim": "All units are operating independently.", "note": "They are being collected. Welded ones first.", "effects": { "crew": { "stress": 5 } }
     },
     {
-      "id": "door_frame", "shape": "door", "day_from": 7, "title": "A door, standing by itself",
+      "id": "door_frame", "grounds": ["ash_plain", "salt_flats", "frozen_sea", "dead_ground", "graveyard"], "shape": "door", "day_from": 7, "title": "A door, standing by itself",
       "text": "A door in a frame, upright in the ash, a kilometre from anything. It is open, and the light on the other side of it is daylight. Someone is standing in it with a hand on the jamb, as if deciding.",
       "claim": "The periscope optics are subject to artefacts.", "note": "It is the door of the ship's mess. It has the dent in it.",
       "effects": { "crew": { "stress": 6 }, "commander": { "stress": 5 } }
@@ -70,7 +70,7 @@
       "claim": "The enemy fields heavy walkers.", "note": "It does hunt by sound. That part was true.", "effects": { "crew": { "stress": 5 } }
     },
     {
-      "id": "tracks_ours", "shape": "tracks", "day_from": 4, "title": "Our own footprints",
+      "id": "tracks_ours", "grounds": ["ash_plain", "salt_flats", "dead_ground", "graveyard", "pylon_forest", "canyon"], "shape": "tracks", "day_from": 4, "title": "Our own footprints",
       "text": "Footprints in the ash, each the size of a house, leading away from under the periscope. They are ours: the left one has the cracked toe plate. They go out in a long circle and come back to where we are sitting.",
       "claim": "Unit 01 has held position since deployment.", "note": "We have driven a full circle and none of us remembers it.",
       "effects": { "flags": [ "proof_scope_tracks" ], "crew": { "stress": 5 } }
@@ -94,7 +94,7 @@
       "effects": { "crew": { "stress": 3 } }
     },
     {
-      "id": "empty_plain", "shape": "empty", "title": "Nothing at all",
+      "id": "empty_plain", "grounds": ["ash_plain", "salt_flats", "frozen_sea", "dead_ground"], "shape": "empty", "title": "Nothing at all",
       "text": "Ash to the horizon, flat as a table. No wrecks, no craters, no shell holes. In ten years of war nobody has fired a shot at this piece of ground.",
       "claim": "You are in the heaviest fighting of the campaign.", "note": "Not one crater.", "effects": { "flags": [ "proof_scope_no_craters" ] }
     },
@@ -104,7 +104,7 @@
       "claim": "There is nobody outside.", "note": "It is one of ours. The patch on the shoulder is ours.", "effects": { "crew": { "stress": 6 } }
     },
     {
-      "id": "tower_dark", "shape": "tower", "day_from": 8, "requires": [ "proof_scope_relay", "track:defiant" ], "title": "The relay, dark",
+      "id": "tower_dark", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "pylon_forest", "graveyard"], "shape": "tower", "day_from": 8, "requires": [ "proof_scope_relay", "track:defiant" ], "title": "The relay, dark",
       "text": "The red light on the relay mast is out. For as long as it stays out, the terminal on Deck 1 prints nothing at all.", "claim": "The relay cannot fail.",
       "note": "It can be switched off. Something out there just did it.", "effects": { "crew": { "stress": -3 }, "alignment": -3 }
     },
@@ -116,7 +116,7 @@
       "effects": { "crew": { "stress": 5 }, "flags": [ "saw_the_choir" ] }
     },
     {
-      "id": "ship_second", "shape": "ship", "day_from": 9, "title": "A second ship",
+      "id": "ship_second", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "frozen_sea"], "shape": "ship", "day_from": 9, "title": "A second ship",
       "text": "Another drop ship, newer than ours, coming down a long way off on a pillar of dust. It lands. Its hold doors open. Six hulls roll out and take station in a row.",
       "claim": "No reinforcement is scheduled.", "note": "More crews, just woken, just told there is a war on.", "effects": { "crew": { "stress": 5 } }
     },
@@ -133,7 +133,7 @@
       "effects": { "crew": { "stress": -3 }, "flags": [ "saw_magpie" ] }
     },
     {
-      "id": "city_lit", "shape": "city", "requires": [ "saw_city_dark" ], "title": "One lit window",
+      "id": "city_lit", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground"], "far": true, "shape": "city", "requires": [ "saw_city_dark" ], "title": "One lit window",
       "text": "The dark town again. Tonight one window is lit, yellow, on the third floor. A shape moves across it carrying something, and the light goes out.",
       "claim": "The town is not there.", "note": "Somebody is living up there.", "effects": { "crew": { "stress": -2 } }
     },

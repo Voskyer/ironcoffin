@@ -89,7 +89,7 @@ public partial class RoutePanel : CanvasLayer
     public override void _Process(double delta)
     {
         bool opening = Tank.Opening is { Step: OpeningStep.Route };
-        bool live = Tank.Cycle.Phase == DayPhase.Resolving; // the watches are running: look, do not touch
+        bool live = Tank.Cycle.Phase is DayPhase.Resolving or DayPhase.Action; // the watches are running: look, do not touch
         bool show = Tank.RouteOpen && (Tank.Planning || opening || live) && Tank.Sim.March.HasMission;
         _root.Visible = show;
         if (!show) return;
@@ -102,7 +102,7 @@ public partial class RoutePanel : CanvasLayer
         var m = s.March;
         if (m.Map is not { } map) return;
         View.March = m;
-        (View.Motion, View.Into, View.Walk) = (Tank.Motion, Tank.Cycle.IntoWatch, Tank.Walk);
+        (View.Motion, View.Into, View.Walk) = (Tank.Motion, Tank.Cycle.RoadPart, Tank.Walk);
         _title.Text = $"{m.Mission.Code}: {m.Mission.Title}";
         bool held = HullMotion.HeldSilent(s);
         _status.Text = held ? $"SILENT RUNNING: HULL HELD STILL{(Tank.Planning ? "  [SPACE] RESTORES POWER" : "")}" : $"{m.Status(s, HullMotion.Force(Tank.Motion) > 0f)}   {m.Km} KM WALKED";

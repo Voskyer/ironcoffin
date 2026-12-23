@@ -27,12 +27,12 @@ public sealed class HoloTrack
     /// <summary>Where the hull really is, on the same scale as <see cref="Shown"/>.</summary>
     public static float Covered(March m) => m.Map == null ? 0f : m.Map.LegsOf(m.Trail.Append(m.At).ToList()).Sum(l => l.Watches) + m.Walked;
 
-    /// <summary>`into` = how much of the present watch has gone by (0-1); `walk` = the hull's own walking rhythm.</summary>
+    /// <summary>`into` = how much of the present stretch of road is walked (0-1); she stays there when Silent Running or a card stops her; `walk` = the hull's own walking rhythm.</summary>
     public void Tick(March m, HullState hull, float into, WalkCycle walk)
     {
         if (m?.Map == null) return;
         bool moving = HullMotion.Force(hull) > 0f;
-        Shown = Covered(m) + (hull == HullState.Marching && m.Detour == 0 ? Mathf.Clamp(into, 0f, 1f) : 0f);
+        Shown = Covered(m) + (m.Detour == 0 && hull is HullState.Marching or HullState.Silent or HullState.Fighting or HullState.Ready ? Mathf.Clamp(into, 0f, 1f) : 0f);
         Place = Places(m).Where(p => Mathf.IsEqualApprox(p.at, Shown)).Select(p => p.node).DefaultIfEmpty(-1).First();
         Gait = m.Detour > 0 ? 0f : walk?.Force ?? 0f; // off the road there is no road to show her on; else it settles onto both feet as the sway of the hull dies away
         Step = Gait > 0f ? walk.Stride : 0f;

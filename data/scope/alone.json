@@ -2,7 +2,7 @@
   "_readme": "The only things to be seen while the crew is alone (Mission 1): nobody alive, nobody talking. \"alone\": true keeps them there. Fields: data/README.md.",
   "sightings": [
     {
-      "id": "alone_old_armour",
+      "id": "alone_old_armour", "grounds": ["ash_plain", "salt_flats", "ruined_city", "canyon", "slag_field", "dead_ground", "pylon_forest", "graveyard", "frozen_sea"],
       "shape": "oldtank",
       "title": "An army tank from before all this",
       "text": "Riveted sides, two little turrets, a gun no longer than a broom. The driver's flap is propped open with a boot. There is no driver, and the boot is full of ash.",
@@ -16,7 +16,7 @@
       }
     },
     {
-      "id": "alone_field_guns",
+      "id": "alone_field_guns", "grounds": ["ash_plain", "salt_flats", "ruined_city", "dead_ground", "pylon_forest", "graveyard"],
       "shape": "guns",
       "title": "Field guns, still in line",
       "text": "Six guns, wheel to wheel, muzzles down. The shells beside them are stacked as neatly as firewood. The seats have rusted to the shape of the people who sat in them.",
@@ -30,7 +30,7 @@
       }
     },
     {
-      "id": "alone_crane",
+      "id": "alone_crane", "grounds": ["ash_plain", "ruined_city", "slag_field", "graveyard"],
       "shape": "crane",
       "title": "A crane that has not finished",
       "text": "A breaker's crane over the ash, its magnet still holding half of a troop carrier. It swings a few degrees and swings back. There is no wind where it is standing.",
@@ -44,7 +44,7 @@
       }
     },
     {
-      "id": "alone_hand",
+      "id": "alone_hand", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "graveyard", "canyon"],
       "shape": "hand",
       "title": "A hand the size of a truck",
       "text": "Five steel fingers standing out of the ash, half closed, taller than a troop carrier. Whatever it belongs to is underneath, and it is not a small depth down.",
@@ -58,7 +58,7 @@
       }
     },
     {
-      "id": "alone_face",
+      "id": "alone_face", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "graveyard", "canyon"],
       "shape": "face",
       "title": "The ground has a face",
       "text": "The slope catches the light at the wrong angle, and for a second there is a brow, a cheek, an open mouth filled with drifted ash. A step later it is only a slope. The mouth is still there.",
@@ -72,7 +72,7 @@
       }
     },
     {
-      "id": "alone_crosses",
+      "id": "alone_crosses", "grounds": ["ash_plain", "salt_flats", "dead_ground", "graveyard", "pylon_forest"],
       "shape": "crosses",
       "title": "Markers, all the way to the horizon",
       "text": "Old tank tracks welded into crosses, one every few metres, in lines ruled with great care. There are no names on them. There are numbers, and the numbers are in order.",
@@ -114,7 +114,7 @@
       }
     },
     {
-      "id": "alone_nothing",
+      "id": "alone_nothing", "grounds": ["ash_plain", "salt_flats", "frozen_sea", "dead_ground", "graveyard"],
       "shape": "empty",
       "title": "A place with nothing in it",
       "text": "Flat ash, no tracks, no wrecks, no drift. A perfect circle of it, two hundred metres across. Everything else on this plain is covered in dead machines. They stop at the edge.",

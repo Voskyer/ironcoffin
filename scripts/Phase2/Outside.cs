@@ -12,9 +12,11 @@ public static class Outside
 {
     /// <summary>Degrees between two entries of a skyline.</summary>
     public const float Step = 3f;
-    static Dictionary<string, float[]> _lines;
-    static Dictionary<string, float[]> Lines => _lines ??= DataFile.Files(Periscope.Dir, new List<string>()).Select(f => f.root).Where(r => r.ContainsKey("skylines"))
-        .SelectMany(r => Sv.D(r, "skylines")).ToDictionary(p => p.Key.AsString(), p => p.Value.AsGodotArray().Select(v => v.AsSingle()).ToArray());
+    static Dictionary<string, float[]> _lines, _ground;
+    static Dictionary<string, float[]> Lines => _lines ??= Read("skylines");
+    static Dictionary<string, float[]> Grounds => _ground ??= Read("ground");
+    static Dictionary<string, float[]> Read(string key) => DataFile.Files(Periscope.Dir, new List<string>()).Select(f => f.root).Where(r => r.ContainsKey(key))
+        .SelectMany(r => Sv.D(r, key)).ToDictionary(p => p.Key.AsString(), p => p.Value.AsGodotArray().Select(v => v.AsSingle()).ToArray());
 
     public static IEnumerable<string> All => Lines.Keys;
     public static bool Exists(string vista) => Lines.ContainsKey(vista) && Art.Exists("scope/" + vista);
@@ -30,4 +32,7 @@ public static class Outside
 
     /// <summary>How high the ground stands on a bearing, 0 (open to the horizon) to 1.</summary>
     public static float Height(string vista, float bearing) => Lines.TryGetValue(vista, out var line) && line.Length > 0 ? line[Mathf.PosMod(Mathf.FloorToInt(bearing / Step), line.Length)] : 0f;
+
+    /// <summary>The first row of open ground in the picture on a bearing: whatever stands there must have its feet below it.</summary>
+    public static float GroundTop(string vista, float bearing) => Grounds.TryGetValue(vista, out var line) && line.Length > 0 ? line[Mathf.PosMod(Mathf.FloorToInt(bearing / Step), line.Length)] : float.MaxValue;
 }

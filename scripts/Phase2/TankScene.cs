@@ -71,6 +71,7 @@ public partial class TankScene : Node2D
         Cycle.WatchStarted += SendToWatch;
         Cycle.WatchSettled += SettleWatch;
         Cycle.WatchResolved += ListenIn;
+        Cycle.WatchResolved += Scope.Crossed;
         Cycle.PlanningStarted += BeginPlanning;
         Cycle.StationsHeld += HoldAtStations;
         Cycle.CourseWanted += WantCourse;
@@ -136,8 +137,12 @@ public partial class TankScene : Node2D
         }
     }
 
+    /// <summary>Set by Main: a watch on the road lasts as long as Options say. Off for the checks, which run at their own speed.</summary>
+    public bool Paced;
+
     public override void _Process(double delta)
     {
+        if (Paced) Cycle.RoadDelay = Settings.WatchSeconds;
         Tick(delta);
         var move = new Vector2(KeyAxis(Key.D) - KeyAxis(Key.A), KeyAxis(Key.S) - KeyAxis(Key.W));
         if (!RadioOpen && !ScopeOpen) View.Pan(move, (float)delta); // A/D turn the dial or the periscope while one is open
@@ -162,8 +167,8 @@ public partial class TankScene : Node2D
         foreach (var c in Crew)
         {
             if (c.Inert) continue;
-            // outside planning, posts are taken by the shift schedule (TankRoutine), not by arriving
-            if (c.StepMove(dt) && c.AssignedStation != null && Planning) c.OnStation = true;
+            // a post is taken the moment somebody reaches it: a watch on the road is long, and the radar must not be dark for the whole of it
+            if (c.StepMove(dt) && c.AssignedStation != null && (Planning || TakesPost(c))) c.OnStation = true;
         }
         Opening?.Tick((float)dt);
         TickIncoming((float)dt);
@@ -230,14 +235,14 @@ public partial class TankScene : Node2D
                 case Key.Enter or Key.KpEnter when GunsOpen: GunsOpen = false; break;
                 case Key.Enter or Key.KpEnter when RouteOpen: CloseRoute(); break;
                 case Key.Enter or Key.KpEnter when IntercomOpen: ToggleIntercom(); break;
-                case Key.G when AtInstruments || Cycle.Phase == DayPhase.Resolving: ToggleGuns(); break;
+                case Key.G when AtInstruments: ToggleGuns(); break;
                 case Key.M: ToggleRoute(); break;
                 case Key.I: ToggleIntercom(); break;
                 case Key.F when Selected != null: OpenFile(Selected); break;
                 case Key.Z when Planning: ToggleDuty(); break;
                 case Key.T when AtInstruments: ToggleRadio(); break;
-                case Key.L when Planning: OpenDossier(); break;
-                case Key.K when Planning: OpenCodex(); break;
+                case Key.L when AtInstruments: OpenDossier(); break;
+                case Key.K when AtInstruments: OpenCodex(); break;
                 case Key.V when AtInstruments: ToggleScope(); break;
                 case Key.P when AtInstruments: PingRadar(); break;
                 case Key.Key1: case Key.Kp1: SetDeck(0); break;

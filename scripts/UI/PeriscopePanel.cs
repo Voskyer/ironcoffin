@@ -18,6 +18,7 @@ public partial class PeriscopePanel : CanvasLayer
     ProgressBar _charge, _focus;
     Button _ping, _mark, _tell;
     readonly Dictionary<string, Button> _keys = new();
+    PeriscopeView _glass;
     Record _last;
 
     Periscope Scope => Tank.Scope;
@@ -68,7 +69,7 @@ public partial class PeriscopePanel : CanvasLayer
     Control Eyepiece()
     {
         var port = new SubViewport { Size = new Vector2I(PeriscopeView.Res, PeriscopeView.Res), Disable3D = true, RenderTargetUpdateMode = SubViewport.UpdateMode.WhenParentVisible };
-        port.AddChild(new PeriscopeView { Scope = Scope, Sim = Tank.Sim });
+        port.AddChild(_glass = new PeriscopeView { Scope = Scope, Sim = Tank.Sim });
         var glass = new TextureRect
         {
             CustomMinimumSize = new Vector2(PeriscopeView.Res * 2, PeriscopeView.Res * 2), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
@@ -135,7 +136,7 @@ public partial class PeriscopePanel : CanvasLayer
 
     public override void _Process(double delta)
     {
-        bool show = Tank.Cycle.AtInstruments && Tank.ScopeOpen;
+        bool show = Tank.AtInstruments && Tank.ScopeOpen;
         if (_root.Visible && !show) { Sfx.I?.StopLoops("static"); _last = null; }
         _root.Visible = show;
         if (!show) return;
@@ -151,6 +152,7 @@ public partial class PeriscopePanel : CanvasLayer
 
     void ShowGlass()
     {
+        _glass.Bob = Tank.Walk.Offset(0, IronCoffin.Core.Settings.Rumble).Y;
         var s = Tank.Sim;
         var fix = Scope.InReticle;
         _bearing.Text = $"BEARING {Scope.Bearing:000}";

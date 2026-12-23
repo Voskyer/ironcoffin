@@ -94,7 +94,7 @@ public partial class TankScene
     /// <summary>Open the comms console straight on the COMMS LOG / DOSSIER page.</summary>
     public void OpenDossier()
     {
-        if (!Planning) return;
+        if (!AtInstruments) return;
         if (!RadioOpen) ToggleRadio();
         ShowDossier = true;
         ShowCodex = false;
@@ -103,8 +103,9 @@ public partial class TankScene
     /// <summary>Open the comms console on the CODEX.</summary>
     public void OpenCodex()
     {
-        if (!Planning) return;
+        if (!AtInstruments) return;
         if (!RadioOpen) ToggleRadio();
+        ShowDossier = false;
         ShowCodex = true;
     }
 
@@ -149,6 +150,7 @@ public partial class TankScene
 
     void Interrupt(GameEvent card)
     {
+        if (Cycle.Phase == DayPhase.Resolving) { Refuse("Not while the watch is running. Do it when the clock stands."); return; }
         if (!Cycle.Interrupt(card)) return;
         CloseSheets();
     }

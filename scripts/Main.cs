@@ -93,7 +93,7 @@ public partial class Main : Node
         if (Ship != null) { Ship.QueueFree(); Ship = null; }
         State.Phase = GamePhase.Tank;
         if (App.I != null) App.I.Ambience.Mood = AmbienceMood.Tank;
-        Tank = new TankScene { Run = State, Sfx = Sfx, Name = "TankScene", Loaded = loaded, DayStarted = AutoSave, OpenOnDispatch = loaded == null && (PlayOpening || !InstantTransitions) };
+        Tank = new TankScene { Run = State, Sfx = Sfx, Name = "TankScene", Loaded = loaded, DayStarted = AutoSave, Paced = !InstantTransitions, OpenOnDispatch = loaded == null && (PlayOpening || !InstantTransitions) };
         Tank.Lost += msg => { State.Phase = GamePhase.GameOver; ShowOverlay(msg, true); };
         AddChild(Tank);
     }

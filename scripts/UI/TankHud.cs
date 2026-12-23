@@ -174,7 +174,7 @@ public partial class TankHud : CanvasLayer
             DayPhase.Briefing => s.StandingDown ? "STAND-DOWN: FIRST MEAL" : "BREAKFAST BRIEFING",
             DayPhase.Planning => s.AtStations ? "BATTLE STATIONS (PAUSED)" : "PLANNING (PAUSED)",
             DayPhase.Resolving when s.StandingDown => $"STAND-DOWN - {c.WatchLabel}",
-            DayPhase.Resolving => $"RESOLVING - {c.WatchLabel}",
+            DayPhase.Resolving => $"{(Tank.Motion == HullState.Marching ? "UNDER WAY" : "WATCH RUNNING")} - {c.WatchLabel}",
             DayPhase.Action => $"CLOCK STOPPED - {c.WatchLabel}",
             DayPhase.Event => $"EVENT - {c.WatchLabel}",
             DayPhase.Opening => "BATTLE STATIONS",
@@ -189,7 +189,7 @@ public partial class TankHud : CanvasLayer
 
         for (int i = 0; i < _tabs.Length; i++) UiKit.Lit(_tabs[i], i == Rooms.Main(Tank.CurrentDeck));
         _deckName.Text = "> " + Tank.Decks[Tank.CurrentDeck].Name;
-        bool plan = Tank.Planning, hands = c.AtInstruments;
+        bool plan = Tank.Planning, hands = c.HandsFree;
         _left.Visible = _right.Visible = c.Phase is not (DayPhase.Briefing or DayPhase.Opening);
         _care.Disabled = !plan || s.AtStations;
         UiKit.Lit(_care, plan && Tank.CareOpen);
@@ -202,20 +202,20 @@ public partial class TankHud : CanvasLayer
         UiKit.Lit(_radio, hands && Tank.RadioOpen);
         _scope.Disabled = !hands;
         UiKit.Lit(_scope, hands && Tank.ScopeOpen);
-        _guns.Disabled = !(hands || c.Phase == DayPhase.Resolving);
+        _guns.Disabled = !hands;
         UiKit.Lit(_guns, Tank.GunsOpen);
-        _map.Disabled = !(hands || c.Phase == DayPhase.Resolving) || !s.March.HasMission;
+        _map.Disabled = !hands || !s.March.HasMission;
         UiKit.Lit(_map, Tank.RouteOpen);
-        _pipe.Disabled = !(hands || c.Phase == DayPhase.Resolving);
+        _pipe.Disabled = !hands;
         UiKit.Lit(_pipe, Tank.IntercomOpen || Tank.Incoming != null);
         _silent.Disabled = !hands;
         _silent.Text = s.SilentRunning ? "RESTORE POWER [SPACE]" : "SILENT RUNNING [SPACE]";
         UiKit.Lit(_silent, s.SilentRunning, UiKit.Alarm);
         _silentStripe.Visible = s.SilentRunning;
-        _endDay.Disabled = !hands;
+        _endDay.Disabled = !c.AtInstruments;
         _endDay.Text = c.Phase == DayPhase.Action ? s.OnRange ? "WAIT A WATCH [ENTER]" : "CARRY ON [ENTER]" : s.MustPlot ? "PLOT THE COURSE [M]" : HullMotion.HeldSilent(s) ? "WAIT IN SILENCE [ENTER]" : s.AtStations ? "WALK ON [ENTER]" : "END DAY [ENTER]";
         _progress.Text = c.Phase is DayPhase.Resolving or DayPhase.Event or DayPhase.Action
-            ? $"WATCH {Mathf.Min(s.Watch + 1, s.WatchesPerDay)}/{s.WatchesPerDay}  " + new string('#', s.Watch * 4).PadRight(s.WatchesPerDay * 4, '.')
+            ? $"WATCH {Mathf.Min(s.Watch + 1, s.WatchesPerDay)}/{s.WatchesPerDay}  " + new string('#', Mathf.Min(s.WatchesPerDay * 4, s.Watch * 4 + Mathf.FloorToInt(c.IntoWatch * 4f))).PadRight(s.WatchesPerDay * 4, '.') + (c.WatchLeft >= 0f && Tank.Paced ? $"  {Mathf.CeilToInt(c.WatchLeft) / 60}:{Mathf.CeilToInt(c.WatchLeft) % 60:00}" : "")
             : "";
 
         var p = Tank.Aegis.Pending;

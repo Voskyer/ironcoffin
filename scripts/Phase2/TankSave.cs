@@ -108,13 +108,14 @@ public sealed partial class DayCycle
     /// <summary>Saving is offered at the terminal, at breakfast and while planning; never in the middle of a watch.</summary>
     public bool CanSave => Savable(Phase);
 
-    public Dict Capture() => new() { ["phase"] = Phase.ToString(), ["last_outcome"] = LastOutcome, ["briefing"] = Briefing.Capture() };
+    public Dict Capture() => new() { ["phase"] = Phase.ToString(), ["last_outcome"] = LastOutcome, ["road_part"] = RoadPart, ["briefing"] = Briefing.Capture() };
 
     /// <summary>Put the day back where it was saved. No start-of-phase events fire: their effects are already in the save.</summary>
     public void Restore(Dict d, Func<string, CrewMember> who)
     {
         Phase = Enum.TryParse<DayPhase>(Sv.S(d, "phase"), out var p) && Savable(p) ? p : DayPhase.Planning;
         LastOutcome = Sv.S(d, "last_outcome");
+        RoadPart = Math.Clamp(Sv.F(d, "road_part"), 0f, 1f); // none in a save from before v0.24
         Current = null;
         Briefing.Restore(Sv.D(d, "briefing"), who);
     }

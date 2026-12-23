@@ -68,7 +68,7 @@ public static class SceneStoryTests
 
         if (scope.Field.FirstOrDefault(f => f.What.Contact) is { } contact)
         {
-            sim.Threat.Active = true;
+            sim.Threat.Active = true; sim.Threat.Kind = Phase2.Threat.Kinds[0]; sim.Threat.Scene = "";
             Check("periscope: the radar contact can be seen with your own eyes, on the radar's bearing",
                 scope.Visible().Any(f => f.What == contact.What && Mathf.IsEqualApprox(f.Bearing, sim.Threat.Bearing)));
             sim.Threat.Active = false;

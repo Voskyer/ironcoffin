@@ -80,6 +80,7 @@ public partial class TankScene
             taken.Add(goal);
             c.Speed = ShiftChangeSpeed;
             c.SetPath(Pathfinder.FindPath(Decks, c.GridPos, goal));
+            c.OnStation = c.GridPos == goal && TakesPost(c);
         }
         foreach (var u in Crew.Where(c => c.IsSteward && !c.Inert && c.Post != null))
         {
@@ -87,6 +88,9 @@ public partial class TankScene
             SendTo(u, u.Post.Value);
         }
     }
+
+    /// <summary>They are at the post this watch has given them, and it is their shift.</summary>
+    bool TakesPost(CrewMember c) => Cycle.HandsFree && c.Post is { } p && c.GridPos == p && (c.IsSteward || Sim.OnShift(c, Sim.Watch));
 
     /// <summary>The watch is about to resolve: nobody is left walking.</summary>
     void SettleWatch()

@@ -110,7 +110,7 @@ public partial class IntercomPanel : CanvasLayer
 
     public override void _Process(double delta)
     {
-        bool can = Tank.Cycle.Phase is DayPhase.Planning or DayPhase.Resolving;
+        bool can = Tank.AtInstruments;
         _root.Visible = can && Tank.IntercomOpen;
         Toast(can && !Tank.IntercomOpen && !Tank.RouteOpen && Tank.FileOn == null ? Tank.Incoming : null);
         if (!_root.Visible) { _shown = null; return; }

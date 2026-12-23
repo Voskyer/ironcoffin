@@ -25,7 +25,7 @@ public partial class TankScene
     public void OpenFile(CrewMember c)
     {
         if (c == null || !Shown(c)) return;
-        if (Cycle.Phase is not (DayPhase.Briefing or DayPhase.Planning or DayPhase.Resolving)) { Refuse("The files open once this has been dealt with."); return; }
+        if (Cycle.Phase is not (DayPhase.Briefing or DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) { Refuse("The files open once this has been dealt with."); return; }
         if (FileOn == c) return;
         CareOpen = RadioOpen = DutyOpen = GunsOpen = RouteOpen = IntercomOpen = false;
         CloseScope();
@@ -67,7 +67,7 @@ public partial class TankScene
     }
 
     /// <summary>Why nobody can be talked to at the moment, or null.</summary>
-    public string TalkRefusal(CrewMember c) => TalkBook.Silent(Sim, c) ?? (Planning ? null : Cycle.Phase == DayPhase.Briefing ? "The whole table is listening. Talk to them alone once the day is being planned." : "Everybody is at work. Talk to them while the day is still being planned.");
+    public string TalkRefusal(CrewMember c) => TalkBook.Silent(Sim, c) ?? (Cycle.Phase == DayPhase.Briefing ? "The whole table is listening. Talk to them alone once the day is being planned." : !AtInstruments ? "Not now. Something else wants your answer first." : !Planning && c.Activity == Activity.Sleeping ? "Asleep. Let them have it." : null);
 
     /// <summary>Raise a subject with the person whose file is open. False if it was refused.</summary>
     public bool Talk(string subject)
