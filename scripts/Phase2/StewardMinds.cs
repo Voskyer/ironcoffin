@@ -68,12 +68,16 @@ public sealed partial class TankSim
         }
     }
 
+    public const string UnitsBegin = "unit_receipt";
+
     /// <summary>Morning: WARDEN's mood swings, one thing done in the zone a unit was given, and what they said to each other in the night.</summary>
     List<string> MindsMorning()
     {
         var said = new List<string>();
         var up = Stewards.Where(Awake).ToList();
         if (up.Count == 0) { Story.WardenDrift = 0; return said; }
+        // the first of the cards that follow them through the campaign; each one sends the next (data/aegis/events_units.json)
+        if (!StewardLinkCut && Story.Flags.Add("units_begun")) Story.Schedule(UnitsBegin, Day + 1);
         bool loose = !StewardLinkCut && Story.Stage >= StewardStage.Logging;
         Story.WardenDrift = loose && Roll() < 0.3 + Story.Pressure * 0.02 ? 1 : 0;
         foreach (var unit in up.Where(u => !ObeysCommander(u) && u.Id == WardenId))

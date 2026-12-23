@@ -22,7 +22,7 @@
         "text": "There is nothing green in our sector, you type. There is a pause of eleven minutes. THAT IS WHAT WE SAID, it prints.",
         "effects": { "compliance": -8, "alignment": -8, "others": {"trust": 4}, "schedule": [{"id": "ally_gift", "days": 3}] }
       },
-      "defer": { "text": "You ask which shade of green.", "effects": {} }
+      "defer": { "text": "You ask it to confirm the colour. There are four greens on her, and it takes four forms.", "effects": {} }
     },
     {
       "id": "50-LEDGER",
@@ -36,7 +36,7 @@
         "text": "You list them. As many as you could see, and what they were wearing. The printer accepts every line and gives no receipt.",
         "effects": { "compliance": -8, "alignment": -6, "others": {"trust": 3} }
       },
-      "defer": { "text": "You ask for a longer form.", "effects": {} }
+      "defer": { "text": "You ask for a form with room for names.", "effects": {} }
     },
     {
       "id": "51-HEADING",
@@ -50,7 +50,7 @@
         "text": "You decline to understand. It is the first time anybody has ever done that, and for a full minute it prints nothing but the date.",
         "effects": { "compliance": -6, "alignment": -5, "others": {"trust": 2}, "flags": ["proof_heading"] }
       },
-      "defer": { "text": "You ask it to repeat the question. It asks you to repeat the answer.", "effects": {} }
+      "defer": { "text": "You ask it to print the question again. It does, word for word, every hour until lights out.", "effects": {} }
     },
     {
       "id": "52-TITHE",
@@ -64,7 +64,7 @@
         "effects": { "compliance": 9, "rations": -6, "alignment": 3, "others": {"trust": -3} }
       },
       "defy": {
-        "text": "You keep it. Something passes in the night, long and slow and on many feet. It stops, after all. For about as long as it takes to count.",
+        "text": "You keep it. Something passes in the night, long and slow and on many feet. It was not supposed to stop. It stops for about as long as it takes to count nine people.",
         "effects": { "compliance": -9, "alignment": -4, "crew": {"stress": 5} }
       },
       "defer": { "text": "You ask how many mouths. ONE, it says.", "effects": {} }
@@ -101,7 +101,7 @@
         "text": "NO, you type. After some thought you add: WE LIVE HERE. {survivor} asks for a copy of that.",
         "effects": { "compliance": -9, "alignment": -9, "others": {"trust": 5}, "crew": {"stress": -4} }
       },
-      "defer": { "text": "You ask when. It says you will be told by the next crew.", "effects": {} }
+      "defer": { "text": "You ask for the date. NO DATE HAS BEEN SET, it prints again. LEAVE THE BUNKS MADE.", "effects": {} }
     }
   ]
 }

@@ -58,7 +58,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
   "compliance": -8, "alignment": -10, "steward_pressure": 4,
   "rations": 4, "water": -2, "pucks": 0, "coolant": -10, "shells": -1, "medkits": 1, "batteries": -1, "tapes": 1, "spares": 1, "fuel": 1, "ammo": 2,
   "noise": 15, "heat": 10, "hull": -5, "cold": 20, "quota_days": 3, "threat": 10,
-  "march_delay": 1, "march_calm": 2, "contact": { "kind": "ENEMY WALKER", "range": 65 },
+  "march_delay": 1, "march_calm": 2, "guests": 5, "contact": { "kind": "ENEMY WALKER", "range": 65 },
   "ping": true, "mission": "next", "overnight": ["ally"],
   "crew": { "stress": 5, "trust": -3 },
   "who": { "okafor": { "trust": -10, "resentment": 8 } },
@@ -79,6 +79,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `stewards`: `discover` (found, left off), `activate`, `sleep`, `cut` (control cable pulled: they obey the Commander for good).
 - `rescue` brings the abandoned crewmate aboard, `exile` puts the least trusting crewmate out, `ghost` puts a false contact on the radar for the day, `threat` moves the real contact closer, `unlock` reopens stations a Steward sealed.
 - `march_delay` keeps the hull standing for that many watches, `march_calm` makes encounters rarer for that many, `contact` puts a new contact on the radar at that range (nothing happens if there already is one). A `kind` listed under `classes` in `balance/gunnery.json` is harder or easier to hit and hits harder or softer.
+- `guests` lifts or lowers the spirits of everybody from the Small Mercy who is aboard (nothing happens if nobody is).
 - `ping` shows an unknown blip on the radar that is no enemy, `mission` gives a mission by id (`next` = the one that follows), `overnight` marks something for the crew to talk about at the next meal.
 - `detour` takes the hull off its road for `watches` watches, flat out, and raises the event `then` when she gets there; the mission's road waits where it was left. `board` starts the 90 seconds inside the Small Mercy as soon as the card is closed (words for it: `lore/mercy.json`). Never show or describe what brought her down (CLAUDE.md lock 31).
 - `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
@@ -118,7 +119,7 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 
 `when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead, what is found in Yard Access and in the ammunition vault). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
 
-**`"outside": true` on an option** (events, encounters, halt events, services, missions) = somebody has to leave the hull for it. It is greyed with the reason until the cargo lift is mended, and takes the lift down and up when chosen. Every card needs one option without it. **`"waits": [..]` on a `watch` event** = once it is due it stays due, however late, until these hold (`requires` would drop it).
+**`"outside": true` on an option** (events, encounters, halt events, services, missions) = somebody has to leave the hull for it. It is greyed with the reason until the cargo lift is mended, and takes the lift down and up when chosen. Every card needs one option without it. **`"waits": [..]` on a `watch` event** = once it is due it stays due, however late, until these hold (`requires` would drop it). Use it with `missions>=2` for something that must not come before a certain mission. **Story threads (v0.27):** `aegis/events_apart|seals|lantern|guests|units.json`; anything that needs Pell and Strand aboard must be in the `cancel` list of every answer that clears `stow_here`.
 
 `steward_acts` in `events_stewards.json` are what the Stewards do in the morning: `{ "id", "stage": "Logging" | "Interfering" | "Lockdown", "text", "effects", "requires" }`.
 

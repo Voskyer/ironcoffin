@@ -2,6 +2,18 @@
   "id": "brandt",
   "manner": "Gallows humour in short sentences. Calls the Commander 'boss'. Wants to shoot something or be given a drink, and is kinder than he lets on.",
   "lines": {
+    "vault": [
+      "Slept badly. Turns out I've been snoring on top of the biggest bomb on the continent. You'd think they'd have put up a sign.",
+      "I've been saving shells, boss. Counting them. Going without. And there were two hundred of the things through the wall, all dressed up with nowhere to go."
+    ],
+    "old_crew": [
+      "The old boy says that my seat squeaks because a fella called Osk broke it, laughing. I was going to fix that squeak. I'm not going to fix it now.",
+      "I asked Strand if she wanted a go on the bolters, cheer her up a bit. She said, no thanks, but could she have the noise off? I turned the noise off."
+    ],
+    "guests": [
+      "We've been comparing dents, them and me. They've got one from this gun. I bought them a drink. What else do you do?",
+      "They clean up after themselves. They clean up after me. I'm not used to it, boss. I keep thinking that I've been robbed."
+    ],
     "hunger": [
       "You want my hands steady on that gun? Put something in my stomach.",
       "I dreamed about a sausage, boss. It left me. For another man.",
@@ -143,6 +155,7 @@
     ],
     "mercy": ["I had both guns on it and all the lamps, and I couldn't have told you which way up it was. I don't want to talk about it. I'd like to stand near somebody, if that's all right."],
     "ledger": [
+      "If I ever meet the lad who loads for the other side, I'm going to ask him what they tell him about us. I bet it's the same speech. I bet it's word for word.",
       "Fifty-eight out of sixty-one. I've been shot at with my own stuff, boss. I've probably shot at somebody with it as well.",
       "I went and looked at the bottom of a shell. Yard 12. I put it back very gently. I don't know why. It didn't do anything."
     ],

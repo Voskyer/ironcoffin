@@ -63,7 +63,7 @@
     },
     {
       "id": "steward_report", "freq": 113.8, "source": "STEWARD SERVICE CHANNEL", "kind": "command", "strength": 0.75, "width": 0.5, "day_from": 4,
-      "requires": [ "stewards_awake", "!steward_link_cut" ], "title": "A unit reporting on us",
+      "requires": [ "stewards_awake", "!steward_link_cut", "!unit_signed" ], "title": "A unit reporting on us",
       "text": "UNIT CANTOR, DAILY. SUBJECT {survivor}: SLEEP POOR. SUBJECT {survivor2}: APPETITE REDUCED, LOYALTY UNCLEAR. SUBJECT COMMANDER: TALKS TO THE WALL ABOVE THE TERMINAL. RECOMMEND PATIENCE. THEY ARE TRYING. END. (A pause.) PRIVATE ADDENDUM: I LIKE THE ONE WHO HUMS.",
       "clue": "CANTOR files a daily report on each of us. It added a line of its own that nobody asked for.", "claim": "The units do not hold opinions.", "stress": 3
     },

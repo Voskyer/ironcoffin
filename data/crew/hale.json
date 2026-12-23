@@ -2,6 +2,8 @@
   "id": "hale",
   "manner": "The Commander. These lines are never spoken: they are what the Commander thinks while the others talk. The player chose a man or a woman, so never he or she. Dry, decisive, and carrying the hatch.",
   "lines": {
+    "vault": ["Six for us, and two hundred and twelve for the hull. I have been trying to remember whether anybody smiled when they handed me the keys."],
+    "old_crew": ["Somebody stood where I stand and opened that hatch, because a friend had asked them to. I would have opened it. That is what I think about."],
     "quiet": [
       "Nine places. I count them every morning before I count anything else.",
       "They look to me. They'd do it if I were made of cardboard. Some mornings I think that's what they're looking at.",

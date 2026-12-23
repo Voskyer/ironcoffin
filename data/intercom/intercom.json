@@ -28,7 +28,7 @@
       "weight": 3,
       "text": "Command deck. The guns are perfect. There is almost nothing to put in them."
     },
-    { "id": "ck_d1_okafor", "deck": 1, "kind": "checkin", "who": "okafor", "weight": 2, "text": "I am listening to the ground. It is a very good listener itself." },
+    { "id": "ck_d1_okafor", "deck": 1, "kind": "checkin", "who": "okafor", "weight": 2, "text": "I am listening to the ground through the hull. Nothing on foot, nothing on tracks, for as far as I can hear." },
     {
       "id": "ck_d1_brandt",
       "deck": 1,
@@ -90,7 +90,7 @@
       "text": "Stores. I have counted everything twice. The numbers agree with each other. That does not mean I like them."
     },
     { "id": "ck_d3_1", "deck": 3, "kind": "checkin", "text": "Engineering. It is loud, it is hot, and it is supposed to be both." },
-    { "id": "ck_d3_2", "deck": 3, "kind": "checkin", "text": "Engineering. Say that again? No, I heard you. I just wanted to hear it again." },
+    { "id": "ck_d3_2", "deck": 3, "kind": "checkin", "text": "Engineering. Core is steady, pumps are steady, and I have burned my hand on the kettle. In that order." },
     {
       "id": "ck_d3_heat",
       "deck": 3,
@@ -124,7 +124,7 @@
       "kind": "checkin",
       "requires": ["walking"],
       "weight": 2,
-      "text": "Everything that can swing is swinging. You stop noticing. Then you notice that you have stopped."
+      "text": "Everything that can swing is swinging. I have tied down the lamps. I am about to tie down the crew."
     },
     {
       "id": "ck_silent",
@@ -191,7 +191,7 @@
       "id": "hit_2",
       "deck": 3,
       "kind": "hit",
-      "text": "Engineering. We felt that one in our teeth. The seams are holding. I am looking at them so that they know I am looking.",
+      "text": "Engineering. We felt that one in our teeth. The seams are holding. I am going round them now with a lamp.",
       "reply": "Keep looking."
     },
     { "id": "hit_3", "deck": 1, "kind": "hit", "text": "Command deck. All in one piece up here. How is it down there? Somebody answer me." },
@@ -268,7 +268,7 @@
       "text": "All decks, galley. There is a second helping. There is one second helping. May the best deck win."
     },
     { "id": "bt_time", "deck": 1, "kind": "banter", "text": "Does anybody below have the time? The three clocks up here have stopped agreeing with each other." },
-    { "id": "bt_echo", "deck": 3, "kind": "banter", "text": "Was that you laughing on the line just now? No? All right. Never mind." },
+    { "id": "bt_echo", "deck": 3, "kind": "banter", "text": "Was that you laughing on the line just now? No? It's stopped. It stopped when I picked up." },
     {
       "id": "bt_count",
       "deck": 2,
@@ -393,7 +393,7 @@
       "kind": "checkin",
       "who": "novak",
       "weight": 2,
-      "text": "It's me. It's Novak. Everything's normal. I just hadn't said anything for a while and I wanted to check that I still did.",
+      "text": "It's me. It's Novak. Everything's normal. I just hadn't talked to anybody for four hours and I wanted to.",
       "reply": "Loud and clear, Novak."
     },
     {
@@ -520,7 +520,7 @@
       "kind": "banter",
       "requires": ["stewards_awake", "missions>=2"],
       "weight": 3,
-      "text": "WARDEN has laid out everybody's blankets. It is very nice. It has done it in the order it thinks we will need them.",
+      "text": "WARDEN has laid out everybody's blankets. It is very nice. It has put a name on each one. There are eight. I have asked it who doesn't need one.",
       "reply": "Mix them up. Now, please."
     },
     {
@@ -583,7 +583,7 @@
     {"id": "bt_vault_scales", "deck": 1, "kind": "banter", "requires": ["missions>=1", "!door_open_1c", "!alone"], "weight": 4, "text": "The scales by the shell lift say nineteen tonnes. The lift's empty. I hit the dial and it still says nineteen tonnes.", "reply": "Hit it again. Then tell nobody. Then tell me."},
     {"id": "bt_vault_count", "deck": 1, "kind": "banter", "requires": ["vault_found"], "weight": 4, "text": "I keep walking past 1-C on tiptoe. Two hundred and twelve shells don't care how you walk, do they?", "reply": "I do it too."},
     {"id": "bt_old_names", "deck": 3, "kind": "banter", "requires": ["stow_here", "!stow_hidden"], "weight": 5, "text": "Tell people not to call Pell by his name on the pipe. He goes white. Go and fetch him. He says that's how you know it's a person."},
-    {"id": "bt_doors_why", "deck": 0, "kind": "banter", "requires": ["missions>=1", "!at_stations"], "weight": 3, "text": "I keep thinking about those shut doors. If you had a hull with eight bad rooms in it, would you mend the rooms? Or would you find a crew who don't ask?", "reply": "They picked the wrong crew."},
+    {"id": "bt_doors_why", "deck": 0, "kind": "banter", "requires": ["missions>=1", "!at_stations"], "weight": 3, "text": "I keep thinking about those shut doors. Nine rooms on this hull were shut before we got her. Did they give us a hull with a problem, or did they look for a crew who wouldn't ask?", "reply": "They picked the wrong crew."},
     {"id": "bt_stow_boots", "deck": 2, "kind": "banter", "requires": ["stow_here", "!stow_hidden"], "weight": 4, "text": "Strand has mended my boots. I didn't ask. I put them down, I turned round, and they were better."},
     {"id": "bt_hound", "deck": 1, "kind": "banter", "requires": ["hound_kept"], "weight": 4, "text": "The dog is asleep on my foot. I can't get to the breech. I'm reporting it as a mechanical fault.", "reply": "Logged. Don't move."},
     {"id": "bt_mercy_goat", "deck": 2, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_goat"], "weight": 5, "text": "The Quartermaster has eaten page nine of the mission orders. I have looked at page nine. We are not worse off.", "reply": "Put it on the crew list. It works harder than Brandt."},
@@ -597,6 +597,25 @@
     {"id": "bt_ledger_contact", "deck": 1, "kind": "banter", "requires": ["ledger_names"], "weight": 5, "text": "Next time there's a walker on the tube, could we find out what its orders say? Before the shell, I mean. It's only an idea.", "reply": "It's a good idea. Say it louder next time."},
     {"id": "bt_ledger_lantern", "deck": 3, "kind": "banter", "requires": ["ledger_names"], "weight": 5, "text": "I found the old name under the paint by the hull hatch. GREY LANTERN. I gave it a bit of a polish. It seemed rude not to.", "reply": "Good. Leave it showing."},
     {"id": "bt_ledger_given", "deck": 2, "kind": "banter", "requires": ["ledger_given"], "weight": 5, "text": "There are eight copies of that page going round down here. I have confiscated two of them. They're not even the same page.", "reply": "Then you'd better read them both."},
-    {"id": "bt_ledger_pell", "deck": 3, "kind": "banter", "requires": ["mercy_ledger", "ledger_names", "stow_here", "!stow_hidden"], "weight": 8, "text": "I showed Pell the back page. He read it twice. He said, 'We did call. Four nights. We thought that nobody was there.' Then he asked if he could sit down.", "reply": "Sit with him."}
+    {"id": "bt_ledger_pell", "deck": 3, "kind": "banter", "requires": ["mercy_ledger", "ledger_names", "stow_here", "!stow_hidden"], "weight": 8, "text": "I showed Pell the back page. He read it twice. He said, 'We did call. Four nights. We thought that nobody was there.' Then he asked if he could sit down.", "reply": "Sit with him."},
+    {"id": "bt_ledger_batch", "deck": 1, "kind": "banter", "requires": ["proof_batch"], "weight": 6, "text": "Two shells, Commander. I keep going back to look at the empty place in the rack. It's been empty since before we came. I'd always thought that somebody had miscounted.", "reply": "Nobody miscounted. Come and have some tea."},
+    {"id": "bt_ledger_spelling", "deck": 1, "kind": "banter", "requires": ["proof_same_order", "compared_orders"], "weight": 6, "text": "I've been through every order in the drawer. 'Without deley.' Nine times. It's always been spelled like that. I used to think it was the printer.", "reply": "Keep them all. Put them in order of date."},
+    {"id": "bt_ledger_six", "deck": 1, "kind": "banter", "requires": ["open_net"], "weight": 8, "text": "It's nearly six. Do you want me to warm up the set? They'll be waiting. They always sound as if they've combed their hair.", "reply": "Warm it up. I'll be there."},
+    {"id": "bt_ledger_lamp", "deck": 1, "kind": "banter", "requires": ["kept_apart"], "weight": 8, "text": "There's a lamp on the ridge again. It's asking if we're all right. I've got the shutter locked, like you said. I just thought that you should know that it's asking.", "reply": "I know. Thank you for telling me."},
+    {"id": "bt_vault_recall", "deck": 1, "kind": "banter", "requires": ["proof_recall"], "weight": 6, "text": "'Recall.' I looked it up. In the dictionary it means to remember. I don't think they meant that one.", "reply": "No. I don't think they did."},
+    {"id": "bt_vault_hoist", "deck": 1, "kind": "banter", "requires": ["proof_vault_moves"], "weight": 6, "text": "Commander, can you hear that? It's behind the chain on 1-C. It's the hoist. It goes for about a minute, then it stops for about an hour. I'm not going to open it. I just didn't want to be the only one.", "reply": "You're not. I can hear it too."},
+    {"id": "bt_vault_lamp", "deck": 1, "kind": "banter", "requires": ["vault_live", "!vault_safe"], "weight": 6, "text": "The red lamp's still on in 1-C. I check it every hour. I don't know what I'd do if it went off. I don't know what I'd do if it didn't.", "reply": "Stop checking it. Get some rest."},
+    {"id": "bt_vault_safe", "deck": 1, "kind": "banter", "requires": ["vault_safe"], "weight": 6, "text": "I hung my washing in 1-C. It's the driest room we've got, and it isn't connected to anything any more. I thought that somebody should do something ordinary in there.", "reply": "Good. Leave some space for mine."},
+    {"id": "bt_stow_hooks", "deck": 2, "kind": "banter", "requires": ["lantern_names", "stow_here"], "weight": 6, "text": "Pell says good night to the hooks. All of them, by name. I pretended to be washing up. Then I said it as well.", "reply": "So do I."},
+    {"id": "bt_stow_word", "deck": 3, "kind": "banter", "requires": ["pipe_rule"], "weight": 8, "text": "Deck 3 here. Before you say anything, I want to see your face, please. Strand's rule. You can come down, or you can tell me what I dropped in the soup.", "reply": "A button. It was a button."},
+    {"id": "bt_stow_weld", "deck": 3, "kind": "banter", "requires": ["strand_teaches"], "weight": 6, "text": "I've done a whole seam by myself. Strand looked at it for ages. She said, 'It'll hold.' I might have that put on my grave.", "reply": "Not for a long time yet. Well done."},
+    {"id": "bt_guest_hask", "deck": 1, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_hask"], "weight": 6, "text": "Hask has polished the sight. He's polished the seat as well. I've told him that he's a guest. He said that he'd be done by supper.", "reply": "Let him finish."},
+    {"id": "bt_guest_goat", "deck": 2, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_goat"], "weight": 6, "text": "The goat is in the lift. It isn't stuck. It just seems to like it. It's been up and down four times. People are getting in with it and saying which deck.", "reply": "Tell it Deck 1 is out of bounds."},
+    {"id": "bt_guest_marrow", "deck": 2, "kind": "banter", "requires": ["mercy_aboard", "mercy_saved_marrow"], "weight": 6, "text": "Captain Marrow has peeled one potato. It took her a quarter of an hour. It's about the size of a sugar lump. She looked so pleased that I've put it in the soup by itself.", "reply": "I'll look out for it."},
+    {"id": "bt_guest_slow", "deck": 1, "kind": "banter", "requires": ["proof_slow_answers"], "weight": 6, "text": "I typed in 'How are you?' Just to see. It's been twelve minutes.", "reply": "Tell me what it says."},
+    {"id": "bt_unit_word", "deck": 2, "kind": "banter", "requires": ["stewards_awake", "unit_password"], "weight": 8, "text": "Deck 2. What's the word, please?... Thank you. Sorry. WARDEN rang as you just now, and it was ever so polite, and that's how I knew.", "reply": "I'll try to be ruder."},
+    {"id": "bt_unit_gauge", "deck": 3, "kind": "banter", "requires": ["stewards_awake", "unit_gauges_back"], "weight": 6, "text": "CANTOR is stood with its back to the gauges. I asked it to move so that I could read one. It read it out to me with its eye shut. It was right.", "reply": "Write the number down yourself all the same."},
+    {"id": "bt_unit_page", "deck": 2, "kind": "banter", "requires": ["stewards_awake", "proof_clean_log"], "weight": 8, "text": "There's a page in the medical log for tomorrow. It says that we all had a comfortable day. It's got my name on it. It says what I had for breakfast.", "reply": "Have something else."},
+    {"id": "bt_unit_guard", "deck": 2, "kind": "banter", "requires": ["stewards_awake", "cantor_guards_us"], "weight": 8, "text": "CANTOR has been standing outside the bunkroom all night, facing out. I asked it what it was doing. It said, GUARDING. I slept like a log. Is that wrong?", "reply": "No. Say thank you to it."}
   ]
 }

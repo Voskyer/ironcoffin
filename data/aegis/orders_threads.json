@@ -1,0 +1,105 @@
+{
+  "_readme": "Follow-up orders of the v0.27 story threads: the shells missing from 1-C, and talking to other hulls. Both are scheduled by an earlier answer.",
+  "orders": [
+    {
+      "id": "1C-COUNT",
+      "category": "war",
+      "follow_up": true,
+      "requires": [
+        "vault_found",
+        "!vault_sealed",
+        "!vault_safe"
+      ],
+      "title": "Shells missing from room 1-C",
+      "text": "EACH SHELL IN ROOM 1-C HAS A WIRE. A WIRE WITH NO SHELL ON IT ALSO TELLS US SOMETHING. ACCORDING TO THE WIRES YOU HAVE BEEN HELPING YOURSELVES. PUT BACK TWO SHELLS AND SAY SORRY TO THE HULL.",
+      "obey": {
+        "text": "Two shells go back on the rack, and {survivor} says sorry to a wall. The terminal prints: IT HEARD YOU.",
+        "effects": {
+          "shells": -2,
+          "compliance": 8,
+          "alignment": 4,
+          "others": {
+            "trust": -2
+          }
+        }
+      },
+      "defy": {
+        "text": "You send back the packing slip with the 6 crossed out and 212 written over it. There is no answer for a long time. NOTED, it prints in the end. THE HULL HAS A LONG MEMORY AND YOU ARE INSIDE IT.",
+        "effects": {
+          "compliance": -7,
+          "alignment": -5,
+          "others": {
+            "trust": 3
+          },
+          "crew": {
+            "stress": 2
+          }
+        }
+      },
+      "defer": {
+        "text": "You say that you are still counting. TAKE YOUR TIME, it prints. THERE ARE 212 OF THEM. THERE SHOULD BE.",
+        "effects": {
+          "compliance": -2
+        }
+      }
+    },
+    {
+      "id": "41-APART",
+      "category": "loyalty",
+      "follow_up": true,
+      "requires": [
+        "compared_orders"
+      ],
+      "title": "Talking to other hulls",
+      "text": "AN ENEMY WALKER IS ANY HULL THAT HAS BEEN IN CONVERSATION WITH YOU. STOP TALKING AND THE NUMBER OF ENEMIES WILL FALL. ORDERS ARE ADDRESSED TO ONE HULL AT A TIME BECAUSE ONE HULL AT A TIME CAN CARRY THEM OUT.",
+      "obey": {
+        "text": "You close the lamp shutter and lock it. On the ridge a light asks a question, and gets no answer, and asks it again more slowly in case you had not understood.",
+        "effects": {
+          "compliance": 12,
+          "alignment": 8,
+          "others": {
+            "trust": -6
+          },
+          "march_calm": 3,
+          "flags": [
+            "kept_apart"
+          ],
+          "overnight": [
+            "ledger"
+          ]
+        }
+      },
+      "defy": {
+        "text": "You set a time with the LONG PATIENCE: six o'clock, every evening, five minutes. Each of you will read out that day's order, and the other one will listen. A.E.G.I.S. prints NO. Then it prints it again, nine minutes later, as if somebody else had wanted a turn.",
+        "effects": {
+          "compliance": -10,
+          "alignment": -9,
+          "others": {
+            "trust": 5
+          },
+          "flags": [
+            "open_net"
+          ],
+          "overnight": [
+            "ledger"
+          ],
+          "schedule": [
+            {
+              "id": "patience_calls",
+              "days": 3
+            }
+          ]
+        }
+      },
+      "defer": {
+        "text": "You ask who the enemy was before there was anybody to talk to. It prints: THAT IS A CONVERSATION.",
+        "effects": {
+          "compliance": -2,
+          "crew": {
+            "stress": 2
+          }
+        }
+      }
+    }
+  ]
+}

@@ -769,6 +769,125 @@
       ]
     },
     {
+      "id": "vault",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "NOBODY GOES IN THERE ALONE",
+          "hint": "-3 stress for the speaker, +1 trust from everybody",
+          "text": "It is not much of a rule, and everybody is very glad to have it. By noon there is a list on the door of 1-C with a pencil on a string.",
+          "effects": {
+            "speaker": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "label": "THEY ARE OUR SHELLS NOW",
+          "hint": "+3 trust, -2 compliance",
+          "text": "'Ours,' says somebody, trying it out. The terminal clicks, once, as if it had been about to speak and had thought better of it.",
+          "effects": {
+            "speaker": {
+              "trust": 3
+            },
+            "compliance": -2
+          }
+        },
+        {
+          "label": "THERE WILL BE A REASON FOR IT",
+          "hint": "+2 compliance, -2 trust",
+          "text": "'Yes,' somebody says. 'That's what I'm afraid of.'",
+          "effects": {
+            "compliance": 2,
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "guests",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "THEY ARE STAYING",
+          "hint": "+3 trust, the guests are happier",
+          "text": "It is said loudly enough to be heard at the other end of the table, where somebody has stopped with a spoon halfway to their mouth. The spoon goes in.",
+          "effects": {
+            "speaker": {
+              "trust": 3
+            },
+            "guests": 4
+          }
+        },
+        {
+          "label": "GIVE THEM SOMETHING USEFUL TO DO",
+          "hint": "-3 stress, the guests are a little happier",
+          "text": "By midday they have mended two chairs and a tap. By evening they have mended the other chairs, which were not broken.",
+          "effects": {
+            "speaker": {
+              "stress": -3
+            },
+            "guests": 2
+          }
+        },
+        {
+          "label": "REMEMBER THAT THERE ARE LIMITS",
+          "hint": "+2 compliance, the guests are lower",
+          "text": "Everybody lowers their voice. It does not help. It is not a very big table.",
+          "effects": {
+            "compliance": 2,
+            "guests": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "old_crew",
+      "tag": "REACTION",
+      "replies": [
+        {
+          "label": "THIS IS THEIR HULL TOO",
+          "hint": "+3 trust",
+          "text": "The bench is moved along a little without anybody having to say so. It turns out that there was always room for two more on it.",
+          "effects": {
+            "speaker": {
+              "trust": 3
+            },
+            "others": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "label": "LEARN WHAT THEY KNOW. ALL OF IT",
+          "hint": "-3 stress",
+          "text": "There are questions all through breakfast. Pell answers them with his mouth full. Which pipe knocks. Which stair is short. What to do if somebody calls you.",
+          "effects": {
+            "speaker": {
+              "stress": -3,
+              "trust": 1
+            }
+          }
+        },
+        {
+          "label": "KEEP YOUR DISTANCE FROM THEM",
+          "hint": "+2 compliance, -2 trust",
+          "text": "People do try. It lasts until about ten o'clock, when Strand mends the bread oven.",
+          "effects": {
+            "compliance": 2,
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "uniform",
       "tag": "REACTION",
       "replies": [

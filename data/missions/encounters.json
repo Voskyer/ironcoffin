@@ -6,7 +6,7 @@
       "kind": "enemy",
       "title": "WALKER ON THE RIDGE",
       "weight": 3,
-      "text": "The radar draws it before anybody says it: an enemy walker, one class down from this hull, crossing the ridge ahead with its guns stowed. It has not turned. It is either blind or polite.",
+      "text": "The radar draws it before anybody says it: an enemy walker, one class down from this hull, crossing the ridge ahead with its guns stowed. It has not turned. Either it has not seen us, or it does not want a fight.",
       "voices": [
         { "who": "brandt", "favours": 0, "text": "Guns stowed, broadside on. It will never be this easy again." },
         { "who": "okafor", "favours": 1, "text": "It has not heard us. Stop walking and it never will." },
@@ -27,7 +27,7 @@
         },
         {
           "label": "HAIL IT",
-          "hint": "It might be tired too",
+          "hint": "Its crew are people too. -3 compliance, +6 noise",
           "text": "A long pause. 'We did not see you,' says a voice. 'You did not see us.' It is the friendliest thing anybody has said on that band all year.",
           "effects": { "alignment": -4, "compliance": -3, "noise": 6, "who": {"tanaka": {"trust": 4}} }
         }
@@ -71,7 +71,7 @@
       "kind": "enemy",
       "title": "OLD MINES",
       "weight": 2,
-      "text": "The left foot comes down on something that clicks. Everybody on Deck 3 heard it. Nothing happens, and goes on not happening.",
+      "text": "The left foot comes down on something that clicks. Everybody on Deck 3 heard it. Nothing goes off. Nobody breathes.",
       "voices": [
         { "who": "novak", "favours": 0, "text": "I can feel it through the housing. Please do not lift that foot fast. Please." },
         { "who": "reyes", "favours": 1, "text": "Armour is thicker under there than anywhere. Take the bang and keep moving." },
@@ -133,7 +133,7 @@
       "stance": "neutral",
       "title": "HAIL: THE TOLL",
       "weight": 2,
-      "text": "'You are on the Guild's road. Big feet, big toll. Two crates of anything we can eat and we never saw you. We are not threatening you. We are describing the road.'",
+      "text": "'You are on the Guild's road. Big feet, big toll. Two crates of anything we can eat and we never saw you. That's not a threat. We just know who gets robbed on it.'",
       "voices": [
         { "who": "kessler", "favours": 0, "text": "They keep their word, which is why they are still alive. Pay it." },
         { "who": "brandt", "favours": 2, "text": "Ask them how big their guns are. Then ask them again." },
@@ -156,7 +156,7 @@
         },
         {
           "label": "WALK ON WITHOUT PAYING",
-          "hint": "Something will follow you at range 80",
+          "hint": "Free. One of their walkers will follow you, at range 80",
           "text": "'Noted,' says the voice, without any heat in it at all.",
           "effects": { "contact": {"kind": "SCAVENGER SWARM", "range": 80}, "others": {"stress": 2} }
         }
@@ -172,7 +172,7 @@
       "voices": [
         { "who": "okafor", "favours": 1, "text": "Bearing is steady and the range is closing. Whoever that is, they are walking while they talk." },
         { "who": "volkova", "favours": 0, "text": "Do not answer it. Do not let it hear how many of us there are." },
-        { "who": "novak", "favours": 0, "text": "Why does it breathe in the same places he does?" }
+        { "who": "novak", "favours": 0, "text": "It breathes in the same places the Commander does. How does it know that?" }
       ],
       "options": [
         {
@@ -190,7 +190,7 @@
         {
           "label": "ANSWER AS SOMEBODY ELSE",
           "hint": "+3 stress. It may lose interest",
-          "text": "'This is the Small Mercy,' you say. 'Four aboard and a goat.' The voice thinks about that. It does not call again.",
+          "text": "'This is the Small Mercy,' you say. 'Four aboard and a goat.' There is a long gap, and then the carrier drops. It does not call again.",
           "effects": { "crew": {"stress": 3}, "threat": -30 }
         }
       ]
@@ -275,7 +275,7 @@
       "options": [
         {
           "label": "KNOCK BACK",
-          "hint": "Lose a watch. Unknown",
+          "hint": "Lose a watch. +3 stress. They may have something for us",
           "text": "You drop a foot twice. A long silence. Then, quite far away, a great many knocks, all together, like applause. Nobody comes up. By morning there is a crate on the ground where the left foot had been.",
           "effects": { "march_delay": 1, "spares": 1, "water": 3, "crew": {"stress": 3} }
         },
@@ -352,7 +352,7 @@
       "title": "BREAKDOWN: CHOKED INTAKES",
       "weight": 2,
       "ground": ["ash_plain", "slag_field", "ruined_city", "salt_flats"],
-      "text": "The core takes a breath and does not finish it. The intakes are packed solid, and the heat has started to climb the way it does when it means it.",
+      "text": "The core takes a breath and does not finish it. The intakes are packed solid, and the core gauge is climbing a degree a minute.",
       "voices": [
         { "who": "reyes", "favours": 0, "text": "Blow them through with coolant. It is a waste. It is also a core." },
         { "who": "tanaka", "favours": 0, "text": "If anybody goes out into that duct I want them roped, masked and argued with first." },

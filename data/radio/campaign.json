@@ -105,7 +105,7 @@
       "width": 0.45,
       "requires": ["clue_far_ortho"],
       "title": "Eleven minutes out",
-      "text": "A carrier so steady that it could be a mistake. It climbs a little higher each night. It cannot be a satellite. Satellites go round. This is only ever coming.",
+      "text": "One steady tone, day and night. It is pitched a little higher every time you measure it. A satellite's tone goes up and down as it passes over. This one only goes up, and that means it is only coming closer.",
       "clue": "A steady carrier from far outside the orbits. Its pitch rises a little each night, as a thing's does when it is on its way.",
       "claim": "ORTHO WATCHES FROM ORBIT.",
       "effects": { "crew": {"stress": 4}, "flags": ["proof_closer"] }

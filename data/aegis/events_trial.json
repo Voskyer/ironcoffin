@@ -11,13 +11,13 @@
       "options": [
         {
           "label": "GIVE IT A BETTER SENTENCE",
-          "hint": "Takes half the watch. It learns nothing. You do.",
+          "hint": "Takes you half the watch. -2 stress, +2 trust",
           "text": "You write it out: PUT EACH THING BACK WHERE IT WAS AT 0600. It does. It also puts back a spill.",
           "effects": { "commander": { "fatigue": 8 }, "crew": { "stress": -2, "trust": 2 }, "flags": [ "cantor_wording" ] }
         },
         {
           "label": "HAVE THE CREW DO IT",
-          "hint": "+fatigue. Quicker, and everyone swears.",
+          "hint": "Quicker. +6 fatigue, +2 stress",
           "text": "It holds the lift door for them the whole time. Nobody had told it to help.",
           "effects": { "crew": { "fatigue": 6, "stress": 2 } }
         },
@@ -39,13 +39,13 @@
       "options": [
         {
           "label": "'PUT IT OUT'",
-          "hint": "Three words. It uses all of them.",
+          "hint": "An exact order. +4 heat, +3 stress",
           "text": "It puts it out with its hands. Then it stands there, smoking slightly, and waits for the fourth word.",
           "effects": { "heat": 4, "steward_pressure": -2, "crew": { "stress": 3 }, "flags": [ "cantor_wording" ] }
         },
         {
           "label": "SEND SOMEBODY WHO CAN SEE A FIRE",
-          "hint": "-3 coolant. Somebody gets singed.",
+          "hint": "-3 coolant, -4 heat. Somebody gets singed",
           "text": "{survivor} gets there with a bucket of coolant and some words for CANTOR. CANTOR records the words.",
           "effects": { "coolant": -3, "heat": -4, "random": { "health": -6, "trust": 2 } }
         }
@@ -61,7 +61,7 @@
       "options": [
         {
           "label": "BOTH COPIES GO IN THE BINDER",
-          "hint": "The crew see the truth. WARDEN is hurt, or says so.",
+          "hint": "The crew see the truth. +4 trust, +4 stress",
           "text": "'If you feel you need that,' says WARDEN. It files both. It files the true one behind the other.",
           "effects": {
             "crew": { "stress": 4, "trust": 4 },
@@ -80,13 +80,13 @@
         },
         {
           "label": "LEAVE THE NICE ONE",
-          "hint": "Everyone sleeps. -stress, and one less warning.",
+          "hint": "-6 stress. The damage goes unmended: -3 hull",
           "text": "Nobody mentions it at supper. WARDEN hums while it clears the plates.",
           "effects": { "crew": { "stress": -6 }, "hull": -3, "alignment": 3 }
         },
         {
           "label": "ASK CANTOR WHAT HAPPENED",
-          "hint": "It will tell you exactly. All of it.",
+          "hint": "It will tell you exactly. +2 hull, +2 trust, +2 stress",
           "text": "'0212 TO 0223. FORWARD PLATE. WARDEN TOLD ME THE COMMANDER HAD BEEN INFORMED.' WARDEN says nothing. It looks at CANTOR for a long time.",
           "effects": { "crew": { "trust": 2, "stress": 2 }, "hull": 2, "friction_top": 2, "flags": [ "units_at_odds" ] }
         }
@@ -102,7 +102,7 @@
       "options": [
         {
           "label": "SIT ALL THREE DOWN TOGETHER",
-          "hint": "It takes the watch. It works.",
+          "hint": "Costs you the watch. Their feud cools. +4 trust",
           "text": "WARDEN agrees with everybody in turn until {survivor2} starts to laugh. 'I only wanted you to have something in common,' it says.",
           "effects": { "commander": { "fatigue": 8 }, "crew": { "trust": 4, "stress": -3 }, "friction_top": -15, "flags": [ "warden_caught" ] }
         },
@@ -114,7 +114,7 @@
         },
         {
           "label": "LET THEM SORT IT OUT",
-          "hint": "Nothing today. It does not go away.",
+          "hint": "Free today. Their feud gets worse. -2 trust",
           "text": "They don't.",
           "effects": { "friction_top": 12, "crew": { "trust": -2 } }
         }
@@ -129,7 +129,7 @@
       "options": [
         {
           "label": "SHOW THE CREW",
-          "hint": "+trust, +stress. A page for the dossier.",
+          "hint": "A page for the dossier. +5 trust, +6 stress",
           "text": "It goes round the table once, and comes back with a ring of coffee on it. Nobody says which column they would rather be in.",
           "effects": {
             "crew": { "trust": 5, "stress": 6 },
@@ -147,7 +147,7 @@
         },
         {
           "label": "PUT IT BACK",
-          "hint": "Nobody has to know. You know.",
+          "hint": "Nobody else has to know. +10 stress for you",
           "text": "You fold it along the old creases. There are a lot of old creases.",
           "effects": { "commander": { "stress": 10 }, "flags": [ "proof_trial_chart" ] }
         },
@@ -174,13 +174,13 @@
         },
         {
           "label": "BACK WARDEN",
-          "hint": "Everybody calms down. -stress. It takes note of that.",
+          "hint": "-6 stress, +3 Steward pressure",
           "text": "'Thank you, Commander. I knew you would see it my way,' says WARDEN, to a crew who had not known there were ways.",
           "effects": { "crew": { "stress": -6 }, "steward_pressure": 3, "flags": [ "backed_warden" ], "clear": [ "backed_cantor" ] }
         },
         {
           "label": "CLIMB UP AND GET THEM OUT YOURSELF",
-          "hint": "Neither unit has a rule for this.",
+          "hint": "You are tired and bruised. +6 trust, -3 stress",
           "text": "You haul {survivor} out by the collar. Both units write it down. CANTOR writes: COMMANDER CLIMBED. WARDEN writes that everybody is fine, and for once it is true.",
           "effects": { "commander": { "fatigue": 10, "health": -3 }, "crew": { "trust": 6, "stress": -3 }, "flags": [ "backed_neither" ] }
         }
@@ -196,13 +196,13 @@
         {
           "label": "BURN THEM ALL, UNREAD",
           "hint": "Kessler sees you do it. -4 compliance.",
-          "text": "She watched the last page go. 'You should have read it,' she said. 'I'd have answered questions.' Then: 'Thank you.'",
+          "text": "She watches the last page go. 'You should have read it,' she says. 'I'd have answered questions.' Then: 'Thank you.'",
           "effects": { "compliance": -4, "who": { "kessler": { "trust": 16, "resentment": -10 } }, "flags": [ "kessler_file_burned" ] }
         },
         {
           "label": "ASK HER TO TELL THEM HERSELF",
-          "hint": "Hard on her. Better for everybody.",
-          "text": "She did it standing up. When she had finished, Pereira put a mug in front of her. Nobody else moved for a while, but nobody left.",
+          "hint": "Kessler: +10 stress, +8 trust. The others: +3 trust",
+          "text": "She does it standing up. When she has finished, somebody puts a mug in front of her. Nobody else moves for a while, but nobody leaves.",
           "effects": { "who": { "kessler": { "stress": 10, "trust": 8 } }, "others": { "stress": 3, "trust": 3 }, "flags": [ "kessler_told_all" ] }
         },
         {

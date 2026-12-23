@@ -24,6 +24,15 @@
           ],
           "overnight": [
             "ledger"
+          ],
+          "schedule": [
+            {
+              "id": "eight_copies",
+              "days": 3
+            }
+          ],
+          "cancel": [
+            "stamp_check"
           ]
         }
       },

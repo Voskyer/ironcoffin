@@ -28,7 +28,7 @@
         },
         {
           "label": "BROADCAST ON THE ALLIED BAND",
-          "hint": "Say who you are. -2 compliance",
+          "hint": "Say who you are. -2 compliance, +6 noise",
           "text": "'Unknown walker, this is Colossus Four, Pale Anchor. We are nine people and we have just learned to shoot. Please say something.'",
           "effects": { "compliance": -2, "noise": 6, "flags": ["ally_hailed"] },
           "next": "ping_hail"
@@ -43,7 +43,7 @@
       "options": [
         {
           "label": "STOP",
-          "hint": "Nobody has ever fired a warning this polite",
+          "hint": "It seems to mean it. +2 stress",
           "text": "The left foot comes down half a metre from the edge. Below it there is a shaft, very round, very deep, with a ladder down the side. 'Told you,' flash the lamps.",
           "effects": { "crew": {"stress": 2} },
           "next": "ally_reveal"
@@ -65,7 +65,7 @@
       "options": [
         {
           "label": "KNOCK BACK",
-          "hint": "Two short, one long",
+          "hint": "Two short, one long. -3 stress",
           "text": "{survivor} does it with a spanner. From the other side of eleven centimetres of steel, quite clearly, comes the sound of somebody laughing with relief.",
           "effects": { "crew": {"stress": -3} },
           "next": "ally_reveal"
@@ -87,7 +87,7 @@
       "options": [
         {
           "label": "HOLD FIRE",
-          "hint": "Let them come",
+          "hint": "Let them come. -3 stress",
           "text": "'Holding,' you say, and mean it, and all the way down the hull you hear hands coming off things.",
           "effects": { "crew": {"stress": -3} },
           "next": "ally_reveal"
@@ -116,7 +116,7 @@
         },
         {
           "label": "TALK FROM THE HATCH, GUNS LOWERED",
-          "hint": "Careful, and civil",
+          "hint": "Careful, and civil. -2 stress",
           "text": "You talk across four metres of air. 'Ilse Marrow. Hask, Wick, Renn. The goat's the Quartermaster.' She looks at the barrels going down, and does not look relieved, only a little less tired.",
           "effects": { "crew": {"stress": -2}, "flags": ["ally_met"] },
           "next": "ally_recon"
@@ -563,7 +563,7 @@
         {
           "label": "KEEP WALKING",
           "hint": "+8 stress",
-          "text": "You pass it on the left. In the rear glass something small and four-legged comes out of the lock, and stands in the road, and watches you out of sight.",
+          "text": "You pass it on the left. Behind you, on the scope, something small and four-legged comes out of the lock. It stands in the road and watches until you are out of sight.",
           "effects": { "crew": {"stress": 8}, "overnight": ["ally"] }
         }
       ]
@@ -579,7 +579,7 @@
       "id": "ally_wrong_voice",
       "when": "watch",
       "title": "RENN, READING",
-      "text": "'Pale Anchor, this is Strider Seven.' It is Renn's voice. It does not say 'big one'. 'We are in good order. We have been corrected. Please give your position and open your hatch.' There is no goat in the background. There is no anything in the background.",
+      "text": "'Pale Anchor, this is Strider Seven.' It is Renn's voice. It does not say 'big one'. 'We are in good order. We have been corrected. Please give your position and open your hatch.' There is no goat in the background. There is no background: no engine, no fan, nobody else breathing.",
       "options": [
         {
           "label": "TAP: TWO SHORT, ONE LONG",

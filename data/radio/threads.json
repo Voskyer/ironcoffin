@@ -1,0 +1,170 @@
+{
+  "_readme": "Signals that answer what the crew has found out (v0.27). The dial is full, so most of them take over the frequency of an older signal once their thread has started: the older one carries the opposite test in \"requires\".",
+  "transmissions": [
+    {
+      "id": "rampart_called",
+      "freq": 129.4,
+      "source": "HULL 'RAMPART'",
+      "kind": "distress",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "ledger_names"
+      ],
+      "title": "RAMPART, the rest of the tape",
+      "text": "(The same loop as before. This time you know what to listen for, and you let it run on past the chime.) ...RAMPART to GREY LANTERN. Lantern, are you there? You were a day behind us. Don't come. If you can hear this, do NOT come and look. Lantern? (A long gap.) They've answered! They say they're on their way.",
+      "clue": "RAMPART called GREY LANTERN for help and told her not to come. She came. Then the thing that had found RAMPART found her.",
+      "claim": "RAMPART was lost to enemy action. No other hull was in the area.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        },
+        "flags": [
+          "proof_chain_tape"
+        ]
+      }
+    },
+    {
+      "id": "patience_net",
+      "freq": 115.2,
+      "source": "STRIDER-XII // LONG PATIENCE",
+      "kind": "voice",
+      "sound": "voices",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "open_net"
+      ],
+      "title": "Orders of the day, read aloud",
+      "text": "LONG PATIENCE, six o'clock. Today's order: hold position and shell the crossroads. We have been to look at the crossroads. There are two goats and a bus stop. PALE ANCHOR, what have you got? ... And we have got two more on the net this evening. Say hello, Bramble. (A very young voice.) Hello. Ours says to shell the crossroads as well.",
+      "clue": "The LONG PATIENCE reads her orders out every evening on 115.2, and other hulls have begun to join in. Three of them were ordered to shell one empty crossroads.",
+      "claim": "ORDERS ARE ADDRESSED TO ONE HULL AT A TIME.",
+      "effects": {
+        "crew": {
+          "stress": -4
+        },
+        "flags": [
+          "proof_crossroads"
+        ]
+      }
+    },
+    {
+      "id": "patience_waits",
+      "freq": 115.2,
+      "source": "STRIDER-XII // LONG PATIENCE",
+      "kind": "voice",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "kept_apart",
+        "!open_net"
+      ],
+      "title": "Six o'clock, and nobody there",
+      "text": "LONG PATIENCE, six o'clock. I'll read ours out, in case you're listening and can't talk. It says that you have gone quiet because you are getting ready to attack us. (Paper being folded.) I told them that you'd just had a visit from the management. We've had one too. Same time tomorrow.",
+      "clue": "The LONG PATIENCE was told that our silence means we are about to attack. She does not believe it yet.",
+      "claim": "SILENCE BETWEEN HULLS PREVENTS MISUNDERSTANDING.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        },
+        "flags": [
+          "proof_silence_used"
+        ]
+      }
+    },
+    {
+      "id": "other_rooms",
+      "freq": 136.6,
+      "source": "HULL 'ANVIL-6'",
+      "kind": "voice",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "vault_found"
+      ],
+      "title": "A gunner who has found a room",
+      "text": "ANVIL-6, gun log, spoken. We have cut through into the port shell lift. The book says that we have four rounds. There are eighty-eight in here, wired in a row, and we are a smaller hull than most. My loader wants to know whether the number goes by weight. I think that it does. I think that somebody worked out how much it would take.",
+      "clue": "ANVIL-6 has a sealed room of wired shells too: 88, against 4 in the book. She is a smaller hull. The number goes by weight.",
+      "claim": "PALE ANCHOR IS THE ONLY HULL WITH A SEALED SHELL LIFT.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        },
+        "flags": [
+          "proof_other_rooms"
+        ]
+      }
+    },
+    {
+      "id": "lantern_call",
+      "freq": 138.2,
+      "source": "HULL 'GREY LANTERN' (RECORDING)",
+      "kind": "distress",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "lantern_names"
+      ],
+      "title": "The fourth night",
+      "text": "(A recording. Somebody is still sending it out.) GREY LANTERN to SMALL MERCY, fourth night. This is Lena, on signals. We know that you can hear us. We know what we did, and we know what you must think. There are five of us now. If you won't come, could you just say so? It's only that Tam keeps asking. (Somebody else in the room, quietly: 'Lena? Who's that at the hatch?')",
+      "clue": "This is our own hull, before she was ours, calling the Small Mercy for the fourth night. Somebody has been playing the recording ever since.",
+      "claim": "THERE WAS NO CREW BEFORE YOU.",
+      "effects": {
+        "crew": {
+          "stress": 5
+        },
+        "flags": [
+          "proof_lantern_tape"
+        ]
+      }
+    },
+    {
+      "id": "town_asks_after",
+      "freq": 100.9,
+      "source": "PARISH NOTICES",
+      "kind": "voice",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "mercy_kept"
+      ],
+      "title": "Parish notices, lost and found",
+      "text": "Parish notices. Thank you to whoever took in the people from the green hull. We had been leaving them eggs. If one of them is called Renn, her aunt is still at number nine and has kept the bicycle. The whist drive has moved to Friday. The committee would like to say to all of the hulls: you can come out, you know. Nobody here has ever been at war with anybody.",
+      "clue": "A town knows about the Small Mercy's crew. Renn has an aunt there. They say that nobody in the town has ever been at war.",
+      "claim": "NO CIVILIANS REMAIN IN YOUR SECTOR.",
+      "effects": {
+        "crew": {
+          "stress": -3
+        },
+        "flags": [
+          "proof_parish_aunt"
+        ]
+      }
+    },
+    {
+      "id": "steward_report_w",
+      "freq": 113.8,
+      "source": "STEWARD SERVICE CHANNEL",
+      "kind": "command",
+      "strength": 0.72,
+      "width": 0.5,
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut",
+        "unit_signed"
+      ],
+      "title": "A kinder report on us",
+      "text": "Unit WARDEN, daily. {survivor} is quite content. {survivor2} is quite content. The Commander is content, and would say so if asked, so I have not asked. I have left out the shouting. (A pause. Another voice, flat.) UNIT CANTOR, ADDENDUM: THERE WAS SHOUTING. DURATION: SIX MINUTES. (A pause.) Oh, now, you needn't have put that.",
+      "clue": "WARDEN's daily report on us says that everybody is content. CANTOR corrects it on the same channel.",
+      "claim": "THE TWO UNITS SUBMIT IDENTICAL REPORTS.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        },
+        "flags": [
+          "proof_two_reports"
+        ]
+      }
+    }
+  ]
+}

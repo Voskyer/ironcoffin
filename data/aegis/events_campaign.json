@@ -28,7 +28,7 @@
         },
         {
           "label": "STOP AND LET THEM ARGUE",
-          "hint": "Lose a watch",
+          "hint": "Lose a watch. No other cost",
           "text": "They go at it for four hours. By the end they are finishing each other's sentences. Neither of them ever says where the voice comes from that they are both using.",
           "effects": { "march_delay": 1, "flags": ["proof_same_voice"] }
         }
@@ -80,13 +80,13 @@
         },
         {
           "label": "PULL IT OFF THE LOCK",
-          "hint": "The worst off among you is hurt. Somebody has to",
+          "hint": "Somebody gets hurt. +2 trust, +3 Steward pressure",
           "text": "It takes four of you. It does not resist. It does not help. 'YOU ARE INTERFERING WITH A DIRECTIVE,' it says, 'I DO NOT KNOW WHICH.'",
           "effects": { "worst": {"health": -8}, "steward_pressure": 3, "others": {"trust": 2} }
         },
         {
           "label": "ASK A.E.G.I.S. TO RELEASE IT",
-          "hint": "+4 compliance, lose a watch",
+          "hint": "+4 compliance, -3 hull, lose a watch",
           "text": "Eleven minutes. Then CANTOR lets go, all at once, and the foot comes down like a building.",
           "effects": { "compliance": 4, "march_delay": 1, "hull": -3 }
         }
@@ -113,7 +113,7 @@
           "text": "Nobody. Nothing. But there are ten mugs on the draining board, all wet.",
           "effects": { "crew": {"fatigue": 5, "stress": 2}, "flags": ["proof_tenth"] }
         },
-        { "label": "STOP COUNTING", "hint": "+4 stress", "text": "Nobody counts any more. Everybody is counting.", "effects": {"crew": {"stress": 4}} }
+        { "label": "STOP COUNTING", "hint": "+4 stress", "text": "Nobody counts out loud any more. You see their lips move.", "effects": {"crew": {"stress": 4}} }
       ]
     },
     {
@@ -127,7 +127,7 @@
         {
           "label": "STAND STILL FOR ONE HOUR",
           "hint": "-6 stress, -2 compliance",
-          "text": "You had all forgotten what the hull sounds like when it isn't going anywhere. It sounds like a cupboard. It is lovely.",
+          "text": "You had all forgotten what the hull sounds like when it isn't going anywhere. Pipes ticking, somebody's spoon in a cup, and nothing else.",
           "effects": { "crew": {"stress": -6}, "compliance": -2 }
         },
         {
@@ -148,7 +148,7 @@
       "title": "MARKS ON THE BREECH",
       "text": "{survivor} has been painting a small white mark on the breech for every standing order carried out. Today there was no room, and it has gone on to the wall.",
       "options": [
-        { "label": "LEAVE THEM", "hint": "+2 trust", "text": "'So we can see it was us,' says {survivor}. That is reason enough.", "effects": {"others": {"trust": 2}} },
+        { "label": "LEAVE THEM", "hint": "+2 trust", "text": "'So the next crew know somebody was here,' says {survivor}.", "effects": {"others": {"trust": 2}} },
         {
           "label": "ADD THE NAMES OF WHAT WE SHOT",
           "hint": "+3 stress, +2 trust",
@@ -170,7 +170,7 @@
       "weight": 2,
       "requires": ["tour>=1", "hull<80"],
       "title": "SHE IS GETTING OLD",
-      "text": "It is a new noise, and it is in the back of everything. {survivor} has traced it to the main spar and does not want to say what it is in front of the others. The hull has walked further in three weeks than in the eleven years before.",
+      "text": "It is a new noise, and it is in the back of everything. {survivor} has traced it to the main spar and does not want to say what it is in front of the others. The hull has walked further in three weeks than she did for her last crew in four years.",
       "options": [
         {
           "label": "BRACE THE SPAR",

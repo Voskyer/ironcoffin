@@ -2,6 +2,18 @@
   "id": "novak",
   "manner": "Nineteen when they launched, and still the youngest. Starts sentences and apologises for them. Knows every pipe aboard by sound. Wants very badly for somebody to be in charge. Cannot be in a room with a Steward.",
   "lines": {
+    "vault": [
+      "I keep doing this thing where I walk past 1-C on tiptoe. I know it's daft. I don't think it goes by footsteps. Does it go by footsteps?",
+      "Sorry. I just want to check. When they gave us the hull, and everybody clapped, was it already in there? It was, wasn't it. It was in there while they were clapping."
+    ],
+    "old_crew": [
+      "Tam had my job. He was sixteen. He scratched his height on the pipe by the core, and I'm only a bit taller. I've scratched mine next to it. Is that all right?",
+      "Strand told me what to do if I hear you calling me from somewhere that you aren't. I've been practising. Sorry in advance if it's really you."
+    ],
+    "guests": [
+      "They're teaching me the hand code! I can say 'hello' and 'help' and 'is that your dinner'. I know that one of those is more useful than the others.",
+      "Sorry, is it bad that I like it better now? With more people in it? It isn't as dark. It's just as dark. You know what I mean."
+    ],
     "hunger": [
       "Sorry. My stomach did that. Sorry. It's been doing it all night, I think it woke {survivor}.",
       "I'm not asking for more. I'm just, is there a list? If there's a list then I know when it's my turn, and I'm fine."
@@ -139,6 +151,7 @@
     ],
     "mercy": ["We went and GOT them. We just went and got them! And then I was sick. Both of those."],
     "ledger": [
+      "What if we just asked them? The enemy? I don't mean on the radio. I mean, what if somebody got out and walked over with some biscuits?",
       "I read the bit about the ford. I thought I'd got it the wrong way round. I read it with my finger. I hadn't got it the wrong way round.",
       "Do you think the other people read theirs out as well? The enemy ones? Do you think they've got somebody who asks a lot of questions?"
     ],

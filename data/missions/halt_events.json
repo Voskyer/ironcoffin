@@ -22,13 +22,13 @@
         {
           "label": "STRAP IT WITH CHAIN",
           "hint": "+4 hull, +5 noise",
-          "text": "It holds. It also rattles, once a step, like a prisoner in a play.",
+          "text": "It holds. It also rattles, once a step, all night, and Deck 3 learns to sleep through it.",
           "effects": { "hull": 4, "noise": 5 }
         },
         {
           "label": "OIL IT AND SAY NOTHING",
           "hint": "-5 hull later, nobody worries now",
-          "text": "The creak stops. That is all oil does.",
+          "text": "The creak stops. The crack is still there.",
           "effects": { "hull": -5, "crew": {"stress": -1} }
         }
       ]
@@ -50,7 +50,7 @@
         {
           "label": "WRAP THE PIPES",
           "hint": "-25 heat, -3 water, -8 hygiene",
-          "text": "Deck 3 vanishes into fog. Every few minutes a voice comes out of it asking for another blanket. The needle drops as if it had been waiting to be asked nicely.",
+          "text": "Deck 3 vanishes into fog. Every few minutes a voice comes out of it asking for another blanket. The needle drops by a third in an hour.",
           "requires": ["water>=3"],
           "effects": { "heat": -25, "water": -3, "crew": {"hygiene": -8} }
         },
@@ -62,7 +62,7 @@
         },
         {
           "label": "LEAVE IT TO THE PUMPS",
-          "hint": "Nothing changes",
+          "hint": "Free. The core stays hot",
           "text": "The pumps go on. The blankets go back on the beds. {survivor} goes on looking at the needle.",
           "effects": {}
         }
@@ -107,7 +107,7 @@
       "options": [
         {
           "outside": true, "label": "SIT DOWN AND DRINK IT",
-          "hint": "-5 stress. A gamble with small stakes",
+          "hint": "-5 stress, -2 compliance",
           "text": "It is only tea. You talk about knees, his and the hull's. When you get up neither of you has said what side you are on, and both of you have noticed.",
           "effects": { "crew": {"stress": -5}, "compliance": -2 }
         },
@@ -135,7 +135,7 @@
         {
           "who": "tanaka",
           "favours": 0,
-          "text": "They are not angry. They are frightened, and you can hit a person and you cannot hit a sector. Let them shout. Take the spanner first."
+          "text": "They are not angry. They are frightened, and there is nothing in here to hit except each other. Let them shout. Take the spanner first."
         },
         { "who": "okafor", "favours": 1, "text": "Discipline is a kindness in small spaces, Commander." }
       ],
@@ -149,7 +149,7 @@
         {
           "label": "ORDER THEM BACK TO WORK",
           "hint": "+3 resentment, no time lost",
-          "text": "They go. It is very orderly. You can hear it still going on, in how things are put down.",
+          "text": "They go. It is very orderly. For the rest of the day every tool is put down harder than it needs to be.",
           "effects": { "others": {"resentment": 3}, "friction_top": 5 }
         },
         {
@@ -221,7 +221,7 @@
         {
           "label": "LEAVE A WATCH EARLIER THAN PLANNED",
           "hint": "+3 fatigue. The road ahead is calmer",
-          "text": "You are over the ridge by the time whatever 'don't' was about would have begun. There is a light behind you for a while.",
+          "text": "You are over the ridge when the post behind you lights up, all at once, from the inside. It burns for an hour. You were meant to be in it.",
           "effects": { "crew": {"fatigue": 3}, "march_calm": 2 }
         }
       ]
@@ -253,7 +253,7 @@
         },
         {
           "label": "SALUTE AND GO ROUND",
-          "hint": "Nothing",
+          "hint": "No water. -1 stress",
           "text": "He salutes back. He keeps it up until you cannot see him any more, and very likely longer.",
           "effects": { "crew": {"stress": -1} }
         }
@@ -279,7 +279,7 @@
         {
           "label": "OUTRUN IT",
           "hint": "+20 heat, +4 stress. No time lost",
-          "text": "You see it in the rear glass the whole way, a wall with a red sun going down behind it. It never quite touches you.",
+          "text": "It sits on the radar behind you the whole way, a solid bar from one side of the glass to the other. It gets to within four kilometres and no nearer.",
           "effects": { "heat": 20, "crew": {"stress": 4} }
         },
         {
@@ -325,7 +325,7 @@
       "id": "last_letters",
       "kind": "halt",
       "title": "LETTERS",
-      "text": "Somebody has asked whether they may write a letter. There is no post. There has not been any post for eleven years. Now everybody is sitting round the edges of the galley with a stub of pencil, not writing.",
+      "text": "Somebody has asked whether they may write a letter. There is no post. There has not been any post for ten years. Now everybody is sitting round the edges of the galley with a stub of pencil, not writing.",
       "voices": [
         { "who": "pereira", "favours": 0, "text": "Let them. I'll put them in the flour bin. It's dry in there and nobody looks." },
         { "who": "okafor", "favours": 1, "text": "If they are found, they are intelligence. I take no pleasure in that sentence." }

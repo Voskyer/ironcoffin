@@ -2,6 +2,18 @@
   "id": "kessler",
   "manner": "Former signals enforcer. Clipped, observant, no comfort offered. Tells you what your voice did when you said it. Certain that Command makes mistakes, buries them, and employed her to hold the shovel.",
   "lines": {
+    "vault": [
+      "You will notice that it has never denied it. It says 'at issue'. Listen for the two words that make the sentence true. I used to be paid to put them in.",
+      "We were not told. That was deliberate. A crew that knows is careful, and careful crews ask to be let out."
+    ],
+    "old_crew": [
+      "I read the file on this hull once. It said: crew reassigned. I have now met two of the reassigned. I am revising my opinion of several other files.",
+      "Strand sleeps facing the door. So do I. We nodded to each other about it this morning. I believe that I may have made a friend."
+    ],
+    "guests": [
+      "They thank us too often. People do that when they expect to be sent away. Somebody should be rude to them. I have volunteered.",
+      "I have listened to them talk in their sleep. It is an old habit, and I am not proud of it. They are exactly who they say they are. It is a great relief."
+    ],
     "hunger": [
       "I've interviewed people on less than this. After four days they agree with everything. Think about who benefits from that.",
       "Hungry. I note it because by Thursday I'll be making worse decisions, and you'll want to know why."
@@ -139,6 +151,7 @@
     ],
     "mercy": ["It let us come right up to it. It let us take what we could carry. I have run enough interviews to know when I am being watched to see what I do."],
     "ledger": [
+      "You want to know why they keep us apart? Think of what we have done since we met one other crew. I rest my case. I used to say that professionally.",
       "I used to write contact reports. 'Enemy walker, bearing, range.' The bearing came to me already typed. I never asked who had been standing there to measure it.",
       "I've seen this ledger before. Not this one. Four others, in four other hands, in a box marked FOR BURNING. I was the one with the matches."
     ],

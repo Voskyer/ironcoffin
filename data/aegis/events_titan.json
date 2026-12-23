@@ -11,19 +11,19 @@
       "text": "{survivor} has been polishing the brass plate by the hull hatch for an hour and has found the price. It is stamped small, under UNIT COST, and it has too many noughts to say aloud. {survivor2} says it anyway. Then everybody looks at their own hands.",
       "options": [
         {
-          "label": "WE EARNED IT", "hint": "Say it like you believe it.",
+          "label": "WE EARNED IT", "hint": "-3 stress",
           "text": "'Ten years on station,' you say. 'Somebody noticed.' {survivor} nods slowly, the way you nod at a doctor.",
           "effects": { "crew": { "stress": -3 }, "alignment": 2,
             "record": { "kind": "LOG", "id": "plate_price", "source": "DECK 3, BUILDER'S PLATE", "title": "What this hull cost", "text": "The unit cost of a Colossus-Class Titan is stamped on its builder's plate. The ship we came from was written down as scrap.", "claim": "HULLS ARE ALLOCATED ACCORDING TO NEED.", "note": "Then somebody needed nine people nobody would miss in something nobody could afford to lose." } }
         },
         {
-          "label": "NOBODY GIVES THIS AWAY", "hint": "Say what they are all thinking.",
+          "label": "NOBODY GIVES THIS AWAY", "hint": "Say what they are all thinking. +3 trust, +2 stress",
           "text": "'A crew like us gets a Strider with a leak,' you say. 'So ask what we are for.' Nobody has an answer, and they are grateful you asked first.",
           "effects": { "crew": { "trust": 3, "stress": 2 }, "alignment": -3,
             "record": { "kind": "LOG", "id": "plate_price", "source": "DECK 3, BUILDER'S PLATE", "title": "What this hull cost", "text": "The unit cost of a Colossus-Class Titan is stamped on its builder's plate. The ship we came from was written down as scrap.", "claim": "HULLS ARE ALLOCATED ACCORDING TO NEED.", "note": "Then somebody needed nine people nobody would miss in something nobody could afford to lose." } }
         },
         {
-          "label": "BACK TO WORK", "hint": "It is a plate.",
+          "label": "BACK TO WORK", "hint": "+1 stress",
           "text": "They go. {survivor} gives the plate one last wipe with a sleeve, like the bonnet of somebody else's car.", "effects": { "crew": { "stress": 1 } }
         }
       ]
@@ -33,12 +33,12 @@
       "text": "{survivor} has been counting. Forty hooks in the suit rack. Forty pegs in the galley. A watch bill with forty lines, thirty-one of them ruled through in the same blue pencil. 'It isn't that they sent too few of us,' says {survivor}. 'It's that somebody sat down and crossed them out.'",
       "options": [
         {
-          "label": "HANG A COAT ON EVERY HOOK", "hint": "Make the place look lived in.",
+          "label": "HANG A COAT ON EVERY HOOK", "hint": "Make the place look lived in. -4 stress",
           "text": "Blankets, spare suits, an apron. From the door it looks like a full watch standing very still. {survivor2} laughs, then moves two of them further apart.",
           "effects": { "crew": { "stress": -4 } }
         },
         {
-          "label": "ASK A.E.G.I.S. WHERE THEY ARE", "hint": "It will answer. -compliance.",
+          "label": "ASK A.E.G.I.S. WHERE THEY ARE", "hint": "It will answer. -3 compliance, +3 stress",
           "text": "The terminal thinks for a long time. THE CREW OF RECORD IS NINE. THE CREW OF RECORD HAS ALWAYS BEEN NINE. ROUTING DOES NOT STRAY.",
           "effects": { "compliance": -3, "alignment": -2, "crew": { "stress": 3 },
             "record": { "kind": "LOG", "id": "forty_berths", "source": "DECK 2, WATCH BILL", "title": "Thirty-one names ruled through", "text": "This hull has berths, hooks and pegs for forty. The watch bill has forty lines. Thirty-one were crossed out before we came aboard.", "claim": "THE CREW OF RECORD HAS ALWAYS BEEN NINE.", "note": "The pencil is the same on every line. One hand, one sitting." } }

@@ -35,7 +35,10 @@
       "talk": [
         "'Your guns are very big,' says Hask. 'I don't mean anything by it. I just keep going to look at them.'",
         "He has made the table legs even. It took him an hour. It had been wobbling for as long as anyone can remember.",
-        "'When it stood on us I was under the gun,' he says. 'So the gun saved me. I've been thinking about that. I never liked that gun.'"
+        "'When it stood on us I was under the gun,' he says. 'So the gun saved me. I've been thinking about that. I never liked that gun.'",
+        "'Do you want to know what I did on my first day here?' says Hask. 'I counted your people. Then I counted ours. Then I felt bad for counting.'",
+        "He has worked out a way for the loader to save two steps. He drew it on the table in salt. He was very worried about the salt.",
+        "'Funny thing,' he says. 'I can sleep through your guns. It's when you stop walking that I wake up.'"
       ],
       "gone": "Tobin Hask is under the gun. You put your hand on his neck, and leave it there longer than you have time for.",
       "was_gone": "Tobin Hask was dead before we came. The gun had come down on him.",
@@ -57,7 +60,10 @@
       "talk": [
         "'It doesn't hurt,' says Wick, about the arm. Nobody asked.",
         "'She was a good engine,' he says. 'Yours is a good engine too. I'm not comparing. I'm not ready to compare.'",
-        "He has drawn a face on your reactor in chalk. It is smiling. He says that it helps, and the gauge agrees with him."
+        "He has drawn a face on your reactor in chalk. It is smiling. He says that it helps, and the gauge agrees with him.",
+        "'She's got a rattle on the third pump,' says Wick. 'Only at night. It's nothing. I just wanted you to know that somebody was awake.'",
+        "He has been teaching {survivor} to tell the heat of a pipe by spitting on it. The medic has asked him to stop. He has moved to a different pipe.",
+        "'Six degrees,' he says. 'Every night. It's not much rent, but I like to pay it.'"
       ],
       "gone": "Dov Wick is still sitting at the valve, and it is still shut. He held it for as long as it needed him.",
       "was_gone": "Dov Wick was dead at the valve, and the valve was shut.",
@@ -79,7 +85,10 @@
       "talk": [
         "'Nine minutes,' says Renn, looking at a watch. 'It used to be eleven. So it's nearer. Isn't it? That's just sums.'",
         "'I could hear it,' she says. 'On the set. It isn't a noise. It's where the noise isn't.'",
-        "She has taught the whole of Deck 2 to knock. Two short, one long. It is now impossible to tell who is at the door."
+        "She has taught the whole of Deck 2 to knock. Two short, one long. It is now impossible to tell who is at the door.",
+        "'Everybody aboard has a different knock,' says Renn. 'I've got them all. Yours is the one that waits.'",
+        "She asks whether you ever answer the ones on the radio who are only lonely. She does. She keeps it to a minute each, so as to be fair.",
+        "'I left the lamp on in the radio nook,' she says. 'On the Mercy. It's silly. I keep thinking that somebody ought to go and turn it off.'"
       ],
       "gone": "The rack has come down across the radio nook. Renn's lamp is still on. You turn it off, because somebody ought to.",
       "was_gone": "Renn was under the rack in the radio nook, and the lamp was still on.",
@@ -101,7 +110,10 @@
       "talk": [
         "'I'd have stayed with her,' says Marrow. 'You're supposed to. I'm not sure if I'm angry with you. Ask me next week.'",
         "'It let you come,' she says. 'It could have finished us days ago. Think about that when you've slept. Not before.'",
-        "She has begun to call you 'Captain'. You are not a captain. You do not correct her, and she knows that you won't."
+        "She has begun to call you 'Captain'. You are not a captain. You do not correct her, and she knows that you won't.",
+        "'You run it like a house,' says Marrow. 'I ran mine like a shop. Mine was cheaper. I'm beginning to think that yours was better value.'",
+        "She has asked for a pencil. She has asked for a ruler. On the third day she asks, not quite looking at you, whether there might be such a thing as an empty book.",
+        "'They told me that you were an enemy walker,' she says. 'Twice. I had the shell in the breech, the second time. Then your cook hung out his washing on the ramp, and I couldn't do it.'"
       ],
       "gone": "Ilse Marrow is lying across the levers. She had got all of them forward but one.",
       "was_gone": "Ilse Marrow was dead at the levers, with all of them forward but one.",
@@ -124,7 +136,9 @@
       "talk": [
         "The Quartermaster looks at your sleeve in the way that other people look at a menu.",
         "It has found the one warm plate on Deck 2 and is standing on it. It is prepared to share.",
-        "It rings its bell once. You find that you have saluted."
+        "It rings its bell once. You find that you have saluted.",
+        "The Quartermaster has been given a post. The post was made of wood. It would like another one.",
+        "It has decided that it outranks {survivor}. {survivor} has started going round the other way."
       ],
       "gone": "The pen is open, and the rope has been bitten through. There is nobody in it.",
       "was_gone": "The goat's pen was empty, and its rope was bitten through.",

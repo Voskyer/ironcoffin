@@ -57,24 +57,24 @@
       "clue": "VESPER's Stewards stood down by themselves once their crew could think clearly.", "claim": "The units act only on Command authority.", "stress": -4
     },
     {
-      "id": "rampart_last", "freq": 129.4, "source": "HULL 'RAMPART'", "kind": "distress", "strength": 0.7, "width": 0.5, "day_from": 2,
+      "id": "rampart_last", "requires": ["!ledger_names"], "freq": 129.4, "source": "HULL 'RAMPART'", "kind": "distress", "strength": 0.7, "width": 0.5, "day_from": 2,
       "title": "The last minute of RAMPART",
       "text": "(A recording on a loop.) ...told him to shut it off, told him twice. It is at the wall. RAMPART to anyone, it does not want the hull, it wants the NOISE, kill everything that hums and it will... (A replicator finishes its cycle with a cheerful chime. The loop starts again.)",
       "clue": "RAMPART was found by the noise of its own food replicator. The thing outside wants what hums.", "claim": "RAMPART was lost to enemy action."
     },
     {
-      "id": "hull_echo", "freq": 115.2, "source": "HULL (UNNAMED)", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 5, "title": "Somebody else being praised",
+      "id": "hull_echo", "requires": ["!open_net", "!kept_apart"], "freq": 115.2, "source": "HULL (UNNAMED)", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 5, "title": "Somebody else being praised",
       "text": "...confirm, please, we did not copy. Say again. 'Unit 01 is the most compliant hull in the sector'? That is us? ... Yes. Thank you. We will ask the one question. How many of us are there? (A long pause.) It says one.",
       "clue": "Another crew was told, word for word, that they are Unit 01 and the most compliant hull in the sector.",
       "claim": "You are the most compliant hull in the sector.", "effects": { "flags": [ "proof_echo_praise" ] }
     },
     {
-      "id": "anvil6", "freq": 136.6, "source": "HULL 'ANVIL-6'", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 4, "title": "A gunner with nothing to shoot",
+      "id": "anvil6", "requires": ["!vault_found"], "freq": 136.6, "source": "HULL 'ANVIL-6'", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 4, "title": "A gunner with nothing to shoot",
       "text": "ANVIL-6, gun log, spoken, since the pencil is gone. Rounds fired this year: one, by order, at a bearing. Next morning the chute gave us four tins. Rounds fired since: none. Tins since: none. We have worked out the price of a tin.",
       "clue": "ANVIL-6 was fed for firing one shell on order, and starved for holding fire.", "claim": "Supply is unconditional."
     },
     {
-      "id": "halcyon", "freq": 138.2, "source": "HULL 'HALCYON'", "kind": "voice", "sound": "voices", "strength": 0.7, "width": 0.5, "day_from": 6, "title": "A crew comparing notes",
+      "id": "halcyon", "requires": ["!lantern_names"], "freq": 138.2, "source": "HULL 'HALCYON'", "kind": "voice", "sound": "voices", "strength": 0.7, "width": 0.5, "day_from": 6, "title": "A crew comparing notes",
       "text": "HALCYON, open net. We are writing down what the terminal says against what we see. Anybody else doing that? It said the air was poison. Our cat got out a week ago. She comes back every night for her dinner.",
       "clue": "HALCYON keeps a dossier like ours. Their cat goes outside and comes back.", "claim": "Outside is lethal to all life.", "stress": -2
     },

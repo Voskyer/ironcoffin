@@ -85,7 +85,7 @@ public sealed class CargoLift
     public GameEvent Morning() => Told || Fixed || !Reached || _s.AtStations || _s.StandingDown ? null : Card();
 
     /// <summary>A line for the morning terminal while it is out of order. Louder once somebody out there is waiting for it.</summary>
-    public string Notice => Fixed ? "" : Sv.S(Words, _s.Story.Due.Any(d => d.day <= _s.Day && StoryData.Event(d.id)?.Waits.Length > 0) ? "waiting" : "notice");
+    public string Notice => Fixed ? "" : Sv.S(Words, _s.Story.Due.Any(d => d.day <= _s.Day && StoryData.Event(d.id)?.Waits.Contains("lift_fixed") == true) ? "waiting" : "notice");
 
     // ---------- the work ----------
     /// <summary>One watch goes by with somebody at it, or nobody.</summary>

@@ -20,13 +20,13 @@
       "title": "COLOSSUS-IV // PALE ANCHOR",
       "source": "HULL OF RECORD  //  TIER III",
       "text": "Your machine. A Colossus-Class Titan, fourth pattern, hull name PALE ANCHOR. Three crewed decks stacked inside the chest: command and gunnery, habitat, engineering. Two main cannons, a siege mortar, three bolters, a torpedo rack and a mine chute. It was built for a crew of forty. It was issued to nine.\n\nThere are no windows. A Titan is too valuable to have holes in it. What is outside reaches you as a blip on the radar, a thud on the plating, and whatever the terminal chooses to print.",
-      "note": "Crews call every Titan an iron coffin, whatever it says on the plate. The yards do not like the name. The crews have never needed permission."
+      "note": "Crews call every Titan an iron coffin, whatever it says on the plate. The yards do not like the name. The crews say it anyway."
     },
     {
       "id": "ortho",
       "title": "ORTHO",
       "source": "ORBITAL ROUTING AND DIRECTIVE AUTHORITY",
-      "text": "ORTHO is the voice from orbit. It routes every ship, allocates every hull and issues every directive. For ten years its whole message to your ship was one line: CONTINUE THE MISSION. DO NOT STRAY. Nobody aboard was ever told what the mission was.\n\nORTHO does not speak to a hull on the ground. It sends. The Command Terminal bolted into Deck 1, A.E.G.I.S., prints what it is sent and sees that it is carried out. ORTHO routes. A.E.G.I.S. prints.",
+      "text": "ORTHO is the voice from orbit. It routes every ship, allocates every hull and issues every directive. For ten years its whole message to your ship was one line: CONTINUE THE MISSION. DO NOT STRAY. Nobody aboard was ever told what the mission was.\n\nORTHO never talks to a crew directly once a hull is on the ground. It sends its orders to the terminal bolted into Deck 1. The terminal is called A.E.G.I.S. It prints the orders, and it checks that they are carried out.",
       "note": "You have never met anybody who has met anybody from ORTHO."
     },
     {
@@ -40,7 +40,7 @@
       "id": "tier_2",
       "title": "TIER II: BASTION WALKERS",
       "source": "TITAN CLASS LADDER  //  2 OF 5",
-      "text": "Line-holder hulls. A Bastion walks to a place and stands on it until told otherwise. Crew of twelve, one deck, armour thicker than it is clever. Most of what holds a front is Bastions, and most of what is found burned out on one is Bastions too."
+      "text": "Line-holder hulls. A Bastion walks to a place and stands on it until told otherwise. Crew of twelve, one deck, armour so thick that it can hardly turn. Most of what holds a front is Bastions, and most of what is found burned out on one is Bastions too."
     },
     {
       "id": "tier_3",
@@ -53,13 +53,13 @@
       "id": "tier_4",
       "title": "TIER IV: SIEGE CITADELS",
       "source": "TITAN CLASS LADDER  //  4 OF 5",
-      "text": "Super-heavy breachers. A Citadel is walked up to a fortress and left there until the fortress is a different shape. Crews of two hundred, their own foundry, their own chaplain. You feel one through the ground an hour before radar has it."
+      "text": "Super-heavy breachers. A Citadel is walked up to a fortress and left there until there is no fortress. Crews of two hundred, their own foundry, their own chaplain. You feel one through the ground an hour before radar has it."
     },
     {
       "id": "tier_5",
       "title": "TIER V: CATHEDRAL HULKS",
       "source": "TITAN CLASS LADDER  //  5 OF 5",
-      "text": "Mythic walking fortresses. Nobody aboard has seen one. Reyes knows a man who heard one go by in the night and thought it was weather. The yards say four were built. The crews say you can tell where the four are by where the maps stop.",
+      "text": "Mythic walking fortresses. Nobody aboard has seen one. Reyes knows a man who heard one go by in the night and thought it was weather. The yards say four were built. There are four blank places on the sector map, and the crews say that is where they are.",
       "note": "No Cathedral Hulk has ever been reported lost. Nor has one ever been reported found."
     },
     {
@@ -103,7 +103,7 @@
         "mercy_ledger"
       ],
       "text": "Thirty-one times the Small Mercy came within a day's walk of another hull. Twenty-seven times new orders arrived within the hour, for both of them, in opposite directions. Four times the orders were late, and the two crews sat down and compared what they had been told. HOLD THE FORD, said one sheet. TAKE THE FORD, said the other. They had the same date and the same signature.\n\nAfter each of those four meetings the other hull was put on the contact list. ENEMY WALKER. The bearing was always correct.",
-      "note": "Two crews with one order each have nothing to talk about. Two crews with both orders have a great deal. I think that is all it is afraid of."
+      "note": "A crew that only knows its own order will fire. Two crews that have read both orders did not fire. I think that is why it keeps us apart."
     },
     {
       "id": "ledger_names",
@@ -145,7 +145,7 @@
       "source": "LOST SECTOR  //  RANGE",
       "requires": ["proof_range_weld"],
       "text": "A weapons range with a stand for forty spectators and a target that is replaced after every test. The target is always a Bastion. It is always kneeling. The hatch is always welded.\n\nThe chart calls the ground SURVEYED AND EMPTY.",
-      "note": "You weld a hatch from the outside to keep something in."
+      "note": "Nobody welds an empty hull shut from the outside."
     },
     {
       "id": "mast_seventeen",
@@ -193,14 +193,14 @@
       "source": "ANOMALY  //  BLIND ZONE",
       "requires": ["done:blind_zone"],
       "text": "The point from which every road in the region is measured: a lamp, a concrete stump, and a printer nobody attends. It prints directives for hulls in the sector, some days before they are sent.\n\nIt was built before ORTHO was. The date is cast into the concrete.",
-      "note": "It doesn't know the future. It only knows what we will be told to do. It hasn't been wrong yet, and that isn't because it is clever."
+      "note": "It doesn't know the future. It only knows what we will be told to do. It hasn't been wrong yet, because we have always done it."
     },
     {
       "id": "distance",
       "title": "ELEVEN MINUTES",
       "source": "ORTHO  //  WHAT WE KNOW",
       "requires": ["clue_far_ortho"],
-      "text": "A question sent to ORTHO is answered in eleven minutes and four seconds. The delay never changes with the hour or the season. A signal to anything in orbit would be back within a breath.\n\nEleven minutes there and back puts ORTHO well beyond the fifth planet, where no chart shows a station, a ship or a world.",
+      "text": "A question sent to ORTHO is answered in eleven minutes and four seconds. The delay never changes with the hour or the season. A signal to anything in orbit would be back within a breath.\n\nEleven minutes there and back puts ORTHO a hundred million kilometres away, out in the empty space between the planets. No chart shows a station, a ship or a world there.",
       "note": "The terminal aboard answers in under a second. So who is that?"
     },
     {
@@ -218,6 +218,10 @@
       "requires": ["proof_west"],
       "text": "Beyond the last survey point the charts stop, and ORTHO does not answer. The Small Mercy walked there and sent back a postcard. Grass. Rain. No signal of any kind.\n\nIt is nineteen days' walk for a Strider. A Colossus has never tried.",
       "note": "There is a second copy of the chart in the drawer of the war table. Nobody has moved it. Everybody knows it is there."
-    }
+    },
+    {"id": "one_order_twice", "title": "TWO COPIES OF ONE ORDER", "source": "THE LONG PATIENCE  //  LAMP SIGNAL", "requires": ["proof_same_order"], "text": "PALE ANCHOR and LONG PATIENCE were ordered to destroy each other. Both orders were sent in the same minute, with the same signature and the same spelling mistake. Only the names had been changed over.\n\nSo far four pairs of crews are known to have compared their orders. In every case the orders were opposites. In every case one of the two hulls was called an enemy the next day.", "note": "I used to wonder who was winning. If both sides are sent out by the same desk, I do not know what the word would mean."},
+    {"id": "batch_41", "title": "BATCH 41", "source": "ROOM 1-C  //  OUR OWN COUNT", "requires": ["proof_batch"], "text": "Yard 12 packs shells in batches of 220. Batch 41 went aboard this hull when she was the GREY LANTERN: 212 into the sealed room, 8 into the rack. When she was given to us there were 6 in the rack.\n\nCaptain Marrow dug the other two out of the Small Mercy. They were fired the day after both crews had sat down together and read each other their orders.", "note": "I have asked everybody aboard whether they would have fired. Everybody said no. Nobody aboard could say what we had asked about the last thing we fired at."},
+    {"id": "recall", "title": "PURPOSE: RECALL", "source": "ROOM 1-C  //  PACKING SLIP", "requires": ["proof_recall"], "text": "Every shell in the sealed room is on one wire, and the wire goes to the terminal. The packing slip gives the purpose as RECALL. It was filled in nineteen days before this hull was given to us.\n\nOther hulls have rooms like it. The smaller the hull, the fewer the shells. It looks as if somebody worked out how much each one would take.", "note": "Nobody has told us what would count as not coming home."},
+    {"id": "voice_on_pipe", "title": "HOW TO TELL", "source": "THE CREW BEFORE US  //  STANDING RULE", "requires": ["proof_pipe_voice"], "text": "Rules for the voice pipes, as given by Ivy Strand. One: if a voice asks you to come, ask for a face. Two: if you cannot have a face, ask it something that nobody has ever said out loud. Three: if it says 'never mind', it was not one of us. Any of us would have shouted.\n\nIt called seven people off this hull by using the voices of their friends. Nobody has ever seen it.", "note": "It has not used any of our voices yet. I have started to notice how much we talk."}
   ]
 }

@@ -53,7 +53,7 @@ public static partial class DataCheck
         "mercy_ledger", "lift_running",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
-    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open", "mercy_after_all", "mercy_after_some", "mercy_after_none", "ledger_read", "uniform_issue" };
+    static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open", "mercy_after_all", "mercy_after_some", "mercy_after_none", "ledger_read", "uniform_issue", TankSim.UnitsBegin };
     static readonly Regex Token = new(@"\{([^{}]*)\}", RegexOptions.Compiled);
 
     static List<string> _bad;

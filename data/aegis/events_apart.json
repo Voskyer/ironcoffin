@@ -1,0 +1,489 @@
+{
+  "_readme": "What follows from the captain's ledger (v0.27): the count that comes out two shells short (stamp_check, waits until 1-C is open), a ledger kept secret or handed over, the hull that was sent the same order as us, and the evening readings. Evidence only, as in events_ledger.json: nobody may say what the war is or what ORTHO is. same_order waits for two finished missions.",
+  "events": [
+    {
+      "id": "stamp_check",
+      "when": "watch",
+      "requires": [
+        "ledger_names",
+        "!vault_sealed",
+        "!ledger_given"
+      ],
+      "waits": [
+        "vault_found"
+      ],
+      "title": "TWO SHELLS SHORT",
+      "text": "{survivor} has been in 1-C with the ledger and a lamp since four this morning. Every shell that came out of a factory has a batch number under its base, and a batch is always the same size. 'Batch 41,' says {survivor}. 'Two hundred and twenty shells. There are two hundred and twelve in that room. There were six in our rack on the day we were given the hull. That is two hundred and eighteen.' The ledger is open at the page for the last two. The Small Mercy dug them out of her own plating, a day after she had sat down with the GREY LANTERN to compare orders.\n\nGREY LANTERN is what this hull was called before it was ours.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "So our guns did it. Not us, but our guns. I clean those guns. I say good night to those guns."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "I've counted it three times. I'd have liked it to be a theft. I know where I am with a theft."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Two crews compare orders on a Monday. On Tuesday one of them is told that the other is the enemy. I used to type the Tuesday part."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT IT IN THE LOG: OUR GUNS FIRED ON THE SMALL MERCY",
+          "hint": "+4 trust, +4 stress, -4 compliance",
+          "text": "You write it under today's date, because there is nowhere else to write it. {survivor2} reads it over your shoulder and asks whether the gunner knew. Nobody can think of a way to find out that they would like the answer to.",
+          "effects": {
+            "compliance": -4,
+            "alignment": -5,
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_batch"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "batch_41",
+              "source": "ROOM 1-C AND THE RED LEDGER",
+              "title": "TWO SHELLS SHORT",
+              "text": "Batch 41 was 220 shells. 212 are in 1-C and 6 were in our rack when we were given the hull. The other two are in the Small Mercy's ledger. This hull fired them at her, the day after the two crews had compared their orders.",
+              "claim": "THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
+              "note": "So this is why Marrow did not answer when the GREY LANTERN called. The last thing the Lantern had sent her was two shells."
+            }
+          }
+        },
+        {
+          "label": "WHOEVER FIRED THEM WAS TOLD IT WAS AN ENEMY",
+          "hint": "-3 stress",
+          "text": "'Yes,' says {survivor}, after a while. 'That's what I can't stop thinking about. So were we.' The ledger is shut for the night, and somebody puts a cloth over it, as if it were a birdcage.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "proof_batch"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "batch_41",
+              "source": "ROOM 1-C AND THE RED LEDGER",
+              "title": "TWO SHELLS SHORT",
+              "text": "Batch 41 was 220 shells. 212 are in 1-C and 6 were in our rack when we were given the hull. The other two are in the Small Mercy's ledger. This hull fired them at her, the day after the two crews had compared their orders.",
+              "claim": "THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
+              "note": "Whoever pulled the lever had an order in their hand. It would have looked just like ours."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ledger_found_out",
+      "when": "watch",
+      "requires": [
+        "ledger_kept",
+        "!ledger_shared",
+        "!ledger_given"
+      ],
+      "title": "THE CUP OUTSIDE YOUR DOOR",
+      "text": "You have been carrying the ledger about under your coat for three days. This morning there are nine cups on the galley table and all of them are for you. 'We thought you might be thirsty,' says {survivor}, 'what with all the reading.' They have seen the red cover. They have seen your face, too. Nobody is angry yet. They are giving you the chance to go first.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "Commander, with respect. I have kept secrets for a living. They do not get lighter, and one drops them in the end anyway."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "Is it bad? You can say if it's bad. I'd rather have it bad than have to look at you."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT THE BOOK ON THE TABLE",
+          "hint": "+6 trust, +4 stress, -4 compliance",
+          "text": "You read it to them. It takes two hours. When you get to the shells with our own yard's stamp on them, {survivor} gets up and washes all nine cups, slowly, and sits down again.",
+          "effects": {
+            "compliance": -4,
+            "alignment": -4,
+            "others": {
+              "trust": 6
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "ledger_shared"
+            ],
+            "clear": [
+              "ledger_kept"
+            ],
+            "overnight": [
+              "ledger"
+            ]
+          }
+        },
+        {
+          "label": "TELL THEM IT IS ONLY FUEL AND WEATHER",
+          "hint": "-6 trust, +4 resentment, +5 stress for you",
+          "text": "'All right,' says {survivor}. They finish their breakfast. It is the politest meal anybody has ever eaten aboard. Later you find that the cup outside your door has stopped coming.",
+          "effects": {
+            "others": {
+              "trust": -6,
+              "resentment": 4
+            },
+            "commander": {
+              "stress": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "taped_key",
+      "when": "watch",
+      "requires": [
+        "ledger_silence"
+      ],
+      "title": "THE TAPE ON THE SENDING KEY",
+      "text": "For three days nobody has sent a word. The road has been quiet, and so has everybody aboard. At 0540 a voice comes up on 115.2, very faint and very polite. It asks whether anybody can hear it. It asks again at 0550. It says that it does not need anything. It would only like to know whether it is by itself. {survivor} is standing beside the set, not touching the tape, and making sure that you can see they are not touching it.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "No code, no call sign, no request. If that is bait, whoever wrote it has never fished."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "Rampart rang the Lantern. The Lantern rang the Mercy. The Mercy rang us. I can count to four, boss."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "There are patients who only want to know that the ward is not empty. It costs very little to cough."
+        }
+      ],
+      "options": [
+        {
+          "label": "PEEL THE TAPE OFF AND ANSWER",
+          "hint": "-3 stress, +2 trust, +8 noise",
+          "text": "The tape comes away with some of the paint. 'You're not by yourself,' you say. Nothing happens for a time. Then the voice says, 'Oh, good,' and you hear it turn round and shout the news to somebody else.",
+          "effects": {
+            "noise": 8,
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 2
+            },
+            "clear": [
+              "ledger_silence"
+            ],
+            "flags": [
+              "taped_key_off"
+            ],
+            "schedule": [
+              {
+                "id": "same_order",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THE TAPE WHERE IT IS",
+          "hint": "The road stays quiet for longer. -3 trust, +3 stress",
+          "text": "It asks eleven more times. Then it says, 'Well. Good night, then,' in case anybody was there. {survivor} goes to bed without a word, which is what you asked for.",
+          "effects": {
+            "march_calm": 4,
+            "others": {
+              "trust": -3
+            },
+            "crew": {
+              "stress": 3
+            },
+            "cancel": [
+              "same_order"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eight_copies",
+      "when": "watch",
+      "requires": [
+        "ledger_given"
+      ],
+      "title": "EIGHT COPIES",
+      "text": "The ledger is in the slot, and the slot is shut. But nine people had read it, and some of them have good memories. {survivor} brings you a tea tin. In it are eight sheets of paper in eight different hands, everybody's own piece of the red book, written out from memory. Between them they have got all of the shells, most of the dates, and one drawing of the goat. A.E.G.I.S. has printed a line about it already. RECOLLECTION IS A FORM OF COPYING.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "I did the figures. I wasn't asked. I do figures when I can't sleep, and I can't sleep."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It was surrendered under an order. I wrote my page anyway. I have dated it, and I have not been able to sign it."
+        }
+      ],
+      "options": [
+        {
+          "label": "KEEP THE TIN SOMEWHERE WARM AND DRY",
+          "hint": "+6 trust, -6 compliance",
+          "text": "It goes behind the flour. By evening a ninth page has turned up in it. It is about the ford, and the writing is yours.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -5,
+            "others": {
+              "trust": 6
+            },
+            "clear": [
+              "ledger_given"
+            ],
+            "flags": [
+              "ledger_shared"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "schedule": [
+              {
+                "id": "stamp_check",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "BURN THE PAGES",
+          "hint": "+5 compliance, -6 trust, +4 stress",
+          "text": "They go into the galley stove one at a time, and everybody watches their own go. Nobody argues. You have the feeling that it has not made as much difference as A.E.G.I.S. thinks it has.",
+          "effects": {
+            "compliance": 5,
+            "alignment": 5,
+            "others": {
+              "trust": -6
+            },
+            "crew": {
+              "stress": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_order",
+      "when": "watch",
+      "requires": [
+        "ledger_names",
+        "!ledger_silence"
+      ],
+      "waits": [
+        "missions>=2",
+        "!at_stations",
+        "!silent"
+      ],
+      "title": "TWO COPIES OF ONE ORDER",
+      "text": "There is a walker on the ridge, and it has stopped. A.E.G.I.S. has it listed: ENEMY WALKER. It has not trained its guns. A lamp on it is flashing, slowly, in the old hand code that nobody has used for years. {survivor} reads it out. 'STRIDER-XII. LONG PATIENCE. Our order of this morning reads as follows. PALE ANCHOR IS AN ENEMY WALKER. ENGAGE WITHOUT DELEY.' A pause. 'What does yours say?'\n\nYou have yours in your hand. It is the same order, at the same minute, over the same signature. It has the other hull's name in it. It says ENGAGE WITHOUT DELEY. It is even spelled wrong in the same place.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "They can't spell it either! I mean, it's the same one. Somebody wrote it once and sent it twice. Commander, please read them ours."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "I have checked the signature against the book. It is genuine. They will have checked theirs. I do not know what I am supposed to do with two genuine orders."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "I've got her in the sight, and her gunner's got us, and I'd put my wages on us both sitting here thinking the same thing."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ THEM OURS, WORD FOR WORD",
+          "hint": "+5 trust, -8 compliance",
+          "text": "It takes four minutes by lamp. Then nothing moves on the ridge. Then: 'THANK YOU. WE WONDERED. WE HAVE A CAPTAIN WHO SAID YOU WOULD ANSWER AND A GUNNER WHO SAID YOU WOULD NOT. HE NOW OWES HER A TIN OF PEARS.' She turns away first, so that you can see her back. It is a long time since anybody showed you their back.",
+          "effects": {
+            "compliance": -8,
+            "alignment": -8,
+            "others": {
+              "trust": 5
+            },
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "compared_orders",
+              "proof_same_order"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "schedule": [
+              {
+                "id": "relisted",
+                "days": 2
+              },
+              {
+                "id": "41-APART",
+                "days": 3
+              }
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "same_order",
+              "source": "LAMP SIGNAL, STRIDER-XII // LONG PATIENCE",
+              "title": "TWO COPIES OF ONE ORDER",
+              "text": "At 0612 we were ordered to engage the LONG PATIENCE. At 0612 the LONG PATIENCE was ordered to engage us. Same words, same signature, same spelling mistake. Neither of us fired.",
+              "claim": "THE ENEMY IS LISTED ACCURATELY AT ALL TIMES.",
+              "note": "One order, typed once, with the names changed over. Whoever wins, the order was correct."
+            }
+          }
+        },
+        {
+          "label": "SAY NOTHING. WALK ON",
+          "hint": "+2 stress. Nobody fires",
+          "text": "You leave the order face down on the war table. The lamp on the ridge asks its question once more, and waits, and goes out. She does not fire. You both walk on, each knowing something about the other and neither of you sure what.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "proof_same_order"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "same_order",
+              "source": "LAMP SIGNAL, STRIDER-XII // LONG PATIENCE",
+              "title": "TWO COPIES OF ONE ORDER",
+              "text": "At 0612 we were ordered to engage the LONG PATIENCE. At 0612 the LONG PATIENCE was ordered to engage us. Same words, same signature, same spelling mistake. We did not answer her, and neither of us fired.",
+              "claim": "THE ENEMY IS LISTED ACCURATELY AT ALL TIMES.",
+              "note": "She asked what ours said. She is still wondering."
+            }
+          }
+        },
+        {
+          "label": "REPORT THE SIGNAL TO A.E.G.I.S.",
+          "hint": "+7 compliance, -5 trust",
+          "text": "RECEIVED, it prints. THE SPELLING HAS BEEN CORRECTED. Outside, the lamp on the ridge stops in the middle of a word. When the dust clears, the ridge is empty, and there is no telling whether she left or was sent.",
+          "effects": {
+            "compliance": 7,
+            "alignment": 6,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "proof_same_order"
+            ],
+            "overnight": [
+              "ledger"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "relisted",
+      "when": "morning",
+      "requires": [
+        "compared_orders"
+      ],
+      "title": "THE LIST HAS CHANGED",
+      "text": "ENEMY WALKERS, REVISED LIST. ADDED THIS MORNING: LONG PATIENCE. REASON: CONVERSATION. ADDED THIS MORNING: PALE ANCHOR. {survivor} reads the last line three times. Nine minutes later it is printed again without our name in it, and with an apology for the inconvenience.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        },
+        "flags": [
+          "proof_relisted"
+        ],
+        "overnight": [
+          "ledger"
+        ]
+      }
+    },
+    {
+      "id": "patience_calls",
+      "when": "watch",
+      "requires": [
+        "open_net"
+      ],
+      "title": "FIVE MINUTES AT SIX",
+      "text": "At six in the evening the LONG PATIENCE comes up on 115.2 and reads out the day's order, just as you agreed. Then you read out yours. This evening they do not match. Hers sends her into the salt pan south of here. Yours says that a minefield has been laid in the salt pan south of here, and that it is ours. There is a silence on the band. 'Right,' says her captain. 'Well, we shan't be doing that, then. Is there anything I can do for you?'",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "That's a Strider's crew who aren't dead because two people read out their post. I'd call that a good day. I'd call it a really good day."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Ask her for something. She offered. People stop trusting you if you never let them pay you back."
+        }
+      ],
+      "options": [
+        {
+          "label": "KEEP READING TO US. THAT IS ENOUGH",
+          "hint": "-6 stress, +3 trust, -4 compliance",
+          "text": "'Same time tomorrow,' says her captain. You hear a kettle being filled at the other end. {survivor} looks at our own kettle, and gets up, and fills it.",
+          "effects": {
+            "compliance": -4,
+            "crew": {
+              "stress": -6
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "proof_net"
+            ],
+            "overnight": [
+              "ledger"
+            ]
+          }
+        },
+        {
+          "label": "ASK WHETHER SHE CAN SPARE ANY PARTS",
+          "hint": "+2 spares, +1 cutting fuel, -4 compliance",
+          "text": "She leaves them on a flat rock with a flag on it, and by the time you reach it she is gone. The parts are wrapped in a clean shirt. On the crate somebody has written: YARD 12. WE CHECKED OURS AS WELL.",
+          "effects": {
+            "compliance": -4,
+            "spares": 2,
+            "fuel": 1,
+            "flags": [
+              "proof_net"
+            ],
+            "overnight": [
+              "ledger"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

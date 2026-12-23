@@ -2,6 +2,18 @@
   "id": "tanaka",
   "manner": "Gentle and clinical, with steel underneath. Talks about people as patients and will not bend on a life.",
   "lines": {
+    "vault": [
+      "Somebody asked me this morning whether it would hurt. I said no. It is true, and it was not a comfort, and I have been thinking about who else has worked that out.",
+      "I would like the bunks moved a little further from that shaft. I know that it makes no difference. I would like it anyway."
+    ],
+    "old_crew": [
+      "Strand has asked me for something so that she can sleep without dreaming. I have it. I gave her half, and sat with her for the other half.",
+      "They flinch when the pipe whistles. Both of them, at the same instant. I have started to go and tell people things in person. It is better for everybody's legs."
+    ],
+    "guests": [
+      "Our guests are eating. That is all I look at, at first. After a rescue, watch the plates. The rest of it follows, or it does not.",
+      "None of them has asked me for anything. I find that I am listening at the medbay door in case they should be standing outside it, deciding not to."
+    ],
     "hunger": [
       "I'm seeing dizziness, slow reflexes. In myself, mostly. We need proper meals.",
       "Clinically, we are all underfed. Personally, I would like a second cracker. I'm sorry. That was the patient talking.",
@@ -141,6 +153,7 @@
     ],
     "mercy": ["Everybody who came through that hatch was breathing. I wanted that on record. I shall say the other part to you later, by myself."],
     "ledger": [
+      "I looked at the three shells that she drew, the ones with no stamp. I have seen a wound like that once. I was told that it was a fall.",
       "I have treated shell wounds all my life. It never occurred to me to ask where the shell went to school.",
       "Two people have asked me for something to help them sleep, and one has asked me for something to help her stay awake. It's the same complaint."
     ],

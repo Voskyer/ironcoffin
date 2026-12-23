@@ -108,8 +108,8 @@
         },
         {
           "label": "KEEP WALKING",
-          "hint": "Nothing happens",
-          "text": "As the hull goes by, the wind turns one of the cushions over. That is all. That is what everybody says it was.",
+          "hint": "No cost, no gain",
+          "text": "As the hull goes by, the wind turns one of the cushions over. Everybody agrees that it was the wind.",
           "effects": {}
         }
       ]
@@ -183,7 +183,7 @@
       "kind": "breakdown",
       "title": "SOMETHING BOILING ON DECK 3",
       "missions": ["live_fire"],
-      "text": "A thin whistle from under the plates, rising. The hull has never walked this far under this crew, and it is finding out what was only ever finger-tight.",
+      "text": "A thin whistle from under the plates, rising. The hull has never walked this far under this crew, and every bolt that was only finger-tight is working loose.",
       "voices": [
         { "who": "reyes", "favours": 0, "text": "One gasket. She is telling us politely. I like a machine that tells you politely." },
         { "who": "novak", "favours": 1, "text": "I can hold it shut till we get there. I've got gloves. I've held worse." }
@@ -236,7 +236,7 @@
       "text": "A Colossus, your own class, on one knee in the road with its head bowed. The core is cold. The crew hatch stands open and there is a rope ladder down from it, coiled neatly at the bottom by the last person to use it.",
       "voices": [
         { "who": "reyes", "favours": 0, "text": "Same core as ours. Whatever stopped her can stop us, and I want to know what it was." },
-        { "who": "volkova", "favours": 1, "text": "Take the magazine. The magazine does not have a story." },
+        { "who": "volkova", "favours": 1, "text": "Take the magazine. Shells are shells. We can feel sorry for her afterwards." },
         { "who": "tanaka", "favours": 2, "text": "Coiled ladder. They left on purpose and in good order. Let them have left." }
       ],
       "options": [
@@ -421,13 +421,13 @@
       "options": [
         {
           "outside": true, "label": "GO DOWN TO THEM",
-          "hint": "A gamble",
+          "hint": "If it is a trap: -8 hull, and somebody is hurt",
           "text": "The lamp is strapped to a stick. The stick is strapped to a mine.",
           "effects": { "hull": -8, "crew": {"stress": 7}, "worst": {"health": -8}, "flags": ["flare_trap"] }
         },
         {
           "label": "WALK THE RIM WITH THE BOLTERS OUT",
-          "hint": "-1 ammo, lose a watch",
+          "hint": "-1 ammo, lose a watch. See what is there first",
           "text": "From the rim you see all of it: the stick, the lamp, the wire, and the four people lying very still behind a rock with a sack to put you in. They look up at the bolter. They leave. They forget the sack, and it is full of other people's tins.",
           "requires": ["ammo>=1"],
           "effects": { "ammo": -1, "march_delay": 1, "rations": 4, "crew": {"stress": 2}, "flags": ["flare_trap"] }
@@ -435,7 +435,7 @@
         {
           "label": "SEND BACK: WE ARE SORRY",
           "hint": "-4 trust",
-          "text": "The lamp stops at once. It does not ask again. You will never know, and that is what you will have instead of an answer.",
+          "text": "The lamp stops at once. It does not ask again. You never find out whether it was six people or a trap.",
           "effects": { "others": {"trust": -4}, "crew": {"stress": 3} }
         }
       ]
@@ -545,7 +545,7 @@
       "options": [
         {
           "outside": true, "label": "LOOK FOR WHOEVER WINDS IT",
-          "hint": "Lose a watch",
+          "hint": "Lose a watch. +2 spares, -5 stress",
           "text": "An old woman with a key as long as her arm. She does not want food. She wants to know whether it is still Tuesday anywhere else. You tell her yes. She gives you a jar of screws, sorted.",
           "effects": { "march_delay": 1, "spares": 2, "crew": {"stress": -5} }
         },
@@ -557,7 +557,7 @@
         },
         {
           "label": "WALK ON",
-          "hint": "Nothing",
+          "hint": "No cost. -1 stress",
           "text": "It strikes as you leave. Everybody counts, and everybody gets the same number, and that is oddly good.",
           "effects": { "crew": {"stress": -1} }
         }
@@ -576,7 +576,7 @@
         {
           "label": "WORK OUT WHAT IT POINTS AT",
           "hint": "+3 stress. Learn something",
-          "text": "Not the moon, not the relays. A patch of nothing beyond the fifth planet, moving slowly, as a thing on a long orbit would. Radio takes eleven minutes to go there and come back.",
+          "text": "Not the moon, not the relays. It follows a point in empty space, a hundred million kilometres out, where the charts show nothing at all. A radio signal takes five and a half minutes to get there, and five and a half to come back. Eleven minutes.",
           "effects": {
             "crew": { "stress": 3 },
             "flags": ["proof_dish", "clue_far_ortho"],
@@ -609,7 +609,7 @@
       "id": "white_flags",
       "kind": "anomaly",
       "title": "FOUR HUNDRED WHITE FLAGS",
-      "text": "Bed sheets on poles, planted in rows across a hillside, facing the road. Every hull that ever surrendered here, or one hull that surrendered four hundred times.",
+      "text": "Bed sheets on poles, planted in rows across a hillside, facing the road. Four hundred of them. Behind each one is a flat place in the grass where somebody stood and waited, and no sign that anybody came.",
       "voices": [
         { "who": "tanaka", "favours": 1, "text": "Somebody hoped very hard here. Leave it be." },
         { "who": "pereira", "favours": 0, "text": "That is good linen. We are sleeping under sacks. I am only saying it." },
@@ -619,7 +619,7 @@
         {
           "outside": true, "label": "TAKE THE CLEAN ONES FOR THE BUNKS",
           "hint": "+12 hygiene, +2 stress",
-          "text": "Clean sheets, for the first time in eleven years. Nobody sleeps badly. Nobody mentions what they are sleeping in.",
+          "text": "Clean sheets, for the first time in ten years. Nobody sleeps badly. Nobody mentions what they are sleeping in.",
           "effects": { "crew": {"hygiene": 12, "stress": 2, "fatigue": -5} }
         },
         {

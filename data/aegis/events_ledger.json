@@ -18,7 +18,7 @@
         {
           "who": "kessler",
           "favours": 0,
-          "text": "Read it out. If one of us knows it alone, that is a secret. If nine of us know it, that is only the weather."
+          "text": "Read it out. If one of us knows it alone, that is a secret. If all nine of us know it, there is nobody left to blackmail."
         },
         {
           "who": "volkova",
@@ -77,6 +77,10 @@
               {
                 "id": "ledger_back_page",
                 "days": 2
+              },
+              {
+                "id": "ledger_found_out",
+                "days": 3
               }
             ]
           }
@@ -84,7 +88,7 @@
         {
           "label": "HAND IT TO A.E.G.I.S.",
           "hint": "+10 compliance, -7 trust. It will not come back",
-          "text": "There is a slot under the terminal that nobody has ever seen open. It opens. It is exactly the size of a ledger. THANK YOU, it prints, nine minutes later, and then, which it has never done before, it prints it again.",
+          "text": "There is a slot under the terminal that nobody has ever seen open. It opens. The ledger fits it exactly. THANK YOU, it prints, nine minutes later, and then, which it has never done before, it prints it again.",
           "effects": {
             "compliance": 10,
             "alignment": 8,
@@ -161,6 +165,14 @@
               {
                 "id": "41-LEDGER",
                 "days": 1
+              },
+              {
+                "id": "stamp_check",
+                "days": 3
+              },
+              {
+                "id": "same_order",
+                "days": 6
               }
             ]
           }
@@ -186,6 +198,14 @@
               {
                 "id": "41-LEDGER",
                 "days": 1
+              },
+              {
+                "id": "stamp_check",
+                "days": 3
+              },
+              {
+                "id": "taped_key",
+                "days": 3
               }
             ]
           }
@@ -211,6 +231,16 @@
         ],
         "overnight": [
           "ledger"
+        ],
+        "schedule": [
+          {
+            "id": "eight_copies",
+            "days": 3
+          },
+          {
+            "id": "same_order",
+            "days": 6
+          }
         ]
       }
     }

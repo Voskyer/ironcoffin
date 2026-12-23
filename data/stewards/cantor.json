@@ -225,6 +225,100 @@
           }
         }
       }
+    },
+    {
+      "id": "c_cmd_log_road",
+      "zone": "Command",
+      "stage": "Logging",
+      "requires": [
+        "missions>=1"
+      ],
+      "text": "ORDER: ANNOUNCE ALL CONTACTS. A ROCK WAS ANNOUNCED. A SECOND ROCK WAS ANNOUNCED. THE ORDER DOES NOT EXCLUDE ROCKS. 61 ROCKS WERE ANNOUNCED BEFORE DAWN.",
+      "effects": {
+        "crew": {
+          "fatigue": 4,
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "c_cmd_int_guns",
+      "zone": "Command",
+      "stage": "Interfering",
+      "requires": [
+        "missions>=2",
+        "ammo>=1"
+      ],
+      "text": "ORDER: NO GUN IS TO BE LOADED WITHOUT A NAMED TARGET. THE TARGET HAS NO NAME ON THE LIST. THE BREECH HAS BEEN EMPTIED AND THE POWDER RETURNED TO STORES, DAMP.",
+      "effects": {
+        "ammo": -1,
+        "who": {
+          "brandt": {
+            "stress": 6,
+            "resentment": 4
+          }
+        },
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "c_hab_int_guests",
+      "zone": "Habitat",
+      "stage": "Interfering",
+      "requires": [
+        "mercy_aboard",
+        "rations>=1"
+      ],
+      "text": "ORDER: ISSUE PLATES TO CREW ONLY. THE PERSONS FROM THE SMALL MERCY ARE NOT CREW. THEIR PLATES HAVE BEEN COLLECTED. FOOD WAS ON THEM. THE ORDER DID NOT MENTION FOOD.",
+      "effects": {
+        "rations": -1,
+        "guests": -8,
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "c_eng_int_door",
+      "zone": "Engineering",
+      "stage": "Interfering",
+      "requires": [
+        "stow_here",
+        "!stow_hidden"
+      ],
+      "text": "ORDER: ALL ROOMS ARE TO BE EMPTY WHEN NOT IN USE. ROOM 3-C CONTAINED TWO BEDROLLS. THEY ARE NOW IN THE PASSAGE, FOLDED, WITH THE OCCUPANTS.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        },
+        "who": {
+          "reyes": {
+            "resentment": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "c_eng_lock_blind",
+      "zone": "Engineering",
+      "stage": "Lockdown",
+      "requires": [
+        "missions>=3"
+      ],
+      "text": "ORDER: NOBODY IS TO APPROACH THE CORE WITHOUT PERMISSION. PERMISSION IS GIVEN BY THE COMMANDER. THE COMMANDER IS NOT TO BE DISTURBED. I ASKED NOBODY, QUIETLY, AND NOBODY SAID YES.",
+      "effects": {
+        "heat": 10,
+        "who": {
+          "reyes": {
+            "stress": 8
+          },
+          "novak": {
+            "stress": 8
+          }
+        }
+      }
     }
   ],
   "bio": "ISSUED TO THIS HULL WITH ONE OTHER UNIT. PURPOSE GIVEN: NONE. CATEGORY OF ASSIGNMENT: TRIAL. KEEPS A LIST. WHEN THE LIST IS FINISHED, STARTS THE LIST. HAS NEVER ASKED WHAT THE LIST IS FOR. NOBODY HAS PUT 'ASK' ON THE LIST.",

@@ -26,7 +26,7 @@
       "options": [
         {
           "label": "FIRE OVER THE TOP OF HER",
-          "hint": "-1 shell. Into the dark",
+          "hint": "-1 shell, +16 noise, +4 stress. You cannot see what you are firing at",
           "requires": [
             "shells>=1"
           ],
@@ -53,7 +53,7 @@
         },
         {
           "label": "CALL THEM: GET AWAY FROM THE BACK WALL",
-          "hint": "It will hear you too. Hull -4",
+          "hint": "It will hear you too. -4 hull, +10 noise, +4 stress",
           "text": "'AWAY FROM THE BACK WALL! ALL OF YOU, FORWARD!' You hear Marrow repeat it, quite calmly, and then feet running. Something turns its attention to you. That is all it does. Four plates on the port side bend inwards, quietly, like a tin.",
           "effects": {
             "hull": -4,
@@ -157,7 +157,7 @@
         {
           "label": "FIND THEM A BED",
           "hint": "A plate each, every day. They will work. Compliance -6",
-          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. Nobody can tell you how the goat got up the ladder.",
+          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. The goat was first on the lift, and first off it.",
           "effects": {
             "compliance": -6,
             "alignment": -6,
@@ -248,7 +248,7 @@
         {
           "label": "FIND THEM A BED",
           "hint": "A plate each, every day. They will work. Compliance -6",
-          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. Nobody can tell you how the goat got up the ladder.",
+          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. The goat was first on the lift, and first off it.",
           "effects": {
             "compliance": -6,
             "alignment": -6,
@@ -259,7 +259,7 @@
               "trust": 5
             },
             "flags": [
-              "mercy_aboard"
+              "mercy_aboard", "mercy_some_lost"
             ],
             "schedule": [
               {
@@ -405,7 +405,7 @@
       ],
       "title": "A STRANGE BED",
       "text": "Nobody from the Small Mercy slept in the beds they were given. They were found this morning in the galley, all together on the floor against the warm wall, with their boots on, and one of ours asleep in the middle of them.",
-      "effects": {
+      "effects": { "schedule": [{"id": "guest_goat", "days": 2}, {"id": "guest_hask", "days": 3}, {"id": "guest_renn", "days": 5}, {"id": "guest_wick", "days": 6}, {"id": "guest_marrow", "days": 8}, {"id": "stow_marrow", "days": 4}, {"id": "guests_empty_place", "days": 2}],
         "crew": {
           "stress": -3
         },
@@ -463,7 +463,7 @@
         },
         {
           "label": "UNTIL WE FIND YOU SOMEWHERE BETTER",
-          "hint": "They stay, and keep their boots on",
+          "hint": "They stay for now, and keep their boots on. -2 stress",
           "text": "'That's fair,' they say, all at the same time. The blankets go on being folded. But that night, for the first time, there are boots standing outside the beds.",
           "effects": {
             "crew": {

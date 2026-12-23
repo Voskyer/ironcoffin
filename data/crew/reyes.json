@@ -2,6 +2,18 @@
   "id": "reyes",
   "manner": "Sarcastic and fast. The reactor is 'she'. Trusts machines over people and is reckless about proving it.",
   "lines": {
+    "vault": [
+      "Whoever wired that room did a lovely job. Every joint. I hate them. I'd like to hire them.",
+      "I've drawn it out. If that lot went up it wouldn't blow us over. It'd go straight down the middle, through the core. That isn't an accident. That's a design."
+    ],
+    "old_crew": [
+      "Strand's marked every weld on Deck 3 with a little cross where she was crying and couldn't see the seam. They're still good welds. I've stopped complaining about my job for the day.",
+      "Pell knew what I was going to say about the port pump before I'd said it. Somebody had stood there and said it before. I didn't like it. I liked him, though."
+    ],
+    "guests": [
+      "One of them put a hand flat on the core casing this morning, just to feel her running. Didn't say anything. I'd have hit one of our lot for it. I got them a stool.",
+      "They laugh at the noises she makes when she's cooling down. They say theirs did the same. I'm supposed to be the only one who thinks that's funny."
+    ],
     "hunger": [
       "Even the reactor gets fed before me.",
       "I ate a gasket seal. It was fine. Don't look at me like that, it was a clean one.",
@@ -143,6 +155,7 @@
     ],
     "mercy": ["My hands still smell of that door. I've washed them four times. I don't really mind it."],
     "ledger": [
+      "Somebody's got a big board somewhere with all of us on it. And whenever two of the pieces touch, they get moved. That's not a war, that's tidying.",
       "Same stamp on her shells as on my reactor casing. Yard 12. They made the hole and they made the plug.",
       "I scraped the paint off a bracket behind the core. There's an L, an A and an N. I've painted it back. I'm not ready."
     ],

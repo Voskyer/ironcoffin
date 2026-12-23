@@ -1,0 +1,371 @@
+{
+  "_readme": "The people of the Small Mercy, living on Deck 2 (v0.27). mercy_first_night schedules one scene for each of them who may be aboard; a scene is dropped if that person was not saved or has left. \"guests\" in effects lifts or lowers the spirits of everybody from the Small Mercy who is aboard.",
+  "events": [
+    {
+      "id": "guest_goat",
+      "when": "watch",
+      "requires": [
+        "mercy_aboard",
+        "mercy_saved_goat"
+      ],
+      "title": "THE QUARTERMASTER HAS EATEN THE FORMS",
+      "text": "The goat has got into the terminal's paper tray. It has eaten eleven days of blank supply forms, and it is looking at the twelfth. A.E.G.I.S. has noticed. A FORM HAS BEEN SUBMITTED INCORRECTLY, it prints, on what paper is left. The goat waits for it to finish, and then eats that too.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "I must ask that something be done. I must ask it quite soon, because I am going to laugh, and I would rather that nobody saw."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "No forms means that nobody can fill one in wrong. That goat has just saved us a week."
+        }
+      ],
+      "options": [
+        {
+          "label": "PROMOTE THE GOAT",
+          "hint": "-6 stress, -3 compliance",
+          "text": "There is a small ceremony. It is given a stripe, and it eats the stripe. For the first time in a very long while you hear a whole table laugh at the same thing.",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": -6
+            },
+            "guests": 6,
+            "overnight": [
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "PUT A LID ON THE TRAY",
+          "hint": "+2 compliance, -1 stress",
+          "text": "{survivor} makes one out of a biscuit tin. The goat stands beside it with the look of somebody who has all the time in the world.",
+          "effects": {
+            "compliance": 2,
+            "crew": {
+              "stress": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "guest_hask",
+      "when": "watch",
+      "requires": [
+        "mercy_aboard",
+        "mercy_saved_hask"
+      ],
+      "title": "HASK AND THE GUN",
+      "text": "Tobin Hask has asked to look at Main Cannon I. He has been standing beside it for twenty minutes with his hands behind his back. 'She pulls left,' he says at last. 'You've been aiming off to the right to make up for it. All of you. You probably don't know that you're doing it.' He goes red. 'I could put it straight. It's only that I'd have to have her in pieces for an hour, and she's your gun, and I've been here for four days.'",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "He's right. I've been leaning on her for months. I thought it was me. Let him, boss. I'll hold the lamp."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "A gunner from a hull that was on our enemy list would like to take our gun apart. I am only saying it aloud. I think that it is probably all right."
+        }
+      ],
+      "options": [
+        {
+          "label": "GIVE HIM THE SPANNERS",
+          "hint": "+2 ammo, +3 trust, and Hask is happier",
+          "text": "It takes three hours, not one, because he and the gunner keep stopping to show each other things. When it is back together he pats the breech twice, and then looks round to see whether that was allowed. Out of the works they have swept up enough good powder for two more belts.",
+          "effects": {
+            "ammo": 2,
+            "others": {
+              "trust": 3
+            },
+            "guests": 10,
+            "overnight": [
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "NOT WHILE WE ARE ON THE ROAD",
+          "hint": "No change to the gun. Hask is a little lower",
+          "text": "'No, of course,' says Hask. 'Quite right.' He goes and packs shot. He does not mention the gun again, but you notice that you are aiming off to the right.",
+          "effects": {
+            "guests": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "guest_renn",
+      "when": "watch",
+      "requires": [
+        "mercy_aboard",
+        "mercy_saved_renn"
+      ],
+      "title": "NINE MINUTES FOR A SMALL QUESTION",
+      "text": "Renn has been timing the terminal. She has filled four pages. 'Ask it something small,' she says. {survivor} types: HOW MUCH WATER IS THERE? The answer comes at once. 'Now ask it how many people there are aboard.'\n\n{survivor} types it. Nothing comes. Renn lays her watch on the desk, and everybody finds somewhere to sit. Nine minutes later it prints: 9. 'It knows about the water by itself,' says Renn. 'But it had to go and ask somebody about us.'",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "So there's a box on the wall that does the water. And there's something a very long way off that does the people. I liked it better when it was one box."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "I have answered to that machine for twenty years. I had always taken the silence for thought."
+        }
+      ],
+      "options": [
+        {
+          "label": "KEEP A LIST OF WHICH QUESTIONS ARE SLOW",
+          "hint": "-4 compliance, +3 trust. Filed in the dossier",
+          "text": "By the evening the list has two columns. FAST: water, heat, coolant, what day it is. SLOW: who, how many, why, and anything at all about the Small Mercy. Renn draws a line under it and writes the time at the bottom, out of habit.",
+          "effects": {
+            "compliance": -4,
+            "others": {
+              "trust": 3
+            },
+            "guests": 6,
+            "flags": [
+              "proof_slow_answers"
+            ],
+            "overnight": [
+              "guests"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "slow_questions",
+              "source": "RENN, SIGNALS, SMALL MERCY",
+              "title": "WHICH QUESTIONS ARE SLOW",
+              "text": "The terminal answers at once about water, heat, coolant and the date. It takes nine minutes to answer anything about people: who, how many, and why.",
+              "claim": "A.E.G.I.S. IS ABOARD. A.E.G.I.S. ANSWERS YOU ITSELF.",
+              "note": "So the terminal runs the hull. Something else runs us."
+            }
+          }
+        },
+        {
+          "label": "ASK IT HOW MANY PEOPLE THERE ARE REALLY",
+          "hint": "+5 stress, -2 compliance",
+          "text": "Eighteen minutes, this time. There and back, twice. It prints: YOU TELL US. Renn writes that down as well. Her hand is not quite steady.",
+          "effects": {
+            "compliance": -2,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "proof_slow_answers"
+            ],
+            "overnight": [
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "PUT THE WATCH AWAY, RENN",
+          "hint": "+2 compliance. Renn is lower",
+          "text": "She does. All that evening, every time the terminal prints something, you see her lips move. She is counting.",
+          "effects": {
+            "compliance": 2,
+            "guests": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "guest_wick",
+      "when": "watch",
+      "requires": [
+        "mercy_aboard",
+        "mercy_saved_wick"
+      ],
+      "title": "WICK'S ARM",
+      "text": "Dov Wick has been working with his left hand and keeping the other one in his pocket. He says that it does not hurt. This morning he put it down on the reactor casing to steady himself, and it was some time before he noticed the smell. Under the bandage the burn has gone bad. 'I didn't want to be a cost,' he says. 'We've only been here for a week. You don't start off by being a cost.'",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Two days late. If he had said so on the first day, it would have been a clean dressing. Now I need the good kit, and I need him to sit down."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "He's been keeping the core six degrees cooler every night. He's not a cost. I've done the sum. I can show him the sum."
+        }
+      ],
+      "options": [
+        {
+          "label": "USE THE GOOD KIT",
+          "hint": "-1 medkit, +3 trust, and he mends",
+          "requires": [
+            "medkits>=1"
+          ],
+          "text": "It takes most of the night. He talks to the reactor the whole way through, and at one point he apologises to it. In the morning he can move all of his fingers, and he shows everybody, one finger at a time.",
+          "effects": {
+            "medkits": -1,
+            "others": {
+              "trust": 3
+            },
+            "guests": 10,
+            "overnight": [
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "CLEAN IT, BIND IT, AND MAKE HIM REST",
+          "hint": "+5 fatigue for the crew, who sit up with him",
+          "text": "There is boiling water, and there is somebody to hold on to. They take it in turns for two nights. He keeps the arm. He will not have much feeling in two of the fingers, and he says that those were the ones he used least.",
+          "effects": {
+            "crew": {
+              "fatigue": 5
+            },
+            "guests": 3,
+            "overnight": [
+              "guests"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "guest_marrow",
+      "when": "watch",
+      "requires": [
+        "mercy_aboard",
+        "mercy_saved_marrow"
+      ],
+      "title": "SOMEBODY IS AT THE WAR TABLE",
+      "text": "It is four in the morning. Ilse Marrow is at the war table in her socks, with her hands resting on the edge of it, looking at the road ahead. She is not touching anything. 'I know,' she says, without turning round. 'It's not my hull. I woke up and I couldn't feel anybody steering, and I had come all the way up here before I remembered that it wasn't my turn.' She moves over, to make room. 'You're favouring the left leg,' she says. 'So did mine.'",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "She has commanded a hull for six years. It would be a waste to let her peel potatoes. She peels them very badly."
+        }
+      ],
+      "options": [
+        {
+          "label": "GIVE HER THE FOUR O'CLOCK WATCH",
+          "hint": "The road is quieter for a while. -4 stress. Marrow is better for it",
+          "text": "She takes it every night from now on, and she writes it up in the morning in a small, neat hand. In the last column she has begun to put down the price of things. The first entry is: One cup of tea. Brought by the Commander. Not charged.",
+          "effects": {
+            "march_calm": 4,
+            "crew": {
+              "stress": -4
+            },
+            "guests": 10,
+            "flags": [
+              "marrow_watch"
+            ],
+            "overnight": [
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "STAND THERE WITH HER UNTIL IT IS LIGHT",
+          "hint": "-8 stress for you",
+          "text": "Neither of you says very much. At about five she tells you the names of the ones who were not at the lift. At six she says that she could do with some breakfast. It is never light in here, of course. You both know what you mean.",
+          "effects": {
+            "commander": {
+              "stress": -8
+            },
+            "guests": 6
+          }
+        },
+        {
+          "label": "THIS ROOM IS FOR CREW, CAPTAIN",
+          "hint": "+2 compliance, -3 trust. Marrow is lower",
+          "text": "'Yes,' she says. 'I'd have said the same.' She goes down in the lift. She has left the road map very slightly straighter than it was.",
+          "effects": {
+            "compliance": 2,
+            "others": {
+              "trust": -3
+            },
+            "guests": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "guests_empty_place",
+      "when": "morning",
+      "requires": [
+        "mercy_aboard",
+        "mercy_some_lost"
+      ],
+      "title": "THE EXTRA PLATE",
+      "text": "When you came down this morning, the people from the Small Mercy had laid the table. They had done it properly, with the forks on the correct side. They had laid too many places. {survivor} started to say so, and then stopped. Nobody sat in the ones that were left over. After breakfast they washed those plates too, although there was nothing on them.",
+      "effects": {
+        "crew": {
+          "stress": 2,
+          "trust": 1
+        },
+        "guests": 4,
+        "overnight": [
+          "guests"
+        ]
+      }
+    },
+    {
+      "id": "guests_hungry",
+      "when": "watch",
+      "requires": [
+        "mercy_aboard",
+        "rations<=6"
+      ],
+      "ambient": true,
+      "weight": 6,
+      "title": "THE GUESTS HAVE STOPPED EATING",
+      "text": "There is not much left in the cold store, and everybody can count. Last night the people from the Small Mercy all said that they were not hungry. They said it one after another, a little too quickly, like people who have practised. This morning {survivor} found their plates stacked up by the pot, scraped clean, back into the pot.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "Nobody gives a plate back in my galley. Nobody. I'll sit on them."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "It buys us two days. I hate that I know that. I'd be sick if you said yes."
+        }
+      ],
+      "options": [
+        {
+          "label": "SAME PLATES FOR EVERYBODY. SIT DOWN",
+          "hint": "-1 ration, +3 trust, -3 stress. The guests feel it",
+          "text": "You serve them yourself, and you stand there until they start. It is a thin stew. It takes a long time to eat it, because everybody has decided to make it last.",
+          "effects": {
+            "rations": -1,
+            "others": {
+              "trust": 3
+            },
+            "crew": {
+              "stress": -3
+            },
+            "guests": 12,
+            "overnight": [
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "TAKE THEM UP ON IT, FOR TWO DAYS",
+          "hint": "+2 rations, -4 trust. The guests sink",
+          "text": "'It's only fair,' they say. For two days they are very cheerful at mealtimes, and they always seem to have something to do in another room.",
+          "effects": {
+            "rations": 2,
+            "others": {
+              "trust": -4
+            },
+            "guests": -15
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,18 @@
   "id": "volkova",
   "manner": "Lists, inventories and suspicion. Certain Command abandoned them, hoards against the day she is proved right, and counts everything.",
   "lines": {
+    "vault": [
+      "There's my list, and there's the real list. I've always said that there was a real list. I'd give a good deal to have been wrong.",
+      "Six at issue. I rationed those six. I had arguments about those six. I made grown people cry over those six, and I want that put on somebody's bill."
+    ],
+    "old_crew": [
+      "The old man told me where the last quartermaster hid things. I'd already found four of the places. He told me about the fifth. We've shaken hands.",
+      "Two more plates. I've stopped complaining about it out loud. I'm still complaining. You can see it if you look."
+    ],
+    "guests": [
+      "I've been handed a spoon. They wanted to know where to hand it in. Nobody has ever handed me anything in. I said to keep the spoon.",
+      "They eat less than I allowed for. I've left the number as it was. Don't look at me like that. It's called a margin."
+    ],
     "hunger": [
       "I know exactly how much food is in that locker. And I know how much I got.",
       "Item: one plate, mine. Contents: less than yesterday. I notice. I always notice.",
@@ -141,6 +153,7 @@
     ],
     "mercy": ["I timed it from the hatch. Ninety. It was exactly ninety. I have never hated a round number before."],
     "ledger": [
+      "I read the prices again last night. One loaf, two hundred metres of wire. One coat, a kilo of nails. That's what it's cost, all this. And nobody's ever sent us the total.",
       "I checked her sums. I was hoping for a mistake. She's better than me.",
       "Fifty-eight shells. I know what a shell costs. Somebody is paying for both sides of this out of one purse, and they're not even asking for a discount."
     ],

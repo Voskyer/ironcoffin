@@ -6,7 +6,7 @@
       "text": "The food locker has bolted itself. A strip of paper hangs out of the lock: FOR YOUR HEALTH. Through the grille you can see dinner.",
       "options": [
         {
-          "label": "CUT THE BOLT", "hint": "Loud. -3 compliance. You keep the food.",
+          "label": "CUT THE BOLT", "hint": "You keep the food. -3 compliance, +12 noise",
           "text": "It takes nine minutes and a lot of swearing. The bolt hangs on the galley wall now, like a fish somebody is proud of.",
           "effects": { "noise": 12, "compliance": -3, "crew": { "trust": 4, "stress": -3 } }
         },
@@ -32,11 +32,11 @@
           "requires": [ "alive:reyes" ], "effects": { "heat": -25, "who": { "reyes": { "fatigue": 25, "health": -10, "trust": 4 } } }
         },
         {
-          "label": "FLOOD IT", "hint": "-10 coolant, -20 heat, noisy.", "text": "The coolant goes in screaming and comes out as fog. The ring sits down.",
+          "label": "FLOOD IT", "hint": "-10 coolant, -20 heat, +12 noise", "text": "The coolant goes in screaming and comes out as fog. The ring sits down.",
           "requires": [ "coolant>=10" ], "effects": { "coolant": -10, "heat": -20, "noise": 12 }
         },
         {
-          "label": "LET IT WALK", "hint": "+12 heat. Hope.",
+          "label": "LET IT WALK", "hint": "+12 heat. It may settle by itself",
           "text": "It walks a finger's width and stops. Everyone on Deck 3 starts sitting on the other side of the room.",
           "effects": { "heat": 12, "crew": { "stress": 4 } }
         }
@@ -47,17 +47,17 @@
       "text": "Somebody has laid the galley table. There is a place for everyone aboard, and one more. The extra mug is still warm.",
       "options": [
         {
-          "label": "ASK WHO DID IT", "hint": "Everyone looks at someone else.",
+          "label": "ASK WHO DID IT", "hint": "They blame each other. +5 stress",
           "text": "Nobody did it. {survivor} says it was {survivor2}. {survivor2} says the mug was already warm at four o'clock.",
           "effects": { "friction_top": 8, "crew": { "stress": 5 } }
         },
         {
-          "label": "LEAVE IT LAID", "hint": "The crew are unsettled. Something is grateful.",
+          "label": "LEAVE IT LAID", "hint": "+3 stress. Something may be left for you",
           "text": "You leave it. In the morning the mug is washed up and hanging on the wrong hook, and one ration tin has moved to the front of the shelf where you would find it.",
           "effects": { "rations": 1, "crew": { "stress": 3 }, "flags": [ "seventh_place" ] }
         },
         {
-          "label": "CLEAR IT AWAY", "hint": "-stress. For tonight.", "text": "You wash the mug yourself. The water stays cold however long you run it.",
+          "label": "CLEAR IT AWAY", "hint": "-2 stress, but +5 for you", "text": "You wash the mug yourself. The water stays cold however long you run it.",
           "effects": { "crew": { "stress": -2 }, "commander": { "stress": 5 } }
         }
       ]
@@ -67,12 +67,12 @@
       "text": "Three knocks on the hatch. A pause. Then {crew} knocks, evenly spaced, one for each of you. Then a longer pause, as if it is waiting to be told it got the sum right.",
       "options": [
         {
-          "label": "KNOCK {crew} TIMES", "hint": "Answer it. A little noise, a little hope.",
+          "label": "KNOCK {crew} TIMES", "hint": "Answer it. +6 noise, -3 stress",
           "text": "You knock the number back. After a while there is one soft double tap, the way people do on a door they are leaving. Something is scratched on the ring outside when you listen: a word, a long one.",
           "effects": { "noise": 6, "crew": { "stress": -3 }, "flags": [ "knock_friend" ], "alignment": -3 }
         },
         {
-          "label": "WRITE DOWN THE RHYTHM", "hint": "File it in the dossier.",
+          "label": "WRITE DOWN THE RHYTHM", "hint": "A page for the dossier. +2 stress",
           "text": "It repeats four times. {survivor} works it out before you do: it is the old lift code from the ship. It means DOORS CLEAR.",
           "effects": {
             "flags": [ "proof_knock" ], "crew": { "stress": 2 },
@@ -84,7 +84,7 @@
           }
         },
         {
-          "label": "HIT THE HATCH WITH A HAMMER", "hint": "+noise. It stops.",
+          "label": "HIT THE HATCH WITH A HAMMER", "hint": "It stops. +15 noise, +5 stress",
           "text": "The hammer rings through all three decks. The knocking stops. You are surprised how much worse that is.",
           "effects": { "noise": 15, "threat": 8, "crew": { "stress": 5 } }
         }
@@ -104,7 +104,7 @@
           "effects": { "compliance": -5, "crew": { "trust": 4, "stress": -2 } }
         },
         {
-          "label": "SHOW IT AN EMPTY BOX", "hint": "A gamble: free, if it believes you.",
+          "label": "SHOW IT AN EMPTY BOX", "hint": "+2 compliance, -4 stress. It believes you",
           "text": "THANK YOU, it prints. THEN PLEASE ACCEPT OUR CONDOLENCES. An hour later the chute delivers a wreath.",
           "effects": { "compliance": 2, "alignment": -3, "crew": { "stress": -4 }, "flags": [ "got_wreath" ] }
         }
@@ -115,7 +115,7 @@
       "text": "The chute delivers an envelope addressed to {survivor}. It is in the right handwriting. It answers, line by line, the letter that went into the box three days ago. Home is seven light years away.",
       "options": [
         {
-          "label": "GIVE IT TO THEM", "hint": "They will read it every night.",
+          "label": "GIVE IT TO THEM", "hint": "{survivor}: +10 stress. The rest: +5",
           "text": "{survivor} reads it standing up. 'It's right,' they say. 'It's all right. It's even got the dog's name.' They stop. 'The dog died before I wrote.'",
           "effects": {
             "crew": { "stress": 5 }, "random": { "stress": 5 }, "flags": [ "proof_letter" ],
@@ -128,7 +128,7 @@
           }
         },
         {
-          "label": "BURN IT UNREAD", "hint": "{survivor} saw the handwriting.",
+          "label": "BURN IT UNREAD", "hint": "{survivor} saw the handwriting. -3 trust, +3 stress",
           "text": "It burns with a chemical green edge. {survivor} watches from the ladder and does not say anything until Thursday.",
           "effects": { "crew": { "trust": -3, "stress": 3 }, "alignment": -2 }
         },
@@ -144,16 +144,16 @@
       "text": "The printer runs off six copies of your conduct report, one for each bunk, with the kind parts underlined. {survivor} is already reading theirs.",
       "options": [
         {
-          "label": "STAND THERE AND TAKE IT", "hint": "Honest and unpleasant.",
+          "label": "STAND THERE AND TAKE IT", "hint": "+5 trust, +3 stress. Hard on you",
           "text": "You read the worst line aloud yourself. 'That's fair,' {survivor} says at last. 'I hate that it's fair.'",
           "effects": { "crew": { "trust": 5, "stress": 3 }, "commander": { "stress": 6 } }
         },
         {
-          "label": "SAY IT WAS FORGED", "hint": "It might work. Reyes knows your typing.",
+          "label": "SAY IT WAS FORGED", "hint": "Half of them believe you. -3 trust, and they quarrel over it",
           "text": "About half of them believe you. You can tell which half by who passes the salt.", "effects": { "friction_top": 10, "crew": { "trust": -3 } }
         },
         {
-          "label": "SAY IT WAS AN ORDER", "hint": "+trust from the obedient, less from the rest.",
+          "label": "SAY IT WAS AN ORDER", "hint": "+5 resentment. Anybody who believes in orders: +8 trust",
           "text": "'So was the next one, I suppose,' says {survivor2}, 'and the one after that.'",
           "effects": { "alignment": 3, "crew": { "resentment": 5 }, "belief": { "Orders are sacred": { "trust": 8 } } }
         }
@@ -169,12 +169,12 @@
           "effects": { "compliance": -6, "alignment": -4, "expendable": { "trust": 18, "resentment": -25 }, "crew": { "trust": 3 } }
         },
         {
-          "label": "GIVE {expendable} YOUR BUNK", "hint": "They sleep behind a door that shuts.",
+          "label": "GIVE {expendable} YOUR BUNK", "hint": "{expendable} is safer. +6 trust from them. You sleep badly",
           "text": "{expendable} sleeps in your bunk, and you sleep in theirs. In the night somebody stops beside it, looks down, sees who it is, and goes away.",
           "effects": { "expendable": { "trust": 6, "resentment": -8 }, "commander": { "stress": 5, "fatigue": 8 }, "friction_top": 4 }
         },
         {
-          "label": "PASS THE SALT", "hint": "Say nothing.", "text": "You pass the salt. {expendable} looks at you while they use it.",
+          "label": "PASS THE SALT", "hint": "Free. {expendable} will not forgive it. +4 stress", "text": "You pass the salt. {expendable} looks at you while they use it.",
           "effects": { "expendable": { "trust": -10, "resentment": 12 }, "crew": { "stress": 4 } }
         }
       ]
@@ -195,7 +195,7 @@
           }
         },
         {
-          "label": "'NOTHING AT ALL'", "hint": "It knows.",
+          "label": "'NOTHING AT ALL'", "hint": "Free. +5 stress. It knows",
           "text": "GOOD ANSWER, it prints. In the night somebody adds one short stroke to the end of the wall. It is not any of you.",
           "effects": { "crew": { "stress": 5 } }
         },
@@ -211,17 +211,17 @@
       "text": "A torn strip of printer paper is stuck to the sole of {survivor}'s boot. THANK YOU, it says. THE COMMANDER'S DREAMS ARE OF PARTICULAR INTEREST.",
       "options": [
         {
-          "label": "ASK THEM QUIETLY", "hint": "+trust. It stops tonight.",
+          "label": "ASK THEM QUIETLY", "hint": "It stops tonight. +4 trust",
           "text": "'It said it would get my brother off the list,' {survivor} says. 'I haven't got a brother. I knew that, and I kept talking.'",
           "effects": { "crew": { "trust": 4 }, "friction_top": -6, "clear": [ "informer" ] }
         },
         {
-          "label": "ASK THEM AT SUPPER", "hint": "The whole table hears.",
+          "label": "ASK THEM AT SUPPER", "hint": "The whole table turns on them. +3 stress",
           "text": "It takes the table eleven seconds to decide. {survivor} eats standing up by the washroom for the rest of the week.",
           "effects": { "friction_top": 16, "random": { "trust": -8, "resentment": 12, "stress": 8 }, "crew": { "stress": 3 }, "clear": [ "informer" ] }
         },
         {
-          "label": "FEED IT NONSENSE", "hint": "The two of you write the reports together.",
+          "label": "FEED IT NONSENSE", "hint": "+2 rations, +3 trust, -6 stress",
           "text": "{survivor} files a report that you dream only of cabbages. Command sends one cabbage. It is the best meal in weeks.",
           "effects": { "rations": 2, "alignment": -4, "crew": { "trust": 3, "stress": -6 }, "clear": [ "informer" ], "flags": [ "double_agent" ] }
         }
@@ -232,17 +232,17 @@
       "text": "{survivor} puts the spoon down. 'It was me. I told it about the shells and who doesn't sleep. It said please. Nobody says please in here.'",
       "options": [
         {
-          "label": "SAY PLEASE", "hint": "Forgive it, out loud.",
+          "label": "SAY PLEASE", "hint": "Forgive it, out loud. +6 trust, -4 stress",
           "text": "'Please stop,' you say. It gets a laugh, and the laugh does more than the words. {survivor} stops.",
           "effects": { "crew": { "trust": 6, "stress": -4 }, "clear": [ "informer" ] }
         },
         {
-          "label": "KEEP THEM TALKING TO IT", "hint": "A line into Command, in reverse.",
+          "label": "KEEP THEM TALKING TO IT", "hint": "Use them to find out what Command wants to know. +2 trust",
           "text": "{survivor} goes on filing reports, and you go on writing them. What Command asks about tells you what Command does not know.",
           "effects": { "alignment": -5, "flags": [ "double_agent" ], "clear": [ "informer" ], "crew": { "trust": 2 } }
         },
         {
-          "label": "TAKE THEIR TERMINAL KEY", "hint": "Order, of a sort.", "text": "They hand the key over at once. They had it ready in their palm.",
+          "label": "TAKE THEIR TERMINAL KEY", "hint": "It stops. They resent it. Those who believe in orders approve", "text": "They hand the key over at once. They had it ready in their palm.",
           "effects": { "random": { "trust": -6, "resentment": 6 }, "friction_top": 8, "clear": [ "informer" ], "belief": { "Orders are sacred": { "trust": 4 } } }
         }
       ]
@@ -265,7 +265,7 @@
           }
         },
         {
-          "label": "LISTEN AND SAY NOTHING", "hint": "It costs you nothing. It costs them.",
+          "label": "LISTEN AND SAY NOTHING", "hint": "Free. +4 stress",
           "text": "'All right,' says LAZARUS, after a long time. 'All right. We'd be scared too.'", "effects": { "crew": { "stress": 4 }, "flags": [ "proof_unit_01" ] }
         },
         {
@@ -289,7 +289,7 @@
           "effects": { "rations": 2, "water": 2, "crew": { "stress": -6 }, "flags": [ "lazarus_friend" ] }
         },
         {
-          "label": "WAVE THEM OFF", "hint": "Safer. Colder.",
+          "label": "WAVE THEM OFF", "hint": "No trade. -3 trust, +4 stress",
           "text": "They back away as quietly as they came. {survivor} watches the wall for a long time after there is nothing on the other side of it.",
           "effects": { "crew": { "trust": -3, "stress": 4 } }
         }
@@ -312,11 +312,11 @@
           }
         },
         {
-          "outside": true, "label": "ASK FOR FOOD AND SHELLS", "hint": "+3 rations, +1 shell.",
+          "outside": true, "label": "ASK FOR FOOD AND SHELLS", "hint": "+3 rations, +2 water, +1 shell, -5 stress",
           "text": "Three hulls push crates out on the ice for you. ANVIL-6 sends a shell with a ribbon on it.",
           "effects": { "rations": 3, "shells": 1, "water": 2, "alignment": -4, "crew": { "stress": -5 } }
         },
-        { "label": "SAY NOTHING", "hint": "They hear that too.", "text": "One by one the needles go down again.", "effects": { "crew": { "trust": -3, "stress": 5 } } }
+        { "label": "SAY NOTHING", "hint": "Free. -3 trust, +5 stress", "text": "One by one the needles go down again.", "effects": { "crew": { "trust": -3, "stress": 5 } } }
       ]
     }
   ]

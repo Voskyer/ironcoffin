@@ -19,7 +19,7 @@
       "dispatch": [
         "FLASH TRAFFIC. AUTHORITY: ORTHO. RELAY: A.E.G.I.S. PRIORITY: IMMEDIATE.",
         "COLOSSUS-IV // PALE ANCHOR IS ABOARD, SEALED AND UNPROVEN. ITS MAIN BATTERY HAS NOT BEEN FIRED UNDER THIS CREW.",
-        "MISSION 1: LIVE-FIRE WEAPONS TEST. PROCEED OVERLAND TO RANGE MARKER 9. DESTROY THE TARGET.",
+        "MISSION 1: LIVE-FIRE WEAPONS TEST. WALK TO RANGE MARKER 9. DESTROY THE TARGET THERE.",
         "THE TARGET IS STATIONARY. THE TARGET IS UNMANNED. THE TARGET WILL NOT RETURN FIRE.",
         "ONE PROOF SHELL HAS BEEN RACKED FOR THE PURPOSE. IT IS NOT TO BE SPENT ON ANYTHING ELSE.",
         "THE ROAD IS ONE DAY LONG, WITH TWO HALTS. NO OTHER UNIT IS IN YOUR SECTOR. NOBODY STANDS DOWN UNTIL THE TARGET IS DESTROYED."
@@ -41,7 +41,7 @@
         },
         {
           "who": "hale",
-          "text": "The target is a dead hull that cannot shoot back. It is one day's walk. We get there, we knock on it once, and then we eat. Nobody leaves a post until it is done. Set the road."
+          "text": "The target is a dead hull that cannot shoot back. It is one day's walk. We get there, we put one shell in it, and then we eat. Nobody leaves a post until it is done. Set the road."
         }
       ],
       "boost": { "crew": {"stress": -8}, "others": {"trust": 3} },
@@ -70,7 +70,7 @@
       "miss": "Short. The dust takes a long time to come down, and the target is still kneeling in it.",
       "miss_both": "Two holes in the plain, one each side of it. Somebody on Deck 1 is swearing very quietly.",
       "success": {
-        "text": "The hulk takes the shell, thinks about it, and folds. Sixty tonnes of plate go down without a sound, and then the sound arrives. Somewhere below somebody is cheering, and somebody else is telling them to stop.",
+        "text": "The hulk takes the shell, stands for a second longer, and folds. Sixty tonnes of plate go down without a sound, and then the sound arrives. Somewhere below somebody is cheering, and somebody else is telling them to stop.",
         "effects": { "compliance": 8, "alignment": 3, "crew": {"stress": -6}, "others": {"trust": 3}, "rations": 4, "coolant": 15, "flags": ["guns_proved"] }
       },
       "faked": {
@@ -78,7 +78,7 @@
         "effects": { "compliance": -4, "alignment": -6, "others": {"trust": 2}, "flags": ["faked_test"] }
       },
       "refused": {
-        "text": "You leave it kneeling there. ORTHO wants a reason, and you give it one, and it files that under a heading you are not shown.",
+        "text": "You leave it kneeling there. ORTHO wants a reason, and you give it one, and it files the answer without printing where.",
         "effects": { "compliance": -12, "alignment": -8, "flags": ["refused_test"] }
       },
       "late": "THE TEST WINDOW HAS CLOSED. ORTHO NOTES THE DELAY."
@@ -114,7 +114,7 @@
         },
         {
           "outside": true, "label": "CARRY THE KEEPERS TO THE NEXT MARKET",
-          "hint": "-2 rations, -8 compliance. The mast stays deaf",
+          "hint": "-2 rations, -8 compliance. The mast stays switched off",
           "text": "Fourteen people sit very straight along the Deck 2 bulkhead for a day and a night and touch nothing. When they climb down at the market, somebody has polished every handrail.",
           "requires": ["rations>=2"],
           "effects": {
@@ -154,7 +154,7 @@
           "effects": { "compliance": 12, "alignment": 8, "coolant": 20, "shells": 1, "others": {"trust": -5}, "flags": ["mast_awake", "keepers_left"] }
         }
       ],
-      "late": "MAST SEVENTEEN IS OVERDUE. ORTHO HAS LOGGED THE SILENCE AGAINST YOU."
+      "late": "YOU ARE OVERDUE AT MAST SEVENTEEN. THE MAST IS STILL SILENT. ORTHO HAS LOGGED THAT AGAINST YOU."
     },
     {
       "id": "blind_zone",
@@ -214,7 +214,7 @@
           "effects": { "compliance": 12, "alignment": 8, "coolant": 20, "shells": 1, "crew": {"stress": 5}, "flags": ["beacon_lit"] }
         }
       ],
-      "late": "BEACON ZERO IS OVERDUE. THE VOICES ARE NOT AUTHORITY, COMMANDER."
+      "late": "YOU ARE OVERDUE AT BEACON ZERO. DO NOT LISTEN TO THE VOICES ON THE RADIO, COMMANDER."
     },
     {
       "id": "long_patrol",
@@ -241,11 +241,11 @@
         {
           "outside": true, "label": "TAKE THE LOG WITH YOU",
           "hint": "-4 compliance. The crew want to read it",
-          "text": "They pass it round the table all evening. Hulls that signed in and never signed anything again.",
+          "text": "They pass it round the table all evening. Forty hulls signed in here. Thirty-one of them never signed in at the next one.",
           "effects": { "compliance": -4, "alignment": -4, "others": {"trust": 3, "stress": 2}, "tapes": 1 }
         }
       ],
-      "late": "THE SURVEY POINT IS OVERDUE.",
+      "late": "YOU ARE OVERDUE AT THE SURVEY POINT.",
       "least": 1
     },
     {
@@ -280,13 +280,13 @@
         {
           "outside": true, "label": "STRIP THE MAGAZINE",
           "hint": "+3 shells, +8 ammo, +1 spare. +8 stress",
-          "text": "It takes two hours. The knocking goes on for one of them. Nobody aboard mentions it at any point, and that is how you know that everybody heard.",
+          "text": "It takes two hours. The knocking goes on for one of them. Nobody aboard mentions it at any point, but nobody eats much that evening.",
           "effects": { "shells": 3, "ammo": 8, "spares": 1, "compliance": 6, "alignment": 6, "crew": {"stress": 8}, "flags": ["claim_knocking"] }
         },
         {
           "outside": true, "label": "TAKE WHAT IS LYING OUTSIDE AND GO",
           "hint": "+4 ammo, +15 coolant",
-          "text": "You leave a crowbar against the crew door, on the outside, where the next people will see it. It is not enough. It is what you do.",
+          "text": "You leave a crowbar against the crew door, on the outside, where the next people will see it. It is not enough, and you know it, and you walk on.",
           "effects": { "ammo": 4, "coolant": 15, "crew": {"stress": 3} }
         },
         {"label": "LOG THE CLAIM AND GO", "hint": "+3 compliance. Take nothing", "text": "You read the number on her side to the terminal, and it thanks you. Something inside the wreck is knocking. It could be a loose door. You say so, out loud, and walk on.", "effects": {"compliance": 3, "crew": {"stress": 3}, "flags": ["claim_knocking"]}}
@@ -321,7 +321,7 @@
         {
           "label": "LET THE PEOPLE CROSS, THEN ENGAGE",
           "hint": "It is ready for you: contact at range 40",
-          "text": "You count them across. Sixty-one. The walker waits for the last one too, and then it turns its lamps on you, because it has known all along.",
+          "text": "You count them across. Sixty-one. The walker waits for the last one too, and then it turns its lamps on you, because it knew all along that you were there.",
           "requires": ["shells>=1"],
           "effects": { "contact": {"kind": "SIEGE WALKER", "range": 40}, "others": {"trust": 4}, "alignment": -4, "flags": ["ford_spared"] }
         },
@@ -332,7 +332,7 @@
           "effects": { "compliance": -10, "alignment": -10, "crew": {"stress": -3}, "flags": ["ford_spared"] }
         }
       ],
-      "late": "THE FORD HAS BEEN CROSSED. ORTHO HAS COUNTED WHAT CROSSED IT."
+      "late": "THE ENEMY HAS CROSSED THE FORD. YOU WERE NOT THERE. ORTHO HAS NOTED IT."
     }
   ],
   "escalation": { "risk": 0.12, "wear": 0.15, "stress": 0.5, "cap": 6 },

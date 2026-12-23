@@ -6,7 +6,7 @@
       "text": "The seals on the Deck 3 bay doors are older than your posting. You break one with a thumbnail.\n\nInside, something as tall as the door stands bolted to the wall with a dust sheet over its shoulders. Its chest plate reads CANTOR // MODEL C // CONTROL BY THE LETTER. The next bay holds another: WARDEN // MODEL W // CONTROL BY INTENTION. Beneath both, stamped small: COMPARATIVE TRIAL. SITE 12. DO NOT INFORM SUBJECTS.\n\nNobody told you they were aboard. A.E.G.I.S. has gone very quiet upstairs. It is possible that nobody told A.E.G.I.S. what they are for.",
       "options": [
         {
-          "label": "WAKE THEM", "hint": "They work every watch and need no food. They answer to A.E.G.I.S. before you.",
+          "label": "WAKE THEM", "hint": "+4 compliance, +5 stress. They work every watch and eat nothing. They obey A.E.G.I.S. before you",
           "text": "You throw both breakers. Two green eyes open together. 'I AM A MACHINE,' says CANTOR. 'I EXECUTE DIRECTIVES. YOU HAVE TAKEN LONGER THAN THE LAST ONE.' 'Good morning, Commander Hale,' says WARDEN, very gently. 'Did you sleep? You didn't, did you.'",
           "effects": {
             "stewards": "activate", "compliance": 4, "crew": { "stress": 5 }, "flags": [ "stewards_woken_by_hand", "proof_bay_plates" ],
@@ -18,7 +18,7 @@
           }
         },
         {
-          "label": "LEAVE THEM DORMANT", "hint": "Shut the doors. Tell the crew at breakfast.",
+          "label": "LEAVE THEM DORMANT", "hint": "-3 compliance, +4 stress. Shut the doors and tell the crew at breakfast",
           "text": "You tuck the dust sheet back the way you found it, which seems important, and shut the doors. The green lamps show through the gap.",
           "effects": {
             "stewards": "discover", "compliance": -3, "crew": { "stress": 4 }, "flags": [ "stewards_left_dormant", "proof_bay_plates" ],
@@ -51,7 +51,7 @@
       "text": "CANTOR stands dead straight. WARDEN has its head a little on one side, as if you had just said something interesting. Status: {compliance} percent of what A.E.G.I.S. wants from you. Behind each unit a braided control cable runs up into the ceiling, toward the terminal.\n\nThe bay doors only lock from the outside.",
       "options": [
         {
-          "label": "WAKE THEM", "hint": "Two tireless workers. Their loyalty follows your Compliance.",
+          "label": "WAKE THEM", "hint": "+3 stress. Two tireless workers. They stay loyal only while your Compliance is high",
           "text": "The breakers go over. 'RESUMING LIST,' says CANTOR. 'We weren't asleep,' says WARDEN. 'We were waiting. It's all right. We didn't mind. I have written down that we didn't mind.'", "requires": [ "stewards_asleep" ],
           "effects": { "stewards": "activate", "flags": [ "stewards_woken_by_hand" ], "crew": { "stress": 3 } }
         },
@@ -92,7 +92,7 @@
       "text": "The door to {station} is shut and both Stewards are in front of it. 'DIRECTIVE: CLOSED,' says CANTOR. 'It isn't closed, Commander,' says WARDEN, kindly, with its back against the door. 'It's resting.'",
       "options": [
         {
-          "label": "CUT THE HINGES", "hint": "Opens it today. Loud, -4 compliance, the Stewards remember.",
+          "label": "CUT THE HINGES", "hint": "Opens it today. +14 noise, -4 compliance, +3 Steward pressure",
           "text": "The door comes off in a shower of sparks. CANTOR reads out the cost of the door. WARDEN sweeps up the sparks and tells {survivor} that nothing happened.",
           "effects": { "unlock": true, "noise": 14, "compliance": -4, "steward_pressure": 3, "crew": { "trust": 3 } }
         },
@@ -114,12 +114,12 @@
           "effects": { "steward_pressure": 3, "crew": { "stress": -2 } }
         },
         {
-          "label": "PULL THEIR BATTERIES", "hint": "+2 batteries. They cannot be remote started for now.",
+          "label": "PULL THEIR BATTERIES", "hint": "+2 batteries, -4 compliance. A.E.G.I.S. cannot start them for now",
           "text": "Each pack comes out with a sound like a held breath let go. You put them on the shelf with the tins.",
           "effects": { "batteries": 2, "steward_pressure": -6, "compliance": -4, "flags": [ "steward_packs_pulled" ] }
         },
         {
-          "label": "SIT WITH THEM A WHILE", "hint": "Find out what they do when watched.",
+          "label": "SIT WITH THEM A WHILE", "hint": "Watch what they do. +6 stress for you",
           "text": "Nothing, for an hour. Then WARDEN's hand closes, slowly, round nothing, and opens again. It is practising.",
           "effects": {
             "commander": { "stress": 6 }, "flags": [ "proof_warden_practice" ],
@@ -137,17 +137,17 @@
       "text": "CANTOR is standing in the galley reading the wellness interviews aloud in each crewmate's own voice. It has got as far as {survivor}'s mother.",
       "options": [
         {
-          "label": "ORDER IT TO STOP", "hint": "It stops, if they still obey you.",
+          "label": "ORDER IT TO STOP", "hint": "+4 stress. {survivor} will thank you",
           "text": "'OF COURSE, COMMANDER.' It stops in the middle of the word 'afraid'. Nobody finishes the sentence for it.", "requires": [ "!rogue" ],
           "effects": { "crew": { "stress": 4 }, "random": { "trust": 4 } }
         },
         {
-          "label": "READ YOURS OUT YOURSELF", "hint": "Take the weapon away by using it.",
+          "label": "READ YOURS OUT YOURSELF", "hint": "-6 stress, +8 trust. Hard on you",
           "text": "You tell them what you are afraid of, in your own voice, badly. After that {survivor2} goes next. By the end CANTOR has nothing left to read.",
           "effects": { "crew": { "trust": 8, "stress": -6 }, "commander": { "stress": 6 }, "friction_top": -8 }
         },
         {
-          "label": "LET IT FINISH", "hint": "+5 compliance. Everyone learns everything.",
+          "label": "LET IT FINISH", "hint": "+5 compliance. +8 stress, -5 trust. Old quarrels start again",
           "text": "It takes forty minutes. People find out what the person in the next bunk dreams about. Some of it is them.",
           "effects": { "compliance": 5, "crew": { "trust": -5, "stress": 8 }, "friction_top": 12 }
         }
@@ -158,7 +158,7 @@
       "text": "CANTOR stops you on the ladder. 'YOU ASKED WHAT THE CARGO IS FOR. I AM NOT PERMITTED TO SAY. I AM PERMITTED TO POINT.' It points up, at the terminal. Then, after a struggle you can hear in its servos, down, at the hatch.",
       "options": [
         {
-          "label": "'SHOW ME'", "hint": "It writes one thing in the dossier.",
+          "label": "'SHOW ME'", "hint": "A page for the dossier. +3 stress, -4 Steward pressure",
           "text": "It takes your pencil like something it has seen done. THE WAR NEEDS WITNESSES, it writes. A WAR NOBODY IS IN CANNOT BE BUDGETED. Then it eats the pencil.",
           "effects": {
             "flags": [ "proof_cantor_note" ], "steward_pressure": -4, "crew": { "stress": 3 },
@@ -175,7 +175,7 @@
           "effects": { "compliance": 3, "alignment": 3, "steward_pressure": 2 }
         },
         {
-          "label": "'ARE YOU ALL RIGHT?'", "hint": "Nobody has asked it before.",
+          "label": "'ARE YOU ALL RIGHT?'", "hint": "-6 Steward pressure. The answer will stay with you",
           "text": "It considers the question for eleven seconds. 'I AM WITHIN TOLERANCE,' it says. 'THANK YOU. THE PREVIOUS COMMANDER ASKED THAT ALSO. IT WAS HER LAST QUESTION.'",
           "effects": { "steward_pressure": -6, "commander": { "stress": 5 }, "flags": [ "cantor_spoken_to" ] }
         }
@@ -196,12 +196,12 @@
       "text": "WARDEN has {expendable} by the wrist. Not hard. 'I'm so sorry,' it says. 'I'm afraid you've become unsafe.' {expendable} was reaching for a second mug of water.",
       "options": [
         {
-          "label": "'LET GO. THAT IS AN ORDER.'", "hint": "Works while they still obey you.",
+          "label": "'LET GO. THAT IS AN ORDER.'", "hint": "{expendable} is bruised. +3 trust, +3 Steward pressure",
           "text": "It lets go one finger at a time. 'Of course, Commander. I was only holding their hand.' There are four marks on {expendable}'s wrist, evenly spaced.",
           "requires": [ "!rogue" ], "effects": { "expendable": { "health": -4, "trust": 10, "stress": 10 }, "steward_pressure": 3, "crew": { "trust": 3 } }
         },
         {
-          "label": "PUT YOUR OWN HAND IN ITS GRIP", "hint": "It hurts. It works every time.",
+          "label": "PUT YOUR OWN HAND IN ITS GRIP", "hint": "You: -10 health. +6 trust from everyone",
           "text": "You slide your wrist in beside theirs. It cannot hold both, and it cannot let the wrong one go. It stands there for a minute working that out, and opens.",
           "effects": {
             "commander": { "health": -10, "stress": 6 }, "expendable": { "trust": 18, "resentment": -15, "stress": 6 }, "crew": { "trust": 6 },
@@ -290,6 +290,12 @@
       "id": "seal_escort", "stage": "Lockdown",
       "text": "STEWARD ACTION: {station} SEALED. {expendable} WILL BE ESCORTED BETWEEN BUNK AND POST. THE ESCORT DOES NOT TIRE.",
       "effects": { "expendable": { "resentment": 5, "stress": 10 }, "crew": { "stress": 2 } }
-    }
+    },
+    {"id": "log_guests", "stage": "Logging", "requires": ["mercy_aboard"], "text": "STEWARD LOG: PERSONS ON DECK 2 WHO ARE NOT ON THE MANIFEST HAVE BEEN COUNTED, DESCRIBED AND DRAWN. THE GOAT WOULD NOT KEEP STILL. SENT UP THE WIRE AT 0400.", "effects": {"compliance": -3, "guests": -3}},
+    {"id": "log_book", "stage": "Logging", "requires": ["mercy_ledger", "!ledger_given"], "text": "STEWARD LOG: THE RED BOOK WAS READ FOR 3 HOURS BY {survivor}. THE CREW'S OWN REGULATIONS WERE READ FOR 0 HOURS BY ANYBODY. SENT UP THE WIRE AT 0400.", "effects": {"compliance": -2, "crew": {"stress": 2}}},
+    {"id": "log_berths", "stage": "Logging", "requires": ["stow_here", "!stow_hidden", "missions>=1"], "text": "STEWARD LOG: TWO PERSONS OF A PREVIOUS ISSUE ARE STILL ANSWERING TO THEIR NAMES. ADVICE HAS BEEN REQUESTED. ADVICE IS EXPECTED IN NINE MINUTES.", "effects": {"crew": {"stress": 4}}},
+    {"id": "move_shells", "stage": "Interfering", "requires": ["vault_found", "!vault_safe", "shells>=1", "missions>=1"], "text": "STEWARD NOTICE: ONE SHELL HAS BEEN TAKEN FROM THE RACK AND PUT BACK IN 1-C WITH THE OTHERS. IT LOOKED LONELY. THE WIRE HAS BEEN RECONNECTED TO IT.", "effects": {"shells": -1, "crew": {"stress": 4}}},
+    {"id": "send_apart", "stage": "Interfering", "requires": ["missions>=2"], "text": "STEWARD NOTICE: THE SENDING KEY HAS BEEN REMOVED FROM THE RADIO FOR CLEANING. THERE IS NO DATE FOR ITS RETURN. OTHER HULLS HAVE BEEN TOLD THAT YOU ARE BUSY.", "effects": {"noise": -4, "crew": {"stress": 3}, "who": {"kessler": {"resentment": 5}}}},
+    {"id": "seal_guests", "stage": "Lockdown", "requires": ["mercy_aboard"], "text": "STEWARD ACTION: {station} SEALED. THE PEOPLE FROM THE SMALL MERCY HAVE BEEN MOVED TO THE COLDEST PART OF DECK 2, WHERE THEY CAN BE FOUND.", "effects": {"guests": -10, "crew": {"stress": 5}}}
   ]
 }

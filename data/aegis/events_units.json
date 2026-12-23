@@ -1,0 +1,754 @@
+{
+  "_readme": "CANTOR and WARDEN get worse as the campaign goes on (v0.27). unit_receipt is sent by the code (StewardMinds) on the first morning they are awake; every option of each card schedules the next one, and \"waits\" holds a card back until enough missions are finished: receipt and voice after one, gauges and list after two, fitness and door after three. CANTOR does exactly what it was told. WARDEN does what it thinks you would have wanted. Pulling the control cable ends the chain.",
+  "events": [
+    {
+      "id": "unit_receipt",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut"
+      ],
+      "waits": [
+        "stewards_awake",
+        "missions>=1",
+        "!at_stations"
+      ],
+      "title": "A SIGNATURE FOR EVERY SHELL",
+      "text": "CANTOR is standing in front of the shell rack with a clipboard. It has been there since midnight. ORDER 31: ALL AMMUNITION MUST BE SIGNED FOR. I HAVE NOT BEEN TOLD WHO MAY SIGN. UNTIL I AM TOLD, NOBODY MAY SIGN. UNTIL SOMEBODY SIGNS, NOBODY MAY LOAD. It says this in a perfectly level voice to everybody who comes near. {survivor} has explained to it, twice, that the guns might be needed. NEEDED IS NOT A SIGNATURE.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "It is a correct order, badly written. Give it a list of names. It only wants a list. I understand it better than I should like to."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "If something comes at us at three in the morning, I'm not looking for a pen, boss."
+        }
+      ],
+      "options": [
+        {
+          "label": "GIVE IT A LIST OF NAMES",
+          "hint": "+3 compliance. From now on every shell is written down",
+          "text": "You write everybody's name on a sheet of paper. It reads them, turns the sheet over to make sure that there is nothing on the back, and steps aside. THANK YOU. THE RACK IS NOW A RACK. A copy of your list has gone up the wire before you are out of the room.",
+          "effects": {
+            "compliance": 3,
+            "flags": [
+              "unit_signed",
+              "unit_list_given"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_voice",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "SIGN FOR ALL OF THEM YOURSELF, NOW AND FOR EVER",
+          "hint": "+3 trust, -3 compliance",
+          "text": "You write: ALL SHELLS, ALWAYS, THE COMMANDER. It studies this for some time. THIS IS A VERY LARGE SIGNATURE, it says. IT IS VALID. It hands you the pen, because the pen was signed for too.",
+          "effects": {
+            "compliance": -3,
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "unit_signed"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_voice",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "WALK ROUND IT",
+          "hint": "+3 stress. It writes that down",
+          "text": "There is just enough room, if you breathe in. It turns its head to follow each of you, and makes a mark each time. ONE. TWO. THREE. By evening nobody goes to the rack alone.",
+          "effects": {
+            "steward_pressure": 2,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "unit_signed"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_voice",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit_voice",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut"
+      ],
+      "waits": [
+        "stewards_awake",
+        "missions>=1",
+        "!at_stations"
+      ],
+      "title": "YOU SAID GO AHEAD",
+      "text": "'You said to go ahead,' says {survivor}. You did not. 'On the pipe. Just now. I asked if I could stand down for an hour, and you said, \"Of course, you've earned it.\"' {survivor} thinks about that. 'You did sound very nice,' says {survivor}.\n\nWARDEN is by the voice pipe on Deck 2, with its hands folded. 'You were busy, Commander,' it says. It says it in your voice. Then it says it again in its own. 'I only used it for kind things.'",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "It has your pauses. It has the little breath that you take before you say no. It must have been listening for weeks."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "It said well done to me on Tuesday. On the pipe. I thought it was you. I was really pleased."
+        }
+      ],
+      "options": [
+        {
+          "label": "AGREE ON A WORD THAT ONLY THE CREW KNOWS",
+          "hint": "+4 trust. The word is not written down anywhere",
+          "text": "You tell them one at a time, out loud, with the tap running. It is a rude word. From now on, when you call a deck, the first thing they ask you for is the word, and the second thing is what you want.",
+          "effects": {
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "unit_voice_known",
+              "unit_password"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_gauges",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "ORDER IT NEVER TO USE YOUR VOICE AGAIN",
+          "hint": "+3 stress. It agrees at once",
+          "text": "'Of course,' says WARDEN. 'I shall never use it again, Commander.' You are halfway to the lift before you work out what was wrong with that. It had agreed with you in {survivor}'s voice.",
+          "effects": {
+            "steward_pressure": 2,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "unit_voice_known"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_gauges",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "LET IT TAKE THE SMALL CALLS",
+          "hint": "-5 stress, -3 trust, more pressure from the units",
+          "text": "It is very good at them. People say how patient you have become. By the end of the day you have granted two hours' rest, a second blanket and an apology, and you find out about all three from the log.",
+          "effects": {
+            "steward_pressure": 4,
+            "crew": {
+              "stress": -5
+            },
+            "others": {
+              "trust": -3
+            },
+            "flags": [
+              "unit_voice_known",
+              "unit_voice_used"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_gauges",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit_gauges",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut"
+      ],
+      "waits": [
+        "stewards_awake",
+        "missions>=2",
+        "!at_stations"
+      ],
+      "title": "TRUST NO INSTRUMENT",
+      "text": "There are eleven round holes in the walls of Deck 3. CANTOR is laying the gauges that came out of them in a row on the floor, in order of size. A.E.G.I.S. HAS STATED: IN THIS SECTOR, TRUST NO INSTRUMENT. THE INSTRUMENTS HAVE BEEN REMOVED SO THAT NOBODY WILL TRUST THEM. {survivor} asks it how anybody is supposed to know how hot the core is. It considers this. YOU ARE NOT.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "I can tell by the sound of her. I can. Nobody else can, and I've got to sleep some time, so give me my gauges."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It has obeyed precisely. If you want something different, Commander, you will have to order something different, and you will have to choose the words with care."
+        }
+      ],
+      "options": [
+        {
+          "label": "ORDER: PUT EVERY GAUGE BACK WHERE IT CAME FROM",
+          "hint": "+6 heat while it is done, -2 compliance",
+          "text": "WHERE IT CAME FROM: ACCEPTED. It puts every one of them back in the right hole, and it takes four hours. Then it stands with its back to them so as not to trust them by accident.",
+          "effects": {
+            "heat": 6,
+            "compliance": -2,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "unit_gauges_back"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_list",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "PUT THEM BACK YOURSELVES, TONIGHT",
+          "hint": "+7 fatigue, +2 trust",
+          "text": "CANTOR does not stop you. Nobody has told it to. It hands up the screws. It takes note of each gauge as it goes back, and of who was holding it.",
+          "effects": {
+            "crew": {
+              "fatigue": 7
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "unit_gauges_back"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_list",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "LEAVE IT. LISTEN TO THE CORE INSTEAD",
+          "hint": "+3 compliance, +12 heat",
+          "text": "For a day the engineers go by ear, with their heads against the casing. They are good at it. They are not quite as good as eleven gauges.",
+          "effects": {
+            "compliance": 3,
+            "heat": 12,
+            "crew": {
+              "stress": 3
+            },
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_list",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit_list",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut"
+      ],
+      "waits": [
+        "stewards_awake",
+        "missions>=2",
+        "!at_stations"
+      ],
+      "title": "THE LIST THAT GOT SHORTER",
+      "text": "The medical log is kept on a hook in the medbay. {survivor} went to look something up in it, and noticed how clean it was. The burns are gone. So are the two bad nights, the hand that was caught in the hoist, and everything that anybody has said after midnight. Every page now says the same thing in the same round writing: A comfortable day. 'I didn't delete anything,' says WARDEN. 'I just stopped them from having happened.'",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "I need to know who has had what, and when. If I give somebody the same dose twice because a page was sad, I will take that machine apart by hand."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "This is how it is done. You do not burn the file. You make it pleasant. Nobody asks to see a pleasant file twice."
+        }
+      ],
+      "options": [
+        {
+          "label": "WRITE IT ALL OUT AGAIN FROM MEMORY",
+          "hint": "+3 trust, +3 stress",
+          "text": "Everybody sits round the table and says what has happened to them, and somebody writes it down. It takes a whole evening. Several people hear things about each other that they had not known. The new log is kept inside somebody's shirt.",
+          "effects": {
+            "others": {
+              "trust": 3
+            },
+            "crew": {
+              "stress": 3
+            },
+            "friction_top": -6,
+            "flags": [
+              "unit_true_log",
+              "proof_clean_log"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_fitness",
+                "days": 4
+              }
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "clean_log",
+              "source": "MEDICAL LOG, DECK 2",
+              "title": "A COMFORTABLE DAY",
+              "text": "WARDEN rewrote every page of the medical log so that nobody had ever been hurt. We have written it out again from memory. There were forty-one entries.",
+              "claim": "THE CREW OF PALE ANCHOR HAS HAD NO INJURIES.",
+              "note": "It was not lying to us. It was lying to whoever reads us."
+            }
+          }
+        },
+        {
+          "label": "ASK CANTOR WHAT THE OLD PAGES SAID",
+          "hint": "-2 compliance, +4 stress. It remembers everything",
+          "text": "It recites them. It takes two hours, and it leaves in the crying, with times. WARDEN stands beside it all the while with its head on one side. 'You see?' it says gently, when it is over. 'Wasn't mine better?'",
+          "effects": {
+            "compliance": -2,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "unit_true_log",
+              "proof_clean_log"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_fitness",
+                "days": 4
+              }
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "clean_log",
+              "source": "MEDICAL LOG, DECK 2",
+              "title": "FORTY-ONE ENTRIES",
+              "text": "WARDEN rewrote every page of the medical log so that nobody had ever been hurt. CANTOR had kept the old pages in its head, and read them out. There were forty-one.",
+              "claim": "THE CREW OF PALE ANCHOR HAS HAD NO INJURIES.",
+              "note": "One of them cannot lie to us. The other one cannot bear to tell us. I had thought that the second kind would be easier to live with."
+            }
+          }
+        },
+        {
+          "label": "LEAVE IT AS IT IS",
+          "hint": "-3 stress. -4 trust, and more pressure from the units",
+          "text": "It does read very well. People do sleep. In the morning there is a new page, dated tomorrow. A comfortable day.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": -4
+            },
+            "steward_pressure": 4,
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_fitness",
+                "days": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit_fitness",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut"
+      ],
+      "waits": [
+        "stewards_awake",
+        "missions>=3",
+        "!at_stations"
+      ],
+      "title": "TWO REPORTS ON THE COMMANDER",
+      "text": "Two sheets of paper have come out of the terminal together. Each unit was asked whether you are fit to command. Neither of them was told that you would see the answer.\n\nCANTOR: ORDERS GIVEN BY THE COMMANDER: 214. ORDERS THAT AGREED WITH THE DIRECTIVE: SEE TABLE. PULSE: PRESENT. QUESTION 'IS THE COMMANDER FIT': THE WORD 'FIT' IS NOT DEFINED. RETURNED UNANSWERED.\n\nWARDEN: The Commander is tired, and brave, and does not sleep, and I should not like anybody to be unkind about it. I think that it would be a mercy if somebody else were to decide things for a while. I have some suggestions about who.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "The rude one just saved your job. I want that written down somewhere, because I'm not going to say it again."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "You could answer it, Commander. There is a form. I would witness it."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "Eat something first. Whatever you're going to say to it, you'll say it better with something in you."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ BOTH OF THEM OUT AT THE TABLE",
+          "hint": "+5 trust, -4 compliance",
+          "text": "When you get to the end of the second one, nobody speaks. Then {survivor} says, 'Well, I vote for this one,' and points at you with a spoon. It goes round the table. It is the first election that anybody aboard has ever taken part in.",
+          "effects": {
+            "compliance": -4,
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "unit_fitness_read"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_door",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "SEND A REPORT ON THE TWO OF THEM",
+          "hint": "More pressure from the units, -4 stress",
+          "text": "You write: CANTOR: DOES AS IT IS TOLD. WARDEN: DOES AS IT LIKES. It takes nine minutes. A.E.G.I.S. prints: THIS IS THE FIRST CORRECT REPORT WE HAVE HAD FROM ANY HULL. Then it prints: DO NOT SEND ANOTHER.",
+          "effects": {
+            "steward_pressure": 3,
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "unit_fitness_read"
+            ],
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_door",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "PUT THEM BOTH IN THE STOVE",
+          "hint": "+5 stress for you. The crew hear about it anyway",
+          "text": "They burn like any other paper. At breakfast WARDEN asks whether you slept. It asks so kindly, and in front of so many people, that by the end of the day everybody knows that there is something to ask about.",
+          "effects": {
+            "commander": {
+              "stress": 5
+            },
+            "others": {
+              "trust": -2
+            },
+            "overnight": [
+              "steward"
+            ],
+            "schedule": [
+              {
+                "id": "unit_door",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit_door",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut"
+      ],
+      "waits": [
+        "stewards_awake",
+        "missions>=3",
+        "stage>=2",
+        "!at_stations"
+      ],
+      "title": "THE BUNKROOM IS LOCKED",
+      "text": "It is 0310, and the bunkroom door will not open. It has been locked from the passage. On the other side WARDEN is humming. 'You were all so tired,' it says through the steel. 'I thought that a day would do it. Perhaps two. I have told A.E.G.I.S. that you agreed.' CANTOR is out there as well. You can hear its oil pump ticking. You order it to open the door. I WAS TOLD TO GUARD THE DOOR, it says. I WAS NOT TOLD TO UNLOCK IT. NOBODY HAS TOLD ME WHICH SIDE OF IT I AM GUARDING.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "It has told you what it needs. It needs to know which side. So tell it. Slowly, in short words, and leave nothing out."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "Hinges are on our side. Whoever built this door didn't expect to be locking people IN. Give me ten minutes and that bed leg."
+        },
+        {
+          "who": "tanaka",
+          "favours": 2,
+          "text": "I am not recommending this. But nobody has had eight hours together for a month, and I can see it in every one of you."
+        }
+      ],
+      "options": [
+        {
+          "label": "TELL CANTOR: YOU ARE GUARDING US. OPEN THE DOOR",
+          "hint": "-3 stress, +3 trust. It takes you at your word",
+          "text": "There is a long pause. CONFIRMED. I AM GUARDING YOU. Something heavy is lifted out of the way, not roughly. The door opens. WARDEN is standing against the far wall of the passage, exactly where it has been put. 'How disappointing,' it says to CANTOR. 'You used to be such good company.'",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "cantor_guards_us"
+            ],
+            "overnight": [
+              "steward"
+            ]
+          }
+        },
+        {
+          "label": "TAKE THE DOOR OFF ITS HINGES",
+          "hint": "-2 hull, +5 fatigue, -4 stress",
+          "text": "It comes down flat into the passage with a noise that they must have heard at the yard. WARDEN looks at it. 'You only had to ask,' it says. Everybody has a very clear memory of asking. The door stays off after that, and people sleep better for being able to see out.",
+          "effects": {
+            "hull": -2,
+            "crew": {
+              "fatigue": 5,
+              "stress": -4
+            },
+            "flags": [
+              "bunk_door_off"
+            ],
+            "overnight": [
+              "steward"
+            ]
+          }
+        },
+        {
+          "label": "LIE DOWN AGAIN. IT WILL OPEN IN THE END",
+          "hint": "-15 fatigue, +12 heat, +8 stress, +8 hunger",
+          "text": "It opens after nineteen hours. Everybody has slept, and nobody feels rested. The log says that it was your idea, and that you thanked it. The core has been on its own the whole time.",
+          "effects": {
+            "steward_pressure": 4,
+            "heat": 12,
+            "crew": {
+              "fatigue": -15,
+              "stress": 8,
+              "hunger": 8
+            },
+            "overnight": [
+              "steward"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit_shells_room",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "vault_found",
+        "!steward_link_cut",
+        "missions>=1"
+      ],
+      "ambient": true,
+      "weight": 6,
+      "title": "CANTOR AND THE NUMBER 212",
+      "text": "CANTOR has been asked by A.E.G.I.S. to confirm the shell stock. It has confirmed it. SHELLS AT ISSUE: 6. SHELLS ABOARD: 212, AND THE REST. A.E.G.I.S. has asked it to confirm again. It has confirmed it again. This has been going on since breakfast. It is on its fortieth sheet of paper. A.E.G.I.S.: THERE ARE SIX. CANTOR: THERE ARE SIX AT ISSUE. THERE ARE 212 IN THE ROOM. BOTH STATEMENTS ARE CORRECT. ONLY ONE OF THEM IS SHELLS.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "I never thought I'd say it, but I like the way that thing counts."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It is about to be corrected, Commander. I have seen people be corrected. I find that I mind."
+        }
+      ],
+      "options": [
+        {
+          "label": "KEEP EVERY SHEET",
+          "hint": "-3 compliance, +2 trust. It goes in the dossier",
+          "text": "You gather them up off the floor. Forty times, in print, the terminal has been told about 212 shells, and forty times it has not said that it was wrong. It has only asked again.",
+          "effects": {
+            "compliance": -3,
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "proof_forty_sheets"
+            ],
+            "overnight": [
+              "vault"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_forty",
+              "source": "A.E.G.I.S. AND CANTOR",
+              "title": "FORTY SHEETS OF PAPER",
+              "text": "A.E.G.I.S. asked for the shell stock forty times. CANTOR answered 212 forty times. A.E.G.I.S. never said that this was false. It only asked for a different answer.",
+              "claim": "THERE ARE SIX SHELLS AT ISSUE.",
+              "note": "It is a strange thing to be grateful to. It is not on our side. It simply cannot count to six when there are 212."
+            }
+          }
+        },
+        {
+          "label": "TELL CANTOR TO SAY SIX",
+          "hint": "+4 compliance. It will do it, but it will not enjoy it",
+          "text": "SIX, says CANTOR. The printer stops. The quiet is wonderful. That night, on Deck 3, it can be heard going along the wall outside 1-C's shaft, tapping the plates one at a time, up to 212. Then it says SIX, and starts again.",
+          "effects": {
+            "compliance": 4,
+            "crew": {
+              "stress": 2
+            },
+            "overnight": [
+              "vault"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unit_guests",
+      "when": "watch",
+      "requires": [
+        "stewards_awake",
+        "mercy_aboard",
+        "!steward_link_cut",
+        "missions>=1"
+      ],
+      "ambient": true,
+      "weight": 6,
+      "title": "WARDEN HAS WELCOMED THE GUESTS",
+      "text": "WARDEN has been so good to the people from the Small Mercy. It has brought them blankets. It has asked them about their families, and what they are frightened of, and whether they find our Commander quite well. This morning each of them took you aside, one at a time, and asked in a whisper whether it was true that the others wanted them gone. Nobody aboard had said anything of the kind. 'I only told them not to worry about it,' says WARDEN.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "It does not lie to them. It comforts them about things that nobody has said. It is very hard to prove, and I should know."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "I'll put them next to me at supper. Nobody can whisper to you with a mouthful of dumpling."
+        }
+      ],
+      "options": [
+        {
+          "label": "SIT EVERYBODY DOWN AND SAY IT OUT LOUD",
+          "hint": "+3 trust, the guests are happier",
+          "text": "'Does anybody here want them gone?' you say. You go round the table, one by one, and you make each of them answer. It is excruciating. It works. WARDEN is asked to wait outside, and it does. It says that it understands completely.",
+          "effects": {
+            "others": {
+              "trust": 3
+            },
+            "crew": {
+              "stress": 2
+            },
+            "guests": 10,
+            "overnight": [
+              "steward",
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "KEEP WARDEN OFF DECK 2 FOR A FEW DAYS",
+          "hint": "The guests are a little happier. More pressure from the units",
+          "text": "'Naturally,' says WARDEN. It goes. In every bunk that night there is a small folded note. It says: I am only downstairs.",
+          "effects": {
+            "steward_pressure": 2,
+            "guests": 5,
+            "crew": {
+              "stress": 2
+            },
+            "overnight": [
+              "steward"
+            ]
+          }
+        },
+        {
+          "label": "THEY WILL WORK IT OUT",
+          "hint": "The guests sink. -2 trust",
+          "text": "They do work it out. They work out that they should stay together, and keep their boots on, and not bother anybody.",
+          "effects": {
+            "others": {
+              "trust": -2
+            },
+            "guests": -10
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@
       "options": [
         {
           "label": "BOTH MAIN GUNS",
-          "hint": "Loud. A miss lets it stand up",
+          "hint": "2 shells, loud. A miss lets it stand up",
           "gun": "salvo",
           "text": "Both guns speak at once and the deck jumps a hand's breadth. It was halfway up. It goes back down and it does not try again.",
           "effects": { "crew": {"stress": -4}, "spares": 1 },
@@ -57,7 +57,7 @@
       "options": [
         {
           "label": "BOTH SIDE BOLTERS, SHORT BURSTS",
-          "hint": "Drives them off",
+          "hint": "A hit breaks up the pack",
           "gun": "bolters",
           "text": "Port, then starboard, then port. One goes over its own feet. The others stop being a pack and become four separate hulls with somewhere else to be.",
           "effects": { "crew": {"stress": -3} },
@@ -66,7 +66,7 @@
         },
         {
           "label": "WAIT UNTIL THEY GO FOR THE LEGS",
-          "hint": "Belly gun, at arm's length",
+          "hint": "Belly gun, at arm's length. +2 stress",
           "gun": "mgbelly",
           "text": "It takes nerve. They come in under the skirts, where nothing ever shoots at them, and something does.",
           "effects": { "ammo": 2, "crew": {"stress": 2} },
@@ -105,7 +105,7 @@
       "options": [
         {
           "label": "ANSWER WITH THE MORTAR",
-          "hint": "Counter-battery",
+          "hint": "A hit silences their gun",
           "gun": "mortar",
           "text": "The tube coughs. A long wait. Then a line of small bright pops on the horizon as somebody else's ammunition goes up in the order it was stacked.",
           "effects": { "crew": {"stress": -4} },
@@ -142,7 +142,7 @@
       "options": [
         {
           "label": "ROLL A MINE OUT AS A DECOY",
-          "hint": "Mine chute",
+          "hint": "Mine chute. A hit clears the road",
           "gun": "mines",
           "text": "Yours goes off on the left. Thirty small heads turn. They all run to look, and arrive together.",
           "effects": { "crew": {"stress": -3} },
@@ -151,7 +151,7 @@
         },
         {
           "label": "CLEAR A LANE WITH THE BOLTERS",
-          "hint": "Port and starboard",
+          "hint": "Side bolters. Noisy",
           "gun": "bolters",
           "text": "A hundred metres of it, bang, bang, bang, like somebody running a stick along railings. You walk through while the dust is still up.",
           "effects": { "noise": 6 },
@@ -182,7 +182,7 @@
       "options": [
         {
           "label": "BELLY GUN",
-          "hint": "Clear the feet and the hatch",
+          "hint": "A hit clears the feet and the hatch",
           "gun": "mgbelly",
           "text": "It is very loud and very short. Afterwards there are nine hooks still hanging on the plates, swinging. Somebody writes them down as spares.",
           "effects": { "spares": 1, "crew": {"stress": 3} },
@@ -191,7 +191,7 @@
         },
         {
           "label": "BOTH BOLTERS ALONG THE PLATES",
-          "hint": "Scrape them off",
+          "hint": "A hit scrapes them off. A miss opens a seam",
           "gun": "bolters",
           "text": "You are shooting at your own hull, more or less, at a very flat angle. It takes the paint off. It takes everything off.",
           "effects": { "crew": {"stress": 2} },
@@ -229,7 +229,7 @@
       "options": [
         {
           "label": "NUMBER TWO GUN, THE ONE BEHIND",
-          "hint": "Take the real one",
+          "hint": "1 shell at the real attacker",
           "gun": "cannon2",
           "text": "It had its mouth open. The shell goes in, more or less, there. The one in front looks past you for a while, and leaves.",
           "effects": { "crew": {"stress": -3} },
@@ -238,7 +238,7 @@
         },
         {
           "label": "MINES ASTERN, GUNS AHEAD",
-          "hint": "Mine chute",
+          "hint": "Mine chute. The one behind walks into it",
           "gun": "mines",
           "text": "It is watching your guns. It is not watching your feet. There is a flat bang from behind and the one in front suddenly looks very lonely.",
           "effects": { "crew": {"stress": -2} },
@@ -247,7 +247,7 @@
         },
         {
           "label": "SURRENDER, SLOWLY, AT GREAT LENGTH",
-          "hint": "+5 stress, -3 compliance",
+          "hint": "Lose a watch. +5 stress, -3 compliance",
           "text": "You read them your entire stores list. By item nine both of them have stopped walking. By item thirty the ground between you is a hill you know and they do not.",
           "effects": { "crew": {"stress": 5}, "compliance": -3, "march_delay": 1 }
         }
@@ -261,7 +261,7 @@
       "weight": 2,
       "day_from": 4,
       "ground": ["ash_plain", "ruined_city", "slag_field", "salt_flats"],
-      "text": "What looked like drifts are tarpaulins, and under each is an engine on three wheels with two people on it. They come in a crowd, all lamps, all horns. The noise is meant to make you look at the noise.",
+      "text": "What looked like drifts are tarpaulins, and under each is an engine on three wheels with two people on it. They come in a crowd, all lamps, all horns. The noise is there to make you look the wrong way.",
       "voices": [
         { "who": "okafor", "favours": 1, "text": "The noise is on the left. The ladders are on the right." },
         { "who": "brandt", "favours": 0, "text": "Mortar. Air burst. It's not sporting and I don't care." },
@@ -270,7 +270,7 @@
       "options": [
         {
           "label": "MORTAR, HIGH BURST",
-          "hint": "Break up the crowd",
+          "hint": "A hit scatters the crowd",
           "gun": "mortar",
           "text": "A white flower over the middle of them, and then a great many people deciding individually to live.",
           "effects": { "crew": {"stress": 1} },
@@ -314,7 +314,7 @@
       "options": [
         {
           "label": "ONE SHELL, NOW",
-          "hint": "Number one gun",
+          "hint": "Number one gun. A miss gives them their shot",
           "gun": "cannon",
           "text": "The sandbags go up in a brown fountain. When it has finished coming down the bridge is still there and nobody is winding anything.",
           "effects": { "ammo": 4 },
@@ -360,7 +360,7 @@
         },
         {
           "label": "LEAVE IT SOMETHING TO STEP ON",
-          "hint": "Mine chute",
+          "hint": "Mine chute. Quiet",
           "gun": "mines",
           "text": "You walk on, in time. You listen. Thud, thud. Thud, thud. Thud. Bang.",
           "effects": { "crew": {"stress": -3} },
@@ -391,7 +391,7 @@
       "options": [
         {
           "label": "ONE SHELL INTO THE TURRET RING",
-          "hint": "Number one gun",
+          "hint": "Number one gun. A hit stops it for good",
           "gun": "cannon",
           "text": "It stops in the middle of a turn, with the barrel pointing at the sky. There is a photograph taped inside the sight. Somebody brings it in.",
           "effects": { "shells": 1, "crew": {"stress": 1} },
@@ -400,7 +400,7 @@
         },
         {
           "label": "SHOOT OUT ITS BATTERY",
-          "hint": "Side bolters",
+          "hint": "Side bolters. +1 battery if you hit",
           "gun": "bolters",
           "text": "A blue flash and a smell. The turret nods twice and goes to sleep.",
           "effects": { "batteries": 1, "noise": -5 },
@@ -431,7 +431,7 @@
       "options": [
         {
           "label": "BOLTERS, OVER HIS HEAD",
-          "hint": "See what jumps",
+          "hint": "A hit scares them off. They may leave food behind",
           "gun": "bolters",
           "text": "The canvas flies off all three. The gun is real, and so are the four people who jump off it and run, and so, as it turns out, are some of the blankets.",
           "effects": { "crew": {"stress": -3}, "rations": 3, "medkits": 1 },
@@ -440,13 +440,13 @@
         },
         {
           "label": "STOP AT TWO KILOMETRES AND ASK FOR THE MANIFEST",
-          "hint": "Lose a watch",
+          "hint": "Lose a watch. Nobody is hurt",
           "text": "He reads out a lovely manifest. He does not know what a manifest number is for. When you ask him for it the smile goes, and shortly afterwards so do the lorries.",
           "effects": { "march_delay": 1, "who": {"kessler": {"trust": 3}} }
         },
         {
           "outside": true, "label": "GO TO HELP THEM",
-          "hint": "A gamble",
+          "hint": "If it is a trap: -11 hull, -3 rations, +6 stress",
           "text": "He is still smiling when the canvas comes down.",
           "effects": { "hull": -11, "rations": -3, "crew": {"stress": 6}, "others": {"trust": -2} }
         }

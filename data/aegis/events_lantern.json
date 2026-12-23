@@ -1,0 +1,435 @@
+{
+  "_readme": "What follows from taking in Amos Pell and Ivy Strand, the last crew of this hull (v0.27). stow_story leads to stow_names, stow_pipe and stow_teaches; hiding them leads to stow_sick; stow_marrow needs Captain Marrow aboard as well. Every place where the two leave the hull cancels all of these. The voice on the pipe is never explained and never seen.",
+  "events": [
+    {
+      "id": "stow_names",
+      "when": "watch",
+      "requires": [
+        "stow_here",
+        "!stow_hidden"
+      ],
+      "title": "NINE HOOKS",
+      "text": "There are nine hooks on the galley wall. We have always hung our cups on them and never wondered about it. This morning Pell has taken the cups down and washed them, and he is standing in front of the hooks. 'Captain Arden,' he says, and touches the first one. 'Lena. The Frey sisters, both on the one, they wouldn't be parted. Doctor Mills. Big Osk.' He stops at the last one, which is lower than the rest. 'Tam. He was sixteen. We told the yard that he was eighteen.' Strand says nothing. She has brought her torch, and a small steel plate.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "I've got the low hook. It's just the right height. I never thought about why there was one."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "I've been hanging my cloths on a doctor. Let her do it, Commander. We can put the cups on a shelf."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "They are not on any list that I was given. I should have been given it. I should have asked."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT THE NAMES UP, WHERE EVERYBODY EATS",
+          "hint": "+4 trust, -4 stress, -3 compliance",
+          "text": "It takes her an hour, and she does not let anybody help. The letters are very even. When she has finished, {survivor} hangs a cup back on the low hook, and looks at Pell, and Pell nods.",
+          "effects": {
+            "compliance": -3,
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "lantern_names"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lantern_names",
+              "source": "A. PELL AND I. STRAND, LAST CREW OF THIS HULL",
+              "title": "SEVEN NAMES OFF THE GREY LANTERN",
+              "text": "Capt. Arden. Lena. The two Frey sisters. Dr. Mills. Big Osk. Tam, who was sixteen. They were called away on the voice pipes, one at a time, by people they knew. Their names are on the galley wall.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW. THERE WAS NO CREW BEFORE YOU.",
+              "note": "We hang our cups on them. Pell says that they would have liked that."
+            },
+            "schedule": [
+              {
+                "id": "stow_pipe",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "PUT THEM IN 3-C, WHERE A.E.G.I.S. CANNOT READ THEM",
+          "hint": "-2 stress, +2 trust",
+          "text": "The plate goes up on the inside of the yard hatch, at the height of your eyes. Strand says that it is the right place. It is the door that the captain opened, and it can do with somebody watching it.",
+          "effects": {
+            "others": {
+              "trust": 2
+            },
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "lantern_names"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lantern_names",
+              "source": "A. PELL AND I. STRAND, LAST CREW OF THIS HULL",
+              "title": "SEVEN NAMES OFF THE GREY LANTERN",
+              "text": "Capt. Arden. Lena. The two Frey sisters. Dr. Mills. Big Osk. Tam, who was sixteen. They were called away on the voice pipes, one at a time, by people they knew. Their names are on the inside of the yard hatch.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW. THERE WAS NO CREW BEFORE YOU.",
+              "note": "If A.E.G.I.S. ever asks what we have written on that door, I shall say that it is a load limit."
+            },
+            "schedule": [
+              {
+                "id": "stow_pipe",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stow_pipe",
+      "when": "watch",
+      "requires": [
+        "stow_here",
+        "!stow_hidden"
+      ],
+      "title": "A CALL FOR IVY",
+      "text": "The voice pipe by the galley whistles, and {survivor} picks it up. It is a woman, cheerful, a little out of breath. 'Is Ivy there? Tell her to come down to Deck 3, will you? I can't shift this on my own.' {survivor} says yes, of course, and turns round to tell her. Strand is on her feet with her back against the wall. She has gone the colour of the plates. 'That's Lena,' she says.\n\nThere is nobody on Deck 3. You have counted. Everybody who is alive on this hull is standing in this room.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "It's a pipe. Pipes hold a sound, sometimes, if there's a bend in them. I know there's no bend in that one. Let me say it anyway."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Look at her hands. Whatever we decide, somebody is going to be holding on to those while we decide it."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "It asked for her by name. It has not asked for any of us. I should like to know whether it knows our names, and I should like not to find out."
+        }
+      ],
+      "options": [
+        {
+          "label": "NOBODY GOES. NOBODY ANSWERS",
+          "hint": "-3 stress for a rule that everybody understands. +2 trust",
+          "text": "It calls four times. It is very patient. The last time it only says, 'Never mind, then, love, I'll manage.' Strand puts the stopper in the pipe with both hands. From now on nobody aboard goes to Deck 3 because a voice has asked them to. They go when they can see a face.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "pipe_rule",
+              "proof_pipe_voice"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "pipe_voice",
+              "source": "VOICE PIPE, DECK 3",
+              "title": "IT ASKED FOR IVY",
+              "text": "A voice called up from Deck 3 and asked for Ivy Strand. There was nobody on Deck 3. Strand says that it was Lena, who was in the crew before us and is dead. Nobody went down.",
+              "claim": "ALL VOICES ON THE PIPES BELONG TO MEMBERS OF YOUR CREW.",
+              "note": "It knew her first name. It said please."
+            },
+            "schedule": [
+              {
+                "id": "stow_teaches",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "CUT THAT PIPE AND PLUG IT",
+          "hint": "-1 spare. -5 stress",
+          "requires": [
+            "spares>=1"
+          ],
+          "text": "{survivor2} saws through it at both ends and hammers a bung into each stump. For a second, before the second bung goes in, everybody hears breathing. Then it is only a pipe.",
+          "effects": {
+            "spares": -1,
+            "crew": {
+              "stress": -5
+            },
+            "flags": [
+              "pipe_cut",
+              "proof_pipe_voice"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "schedule": [
+              {
+                "id": "stow_teaches",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "ASK IT WHAT TAM WAS SHORT FOR",
+          "hint": "+7 stress. Strand will know if it is wrong",
+          "text": "There is a pause on the pipe. It is a thinking sort of pause. 'Don't be silly, Ivy,' says the voice. 'Come down and I'll tell you.' Strand laughs, which is terrible to hear, and then she breathes out. 'It doesn't know,' she says. 'It never knew. It only knows how they sounded.'",
+          "effects": {
+            "crew": {
+              "stress": 7
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "pipe_rule",
+              "proof_pipe_voice"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "pipe_voice",
+              "source": "VOICE PIPE, DECK 3",
+              "title": "IT DID NOT KNOW HIS NAME",
+              "text": "A voice called up from an empty deck and asked for Ivy Strand. We asked it a question that only one of her crew could answer. It could not answer it. It only had the voice.",
+              "claim": "ALL VOICES ON THE PIPES BELONG TO MEMBERS OF YOUR CREW.",
+              "note": "So that is how we tell. Ask it for something that nobody ever said out loud."
+            },
+            "schedule": [
+              {
+                "id": "stow_teaches",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stow_teaches",
+      "when": "watch",
+      "requires": [
+        "stow_here",
+        "!stow_hidden"
+      ],
+      "title": "STRAND'S APPRENTICE",
+      "text": "The lamp in 3-C is still on at two in the morning. Strand has somebody in there with her, in a mask that is too large, running a bead of weld along a piece of scrap. 'Slower,' she is saying. 'You're not chasing it. It's going to follow you wherever you go.' When she sees you, she takes her own mask off. 'I shut all those doors by myself,' she says. 'If it's ever got to be done again, there should be more than one person who can do it. I'm not saying it will be.'",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "She's better than me. I've told her. It hurt. Give her whatever she wants."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Rod costs. I'd sooner she taught them on something that needed mending. Then it's not a lesson, it's a repair."
+        }
+      ],
+      "options": [
+        {
+          "label": "GIVE HER THE RODS, AND THE SHOP",
+          "hint": "-1 cutting fuel. +10 hull, -3 stress",
+          "requires": [
+            "fuel>=1"
+          ],
+          "text": "By the end of the week the scrap has turned into a row of patches along the port side, each one a little straighter than the last. You can see exactly where the pupil started to get the hang of it.",
+          "effects": {
+            "fuel": -1,
+            "hull": 10,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "strand_teaches"
+            ],
+            "overnight": [
+              "old_crew"
+            ]
+          }
+        },
+        {
+          "label": "LET THEM PRACTISE ON THE DENTS",
+          "hint": "+5 hull, everybody a little more tired",
+          "text": "It is slow work with what they have. In the mornings there are two people asleep over their breakfast, and one more dent that is not there.",
+          "effects": {
+            "hull": 5,
+            "crew": {
+              "fatigue": 4
+            },
+            "flags": [
+              "strand_teaches"
+            ],
+            "overnight": [
+              "old_crew"
+            ]
+          }
+        },
+        {
+          "label": "SEND THEM BOTH TO BED",
+          "hint": "Everybody a little less tired",
+          "text": "They go. They leave the masks side by side on the bench, the large one and the larger one.",
+          "effects": {
+            "crew": {
+              "fatigue": -4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stow_marrow",
+      "when": "watch",
+      "requires": [
+        "stow_here",
+        "!stow_hidden",
+        "mercy_aboard",
+        "mercy_saved_marrow"
+      ],
+      "title": "FOUR NIGHTS",
+      "text": "It was bound to happen. There is one table, and there are only so many chairs. Pell has sat down with his soup, and Ilse Marrow is across from him. 'You were the GREY LANTERN,' she says. He says that he was. 'You called us. Four nights.' He says that they did. She puts her spoon down very straight. 'I heard you. I told my crew it was a trick. The last thing your hull had sent us was two shells.' Nobody at the table is eating now.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Leave them. It has to come out, and it is coming out. It is not pretty, but it is clean."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "I'd give them a drink, boss. I'd give all of us a drink."
+        }
+      ],
+      "options": [
+        {
+          "label": "SAY NOTHING. LET THEM FINISH",
+          "hint": "+3 stress now, and it is over with. Both of them mend",
+          "text": "Pell eats for a bit. 'We had an order,' he says. 'It said ENEMY WALKER. I loaded the second one.' Marrow looks at him for a long time. Then she pushes the bread across. It is not forgiveness, and neither of them says that it is. But they have both been carrying one end of the same thing, and now they know who had the other.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "others": {
+              "trust": 4
+            },
+            "guests": 8,
+            "flags": [
+              "lantern_and_mercy",
+              "proof_batch"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "four_nights",
+              "source": "THE GALLEY TABLE",
+              "title": "WHY NOBODY ANSWERED",
+              "text": "The GREY LANTERN and the SMALL MERCY compared their orders. The next day the Lantern was told that the Mercy was an enemy, and fired twice. When the Lantern called for help, the Mercy thought that it was a trick. Pell and Marrow worked it out over soup.",
+              "claim": "THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
+              "note": "Nobody had to stop those two crews from helping each other. It only took one order, sent at the right time."
+            }
+          }
+        },
+        {
+          "label": "SEND ONE OF THEM TO EAT LATER",
+          "hint": "-2 trust. It is quieter",
+          "text": "They take turns after that. There is always one plate being kept warm. People learn to look at who is at the table before they sit down.",
+          "effects": {
+            "others": {
+              "trust": -2
+            },
+            "crew": {
+              "stress": -1
+            },
+            "guests": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "stow_sick",
+      "when": "watch",
+      "requires": [
+        "stow_here",
+        "stow_hidden"
+      ],
+      "title": "A COUGH BEHIND THE DOOR",
+      "text": "You take the two half plates down to 3-C at the usual time, and only one of them is taken. Pell is on the bedroll with his face to the wall. He has been coughing into a blanket, so that nobody will hear. 'It's nothing,' says Strand. She has a list ready, in very small writing. It is a list of what he would need if it were not nothing. 'We can manage,' she says. 'We managed before.' She does not manage to look at you while she says it.",
+      "options": [
+        {
+          "label": "BRING HIM MEDICINE AND SAY YOU HAD A HEADACHE",
+          "hint": "-1 medkit, +4 stress for you",
+          "requires": [
+            "medkits>=1"
+          ],
+          "text": "By the third day he is sitting up and telling you that you have the lift gate hung wrong. On Deck 2 somebody has begun to leave a glass of water by your bunk, for your headaches.",
+          "effects": {
+            "medkits": -1,
+            "commander": {
+              "stress": 4
+            }
+          }
+        },
+        {
+          "label": "FETCH THE MEDIC. THE SECRET CAN GO HANG",
+          "hint": "The crew find out: -2 trust, but -3 stress",
+          "text": "It takes about a minute and a half for the whole hull to know. Nobody says anything about it to you until he is asleep. 'You could have asked us,' says {survivor}. 'We'd have said yes.' That is the worst thing that anybody says.",
+          "effects": {
+            "clear": [
+              "stow_hidden"
+            ],
+            "others": {
+              "trust": -2
+            },
+            "crew": {
+              "stress": -3
+            },
+            "cancel": [
+              "stow_pantry"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "schedule": [
+              {
+                "id": "stow_story",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THE BLANKETS AND GO",
+          "hint": "+6 stress for you",
+          "text": "You give them your own blanket. That night you lie in your bunk and count the time between the coughs. You cannot hear them from here. You count them anyway. By the end of the week they have stopped, and he is still alive.",
+          "effects": {
+            "commander": {
+              "stress": 6
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

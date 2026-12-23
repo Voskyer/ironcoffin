@@ -2,6 +2,18 @@
   "id": "pereira",
   "manner": "Warm, round sentences, always on about the plate in front of you. Counts portions out loud and remembers every one. Generous with food and never with fairness.",
   "lines": {
+    "vault": [
+      "I had my spare flour stacked against that shaft! Thirty kilos of flour! I've moved it. I don't know what good I think that does.",
+      "Whoever filled that room had to eat their dinner afterwards. I keep thinking about that. I wonder what they had, and if anybody finished it."
+    ],
+    "old_crew": [
+      "Pell takes his tea in the green mug. I'd never used the green mug. It never felt like mine. Now I know whose it was, and it suits him.",
+      "I made the dumplings, and Strand put down her fork and went out. Lena used to make them, it turns out. She came back in, after. She had two helpings. I counted."
+    ],
+    "guests": [
+      "I asked what they used to have on Sundays. There was an argument about it. It was lovely. I'm going to make all of it, one after another, till they agree.",
+      "They've started coming back for seconds. You don't know what that means. I do. It means that they've stopped counting."
+    ],
     "hunger": [
       "A cook who's hungry, Commander. That's either a joke or a warning. I can't taste anything properly, so I'm calling it a warning.",
       "I licked the spoon and I wrote it down. One lick, Pereira. That's how honest this kitchen is, and it's still not enough."
@@ -137,6 +149,7 @@
     ],
     "mercy": ["I made too much soup. I always make too much soup when I'm frightened. Eat it, please. It's looking at me."],
     "ledger": [
+      "If there's somebody over there cooking for the other side, then I hope they've got an oven that works. That's as far as I've got with it. I hope that they've got an oven.",
       "I looked in the middle column. She's got the bread in there. She's got every loaf, and who it went to. I had to go and stand in the cold store for a bit.",
       "So we've been throwing tins at people who eat out of the same tins. I don't know what to cook for that."
     ],

@@ -13,7 +13,7 @@ public static class Effects
     public static readonly string[] Numbers =
     {
         "compliance", "alignment", "steward_pressure", "rations", "water", "pucks", "coolant", "shells", "medkits", "batteries", "tapes", "spares", "fuel", "ammo",
-        "noise", "heat", "hull", "cold", "quota_days", "friction_top", "march_delay", "march_calm",
+        "noise", "heat", "hull", "cold", "quota_days", "friction_top", "march_delay", "march_calm", "guests",
     };
     public static readonly string[] Scopes = { "speaker", "commander", "crew", "others", "worst", "random", "expendable", "rivals", "deck3" };
     public static readonly string[] Person = { "trust", "resentment", "stress", "health", "fatigue", "hunger", "thirst", "hygiene", "food", "water_share" };
@@ -40,6 +40,7 @@ public static class Effects
         if (e.ContainsKey("detour")) { var d = Sv.D(e, "detour"); s.March.Detour = Mathf.Max(1, Sv.I(d, "watches", 1)); s.March.DetourThen = Sv.S(d, "then"); }
         s.NoiseSpike = Store(s.NoiseSpike, N("noise"));
         s.Heat = Mathf.Clamp(s.Heat + N("heat"), 20f, 120f); s.Hull = Mathf.Clamp(s.Hull + N("hull"), 0f, 100f); s.Cold = Mathf.Clamp(s.Cold + N("cold"), 0f, 100f);
+        foreach (string id in s.Passengers.ToList()) s.Cheer(id, N("guests"));
         if (e.ContainsKey("quota_days")) s.QuotaDays = Sv.I(e, "quota_days");
 
         foreach (var (people, change) in scoped) foreach (var c in people) Change(c, change);

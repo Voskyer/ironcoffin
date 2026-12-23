@@ -2,6 +2,18 @@
   "id": "okafor",
   "manner": "Precise and formal. Reports instead of complaining. Believes in the chain of command and is frightened of what is at the top of it.",
   "lines": {
+    "vault": [
+      "I have found the form on which I signed for six shells. There is a second sheet behind it. It has been left blank, and it has a place for my signature. I should like you to look after it for me.",
+      "I have always thought of regulations as a handrail. It is unpleasant to find out that the handrail is connected to something."
+    ],
+    "old_crew": [
+      "Mr Pell called me 'sir' this morning and then apologised. It is what he used to call the officer who sat in my chair. I have asked what became of the officer. I should not have.",
+      "I have written the two of them into the duty book. In ink. I waited for the terminal to object, and I found that I was rather looking forward to it."
+    ],
+    "guests": [
+      "I have the watch list here. Their names are on it now, in alphabetical order. I am aware that this is not permitted. It looks a great deal better balanced.",
+      "One of them stood up when I came in, and I told them that there was no need. Then I went back to my bunk and wondered when I had begun to say that."
+    ],
     "hunger": [
       "I counted my crackers twice, Commander. I'm not complaining. I'm reporting.",
       "Report: stomach audible on the headset at 0340. It masked a contact for two seconds.",
@@ -143,6 +155,7 @@
     ],
     "mercy": ["The Small Mercy is struck off. I have struck her off myself, in my own hand, so that it was at least done neatly."],
     "ledger": [
+      "If one side sends both orders, Commander, then I have been very careful for twenty years on behalf of nobody in particular.",
       "I looked for the regulation that forbids a captain to keep accounts. There is one. It is dated the week after her first entry.",
       "I have signed for eleven thousand orders. I went back last night to see whether any of them said who we were fighting. They say 'the enemy'. I had never noticed that it was not a name."
     ],

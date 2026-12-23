@@ -21,7 +21,12 @@
           ],
           "cancel": [
             "stow_pantry",
-            "stow_story"
+            "stow_story",
+            "stow_names",
+            "stow_pipe",
+            "stow_teaches",
+            "stow_marrow",
+            "stow_sick"
           ],
           "flags": [
             "stow_reported"
@@ -81,7 +86,10 @@
             "vault_sealed"
           ],
           "cancel": [
-            "vault_wire"
+            "vault_wire",
+            "vault_dates",
+            "1C-COUNT",
+            "vault_lamp"
           ],
           "others": {
             "trust": -5,
@@ -91,7 +99,13 @@
             "Orders are sacred": {
               "trust": 4
             }
-          }
+          },
+          "schedule": [
+            {
+              "id": "vault_weight",
+              "days": 4
+            }
+          ]
         }
       },
       "defy": {

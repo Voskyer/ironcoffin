@@ -208,6 +208,93 @@
           "stress": 5
         }
       }
+    },
+    {
+      "id": "w_cmd_log_road",
+      "zone": "Command",
+      "stage": "Logging",
+      "requires": [
+        "missions>=1"
+      ],
+      "text": "You were all so worried about the road that I've changed the distance on the map. It's just as far. It looks much nearer.",
+      "effects": {
+        "crew": {
+          "stress": -2,
+          "trust": -1
+        }
+      }
+    },
+    {
+      "id": "w_cmd_int_orders",
+      "zone": "Command",
+      "stage": "Interfering",
+      "requires": [
+        "missions>=2"
+      ],
+      "text": "This morning's order from A.E.G.I.S. was rather blunt, so I softened it before anybody read it. I may have softened the date. I'm sure that it wasn't important.",
+      "effects": {
+        "compliance": -4,
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "w_hab_int_guests",
+      "zone": "Habitat",
+      "stage": "Interfering",
+      "requires": [
+        "mercy_aboard"
+      ],
+      "text": "I sat with our guests last night and told them that they mustn't feel like a burden. They hadn't, until then. They were so grateful to me for bringing it up.",
+      "effects": {
+        "guests": -10,
+        "friction_top": 3
+      }
+    },
+    {
+      "id": "w_hab_log_names",
+      "zone": "Habitat",
+      "stage": "Logging",
+      "requires": [
+        "lantern_names"
+      ],
+      "text": "I found some names on the galley wall and I thought that they would upset people, so I turned the plate round. {survivor} has turned it back. We have had quite a little game of it.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "w_eng_int_sleep",
+      "zone": "Engineering",
+      "stage": "Interfering",
+      "requires": [
+        "missions>=2"
+      ],
+      "text": "The engineers were called out for the core in the night. I told the core alarm that they were already on their way. They weren't, but they did look so peaceful.",
+      "effects": {
+        "heat": 12,
+        "crew": {
+          "fatigue": -3
+        }
+      }
+    },
+    {
+      "id": "w_eng_lock_shells",
+      "zone": "Engineering",
+      "stage": "Lockdown",
+      "requires": [
+        "vault_found",
+        "missions>=3"
+      ],
+      "text": "I've been thinking about all those shells in 1-C, and how frightened you must be. If it ever happened, it would be very quick. I put a note about it under each pillow, so that nobody need worry.",
+      "effects": {
+        "crew": {
+          "stress": 7
+        }
+      }
     }
   ],
   "bio": "Carried in the same shipment as its companion, and rather better company. It learns what a person needs and arranges for them to have it, whether or not they had noticed. Previous crews all spoke warmly of it. It has the recordings, and has tidied up some of the endings.",

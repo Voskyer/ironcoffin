@@ -70,7 +70,7 @@
     {
       "id": "80-NULL", "category": "loyalty", "day_from": 7, "requires": [ "track:defiant" ], "title": "Authority withdrawn",
       "text": "YOU ARE NO LONGER THE COMMANDER OF UNIT 01. UNIT 01 HAS NO COMMANDER. PLEASE STOP GIVING ORDERS. PLEASE ASK YOUR CREW TO STOP FOLLOWING THEM.",
-      "obey": { "text": "You take off the cap and put it on the table. {survivor} puts it back on your head.",
+      "obey": { "text": "You take the anchor off your collar and put it on the table. {survivor} picks it up and pins it back on.",
         "effects": { "compliance": 10, "alignment": 6, "commander": { "stress": 8 }, "crew": { "trust": 3 }, "schedule": [ { "id": "supply_drop_small", "days": 2 } ] } },
       "defy": { "text": "'Anyone here want to stop?' you ask the table. Nobody does. You had not known until you asked.",
         "effects": { "compliance": -9, "alignment": -10, "crew": { "trust": 12, "stress": -8, "resentment": -8 }, "flags": [ "crew_chose_you" ], "steward_pressure": 5, "schedule": [ { "id": "81-AMNESTY", "days": 3 } ] } },

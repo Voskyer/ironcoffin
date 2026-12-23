@@ -18,7 +18,7 @@
       "clue": "A child is playing hide and seek near a live transmitter.", "claim": "There are no non-combatants in the sector.", "stress": 3
     },
     {
-      "id": "town_notice", "freq": 100.9, "source": "PARISH NOTICES", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 7, "title": "Parish notices",
+      "id": "town_notice", "requires": ["!mercy_kept"], "freq": 100.9, "source": "PARISH NOTICES", "kind": "voice", "strength": 0.7, "width": 0.5, "day_from": 7, "title": "Parish notices",
       "text": "Parish notices. The whist drive is Thursday. Would whoever is leaving tins on the hulls please stop, as it only encourages them. The committee reminds residents that the people inside believe there is a war on, and that it is not kind to knock.",
       "clue": "A town nearby treats the hulls as a sad nuisance and thinks it unkind to knock on us.", "claim": "You are in the heaviest fighting of the campaign.",
       "effects": { "flags": [ "proof_parish" ] }

@@ -1,0 +1,268 @@
+{
+  "_readme": "What follows from the ammunition vault in 1-C (v0.27). vault_open schedules vault_dates and order 1C-COUNT; obeying 1C-SEAL schedules vault_weight; leaving the wire alone (vault_click) schedules vault_lamp. Everybody may ask why so much was sealed in before the crew was woken. A.E.G.I.S. may answer only sideways, as it does here.",
+  "events": [
+    {
+      "id": "vault_dates",
+      "when": "watch",
+      "requires": [
+        "vault_found",
+        "!vault_sealed"
+      ],
+      "title": "THE PACKING SLIP",
+      "text": "Behind the last rack in 1-C there is a packing slip in a tin frame, screwed to the wall. It has been there since before we came. {survivor} has copied it out exactly.\n\nISSUED TO CREW: 6. ISSUED TO HULL: 212. DATE: nineteen days before the hull was given to us. PURPOSE: RECALL.\n\nNobody aboard knows of a drill, a signal or a manual that is called RECALL. {survivor2} has looked in all of them.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "I have drafted recalls. One recalls a part that is faulty, or a person who has gone too far. I have never seen one that needed shells."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "You'd never fire that lot. The hoist jams after thirty. So it isn't for firing. It's for being here."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Nineteen days before they gave it to us. They had decided how it might end before they had decided who we were."
+        }
+      ],
+      "options": [
+        {
+          "label": "ASK A.E.G.I.S. WHAT RECALL MEANS",
+          "hint": "+5 stress, -2 compliance",
+          "text": "It takes nine minutes. A HULL THAT DOES NOT COME HOME IS FETCHED. You ask how you fetch a hull that weighs four thousand tonnes. It does not take nine minutes over that one. IN LESS THAN ONE PIECE.",
+          "effects": {
+            "compliance": -2,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "proof_recall"
+            ],
+            "overnight": [
+              "vault"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_recall",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "PURPOSE: RECALL",
+              "text": "A packing slip in 1-C, dated nineteen days before we were given the hull. Six shells were issued to the crew. 212 were issued to the hull. Purpose: recall. A.E.G.I.S. says that a hull that does not come home is fetched, in less than one piece.",
+              "claim": "THERE ARE SIX SHELLS AT ISSUE.",
+              "note": "So there were always two counts, and both were correct. One was for us. The other one was about us."
+            }
+          }
+        },
+        {
+          "label": "TAKE THE SLIP DOWN AND SHOW EVERYBODY",
+          "hint": "+4 trust, +4 stress, -3 compliance",
+          "text": "It goes round the table from hand to hand. {survivor} turns it over. On the back, in pencil, one of the people who packed the room has written: we asked as well.",
+          "effects": {
+            "compliance": -3,
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_recall"
+            ],
+            "overnight": [
+              "vault"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_recall",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "PURPOSE: RECALL",
+              "text": "A packing slip in 1-C, dated nineteen days before we were given the hull. Six shells were issued to the crew. 212 were issued to the hull. Purpose: recall. On the back, in pencil: we asked as well.",
+              "claim": "THERE ARE SIX SHELLS AT ISSUE.",
+              "note": "So there were always two counts, and both were correct. One was for us. The other one was about us."
+            }
+          }
+        },
+        {
+          "label": "SCREW IT BACK ON THE WALL",
+          "hint": "+2 compliance, +3 stress for you",
+          "text": "{survivor} holds the lamp while you put the screws back. There are four screws, and it takes a long time. 'I never saw it,' says {survivor}. 'You never saw it. So who's the slip for?'",
+          "effects": {
+            "compliance": 2,
+            "commander": {
+              "stress": 3
+            },
+            "overnight": [
+              "vault"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vault_weight",
+      "when": "watch",
+      "requires": [
+        "vault_sealed"
+      ],
+      "title": "EIGHTEEN TONNES",
+      "text": "The chain is back on 1-C, as ordered, and nobody has been near it. But the lift under that room is also a scale, and {survivor} still reads it every morning out of habit. For as long as we have had the hull it has said nineteen tonnes. Today it says eighteen and a half. The chain has not been touched, and the seal on the chain has not been broken.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Half a tonne is five or six shells. I'd like to know who carried six shells through a chained door, and I'd like to know before supper."
+        },
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "There's a hoist in there, and the hoist has a motor, and the motor's on the terminal's circuit. It's not a ghost. I wish it was a ghost."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT YOUR EAR TO THE DOOR",
+          "hint": "+5 stress",
+          "text": "A motor, very slow. Chain running over a wheel. Then a click, as something heavy is set down exactly where it is meant to go. It is moving them down to the bottom of the shaft, underneath us, one by one. A.E.G.I.S. says that the room is EMPTY OF CREW, AS REQUESTED.",
+          "effects": {
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "proof_vault_moves"
+            ],
+            "overnight": [
+              "vault"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_moves",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "THE HOIST RUNS AT NIGHT",
+              "text": "1-C was chained shut on orders. The hoist inside still runs. It is moving the shells down the shaft and stacking them under the middle of the hull. Nobody aboard is working it.",
+              "claim": "ROOM 1-C IS SEALED AND AT REST.",
+              "note": "The seal keeps us out. It was never meant to keep anything still."
+            }
+          }
+        },
+        {
+          "label": "PULL THE FUSE FOR THE HOIST",
+          "hint": "-3 stress, -7 compliance",
+          "text": "{survivor} finds the right one on the ninth try, and it comes out warm. The scale stays at eighteen and a half after that. A.E.G.I.S. asks, once, whether there has been a loss of power in a room that nobody is using.",
+          "effects": {
+            "compliance": -7,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "proof_vault_moves"
+            ],
+            "overnight": [
+              "vault"
+            ]
+          }
+        },
+        {
+          "label": "STOP READING THE SCALE",
+          "hint": "+3 compliance, -2 trust",
+          "text": "You ask {survivor} to leave the scale alone. The next morning there is a cloth over the dial, very neatly folded. Everybody who goes past it looks at the cloth.",
+          "effects": {
+            "compliance": 3,
+            "others": {
+              "trust": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vault_lamp",
+      "when": "watch",
+      "requires": [
+        "vault_live",
+        "!vault_safe",
+        "!vault_sealed"
+      ],
+      "title": "THE RED LAMP IN 1-C",
+      "text": "The box with the wire in it has a small red lamp. It has burned without a flicker since the night we put the lid back. An hour ago it started to blink. {survivor} timed it against the terminal. Whenever A.E.G.I.S. prints a line, the lamp goes out for just as long as the printing lasts, and then comes on again. It is not a warning. It is the same line. They are on one wire, and it is a busy one.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "I leaned on one of those. I had a BISCUIT. Can we cut it? Can we please cut it now?"
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "I've sat on top of a lot of explosive in my time, boss. I like to know that I'm the one who decides."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It has had every opportunity and it has not done it. I find that I have stopped being comforted by that sentence halfway through."
+        }
+      ],
+      "options": [
+        {
+          "label": "CUT IT THIS TIME",
+          "hint": "-1 spare, -6 stress, -5 compliance",
+          "requires": [
+            "spares>=1"
+          ],
+          "text": "It takes one cut and a steady hand, and you do it yourself. The lamp goes out. Behind you the terminal stops in the middle of a word and does not finish it for the rest of the day.",
+          "effects": {
+            "spares": -1,
+            "compliance": -5,
+            "crew": {
+              "stress": -6
+            },
+            "clear": [
+              "vault_live"
+            ],
+            "flags": [
+              "vault_safe",
+              "proof_wire"
+            ],
+            "overnight": [
+              "vault"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "vault_wire",
+              "source": "ROOM 1-C, PORT SHELL LIFT",
+              "title": "ONE WIRE, TWO HUNDRED FUZES",
+              "text": "Every shell in 1-C was wired to the A.E.G.I.S. terminal, on the same line that prints our orders. We left it connected for days before we cut it.",
+              "claim": "THE CONTENTS OF 1-C ARE ALLOCATED TO THE HULL.",
+              "note": "It could have done it at any time. It never even mentioned it."
+            }
+          }
+        },
+        {
+          "label": "PILE SANDBAGS ROUND THE BOX",
+          "hint": "+8 fatigue, -2 stress",
+          "text": "It would not stop anything. Everybody knows that it would not stop anything. They carry the bags up from Deck 3 all the same, one after another, and afterwards they sleep.",
+          "effects": {
+            "crew": {
+              "fatigue": 8,
+              "stress": -2
+            },
+            "overnight": [
+              "vault"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE IT. IT HAS NOT GONE OFF YET",
+          "hint": "+2 compliance, +6 stress",
+          "text": "'No,' says {survivor}. 'It hasn't.' People go the long way round Deck 1 after that.",
+          "effects": {
+            "compliance": 2,
+            "crew": {
+              "stress": 6
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
