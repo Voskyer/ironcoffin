@@ -44,6 +44,7 @@ A list of short tests. All of them must be true. Put `!` in front to mean "not".
 | `abandoned`, `no_abandoned` | Somebody / nobody is outside |
 | `rogue`, `quota`, `silent`, `radar_contact`, `stewards_awake`, `stewards_asleep`, `stewards_known`, `last_obeyed`, `last_defied` (this morning's order), `has_radio`, `has_scope` (something is on file) | Built-in words |
 | `walking`, `halted`, `on_range` | The hull is on the road / stopped at a place on it / at the mission's target |
+| `lift_fixed` | The cargo lift has been mended: people can leave the hull |
 | `alone` | Mission 1, before anybody else has been met |
 | `at_stations`, `standing_down`, `radar_jammed` | Mission 1 before the new course is set (nobody eats or sleeps) / the first evening after it / the radar is dark this watch from interference |
 | `their_trust<30` | Lines and talk only: a number about the speaker. `their_trust their_resentment their_stress their_health their_strain` (worst of stress, tiredness, hunger, thirst and injury) `their_stage` (a Steward's own stage) |
@@ -117,6 +118,8 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 
 `when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead, what is found in Yard Access and in the ammunition vault). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`.
 
+**`"outside": true` on an option** (events, encounters, halt events, services, missions) = somebody has to leave the hull for it. It is greyed with the reason until the cargo lift is mended, and takes the lift down and up when chosen. Every card needs one option without it. **`"waits": [..]` on a `watch` event** = once it is due it stays due, however late, until these hold (`requires` would drop it).
+
 `steward_acts` in `events_stewards.json` are what the Stewards do in the morning: `{ "id", "stage": "Logging" | "Interfering" | "Lockdown", "text", "effects", "requires" }`.
 
 ## The two Stewards (`stewards/`)
@@ -137,6 +140,12 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 `alone: true` = only to be seen while nobody else exists (Mission 1 before the Small Mercy), and then nothing else is. Keep living people out of those. `shape` must be one `UI/ScopeArt.cs` knows.
 
 `targets.json`: what each kind of target looks like (`id` = the kind the radar gives it, then `shape title text claim note`). `skylines.json` is written by `tools/make_scope.py`: do not edit it.
+
+`grounds` = the countries it may stand in, `far: true` = it belongs on the skyline. Everything is set down on the painted ground by `Phase2/Outside.cs`; `GroundTests` fails if a shape floats or is in pieces.
+
+## The cargo lift (`lore/lift.json`)
+
+`jobs`, in order: `{ "id", "title", "text", "work", "done", "voices", "ways" }`. A way: `label hint text`, `watches` somebody must be at the lift, `needs` and `effects` (paid when the work starts). The LAST way of each job must need nothing. `blocked` = what a greyed option says, `notice` / `waiting` = the line on the morning terminal, `running` / `fixed` = what is said afterwards, `reward` = effects when it runs.
 
 ## Rooms behind the sealed doors (`lore/rooms.json`)
 
