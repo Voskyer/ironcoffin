@@ -10,17 +10,18 @@ public static class CrewDraw
     /// <summary>Has this person got real art for an action, or will the fallback be used?</summary>
     public static bool Animated(CrewMember c, CrewAction a, Facing f = Facing.SE) => CrewSheets.Find(c, a, f) != null;
 
-    public static void Draw(CanvasItem ci, CrewMember c, bool selected, float anim, Color? tint = null)
+    /// <summary>`cut` = how many rows above the feet are hidden behind something in front (the edge of the lift shaft).</summary>
+    public static void Draw(CanvasItem ci, CrewMember c, bool selected, float anim, Color? tint = null, int cut = 0)
     {
         var a = c.Anim;
         var ground = Iso.ToScreen(a.At).Round();
-        if (a.Action != CrewAction.Sleep)
+        if (a.Action != CrewAction.Sleep && cut == 0)
         {
             var floor = ground - new Vector2(0, a.Seated ? 0 : a.Lift);
             if (!a.Seated) IsoDraw.DrawEllipse(ci, floor, 14f, 7f, new Color(0, 0, 0, 0.5f));
             if (selected) IsoDraw.DrawEllipseRing(ci, floor, 19f, 9.5f, SelectRing, 2.5f);
         }
-        if (CrewSheets.Find(c, a.Action, a.Facing) is { } sheet) Sheet(ci, sheet, a, ground, c.Id.Length * 7 + c.Id[0], tint);
+        if (CrewSheets.Find(c, a.Action, a.Facing) is { } sheet) Sheet(ci, sheet, a, ground, c.Id.Length * 7 + c.Id[0], tint, cut);
         else Fallback(ci, c, ground, anim, tint);
         if (CrewSheets.Borrowed(c, a.Action, a.Facing)) Shell(ci, a, ground, tint);
     }
@@ -38,16 +39,18 @@ public static class CrewDraw
         ci.DrawSetTransform(Vector2.Zero);
     }
 
-    static void Sheet(CanvasItem ci, SheetRef s, CrewAnimator a, Vector2 ground, int seed, Color? tint)
+    static void Sheet(CanvasItem ci, SheetRef s, CrewAnimator a, Vector2 ground, int seed, Color? tint, int cut = 0)
     {
         int size = s.FrameSize;
         var pivot = s.Clip.Pivot(a.Facing);
         // pivots are measured on the right-hand sheets; a left-hand sheet drawn for real (not flipped) has them on the other side
         if (s.Clip.Faced && !s.Mirrored && (a.Facing is Facing.SW or Facing.NW)) pivot.X = size - pivot.X;
-        var src = new Rect2(a.Frame(s, seed) * size, 0, size, size);
+        int rows = cut > 0 ? Mathf.Clamp((int)pivot.Y - cut, 0, size) : size;
+        if (rows == 0) return;
+        var src = new Rect2(a.Frame(s, seed) * size, 0, size, rows);
         ci.DrawSetTransform(ground - new Vector2(0, s.Clip.Faced ? a.Lift : 0f), 0f, new Vector2(s.Mirrored ? -1f : 1f, 1f));
-        ci.DrawTextureRectRegion(s.Tex, new Rect2(-pivot, new Vector2(size, size)), src, tint ?? Colors.White);
-        if (s.Eye != null && a.Eye.A > 0f) ci.DrawTextureRectRegion(s.Eye, new Rect2(-pivot, new Vector2(size, size)), src, a.Eye);
+        ci.DrawTextureRectRegion(s.Tex, new Rect2(-pivot, new Vector2(size, rows)), src, tint ?? Colors.White);
+        if (s.Eye != null && a.Eye.A > 0f) ci.DrawTextureRectRegion(s.Eye, new Rect2(-pivot, new Vector2(size, rows)), src, a.Eye);
         ci.DrawSetTransform(Vector2.Zero);
     }
 

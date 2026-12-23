@@ -38,7 +38,7 @@ public sealed class StoryRig
         Sim.Humans.AddRange(Run.Survivors);
         Sim.Stewards.AddRange(CrewRoster.Stewards());
         Sim.Rations = 30f; Sim.Water = 60f; Sim.Pucks = 30f; Sim.Coolant = 60f; Sim.Shells = 6f; Sim.Medkits = 3f; Sim.Batteries = 2f; Sim.Tapes = 2f;
-        Sim.StaffCount = id => (id is "reactor" or "radar" or "scope" or "replicator" || id == "hullhatch" && Sim.Hull < 90f) && !Sim.Story.Locked.Contains(id) ? 1 : 0;
+        Sim.StaffCount = id => (id is "reactor" or "radar" or "scope" or "replicator" || id == "hullhatch" && Sim.Hull < 90f || id == CargoLift.Id) && !Sim.Story.Locked.Contains(id) ? 1 : 0;
         Sim.OnRescue = c => { c.Status = CrewStatus.Boarded; c.Health = 50f; Sim.Humans.Add(c); Sim.Story.RescuedId = c.Id; Sim.Story.Flags.Add("rescued_someone"); Sim.Overnight.Add("rescue"); };
         Sim.OnExile = c => { c.Status = CrewStatus.Abandoned; Sim.Humans.Remove(c); Sim.Story.LostId = c.Id; Sim.Story.Flags.Add("exiled_someone"); Sim.Overnight.Add("exile"); };
         Aegis = new AegisTerminal(Sim);

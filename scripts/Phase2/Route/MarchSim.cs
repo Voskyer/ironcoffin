@@ -166,14 +166,14 @@ public sealed partial class TankSim
         if (done.Count < (brisk ? 1 : WorkPerHalt))
             foreach (var x in offer)
             {
-                if (x.Say != "" && Conditions.All(x.When, this)) voices.Add(new RoadVoice(x.Advocate, x.Say, card.Options.Count, System.Array.Empty<string>()));
-                card.Add(x.Option.Label, () =>
+                if (x.Say != "" && (!x.Option.Outside || Lift.Fixed) && Conditions.All(x.When, this)) voices.Add(new RoadVoice(x.Advocate, x.Say, card.Options.Count, System.Array.Empty<string>()));
+                Offer(card, x.Option, () =>
                 {
                     Effects.Apply(this, x.Option.Effects);
                     if (!brisk) m.Delay++;
                     card.Then = HaltCard(node, new HashSet<string>(done) { x.Id });
                     return Fill(x.Option.Text);
-                }, x.Option.Hint + (brisk ? ". There is time for one job" : ". Takes a watch"), Conditions.All(x.Option.Requires, this));
+                }, x.Option.Hint + (brisk ? ". There is time for one job" : ". Takes a watch"));
             }
         card.Add("STAY HERE FOR NOW", () => { m.Underway = false; return "The hull stays where it is until you set it walking again at the map."; }, "Walk on later, or change the road");
         card.Add("PUSH ON", () => "", m.Delay > 0 ? $"The hull walks again in {m.Delay} watch{(m.Delay == 1 ? "" : "es")}" : "The hull walks at the next watch");
@@ -187,7 +187,7 @@ public sealed partial class TankSim
         var m = March.Mission;
         var at = m.D("arrival");
         var card = new GameEvent { Kind = "target", Title = Sv.S(at, "title"), Body = Fill(Sv.S(at, "text")), ShowOutcome = true };
-        foreach (var o in m.Options) card.Add(o.Label, () => Close(o.Text, o.Effects), o.Hint, Conditions.All(o.Requires, this));
+        foreach (var o in m.Options) Offer(card, o, () => Close(o.Text, o.Effects));
         return card;
     }
 

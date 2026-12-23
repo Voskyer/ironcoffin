@@ -44,7 +44,7 @@ public static class TankSigns
         // Deck 3
         new(2, "reactor", "CORE", new(7, 10), Mount.Left, 17f), new(2, "coolant", "COOLANT", new(13, 8), Mount.Left, 18f), new(2, "torpedo", "TORPEDOES", new(15, 12), Mount.Right, 40f, 2),
         new(2, "mgbelly", "BELLY\nGUN", new(3, 15), Mount.Left, 13f), new(2, "mines", "MINE\nCHUTE", new(2, 11), Mount.Left, 11f), new(2, "cbrn", "SUITS", new(2, 9), Mount.Left, 18f),
-        new(2, "bay1", "BAY A", new(11, 1), Mount.Left, 18f), new(2, "bay2", "BAY B", new(13, 4), Mount.Left, 18f), new(2, "hullhatch", "HULL\nHATCH", new(7, 0), Mount.Left, 42f),
+        new(2, CargoLift.Id, "CARGO LIFT", new(5, 12), Mount.Left, 4f, 2), new(2, "bay1", "BAY A", new(11, 1), Mount.Left, 18f), new(2, "bay2", "BAY B", new(13, 4), Mount.Left, 18f), new(2, "hullhatch", "HULL\nHATCH", new(7, 0), Mount.Left, 42f),
     };
 
     /// <summary>The callout that opens under the pointer.</summary>
@@ -71,6 +71,7 @@ public static class TankSigns
         if (s.Living) return (users > 0 ? $"IN USE x{users}" : "FREE", users > 0 ? Ok : Free, null);
         if (s.Id == "cbrn") return (t.Sim.SuitDays > 0 ? $"FILTERS GOOD, {t.Sim.SuitDays} DAYS" : "FILTERS SPENT", t.Sim.SuitDays > 0 ? Free : alarm, t.Sim.SuitDays > 0 ? null : "SPENT");
         if (s.Battle) return ("STANDING BY", t.Sim.Threat.Active ? alarm : Free, null);
+        if (s.Id == CargoLift.Id && !(t.Sim.Lift.Working && t.Sim.Staffed(s.Id))) return (t.Sim.Lift.Status, t.Sim.Lift.Fixed ? Ok : Bad, null);
         if (s.Optional) return ("NOT IN USE", Free, null);
         return ("UNMANNED", alarm, null);
     }
@@ -159,6 +160,13 @@ public static class TankSigns
         at.X = Mathf.Clamp(at.X, room.Position.X, Mathf.Max(room.Position.X, room.End.X - size.X));
         at.Y = Mathf.Clamp(at.Y, room.Position.Y, Mathf.Max(room.Position.Y, room.End.Y - size.Y));
         return new Callout(text, lamp, new Rect2(at.Round(), size));
+    }
+
+    /// <summary>A line on its own plate, centred on a spot of the deck.</summary>
+    public static Callout Caption(string text, Vector2 at)
+    {
+        var size = new Vector2(Mathf.Ceil(Width(text, 10)) + 26f, 21f);
+        return new Callout(text, new Color("d9952e"), new Rect2((at - size / 2f).Round(), size));
     }
 
     public static void Draw(TankScene t, Callout c)

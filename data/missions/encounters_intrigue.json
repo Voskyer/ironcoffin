@@ -19,7 +19,7 @@
       ],
       "options": [
         {
-          "label": "SEND TWO PEOPLE TO SEARCH THE LORRIES",
+          "outside": true, "label": "SEND TWO PEOPLE TO SEARCH THE LORRIES",
           "hint": "+4 stress. Learn something",
           "text": "Rotten tents, rusted helmets, tins older than anybody aboard. In the last lorry is one new crate, full of brass name plates, neatly unscrewed. Not from tanks. From Titans. The one on top reads COLOSSUS-IV, hull name PALE ANCHOR. The same class as yours. The same name.",
           "effects": {
@@ -89,7 +89,7 @@
       ],
       "options": [
         {
-          "label": "READ THE CARDS",
+          "outside": true, "label": "READ THE CARDS",
           "hint": "+2 stress. Learn something",
           "text": "ROUTING. ALLOCATION. TRIALS. The fourth card says DISPOSAL, and that cushion is the most worn.",
           "effects": {
@@ -126,7 +126,7 @@
       ],
       "options": [
         {
-          "label": "TRACE IT",
+          "outside": true, "label": "TRACE IT",
           "hint": "+2 stress. Learn something",
           "text": "A pole, a battery and a drum of tape the size of a cartwheel. The label has a list of hull names. All of them crossed out but one.",
           "effects": {
@@ -215,7 +215,7 @@
       ],
       "options": [
         {
-          "label": "LOOK UNDER THE PLATES",
+          "outside": true, "label": "LOOK UNDER THE PLATES",
           "hint": "+3 stress. Learn something",
           "text": "Under each plate is a card with a name. All nine are right. One of them is spelled the way only that person's mother spelled it.",
           "effects": { "crew": {"stress": 3}, "flags": ["proof_nine_plates"] }
@@ -241,7 +241,7 @@
       ],
       "options": [
         {
-          "label": "SEND SOMEBODY INTO THE ENGINE ROOM",
+          "outside": true, "label": "SEND SOMEBODY INTO THE ENGINE ROOM",
           "hint": "+1 spare, +4 stress. Learn something",
           "text": "Nothing is broken. The rods were lowered by hand, the valves closed in the right order, and on the core casing somebody has chalked: SHE WOULD HAVE GONE ON FOR EVER. WE WOULDN'T.",
           "effects": {
@@ -260,7 +260,7 @@
           }
         },
         {
-          "label": "EMPTY THE MAGAZINE",
+          "outside": true, "label": "EMPTY THE MAGAZINE",
           "hint": "+2 shells, +2 stress",
           "text": "The shells are where yours are. The hooks are where yours are. {survivor} reaches for the light switch in the dark and finds it.",
           "effects": { "shells": 2, "crew": {"stress": 2} }
@@ -281,19 +281,19 @@
       ],
       "options": [
         {
-          "label": "TAKE THE FOOD",
+          "outside": true, "label": "TAKE THE FOOD",
           "hint": "+5 rations, -5 compliance",
           "text": "It tastes of nothing at all, which is better than usual. The labels say PALE ANCHOR, WEEK 211.",
           "effects": { "rations": 5, "compliance": -5, "flags": ["proof_cache"] }
         },
         {
-          "label": "TAKE THE COOLANT AND THE PARTS",
+          "outside": true, "label": "TAKE THE COOLANT AND THE PARTS",
           "hint": "+20 coolant, +1 spare, -4 compliance",
           "text": "Under the last crate is a clipboard with your signature on it. You have not signed anything today.",
           "effects": { "coolant": 20, "spares": 1, "compliance": -4, "flags": ["proof_cache"] }
         },
         {
-          "label": "SEAL IT AND REPORT IT",
+          "label": "LEAVE IT AND REPORT IT",
           "hint": "+7 compliance, -3 trust",
           "text": "THANK YOU, says A.E.G.I.S. THE CACHE WILL BE THERE WHEN YOU NEED IT. YOU WILL NEED IT.",
           "effects": { "compliance": 7, "others": {"trust": -3} }
@@ -313,13 +313,13 @@
       ],
       "options": [
         {
-          "label": "STOP IT",
+          "outside": true, "label": "STOP IT",
           "hint": "-3 stress",
           "text": "The lamp goes round once more under its own weight and stops. It is very dark. Somebody says goodnight to it.",
           "effects": { "crew": {"stress": -3}, "alignment": -2 }
         },
         {
-          "label": "COPY THE NAMES, THEN STOP IT",
+          "outside": true, "label": "COPY THE NAMES, THEN STOP IT",
           "hint": "+2 stress. Learn something",
           "text": "Seven names. {survivor} reads them into the log in a voice you have not heard before, and spells the difficult ones.",
           "effects": {
@@ -420,7 +420,7 @@
       ],
       "options": [
         {
-          "label": "GO DOWN TO THEM",
+          "outside": true, "label": "GO DOWN TO THEM",
           "hint": "A gamble",
           "text": "The lamp is strapped to a stick. The stick is strapped to a mine.",
           "effects": { "hull": -8, "crew": {"stress": 7}, "worst": {"health": -8}, "flags": ["flare_trap"] }
@@ -454,7 +454,7 @@
       ],
       "options": [
         {
-          "label": "CARRY THEM TO THE NEXT HALT",
+          "outside": true, "label": "CARRY THEM TO THE NEXT HALT",
           "hint": "-3 rations, -3 water. +5 trust",
           "text": "They sit along the wall of Deck 2 with their hands round mugs. One of them asks what the date is, and laughs at it. At the next stop they climb down and walk off in five directions.",
           "requires": ["rations>=3", "water>=3"],
@@ -486,7 +486,7 @@
       ],
       "options": [
         {
-          "label": "TAKE ONE PAIR",
+          "outside": true, "label": "TAKE ONE PAIR",
           "hint": "+3 stress. Learn something",
           "text": "The stamp says TRIAL ISSUE 12. They have never been worn. Next morning there is a gap in the line behind you, and then, a kilometre on, there is not.",
           "effects": { "crew": {"stress": 3}, "flags": ["proof_boots"] }
@@ -544,7 +544,7 @@
       ],
       "options": [
         {
-          "label": "LOOK FOR WHOEVER WINDS IT",
+          "outside": true, "label": "LOOK FOR WHOEVER WINDS IT",
           "hint": "Lose a watch",
           "text": "An old woman with a key as long as her arm. She does not want food. She wants to know whether it is still Tuesday anywhere else. You tell her yes. She gives you a jar of screws, sorted.",
           "effects": { "march_delay": 1, "spares": 2, "crew": {"stress": -5} }
@@ -592,7 +592,7 @@
           }
         },
         {
-          "label": "STRIP THE RECEIVER",
+          "outside": true, "label": "STRIP THE RECEIVER",
           "hint": "+2 spares, -5 compliance, +10 noise",
           "text": "Reams of copper and one beautiful valve. All over the sector, something stops being heard.",
           "effects": { "spares": 2, "compliance": -5, "noise": 10 }
@@ -617,7 +617,7 @@
       ],
       "options": [
         {
-          "label": "TAKE THE CLEAN ONES FOR THE BUNKS",
+          "outside": true, "label": "TAKE THE CLEAN ONES FOR THE BUNKS",
           "hint": "+12 hygiene, +2 stress",
           "text": "Clean sheets, for the first time in eleven years. Nobody sleeps badly. Nobody mentions what they are sleeping in.",
           "effects": { "crew": {"hygiene": 12, "stress": 2, "fatigue": -5} }

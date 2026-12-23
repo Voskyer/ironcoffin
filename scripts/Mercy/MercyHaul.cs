@@ -12,7 +12,7 @@ public sealed class MercyLoot
 }
 
 /// <summary>The other half of the 90 seconds: her stores. The same six slots as the scramble on the ship, and only what has been taken through
-/// OUR HATCH counts. A full load is slow, and the captain takes both arms.</summary>
+/// OUR LIFT counts. A full load is slow, and the captain takes both arms.</summary>
 public sealed partial class MercyRun
 {
     /// <summary>How much slower each filled slot makes the Commander: six of them take nearly half.</summary>
@@ -66,7 +66,7 @@ public sealed partial class MercyRun
         {
             var items = Carry.TakeAll();
             Result.Loot.AddRange(items.Select(i => i.Id));
-            Said?.Invoke($"THROUGH THE HATCH: {string.Join(", ", items.Select(i => i.Name.ToUpper()))}.");
+            Said?.Invoke($"ON OUR LIFT: {string.Join(", ", items.Select(i => i.Name.ToUpper()))}.");
             Heard?.Invoke("bank", 0f, 1f);
         }
         Result.Log |= Coat.Contains("log");

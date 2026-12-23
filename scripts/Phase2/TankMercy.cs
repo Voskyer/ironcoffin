@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using IronCoffin.Core;
@@ -26,8 +27,16 @@ public partial class TankScene
     /// <summary>Once the card that sent them has been read and put away.</summary>
     void TickMercy()
     {
-        if (!_boarding || Cycle.Phase == DayPhase.Event) return;
+        if (!_boarding || TripRunning || Cycle.Phase == DayPhase.Event) return;
         _boarding = false;
+        StartTrip(Rescuers(), Outing.Way.There, GoInside);
+    }
+
+    /// <summary>The Commander and the two who go with them.</summary>
+    IEnumerable<CrewMember> Rescuers() => TripParty().Prepend(Run.Commander);
+
+    void GoInside()
+    {
         var run = new MercyRun(MercyBook.Party(Sim), MercyRoll.For(Sim), Sim.Humans);
         CloseSheets();
         Away = new MercyScene { Run = run, Sfx = Sfx, Name = "MercyScene" };
@@ -50,7 +59,8 @@ public partial class TankScene
         foreach (var l in _put) l.Visible = true;
         _cam.MakeCurrent();
         MercyBook.Settle(Sim, result);
-        SetDeck(2); // they come in through the hull hatch
+        SetDeck(2);
+        StartTrip(Rescuers(), Outing.Way.Back); // up on the lift they went down on
         _shake = 14f * Settings.Rumble;
         Sfx?.Play("thud", 2f, 0.6f);
     }

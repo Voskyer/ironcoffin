@@ -62,11 +62,15 @@ public sealed class DeckCamera
         return new Rect2(Node.Position + (low - viewport / 2f) / Zoom, (high - low) / Zoom);
     }
 
+    Vector2? _watch;
+    /// <summary>Keep one spot of the deck in the middle until told otherwise (null = back to where the player was looking).</summary>
+    public void LookAt(Vector2? spot) { _watch = spot; Place(); }
+
     /// <summary>The view centre may roam the deck but never leave it.</summary>
     void Place()
     {
         _pan = _pan.Clamp(-_half * 0.85f, _half * 0.85f);
         // 1/zoom: a fixed distance on screen, however close the camera is
-        Node.Position = _middle + _pan + new Vector2(_talk ? TalkShift : 0f, 24f) / Zoom;
+        Node.Position = (_watch ?? _middle + _pan) + new Vector2(_talk ? TalkShift : 0f, 24f) / Zoom;
     }
 }

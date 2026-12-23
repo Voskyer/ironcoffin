@@ -89,7 +89,7 @@ public static class TankArt
         (2, 1, 7, "mask_locker"), (2, 1, 8, "rack_rad"), (2, 1, 9, "rack_hazmat cab_gas"),
         (2, 1, 10, "mine_tray"), (2, 1, 11, "cab_rounds cab_tools"),
         (2, 14, 11, "+ +"), (2, 14, 12, "+ torpedo_rack"), (2, 3, 14, "belly_gun"), (2, 3, 15, "cab_tools cab_ammo ammo_crate"),
-        (2, 4, 12, "cable_drum"), (2, 11, 15, "cylinders"), (2, 13, 15, "bollard"));
+        (2, 4, 11, "+ +"), (2, 4, 12, "+ cargo_lift"), (2, 11, 15, "cylinders"), (2, 13, 15, "bollard"));
 
     static Dictionary<(int, int, int), string> Lay(params (int deck, int x, int y, string tiles)[] rows)
     {

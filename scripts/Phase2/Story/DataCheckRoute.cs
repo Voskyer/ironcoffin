@@ -14,7 +14,7 @@ public static partial class DataCheck
             new[] { "steel_days", "stations", "boost", "boost_text", "options", "miss", "miss_both", "success", "faked", "refused", "repeat", "peaceful", "least", "first", "then", "risk", "blind", "pressure", "upkeep", "brisk", "halts", "report" }),
         new(RouteData.Dir, "terrain", new[] { "id", "name", "weight", "pace", "risk", "wear", "heat", "noise", "stress", "rad", "look", "hazard" }, Array.Empty<string>()),
         new(RouteData.Dir, "halts", new[] { "id", "name", "weight", "text", "services", "places" }, Array.Empty<string>()),
-        new(RouteData.Dir, "services", new[] { "id", "label", "hint", "text", "effects", "advocate", "say", "when" }, Array.Empty<string>()),
+        new(RouteData.Dir, "services", new[] { "id", "label", "hint", "text", "effects", "advocate", "say", "when" }, new[] { "outside" }),
         new(RouteData.Dir, "encounters", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "stance", "ground", "missions", "vista", "foe" }),
         new(RouteData.Dir, "halt_events", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "missions", "places" }),
         new(RouteData.Dir, "guide", new[] { "id", "when", "title", "text" }, new[] { "ends" }),

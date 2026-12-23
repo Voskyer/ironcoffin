@@ -46,7 +46,7 @@ public partial class EventModal : CanvasLayer
 
     public override void _Process(double delta)
     {
-        var ev = Tank.Cycle.Phase == DayPhase.Event ? Tank.Cycle.Current : null;
+        var ev = Tank.Cycle.Phase == DayPhase.Event && !Tank.TripRunning ? Tank.Cycle.Current : null;
         _root.Visible = ev != null;
         if (ev != null) // a tall card slides up rather than cover the crew strip
         {

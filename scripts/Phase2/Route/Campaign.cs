@@ -106,11 +106,11 @@ public sealed partial class TankSim
         if (fight) card.Add(RouteData.Line("fight"), () => { SpawnContact(e.Foe, e.FoeRange, e.Id); return ""; }, RouteData.Line("fight_hint"));
         var kept = e.Options.Where(o => o.Gun == "").ToList();
         foreach (var o in kept)
-            card.Add(Fill(o.Label), () =>
+            Offer(card, o, () =>
             {
                 Effects.Apply(this, o.Effects);
                 return Fill(o.Text);
-            }, Fill(o.Hint), Conditions.All(o.Requires, this));
+            });
         // a voice for one of the guns is a voice for the fight
         return Council.Weigh(this, card, e.Voices.Select(v => v with { Favours = e.Options[v.Favours].Gun != "" ? 0 : kept.IndexOf(e.Options[v.Favours]) + (fight ? 1 : 0) }));
     }

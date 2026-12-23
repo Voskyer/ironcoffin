@@ -71,7 +71,7 @@ public sealed partial class HullHatch
     {
         Kind = "hatch", Title = "ARE YOU CERTAIN, COMMANDER?",
         Body = $"A.E.G.I.S. forbids this. It will know at once.\n\nTHE PRICE:  cold +{ColdCost:0}   hull -{(Welded ? WeldedHullCost : HullCost):0}%   noise +{NoiseCost:0}   " +
-               $"compliance -{ComplianceCost:0}\nThe Stewards will grow more hostile. Everyone aboard will feel the pressure drop.\n\nWhat is out there could be proof, salvage, or neither.",
+               $"compliance -{ComplianceCost:0}\nThe Stewards will grow more hostile. Everyone aboard will feel the pressure drop.\n\nWhat is out there could be proof, salvage, or neither. Nobody can climb out this way: it is nine metres to the ground.",
     }
     .Add("TURN THE WHEEL", () => "", "Break the seal. This cannot be taken back.")
     .With(0, card => card.Then = Open())

@@ -124,6 +124,7 @@ public sealed partial class TankSim
         ResolveStations();
         ResolveArmoury();
         DoorQuests.Watch(this);
+        Lift.Watch();
         ResolveCrew();
         ResolveMarch();
         ResolveStewards();

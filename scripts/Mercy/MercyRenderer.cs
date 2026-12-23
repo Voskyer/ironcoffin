@@ -106,7 +106,7 @@ public static class MercyRenderer
 
         list.Sort((a, b) => a.depth.CompareTo(b.depth));
         foreach (var (_, draw) in list) draw();
-        IsoDraw.Label(s, Iso.ToScreen(new Vector2(6, 16.6f)) + new Vector2(0, 14), "OUR HATCH", new Color(1f, 0.6f, 0.2f), 13);
+        IsoDraw.Label(s, Iso.ToScreen(new Vector2(6, 16.6f)) + new Vector2(0, 14), "OUR LIFT", new Color(1f, 0.6f, 0.2f), 13);
     }
 
     /// <summary>The lift door: shut, with the cut creeping round it, then lying open.</summary>

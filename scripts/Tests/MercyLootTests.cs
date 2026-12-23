@@ -113,7 +113,7 @@ public static class MercyLootTests
         bot.Go(MercyPlan.Hatch[1]);
         bool banked = run.Carry.UsedSlots == 0 && run.Result.Loot.OrderBy(i => i).SequenceEqual(new[] { "fuel", "shells" });
         light = Pace(run);
-        Check("stores: six slots, a press each, no room means no, and stepping into OUR HATCH puts it aboard", five && refused && banked, $"{five} {refused} {banked}");
+        Check("stores: six slots, a press each, no room means no, and stepping into OUR LIFT puts it aboard", five && refused && banked, $"{five} {refused} {banked}");
         Check("stores: a full load is slower than empty hands", loaded < light * 0.7f && loaded > light * 0.5f, $"{loaded:0.00} / {light:0.00}");
 
         bot.Go(new(4, 15)); Tap();

@@ -63,6 +63,7 @@ public partial class TankScene : Node2D
         Sim.OnExile = Exile;
         Sim.DoorOpened = DoorOpened;
         Sim.OnBoard = BoardMercy;
+        Sim.Lift.WentDown += AskTrip;
         Cycle.Lost += msg => Lost?.Invoke(msg);
         Cycle.ResolutionStarted += LockInPlan;
         Cycle.MorningStarted += PutCrewInBunks;
@@ -163,6 +164,7 @@ public partial class TankScene : Node2D
         _anim += (float)dt;
         TickMercy();
         if (Away != null) return;
+        if (TickTrip((float)dt)) { Animate((float)dt); return; }
         Cycle.Tick(dt);
         foreach (var c in Crew)
         {
@@ -212,6 +214,7 @@ public partial class TankScene : Node2D
     // ---------- Input ----------
     public override void _UnhandledInput(InputEvent e)
     {
+        if (TripKey(e)) return;
         if (_over || Cycle.Phase == DayPhase.Event || Opening is { Step: < OpeningStep.Route }) return; // OpeningView has the keys until the map is up
         var k = e as InputEventKey;
         if (k is { Pressed: true, Echo: false } && (k.PhysicalKeycode is Key.Tab or Key.Backtab || k.Keycode is Key.Tab or Key.Backtab))

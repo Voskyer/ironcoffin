@@ -117,7 +117,7 @@ public partial class TankScene
 
     // ---------- walking ----------
     /// <summary>What the hull is doing now. Everything that sways, steps or thumps follows this.</summary>
-    public HullState Motion => HullMotion.Of(Sim, Cycle);
+    public HullState Motion => Outing != null ? HullState.Halted : HullMotion.Of(Sim, Cycle); // nobody rides a lift out of a hull that is walking
     /// <summary>Everything that only sounds while the hull walks.</summary>
     public static readonly string[] MarchSounds = { "step_far", "step_mid", "step_deep", "step_sub", "rattle", "hydraulic", "march", "pistons" };
     bool _wasMoving;

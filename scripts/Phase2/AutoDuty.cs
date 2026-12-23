@@ -31,7 +31,7 @@ public static class AutoDuty
     static readonly Dictionary<string, string[]> Skills = new()
     {
         ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "cannon", "scope", "cannon2", SimBay.Id },
-        ["kessler"] = new[] { "radio", "mgport", "mgstar" }, ["reyes"] = new[] { "reactor", "coolant", "torpedo" }, ["novak"] = new[] { "coolant", "reactor", "mgbelly" },
+        ["kessler"] = new[] { "radio", "mgport", "mgstar" }, ["reyes"] = new[] { "reactor", "coolant", "torpedo", CargoLift.Id }, ["novak"] = new[] { "coolant", "reactor", CargoLift.Id, "mgbelly" },
         ["tanaka"] = new[] { "medbay" }, ["volkova"] = new[] { "replicator", "magazine", "cannon2" }, ["pereira"] = new[] { "replicator" },
     };
 
@@ -39,7 +39,7 @@ public static class AutoDuty
     public static int Skill(CrewMember c, string station) =>
         Skills.TryGetValue(c.Id, out var good) && System.Array.IndexOf(good, station) is var i and >= 0 ? Mathf.Max(1, 3 - i) : 0;
 
-    public static Zone? ZoneOf(string station) => station == SimBay.Id ? Zone.Command : WorkZones.Cast<Zone?>().FirstOrDefault(z => Jobs[z.Value].Contains(station));
+    public static Zone? ZoneOf(string station) => station == SimBay.Id ? Zone.Command : station == CargoLift.Id ? Zone.Engineering : WorkZones.Cast<Zone?>().FirstOrDefault(z => Jobs[z.Value].Contains(station));
 
     /// <summary>How badly a post needs somebody right now, 0-100. 0 = leave it. The crew go by the gauge, which is not always the truth.</summary>
     public static float Need(TankSim s, string id)
@@ -66,6 +66,7 @@ public static class AutoDuty
             "torpedo" => s.Threat.Active && s.Threat.Distance < TankSim.TorpedoRange && s.Shells >= 2f ? 55f : 0f,
             "magazine" => s.CanPack && s.Shells < 6f ? 42f : fight && !s.SilentRunning && s.Shells >= 1f ? 50f : 0f,
             SimBay.Id => SimBay.Need(s),
+            CargoLift.Id => s.Lift.Working && !fight && !s.SilentRunning ? 63f : 0f,
             "cbrn" => s.SuitDays <= 0 ? 38f : 0f,
             _ => 0f,
         };
@@ -108,7 +109,7 @@ public static class AutoDuty
     }
 
     /// <summary>The posts people look after, plus the drill pods. Drill is for the crew: a Steward has nothing to learn in one, so it is not on their list.</summary>
-    static IEnumerable<string> Posts(Zone zone) => zone == Zone.Command ? Jobs[zone].Append(SimBay.Id) : Jobs[zone];
+    static IEnumerable<string> Posts(Zone zone) => zone switch { Zone.Command => Jobs[zone].Append(SimBay.Id), Zone.Engineering => Jobs[zone].Append(CargoLift.Id), _ => Jobs[zone] };
 
     static void PlanZone(TankSim s, Zone zone, int watch, HashSet<GridPos> taken)
     {

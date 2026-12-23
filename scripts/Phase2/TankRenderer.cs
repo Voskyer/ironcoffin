@@ -62,6 +62,11 @@ public static class TankRenderer
                 string tile = TankArt.PropTile(d, cell, t.Sim.StewardsKnown);
                 if (tile == TankArt.Covered) continue;
                 bool dead = ch is 'G' or 'Q' && t.Sim.Story.Stage == StewardStage.Offline; // no power in the bays until the Stewards wake
+                if (tile == "props/cargo_lift")
+                {
+                    list.Add((x + y - 0.5f, () => { if (t.Outing is { } trip) trip.DrawLift(t); else Art.Block(t, cell, Outing.Picture(t.Sim)); }));
+                    continue;
+                }
                 bool core = tile == "props/reactor_core";
                 // a machine two cells wide hangs from its front cell, but people beside that cell are in front of the rest of it
                 float depth = Art.Tex(tile).GetWidth() > 64 ? x + y - 0.5f : x + y;
@@ -76,6 +81,7 @@ public static class TankRenderer
         TankSigns.Add(t, d, list);
         Passengers.Add(t, d, list);
         if (Rooms.Is(d)) RoomArt.Live(t, d, list);
+        if (d == 2) t.Outing?.DrawPeople(t, list);
         foreach (var c in people)
         {
             var cm = c;
@@ -90,7 +96,8 @@ public static class TankRenderer
         // x-ray pass: faint silhouettes so crew hidden behind tall machinery stay readable, then their names.
         // A name goes under the feet; if the callout or another name is already there it moves above the head instead.
         var tags = new List<Rect2>();
-        if (TankSigns.Under(t, t.GetGlobalMousePosition()) is { } callout) { TankSigns.Draw(t, callout); tags.Add(callout.Plate); }
+        if (t.Outing is { } away) { TankSigns.Draw(t, TankSigns.Caption(away.Caption + "   [ENTER] SKIP", Iso.ToScreen(new Vector2(4.5f, 11.5f)) + new Vector2(0, 62))); }
+        else if (TankSigns.Under(t, t.GetGlobalMousePosition()) is { } callout) { TankSigns.Draw(t, callout); tags.Add(callout.Plate); }
         var font = UI.CrtSkin.Mono;
         foreach (var c in people)
         {

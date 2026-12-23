@@ -33,11 +33,13 @@ public sealed class StoryOption
     public string Label = "", Hint = "", Text = "", Next = "";
     /// <summary>Encounters only: the weapon this option fires. A miss has words and effects of its own.</summary>
     public string Gun = "", MissText = "";
+    /// <summary>Somebody has to leave the hull for it: greyed until the cargo lift runs.</summary>
+    public bool Outside;
     public string[] Requires = System.Array.Empty<string>();
     public Dict Effects = new(), MissEffects = new();
     public static StoryOption From(Dict d) => new()
     {
-        Label = Sv.S(d, "label"), Hint = Sv.S(d, "hint"), Text = Sv.S(d, "text"), Next = Sv.S(d, "next"), Gun = Sv.S(d, "gun"), MissText = Sv.S(d, "miss"), MissEffects = Sv.D(d, "miss_effects"),
+        Label = Sv.S(d, "label"), Hint = Sv.S(d, "hint"), Text = Sv.S(d, "text"), Next = Sv.S(d, "next"), Gun = Sv.S(d, "gun"), MissText = Sv.S(d, "miss"), MissEffects = Sv.D(d, "miss_effects"), Outside = Sv.B(d, "outside"),
         Requires = DataFile.Strings(d, "requires"), Effects = Sv.D(d, "effects"),
     };
 }
@@ -75,13 +77,15 @@ public sealed class StoryEvent : StoryEntry
     public string When = "morning";
     public bool Ambient, Repeat;
     public List<StoryOption> Options = new();
+    /// <summary>A scheduled event stays on the list, however late, until these hold (unlike `requires`, which drops it).</summary>
+    public string[] Waits = System.Array.Empty<string>();
     /// <summary>What the crew say about it before the Commander decides.</summary>
     public List<RoadVoice> Voices = new();
 
     public static StoryEvent From(string file, Dict d) => new StoryEvent
     {
         When = Sv.S(d, "when", "morning"), Ambient = Sv.B(d, "ambient"), Repeat = Sv.B(d, "repeat"),
-        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(), Voices = RoadVoice.List(d),
+        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(), Voices = RoadVoice.List(d), Waits = DataFile.Strings(d, "waits"),
     }.Read<StoryEvent>(file, d);
 }
 
@@ -138,13 +142,13 @@ public static class StoryData
     {
         var card = new GameEvent { Kind = kind, Title = s.Fill(e.Title), Body = s.Fill(e.Text, null, personal), ShowOutcome = true };
         foreach (var o in e.Options)
-            card.Add(s.Fill(o.Label), () =>
+            s.Offer(card, o, () =>
             {
                 string said = s.Fill(o.Text);
                 Phase2.Effects.Apply(s, o.Effects);
                 if (Event(o.Next) is { } next) card.Then = Card(s, next, kind);
                 return said;
-            }, s.Fill(o.Hint), Conditions.All(o.Requires, s));
+            });
         return e.Voices.Count > 0 ? Council.Weigh(s, card, e.Voices) : card;
     }
 }

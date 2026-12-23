@@ -99,6 +99,8 @@
       "requires": ["!at_stations", "missions>=1", "day>=3"],
       "text": "Click a portrait to see how that person is doing and to talk to them. You can bring up each subject once a day. Talking calms people down and earns their trust."
     },
+    { "id": "lift", "when": "planning", "title": "THE CARGO LIFT IS BROKEN", "requires": ["!at_stations", "missions>=1", "guide_care", "!lift_fixed"],
+      "text": "Nobody can go outside until it runs. Click it on Deck 3 and choose how to mend it, then keep somebody working on Deck 3. It takes three short jobs. After that the crew can search, trade and rescue people." },
     { "id": "doors", "when": "planning", "title": "SEALED DOORS", "requires": ["!at_stations", "missions>=1", "guide_care"],
       "text": "Some of the sealed doors can now be opened. Click one with nobody selected to see what it needs. Each hides a real room with things worth finding. More doors open up as you finish missions." }
   ]

@@ -70,6 +70,8 @@ public static class TankStations
             Effect = "Drops a contact mine behind the hull each watch something is close: 2 AMMO, quiet, works in the dark" },
         new() { Id = "cbrn", Name = "MASKS & SUITS", Deck = 2, Prop = 'U', Battle = true, Access = At(2, 8), Hero = At(1, 8),
             Effect = "Working filters halve radiation burns on this deck for 3 days. Servicing them takes a watch" },
+        new() { Id = CargoLift.Id, Name = "CARGO LIFT", Deck = 2, Prop = 'O', Optional = true, Access = At(6, 12, 5, 13), Hero = At(5, 12, 4, 12, 5, 11, 4, 11),
+            Effect = "The only way down to the ground and back up. Until it is repaired nobody can leave the hull" },
         new() { Id = "bay1", Name = "STEWARD BAY A", Deck = 2, Prop = 'G', Access = At(10, 2), Hero = At(10, 1), StewardDock = true, Effect = "Steward dock: recharge & oil" },
         new() { Id = "bay2", Name = "STEWARD BAY B", Deck = 2, Prop = 'Q', Access = At(12, 5), Hero = At(12, 4), StewardDock = true, Effect = "Steward dock: recharge & oil" },
     };

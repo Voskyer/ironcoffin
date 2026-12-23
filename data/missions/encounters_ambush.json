@@ -445,7 +445,7 @@
           "effects": { "march_delay": 1, "who": {"kessler": {"trust": 3}} }
         },
         {
-          "label": "GO TO HELP THEM",
+          "outside": true, "label": "GO TO HELP THEM",
           "hint": "A gamble",
           "text": "He is still smiling when the canvas comes down.",
           "effects": { "hull": -11, "rations": -3, "crew": {"stress": 6}, "others": {"trust": -2} }

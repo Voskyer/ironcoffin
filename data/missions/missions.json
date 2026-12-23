@@ -106,14 +106,14 @@
       },
       "options": [
         {
-          "label": "LAND FOOD AND WATER, THEN FIX THE MAST",
+          "outside": true, "label": "LAND FOOD AND WATER, THEN FIX THE MAST",
           "hint": "-4 rations, -4 water. +6 compliance, the crew are glad of it",
           "text": "They do not cheer. They form a line without being asked and pass the tins along it, and the last one in the line is crying. The lamp on the mast begins to turn.",
           "requires": ["rations>=6", "water>=6"],
           "effects": { "rations": -4, "water": -4, "compliance": 6, "others": {"trust": 4}, "crew": {"stress": -4}, "flags": ["mast_awake", "keepers_fed"] }
         },
         {
-          "label": "CARRY THE KEEPERS TO THE NEXT MARKET",
+          "outside": true, "label": "CARRY THE KEEPERS TO THE NEXT MARKET",
           "hint": "-2 rations, -8 compliance. The mast stays deaf",
           "text": "Fourteen people sit very straight along the Deck 2 bulkhead for a day and a night and touch nothing. When they climb down at the market, somebody has polished every handrail.",
           "requires": ["rations>=2"],
@@ -128,7 +128,7 @@
           }
         },
         {
-          "label": "LISTEN ON THE MAST YOURSELF FOR ONE WATCH",
+          "outside": true, "label": "LISTEN ON THE MAST YOURSELF FOR ONE WATCH",
           "hint": "Learn something. +4 stress",
           "text": "Forty minutes of your own galley, recorded yesterday, played back a little slower than life. The head keeper watches your face. 'Yes,' he says. 'That is why.'",
           "effects": {
@@ -148,9 +148,9 @@
           }
         },
         {
-          "label": "PUT THE BREAKERS BACK AND GO",
+          "label": "TELL THE KEEPERS TO PUT THE BREAKERS BACK",
           "hint": "What you were sent to do. +12 compliance, -5 trust",
-          "text": "The mast hums and the lamp at the top begins to turn. On the radio something clears its throat. Nobody comes out of the hut to see you off.",
+          "text": "You tell them through the loudhailer. Two of them go and do it, slowly, holding on to each other. The mast hums and the lamp at the top begins to turn. On the radio something clears its throat. Nobody waves.",
           "effects": { "compliance": 12, "alignment": 8, "coolant": 20, "shells": 1, "others": {"trust": -5}, "flags": ["mast_awake", "keepers_left"] }
         }
       ],
@@ -181,7 +181,7 @@
       },
       "options": [
         {
-          "label": "TAKE NEXT WEEK'S SHEET",
+          "outside": true, "label": "TAKE NEXT WEEK'S SHEET",
           "hint": "-6 compliance. Know what is coming",
           "text": "You fold it into your coat. The printer stops, waits, and prints a second copy.",
           "effects": {
@@ -202,7 +202,7 @@
           }
         },
         {
-          "label": "CUT THE LAMP",
+          "outside": true, "label": "CUT THE LAMP",
           "hint": "-12 compliance. The interference may lift",
           "text": "It takes one pair of pliers. All across the band the hiss goes out like a tide, and in the quiet you can hear how many people have been calling.",
           "effects": { "compliance": -12, "alignment": -14, "others": {"trust": 4}, "flags": ["beacon_cut", "proof_beacon"] }
@@ -233,13 +233,13 @@
       },
       "options": [
         {
-          "label": "SIGN THE LOG AND REPORT IN",
+          "label": "SIGN IN BY RADIO",
           "hint": "+5 compliance, a small supply drop",
           "text": "The transponder chirps. An hour later a chute comes down through the murk, nearly where it was meant to.",
           "effects": { "compliance": 5, "rations": 4, "water": 4, "coolant": 10 }
         },
         {
-          "label": "TAKE THE LOG WITH YOU",
+          "outside": true, "label": "TAKE THE LOG WITH YOU",
           "hint": "-4 compliance. The crew want to read it",
           "text": "They pass it round the table all evening. Hulls that signed in and never signed anything again.",
           "effects": { "compliance": -4, "alignment": -4, "others": {"trust": 3, "stress": 2}, "tapes": 1 }
@@ -271,24 +271,25 @@
       },
       "options": [
         {
-          "label": "OPEN THE CREW DOOR FIRST",
+          "outside": true, "label": "OPEN THE CREW DOOR FIRST",
           "hint": "-1 medkit, +1 shell. The crew will remember it",
           "text": "Two of them, alive. They do not ask who you are. By the time they have drunk something the other salvage crews are on the ridge, and you leave with one shell and both of them.",
           "requires": ["medkits>=1"],
           "effects": { "medkits": -1, "shells": 1, "compliance": -6, "alignment": -6, "others": {"trust": 5}, "crew": {"stress": -3}, "flags": ["claim_survivors"] }
         },
         {
-          "label": "STRIP THE MAGAZINE",
+          "outside": true, "label": "STRIP THE MAGAZINE",
           "hint": "+3 shells, +8 ammo, +1 spare. +8 stress",
           "text": "It takes two hours. The knocking goes on for one of them. Nobody aboard mentions it at any point, and that is how you know that everybody heard.",
           "effects": { "shells": 3, "ammo": 8, "spares": 1, "compliance": 6, "alignment": 6, "crew": {"stress": 8}, "flags": ["claim_knocking"] }
         },
         {
-          "label": "TAKE WHAT IS LYING OUTSIDE AND GO",
+          "outside": true, "label": "TAKE WHAT IS LYING OUTSIDE AND GO",
           "hint": "+4 ammo, +15 coolant",
           "text": "You leave a crowbar against the crew door, on the outside, where the next people will see it. It is not enough. It is what you do.",
           "effects": { "ammo": 4, "coolant": 15, "crew": {"stress": 3} }
-        }
+        },
+        {"label": "LOG THE CLAIM AND GO", "hint": "+3 compliance. Take nothing", "text": "You read the number on her side to the terminal, and it thanks you. Something inside the wreck is knocking. It could be a loose door. You say so, out loud, and walk on.", "effects": {"compliance": 3, "crew": {"stress": 3}, "flags": ["claim_knocking"]}}
       ],
       "late": "THE CLAIM HAS BEEN LOST. ORTHO NOTES WHO LOST IT."
     },

@@ -31,7 +31,7 @@ public partial class MercyHud : CanvasLayer
 
         var orders = UiKit.Panel(UiKit.Amber);
         orders.Position = new Vector2(12, 12);
-        orders.AddChild(UiKit.Label("INSIDE THE SMALL MERCY. HER CORE GOES AT 00:00.\nWASD/Arrows run  |  HOLD [E] to lift, cut, free  |  [E]/click grab  |  [Q] put down\n[Enter] in OUR HATCH shuts it early  |  [Esc] pause", 13, UiKit.Amber));
+        orders.AddChild(UiKit.Label("INSIDE THE SMALL MERCY. HER CORE GOES AT 00:00.\nWASD/Arrows run  |  HOLD [E] to lift, cut, free  |  [E]/click grab  |  [Q] put down\n[Enter] on OUR LIFT leaves early  |  [Esc] pause", 13, UiKit.Amber));
         root.AddChild(orders);
 
         var roll = UiKit.Panel();
@@ -72,11 +72,11 @@ public partial class MercyHud : CanvasLayer
         card.AddChild(v);
         v.AddChild(UiKit.Chevrons(8f, CrtSkin.Blood2));
         v.AddChild(UiKit.Title("STRIDER-VII // SMALL MERCY", 24, UiKit.Alarm));
-        var text = UiKit.Label("She is lying on her side, and both her decks are one deck now. You are in through the stern hatch with two of your own.\n\n" +
+        var text = UiKit.Label("She is lying on her side, and both her decks are one deck now. Our cargo lift is down beside her stern hatch, and you are in with two of your own.\n\n" +
                                "There were four people and a goat aboard. Somebody is still tapping. You will not know how many are alive until you have found them.\n\n" +
                                "The gunner's place is on this side. Everybody else is behind the LIFT DOOR in the middle. " +
                                "Your two start cutting it at once. It goes faster if you hold [E] beside it, and faster still with a third pair of hands.\n\n" +
-                               "Her stores are lying about, and so are the captain's papers. You have six slots, as on the ship, and a full load is slow. Only what goes through OUR HATCH is ours. " +
+                               "Her stores are lying about, and so are the captain's papers. You have six slots, as on the ship, and a full load is slow. Only what goes on OUR LIFT comes home. " +
                                "The captain has to be carried, and she takes both arms. You have 90 seconds, and it will not be enough for everything.", 15, UiKit.Amber);
         text.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         text.CustomMinimumSize = new Vector2(660, 0);
@@ -95,7 +95,7 @@ public partial class MercyHud : CanvasLayer
         _prompt.Text = r.Started ? Scene.Prompt : "";
         _flash.Text = Scene.FlashFor > 0f ? Scene.Flash : "";
         _bar.Show(r.Carry, r.Carried != null ? "CAPT. MARROW" : "");
-        _banked.Text = $"THROUGH THE HATCH  [{r.Carry.UsedSlots}/{CarryInventory.Capacity} carried]\n" +
+        _banked.Text = $"ON OUR LIFT  [{r.Carry.UsedSlots}/{CarryInventory.Capacity} carried]\n" +
             (r.Result.Loot.Count + r.Coat.Count == 0 && !r.Result.Log && !r.Result.Ledger ? "  (nothing yet)" : string.Join("\n",
                 r.Result.Loot.GroupBy(i => i).Select(g => $"  {Items.Get(g.Key).Name} x{g.Count()}")
                     .Concat(new[] { Book(r, "ledger", r.Result.Ledger), Book(r, "log", r.Result.Log) }.Where(l => l != ""))));

@@ -69,7 +69,7 @@
       ]
     },
     {
-      "id": "wreck_kitchen",
+      "id": "wreck_kitchen", "requires": ["lift_fixed"],
       "kind": "halt",
       "title": "SOMEBODY'S KITCHEN",
       "places": ["wreck"],
@@ -80,13 +80,13 @@
       ],
       "options": [
         {
-          "label": "TAKE EVERYTHING THAT OPENS",
+          "outside": true, "label": "TAKE EVERYTHING THAT OPENS",
           "hint": "+5 rations, +1 spare, +3 stress",
           "text": "They are quick and thorough. {survivor} washes the bowls before leaving and is annoyed to be asked why.",
           "effects": { "rations": 5, "spares": 1, "crew": {"stress": 3} }
         },
         {
-          "label": "TAKE THE TINS AND READ OUT THE LIST",
+          "outside": true, "label": "TAKE THE TINS AND READ OUT THE LIST",
           "hint": "+5 rations, +2 trust",
           "text": "Eleven names over supper, one for each tin. It ought to be horrible. It is the quietest, kindest meal in a month.",
           "effects": { "rations": 5, "others": {"trust": 2}, "crew": {"stress": -1} }
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "id": "neutral_hull",
+      "id": "neutral_hull", "requires": ["lift_fixed"],
       "kind": "halt",
       "title": "THE HULL ACROSS THE FIRE",
       "text": "A Bastion is already parked here, guns inboard, a small fire lit between its feet. Its captain sits beside the fire with two cups. The second is for you. Forty metres away somebody on their hull is keeping you in a sight, and somebody on yours is doing the same.",
@@ -106,13 +106,13 @@
       ],
       "options": [
         {
-          "label": "SIT DOWN AND DRINK IT",
+          "outside": true, "label": "SIT DOWN AND DRINK IT",
           "hint": "-5 stress. A gamble with small stakes",
           "text": "It is only tea. You talk about knees, his and the hull's. When you get up neither of you has said what side you are on, and both of you have noticed.",
           "effects": { "crew": {"stress": -5}, "compliance": -2 }
         },
         {
-          "label": "TRADE, BOTH ROOFS ARMED",
+          "outside": true, "label": "TRADE, BOTH ROOFS ARMED",
           "hint": "-1 tape, +2 shells",
           "text": "Everything is put down exactly halfway and stepped back from. It takes an hour to swap one tape for two shells. Nobody blinks. It is a pleasure, in its way.",
           "requires": ["tapes>=1"],
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "id": "back_ramp",
+      "id": "back_ramp", "requires": ["lift_fixed"],
       "kind": "halt",
       "title": "THE BACK RAMP",
       "places": ["market"],
@@ -173,20 +173,20 @@
       ],
       "options": [
         {
-          "label": "BUY THE BEARING, SIGN THE LIST",
+          "outside": true, "label": "BUY THE BEARING, SIGN THE LIST",
           "hint": "+16 hull. -6 compliance",
           "text": "You write PALE ANCHOR in a clear hand. Three names up, in the same clear hand, it already says that.",
           "effects": { "hull": 16, "compliance": -6, "flags": ["proof_back_ramp"] }
         },
         {
-          "label": "BUY THE COOLANT WITH TINS",
+          "outside": true, "label": "BUY THE COOLANT WITH TINS",
           "hint": "-3 rations, +30 coolant",
           "text": "He opens a tin on the spot and eats it standing up, with his fingers, watching the road. It makes him look about twelve.",
           "requires": ["rations>=3"],
           "effects": { "rations": -3, "coolant": 30 }
         },
         {
-          "label": "ASK WHO ELSE HAS SIGNED",
+          "outside": true, "label": "ASK WHO ELSE HAS SIGNED",
           "hint": "-1 tape. The road ahead is calmer",
           "text": "He turns the list round, for the price of a song. You see who has been buying shells, and where they were going, and you go another way.",
           "requires": ["tapes>=1"],
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "id": "visitors_book",
+      "id": "visitors_book", "requires": ["lift_fixed"],
       "kind": "halt",
       "title": "THE VISITORS' BOOK",
       "places": ["bunker"],
@@ -207,13 +207,13 @@
       ],
       "options": [
         {
-          "label": "TEAR THE PAGE OUT",
+          "outside": true, "label": "TEAR THE PAGE OUT",
           "hint": "+3 stress. Learn something",
           "text": "Behind it are the dents of the page before. Same hand, same word, a different hull.",
           "effects": { "crew": {"stress": 3}, "flags": ["proof_visitors"] }
         },
         {
-          "label": "SIGN IT PROPERLY",
+          "outside": true, "label": "SIGN IT PROPERLY",
           "hint": "-3 stress",
           "text": "GOOD ROOF, you write. NO MICE. And the names of everybody aboard, because somebody ought to.",
           "effects": { "crew": {"stress": -3}, "others": {"trust": 1} }
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "id": "spring_guard",
+      "id": "spring_guard", "requires": ["lift_fixed"],
       "kind": "halt",
       "title": "WHO OWNS THE WATER",
       "places": ["spring"],
@@ -239,14 +239,14 @@
       ],
       "options": [
         {
-          "label": "PAY THE TOLL",
+          "outside": true, "label": "PAY THE TOLL",
           "hint": "-2 rations, +6 water, +2 trust",
           "text": "He counts it, and writes you a receipt. It says PAYED. {survivor} folds it into a breast pocket and buttons the pocket.",
           "requires": ["rations>=2"],
           "effects": { "rations": -2, "water": 6, "others": {"trust": 2} }
         },
         {
-          "label": "ASK ABOUT THE UNCLES",
+          "outside": true, "label": "ASK ABOUT THE UNCLES",
           "hint": "+6 water, +4 stress",
           "text": "He tells you. It takes a while. You fill the cans, and dig, because he had not been able to do it by himself. It is a deep, straight, proper job.",
           "effects": { "water": 6, "crew": {"stress": 4, "fatigue": 3}, "others": {"trust": 3} }
@@ -308,7 +308,7 @@
           "effects": { "shells": 1, "crew": {"stress": 4} }
         },
         {
-          "label": "BURY IT",
+          "outside": true, "label": "BURY IT",
           "hint": "-3 stress",
           "text": "A proper hole. {survivor} says a few words, mostly rude. Whoever it was meant for never finds out, and wonders for years why everyone was so nice that day.",
           "effects": { "crew": {"stress": -3}, "others": {"trust": 1} }
@@ -338,7 +338,7 @@
           "effects": { "march_delay": 1, "crew": {"stress": -9}, "others": {"resentment": -3} }
         },
         {
-          "label": "ONE LETTER, FROM ALL OF US",
+          "outside": true, "label": "ONE LETTER, FROM ALL OF US",
           "hint": "-4 stress, +2 trust",
           "text": "Everyone gets a sentence. They fight about commas. You leave it in the wall behind a loose stone, with the date on it, for whoever is next.",
           "effects": { "crew": {"stress": -4}, "others": {"trust": 2} }
@@ -352,7 +352,7 @@
       ]
     },
     {
-      "id": "fuel_thieves",
+      "id": "fuel_thieves", "requires": ["lift_fixed"],
       "kind": "halt",
       "title": "SHORT BY A DRUM",
       "places": ["shelter", "wreck", "spring"],
@@ -364,21 +364,21 @@
       ],
       "options": [
         {
-          "label": "SHOW THEM HOW TO BURN IT PROPERLY",
+          "outside": true, "label": "SHOW THEM HOW TO BURN IT PROPERLY",
           "hint": "-10 coolant, +3 trust",
           "text": "{survivor} builds them a stove out of a shell case. The father walks round it twice and then shakes hands with the stove.",
           "requires": ["coolant>=10"],
           "effects": { "coolant": -10, "others": {"trust": 3}, "crew": {"stress": -2} }
         },
         {
-          "label": "TREAT THE CHILD AND CALL IT EVEN",
+          "outside": true, "label": "TREAT THE CHILD AND CALL IT EVEN",
           "hint": "-1 medkit, +15 coolant, -5 stress",
           "text": "By the time you leave the cough is only a cough. In the morning there is something on the ramp: a drum, nearly full, that was never yours.",
           "requires": ["medkits>=1"],
           "effects": { "medkits": -1, "coolant": 15, "crew": {"stress": -5} }
         },
         {
-          "label": "TAKE THE DRUM BACK",
+          "outside": true, "label": "TAKE THE DRUM BACK",
           "hint": "+10 coolant, -3 trust",
           "text": "They hand it over without a word. They thank you, in fact. For not taking the pot.",
           "effects": { "coolant": 10, "others": {"trust": -3}, "crew": {"stress": 2} }

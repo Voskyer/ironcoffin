@@ -88,14 +88,14 @@
         {
           "who": "volkova",
           "favours": 1,
-          "text": "If it comes back while you are in there, I have to shut the hatch. I want you to tell me to, now, so that I don't have to decide it."
+          "text": "If it comes back while you are in there, I have to bring the lift up. I want you to tell me to, now, so that I don't have to decide it."
         }
       ],
       "options": [
         {
-          "label": "OPEN THE HATCH. I'M GOING IN",
-          "hint": "90 seconds inside her. Two of the crew come with you",
-          "text": "The hull hatch has not been opened since the day you came aboard. It takes three of you. The air that comes in is hot, and it smells of somebody else's kitchen. Her stern hatch is forty paces off, and it is already open. Somebody inside is holding a lamp up, so that you can find it.",
+          "outside": true, "label": "TAKE THE LIFT DOWN. I'M GOING IN",
+          "hint": "90 seconds inside her. Two of the crew ride down with you",
+          "text": "Three of you stand on the plate with your backs together and somebody hits the lever. It has never gone down so slowly. The air that comes up the shaft is hot, and it smells of somebody else's kitchen. Then your boots are on the ground. Her stern hatch is three steps off, and it is already open. Somebody inside is holding a lamp up, so that you can find it.",
           "effects": {
             "flags": [
               "mercy_down"
@@ -134,7 +134,7 @@
               "id": "mercy_left",
               "source": "THE DRY LOCK",
               "title": "WE STAYED INSIDE",
-              "text": "The Small Mercy was put down in front of us by something that we could not see. Her crew were alive and tapping. I kept the hatch shut.",
+              "text": "The Small Mercy was put down in front of us by something that we could not see. Her crew were alive and tapping. I kept the lift up.",
               "claim": "THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
               "note": "Ninety seconds. I counted them, so that somebody would have."
             },
@@ -152,7 +152,7 @@
       "id": "mercy_after_all",
       "when": "scene",
       "title": "EVERYBODY WHO COULD BE CARRIED",
-      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the lamps go out, and come on again. You are lying on Deck 3 in a heap of people, and one of the heap is a stranger who keeps saying thank you in a very small voice. {saved} are aboard. {lost_line} {haul}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. Everybody looks at it. Then everybody looks at the people on the floor.",
+      "text": "The lift slams up into the hull. Four seconds later the whole hull rings like a bell, and the lamps go out, and come on again. You are lying on Deck 3 in a heap of people, and one of the heap is a stranger who keeps saying thank you in a very small voice. {saved} are aboard. {lost_line} {haul}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. Everybody looks at it. Then everybody looks at the people on the floor.",
       "options": [
         {
           "label": "FIND THEM A BED",
@@ -243,7 +243,7 @@
       "id": "mercy_after_some",
       "when": "scene",
       "title": "NOT ALL OF THEM",
-      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell. {saved} got out. {lost_line} Nobody asks why it was not more. They will ask later, one at a time, and what they will want to know is where you were standing. {haul}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT.",
+      "text": "The lift slams up into the hull. Four seconds later the whole hull rings like a bell. {saved} got out. {lost_line} Nobody asks why it was not more. They will ask later, one at a time, and what they will want to know is where you were standing. {haul}\n\nA.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT.",
       "options": [
         {
           "label": "FIND THEM A BED",
@@ -334,7 +334,7 @@
       "id": "mercy_after_none",
       "when": "scene",
       "title": "NOBODY CAME OUT",
-      "text": "The hatch shuts. Four seconds later the whole hull rings like a bell, and the tapping stops. You are lying on Deck 3 with soot to the elbows and nobody beside you who was not there before. {lost_line} {haul}\n\n117.6 stays open. There is no one on it.",
+      "text": "The lift slams up into the hull. Four seconds later the whole hull rings like a bell, and the tapping stops. You are lying on Deck 3 with soot to the elbows and nobody beside you who was not there before. {lost_line} {haul}\n\n117.6 stays open. There is no one on it.",
       "options": [
         {
           "label": "READ THEIR NAMES OUT, ON ALL DECKS",

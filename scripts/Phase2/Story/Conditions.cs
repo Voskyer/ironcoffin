@@ -11,7 +11,7 @@ namespace IronCoffin.Phase2;
 public static class Conditions
 {
     static readonly Regex Test = new(@"^([a-z_]+)(<=|>=|==|<|>)(-?\d+(?:\.\d+)?)$", RegexOptions.Compiled);
-    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope", "walking", "halted", "on_range", "at_stations", "standing_down", "radar_jammed", "alone" };
+    public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope", "walking", "halted", "on_range", "at_stations", "standing_down", "radar_jammed", "alone", "lift_fixed" };
     public static readonly string[] Numbers =
         { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks", "ammo", "spares", "fuel", "noise", "cold", "missions", "tour", "road_left", "halts_made" };
     /// <summary>Numbers about whoever is speaking.</summary>
@@ -66,6 +66,7 @@ public static class Conditions
             "standing_down" => s.StandingDown,
             "radar_jammed" => s.RadarJammed,
             "alone" => s.Alone,
+            "lift_fixed" => s.Lift.Fixed,
             _ => s.Story.Has(c),
         };
     }

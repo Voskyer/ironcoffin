@@ -38,6 +38,15 @@ public static class DataFile
         }
     }
 
+    /// <summary>One file that is an object by itself.</summary>
+    public static Dict Read(string path, List<string> errors)
+    {
+        var json = new Json();
+        if (json.Parse(FileAccess.GetFileAsString(path)) == Error.Ok && json.Data.VariantType == Variant.Type.Dictionary) return json.Data.AsGodotDictionary();
+        errors.Add($"{path}: not a valid JSON object (line {json.GetErrorLine()}: {json.GetErrorMessage()})");
+        return new Dict();
+    }
+
     public static string[] Strings(Dict d, string key) => Sv.Strings(d, key).ToArray();
 
     public static List<Dict> Objects(Dict d, string key) => !d.ContainsKey(key) ? new() : d[key].AsGodotArray().Select(v => v.AsGodotDictionary()).ToList();

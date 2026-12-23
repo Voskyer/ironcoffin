@@ -29,6 +29,7 @@ public partial class ScreenshotTool : Node
         Settings.Defaults();
         Settings.ApplyAll();
         TankSim.FixedSeed = 1337;
+        Phase2.CargoLift.StartsMended = !OS.GetCmdlineUserArgs().Contains("--lift-only");
         var menu = (MainMenu)GetTree().CurrentScene;
         if (ScopeShots.Only) { await ScopeShots.Run(menu, Shot); App.I.Quit(); return; }
         await Shot("main_menu");
@@ -93,6 +94,7 @@ public partial class ScreenshotTool : Node
         ship.Seal();
         var t = main.Tank;
         if (OS.GetCmdlineUserArgs().Contains("--gunnery-only")) { await GunneryShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
+        if (OS.GetCmdlineUserArgs().Contains("--lift-only")) { await LiftShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--work-only")) { await WorkShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (looks) { await LookShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (mission) { await MissionShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }

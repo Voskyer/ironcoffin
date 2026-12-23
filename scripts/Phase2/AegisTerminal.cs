@@ -44,6 +44,7 @@ public sealed partial class AegisTerminal
         if (Live) CheckEndings();
         if (_sim.MissionMorning() is { Length: > 0 } mission) Traffic.Add(mission);
         if (_sim.IssueUniforms() is { Length: > 0 } kit) Traffic.Add(kit);
+        if (_sim.Day > 1 && _sim.Lift.Notice is { Length: > 0 } lift) Traffic.Add(lift);
         if (Pending == null) { Deferrals = 0; Pending = Next(); }
         MorningComms = "";
         if (_sim.Lost.ToList() is not { Count: > 0 } lost) return;
@@ -147,7 +148,7 @@ public sealed partial class AegisTerminal
     public GameEvent WatchStory(float chance)
     {
         if (!Live) return null;
-        foreach (var due in _sim.Story.Due.Where(d => d.day <= _sim.Day && StoryData.Event(d.id) is { When: "watch" }).OrderBy(d => d.day).ToList())
+        foreach (var due in _sim.Story.Due.Where(d => d.day <= _sim.Day && StoryData.Event(d.id) is { When: "watch" } e && Conditions.All(e.Waits, _sim)).OrderBy(d => d.day).ToList())
         {
             _sim.Story.Due.Remove(due);
             var e = StoryData.Event(due.id);

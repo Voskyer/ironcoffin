@@ -108,9 +108,9 @@
       "text": "She comes round into your lamps: a Skirmish Strider, Tier I, barely up to your knee, painted by hand in four different greens. STRIDER-VII, it says on the shin, and under that, larger, SMALL MERCY. A hatch bangs open. Out of it, blinking, climb a captain in a mended coat, a very large gunner, a boy with grease to the elbows, a girl with one headphone on, and a goat.",
       "options": [
         {
-          "label": "LOWER THE RAMP",
+          "label": "LET DOWN THE ROPE",
           "hint": "-5 stress. A.E.G.I.S. will object",
-          "text": "'Ilse Marrow,' says the captain. 'That's Tobin Hask. Dov Wick, who keeps us walking. Renn, who hears things. The goat is the Quartermaster. Don't leave paper out.' It is the first time in ten years that anybody aboard has shaken a stranger's hand.",
+          "text": "Our own lift is broken, so they climb up to you, all five of them, the goat in a sling. 'Ilse Marrow,' says the captain. 'That's Tobin Hask. Dov Wick, who keeps us walking. Renn, who hears things. The goat is the Quartermaster. Don't leave paper out.' It is the first time in ten years that anybody aboard has shaken a stranger's hand.",
           "effects": { "compliance": -3, "alignment": -4, "crew": {"stress": -5}, "others": {"trust": 3}, "flags": ["ally_met", "ally_warm"] },
           "next": "ally_recon"
         },
@@ -143,7 +143,7 @@
         {
           "label": "SWAP EVERYTHING: CHART FOR CHART, LOG FOR LOG",
           "hint": "The road ahead is calmer. +2 trust. -3 compliance",
-          "text": "You sit on the ramp for an hour with two charts and one pencil. Theirs has the hole on it, and the dumping ground, and an arrow pointing off the edge of the paper with a question mark. Copying it, you find that your hand is shaking, and that it is not fear.",
+          "text": "They sit in the mouth of your hatch for an hour with you, legs over the edge, with two charts and one pencil. Theirs has the hole on it, and the dumping ground, and an arrow pointing off the edge of the paper with a question mark. Copying it, you find that your hand is shaking, and that it is not fear.",
           "effects": {
             "compliance": -3,
             "march_calm": 3,
@@ -284,7 +284,7 @@
       ],
       "options": [
         {
-          "label": "GIVE THEM A MEDKIT AND MEND THE HOLE",
+          "outside": true, "label": "GIVE THEM A MEDKIT AND MEND THE HOLE",
           "hint": "-1 medkit, -1 spare. They will not forget it",
           "text": "It takes the afternoon. Hask holds up a plate that ought to need a crane while {survivor} welds round his hands. Nobody says thank you. Marrow opens her mouth to, and then just nods for a while.",
           "requires": ["medkits>=1", "spares>=1"],
@@ -299,7 +299,7 @@
           }
         },
         {
-          "label": "GIVE THEM TWO SHELLS",
+          "outside": true, "label": "GIVE THEM TWO SHELLS",
           "hint": "-2 shells",
           "text": "They have nothing that can fire them. Wick looks at the shells, then at his cutting torch, and smiles for the first time. 'Mines,' he says. Hask moves the goat further away.",
           "requires": ["shells>=2"],
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "id": "ally_distress",
+      "id": "ally_distress", "waits": ["lift_fixed"],
       "when": "watch",
       "title": "MAYDAY, SMALL MERCY",
       "text": "No tapping this time. 'Pale Anchor, Pale Anchor, it's Renn. We've lost the left knee and most of the back wall. We're making for the dry lock. It's still behind us. No, I don't know what. We've never seen it. We turn round and there's nothing there, and the nothing is bigger than you are. Please. I know you can't. Please.'",
@@ -529,7 +529,7 @@
       "text": "The road goes past it. It would have been possible to go another way, and nobody suggested it. Four different greens, burned down to one. The hatch is open. There is a notebook on the step, weighed down with a stone, as if somebody had wanted it kept from blowing away.",
       "options": [
         {
-          "label": "TAKE THE NOTEBOOK",
+          "outside": true, "label": "TAKE THE NOTEBOOK",
           "hint": "+5 stress. Learn something",
           "text": "Six years of times. Eleven minutes and four seconds, over and over. On the last page the number is different. It says: NINE. And underneath: IT'S GETTING CLOSER.",
           "effects": {
@@ -548,7 +548,7 @@
           }
         },
         {
-          "label": "BURY WHO IS THERE",
+          "outside": true, "label": "BURY WHO IS THERE",
           "hint": "Lose a watch. +3 trust",
           "text": "Three. You dig three, and then look for the fourth until it is dark, and do not find her, and nobody says out loud what they are hoping.",
           "effects": {

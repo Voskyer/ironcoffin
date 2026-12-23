@@ -278,7 +278,7 @@ public sealed partial class MercyRun
 
     // ---------- the end ----------
     /// <summary>Why the hatch cannot be shut yet, or "".</summary>
-    public string Wait => !InHatch(Cmdr.Pos) ? "GET TO THE HATCH FIRST." : Souls.FirstOrDefault(s => s.State is SoulState.Coming) is { } s ? $"NOT YET: {s.Name} IS STILL COMING." : "";
+    public string Wait => !InHatch(Cmdr.Pos) ? "GET TO OUR LIFT FIRST." : Souls.FirstOrDefault(s => s.State is SoulState.Coming) is { } s ? $"NOT YET: {s.Name} IS STILL COMING." : "";
 
     /// <summary>[Enter] in the hatch: shut it before the clock runs out.</summary>
     public bool Seal()

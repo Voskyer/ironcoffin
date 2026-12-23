@@ -106,7 +106,7 @@
       ],
       "options": [
         {
-          "label": "TRADE FOOD FOR WATER",
+          "outside": true, "label": "TRADE FOOD FOR WATER",
           "hint": "-2 rations, +6 water, -5 stress",
           "text": "Ramps down, twenty minutes, too much shouting. Somebody comes back with a cheese and will not say what it cost.",
           "requires": ["rations>=3"],
@@ -367,7 +367,7 @@
           "effects": { "coolant": -12, "noise": 12 }
         },
         {
-          "label": "STOP AND DIG THEM OUT",
+          "outside": true, "label": "STOP AND DIG THEM OUT",
           "hint": "Lose a watch. Everyone +8 fatigue, filthy",
           "text": "Everybody takes a turn. Everybody comes out the same colour.",
           "effects": { "march_delay": 1, "crew": {"fatigue": 8, "hygiene": -20} }
@@ -388,7 +388,7 @@
       ],
       "options": [
         {
-          "label": "STOP AND WELD IT",
+          "outside": true, "label": "STOP AND WELD IT",
           "hint": "Lose a watch. +4 hull",
           "text": "Somebody finds a good seam by torchlight. The next step makes no sound but the step.",
           "effects": { "march_delay": 1, "hull": 4 }

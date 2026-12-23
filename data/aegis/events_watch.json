@@ -312,7 +312,7 @@
           }
         },
         {
-          "label": "ASK FOR FOOD AND SHELLS", "hint": "+3 rations, +1 shell.",
+          "outside": true, "label": "ASK FOR FOOD AND SHELLS", "hint": "+3 rations, +1 shell.",
           "text": "Three hulls push crates out on the ice for you. ANVIL-6 sends a shell with a ribbon on it.",
           "effects": { "rations": 3, "shells": 1, "water": 2, "alignment": -4, "crew": { "stress": -5 } }
         },

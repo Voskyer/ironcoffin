@@ -15,7 +15,7 @@ public partial class TankScene
     public bool ShowCodex;
 
     /// <summary>The Stewards are not drawn, listed or clickable until somebody has found them.</summary>
-    public bool Shown(CrewMember c) => c.IsHuman || Sim.StewardsKnown;
+    public bool Shown(CrewMember c) => (c.IsHuman || Sim.StewardsKnown) && Outing?.Party.Contains(c) != true;
     public string StationName(Station s) => s.StewardDock && !Sim.StewardsKnown ? s.Name.Replace("STEWARD BAY", "SEALED BAY") : s.Name;
 
     public void Select(CrewMember c)
@@ -136,6 +136,8 @@ public partial class TankScene
             case "scope" or "radar" or "cannon" or "cannon2": ToggleScope(); break;
             case "terminal" when Sim.OnRange: OpenReport(); break;
             case "wartable": ToggleRoute(); break;
+            case CargoLift.Id when Sim.AtStations: Refuse(NotYet); break;
+            case CargoLift.Id: Interrupt(Sim.Lift.Card()); break;
             case "hullhatch" when Sim.AtStations: Refuse(NotYet); break;
             case "hullhatch": Interrupt(Hatch.Approach()); break;
             case "bay1" or "bay2": InspectBay(); break;

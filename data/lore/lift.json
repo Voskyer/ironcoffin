@@ -1,0 +1,134 @@
+{
+  "_readme": "The cargo lift on Deck 3: broken at the start, three jobs to mend it (v0.24). See data/README.md. Each way needs somebody at the lift for `watches`; `needs` = stores it takes, `effects` = the price, paid when the work starts. The last way of every job must need nothing. voices: favours = which way they want.",
+  "blocked": "The cargo lift is broken: nobody can leave the hull",
+  "notice": "DECK 3: CARGO LIFT OUT OF ORDER. NO PERSONNEL MAY LEAVE THE HULL. NONE HAVE ASKED.",
+  "waiting": "DECK 3: CARGO LIFT OUT OF ORDER. UNLISTED TAPPING ON 117.6 MHZ, MORE FREQUENT SINCE MIDNIGHT. IT WOULD NOT BE POSSIBLE TO GO TO THEM. NO ACTION REQUIRED.",
+  "jobs": [
+    {
+      "id": "shaft",
+      "title": "CLEAR THE SHAFT",
+      "text": "The cargo lift is the only way down to the ground: a steel plate three metres across, a mast, a winch, and a shaft that goes out through the belly of the hull. The hatch at the top only opens on nine metres of nothing. The plate is stuck a hand's breadth down. {survivor} shines a torch past the edge of it. The shaft underneath is packed with rubble and cable, all the way to the doors.\n\nUntil this runs, nobody aboard can go outside. It needs three jobs: clear the shaft, mend the ram, test the winch.",
+      "work": "Somebody is head down in the shaft with a bucket and a rope. What comes up is concrete, cable, and one very flat boot.",
+      "done": "The shaft is clear. At the bottom the outer doors are shut and dry, and there is a line of daylight under them that everybody goes to look at, one at a time. Now for the ram that lifts the plate: it is bent like a spoon.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Give me one watch and a bucket. It isn't broken, it's blocked. Then it's broken."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Every trader on this road parks outside and shouts up at us. I would like, once, to go down and look at what I am buying."
+        }
+      ],
+      "ways": [
+        {
+          "label": "DIG IT OUT",
+          "hint": "Costs nothing",
+          "watches": 1,
+          "text": "Somebody finds a bucket. Somebody else finds a rope, and asks who is going to be the one on the end of it.",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "title": "MEND THE RAM",
+      "text": "The ram is the steel leg that pushes the plate up and lets it down. This one has been bent by something heavy landing on it. It can be rebuilt with a spare part out of the stores, or patched with plate cut from the inside of our own hull, which works just as well and leaves the hull thinner.",
+      "work": "The ram is out of its socket and lying along the deck on two crates. People keep stepping over it and apologising to it.",
+      "done": "The ram goes up. The ram comes down. It makes a noise like a cow, and {survivor} says that is what it is supposed to sound like. One thing is left: the winch has to carry people, so somebody has to prove that it can.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Use the proper part. I am going to be standing on this thing."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "A spare is a spare. We have a great deal of hull and very few spares."
+        }
+      ],
+      "ways": [
+        {
+          "label": "FIT A SPARE PART",
+          "hint": "-1 spare",
+          "watches": 1,
+          "needs": [
+            "spares>=1"
+          ],
+          "text": "The part comes out of its grease paper as clean as a spoon. {survivor} holds it for a moment longer than is necessary.",
+          "effects": {
+            "spares": -1
+          }
+        },
+        {
+          "label": "CUT PLATE FROM OUR OWN HULL",
+          "hint": "-6 hull",
+          "watches": 1,
+          "text": "They choose a place behind the lockers where nobody will have to look at it.",
+          "effects": {
+            "hull": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "winch",
+      "title": "TEST THE WINCH",
+      "text": "The winch cable was cut and tied in a knot by somebody in a hurry. It can be welded with the torch, or spliced by hand, strand by strand, which is slow and costs nothing but fingers. After that the plate goes down with six sandbags on it. If the sandbags come back, so will people.",
+      "work": "Six sandbags are sitting on the plate. Somebody has drawn faces on them. Two of them have been given names.",
+      "done": "The plate goes down into the dark with six sandbags on it, and there is a bump, and grey light comes up the shaft. Then it comes back. All six. {survivor} salutes them.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Weld it. I weigh more than six sandbags and I've never been spliced to anything in my life."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "I can splice. My gran taught me on a net. It takes ages but it doesn't come undone."
+        }
+      ],
+      "ways": [
+        {
+          "label": "WELD THE CABLE",
+          "hint": "-1 cutting fuel",
+          "watches": 1,
+          "needs": [
+            "fuel>=1"
+          ],
+          "text": "Blue light up the walls of the shaft, and the smell of hot steel, and somebody saying a word you did not know they knew.",
+          "effects": {
+            "fuel": -1
+          }
+        },
+        {
+          "label": "SPLICE IT BY HAND",
+          "hint": "Costs nothing but time",
+          "watches": 2,
+          "text": "They sit on the edge of the plate with their legs in the shaft and the cable across their knees, like two people mending a net.",
+          "effects": {}
+        }
+      ]
+    }
+  ],
+  "running": {
+    "title": "THE LIFT RUNS",
+    "text": "The plate lies level with the deck. The winch is greased, the shaft is clear, and there is a clean stripe on the floor where people have been standing to look down it. Anybody who goes outside goes from here, and comes back here."
+  },
+  "fixed": {
+    "title": "THE LIFT RUNS",
+    "text": "The cargo lift works. From now on the crew can go down to the ground when you send them: to search a wreck, to trade, to fetch somebody in. They go down on this plate and they come back on it."
+  },
+  "reward": {
+    "crew": {
+      "stress": -3
+    },
+    "others": {
+      "trust": 2
+    }
+  }
+}

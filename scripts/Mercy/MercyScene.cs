@@ -115,11 +115,11 @@ public partial class MercyScene : Node2D
             var r = Run;
             if (!r.Started) return "[E] / [ENTER] / CLICK   GO IN";
             if (r.Done) return _alone ? $"{r.Result.Saved.Count} OF {r.Result.Alive.Count} WHO WERE ALIVE ARE OUT{(r.Result.Dragged ? ", AND YOU WERE DRAGGED" : "")}.   [ENTER] ANOTHER WRECK" : "";
-            if (r.Carried != null) return r.InHatch(r.Cmdr.Pos) ? "" : "CARRYING MARROW. GET HER TO THE HATCH.";
+            if (r.Carried != null) return r.InHatch(r.Cmdr.Pos) ? "" : "CARRYING MARROW. GET HER TO OUR LIFT.";
             if (r.Near is { } job) return $"HOLD [E]  {job.Need}";
             if (r.NearLoot is { Def: var d }) return r.Carry.CanAdd(d) ? $"[E] GRAB {d.Name.ToUpper()}  ({d.Slots} SLOT{(d.Slots > 1 ? "S" : "")})" : $"{d.Name.ToUpper()}: NEEDS {d.Slots} SLOTS, {r.Carry.FreeSlots} FREE   [Q] PUT EVERYTHING DOWN";
             if (r.NearDoor) return "HOLD [E]  HELP CUT THE LIFT DOOR";
-            return r.InHatch(r.Cmdr.Pos) ? r.Wait is { Length: > 0 } why ? why : "[ENTER] SHUT THE HATCH AND GO" : !r.DoorOpen ? "THE LIFT DOOR IS BEING CUT. HELP WITH IT, OR SEE WHAT IS ON THIS SIDE." : "";
+            return r.InHatch(r.Cmdr.Pos) ? r.Wait is { Length: > 0 } why ? why : "[ENTER] GO UP NOW" : !r.DoorOpen ? "THE LIFT DOOR IS BEING CUT. HELP WITH IT, OR SEE WHAT IS ON THIS SIDE." : "";
         }
     }
 

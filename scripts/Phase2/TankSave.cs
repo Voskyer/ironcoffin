@@ -28,7 +28,7 @@ public sealed partial class TankSim
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind, ["scene"] = Threat.Scene }, ["sights"] = Sights.Capture(),
             ["log"] = Sv.Strings(Log), ["report"] = Sv.Strings(DayReport), ["overnight"] = Sv.Strings(Overnight),
             ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care, ["recent"] = Sv.Strings(Recent), ["gunlog"] = Gunlog.Capture(),
-            ["story"] = Story.Capture(), ["rooms"] = Used(), ["doors"] = DoorQuests.Capture(this), ["march"] = March.Capture(), ["guests"] = CaptureGuests(),
+            ["story"] = Story.Capture(), ["rooms"] = Used(), ["doors"] = DoorQuests.Capture(this), ["lift"] = Lift.Capture(), ["march"] = March.Capture(), ["guests"] = CaptureGuests(),
             ["promises"] = new Godot.Collections.Array(Promises.Where(p => p.Rule != "").Select(p =>
                 (Variant)new Dict { ["to"] = p.To.Id, ["text"] = p.Text, ["rule"] = p.Rule })),
         };
@@ -66,6 +66,7 @@ public sealed partial class TankSim
         Story.Restore(Sv.D(d, "story"));
         March.Restore(Sv.D(d, "march"));
         DoorQuests.Restore(this, Sv.D(d, "doors"));
+        Lift.Restore(Sv.D(d, "lift"));
         Hideout.Moved(this);
         RestoreGuests(Sv.D(d, "guests"));
         RoomUses.Clear();

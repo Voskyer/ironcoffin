@@ -19,7 +19,7 @@ public static partial class DataCheck
     static readonly Kind[] Kinds =
     {
         new(StoryData.AegisDir, "orders", new[] { "id", "category", "title", "text", "obey", "defy", "defer" }, new[] { "fixed_day", "follow_up", "repeat" }),
-        new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices" }),
+        new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices", "waits" }),
         new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, Array.Empty<string>()),
         new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost", "alone", "grounds", "far" }),
@@ -39,7 +39,7 @@ public static partial class DataCheck
         new(CrewVoices.Dir, "causes", new[] { "id", "text" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "requests", new[] { "id", "tag", "lines", "options" }, new[] { "repeat" }),
     };
-    static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next" };
+    static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next", "outside" };
     static readonly string[] Categories = { "rationing", "moral", "war", "reactor", "loyalty", "steward", "hatch" };
     static string[] RadioKinds => Audio.RadioVoices.Kinds;
     /// <summary>Flags the code sets by itself (see data/README.md).</summary>
@@ -49,7 +49,7 @@ public static partial class DataCheck
         "door_open_1a", "door_open_1b", "door_open_1c", "door_open_2a", "door_open_2b", "door_open_3a", "door_open_3b", "door_open_3c",
         "guide_care", "used_scope", "rescued_someone", "exiled_someone", "mercy_log", "mercy_dragged",
         "mercy_saved_hask", "mercy_saved_wick", "mercy_saved_renn", "mercy_saved_marrow", "mercy_saved_goat",
-        "mercy_ledger",
+        "mercy_ledger", "lift_running",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
     static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open", "mercy_after_all", "mercy_after_some", "mercy_after_none", "ledger_read", "uniform_issue" };
@@ -103,13 +103,13 @@ public static partial class DataCheck
             Walk(root, (key, v) =>
             {
                 if (key is "effects" or "miss_effects" or "opening" && v.VariantType == Variant.Type.Dictionary) Effect(file, v.AsGodotDictionary(), sendable);
-                else if (key is "requires" or "needs" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
+                else if (key is "requires" or "needs" or "waits" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
                 if (v.VariantType == Variant.Type.String)
                     foreach (Match m in Token.Matches(v.AsString()))
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Moods(); Road(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Moods(); Road(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 
@@ -143,7 +143,7 @@ public static partial class DataCheck
             if (when is not ("morning" or "watch" or "broadcast" or "scene")) Bad(file, $"{id}: unknown \"when\" '{when}'");
             if (when == "morning" && options.Count > 0) Bad(file, $"{id}: a morning notice cannot have options");
             if (when != "morning" && options.Count < 2) Bad(file, $"{id}: a decision card needs at least 2 options");
-            if (options.Count > 0 && options.All(o => o.ContainsKey("requires"))) Bad(file, $"{id}: at least one option must always be available (soft-lock)");
+            if (options.Count > 0 && options.All(o => o.ContainsKey("requires") || Sv.B(o, "outside"))) Bad(file, $"{id}: at least one option must always be available (soft-lock)");
             Options(file, id, options, sendable);
             bool sent = Scheduled.Contains(id) || SentByCode.Contains(id) || Sv.B(e, "ambient") || when == "broadcast";
             if (!sent) Bad(file, $"event {id} can never happen: nothing schedules it");
