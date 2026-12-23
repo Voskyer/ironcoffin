@@ -40,6 +40,8 @@ public partial class TankScene : Node2D
 
     /// <summary>Close, capped, and the same zoom on every deck.</summary>
     public DeckCamera View { get; } = new();
+    /// <summary>The crew lift: everybody who changes decks rides in it.</summary>
+    public readonly CrewLift Car = new();
     Camera2D _cam;
     CanvasModulate _dark;
     CarePanel _carePanel;
@@ -64,6 +66,8 @@ public partial class TankScene : Node2D
         Sim.DoorOpened = DoorOpened;
         Sim.OnBoard = BoardMercy;
         Sim.Lift.WentDown += AskTrip;
+        Sim.Lift.Unsealed += () => Rooms.Join(Decks, Sim);
+        Rooms.Join(Decks, Sim);
         Cycle.Lost += msg => Lost?.Invoke(msg);
         Cycle.ResolutionStarted += LockInPlan;
         Cycle.MorningStarted += PutCrewInBunks;
@@ -166,11 +170,12 @@ public partial class TankScene : Node2D
         if (Away != null) return;
         if (TickTrip((float)dt)) { Animate((float)dt); return; }
         Cycle.Tick(dt);
+        Car.Tick((float)dt, Crew, c => Pathfinder.FindPath(Decks, c.GridPos, c.Post ?? GridPos.Of(c.Deck, CrewLift.Gate.front)), Heard);
         foreach (var c in Crew)
         {
-            if (c.Inert) continue;
+            if (c.Inert || Car.Has(c)) continue;
             // a post is taken the moment somebody reaches it: a watch on the road is long, and the radar must not be dark for the whole of it
-            if (c.StepMove(dt) && c.AssignedStation != null && (Planning || TakesPost(c))) c.OnStation = true;
+            if (c.StepMove(dt, Car.Bars) && c.AssignedStation != null && (Planning || TakesPost(c))) c.OnStation = true;
         }
         Opening?.Tick((float)dt);
         TickIncoming((float)dt);
@@ -182,6 +187,9 @@ public partial class TankScene : Node2D
         Animate((float)dt);
         if (Cycle.Phase == DayPhase.GameOver) _over = true;
     }
+
+    /// <summary>The crew lift is only heard from the decks it stops at, and never loudly.</summary>
+    void Heard(int deck, string sound, float db, float pitch) { if (Rooms.Main(CurrentDeck) == deck) Sfx?.Play(sound, db, pitch); }
 
     /// <summary>END DAY pressed: anyone still walking snaps to their planned post.</summary>
     void LockInPlan()

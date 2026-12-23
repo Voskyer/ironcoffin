@@ -32,6 +32,8 @@ public partial class TankScene
         Hatch.Restore(Sv.D(tank, "hatch"));
         Intercom.Restore(Sv.D(tank, "intercom"), Who);
         Rooms.Join(Decks, Sim);
+        // the cargo lift stood on the open deck until v0.25: nobody goes on holding a post that is not there
+        foreach (var c in Crew.Where(c => c.AssignedStation == CargoLift.Id && c.Post?.Deck < Rooms.First)) { c.AssignedStation = c.Forced = null; c.Post = null; c.OnStation = false; }
 
         // anyone caught mid-walk carries on to where they were going
         records.Add(Sv.D(run, "commander"));

@@ -44,7 +44,7 @@ public static class TankSigns
         // Deck 3
         new(2, "reactor", "CORE", new(7, 10), Mount.Left, 17f), new(2, "coolant", "COOLANT", new(13, 8), Mount.Left, 18f), new(2, "torpedo", "TORPEDOES", new(15, 12), Mount.Right, 40f, 2),
         new(2, "mgbelly", "BELLY\nGUN", new(3, 15), Mount.Left, 13f), new(2, "mines", "MINE\nCHUTE", new(2, 11), Mount.Left, 11f), new(2, "cbrn", "SUITS", new(2, 9), Mount.Left, 18f),
-        new(2, CargoLift.Id, "CARGO LIFT", new(5, 12), Mount.Left, 4f, 2), new(2, "bay1", "BAY A", new(11, 1), Mount.Left, 18f), new(2, "bay2", "BAY B", new(13, 4), Mount.Left, 18f), new(2, "hullhatch", "HULL\nHATCH", new(7, 0), Mount.Left, 42f),
+        new(Rooms.IndexOf(CargoLift.Door), CargoLift.Id, "CARGO LIFT", new(5, 4), Mount.Left, 4f, 2), new(2, "bay1", "BAY A", new(11, 1), Mount.Left, 18f), new(2, "bay2", "BAY B", new(13, 4), Mount.Left, 18f), new(2, "hullhatch", "HULL\nHATCH", new(7, 0), Mount.Left, 42f),
     };
 
     /// <summary>The callout that opens under the pointer.</summary>
@@ -138,6 +138,7 @@ public static class TankSigns
     /// <summary>What the pointer is on: a plate, a station or a sealed door. Null = nothing worth a word.</summary>
     public static Callout? Under(TankScene t, Vector2 world)
     {
+        if (CrewLiftArt.Over(t.CurrentDeck, world)) return Open(t, "CREW LIFT: " + t.Car.Status, t.Car.Idle ? Ok : new Color("d9952e"), world);
         var plate = All.FirstOrDefault(s => s.Deck == t.CurrentDeck && Geometry2D.IsPointInPolygon(world, Corners(s)));
         var on = plate != null ? t.StationById(plate.Of) : TankLayout.StationAt(t.Stations, t.CurrentDeck, Iso.ToCell(world), t.Decks[t.CurrentDeck]);
         if (on != null)

@@ -1,5 +1,5 @@
 {
-  "_readme": "The rooms behind the eight sealed doors. See data/README.md. Where the machines stand is Phase2/RoomPlans.cs.",
+  "_readme": "The rooms behind the nine sealed doors. See data/README.md. Where the machines stand is Phase2/RoomPlans.cs.",
   "rooms": [
     {
       "id": "1a",
@@ -752,6 +752,109 @@
             }
           },
           "again": "A hundred and forty-one. You have stopped looking for the place where nine turns into eight."
+        }
+      ]
+    },
+    {
+      "id": "3d",
+      "label": "3-D CARGO LOCK",
+      "requires": [
+        "missions>=1"
+      ],
+      "refuse": "Nobody is going anywhere until the weapons test is done.",
+      "reveal": "The door swings in, and the air behind it is the coldest in the hull. The cargo lift sits in the middle of the floor under one amber lamp: a steel plate, a mast, a winch, and a long way down. It does not work. Round the walls is everything a person needs to go outside, hung up in berth order and waiting.",
+      "features": [
+        {
+          "id": "boots",
+          "at": [
+            3,
+            1
+          ],
+          "title": "FORTY PAIRS OF BOOTS",
+          "text": "One pair for every berth this hull was built for, in order, with the numbers chalked underneath. Thirty-one pairs have never touched the ground. Nine have been walked through at the heel.",
+          "do": "TURN THE NINE OVER",
+          "hint": "Filed in the dossier as evidence.",
+          "result": "There is mud in the treads. Some is red, some is grey, and one pair has a flower pressed flat in the heel. These people went outside often. Pair number six is still wet.",
+          "effects": {
+            "flags": [
+              "proof_boots"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_cargo_boots",
+              "source": "ROOM 3-D, CARGO LOCK",
+              "title": "PAIR NUMBER SIX",
+              "text": "Forty pairs of boots. Nine are worn out, with mud of three colours in the treads. One pair is still wet.",
+              "claim": "THIS HULL HAS NOT PREVIOUSLY BEEN CREWED.",
+              "note": "Nine again. And somebody was outside not very long ago."
+            }
+          },
+          "again": "You have moved pair number six nearer to the stove. It seemed the least you could do."
+        },
+        {
+          "id": "scale",
+          "at": [
+            4,
+            1
+          ],
+          "title": "THE HOOK SCALE",
+          "text": "Everything that goes down is weighed, and so is everything that comes back up. A list has been kept on the wall beside it, in pencil, in the same careful hand all the way down.",
+          "do": "READ THE LIST",
+          "hint": "Filed in the dossier as evidence.",
+          "result": "The weights going down and the weights coming back match, trip after trip, to the kilo. The last line reads: DOWN, 9 PERSONS, 702. UP, 9 PERSONS, 781. It has been underlined twice. After that nobody wrote anything.",
+          "effects": {
+            "flags": [
+              "proof_scale"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "room_cargo_scale",
+              "source": "ROOM 3-D, CARGO LOCK",
+              "title": "SEVENTY-NINE KILOS",
+              "text": "The crew before weighed themselves on every trip outside. On the last one nine people went down, 702 kilos. Nine came back up, 781.",
+              "claim": "THE CARGO LIFT HAS NEVER BEEN USED.",
+              "note": "Seventy-nine kilos. That is about what I weigh."
+            }
+          },
+          "again": "You step on it yourself, to see. Then you wish that you had not."
+        },
+        {
+          "id": "coat",
+          "at": [
+            7,
+            1
+          ],
+          "title": "THE WATCH COAT",
+          "text": "A long fur-lined coat in a steel locker, made for whoever has to stand by the shaft with the door open. It would fit any two of us at once.",
+          "do": "PASS IT ROUND THE CREW",
+          "hint": "Everybody is warmer: cold -20, stress -1.",
+          "result": "It goes from post to post all day with a different person in it. By the evening watch there are biscuit crumbs in both pockets and somebody has mended the collar.",
+          "effects": {
+            "cold": -20,
+            "crew": {
+              "stress": -1
+            }
+          },
+          "again": "It is out on loan. There is a list."
+        },
+        {
+          "id": "stove",
+          "at": [
+            1,
+            4
+          ],
+          "title": "THE LOCK STOVE",
+          "text": "A fat green stove, to thaw out people who have been outside. There is a kettle on top and a bench worn to the shape of somebody who did a lot of waiting.",
+          "do": "LIGHT IT AND SIT DOWN FOR A MINUTE",
+          "hint": "Once a day. The Commander is calmer for it.",
+          "result": "It takes a while to catch. You sit where the last one sat and look at the lift, as they must have, and listen for the winch.",
+          "effects": {
+            "commander": {
+              "stress": -4
+            }
+          },
+          "again": "Still warm. Somebody else is sitting there now, and you leave them to it.",
+          "daily": true
         }
       ]
     }

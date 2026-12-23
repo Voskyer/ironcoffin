@@ -69,6 +69,7 @@ public static class Pathfinder
         {
             int nx = p.X + dx, ny = p.Y + dy;
             if (!d.Walkable(nx, ny)) continue;
+            if (!d.Passable(p.Cell, new Vector2I(nx, ny))) continue;
             if (d.Reserved.Contains(new Vector2I(nx, ny)) && goal != new GridPos(p.Deck, nx, ny)) continue;
             if (dx != 0 && dy != 0 && (!d.Walkable(p.X + dx, p.Y) || !d.Walkable(p.X, p.Y + dy))) continue;
             yield return (new GridPos(p.Deck, nx, ny), cost);

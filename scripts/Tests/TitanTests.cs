@@ -87,9 +87,9 @@ public static class TitanTests
             if (TankLayout.BuildStations().Any(s => s.Deck == d.Deck && s.Access.Contains(d.Cell))) bad.Add($"{d.Id} is somebody's post");
             if (new[] { d.Tag, d.Name, d.Text, d.Listen, d.Inspect, d.Leave }.Any(string.IsNullOrEmpty)) bad.Add($"{d.Id} has words missing");
         }
-        Check("doors: eight sealed bulkheads over three decks, each on a tall wall with floor in front, and no path leads through one",
-            bad.Count == 0 && Bulkheads.All.Count == 8 && TankLayout.Doors.Length == 8 && Enumerable.Range(0, 3).All(d => Bulkheads.All.Count(b => b.Deck == d) >= 2), string.Join("; ", bad.Take(4)));
-        Check("doors: welded, quarantined, flooded, chained and barred from inside, each with its own nameplate", Bulkheads.All.Select(d => d.Look).Distinct().Count() == 5 && Bulkheads.All.Select(d => d.Name).Distinct().Count() == 8);
+        Check("doors: nine sealed bulkheads over three decks, each on a tall wall with floor in front, and no path leads through one",
+            bad.Count == 0 && Bulkheads.All.Count == 9 && TankLayout.Doors.Length == 9 && Enumerable.Range(0, 3).All(d => Bulkheads.All.Count(b => b.Deck == d) >= 2), string.Join("; ", bad.Take(4)));
+        Check("doors: welded, quarantined, flooded, chained, barred from inside and locked, each with its own nameplate", Bulkheads.All.Select(d => d.Look).Distinct().Count() == 6 && Bulkheads.All.Select(d => d.Name).Distinct().Count() == 9);
 
         var r = new StoryRig(8181);
         r.Morning(_ => OrderReply.Defy);

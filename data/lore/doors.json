@@ -55,6 +55,13 @@
       "inspect": "RUB THE PAINT OFF, AND LISTEN", "leave": "LEAVE IT ALONE",
       "listen": "PALE ANCHOR is on top. Under it is another coat, and another name: GREY LANTERN. Under that there is one more, too worn to read. Behind the door it is very quiet, the way a room is quiet when somebody in it is keeping still.",
       "claim": "THIS HULL WAS ISSUED TO YOU NEW.", "note": "Three names on one plate. You are the third crew, at least."
+    },
+    {
+      "id": "3d", "look": "door_locked", "tag": "STOWAGE LOCK", "name": "BULKHEAD 3-D: CARGO LOCK",
+      "text": "The door to the outside, or as near to one as this hull has got. Behind it is the cargo lift, which goes down through the belly to the ground. Two bars have been bolted across it, with a sealed box where they meet. The box has a keyhole. Nobody was issued a key.",
+      "inspect": "PUT YOUR HAND TO THE GAP AT THE BOTTOM", "leave": "LEAVE IT",
+      "listen": "Cold air. It smells of rain, and rust, and grass. You had forgotten about grass. Everybody who walks past this door today stops for a moment and does not say why.",
+      "claim": "THE CARGO LOCK IS SECURED FOR TRANSIT. THE CREW HAVE NOT REQUESTED TO LEAVE.", "note": "We were never told we could ask."
     }
   ]
 }

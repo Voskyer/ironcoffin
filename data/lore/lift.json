@@ -1,13 +1,13 @@
 {
-  "_readme": "The cargo lift on Deck 3: broken at the start, three jobs to mend it (v0.24). See data/README.md. Each way needs somebody at the lift for `watches`; `needs` = stores it takes, `effects` = the price, paid when the work starts. The last way of every job must need nothing. voices: favours = which way they want.",
-  "blocked": "The cargo lift is broken: nobody can leave the hull",
-  "notice": "DECK 3: CARGO LIFT OUT OF ORDER. NO PERSONNEL MAY LEAVE THE HULL. NONE HAVE ASKED.",
-  "waiting": "DECK 3: CARGO LIFT OUT OF ORDER. UNLISTED TAPPING ON 117.6 MHZ, MORE FREQUENT SINCE MIDNIGHT. IT WOULD NOT BE POSSIBLE TO GO TO THEM. NO ACTION REQUIRED.",
+  "_readme": "The cargo lift in room 3-D, off Deck 3: broken at the start, three jobs to mend it (v0.24), behind a locked door since v0.25 (debates.json, 3d). See data/README.md. Each way needs somebody at the lift for `watches`; `needs` = stores it takes, `effects` = the price, paid when the work starts. The last way of every job must need nothing. voices: favours = which way they want.",
+  "blocked": "The cargo lift in room 3-D is not running: nobody can leave the hull",
+  "notice": "ROOM 3-D: CARGO LIFT OUT OF ORDER. NO PERSONNEL MAY LEAVE THE HULL. NONE HAVE ASKED.",
+  "waiting": "ROOM 3-D: CARGO LIFT OUT OF ORDER. UNLISTED TAPPING ON 117.6 MHZ, MORE FREQUENT SINCE MIDNIGHT. IT WOULD NOT BE POSSIBLE TO GO TO THEM. NO ACTION REQUIRED.",
   "jobs": [
     {
       "id": "shaft",
       "title": "CLEAR THE SHAFT",
-      "text": "The cargo lift is the only way down to the ground: a steel plate three metres across, a mast, a winch, and a shaft that goes out through the belly of the hull. The hatch at the top only opens on nine metres of nothing. The plate is stuck a hand's breadth down. {survivor} shines a torch past the edge of it. The shaft underneath is packed with rubble and cable, all the way to the doors.\n\nUntil this runs, nobody aboard can go outside. It needs three jobs: clear the shaft, mend the ram, test the winch.",
+      "text": "So this is the way down to the ground: a steel plate three metres across, a mast, a winch, and a shaft that goes out through the belly of the hull. The hatch at the top only opens on nine metres of nothing. The plate is stuck a hand's breadth down. {survivor} shines a torch past the edge of it. The shaft underneath is packed with rubble and cable, all the way to the doors.\n\nUntil this runs, nobody aboard can go outside. It needs three jobs: clear the shaft, mend the ram, test the winch.",
       "work": "Somebody is head down in the shaft with a bucket and a rope. What comes up is concrete, cable, and one very flat boot.",
       "done": "The shaft is clear. At the bottom the outer doors are shut and dry, and there is a line of daylight under them that everybody goes to look at, one at a time. Now for the ram that lifts the plate: it is bent like a spoon.",
       "voices": [

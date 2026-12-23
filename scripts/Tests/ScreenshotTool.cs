@@ -14,7 +14,7 @@ namespace IronCoffin.Tests;
 /// `--work-only` catches the gunners, the cook and the medic at their trades (v0.24).
 /// `--scope-only` is a contact sheet of every shape the scope can show, standing in its country (v0.24).
 /// `--mercy-only` is the Small Mercy's distress call, the 90 seconds inside her and the people aboard afterwards (v0.21).
-/// `--rooms-only` stops after the eight rooms behind the sealed doors (v0.19).
+/// `--rooms-only` stops after the nine rooms behind the sealed doors (v0.19, 3-D in v0.25).
 /// `--polish-only` stops after the plates, drill pods, table and speaking portraits (v0.14).
 /// It hangs off the root window so it survives the menu -> game scene change.</summary>
 public partial class ScreenshotTool : Node

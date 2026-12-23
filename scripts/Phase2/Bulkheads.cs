@@ -12,7 +12,7 @@ public sealed class Bulkhead
     public int Deck;
     public Vector2I Cell;
     /// <summary>What the lamp over the door says.</summary>
-    public Color Lamp => Look switch { "door_flooded" => new Color(0.95f, 0.65f, 0.2f), "door_chained" => new Color(0.6f, 0.6f, 0.5f), _ => new Color(1f, 0.3f, 0.25f) };
+    public Color Lamp => Look switch { "door_flooded" => new Color(0.95f, 0.65f, 0.2f), "door_chained" => new Color(0.6f, 0.6f, 0.5f), "door_locked" => new Color(0.95f, 0.65f, 0.2f), _ => new Color(1f, 0.3f, 0.25f) };
 }
 
 /// <summary>The sealed doors of the hull. Where they are is TankLayout.Doors; what they look like and say is data/lore/doors.json.</summary>

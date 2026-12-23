@@ -71,6 +71,8 @@ public sealed class CrewMember
     public GridPos GridPos => GridPos.Of(Deck, Cell);
     public bool IsMoving => _path.Count > 0;
     public GridPos? Destination { get; private set; }
+    /// <summary>The steps still to go, next one first.</summary>
+    public IEnumerable<GridPos> Path => _path;
     public bool IsHuman => !IsSteward;
 
     public void PlaceAt(int deck, Vector2I cell)
@@ -103,14 +105,19 @@ public sealed class CrewMember
         return true;
     }
 
-    /// <summary>Advance along the path. Returns true on the frame the final node is reached.</summary>
-    public bool StepMove(double dt)
+    /// <summary>Leave out the steps in front of the first one that `keep` wants (somebody else carried them that far).</summary>
+    public void SkipTo(System.Func<GridPos, bool> keep) { while (_path.Count > 0 && !keep(_path.Peek())) _path.Dequeue(); if (_path.Count == 0) Destination = null; }
+
+    /// <summary>Advance along the path. Returns true on the frame the final node is reached. `barred` = that step cannot be taken now (a shut gate, a
+    /// queue): they stand and wait. Without it a change of deck is a jump.</summary>
+    public bool StepMove(double dt, System.Func<CrewMember, GridPos, bool> barred = null)
     {
         if (_path.Count == 0) return false;
         float budget = Speed * (float)dt;
         while (budget > 0f && _path.Count > 0)
         {
             var next = _path.Peek();
+            if (barred?.Invoke(this, next) == true) return false;
             if (next.Deck != Deck)
             {
                 // lift ride: snap to the matching lift cell on the next deck

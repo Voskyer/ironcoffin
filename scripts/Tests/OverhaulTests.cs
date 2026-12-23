@@ -24,10 +24,10 @@ public static class OverhaulTests
     static void Plans()
     {
         Check("phase 1: the scramble is 90 seconds", ShipScene.Duration == 90f);
-        var decks = TankLayout.BuildDecks();
+        var decks = TankLayout.BuildAll(); // stations stand in rooms too since the cargo lift moved into 3-D
         var stations = TankLayout.BuildStations();
         var bad = new List<string>();
-        for (int d = 0; d < decks.Count; d++)
+        for (int d = 0; d < Rooms.First; d++)
         {
             var g = decks[d];
             var room = Cells(g).Where(c => g.At(c) is not ('#' or ' ')).ToList();

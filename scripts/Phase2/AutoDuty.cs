@@ -66,7 +66,7 @@ public static class AutoDuty
             "torpedo" => s.Threat.Active && s.Threat.Distance < TankSim.TorpedoRange && s.Shells >= 2f ? 55f : 0f,
             "magazine" => s.CanPack && s.Shells < 6f ? 42f : fight && !s.SilentRunning && s.Shells >= 1f ? 50f : 0f,
             SimBay.Id => SimBay.Need(s),
-            CargoLift.Id => s.Lift.Working && !fight && !s.SilentRunning ? 63f : 0f,
+            CargoLift.Id => s.Lift.Working && s.Lift.Reached && !fight && !s.SilentRunning ? 63f : 0f,
             "cbrn" => s.SuitDays <= 0 ? 38f : 0f,
             _ => 0f,
         };

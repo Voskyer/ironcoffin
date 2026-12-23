@@ -8,22 +8,28 @@ using static IronCoffin.Tests.SmokeTests;
 
 namespace IronCoffin.Tests;
 
-/// <summary>v0.24: the cargo lift. Broken = nobody leaves the hull, on any card; three jobs mend it, with stores or without; the Small Mercy waits for
+/// <summary>v0.24: the cargo lift, since v0.25 in its own locked room, 3-D. Broken = nobody leaves the hull, on any card; three jobs mend it, with stores or without; the Small Mercy waits for
 /// it; and through the real scene the party really go down on it and come back up.</summary>
 public static class LiftTests
 {
     const double Dt = 1.0 / 30.0;
 
-    static StoryRig Broken(int seed)
+    /// <summary>A run with the lift broken. `locked` = its room still shut as well, as a new run really starts.</summary>
+    static StoryRig Broken(int seed, bool locked = false)
     {
         CargoLift.StartsMended = false;
-        try { var r = new StoryRig(seed); _ = r.Sim.Lift; r.Sim.ContactChance = 0f; r.Cycle.StoryChance = 0f; r.Sim.March.RunSeed = seed; return r; }
+        try
+        {
+            var r = new StoryRig(seed); _ = r.Sim.Lift; r.Sim.ContactChance = 0f; r.Cycle.StoryChance = 0f; r.Sim.March.RunSeed = seed;
+            if (!locked) r.Sim.Story.Flags.Add(Rooms.Flag(CargoLift.Door));
+            return r;
+        }
         finally { CargoLift.StartsMended = true; }
     }
 
     static void Stock(TankSim s) { s.Rations = 20f; s.Water = 20f; s.Shells = 6f; s.Ammo = 12f; s.Medkits = 4f; s.Tapes = 4f; s.Coolant = 60f; s.SpareParts = 4f; s.Batteries = 3f; }
 
-    public static void Pure() { Shut(); Repair(); Waits(); Saved(); Played(); }
+    public static void Pure() { Shut(); Locked(); Repair(); Waits(); Saved(); Played(); }
 
     /// <summary>Every card with a way out of the hull on it, dealt by the same code as in the game.</summary>
     static IEnumerable<(string id, StoryOption o, Func<TankSim, GameEvent> deal)> Ways()
@@ -68,6 +74,56 @@ public static class LiftTests
         Check("lift: people and places met on foot do not turn up at a halt until somebody can go down to them", hidden && gated.All(e => Conditions.All(e.Requires.Where(w => w == "lift_fixed"), broken)), $"{gated.Count}");
         string[] outside = { "search", "salvage", "trade_ammo", "trade_parts", "trade_water" };
         Check("lift: searching, stripping and trading at a halt need it; water is pumped up without it", outside.All(id => RouteData.Services.First(x => x.Id == id).Option.Outside) && !RouteData.Services.First(x => x.Id == "fill").Option.Outside);
+    }
+
+    /// <summary>v0.25: the lift is in room 3-D, and the door comes first.</summary>
+    static void Locked()
+    {
+        var r = Broken(21, true);
+        var s = r.Sim;
+        s.StaffCount = _ => 1;
+        var door = Bulkheads.All.First(b => b.Id == CargoLift.Door);
+        var station = TankLayout.BuildStations().First(x => x.Id == CargoLift.Id);
+        var room = TankLayout.Plan[station.Deck];
+        bool placed = Rooms.Is(station.Deck) && Rooms.Plan(station.Deck).Door == CargoLift.Door && door.Deck == 2 && station.Access.All(room.Walkable)
+            && TankLayout.BuildDecks().All(g => Enumerable.Range(0, g.Height).All(y => Enumerable.Range(0, g.Width).All(x => g.At(new Vector2I(x, y)) != 'O')));
+        Check("cargo room: the lift stands in room 3-D behind a door on Deck 3, and no longer on the open deck", placed);
+
+        bool early = DoorQuests.Stage(s, CargoLift.Door) == DoorStage.Sealed && s.Lift.Morning() == null && DoorQuests.Morning(s) == null;
+        s.March.Done.Add("live_fire");
+        bool quiet = !s.Lift.Reached && s.Lift.Morning() == null && AutoDuty.Need(s, CargoLift.Id) == 0f && !s.Lift.Told;
+        var gated = s.EncounterCard(RouteData.Encounters.First(e => e.Id == "derelict_colossus"));
+        bool shut = gated.Options.Where(o => o.Hint == CargoLift.Blocked).All(o => !o.Enabled) && gated.Options.Any(o => o.Hint == CargoLift.Blocked) && CargoLift.Blocked.Contains("3-D");
+        var talk = DoorQuests.Morning(s);
+        bool first = talk?.Title == DoorQuests.Of(CargoLift.Door).Title && talk.Options.Count == 3 && talk.Voices.Count == 3;
+        Check("cargo room: locked on Mission 1; afterwards the crew talk about that door before any other, and until it is open nobody speaks of mending, nobody is sent, and every trip outside stays greyed", early && quiet && shut && first, $"{early} {quiet} {shut} {first}");
+
+        // the way that costs nothing, with nothing in the stores
+        (s.Fuel, s.SpareParts, s.Coolant) = (0f, 0f, 0f);
+        talk.Options[1].Apply();
+        var way = DoorQuests.Of(CargoLift.Door).Ways[1];
+        bool wanted = AutoDuty.Need(s, way.Post) >= 60f;
+        s.StaffCount = id => id == way.Post ? 1 : 0;
+        for (int i = 0; i < way.Watches; i++) DoorQuests.Watch(s);
+        var open = s.Events.Count > 0 ? s.Events.Dequeue() : null;
+        bool called = open != null && open.Options[0].Label == way.Open && open.Options[0].Enabled;
+        open?.Options[0].Apply();
+        bool led = s.Lift.Reached && open?.Then?.Title.Contains(CargoLift.Jobs[0].Title) == true && s.Lift.Told;
+        s.StaffCount = _ => 1;
+        int watches = Work(s);
+        Check("cargo room: with empty stores the pins can still be drawn, the crew call the Commander to the door when the job is done, and the open door leads straight to the lift and its three jobs", wanted && called && led && s.Lift.Fixed && watches == 4, $"{wanted} {called} {led} {watches}");
+
+        var torch = Broken(22, true).Sim;
+        torch.March.Done.Add("live_fire");
+        DoorTests.Prepare(torch, CargoLift.Door);
+        float fuel = torch.Fuel;
+        Bulkheads.Card(torch, door).Options[1].Apply();
+        var half = Broken(23, true).Sim;
+        half.Lift.Restore(new Godot.Collections.Dictionary { ["stage"] = 1, ["way"] = -1, ["worked"] = 0, ["rides"] = 0, ["told"] = true });
+        var never = Broken(24, true).Sim;
+        never.Lift.Restore(new Godot.Collections.Dictionary());
+        Check("cargo room: the torch opens it for one cutting fuel; a v0.24 save with work already done on the lift finds the door open, one without finds it locked",
+            torch.Lift.Reached && torch.Fuel == fuel - 1f && half.Lift.Reached && half.Lift.Stage == 1 && !never.Lift.Reached, $"{torch.Lift.Reached} {fuel - torch.Fuel} {half.Lift.Reached} {never.Lift.Reached}");
     }
 
     static int Work(TankSim s, int limit = 12)
@@ -147,10 +203,11 @@ public static class LiftTests
         int rides = 0;
         for (int seed = 1; seed <= 6; seed++)
         {
-            var r = Broken(seed * 31);
+            var r = Broken(seed * 31, true);
             var s = r.Sim;
             r.Cycle.StoryChance = 0.45f;
             s.StaffCount = _ => 1;
+            s.March.Done.Add("live_fire");
             s.GiveMission("relay_mast");
             int mended = 0;
             for (int d = 0; d < 12 && !r.Over; d++)
@@ -164,7 +221,7 @@ public static class LiftTests
             }
             days.Add(mended); rides += s.Lift.Rides;
         }
-        Check("lift: six runs from a broken lift: mended within four days, used afterwards, never a card with nothing to press", bad.Count == 0 && days.All(d => d is > 0 and <= 4) && rides > 0, $"mended on day {string.Join(" ", days)}, {rides} trips. {string.Join("; ", bad.Take(3))}");
+        Check("lift: six runs from a locked room and a broken lift: door open and lift mended within five days, used afterwards, never a card with nothing to press", bad.Count == 0 && days.All(d => d is > 0 and <= 5) && rides > 0, $"mended on day {string.Join(" ", days)}, {rides} trips. {string.Join("; ", bad.Take(3))}");
     }
 
     // ---------- through the real scene ----------
@@ -192,19 +249,25 @@ public static class LiftTests
         var (s, c) = (t.Sim, t.Cycle);
         c.StoryChance = 0f; c.BroadcastChance = 0f; s.ContactChance = 0f;
         for (int i = 0; i < 60 * 30 && !t.Planning; i++) Calm(t);
-        var lift = t.StationById(CargoLift.Id);
-        t.Use(lift);
-        bool card = s.Lift.Working ? c.Phase == DayPhase.Event && c.Current.Title == "CLEAR THE SHAFT" : c.Phase == DayPhase.Event && c.Current.Title.Contains("CLEAR THE SHAFT");
-        if (card) while (c.Phase == DayPhase.Event) c.Choose(0);
-        t.EndDay();
-        bool sent = false;
-        for (int i = 0; i < 240 * 30 && !s.Lift.Fixed; i++)
+        // the room first: the door is clicked, the crew have their say, somebody draws the pins
+        s.March.Done.Add("live_fire");
+        var door = Bulkheads.All.First(b => b.Id == CargoLift.Door);
+        bool locked = !s.Lift.Reached && !t.Decks[Outing.Deck].Links.Any();
+        t.SetDeck(2);
+        t.Cycle.Interrupt(Bulkheads.Card(s, door));
+        bool asked = c.Phase == DayPhase.Event && c.Current.Title == door.Name;
+        if (asked) { c.Choose(1); c.Choose(1); }
+        while (c.Phase == DayPhase.Event) c.Choose(0);
+        bool card = false, sent = false, walked = false;
+        for (int i = 0; i < 300 * 30 && !s.Lift.Fixed; i++)
         {
+            card |= c.Phase == DayPhase.Event && c.Current.Title.Contains("CLEAR THE SHAFT");
+            walked |= t.Crew.Any(p => p.Deck == Outing.Deck && p.AssignedStation == CargoLift.Id);
             sent |= t.Crew.Any(p => p.AssignedStation == CargoLift.Id && p.OnStation);
             if (t.Planning) { t.SetZone(t.Crew.First(p => p.Id == "reyes"), Zone.Engineering); t.EndDay(); }
             Calm(t);
         }
-        Check("lift scene: shut on Mission 1, then clicked, a job chosen, and the engineers mend it by themselves", later && card && sent && s.Lift.Fixed, $"{later} {card} {sent} {s.Lift.Status}");
+        Check("lift scene: shut on Mission 1; then the door of 3-D is argued over and opened, a job chosen, and the engineers walk into the room and mend the lift by themselves", later && locked && asked && card && sent && walked && s.Lift.Fixed && t.Decks[Outing.Deck].Links.Any(), $"{later} {locked} {asked} {card} {sent} {walked} {s.Lift.Status}");
         s.Lift.Mend();
         for (int i = 0; i < 60 * 30 && !t.Planning; i++) Calm(t);
         Trip(t);
@@ -235,7 +298,7 @@ public static class LiftTests
         c.Choose(0);
         t.Tick(Dt);
         var trip = t.Outing;
-        bool started = trip != null && !Up() && t.CurrentDeck == 2 && trip.Party.Count == 2 && trip.Party.All(p => !t.Shown(p)) && HullMotion.Force(t.Motion) == 0f;
+        bool started = trip != null && !Up() && t.CurrentDeck == Outing.Deck && trip.Party.Count == 2 && trip.Party.All(p => !t.Shown(p)) && HullMotion.Force(t.Motion) == 0f;
         float deepest = 0f, shells = s.Shells, last = 0f; int day = s.Day; bool smooth = true, posts = true;
         for (int i = 0; i < 40 * 30 && t.Outing != null; i++)
         {

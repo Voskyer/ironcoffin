@@ -25,9 +25,9 @@ public static class TankArt
         (0, "grate_amber", "13,11 13,10 13,9 13,12 12,11 11,11"), (0, "grate", "3,8 4,8 4,9 5,9 8,6 9,6 6,1 7,1 10,1 11,1"), (0, "hazard", "2,10 3,9 4,5 12,14 11,14 15,10 14,9 3,13 4,13 5,13"),
         (0, "tread", "8,1 9,1 8,2 9,2 8,3 9,3 8,4 9,4"),
         // Deck 2: wet floor by the stalls, the galley's grating, the lane down the keel to the lift
-        (1, "drain", "2,7 2,9 3,11"), (1, "tread_plain", "2,8 2,10 3,7 3,8 3,9 3,10"), (1, "grate", "13,10 14,10 15,10"),
+        (0, "hazard", "10,14"), (1, "hazard", "10,14"), (1, "drain", "2,7 2,9 3,11"), (1, "tread_plain", "2,8 2,10 3,7 3,8 3,9 3,10"), (1, "grate", "13,10 14,10 15,10"),
         // Deck 3: the containment line round the core, the torpedo loading lane, the coamings of the belly gun and the mine chute
-        (2, "hazard", "6,7 6,8 6,9 6,10 6,11 7,11 8,11 9,11 10,11 11,11 11,10 11,9 11,8 11,7 11,6 10,6 9,6 8,6 7,6 6,6 7,7 4,14 14,13 15,13 2,10"),
+        (2, "hazard", "8,1 10,14 6,7 6,8 6,9 6,10 6,11 7,11 8,11 9,11 10,11 11,11 11,10 11,9 11,8 11,7 11,6 10,6 9,6 8,6 7,6 6,6 7,7 4,14 14,13 15,13 2,10"),
         (2, "grate_amber", "10,8 10,9 8,10 9,10"), (2, "grate", "15,9 14,9 13,9 7,2 3,10 3,11"), (2, "drain", "13,10"));
 
     static Dictionary<(int, int, int), string> Floor(params (int deck, string tile, string cells)[] rows)
@@ -71,7 +71,7 @@ public static class TankArt
         (0, 15, 8, "+ +"), (0, 15, 9, "+ cannon_b"), (0, 16, 10, "fire_control_b"),
         (0, 13, 12, "shell_hoist shell_stack"), (0, 14, 13, "cab_rounds"), (0, 3, 12, "mortar bomb_rack cab_shells"),
         (0, 3, 5, "mg_twin"), (0, 3, 6, "cab_ammo cab_tools"), (0, 11, 15, "ammo_crate mg_ring cab_ribs"),
-        (0, 5, 8, "ammo_crate"), (0, 4, 15, "cylinders cable_drum"), (0, 7, 15, "bollard crate_steel tool_cart"), (0, 12, 10, "shell_trolley"), (0, 7, 11, "sim_desk sim_rack"),
+        (0, 5, 8, "ammo_crate"), (0, 4, 15, "cylinders cable_drum"), (0, 7, 15, "bollard"), (0, 12, 10, "shell_trolley"), (0, 7, 11, "sim_desk sim_rack"),
         // Deck 2: a bed each, two double bunks, three stalls, the U of the galley with its serving counter, a staggered table
         (1, 5, 1, "+ +"), (1, 5, 2, "bunk_hale bunk_okafor"), (1, 8, 1, "+ +"), (1, 8, 2, "bunk_brandt bunk_reyes"), (1, 11, 1, "+ +"), (1, 11, 2, "bunk_tanaka bunk_volkova"),
         (1, 11, 5, "+ +"), (1, 11, 6, "bunk_pereira bunk_novak"), (1, 14, 5, "+"), (1, 14, 6, "bunk_kessler"),
@@ -89,7 +89,7 @@ public static class TankArt
         (2, 1, 7, "mask_locker"), (2, 1, 8, "rack_rad"), (2, 1, 9, "rack_hazmat cab_gas"),
         (2, 1, 10, "mine_tray"), (2, 1, 11, "cab_rounds cab_tools"),
         (2, 14, 11, "+ +"), (2, 14, 12, "+ torpedo_rack"), (2, 3, 14, "belly_gun"), (2, 3, 15, "cab_tools cab_ammo ammo_crate"),
-        (2, 4, 11, "+ +"), (2, 4, 12, "+ cargo_lift"), (2, 11, 15, "cylinders"), (2, 13, 15, "bollard"));
+        (2, 11, 15, "cylinders"), (2, 13, 15, "bollard"));
 
     static Dictionary<(int, int, int), string> Lay(params (int deck, int x, int y, string tiles)[] rows)
     {

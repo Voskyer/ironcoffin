@@ -5,7 +5,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>A trip outside, as it is seen from Deck 3 (v0.24): the party walk to the cargo lift, stand on the plate, sink into the shaft, are gone
+/// <summary>A trip outside, as it is seen in the cargo lock, room 3-D (v0.24, moved v0.25): the party walk to the cargo lift, stand on the plate, sink into the shaft, are gone
 /// for a moment, and come up again. For show only: the clock stands, no dice, no stats, nothing saved. The rescue uses the two halves by themselves.</summary>
 public sealed class Outing
 {
@@ -14,8 +14,12 @@ public sealed class Outing
     const float Boarded = Walk + Climb + 0.8f;
     /// <summary>Outline of the hole in the frame, in pixels of the picture (tools/make_lift.py cuts it).</summary>
     static readonly Vector2[] Hole = { new(15, 42), new(62, 17), new(100, 37), new(100, 48), new(64, 68) };
-    static readonly Vector2I Cell = new(5, 12);
-    static readonly Vector2 Aboard = new(4.5f, 11.45f), Foot = new(6.2f, 12.1f), Door = new(8f, 13f);
+    public static readonly int Deck = Rooms.IndexOf(CargoLift.Door);
+    /// <summary>The front cell of the lift, and from it: the middle of the plate, where people step up, and the door of the room they come in by.</summary>
+    static readonly Vector2I Cell = RoomPlans.All[Deck - Rooms.First].Props.First(p => p.Value == "props/cargo_lift").Key;
+    static readonly Vector2 Aboard = Cell + new Vector2(-0.5f, -0.55f), Foot = Cell + new Vector2(1.2f, 0.1f), Door = RoomPlans.All[Deck - Rooms.First].Exit;
+    /// <summary>What the camera looks at, and where the caption goes.</summary>
+    public static readonly Vector2 Middle = Cell - new Vector2(0.5f, 0.5f);
     static readonly Vector2[] Stand = { new(0.3f, 0.2f), new(-0.35f, 0.3f), new(-0.05f, -0.45f) };
 
     public readonly List<CrewMember> Party;
@@ -29,7 +33,7 @@ public sealed class Outing
     {
         Party = party.ToList();
         // the real people keep their posts; these are the same bodies, walking for the picture
-        _shown = Party.Select(c => new CrewMember { Id = c.Id, Name = c.Name, Body = c.Body, Uniform = c.Uniform, Color = c.Color, Deck = 2 }).ToList();
+        _shown = Party.Select(c => new CrewMember { Id = c.Id, Name = c.Name, Body = c.Body, Uniform = c.Uniform, Color = c.Color, Deck = Deck }).ToList();
         _way = way; _done = done;
         _t = way == Way.Back ? Boarded + Sink + Gone * 0.5f : 0f;
         Pose(0f);
@@ -71,7 +75,7 @@ public sealed class Outing
             var c = _shown[i];
             var facing = moving ? Facings.FromGrid((back ? -1f : 1f) * (t < Walk ? Foot - Door : spot - Foot), c.Anim.Facing) : t <= 0f ? Facing.NW : i % 2 == 0 ? Facing.SE : Facing.SW;
             c.Pos = at;
-            c.Anim.Tick(new CrewPose(moving ? CrewAction.Walk : CrewAction.Idle, facing, at, lift - Deep * Depth), 2, dt);
+            c.Anim.Tick(new CrewPose(moving ? CrewAction.Walk : CrewAction.Idle, facing, at, lift - Deep * Depth), Deck, dt);
         }
     }
 
@@ -102,7 +106,7 @@ public sealed class Outing
             float x = at.X - left, rim = top + (x < 64f ? Mathf.Lerp(42f, 68f, (x - 15f) / 49f) : Mathf.Lerp(68f, 48f, (x - 64f) / 36f));
             int cut = Depth > 0f ? Mathf.Max(0, Mathf.RoundToInt(at.Y - c.Anim.Lift - rim)) : 0;
             float sum = c.Anim.At.X + c.Anim.At.Y;
-            list.Add((c.Anim.Lift != 0f ? 16.6f + sum * 0.001f : sum + 0.05f, () => CrewDraw.Draw(ci, c, false, 0f, Colors.White.Lerp(Colors.Black, Mathf.Max(0f, Depth * 1.3f - 0.3f)), cut)));
+            list.Add((c.Anim.Lift != 0f ? Cell.X + Cell.Y - 0.4f + sum * 0.001f : sum + 0.05f, () => CrewDraw.Draw(ci, c, false, 0f, Colors.White.Lerp(Colors.Black, Mathf.Max(0f, Depth * 1.3f - 0.3f)), cut)));
         }
     }
 }
@@ -128,8 +132,8 @@ public partial class TankScene
         if (!ShowTrips && !Paced) { done?.Invoke(); return; }
         _deckBefore = CurrentDeck;
         CloseSheets();
-        if (CurrentDeck != 2) SetDeck(2);
-        View.LookAt(Iso.ToScreen(new Vector2(5.5f, 11.5f)));
+        if (CurrentDeck != Outing.Deck) SetDeck(Outing.Deck);
+        View.LookAt(Iso.ToScreen(Outing.Middle + new Vector2(1f, 0f)));
         Outing = new Outing(party, way, done);
     }
 

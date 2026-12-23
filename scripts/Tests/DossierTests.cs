@@ -109,9 +109,9 @@ public static class DossierTests
             {
                 if (c.Checking is not { Act: CrewAction.OperateStation } look) continue;
                 used.Add((c, c.GridPos));
-                strayed |= c.Deck != 2;
+                strayed |= Rooms.Main(c.Deck) != 2; // an open room on their deck is theirs to look into
                 var ahead = c.Cell + (Vector2I)look.Look.Grid();
-                noWall |= t.Decks[2].Walkable(ahead);
+                noWall |= t.Decks[c.Deck].Walkable(ahead);
             }
             sameSpot |= walkers.Where(c => c.Checking != null).GroupBy(c => c.GridPos).Any(k => k.Count() > 1);
         }

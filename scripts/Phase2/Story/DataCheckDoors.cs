@@ -27,6 +27,7 @@ public static partial class DataCheck
             var voices = RoadVoice.List(d);
             if (voices.Count < 5 || voices.Any(v => !Crew.Contains(v.Who) || v.Favours is < 0 or > 2)) Bad(file, $"{id}: 5+ voices of the crew needed, each for option 0, 1 or 2");
             if (!Crew.Contains(Sv.S(Sv.D(d, "answer"), "who")) || voices.All(v => v.Who != Sv.S(Sv.D(d, "answer"), "who"))) Bad(file, $"{id}: whoever turns out to be right has to have spoken");
+            if (Sv.S(d, "id") == CargoLift.Door && ways.All(w => DataFile.Strings(w, "needs").Length > 0)) Bad(file, $"{id}: one way must need no stores");
             foreach (var w in ways)
             {
                 string name = $"{id}/{Sv.S(w, "id")}";
@@ -38,7 +39,10 @@ public static partial class DataCheck
                 var price = Sv.D(w, "effects");
                 foreach (string store in Prices.Where(p => Sv.F(price, p) < 0f))
                     if (!DataFile.Strings(w, "needs").Contains($"{store}>={-Sv.F(price, store):0}")) Bad(file, $"{name}: takes {store} without asking for it in \"needs\"");
-                if (Prices.All(p => Sv.F(price, p) >= 0f)) Bad(file, $"{name}: a door is never free");
+                // the cargo lock is the way out of the hull: a crew with nothing must be able to open it too, and pays in standing
+                bool free = Prices.All(p => Sv.F(price, p) >= 0f);
+                if (free && (Sv.S(d, "id") != CargoLift.Door || Sv.F(price, "compliance") >= 0f)) Bad(file, $"{name}: a door is never free");
+                if (free && w.ContainsKey("requires")) Bad(file, $"{name}: a poor crew may be stuck inside for ever");
             }
         }
 

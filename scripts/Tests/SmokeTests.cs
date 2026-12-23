@@ -42,8 +42,8 @@ public static class SmokeTests
             ("data", DataTests.Run), ("layout", LayoutTests.Run), ("plates", PlateTests.Run), ("overhaul", OverhaulTests.Run), ("titan", TitanTests.Pure), ("hull", HullTests.Pure),
             ("polish", PolishTests.Pure), ("route", RouteTests.Run), ("ground", GroundTests.Run), ("campaign", CampaignTests.Pure), ("holo", HoloTests.Pure), ("gait", GaitTests.Pure), ("crew", CrewAnimTests.Pure), ("looks", LookTests.Pure),
             ("stewards", StewardAnimTests.Pure), ("story", StoryTests.Run), ("duty", DutyTests.Pure), ("week", DutyTests.Week), ("minds", StewardMindTests.Run),
-            ("rooms", RoomTests.Pure), ("quests", DoorTests.Pure), ("sights", SightTests.Run), ("mercy", MercyTests.Pure), ("wreck", MercyLootTests.Pure), ("lift", LiftTests.Pure), ("launch", () => InfraTests.Launch(main)), ("ship", () => { CarryMath(); Layouts(); Scramble(main); TankSmokeTests.Run(main); }), ("opening", () => TitanTests.Opening(main)),
-            ("doors", () => RoomTests.Run(main)), ("mission", () => MissionTests.Run(main)), ("walking", () => GaitTests.Run(main)), ("mission1", () => CampaignTests.Run(main)), ("rescue", () => MercyTests.Run(main)), ("travel", () => TravelTests.Run(main)), ("jobs", () => JobTests.Run(main)), ("liftrun", () => LiftTests.Run(main)),
+            ("rooms", RoomTests.Pure), ("quests", DoorTests.Pure), ("sights", SightTests.Run), ("mercy", MercyTests.Pure), ("wreck", MercyLootTests.Pure), ("lift", LiftTests.Pure), ("cage", CrewLiftTests.Pure), ("launch", () => InfraTests.Launch(main)), ("ship", () => { CarryMath(); Layouts(); Scramble(main); TankSmokeTests.Run(main); }), ("opening", () => TitanTests.Opening(main)),
+            ("doors", () => RoomTests.Run(main)), ("mission", () => MissionTests.Run(main)), ("walking", () => GaitTests.Run(main)), ("mission1", () => CampaignTests.Run(main)), ("rescue", () => MercyTests.Run(main)), ("travel", () => TravelTests.Run(main)), ("crewlift", () => CrewLiftTests.Run(main)), ("jobs", () => JobTests.Run(main)), ("liftrun", () => LiftTests.Run(main)),
         };
         // `--only=route,campaign` runs those parts alone, for working on one thing; the whole list is what counts
         string only = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--only="))?["--only=".Length..];
@@ -92,7 +92,7 @@ public static class SmokeTests
         }
         var tank = TankLayout.BuildDecks();
         var from = GridPos.Of(2, TankLayout.ArrivalCells[0]);
-        foreach (var s in TankLayout.BuildStations())
+        foreach (var s in TankLayout.BuildStations().Where(s => !Rooms.Is(s.Deck))) // the cargo lift is behind a locked door: RoomTests and LiftTests walk there
             Check($"tank: {s.Name} reachable from Deck 3 hatch",
                 s.Access.All(a => tank[s.Deck].Walkable(a) && Pathfinder.FindPath(tank, from, GridPos.Of(s.Deck, a)).Count > 0));
     }

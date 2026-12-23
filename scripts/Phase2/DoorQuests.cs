@@ -87,7 +87,7 @@ public static class DoorQuests
         s.Story.Flags.Add(Rooms.Flag(door));
         s.DoorOpened?.Invoke(door);
         card.ShowOutcome = true;
-        card.Then = door == Hideout.Door ? Hideout.Breach(s) : door == Vault ? StoryData.Card(s, StoryData.Event("vault_open"), "door") : null;
+        card.Then = door == CargoLift.Door ? s.Lift.Card() : door == Hideout.Door ? Hideout.Breach(s) : door == Vault ? StoryData.Card(s, StoryData.Event("vault_open"), "door") : null;
         string said = s.Fill(Rooms.Reveal(door));
         var talk = Of(door);
         if (s.Living.FirstOrDefault(c => c.Id == talk.RightWho) is not { } right) return said;
@@ -122,11 +122,11 @@ public static class DoorQuests
         return s.Fill(way.Plan) + $"\n\nNEXT: {way.Job}. {TankLayout.NameOf(way.Post)}, {Watches(s, way)} watch{(Watches(s, way) == 1 ? "" : "es")}. Somebody in that zone will see to it.";
     }
 
-    /// <summary>The door the crew bring up by themselves after breakfast: one a morning, each door once, Yard Access first because something in it makes noises.</summary>
+    /// <summary>The door the crew bring up by themselves after breakfast: one a morning, each door once, the cargo lock first because nobody can go outside until it is open, then Yard Access because something in it makes noises.</summary>
     public static GameEvent Morning(TankSim s)
     {
         if (s.AtStations || s.StandingDown) return null;
-        var next = TankLayout.Doors.Select(d => d.id).Where(id => Stage(s, id) == DoorStage.Undiscussed && !s.Doors.ContainsKey(id)).OrderBy(id => id != Hideout.Door).ThenBy(Rooms.Missions).FirstOrDefault();
+        var next = TankLayout.Doors.Select(d => d.id).Where(id => Stage(s, id) == DoorStage.Undiscussed && !s.Doors.ContainsKey(id)).OrderBy(id => id != CargoLift.Door).ThenBy(id => id != Hideout.Door).ThenBy(Rooms.Missions).FirstOrDefault();
         if (next == null) return null;
         Asked(s, next);
         return Debate(s, next);
@@ -146,7 +146,15 @@ public static class DoorQuests
             string door = group.First();
             var way = Way(s, door);
             Work(s, door).Done++;
-            if (Stage(s, door) != DoorStage.Working) s.Say($"{Rooms.Label(door)}: {way.Done}");
+            if (Stage(s, door) == DoorStage.Working) continue;
+            s.Say($"{Rooms.Label(door)}: {way.Done}");
+            // the way outside is not left waiting until the Commander happens to pass
+            if (door == CargoLift.Door && Stage(s, door) == DoorStage.Ready) 
+            {
+                var card = Bulkheads.Card(s, Bulkheads.All.First(b => b.Id == door));
+                card.Options.RemoveAt(0); // they have had their ear to it all watch
+                s.Events.Enqueue(card);
+            }
         }
     }
 

@@ -22,6 +22,7 @@ public static class DoorTests
         for (int i = 0; i < missions; i++) s.March.Done.Add("test" + i);
         s.Fuel = s.SpareParts = 9f; s.Coolant = 90f; s.Heat = 35f;
         s.StaffCount = _ => 0;
+        s.Story.Flags.Remove(Rooms.Flag(CargoLift.Door)); // the other tests start with the cargo lift mended, which opens its room
         return s;
     }
 
@@ -74,14 +75,15 @@ public static class DoorTests
                 if (DoorQuests.Stage(s, door) != DoorStage.Ready || !Openable(s, door)) { bad.Add($"{door}/{plan.Id}: work done and paid for, still shut"); continue; }
                 // each store it asks for, one at a time, is really needed
                 (s.Fuel, s.SpareParts, s.Coolant) = (0f, 0f, 0f);
-                if (Openable(s, door) || Card(s, door).Options[1].Hint != plan.Lack) bad.Add($"{door}/{plan.Id}: opens with empty stores");
+                bool free = plan.Needs.Length == 0; // the pins of 3-D: the one door that can always be opened, or nobody would ever get out
+                if (!free && (Openable(s, door) || Card(s, door).Options[1].Hint != plan.Lack)) bad.Add($"{door}/{plan.Id}: opens with empty stores");
                 (s.Fuel, s.SpareParts, s.Coolant) = (9f, 9f, 90f);
                 Card(s, door).Options[1].Apply();
                 float Paid(string k) => -Sv.F(plan.Effects, k);
-                if (!Rooms.Open(s, door) || s.Fuel != 9f - Paid("fuel") || s.SpareParts != 9f - Paid("spares") || s.Coolant != 90f - Paid("coolant") || s.Fuel + s.SpareParts + s.Coolant >= 108f) bad.Add($"{door}/{plan.Id}: the price was not taken");
+                if (!Rooms.Open(s, door) || s.Fuel != 9f - Paid("fuel") || s.SpareParts != 9f - Paid("spares") || s.Coolant != 90f - Paid("coolant") || !free && s.Fuel + s.SpareParts + s.Coolant >= 108f) bad.Add($"{door}/{plan.Id}: the price was not taken");
             }
         }
-        Check("doors: none of the eight opens before the crew have talked, done the job and paid, by either way", bad.Count == 0, string.Join("; ", bad.Take(6)));
+        Check("doors: none of the nine opens before the crew have talked, done the job and paid, by either way", bad.Count == 0, string.Join("; ", bad.Take(6)));
 
         var hot = Rich(4);
         Prepare(hot, "3b");

@@ -112,8 +112,8 @@ public static class DutyTests
         foreach (var c in t.Crew) c.Zone = Zone.Engineering;
         t.Replan();
         t.SetZone(a, Zone.Engineering);
-        for (int i = 0; i < 30 * 25; i++) t.Tick(1.0 / 30.0);
-        Check("zones: people on rounds keep moving about their own deck", t.Crew.Where(c => c.IsHuman && !c.IsDead && t.Sim.OnRounds(c, 0)) is var walkers && walkers.Any() && walkers.All(c => c.Deck == 2));
+        for (int i = 0; i < 30 * 45; i++) t.Tick(1.0 / 30.0); // nine people, four to a lift
+        Check("zones: people on rounds keep moving about their own deck", t.Crew.Where(c => c.IsHuman && !c.IsDead && t.Sim.OnRounds(c, 0)) is var walkers && walkers.Any() && walkers.All(c => Rooms.Main(c.Deck) == 2));
 
         Check("orders: an emergency order can send someone to the hatch", t.Assign(a, t.StationById("hullhatch")) && a.Forced == "hullhatch" && a.AssignedStation == "hullhatch" && a.Zone == Zone.Engineering);
         t.Replan();

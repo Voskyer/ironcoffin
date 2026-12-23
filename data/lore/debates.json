@@ -678,6 +678,89 @@
         "who": "kessler",
         "text": "Kessler was right. It was a leash. There is even a place where it hooks on."
       }
+    },
+    {
+      "id": "3d",
+      "title": "THE TABLE: WHO LOCKS THE WAY OUT?",
+      "text": "The cargo lift is the only way down to the ground and back up, and it is behind Bulkhead 3-D, and Bulkhead 3-D is locked. {survivor} has already been to look. The bars are on our side and so is the lock. It is the key that is missing. Until somebody gets in there, nobody aboard can go outside at all.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Give me the torch and ten minutes. Then give me the lift, because I can hear from here that it's broken too."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "The hinges are on our side as well. You just knock the pins up. My gran did it to a bank."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "We have very little cutting fuel, and that door has six perfectly good hinge pins. Use a hammer."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Two bars and a seal. On the inside. That isn't there to keep anything out."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "It was secured for transit, and we are in transit. I'd like us to have a reason before we break a seal."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "If somebody is lying hurt out there, I need to be able to reach them. I don't mind how you open it. I mind when."
+        }
+      ],
+      "ways": [
+        {
+          "id": "torch",
+          "label": "BURN THE BARS OFF",
+          "hint": "1 watch at the torpedo rack, then 1 cutting fuel",
+          "plan": "The torch it is. The torpedoes are three metres from that door, so first somebody has to lash them down and put a wet blanket over them.",
+          "post": "torpedo",
+          "watches": 1,
+          "job": "Lash the torpedoes down before anybody lights a torch",
+          "done": "The torpedoes are tucked in like children. You can light the torch.",
+          "open": "BURN THE BARS OFF",
+          "cost": "Uses 1 cutting fuel. Noise +4",
+          "needs": [
+            "fuel>=1"
+          ],
+          "lack": "You need 1 cutting fuel.",
+          "effects": {
+            "fuel": -1,
+            "noise": 4
+          }
+        },
+        {
+          "id": "pins",
+          "label": "KNOCK THE HINGE PINS OUT",
+          "hint": "1 watch at the suit rack. Uses no stores. Loud. Compliance -4",
+          "plan": "A hammer, a punch, and six pins as thick as a thumb. The cold comes through that door, so whoever does it will want one of the suits off the rack.",
+          "post": "cbrn",
+          "watches": 1,
+          "job": "Get a suit ready and knock the hinge pins up",
+          "done": "Five pins are out and lying in a row on the deck. The last one is loose.",
+          "open": "KNOCK THE LAST PIN OUT",
+          "cost": "Uses no stores. Noise +8, compliance -4",
+          "needs": [],
+          "lack": "This way needs nothing from the stores.",
+          "effects": {
+            "noise": 8,
+            "compliance": -4
+          }
+        }
+      ],
+      "shut": "LEAVE IT LOCKED FOR NOW",
+      "shut_text": "All right. Nobody goes outside, then. {survivor} hangs their coat back up. It had been on the back of the chair all through breakfast.",
+      "answer": {
+        "who": "kessler",
+        "text": "Kessler was right. The seal on the box is stamped on the side that faces us."
+      }
     }
   ]
 }

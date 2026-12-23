@@ -7,7 +7,7 @@ using static IronCoffin.Tests.SmokeTests;
 
 namespace IronCoffin.Tests;
 
-/// <summary>The eight rooms behind the sealed doors (v0.19): real places on the grid, each different, shut until they are paid for,
+/// <summary>The nine rooms behind the sealed doors (v0.19): real places on the grid, each different, shut until they are paid for,
 /// joined to their deck afterwards, and remembered.</summary>
 public static class RoomTests
 {
@@ -38,7 +38,7 @@ public static class RoomTests
             }
             used[plan.Door] = plan.Props.Values.Where(v => v != TankArt.Covered).ToHashSet();
         }
-        Check("rooms: eight real rooms, every floor cell reachable from the door, everything in them within reach", bad.Count == 0 && RoomPlans.All.Length == 8, string.Join("; ", bad.Take(5)));
+        Check("rooms: nine real rooms, every floor cell reachable from the door, everything in them within reach", bad.Count == 0 && RoomPlans.All.Length == 9, string.Join("; ", bad.Take(5)));
 
         // not copies of one another: at most a few things in common, never the same plan, walls or light
         bad.Clear();
@@ -56,13 +56,14 @@ public static class RoomTests
         r.Morning(_ => OrderReply.Defy);
         var s = r.Sim;
         s.March.Done.Clear();
+        s.Story.Flags.Remove(Rooms.Flag(CargoLift.Door)); // the tests start with the cargo lift mended, and so with its room open
         string At(int missions)
         {
             while (s.March.Done.Count < missions) s.March.Done.Add("test" + s.March.Done.Count);
             return string.Join(" ", TankLayout.Doors.Where(d => DoorQuests.Stage(s, d.id) != DoorStage.Sealed).Select(d => d.id));
         }
         var steps = new[] { At(0), At(1), At(2), At(3), At(4) };
-        Check("rooms: all shut in Mission 1, then the crew may turn to them mission by mission", steps.SequenceEqual(new[] { "", "1c 3c", "1a 1c 2b 3a 3c", "1a 1b 1c 2a 2b 3a 3c", "1a 1b 1c 2a 2b 3a 3b 3c" }), string.Join(" / ", steps));
+        Check("rooms: all shut in Mission 1, then the crew may turn to them mission by mission", steps.SequenceEqual(new[] { "", "1c 3c 3d", "1a 1c 2b 3a 3c 3d", "1a 1b 1c 2a 2b 3a 3c 3d", "1a 1b 1c 2a 2b 3a 3b 3c 3d" }), string.Join(" / ", steps));
         // stripping the yard's welding cart pays for the next doors, so a crew without spares is never locked out for good
         Check("rooms: the yard's own welding cart holds the parts and the fuel for the next doors", Rooms.Features(Rooms.IndexOf("3c")).Any(f => Sv.F(Sv.D(f, "effects"), "spares") >= 2f && Sv.F(Sv.D(f, "effects"), "fuel") >= 2f));
 

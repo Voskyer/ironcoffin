@@ -87,7 +87,7 @@ public partial class TankScene
         : c.Dormant ? $"{c.Name} is dormant. Swap in a battery." : null;
 
     /// <summary>The zone a click means: living spaces are for resting, a bay is for docking, anything else is that deck's work.</summary>
-    static Zone ZoneFor(int deck, Station s) => s != null && (s.Living || s.StewardDock) ? Zone.OffDuty : (Zone)deck;
+    static Zone ZoneFor(int deck, Station s) => s != null && (s.Living || s.StewardDock) ? Zone.OffDuty : (Zone)Rooms.Main(deck);
 
     /// <summary>Planning: ask AutoDuty who would stand where first thing, and send them there. Off-duty people drift to the living spaces.</summary>
     public void Replan()
@@ -100,7 +100,7 @@ public partial class TankScene
         foreach (var c in Crew.Where(c => !c.Inert))
         {
             // a core over the red line is run to, not walked to
-            if (c.IsHuman) c.Speed = c.Post?.Deck == 2 && AutoDuty.ReactorCrisis(Sim) ? ShiftChangeSpeed : WalkSpeed;
+            if (c.IsHuman) c.Speed = c.Post is { } job && Rooms.Main(job.Deck) == 2 && AutoDuty.ReactorCrisis(Sim) ? ShiftChangeSpeed : WalkSpeed;
             if (c.Post is { } post) { if (!Wandering(c)) SendTo(c, post); continue; }
             c.OnStation = false;
             if (c.IsSteward || Sim.OnRounds(c, 0)) continue; // Patrol walks them

@@ -59,7 +59,7 @@ public partial class TankScene
         foreach (var l in _put) l.Visible = true;
         _cam.MakeCurrent();
         MercyBook.Settle(Sim, result);
-        SetDeck(2);
+        SetDeck(Outing.Deck);
         StartTrip(Rescuers(), Outing.Way.Back); // up on the lift they went down on
         _shake = 14f * Settings.Rumble;
         Sfx?.Play("thud", 2f, 0.6f);

@@ -275,8 +275,8 @@ public static class MercyTests
         for (int i = 0; i < 90 && t.Away != null; i++) away.Tick(Dt);
         Audio.Sfx.I.Played -= Ear;
         for (int i = 0; i < 5; i++) t.Tick(Dt);
-        bool back = t.Away == null && t.Visible && t.ProcessMode == Node.ProcessModeEnum.Inherit && t.CurrentDeck == 2 && t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Title.StartsWith("EVERYBODY");
-        Check("rescue scene: when the hatch shuts the hull is back as it was, on Deck 3, with the card of who came out", back, $"{t.Cycle.Phase} {t.Cycle.Current?.Title}");
+        bool back = t.Away == null && t.Visible && t.ProcessMode == Node.ProcessModeEnum.Inherit && t.CurrentDeck == Outing.Deck && t.Cycle.Phase == DayPhase.Event && t.Cycle.Current.Title.StartsWith("EVERYBODY");
+        Check("rescue scene: when the hatch shuts the hull is back as it was, in the cargo lock where the lift comes up, with the card of who came out", back, $"{t.Cycle.Phase} {t.Cycle.Current?.Title}");
         t.Cycle.Choose(0);
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
         t.SetDeck(Passengers.Deck);

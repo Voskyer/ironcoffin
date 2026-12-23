@@ -56,7 +56,7 @@ public partial class TankScene
         c.SetPath(path);
         Replan();
         Sfx?.Play(c.IsSteward ? "servo" : "bark", -10f, c.IsSteward ? 1f : 1.3f);
-        Hint = $"EMERGENCY ORDER: {c.Name.ToUpper()} -> {s.Name} (deck {s.Deck + 1}), today only.";
+        Hint = $"EMERGENCY ORDER: {c.Name.ToUpper()} -> {s.Name} ({Rooms.Where(s.Deck).ToLower()}), today only.";
         return true;
     }
 
@@ -233,7 +233,7 @@ public partial class TankScene
             else Refuse($"{door.Name} is shut. Click it with nobody selected to see what it would take to open it.");
             return;
         }
-        if (Rooms.Is(CurrentDeck)) { ClickRoom(world, cell); return; }
+        if (Rooms.Is(CurrentDeck) && st == null) { ClickRoom(world, cell); return; }
         if (Selected == null || !Planning) { if (st != null) Use(st); return; } // nobody picked: the Commander goes to look
         if (st is { StewardDock: true } && !Selected.IsSteward) { InspectBay(); return; }
         if (emergency && st != null)

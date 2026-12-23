@@ -22,7 +22,7 @@ public sealed class RoomPlan
     public Dictionary<Vector2I, string> Props = new();
 }
 
-/// <summary>The eight rooms. The same rules as the decks: no plain rectangles (each has the hull's chamfer at its far corner), no clone blocks
+/// <summary>The nine rooms. The same rules as the decks: no plain rectangles (each has the hull's chamfer at its far corner), no clone blocks
 /// (every cell is chosen, LayoutTests checks), tall fixtures on the far walls, a kerb on the near ones.</summary>
 public static class RoomPlans
 {
@@ -145,6 +145,20 @@ public static class RoomPlans
             " #########",
         }, "3,1 cab_tools | 6,2 room_yarddoor | 8,1 room_winch | 1,3 room_weldcart | 4,4 room_nameplates | 5,3 crate_rust room_crates | 1,5 room_bedroll | 1,6 room_bedroll_b | 5,6 cable_drum | 8,7 bollard",
             (new(2f, 4f), "f2c45a", 56f), (new(6.4f, 3.6f), "a52522", 60f)),
+
+        // the cargo lock: the only way out of the hull (CargoLift.cs, TankOuting.cs). The row from the gap in the kerb to the plate stays clear.
+        Room(CargoLift.Door, new(9, 4), Work, "RRAXEUHGIJ", "RQHVEGPR", new(1.02f, 1.10f, 1.22f), new[]
+        {
+            "  ########",
+            " ##oo..oo#",
+            "##.......#",
+            "#...OO...#",
+            "#o..OO....",
+            "#o.......#",
+            "##..o..o.#",
+            " #########",
+        }, "3,1 room_bootrack room_hookscale | 7,1 room_wardrobe room_relay | 5,4 cargo_lift | 1,4 room_heater | 1,5 cab_tools | 4,6 room_kit | 7,6 crate_steel",
+            (new(5f, 4.4f), "d9952e", 84f), (new(1.8f, 4.6f), "f2c45a", 40f)),
     };
 
     static RoomPlan Room(string door, Vector2I exit, string[] floor, string back, string left, Color light, string[] rows, string props, params (Vector2, string, float)[] lamps)

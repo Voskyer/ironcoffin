@@ -12,6 +12,11 @@ public sealed class DeckGrid
     /// <summary>Floor cells somebody may end up in but never cut across: the seat of a machine that is bolted there.</summary>
     public System.Collections.Generic.HashSet<Vector2I> Reserved = new();
 
+    /// <summary>The only way in and out of the lift cells: the cell inside the gate and the one in front of it. None = open on all sides.</summary>
+    public (Vector2I inside, Vector2I front)? Gate;
+    /// <summary>May somebody step between these two cells? Only a lift cage with a gate says no.</summary>
+    public bool Passable(Vector2I a, Vector2I b) => Gate is not { } g || At(a) == 'L' == (At(b) == 'L') || (a, b) == g || (b, a) == g;
+
     /// <summary>Which of the stacked decks this plan is on.</summary>
     public int Level;
     /// <summary>Open doors: stepping off this cell leads to a cell of another plan (Phase2/Rooms.cs).</summary>

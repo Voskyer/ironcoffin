@@ -145,6 +145,8 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 
 ## The cargo lift (`lore/lift.json`)
 
+It stands in room 3-D. The door in front of it is `3d` in `doors.json`, `rooms.json` and `debates.json`; one of its two ways must need no stores, because a crew that cannot open it can never go outside.
+
 `jobs`, in order: `{ "id", "title", "text", "work", "done", "voices", "ways" }`. A way: `label hint text`, `watches` somebody must be at the lift, `needs` and `effects` (paid when the work starts). The LAST way of each job must need nothing. `blocked` = what a greyed option says, `notice` / `waiting` = the line on the morning terminal, `running` / `fixed` = what is said afterwards, `reward` = effects when it runs.
 
 ## Rooms behind the sealed doors (`lore/rooms.json`)

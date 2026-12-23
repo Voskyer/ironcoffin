@@ -13,7 +13,7 @@ public static class LayoutTests
 {
     public static void Run()
     {
-        var decks = TankLayout.BuildAll(); // the three decks and the eight rooms behind the sealed doors
+        var decks = TankLayout.BuildAll(); // the three decks and the nine rooms behind the sealed doors
         var bad = new List<string>();
         int stations = 0;
         for (int d = 0; d < decks.Count; d++)

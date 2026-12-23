@@ -5,7 +5,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>The Pale Anchor: three stacked, windowless iso decks linked by a lift shaft ('L', same cells on every deck).
+/// <summary>The Pale Anchor: three stacked, windowless iso decks linked by the crew lift ('L', the same four cells on every deck, entered only through its gate: CrewLift.cs).
 /// No deck is a rectangle: each is a cross-section of the same war hull, bow at the far end (-y), tapered at the prow, swelling amidships and
 /// narrowing again (HullForm.cs draws the armour round it). Nothing stands in a plain row: stations are L, U and J shaped clusters pulled into the room, with loose
 /// gear between them (lower-case letters: clutter nobody mans). What people do at each is in TankStations.cs, what it looks like in TankArt.cs.</summary>
@@ -31,9 +31,9 @@ public static class TankLayout
         "#A..........h...G#",
         "###....II......###",
         "  #JJJ.......NN#",
-        "  #.....LL....N#",
+        "  #...........N#",
         "  #.....LL.....#",
-        "  ##cd.bot.ZZZ##",
+        "  ##cd.bLL.ZZZ##",
         "   ############",
     };
 
@@ -54,9 +54,9 @@ public static class TankLayout
         "#S.....TTTT.....F#",
         "#SS...........FFF#",
         "#k...............#",
-        "###DD...LL...EE###",
+        "###DD........EE###",
         "  #D....LL...EE#",
-        "  #D..g...PP.Ec#",
+        "  #D..g.LLPP.Ec#",
         "  ##############",
     };
 
@@ -74,11 +74,11 @@ public static class TankLayout
         "#U.....KKK...VVVV#",
         "#UU....KKK......V#",
         "#N.....K..K......#",
-        "#NN.OO........TT.#",
-        "#...OO........TT.#",
-        "#.......LL.......#",
+        "#NN...........TT.#",
+        "#.............TT.#",
+        "#................#",
         "###m....LL.....###",
-        "  #mmt.....c.b.#",
+        "  #mmt..LL.c.b.#",
         "  ##############",
     };
 
@@ -92,7 +92,7 @@ public static class TankLayout
     {
         (0, new(2, 6), "1a"), (0, new(3, 3), "1b"), (0, new(2, 14), "1c"),
         (1, new(7, 0), "2a"), (1, new(2, 6), "2b"),
-        (2, new(1, 5), "3a"), (2, new(0, 12), "3b"), (2, new(3, 3), "3c"),
+        (2, new(1, 5), "3a"), (2, new(0, 12), "3b"), (2, new(3, 3), "3c"), (2, new(8, 0), CargoLift.Door),
     };
 
     /// <summary>The armoured viewing slit of the bridge: these wall cells of Deck 1, side by side, carry the forward screen (ForwardScreen.cs).
@@ -105,12 +105,12 @@ public static class TankLayout
     public static string NameOf(string id) => (_named ??= BuildStations()).FirstOrDefault(s => s.Id == id)?.Name ?? id;
     /// <summary>The decks as drawn above and the rooms after them, for code that only needs to look at the plan.</summary>
     public static List<DeckGrid> Plan => _decks ??= BuildAll();
-    /// <summary>The three decks, then the eight rooms behind their sealed doors.</summary>
+    /// <summary>The three decks, then the nine rooms behind their sealed doors.</summary>
     public static List<DeckGrid> BuildAll() => BuildDecks().Concat(Rooms.Build()).ToList();
 
     public static List<DeckGrid> BuildDecks() => new()
     {
-        new DeckGrid(DeckNames[0], Deck1) { Reserved = SimBay.Cells.ToHashSet() }, new DeckGrid(DeckNames[1], Deck2) { Level = 1 }, new DeckGrid(DeckNames[2], Deck3) { Level = 2 },
+        new DeckGrid(DeckNames[0], Deck1) { Reserved = SimBay.Cells.ToHashSet(), Gate = CrewLift.Gate }, new DeckGrid(DeckNames[1], Deck2) { Level = 1, Gate = CrewLift.Gate }, new DeckGrid(DeckNames[2], Deck3) { Level = 2, Gate = CrewLift.Gate },
     };
 
     public static List<Station> BuildStations() => TankStations.Build();

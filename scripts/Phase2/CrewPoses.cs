@@ -69,6 +69,7 @@ public static class CrewPoses
 
     public static CrewPose For(TankScene t, CrewMember c)
     {
+        if (t.Car.Pose(c) is { } riding) return riding;
         if (c.IsSteward) return StewardLook.Pose(t, c);
         if (c.IsMoving) return new(c.Burdened ? CrewAction.Carry : CrewAction.Walk, c.Facing, c.Pos);
         var cell = c.Cell;
