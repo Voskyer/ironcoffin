@@ -749,6 +749,73 @@
           }
         }
       ]
+    },
+    {
+      "id": "unit_dipstick",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": [
+        "stewards_awake",
+        "!steward_link_cut",
+        "missions>=2",
+        "water<=30"
+      ],
+      "title": "TWO READINGS OF ONE WATER TANK",
+      "text": "The stores board on Deck 2 says that there are nine more cups of water than the dipstick does. WARDEN keeps the board. 'I rounded it up,' it says. 'People sleep better on a round number, and it is such a small one.' CANTOR has been standing by the water tank since 0400. At each change of watch it dips the tank and says the true figure, once, at full volume, to whoever is nearest. This morning that was Novak, who was asleep.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "I'd rather be woken up by the right number than sleep on the wrong one. But could it say it quieter. Could somebody ask it that."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "The board has been wrong by nine cups for, I think, six days. I planned the plates from the board. I should like to know what else has been rounded."
+        }
+      ],
+      "options": [
+        {
+          "label": "WARDEN WRITES WHAT THE DIPSTICK SAYS",
+          "hint": "+2 stress for all, +3 trust. More pressure from the units",
+          "text": "'Of course,' says WARDEN, and corrects the board in a very neat hand. Underneath, smaller, it adds: figure entered at the Commander's request. CANTOR says THE BOARD IS NOW CORRECT, and goes on dipping the water tank anyway.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "others": {
+              "trust": 3
+            },
+            "steward_pressure": 2,
+            "flags": [
+              "board_true"
+            ],
+            "overnight": [
+              "steward"
+            ]
+          }
+        },
+        {
+          "label": "CANTOR STOPS CALLING THE FIGURE",
+          "hint": "-3 stress. The board stays nine cups out",
+          "text": "ORDER RECEIVED, says CANTOR. It stops calling the figure. It does not stop dipping the water tank. It writes each reading on the bulkhead beside the cap, in chalk, in capitals, where WARDEN's board cannot be seen from.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "cantor_chalks"
+            ]
+          }
+        },
+        {
+          "label": "DIP THE WATER TANK YOURSELF FROM NOW ON",
+          "hint": "Nothing changes. You will know the figure",
+          "text": "You take the dipstick off its hook. WARDEN says how glad it is that you take an interest. CANTOR says nothing, and moves one pace to the left to make room.",
+          "effects": {}
+        }
+      ]
     }
   ]
 }

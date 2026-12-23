@@ -484,6 +484,73 @@
           }
         }
       ]
+    },
+    {
+      "id": "ledger_water_column",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "ledger_names",
+        "missions>=3",
+        "water<=24"
+      ],
+      "title": "THE COLUMN NOBODY READ",
+      "text": "The water is low, so Volkova has been through the Captain's Ledger again, looking for how the Small Mercy managed. There is a column down the right of every page that nobody read, because it is only numbers. It is her water issue, week by week. In six years it was cut thirty-one times, always by a quarter, always for one week. Volkova has laid the dates beside the other list. Each cut starts the day after the Small Mercy came near another crew. The issue went back to normal when she was alone again.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Our last drop was a full one. We have met nobody since the Small Mercy went down. I would like both of those written beside each other, and dated."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "A cut after a meeting can be many things. Two hulls in one place drink from one depot. I would not build on it. I would not forget it either."
+        }
+      ],
+      "options": [
+        {
+          "label": "START OUR OWN COLUMN",
+          "hint": "-3 compliance, +3 trust. Filed as evidence",
+          "text": "Volkova rules a line down the right of the stores book and writes in every drop since the first one, with who was near us that week. It takes her an hour. There are only a few rows yet. She leaves a great deal of room underneath.",
+          "effects": {
+            "compliance": -3,
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "proof_water_column"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "water_column",
+              "source": "CAPTAIN'S LEDGER / STORES BOOK",
+              "title": "THIRTY-ONE SHORT WEEKS",
+              "text": "The Small Mercy's water issue was cut by a quarter for one week, thirty-one times. Each cut began the day after she came near another crew.",
+              "claim": "A.E.G.I.S.: ISSUE IS SET BY DEPOT STOCK AND ROUTE LENGTH.",
+              "note": "Volkova now keeps the same column for this hull."
+            }
+          }
+        },
+        {
+          "label": "ASK A.E.G.I.S. HOW AN ISSUE IS SET",
+          "hint": "+2 compliance. An answer, of a kind",
+          "text": "ISSUE IS SET BY DEPOT STOCK AND ROUTE LENGTH, it prints. Then, after eleven minutes, a second line that nobody asked for: CREW ARE REMINDED THAT STORES BOOKS ARE NOT A PERSONAL RECORD.",
+          "effects": {
+            "compliance": 2,
+            "crew": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "label": "CLOSE THE BOOK. COUNT THE CANS INSTEAD",
+          "hint": "Nothing changes",
+          "text": "There are fewer cans than anybody would like and that is a problem that can be worked on. The ledger goes back in the coat.",
+          "effects": {}
+        }
+      ]
     }
   ]
 }

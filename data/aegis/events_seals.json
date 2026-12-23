@@ -263,6 +263,71 @@
           }
         }
       ]
+    },
+    {
+      "id": "vault_empty_racks",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": [
+        "vault_found",
+        "!vault_sealed",
+        "missions>=2",
+        "shells<=1"
+      ],
+      "title": "ONE SHELL IN THE RACKS, 212 BEHIND THE WIRE",
+      "text": "The ready racks beside the guns hold one shell. Brandt has been standing in the door of 1-C for some time. Behind the wire there are 212, greased, in rows, each with a lead to the terminal. The book still says that this hull was issued six. 'I am not asking for the room,' Brandt says. 'I am asking for three. I will sign for them in my own name.'",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "A gun crew with one round is a crew that carries a bucket. Three shells. Let it print whatever it prints."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Every shell you lift off that wire is a line on a list we cannot read. I would rather know what the list is for before we shorten it."
+        }
+      ],
+      "options": [
+        {
+          "label": "TAKE THREE OFF THE WIRE",
+          "hint": "+3 shells, -6 compliance",
+          "text": "Reyes unclips them one at a time. The terminal prints a line for each: NOTED. NOTED. NOTED. Nothing else happens. Brandt carries them forward two decks without using the lift, one on each shoulder and then back for the third.",
+          "effects": {
+            "shells": 3,
+            "compliance": -6,
+            "flags": [
+              "vault_drawn"
+            ],
+            "who": {
+              "brandt": {
+                "trust": 4
+              }
+            }
+          }
+        },
+        {
+          "label": "ASK A.E.G.I.S. FOR AN ISSUE FROM 1-C",
+          "hint": "+2 compliance. No shells",
+          "text": "STORES IN 1-C ARE NOT CREW STORES, it prints. Brandt reads it twice and then asks, quite politely, whose they are. That question is not answered. The next drop is still two days off.",
+          "effects": {
+            "compliance": 2,
+            "flags": [
+              "proof_not_crew_stores"
+            ],
+            "others": {
+              "trust": -2
+            }
+          }
+        },
+        {
+          "label": "LEAVE THEM. PACK AMMO INTO SHELLS INSTEAD",
+          "hint": "Nothing changes. The magazine can still pack one a day",
+          "text": "Brandt nods, shuts the door of 1-C with a foot, and goes to the magazine to press bolter rounds into a casing, which takes four of them and most of a watch.",
+          "effects": {}
+        }
+      ]
     }
   ]
 }

@@ -430,6 +430,75 @@
           }
         }
       ]
+    },
+    {
+      "id": "stow_drip_tray",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": [
+        "stow_here",
+        "!stow_hidden",
+        "missions>=2",
+        "water<=20"
+      ],
+      "title": "HOW THE LAST CREW DRANK",
+      "text": "Pell has watched the level in the water tank fall for three days and said nothing. Tonight he takes Reyes down to Deck 3 and shows her a tray bolted under the coolant return, behind a panel that looks welded and is not. 'She sweats there,' he says. 'A cup a watch if you run her warm. We lived eleven weeks on that tray, seven of us, then five.' Strand does not come down. She says that she knows what the tray looks like.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "It's clean water. It comes off the outside of the pipe, not the inside. It costs coolant, because you have to let the core run warmer to make it sweat."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Seven, then five, on a cup a watch. Do not ask him at the table who stopped drinking first. Ask him here, or do not ask."
+        }
+      ],
+      "options": [
+        {
+          "label": "RIG THE TRAY AND RUN HER WARM",
+          "hint": "+8 water, -6 coolant, +4 core heat",
+          "text": "Reyes fits a hose to the tray and a can to the hose. By morning the can is full and the core gauge sits a finger higher than it did. Pell checks the hose twice in the night without being asked.",
+          "effects": {
+            "water": 8,
+            "coolant": -6,
+            "heat": 4,
+            "flags": [
+              "drip_tray"
+            ],
+            "others": {
+              "trust": 2
+            }
+          }
+        },
+        {
+          "label": "ASK PELL WHO STOPPED DRINKING FIRST",
+          "hint": "+4 water, -4 coolant, +3 stress. You will know",
+          "text": "'The two oldest,' he says. 'They did not announce it. We found out from the level in the water tank.' He rigs the tray himself while he talks, so as to have something to look at. It gives half of what it could, because he will not run the core as warm as they did.",
+          "effects": {
+            "water": 4,
+            "coolant": -4,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "drip_tray",
+              "lantern_two_oldest"
+            ],
+            "others": {
+              "trust": 3
+            }
+          }
+        },
+        {
+          "label": "LEAVE THE PANEL SHUT",
+          "hint": "Nothing changes",
+          "text": "'It will still be there,' Pell says, and puts the panel back so that it looks welded again.",
+          "effects": {}
+        }
+      ]
     }
   ]
 }

@@ -112,6 +112,7 @@ public partial class MainMenu : Control
 
         Tick(0f);
         if (Tests.SmokeTests.Requested) Tests.MenuTests.Run(this);
+        else if (Tests.Soak.SoakRun.Requested) { App.Launch = LaunchMode.NewRun; GetTree().CallDeferred(SceneTree.MethodName.ChangeSceneToFile, "res://scenes/Main.tscn"); }
         else if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--shots=")) is { } shots)
             GetTree().Root.CallDeferred(Node.MethodName.AddChild, new Tests.ScreenshotTool { Dir = shots["--shots=".Length..] });
     }

@@ -366,6 +366,68 @@
           }
         }
       ]
+    },
+    {
+      "id": "guests_cups_back",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": [
+        "mercy_aboard",
+        "water<=14",
+        "missions>=2"
+      ],
+      "title": "THE WATER LEVEL WENT UP",
+      "text": "The water tank on Deck 2 read a finger higher this morning than it did at lights out, and nothing was pumped in the night. Pereira sat up to see why. The people from the Small Mercy take their cups at supper like everybody else. Then, one at a time, on the way to their bunks, they pour most of the cup back in through the filler cap. {survivor} was doing it when Pereira put the light on.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "They've done this before. You can tell. Nobody spills a drop pouring into a hole that size unless they've practised."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "It is three cups a night. In a week that is a day of water for nine. I will not ask for it. I am only telling you the sum."
+        }
+      ],
+      "options": [
+        {
+          "label": "EVERY CUP IS DRUNK AT THE TABLE, MINE TOO",
+          "hint": "-2 water, +3 trust. The guests feel it",
+          "text": "Supper takes longer. Everybody drinks where everybody can see, and puts the cup down upside down. It is a small, silly rule and it holds.",
+          "effects": {
+            "water": -2,
+            "others": {
+              "trust": 3
+            },
+            "guests": 10,
+            "overnight": [
+              "guests"
+            ]
+          }
+        },
+        {
+          "label": "SAY NOTHING. LET THE LEVEL RISE",
+          "hint": "+3 water, -3 trust. The guests sink",
+          "text": "Nobody mentions it. The level goes up a little every night. The people from the Small Mercy grow slower on the ladders, and are always the first to say that they are fine.",
+          "effects": {
+            "water": 3,
+            "others": {
+              "trust": -3
+            },
+            "guests": -14
+          }
+        },
+        {
+          "label": "THANK THEM, AND ASK THEM TO STOP",
+          "hint": "The guests are a little happier",
+          "text": "'You'd do the same,' says {survivor}. You say that you hope so. The filler cap gets a twist of wire through it, and everybody pretends that it was always there.",
+          "effects": {
+            "guests": 4
+          }
+        }
+      ]
     }
   ]
 }

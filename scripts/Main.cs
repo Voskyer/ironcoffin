@@ -39,6 +39,13 @@ public partial class Main : Node
             App.I.Quit(failures == 0 ? 0 : 1);
             return;
         }
+        if (Tests.Soak.SoakRun.Requested)
+        {
+            InstantTransitions = true;
+            Tests.Soak.SoakRun.Run(this);
+            App.I.Quit(0);
+            return;
+        }
         Begin();
     }
 

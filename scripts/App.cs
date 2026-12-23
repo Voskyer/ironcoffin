@@ -45,7 +45,7 @@ public partial class App : Node
         I = this;
         GetTree().AutoAcceptQuit = false;
         ProcessMode = ProcessModeEnum.Always;
-        if (Tests.SmokeTests.Requested)
+        if (Tests.SmokeTests.Requested || Tests.Soak.SoakRun.Requested)
         {
             // the checks use their own files, so a player's settings and save are never touched
             Settings.Path = "user://smoke_settings.cfg";

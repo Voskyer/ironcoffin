@@ -99,7 +99,7 @@
         "PROCEED OVERLAND. STORES FOR FOUR DAYS AND PLATE FOR THE HULL HAVE BEEN DROPPED WHERE YOU STAND. NOTHING WILL BE DROPPED ON THE WAY.",
         "THE MAST IS TO BE RESTORED. THE KEEPERS ARE A SECONDARY CONCERN."
       ],
-      "accept": { "rations": 18, "water": 40, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
       "arrival": {
         "title": "MAST SEVENTEEN",
         "text": "The mast is sound. Its breakers have been pulled by hand and laid out in a neat row, with a note: IT WAS LISTENING TO US, NOT FOR US. In the hut behind it are fourteen people, very thin, who stand up when you come in because they think you are the inspection."
@@ -174,7 +174,7 @@
         "INTERFERENCE IS EXPECTED. RADAR WILL FAIL WITHOUT WARNING. THIS IS NOT A FAULT AND IS NOT TO BE REPORTED.",
         "VOICES WILL BE HEARD ON THE RADIO THAT CONTRADICT THIS ORDER. THEY ARE NOT AUTHORITY. ONLY THIS TERMINAL IS AUTHORITY."
       ],
-      "accept": { "rations": 18, "water": 40, "fuel": 2, "coolant": 10, "shells": 3, "ammo": 6, "pucks": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 3, "ammo": 6, "pucks": 6, "crew": {"stress": -12}, "hull": 20 },
       "arrival": {
         "title": "BEACON ZERO",
         "text": "A concrete stump, a lamp behind wire, and a printer under a tin roof with paper heaped to the knee. It has been printing your orders. The heap goes back eleven years. The top sheet is dated next week."
@@ -226,7 +226,7 @@
       "target": "SURVEY POINT",
       "target_text": "A cairn with a transponder in it. Walk there, read the number off it, walk on.",
       "dispatch": ["STANDING ORDER: SECTOR PATROL. PROCEED TO THE NEXT SURVEY POINT AND REPORT WHAT IS THERE.", "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."],
-      "accept": { "rations": 18, "water": 40, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
       "arrival": {
         "title": "SURVEY POINT",
         "text": "A cairn, a transponder, and a tin box with the log of every hull that has stood here. The last three entries are in the same hand."
@@ -264,7 +264,7 @@
         "SURVIVORS ARE NOT PART OF THE CLAIM.",
         "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."
       ],
-      "accept": { "rations": 18, "water": 40, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
       "arrival": {
         "title": "THE CLAIM",
         "text": "She lies on her side in a trench she dug herself, falling. The magazine door is intact. So is the crew door, and somebody is knocking on the inside of it, slowly, the way you knock when you have been knocking for days."
@@ -305,7 +305,7 @@
       "target": "CROSSING POINT",
       "target_text": "A ford on the enemy's supply road. A siege walker is expected there. ORTHO does not say how it knows.",
       "dispatch": ["STANDING ORDER: INTERCEPTION. AN ENEMY SIEGE WALKER WILL USE THE FORD. BE THERE FIRST. IT DOES NOT CROSS.", "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."],
-      "accept": { "rations": 18, "water": 40, "fuel": 2, "coolant": 10, "shells": 3, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 3, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
       "arrival": {
         "title": "THE FORD",
         "text": "You are in the reeds with the engines low when it comes down to the water. It is half as tall again as this hull and it is walking like something very tired. Behind it, on foot, holding a rope, come about sixty people."

@@ -12,7 +12,7 @@ namespace IronCoffin.Tests;
 /// <summary>v0.26: the radar's note. `sonar` = the rules and the sound itself, without a scene. `sonarrun` = the real scene with an ear on the
 /// sound player: nothing from the decks, the HUD radar, another menu, an empty glass, a dead set, Esc or a shut station; a note for every pass
 /// of the beam over a contact at the gunnery station, and only there.</summary>
-public static class SonarTests
+public static partial class SonarTests
 {
     static float[] Samples(AudioStreamWav w) => Enumerable.Range(0, w.Data.Length / 2).Select(i => (short)(w.Data[i * 2] | w.Data[i * 2 + 1] << 8) / 30000f).ToArray();
     static float Rms(float[] d, float from, float to) { int a = (int)(from * Synth.Rate), b = Mathf.Min(d.Length, (int)(to * Synth.Rate)); double sum = 0; for (int i = a; i < b; i++) sum += d[i] * d[i]; return Mathf.Sqrt((float)(sum / Mathf.Max(1, b - a))); }
