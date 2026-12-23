@@ -168,7 +168,11 @@ def silhouette(name):
     if name == "s_stilt":  # the bell hung on a rope that ended in the air
         im.paste((0, 0, 0, 0), (0, 145, 24, im.height))
         im.paste((0, 0, 0, 0), (0, 202, 62, im.height))
-    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face"):
+    if name == "s_dread_long":  # it came with a bird's head and an eye: what rears up now ends in a stump
+        im.paste((0, 0, 0, 0), (198, 0, im.width, 46))
+    if name == "s_dread_back":  # it brought a hill of its own: the country's ground closes over it instead
+        im = im.crop((0, 0, im.width, 156))
+    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face") or name.startswith("s_dread_"):
         im = largest(im)
     px = im.load()
     for y in range(im.height):
@@ -178,13 +182,13 @@ def silhouette(name):
                 px[x, y] = (0, 0, 0, 0)
                 continue
             l = lum((r, g, b))
-            lamp = max(r, g, b) > 215 and max(r, g, b) - min(r, g, b) > 110 and name in ("s_mass", "s_ladders", "s_siege2", "s_tower", "s_titan", "s_stilt", "s_hunter")
+            lamp = max(r, g, b) > 215 and max(r, g, b) - min(r, g, b) > 110 and name in ("s_mass", "s_ladders", "s_siege2", "s_tower", "s_titan", "s_stilt", "s_hunter", "s_dread_tall", "s_dread_gallows", "s_dread_crab")
             if name == "s_guns" and r > 190 and g < 200 and b < 130:  # the muzzle flashes: these guns are long dead
                 px[x, y] = (0, 0, 0, 0)
             elif name == "s_guns" and r > g + 60 and y < 26:
                 px[x, y] = (0, 0, 0, 0)
             elif not lamp:
-                k = 0.30 if name in ("s_enemy", "s_swarm") else 0.62 if name == "s_face" else 0.42
+                k = 0.30 if name in ("s_enemy", "s_swarm") or name.startswith("s_dread_") else 0.62 if name == "s_face" else 0.42
                 px[x, y] = tuple(int((c * 0.45 + l * 0.55) * k + add) for c, add in zip((r, g, b), (6, 9, 5))) + (255,)
     return im.crop(im.getbbox())
 

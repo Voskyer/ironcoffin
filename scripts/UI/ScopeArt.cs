@@ -22,6 +22,9 @@ public static class ScopeArt
     /// <summary>The highest the earth is heaped round anything, above its feet.</summary>
     public const float Heap = 7f;
     static Soil _soil;
+    /// <summary>How badly the air tears whatever is painted next (0 = whole), and the time it is torn at. PeriscopeView sets it for a contact seen
+    /// through interference; ScopeDread for the things only bad air shows.</summary>
+    public static float Tear, TearTime;
 
     static readonly Color Amber = new("f2c45a"), Red = new("e0503f"), Pale = new("cdbf9c"), Soot = new("0b0d0a");
 
@@ -96,8 +99,35 @@ public static class ScopeArt
     {
         var box = Box(file, foot, k, sunk);
         for (int i = 3; i > 0; i--) c.DrawColoredPolygon(Flat(foot + new Vector2(box.Size.X * 0.05f, 2f), box.Size.X * (0.40f + i * 0.06f), 3f + i * 2f * k), new Color(Soot, 0.20f)); // the shadow it throws
-        c.DrawTextureRect(Art.Tex("scope/" + file), box, false, tint);
+        if (Tear > 0f) Bands(c, Art.Tex("scope/" + file), box, tint);
+        else c.DrawTextureRect(Art.Tex("scope/" + file), box, false, tint);
         Bury(c, box, foot.Y, k);
+    }
+
+    /// <summary>A picture that will not hold still: painted strip by strip, some strips knocked sideways, some not there at all for a moment.
+    /// Each strip keeps its own slow clock, so it shivers; it never blinks.</summary>
+    static void Bands(CanvasItem c, Texture2D tex, Rect2 box, Color tint)
+    {
+        const float band = 4f;
+        var size = tex.GetSize();
+        int tick = Mathf.FloorToInt(TearTime * 6f);
+        for (float y = 0; y < box.Size.Y; y += band)
+        {
+            int row = (int)(y / band);
+            uint h = (uint)(row * 73856093 ^ (tick / (2 + row % 3) + row) * 19349663);
+            h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
+            if (h % 100 < Tear * 24f) continue;
+            float shift = h % 8 < 3 ? ((h >> 5) % 9 - 4f) * Tear * 1.5f : 0f, high = Mathf.Min(band, box.Size.Y - y);
+            c.DrawTextureRectRegion(tex, new Rect2(box.Position.X + Mathf.Round(shift), box.Position.Y + y, box.Size.X, high), new Rect2(0, y / box.Size.Y * size.Y, size.X, high / box.Size.Y * size.Y), tint);
+        }
+    }
+
+    /// <summary>One of the shapes only bad air shows: far off, torn, and planted in the ground like everything else.</summary>
+    public static void Dread(CanvasItem c, DreadShape d, Vector2 foot, float k, float a, float tear, float t, Soil soil)
+    {
+        (_soil, Tear, TearTime) = (soil, tear, t);
+        Stand(c, d.File, foot, k, new Color(1f, 1f, 1f, a), d.Sunk);
+        Tear = 0f;
     }
 
     /// <summary>The country's own ground closes over the feet: a ragged bank of it, higher in the middle, painted from the landscape itself.</summary>

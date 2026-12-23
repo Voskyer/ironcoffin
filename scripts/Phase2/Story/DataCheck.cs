@@ -23,6 +23,7 @@ public static partial class DataCheck
         new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, Array.Empty<string>()),
         new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost", "alone", "grounds", "far" }),
+        new(Periscope.Dir, "dread", new[] { "id", "file", "scale", "sunk" }, new[] { "grounds" }),
         new(Periscope.Dir, "targets", new[] { "id", "shape", "title", "text", "claim", "note" }, Array.Empty<string>()),
         new(HullHatch.Dir, "openings", new[] { "id", "priority", "title", "text", "claim", "note" }, new[] { "repeat", "options" }),
         new(HullHatch.Dir, "listen", new[] { "id", "text" }, Array.Empty<string>()),
@@ -207,6 +208,14 @@ public static partial class DataCheck
         foreach (string kind in RouteData.Terrains.Select(t => t.Id).Append("graveyard")) if (!Phase2.Outside.Exists(kind)) _bad.Add($"scope: no picture and skyline for '{kind}'");
         foreach (var (file, s) in sights)
             foreach (string g in DataFile.Strings(s, "grounds")) if (!Phase2.Outside.Exists(g)) Bad(file, $"{Sv.S(s, "id")}: no country called '{g}'");
+        foreach (var (file, d) in Lists["dread"])
+        {
+            if (!Core.Art.Exists("scope/" + Sv.S(d, "file"))) Bad(file, $"{Sv.S(d, "id")}: no picture '{Sv.S(d, "file")}'");
+            if (UI.ScopeArt.Shapes.Values.Any(s => s.File == Sv.S(d, "file"))) Bad(file, $"{Sv.S(d, "id")}: that picture is something the radar knows");
+            foreach (string g in DataFile.Strings(d, "grounds")) if (!Phase2.Outside.Exists(g)) Bad(file, $"{Sv.S(d, "id")}: no country called '{g}'");
+        }
+        foreach (string g in ScopeMood.Fog) if (!Phase2.Outside.Exists(g)) _bad.Add($"scope: fog in a country called '{g}'");
+        foreach (string v in Phase2.Outside.All.Where(v => v != "graveyard")) if (ScopeMood.Shapes.Count(d => d.Belongs(v)) < 3) _bad.Add($"scope: bad air needs 3+ shapes that may stand in {v}");
         foreach (string v in Phase2.Outside.All)
             foreach (bool alone in new[] { true, false })
                 if (Periscope.All.Count(s => s.Alone == alone && !s.Contact && !s.Ghost && s.Belongs(v)) < (alone ? 4 : 10)) _bad.Add($"scope: too few things may stand in {v} ({(alone ? "Mission 1" : "later")})");

@@ -314,10 +314,10 @@ public static class RouteTests
         var m = Enumerable.Range(0, 3).Select(d => DeckMix.For(d, 1f, true)).ToArray();
         Check("deck audio: footfalls and engines are louder and deeper on every deck further down", m[0].StepLevel < m[1].StepLevel && m[1].StepLevel < m[2].StepLevel && m[0].StepPitch > m[1].StepPitch && m[1].StepPitch > m[2].StepPitch
             && m[0].Engine < m[1].Engine && m[1].Engine < m[2].Engine && m[0].Groan < m[2].Groan && m.Select(x => x.Step).Distinct().Count() == 3, string.Join(" / ", m.Select(x => $"{DeckMix.Db(x.StepLevel):0.0} dB")));
-        Check("deck audio: Deck 1 has the pings and consoles, Deck 2 the rattling mugs, Deck 3 the pistons and the core", m[0].Ping > 0f && m[0].Console > 0f && m[1].Ping == 0f && m[2].Console == 0f && m[1].Rattle > m[2].Rattle && m[0].Rattle == 0f && m[2].Piston > 0.3f && m[0].Piston == 0f && m[1].Piston == 0f);
+        Check("deck audio: Deck 1 has the consoles, Deck 2 the rattling mugs, Deck 3 the pistons and the core", m[0].Console > 0f && m[1].Console == 0f && m[2].Console == 0f && m[1].Rattle > m[2].Rattle && m[0].Rattle == 0f && m[2].Piston > 0.3f && m[0].Piston == 0f && m[1].Piston == 0f);
         var still = Enumerable.Range(0, 3).Select(d => DeckMix.For(d, 0f, true)).ToArray();
         Check("deck audio: nothing walks when the hull stands; half force is half as loud; Silent Running kills the instruments", still.All(x => x is { StepLevel: 0f, Sub: 0f, Engine: 0f, Rattle: 0f, Piston: 0f, Groan: 0f }) && Mathf.IsEqualApprox(DeckMix.For(2, 0.5f, true).StepLevel, m[2].StepLevel / 2f)
-            && DeckMix.For(0, 0f, false) is { Console: 0f, Ping: 0f } && DeckMix.For(2, 0f, true, 90f) is { Piston: 0f } hot && hot.Core > DeckMix.For(2, 0f, true, 30f).Core);
+            && DeckMix.For(0, 0f, false) is { Console: 0f } && DeckMix.For(2, 0f, true, 90f) is { Piston: 0f } hot && hot.Core > DeckMix.For(2, 0f, true, 30f).Core);
         var need = m.Select(x => x.Step).Concat(new[] { "step_sub", "rattle", "march", "console", "core", "pistons", "hydraulic" }).ToList();
         Check("deck audio: every one of these sounds is synthesised, on the Ambience slider; the squelch is on UI", Sfx.I != null && need.All(n => Sfx.I.Has(n) && Sfx.I.BusOf(n) == AudioBuses.Ambience) && new[] { "squelch", "squelch_end" }.All(n => Sfx.I.BusOf(n) == AudioBuses.Ui));
     }

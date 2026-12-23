@@ -139,7 +139,7 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 
 `alone: true` = only to be seen while nobody else exists (Mission 1 before the Small Mercy), and then nothing else is. Keep living people out of those. `shape` must be one `UI/ScopeArt.cs` knows.
 
-`targets.json`: what each kind of target looks like (`id` = the kind the radar gives it, then `shape title text claim note`). `skylines.json` is written by `tools/make_scope.py`: do not edit it.
+`targets.json`: what each kind of target looks like (`id` = the kind the radar gives it, then `shape title text claim note`). `dread.json` (v0.26): `fog` = the countries that are fog by nature, `dread` = the shapes bad air shows for a few seconds (`id file scale sunk`, optional `grounds`); never a target, never filed, never on the radar. `skylines.json` is written by `tools/make_scope.py`: do not edit it.
 
 `grounds` = the countries it may stand in, `far: true` = it belongs on the skyline. Everything is set down on the painted ground by `Phase2/Outside.cs`; `GroundTests` fails if a shape floats or is in pieces.
 

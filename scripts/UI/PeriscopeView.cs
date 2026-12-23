@@ -16,8 +16,15 @@ public partial class PeriscopeView : Control
     public TankSim Sim;
     /// <summary>How far the walk of the hull lifts the glass at this moment, in pixels.</summary>
     public float Bob;
+    /// <summary>Stand the clock of the picture at this second (screenshots).</summary>
+    public float? Clock;
     static readonly Color Fog = new("6b705c"), Line = CrtSkin.Crt3, Warm = new("f2c45a"), Blood = new("c0392b");
     readonly RandomNumberGenerator _rng = new();
+    readonly ScopeDread _dread = new();
+    readonly ScopeWear _wear = new();
+    /// <summary>The hull has been hit: the glass arcs for a moment.</summary>
+    public void Jolt() => _wear.Jolt();
+    public ScopeWear Wear => _wear;
 
     public override void _Ready() { Size = new Vector2(Res, Res); MouseFilter = MouseFilterEnum.Ignore; TextureFilter = TextureFilterEnum.Nearest; TextureRepeat = TextureRepeatEnum.Enabled; }
     public override void _Process(double delta) => QueueRedraw();
@@ -27,7 +34,7 @@ public partial class PeriscopeView : Control
 
     public override void _Draw()
     {
-        float t = Time.GetTicksMsec() / 1000f;
+        float t = Clock ?? Time.GetTicksMsec() / 1000f;
         DrawRect(new Rect2(0, 0, Res, Res), CrtSkin.Ink);
         if (Scope == null || !Scope.Raised) { Lens(t, false); return; }
         DrawSetTransform(new Vector2(0, Mathf.Round(Bob))); // the mast stands on a walking hull
@@ -40,19 +47,25 @@ public partial class PeriscopeView : Control
             DrawTextureRectRegion(soil.Picture, new Rect2(0, 0, Res, Res), new Rect2(left, 0, Res, Res));
         }
         Glimpse(t, soil);
+        float air = ScopeMood.Interference(Sim);
+        _dread.Draw(this, Scope, Sim, t, soil, air);
         foreach (var f in Scope.Visible())
         {
             float x = XOf(f.Bearing, Scope.Bearing);
             if (x < -120 || x > Res + 120) continue;
             var foot = new Vector2(Mathf.Round(x), ScopeArt.Foot(f.Range));
+            (ScopeArt.Tear, ScopeArt.TearTime) = (f.Target ? air * 0.8f : 0f, t); // a contact seen through interference will not hold still
             ScopeArt.Draw(this, f.What.Shape, foot, f.Range, t, soil);
+            ScopeArt.Tear = 0f;
             // out of focus it is a shape in the fog; held steady the fog thins
             float sharp = f == Scope.InReticle || Scope.InReticle is { } r && r.What == f.What ? Scope.Focus : 0f;
             for (int i = 0; i < 7; i++) DrawCircle(foot + new Vector2(i * 21 - 63 + Mathf.Sin(t * 0.5f + i) * 6f, -20 - i * 29 % 60), 26f, new Color(Fog, 0.10f * (1f - sharp) + 0.012f));
             if (f.Target && Sim.Sights.Marked) Bracket(foot, t);
         }
+        ScopeDread.Nothing(this, Scope, Sim);
         Weather(t);
         DrawSetTransform(Vector2.Zero);
+        _wear.Draw(this, Scope, Sim, t, air);
         Lens(t, true);
     }
 

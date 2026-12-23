@@ -27,7 +27,11 @@ public static class Synth
         One("thud", Fx, 0.55f, t => (Sin(t, 48 - 30 * t) * 0.9f + Noise() * 0.25f) * Decay(t, 7f));
         One("slam", Fx, 1.1f, t => (Sin(t, 38) * 0.8f + Noise() * 0.6f * Decay(t, 14f)) * Decay(t, 3f));
         One("klaxon", Fx, 0.6f, t => Saw(t, t < 0.3f ? 440 : 330) * 0.35f * Env(t, 0.6f));
-        One("ping", Fx, 0.9f, t => Sin(t, 1150) * Decay(t, 5f) * 0.6f);
+        // the radar set (Phase2/Sonar.cs decides when): a struck steel note with a low octave under it, and the same note coming back twice down the hull
+        float Bell(float t, float hz) => t < 0f ? 0f : (Sin(t, hz * (1f - 0.012f * Mathf.Min(t, 1f))) * 0.62f * Decay(t, 3.3f) + Sin(t, hz * 0.5f) * 0.26f * Decay(t, 3f)
+            + Sin(t, hz * 2.76f) * 0.2f * Decay(t, 9f) + Sin(t, hz * 5.4f) * 0.09f * Decay(t, 24f)) * Mathf.Min(1f, t * 260f);
+        One("sonar", Fx, 2.8f, t => (Bell(t, 742f) + Bell(t - 0.34f, 735f) * 0.5f + Bell(t - 0.71f, 728f) * 0.24f) * 0.42f * Mathf.Min(1f, (2.8f - t) * 3f), 3200f);
+        One("sonar_out", Fx, 2.4f, t => (Bell(t, 524f) + Noise() * 0.14f * Decay(t, 45f) + Bell(t - 0.43f, 517f) * 0.4f) * 0.44f * Mathf.Min(1f, (2.4f - t) * 3f), 2400f);
         One("pickup", Fx, 0.09f, t => Sq(t, 520 + 2400 * t) * Env(t, 0.09f) * 0.5f);
         One("bank", Fx, 0.25f, t => Sq(t, t < 0.1f ? 660 : 990) * Env(t, 0.25f) * 0.5f);
         One("bark", Fx, 0.18f, t => Saw(t, 180 + 60 * Mathf.Sin(t * 60)) * Env(t, 0.18f) * 0.5f);

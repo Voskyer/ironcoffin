@@ -12,7 +12,7 @@ namespace IronCoffin.Tests;
 /// no picture has a loose piece floating beside it, and nothing stands in a country it makes no sense in.</summary>
 public static class GroundTests
 {
-    static string[] Pictures => ScopeArt.Shapes.Values.Select(s => s.File).Where(f => f != "").Append("s_enemy").Distinct().ToArray();
+    static string[] Pictures => ScopeArt.Shapes.Values.Select(s => s.File).Where(f => f != "").Append("s_enemy").Concat(ScopeMood.Shapes.Select(d => d.File)).Distinct().ToArray();
 
     public static void Run()
     {

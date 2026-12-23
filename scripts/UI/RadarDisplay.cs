@@ -14,6 +14,8 @@ public partial class RadarDisplay : Control
     /// <summary>The range at the edge of the glass.</summary>
     public const float Edge = 120f;
     float _sweep, _pingFor = 99f;
+    /// <summary>Where the beam points, in radians (SonarEar listens to the big one).</summary>
+    public float Sweep => _sweep;
     int _pings;
     readonly RandomNumberGenerator _rng = new();
     static readonly Color Green = UiKit.Phosphor, Dim = UiKit.PhosphorDim, Red = UiKit.Alarm;
@@ -44,7 +46,7 @@ public partial class RadarDisplay : Control
         DrawCircle(c, r + 2f, new Color(0.01f, 0.04f, 0.02f));
         DrawCircle(c, r, new Color(0.02f, 0.075f, 0.035f));
         Ring(c, r);
-        if (!Sim.RadarOnline) { Snow(c, r); if (Detailed) Glass(c, r); return; }
+        if (!Sim.RadarOnline) { Snow(c, r); if (Detailed) Glass(c, r); ScopeWear.Cracks(this, c, r, Sim); return; }
 
         if (Sim.Sights.Swept) Ground(c, r);
         for (int i = 0; i < 26; i++) DrawLine(c, c + Vector2.FromAngle(_sweep - i * 0.03f) * r, new Color(Green, 0.16f * (1f - i / 26f)), 3f);
@@ -60,6 +62,7 @@ public partial class RadarDisplay : Control
             Text(g + new Vector2(8, -6), "?", 12, UiKit.Amber);
         }
         if (Detailed) Glass(c, r);
+        ScopeWear.Cracks(this, c, r, Sim);
         // the hull itself, bow up
         DrawColoredPolygon(new[] { c + new Vector2(0, -6), c + new Vector2(4, -1), c + new Vector2(3, 6), c + new Vector2(-3, 6), c + new Vector2(-4, -1) }, Green);
     }
@@ -119,7 +122,7 @@ public partial class RadarDisplay : Control
         if (!Sim.Sights.Plotted)
         {
             // raw return: the right side of the sky, and no more than that
-            float off = (t.Range * 7f + t.Bearing) % 24f - 12f, mid = Mathf.DegToRad(t.Bearing + off - 90f), half = Mathf.DegToRad(Sights.Smear / 2f);
+            float mid = Mathf.DegToRad(Sonar.SmearAt(t) - 90f), half = Mathf.DegToRad(Sights.Smear / 2f);
             for (int i = 0; i < 4; i++) DrawArc(c, r * (0.5f + i * 0.1f), mid - half, mid + half, 18, new Color(Red, 0.16f + 0.14f * lit), 5f);
             Text(c + Vector2.FromAngle(mid) * r * 0.62f + new Vector2(-14, 4), Detailed ? "UNFIXED" : "?", Detailed ? 10 : 13, new Color(Red, 0.6f + 0.4f * lit));
             return;

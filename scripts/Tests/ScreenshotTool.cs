@@ -31,7 +31,7 @@ public partial class ScreenshotTool : Node
         TankSim.FixedSeed = 1337;
         Phase2.CargoLift.StartsMended = !OS.GetCmdlineUserArgs().Contains("--lift-only");
         var menu = (MainMenu)GetTree().CurrentScene;
-        if (ScopeShots.Only) { await ScopeShots.Run(menu, Shot); App.I.Quit(); return; }
+        if (ScopeShots.Only) { await ScopeShots.Run(menu, Shot); await ScopeShots.Air(menu, Shot); App.I.Quit(); return; }
         await Shot("main_menu");
         menu.ShowOptions(true);
         await Shot("options_display");

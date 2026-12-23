@@ -29,6 +29,8 @@ public partial class TankScene : Node2D
     public bool CareOpen; // crew care & rations sheet (planning)
     public bool RadioOpen; // Deck 1 comms console (planning)
     public bool ScopeOpen { get; private set; } // periscope viewport (planning)
+    /// <summary>The gunnery station: glass, radar and the ear on the radar.</summary>
+    public PeriscopePanel Station { get; private set; }
     public RadioSet Radio { get; private set; }
     public Periscope Scope { get; private set; }
     public HullHatch Hatch { get; private set; }
@@ -95,7 +97,7 @@ public partial class TankScene : Node2D
         Sim.Stewards.AddRange(stewards);
         Sim.StaffCount = id => Crew.Count(c => c.AssignedStation == id && c.OnStation && !c.Inert && !Sim.Story.Locked.Contains(id));
         Sim.Thud += () => { _shake = 12f * Settings.Rumble; Sfx?.Play("thud", 2f); };
-        Sim.Ping += () => Sfx?.Play("ping", -16f);
+        Sim.Ping += () => Station?.Ear.Pulse(); // the pulse going out: only ever heard at the station
         Sim.Logged += _ => Sfx?.Play("print", -18f);
 
         _dark = new CanvasModulate { Color = Colors.White };
@@ -112,7 +114,7 @@ public partial class TankScene : Node2D
         AddChild(new IntercomPanel { Tank = this });
         AddChild(new GuideCard { Tank = this });
         AddChild(new RadioPanel { Tank = this });
-        AddChild(new PeriscopePanel { Tank = this });
+        AddChild(Station = new PeriscopePanel { Tank = this });
         AddChild(new DossierPanel { Tank = this });
         AddChild(new TerminalOverlay { Tank = this });
         AddChild(new EventModal { Tank = this });

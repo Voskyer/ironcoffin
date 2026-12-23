@@ -19,7 +19,7 @@ public partial class TankScene
     public Exchange Incoming { get; private set; }
     public float IncomingFor { get; private set; }
     public readonly WalkCycle Walk = new();
-    float _ping = 3f, _alarm = -1f;
+    float _alarm = -1f;
     /// <summary>0..1: the battle stations light, the same slow breath as in the 90 seconds.</summary>
     public float Alert { get; private set; }
     int _groanIn = 3;
@@ -153,11 +153,6 @@ public partial class TankScene
                 if (mix.Sub > 0f) Sfx.Play("step_sub", DeckMix.Db(mix.Sub), leg);
                 if (mix.Rattle > 0f) Sfx.Play("rattle", DeckMix.Db(mix.Rattle), 0.9f + 0.05f * (Walk.Steps % 4));
                 if (--_groanIn <= 0) { _groanIn = 3 + Walk.Steps % 3; Sfx.Play("hydraulic", DeckMix.Db(mix.Groan), 0.85f + 0.1f * (Walk.Steps % 3)); }
-            }
-            if ((_ping -= dt) <= 0f)
-            {
-                _ping = 4.5f;
-                if (mix.Ping > 0f && Sim.RadarOnline) Sfx.Play("ping", DeckMix.Db(mix.Ping));
             }
         }
         return Walk.Offset(Rooms.Main(CurrentDeck), Settings.Rumble);

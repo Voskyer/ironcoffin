@@ -19,6 +19,8 @@ public partial class PeriscopePanel : CanvasLayer
     Button _ping, _mark, _tell;
     readonly Dictionary<string, Button> _keys = new();
     PeriscopeView _glass;
+    public RadarDisplay Radar { get; private set; }
+    public SonarEar Ear { get; private set; }
     Record _last;
 
     Periscope Scope => Tank.Scope;
@@ -51,6 +53,8 @@ public partial class PeriscopePanel : CanvasLayer
         v.AddChild(row);
         row.AddChild(Eyepiece());
         row.AddChild(Instruments());
+        AddChild(Ear = new SonarEar { Open = () => Tank.AtInstruments && Tank.ScopeOpen, Radar = Radar, Sim = Tank.Sim });
+        Tank.Sim.Thud += _glass.Jolt;
     }
 
     static VBoxContainer Column(int gap) { var c = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore }; c.AddThemeConstantOverride("separation", gap); return c; }
@@ -96,7 +100,7 @@ public partial class PeriscopePanel : CanvasLayer
     {
         var side = Column(5);
         side.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        side.AddChild(new RadarDisplay { Sim = Tank.Sim, Scope = Scope, Detailed = true, MouseFilter = Control.MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(318, 318), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter });
+        side.AddChild(Radar = new RadarDisplay { Sim = Tank.Sim, Scope = Scope, Detailed = true, MouseFilter = Control.MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(318, 318), SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter });
         var lamps = Row(10);
         lamps.AddChild(_radarLamp = UiKit.Label("", 12));
         lamps.AddChild(_scopeLamp = UiKit.Label("", 12));
