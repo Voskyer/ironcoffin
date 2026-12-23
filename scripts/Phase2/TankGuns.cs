@@ -62,6 +62,7 @@ public partial class TankScene
         float loud = GunTable.N(key, "noise");
         Sim.Trigger(key);
         Sfx?.Play("thud", loud >= 30f ? 5f : -4f, key switch { "salvo" => 0.6f, "cannon" => 0.75f, "torpedo" => 0.55f, "bolters" => 1.8f, _ => 1.1f });
+        Reload(key);
         if (loud >= 30f) _shake = Mathf.Max(_shake, (key == "salvo" ? 16f : 11f) * Settings.Rumble);
         return true;
     }

@@ -42,7 +42,7 @@ public static class SmokeTests
             ("polish", PolishTests.Pure), ("route", RouteTests.Run), ("ground", GroundTests.Run), ("campaign", CampaignTests.Pure), ("holo", HoloTests.Pure), ("gait", GaitTests.Pure), ("crew", CrewAnimTests.Pure), ("looks", LookTests.Pure),
             ("stewards", StewardAnimTests.Pure), ("story", StoryTests.Run), ("duty", DutyTests.Pure), ("week", DutyTests.Week), ("minds", StewardMindTests.Run),
             ("rooms", RoomTests.Pure), ("quests", DoorTests.Pure), ("sights", SightTests.Run), ("mercy", MercyTests.Pure), ("wreck", MercyLootTests.Pure), ("launch", () => InfraTests.Launch(main)), ("ship", () => { CarryMath(); Layouts(); Scramble(main); TankSmokeTests.Run(main); }), ("opening", () => TitanTests.Opening(main)),
-            ("doors", () => RoomTests.Run(main)), ("mission", () => MissionTests.Run(main)), ("walking", () => GaitTests.Run(main)), ("mission1", () => CampaignTests.Run(main)), ("rescue", () => MercyTests.Run(main)), ("travel", () => TravelTests.Run(main)),
+            ("doors", () => RoomTests.Run(main)), ("mission", () => MissionTests.Run(main)), ("walking", () => GaitTests.Run(main)), ("mission1", () => CampaignTests.Run(main)), ("rescue", () => MercyTests.Run(main)), ("travel", () => TravelTests.Run(main)), ("jobs", () => JobTests.Run(main)),
         };
         // `--only=route,campaign` runs those parts alone, for working on one thing; the whole list is what counts
         string only = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--only="))?["--only=".Length..];

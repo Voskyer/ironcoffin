@@ -22,6 +22,20 @@ public static class CrewDraw
         }
         if (CrewSheets.Find(c, a.Action, a.Facing) is { } sheet) Sheet(ci, sheet, a, ground, c.Id.Length * 7 + c.Id[0], tint);
         else Fallback(ci, c, ground, anim, tint);
+        if (CrewSheets.Borrowed(c, a.Action, a.Facing)) Shell(ci, a, ground, tint);
+    }
+
+    /// <summary>The shell in the arms of somebody with no clip of their own. Loading, it slides forward into the breech and is gone.</summary>
+    static void Shell(CanvasItem ci, CrewAnimator a, Vector2 ground, Color? tint)
+    {
+        float gone = a.Action == CrewAction.Load ? (a.Clock - 0.7f) / 0.6f : 0f;
+        if (gone >= 1f) return;
+        var ahead = Iso.ToScreen(a.Facing.Grid()) * (0.12f + 0.5f * Mathf.Max(0f, gone));
+        bool left = a.Facing is Facing.SW or Facing.NE; // it lies across the body
+        var tex = Art.Tex("items/shell_carried");
+        ci.DrawSetTransform((ground + ahead - new Vector2(0, a.Facing.IsBack() ? 33 : 30)).Round(), 0f, new Vector2(left ? -1f : 1f, 1f));
+        ci.DrawTexture(tex, -(tex.GetSize() / 2f).Round(), tint ?? Colors.White);
+        ci.DrawSetTransform(Vector2.Zero);
     }
 
     static void Sheet(CanvasItem ci, SheetRef s, CrewAnimator a, Vector2 ground, int seed, Color? tint)

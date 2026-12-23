@@ -92,7 +92,7 @@ public static class CrewAnimTests
             Go(hale, s.Id);
             var ahead = hale.Cell + (Vector2I)hale.Anim.Facing.Grid();
             bool seated = s.Deck == CrewPoses.Command && CrewPoses.Chairs.ContainsKey(hale.Cell);
-            if (hale.Anim.Action != (s.Id == SimBay.Id ? CrewAction.Simulate : seated ? CrewAction.Console : CrewAction.OperateStation) || t.Decks[s.Deck].At(ahead) != s.Prop) wrong += $"{s.Id}:{hale.Anim.Action}/{hale.Anim.Facing} ";
+            if (hale.Anim.Action != (s.Id == SimBay.Id ? CrewAction.Simulate : seated ? CrewAction.Console : CrewPoses.AtWork(s.Id, hale.Anim.Facing)) || t.Decks[s.Deck].At(ahead) != s.Prop) wrong += $"{s.Id}:{hale.Anim.Action}/{hale.Anim.Facing} ";
         }
         Check("anim: Hale works every console facing into it", wrong == "", wrong);
 

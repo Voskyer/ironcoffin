@@ -72,14 +72,16 @@ public partial class TankScene
     float Between(float low, float high) => low + (float)_whim.NextDouble() * (high - low);
 
     /// <summary>Somebody is away from the post or seat they will go back to.</summary>
-    public bool Wandering(CrewMember c) => _walks.TryGetValue(c, out var w) && w.Beat != Beat.Rest;
+    public bool Wandering(CrewMember c) => AtJob(c) || _walks.TryGetValue(c, out var w) && w.Beat != Beat.Rest;
 
     void Patrol(float dt)
     {
-        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) { CallBack(); return; }
+        if (Cycle.Phase is not (DayPhase.Planning or DayPhase.Resolving)) { if (Cycle.Phase == DayPhase.Action) { StopRounds(); Jobs(dt); } else CallBack(); return; }
+        Jobs(dt);
         int watch = Planning ? 0 : Mathf.Min(Sim.Watch, Sim.WatchesPerDay - 1);
         foreach (var c in Crew)
         {
+            if (AtJob(c)) continue;
             bool rounds = !c.Inert && c.Forced == null && c.Post == null && c.Zone != Zone.OffDuty && (c.IsSteward || Sim.OnRounds(c, watch));
             bool mayWander = rounds || Planning && MaySlipAway(c);
             if (!mayWander) { Return(c); continue; }
@@ -191,6 +193,7 @@ public partial class TankScene
     /// <summary>Something wants them now: drop the walkabout and, if they hold a post, go back to it.</summary>
     void Return(CrewMember c)
     {
+        if (AtJob(c)) { Drop(c); return; }
         if (!_walks.Remove(c, out var w)) return;
         c.Checking = null;
         if (w.Beat == Beat.Rest || !Planning || c.Inert || c.Forced != null) return;
@@ -199,6 +202,12 @@ public partial class TankScene
 
     /// <summary>The plan is locked in or the day has moved on: everyone stops where they are and the routine takes over.</summary>
     void CallBack()
+    {
+        DropJobs();
+        StopRounds();
+    }
+
+    void StopRounds()
     {
         foreach (var (c, w) in _walks)
         {

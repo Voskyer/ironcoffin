@@ -59,12 +59,20 @@ public static class CrewPoses
 
     public static Vector2 SeatAt(DeckGrid g, Station s, Vector2I cell) => (Vector2)cell + Toward(g, s, cell, Facing.SE).Grid() * SeatIn;
 
+    /// <summary>What working a station looks like: the galley stirs or chops, the medic winds dressings, everybody else works the controls.</summary>
+    public static CrewAction AtWork(string station, Facing facing) => station switch
+    {
+        "replicator" => facing.IsBack() ? CrewAction.Cook : CrewAction.Chop,
+        "medbay" => CrewAction.Treat,
+        _ => CrewAction.OperateStation,
+    };
+
     public static CrewPose For(TankScene t, CrewMember c)
     {
         if (c.IsSteward) return StewardLook.Pose(t, c);
-        if (c.IsMoving) return new(CrewAction.Walk, c.Facing, c.Pos);
+        if (c.IsMoving) return new(c.Burdened ? CrewAction.Carry : CrewAction.Walk, c.Facing, c.Pos);
         var cell = c.Cell;
-        if (c.Checking is { } look) return new(look.Act, look.Look, c.Pos + (look.Act == CrewAction.OperateStation ? look.Look.Grid() * LeanIn : Vector2.Zero));
+        if (c.Checking is { } look) return new(look.Act, look.Look, c.Pos + (look.Act != CrewAction.Idle ? look.Look.Grid() * LeanIn : Vector2.Zero));
         var s = t.Stations.FirstOrDefault(s => s.Deck == c.Deck && s.Access.Contains(cell));
         if (s == null || c.Pos.DistanceTo(cell) > 0.05f) return new(CrewAction.Idle, c.Facing, c.Pos);
         var g = t.Decks[c.Deck];
@@ -87,7 +95,7 @@ public static class CrewPoses
             }
         if (posted && s.Id == SimBay.Id) return new(CrewAction.Simulate, facing, cell, SimBay.SeatHeight + SimBay.Buck(t, cell));
         if (posted && c.Deck == Command && Chairs.ContainsKey(cell)) return new(CrewAction.Console, facing, SeatAt(g, s, cell), SeatHeight);
-        if (posted && !s.Living) return new(CrewAction.OperateStation, facing, cell + facing.Grid() * LeanIn);
+        if (posted && !s.Living) return new(AtWork(s.Id, facing), facing, cell + facing.Grid() * LeanIn);
         return new(CrewAction.Idle, facing, c.Pos);
     }
 }

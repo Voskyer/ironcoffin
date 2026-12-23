@@ -95,6 +95,7 @@ public partial class TankScene
     /// <summary>The watch is about to resolve: nobody is left walking.</summary>
     void SettleWatch()
     {
+        DropJobs();
         foreach (var c in LivingCrew)
         {
             if (Sim.OnRounds(c, Sim.Watch)) { c.OnStation = false; if (Rooms.Main(c.Deck) != c.Zone.Deck()) c.FinishPath(); continue; } // still walking, and that is the job

@@ -43,7 +43,7 @@ public sealed class CrewAnimator
         var from = At;
         float gap = At.DistanceTo(want.At);
         // Following a walk is exact. Anything further than a step is a cut: a lift ride, a loaded save, the watch being settled.
-        if (cut || want.Action == CrewAction.Walk || want.Action == CrewAction.Sleep || gap > 1.6f) At = want.At;
+        if (cut || CrewSheets.Gait(want.Action) || want.Action == CrewAction.Sleep || gap > 1.6f) At = want.At;
         else At = At.MoveToward(want.At, StepIn * dt);
         Settled = At.DistanceTo(want.At) < 0.01f;
 
@@ -57,7 +57,7 @@ public sealed class CrewAnimator
         // a machine that was off has to boot before it can do anything else; only an order to walk cuts that short
         bool waking = Action == CrewAction.Dormant || (Action == CrewAction.Boot && Clock < BootSeconds);
         if (waking && !cut && want.Action is not (CrewAction.Dormant or CrewAction.Walk)) want = want with { Action = CrewAction.Boot };
-        var action = want.Action == CrewAction.Walk ? (_still > 0.12f ? CrewAction.Idle : CrewAction.Walk) : stepping ? CrewAction.Walk : want.Action;
+        var action = want.Action == CrewAction.Carry ? CrewAction.Carry : want.Action == CrewAction.Walk ? (_still > 0.12f ? CrewAction.Idle : CrewAction.Walk) : stepping ? CrewAction.Walk : want.Action;
         Facing = stepping ? Facings.FromGrid(want.At - At, Facing) : want.Facing;
         Lift = stepping ? 0f : want.Lift;
         if (action == Action) { Clock += dt; return; }
@@ -72,7 +72,7 @@ public sealed class CrewAnimator
     {
         var clip = sheet.Clip;
         int f;
-        if (Action == CrewAction.Walk)
+        if (CrewSheets.Gait(Action))
             f = clip.Loop[Mathf.PosMod((int)(Travelled / Stride * clip.Loop.Length), clip.Loop.Length)];
         else
         {

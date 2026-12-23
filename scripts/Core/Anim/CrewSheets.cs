@@ -4,8 +4,9 @@ using Godot;
 namespace IronCoffin.Core;
 
 /// <summary>What a person is physically doing. Dormant, Boot and Menace belong to the Stewards; Console is a person working a station from its chair.
-/// Eat to Laugh happen on a stool at the table (Aside = with the head turned to whoever sits on the other side); Simulate is strapped into a drill pod.</summary>
-public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower, Dormant, Boot, Menace, Console, Eat, Talk, TalkAside, Listen, ListenAside, Laugh, Simulate }
+/// Eat to Laugh happen on a stool at the table (Aside = with the head turned to whoever sits on the other side); Simulate is strapped into a drill pod.
+/// Carry to Treat are the trades at work (v0.24): a shell in the arms, into the breech, at the stove, at the board, dressings.</summary>
+public enum CrewAction { Idle, Walk, OperateStation, Sit, EatDrink, Sleep, Shower, Dormant, Boot, Menace, Console, Eat, Talk, TalkAside, Listen, ListenAside, Laugh, Simulate, Carry, Load, Cook, Chop, Treat }
 
 /// <summary>How one action's sheet is played. Sheets are a single row of square frames. Pivot = the pixel inside a frame that sits on
 /// the anchor: the feet when standing, the hips when seated.</summary>
@@ -54,10 +55,24 @@ public static class CrewSheets
         [CrewAction.Dormant] = new("slump", 7f, new[] { 7 }, new[] { 0, 1, 2, 3, 4, 5, 6 }, Feet, Feet, Faced: false),
         [CrewAction.Boot] = new("slump", 6f, new[] { 0 }, new[] { 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 3, 3, 2, 1, 1, 0 }, Feet, Feet, Faced: false),
         [CrewAction.Menace] = new("menace", 4f, Eight, None, Feet, Feet),
+        [CrewAction.Carry] = new("carry", 0f, Eight, None, Feet, Feet), // by distance, like walking
+        [CrewAction.Load] = new("load", 4.5f, new[] { 8 }, new[] { 0, 1, 2, 2, 3, 3, 4, 5, 6, 7 }, Feet, Feet),
+        [CrewAction.Cook] = new("cook", 6f, new[] { 0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7, 7, 7, 7 }, None, Feet, Feet),
+        [CrewAction.Chop] = new("chop", 7f, new[] { 0, 1, 2, 3, 4, 3, 4, 3, 5, 3, 4, 3, 4, 3, 5, 6, 7, 7, 6, 1 }, None, Feet, Feet),
+        [CrewAction.Treat] = new("treat", 5f, Eight, None, Feet, Feet),
     };
 
     /// <summary>Everything done sitting down. Swapping one of these for another is not a new sit-down.</summary>
     public static bool Seated(CrewAction a) => a is CrewAction.Sit or CrewAction.EatDrink or CrewAction.Console or >= CrewAction.Eat and <= CrewAction.Simulate;
+
+    /// <summary>Frames follow the ground covered, not the clock.</summary>
+    public static bool Gait(CrewAction a) => a is CrewAction.Walk or CrewAction.Carry;
+
+    /// <summary>What somebody without a painted clip for a trade does instead: the walk or the arm work everybody has.</summary>
+    public static CrewAction Plain(CrewAction a) => a switch { CrewAction.Carry => CrewAction.Walk, CrewAction.Load or CrewAction.Cook or CrewAction.Chop or CrewAction.Treat => CrewAction.OperateStation, _ => a };
+
+    /// <summary>They have a shell in their arms and no painted clip of it, so it has to be laid there.</summary>
+    public static bool Borrowed(CrewMember c, CrewAction a, Facing f) => a is CrewAction.Carry or CrewAction.Load && Own(c, a, f) == null;
 
     static readonly Dictionary<(string, CrewAction, Facing), SheetRef?> Cache = new();
 
@@ -69,7 +84,9 @@ public static class CrewSheets
     }
 
     /// <summary>What this person is wearing today; an action the uniform was never painted for (asleep, under a blanket) uses their own sheet.</summary>
-    public static SheetRef? Find(CrewMember c, CrewAction action, Facing facing) => Find(c.Look, action, facing) ?? (c.Uniform ? Find(c.BaseLook, action, facing) : null);
+    public static SheetRef? Find(CrewMember c, CrewAction action, Facing facing) => Own(c, action, facing) ?? (Plain(action) is var plain && plain != action ? Own(c, plain, facing) : null);
+
+    static SheetRef? Own(CrewMember c, CrewAction action, Facing facing) => Find(c.Look, action, facing) ?? (c.Uniform ? Find(c.BaseLook, action, facing) : null);
 
     public static void Forget() => Cache.Clear();
 

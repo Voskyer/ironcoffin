@@ -62,6 +62,8 @@ public sealed class CrewMember
     public readonly CrewAnimator Anim = new();
     /// <summary>Drawing only: what they are doing at a spot on their rounds (Phase2/Patrol.cs). Never saved.</summary>
     public (CrewAction Act, Facing Look)? Checking;
+    /// <summary>They have a shell in their arms (for show: see JobBeats).</summary>
+    public bool Burdened;
     public float Speed = 4.2f; // tiles per second
     readonly Queue<GridPos> _path = new();
 
