@@ -1,0 +1,152 @@
+{
+  "_readme": "v0.31: what A.E.G.I.S. has to say about samples, about strangers and about gravy.",
+  "orders": [
+    {
+      "id": "55-BIOMASS",
+      "category": "rationing",
+      "weight": 5,
+      "requires": [
+        "lab_sample",
+        "alive:rook",
+        "day>=5"
+      ],
+      "title": "Local food to be used in full",
+      "text": "SAMPLES HAVE BEEN TAKEN. SAMPLES ARE FOOD. FOOD THAT IS WAITING TO BE TESTED IS FOOD THAT IS NOT BEING EATEN. RELEASE EVERYTHING ON THE BENCH TO THE GALLEY TODAY. DR. ROOK CONCURS. DR. ASHDOWN HAS NOT BEEN ASKED AND NEED NOT BE TOLD.",
+      "obey": {
+        "text": "It all goes in, tested or not. The hopper is full for the first time since we came aboard. Somebody says that it is nice to see it like that. Nobody has a second helping.",
+        "effects": {
+          "pucks": 5,
+          "taint": 18,
+          "compliance": 8,
+          "alignment": 5,
+          "who": {
+            "rook": {
+              "trust": 4
+            },
+            "ashdown": {
+              "trust": -6
+            }
+          },
+          "others": {
+            "trust": -2
+          }
+        }
+      },
+      "defy": {
+        "text": "You send back one word, UNTESTED. It prints: SO ARE YOU. Dr. Ashdown cuts that out and pins it up over the bench, where Dr. Rook has to look at it.",
+        "effects": {
+          "compliance": -7,
+          "alignment": -5,
+          "who": {
+            "rook": {
+              "trust": -3
+            },
+            "ashdown": {
+              "trust": 6
+            }
+          }
+        }
+      },
+      "defer": {
+        "text": "You ask for the test results of the last crew who did it. FAVOURABLE, it prints. It does not print anything else, although you wait.",
+        "effects": {
+          "compliance": -2
+        }
+      }
+    },
+    {
+      "id": "56-INTAKE",
+      "category": "loyalty",
+      "weight": 6,
+      "requires": [
+        "recruit_seen",
+        "alive:ashdown"
+      ],
+      "title": "People who are not on the list",
+      "text": "YOU HAVE BEEN OPENING THE CARGO LOCK TO PERSONS. THERE ARE NO PERSONS AT YOUR DEPTH. FORWARD ALL SCANS, SIMULATOR LOGS AND NOTES ON THESE PERSONS SO THAT IT CAN BE CONFIRMED THAT THEY DO NOT EXIST. DO NOT FEED THEM IN THE MEANTIME.",
+      "obey": {
+        "text": "You send the lot: the long strips of paper, the notes in green ink, and a page about sandwiches. CONFIRMED, it prints. THEY DO NOT EXIST. It has corrected the spelling in two places. It has also asked which of them snores.",
+        "effects": {
+          "compliance": 9,
+          "alignment": 6,
+          "others": {
+            "trust": -4
+          },
+          "who": {
+            "ashdown": {
+              "trust": -8
+            }
+          },
+          "flags": [
+            "notes_sent"
+          ]
+        }
+      },
+      "defy": {
+        "text": "You answer that if they do not exist, then neither do their notes. There is no reply for {delay} minutes. Then it prints: THAT IS CORRECT. You have the feeling that you have won something, and that it has been written down.",
+        "effects": {
+          "compliance": -8,
+          "alignment": -6,
+          "others": {
+            "trust": 4
+          },
+          "who": {
+            "ashdown": {
+              "trust": 5
+            }
+          }
+        }
+      },
+      "defer": {
+        "text": "You say that the doctor is still writing them up. SHE WRITES SLOWLY, it prints. SHE ALWAYS DID. Dr. Ashdown has never served with A.E.G.I.S. before. She would like that noted.",
+        "effects": {
+          "compliance": -3,
+          "crew": {
+            "stress": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "57-PALATE",
+      "category": "moral",
+      "weight": 3,
+      "requires": [
+        "pucks>=2",
+        "day>=4"
+      ],
+      "title": "Food must not taste of anything",
+      "text": "THE REPLICATOR IS BEING USED TO MAKE FOOD THAT TASTES OF THINGS. TASTE IS NOT A NUTRIENT. CREWS THAT REMEMBER THEIR MOTHERS' KITCHENS ASK TO GO HOME. RETURN THE MACHINE TO ITS ISSUED SETTING, WHICH IS GREY.",
+      "obey": {
+        "text": "For a day it is grey. People chew. At lights out {survivor} is found scraping the inside of the machine with a spoon, looking for gravy. The setting creeps back by itself during the night. You do not ask who did it.",
+        "effects": {
+          "compliance": 8,
+          "alignment": 5,
+          "crew": {
+            "stress": 5
+          },
+          "pucks": 2
+        }
+      },
+      "defy": {
+        "text": "You send it the recipe for dumplings. There is a pause. RECEIVED, it prints, and then, after rather a long time: WHAT IS A PINCH.",
+        "effects": {
+          "compliance": -6,
+          "alignment": -4,
+          "crew": {
+            "stress": -3
+          },
+          "others": {
+            "trust": 3
+          }
+        }
+      },
+      "defer": {
+        "text": "You ask if salt counts. IT IS UNDER REVIEW, it prints.",
+        "effects": {
+          "compliance": -2
+        }
+      }
+    }
+  ]
+}

@@ -178,6 +178,18 @@
     "blind": [
       "Of course the radar's gone. We were getting good at it.",
       "Item: we cannot see them. Item: that does not mean they cannot see us. Item: item two."
+    ],
+    "menu": [
+      "One puck, half a litre, and people stop stealing sugar. I ran the figures twice. Happiness is cheaper than locks.",
+      "Curry. I cried. It was the chilli. I've entered it as chilli."
+    ],
+    "drift": [
+      "There's a taste in the stock that isn't on my list. I don't like anything that isn't on my list.",
+      "I kept a puck back from last month, and I tried it next to the new ones. The old one tasted of nothing. I trust the old one."
+    ],
+    "recruit": [
+      "That's one plate and one cup a day, starting from now. I'm not saying no. I'm saying that somebody has to say the number.",
+      "I went through their pockets while they slept. String, a button, half a biscuit. They had saved half a biscuit. All right."
     ]
   },
   "requests": [

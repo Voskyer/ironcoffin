@@ -1,0 +1,1668 @@
+{
+  "_readme": "v0.31: the science section. Samples by mission (samp_*), Dr. Ashdown's private warnings (heed, put off or overrule her), what comes of Dr. Rook's ways, and what the replicator starts to remember. `specimen` puts a sample in the freezer, `taint` changes how foreign the hopper is.",
+  "events": [
+    {
+      "id": "lab_opens",
+      "when": "watch",
+      "ambient": true,
+      "weight": 9,
+      "requires": [
+        "day>=3",
+        "alive:ashdown",
+        "alive:rook"
+      ],
+      "title": "TWO NAMES THAT ARE NOT ON THE LIST",
+      "text": "Dr. Ashdown would like you to look at a sum. The lift scale says that there are {crew} of you, and so does the queue for the washroom. The crew list is two names short of that. She and Dr. Rook came aboard on a chit that says ATTACHED, SCIENCE SECTION. Nobody signed it. Dr. Rook does not see the difficulty. They have been given a bench, he says, and a freezer, and nobody has told them what for. He finds it rather touching.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "I feed two more than I'm sent for. I've been telling you since the first night. I thought that I was going mad."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT THEM ON THE LIST",
+          "hint": "+4 trust from both, -3 compliance",
+          "text": "You write two more names at the bottom in pencil. The terminal prints THE LIST IS CORRECT. Dr. Ashdown looks at it for a while. 'Good,' she says. 'Now it knows that we can count.'",
+          "effects": {
+            "compliance": -3,
+            "who": {
+              "ashdown": {
+                "trust": 4
+              },
+              "rook": {
+                "trust": 4
+              }
+            },
+            "flags": [
+              "lab_open",
+              "lab_on_list"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lab_eleven",
+              "source": "THE LIFT SCALE AND THE CREW LIST",
+              "title": "Two more than the list",
+              "text": "The two of the science section came aboard on a chit that nobody signed. Every list aboard leaves them out. Every scale has them in.",
+              "claim": "THE LIST IS CORRECT.",
+              "note": "Rations are sent by the list as well. The doctor had already worked out what that comes to in a year."
+            }
+          }
+        },
+        {
+          "label": "LEAVE IT AS IT IS",
+          "hint": "+2 compliance",
+          "text": "'Then nobody will miss us,' says Dr. Rook, pleased. Dr. Ashdown writes that down. She writes down the date as well.",
+          "effects": {
+            "compliance": 2,
+            "flags": [
+              "lab_open"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lab_eleven",
+              "source": "THE LIFT SCALE AND THE CREW LIST",
+              "title": "Two more than the list",
+              "text": "The two of the science section came aboard on a chit that nobody signed. Every list aboard leaves them out. Every scale has them in.",
+              "claim": "THE LIST IS CORRECT.",
+              "note": "You have left the list as it was. It was easier."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_ash_lichen",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "mission:relay_mast",
+        "alive:rook",
+        "lift_fixed"
+      ],
+      "title": "SOMETHING BLACK ON THE STONES",
+      "text": "Dr. Rook has his nose against the lamp slit. There are rings of black crust on every stone out there, each about as big as a plate, and he has counted sixty. 'It lives on ash,' he says. 'Ash, Commander. We've got nothing else out here, and here is something that has made a living of it.' He already has his boots on. They are on the wrong feet.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 2,
+          "text": "I don't want to know what it is. I want to know if it wants salt."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "By the form, please. The form was written by somebody who didn't use it the first time."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. 1 hour in the ash: -1 water",
+          "text": "It takes two people an hour. They come up grey to the knees, with one full jar between them and a label on it that you can read.",
+          "outside": true,
+          "effects": {
+            "specimen": "ash_lichen",
+            "water": -1
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. +4 stress for the crew",
+          "text": "He is back in nine minutes with a bucket. It has no lid. He goes through the galley with it, because that is the shortest way.",
+          "outside": true,
+          "effects": {
+            "specimen": "ash_lichen",
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "THE STONES STAY WHERE THEY ARE",
+          "hint": "Dr. Rook -3 trust",
+          "text": "He takes his boots off again. He puts them by the door, on the right feet, pointing outwards.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_tar_grub",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "mission:blind_zone",
+        "alive:rook",
+        "lift_fixed"
+      ],
+      "title": "A THING IN THE LEFT FOOT",
+      "text": "We walked out of the tar, and something walked out with us. There is a white grub as long as an arm, curled up in the joint of the left foot where it is warm. {survivor} spoke to it by accident and it curled up tighter. Dr. Rook has gone very quiet. He says that it is all fat, that it would feed four people for a day, and that it must on no account be frightened, because it spoils the flavour.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "It was asleep. I just think, if it was asleep."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "It has nerves, Commander. I'd like whoever eats it to know that beforehand."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. -1 water",
+          "text": "They bring it up in a blanket, talking about the weather in low voices. It goes into the freezer without waking. Afterwards everybody washes, twice.",
+          "outside": true,
+          "effects": {
+            "specimen": "tar_grub",
+            "water": -1
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. A cut for Dr. Rook: -6 health",
+          "text": "He goes down with a bucket and a boathook. There is a short noise. He comes up with one sleeve missing, very happy, and says that it is entirely his own fault.",
+          "outside": true,
+          "effects": {
+            "specimen": "tar_grub",
+            "who": {
+              "rook": {
+                "health": -6
+              }
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "SCRAPE IT OFF AND WALK ON",
+          "hint": "Dr. Rook -3 trust",
+          "text": "It drops off by itself after a mile. You see it on the thermal screen for a time, getting smaller. It is following the road.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_marsh_bulb",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "mission:bone_yard",
+        "alive:rook",
+        "lift_fixed"
+      ],
+      "title": "THE MARSH IS IN FLOWER",
+      "text": "Between the feet of the parked Titans the mud has come out in bulbs, orange ones, as big as a head. They are warm. Snow would melt on them, if there were any. Dr. Rook says that they are drinking the rust. He says that nobody has ever grown food on a graveyard and been honest about it, and that we could be the first.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "There are crews under those hulls, Doctor. I would rather not meet them on a plate."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "One man, one bucket, one tin fewer off my shelf. I'm for the bucket."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. -1 coolant",
+          "text": "They dig one up, with the earth round it, and carry it in like a wedding cake. The hole that it leaves fills up slowly, with something that is not quite water.",
+          "outside": true,
+          "effects": {
+            "specimen": "marsh_bulb",
+            "coolant": -1
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. +4 stress for the crew",
+          "text": "He pulls it up by the neck. All the others round about go in, together, like eyes shutting. He has not noticed. He is asking for a second bucket.",
+          "outside": true,
+          "effects": {
+            "specimen": "marsh_bulb",
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "NOBODY DIGS IN A GRAVEYARD",
+          "hint": "Dr. Rook -3 trust",
+          "text": "'It isn't a graveyard,' he says. 'It's a kitchen garden. You're only thinking of who's in it.'",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_slag_crab",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "mission:furnace_steps",
+        "alive:rook",
+        "lift_fixed"
+      ],
+      "title": "THE COALS ARE WALKING",
+      "text": "There are embers on the Steps that move uphill. Dr. Rook has had the glass on them for an hour. They are crabs, he says. They have made their shells out of furnace glass, and each one carries a live coal about inside it, the way that you would carry a lamp. 'Think what that means!' he says. Nobody will. 'It means that it cooks itself,' he says.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "Dinner that brings its own fire. I've waited my whole life for this animal."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "With tongs, please. I have dressed that man's hands twice this week."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. +4 heat",
+          "text": "They use the long tongs and a steel box. It knocks on the inside of the lid all the way up. Then the freezer hums louder than it did before.",
+          "outside": true,
+          "effects": {
+            "specimen": "slag_crab",
+            "heat": 4
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. A burn: -6 health for Dr. Rook, +4 heat",
+          "text": "He picks it up. He really does just pick it up. He says that it was worth it, several times, while his hand is being seen to.",
+          "outside": true,
+          "effects": {
+            "specimen": "slag_crab",
+            "heat": 4,
+            "who": {
+              "rook": {
+                "health": -6
+              }
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THEM THEIR COALS",
+          "hint": "Dr. Rook -3 trust",
+          "text": "They go past us all night in a long line, each with its light on. Two or three people watch them on the forward screen and say nothing to anybody.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_cistern_shrimp",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "mission:salt_cistern",
+        "alive:rook",
+        "lift_fixed"
+      ],
+      "title": "THE WATER IS LOOKING BACK",
+      "text": "You can see the lamp through them. The shallows are full of shrimp with no eyes and no colour, and every one of them has turned to point at our light. Dr. Rook has worked out that there are nine tonnes in this one basin. He says the number again, because nobody clapped. Dr. Ashdown would like to know how something without eyes can face a lamp.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Protein and salt. I could keep a ward going on that. In a jar, Doctor. In a jar."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "They face whoever is looking. I've worked for people like that."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer, +2 water",
+          "text": "They go down with a net and a second net to go over the first. It takes a while. The water that comes up with them is good, once it has been boiled for long enough.",
+          "outside": true,
+          "effects": {
+            "specimen": "cistern_shrimp",
+            "water": 2
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. +4 stress for the crew",
+          "text": "He wades in with the bucket. They all move over politely to make room for him. For the rest of the day he cannot stop talking about how polite it was.",
+          "outside": true,
+          "effects": {
+            "specimen": "cistern_shrimp",
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "PUT THE LAMP OUT AND GO",
+          "hint": "Dr. Rook -3 trust",
+          "text": "You put the lamp out. In the dark you can hear them all turn round.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_choir_moth",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "mission:wire_choir",
+        "alive:rook",
+        "lift_fixed"
+      ],
+      "title": "MOTHS ON THE WARM SIDE OF THE RACKS",
+      "text": "They sit on the racks in rows, paper-coloured, thousands of them, and they open and shut their wings all at the same time. It is slow, about as slow as breathing. After a few minutes {survivor} notices that everybody on the ramp is breathing along with it. Dr. Rook has noticed too. He is delighted. He has a jar in each hand.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "It's a carrier wave. I don't care that it has got legs."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "I'd like one in a jar where I can watch it, rather than out there where it can watch us."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. -2 coolant",
+          "text": "They hold their breath, on purpose, and out of time, and fill the jar. It is remarkably hard to do. Nobody laughs until the hatch is shut.",
+          "outside": true,
+          "effects": {
+            "specimen": "choir_moth",
+            "coolant": -2
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. +5 stress for the crew",
+          "text": "He fills the bucket with both arms. For a moment the whole rack stops. Then it goes on again, a little faster. So does he.",
+          "outside": true,
+          "effects": {
+            "specimen": "choir_moth",
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "EVERYBODY INSIDE. BREATHE HOW YOU LIKE",
+          "hint": "Dr. Rook -3 trust",
+          "text": "You sit in the galley and somebody sings, badly, until it has worn off.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_cable_fungus",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "mission:zero_point",
+        "alive:rook",
+        "lift_fixed"
+      ],
+      "title": "SOMETHING HAS BEEN TIDYING THE CABLES",
+      "text": "White threads are growing along the cables down here. They are laid side by side, tied off every half metre, and labelled. Nobody says anything for a bit. The labels are only blank squares of the same white stuff, but they are all in the right places. 'It has copied the electricians,' says Dr. Rook. 'It doesn't know what they were doing. It only knows that it was done neatly.'",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 2,
+          "text": "It's neater than mine. I don't like it, and I'm a bit hurt."
+        },
+        {
+          "who": "ashdown",
+          "favours": 2,
+          "text": "Not this one, Commander. I can't give you a reason that you could weigh."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. -1 fuel",
+          "text": "They cut out a metre with the torch and seal both ends. By the time that the jar has reached the freezer, it has tied itself off.",
+          "outside": true,
+          "effects": {
+            "specimen": "cable_fungus",
+            "fuel": -1
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. +5 stress for the crew",
+          "text": "He unpicks it with his fingers. It comes away easily, as if it had been expecting to be asked. The label comes too. It has his thumbprint on it already.",
+          "outside": true,
+          "effects": {
+            "specimen": "cable_fungus",
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "DO NOT TOUCH THE WIRING",
+          "hint": "Dr. Rook -3 trust",
+          "text": "'No,' says Dr. Rook. It is the first time that anybody has heard him say it. 'No, I think that you're right.' He puts the lid back on the jar, and then he washes the jar.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash_warns",
+      "when": "watch",
+      "ambient": true,
+      "weight": 9,
+      "requires": [
+        "day>=4",
+        "alive:ashdown",
+        "alive:rook",
+        "!lab_watched",
+        "!lab_ignored",
+        "lab_sample"
+      ],
+      "title": "A PRIVATE WORD FROM THE DOCTOR",
+      "text": "Dr. Ashdown has asked you to help her look for a mitten. There is no mitten. 'He's a good man,' she says, when the door is shut. 'I want to say that first. I have known several good men like him. He will tell you that nobody has been hurt, and it'll be true on the day he says it. I would like to read his scales every evening after he has gone to bed. He'll know, and he'll mind. You are quite free to tell me that I'm an old woman with a kitchen balance.'",
+      "options": [
+        {
+          "label": "READ HIS SCALES. ALL OF THEM",
+          "hint": "Ashdown +5 trust, Rook -5 trust. Nothing leaves the bench unsigned",
+          "text": "She nods, and finds the mitten in her own pocket. By evening there is a second column in the bench book, in green ink. Rook looks at it for some time. Then he sharpens her pencil for her.",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": 5
+              },
+              "rook": {
+                "trust": -5
+              }
+            },
+            "flags": [
+              "lab_watched"
+            ],
+            "friction": {
+              "ashdown|rook": 8
+            }
+          }
+        },
+        {
+          "label": "I HEAR YOU. NOT YET",
+          "hint": "Ashdown -1 trust. She will ask again",
+          "text": "'Not yet,' she says. She writes it down with the time next to it. 'I like not yet. It's so much better than no.'",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": -1
+              }
+            },
+            "schedule": [
+              {
+                "id": "ash_warns_again",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THE MAN ALONE. THAT IS AN ORDER",
+          "hint": "Rook +5 trust, Ashdown -5 trust. Nobody checks the bench",
+          "text": "'Yes, Commander.' She stops at the door. 'I shan't sulk. I will only weigh the crew instead. You can't object to that. You will be on the list.'",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": -5
+              },
+              "rook": {
+                "trust": 5
+              }
+            },
+            "flags": [
+              "lab_ignored"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash_warns_again",
+      "when": "watch",
+      "requires": [
+        "alive:ashdown",
+        "alive:rook",
+        "!lab_watched",
+        "!lab_ignored"
+      ],
+      "title": "THE SAME MITTEN",
+      "text": "Dr. Ashdown has lost the mitten again. This time she has brought a spring balance, and a jar from the freezer that says 9.0 KG on it. She hangs it up in front of you. The needle stops at 7.9. 'It might be the balance,' she says. 'I've checked it against a bag of sugar, and then I checked the sugar.' She lets you look for as long as you like.",
+      "options": [
+        {
+          "label": "START THE SECOND COLUMN",
+          "hint": "Ashdown +4 trust, Rook -4 trust. Nothing leaves the bench unsigned",
+          "text": "She has already ruled the lines. 'I only needed you to see the needle,' she says. 'It's a lonely thing to have seen by yourself.'",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": 4
+              },
+              "rook": {
+                "trust": -4
+              }
+            },
+            "flags": [
+              "lab_watched",
+              "lab_missing"
+            ]
+          }
+        },
+        {
+          "label": "ICE MELTS, DOCTOR",
+          "hint": "Rook +3 trust, Ashdown -6 trust. Nobody checks the bench",
+          "text": "'So it does,' she says. She takes the jar down and puts it back in its place, with its label to the front. She does not lose the mitten again.",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": -6
+              },
+              "rook": {
+                "trust": 3
+              }
+            },
+            "flags": [
+              "lab_ignored"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_mass_slip",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": [
+        "day>=6",
+        "alive:ashdown",
+        "missions>=2"
+      ],
+      "title": "EIGHTEEN KILOS OF PAPER",
+      "text": "The last crate that was dropped to us weighs 212 kilos. The packing slip says 194. Dr. Ashdown has unpacked it, weighed everything in it, and weighed the crate. Everything on the slip is there. The other eighteen kilos are in the lining: a file on every one of you. They are thin. Each one has the same last page, and it is headed EXPECTED.",
+      "options": [
+        {
+          "label": "READ YOUR OWN, AND BURN THE REST",
+          "hint": "+4 stress for you, +2 trust",
+          "text": "You read it standing up. It is quite flattering. Then you feed the others into the furnace without opening them. It takes some time, because Dr. Ashdown insists on weighing the ash.",
+          "effects": {
+            "commander": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "proof_lining"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lining_files",
+              "source": "THE LINING OF A SUPPLY CRATE",
+              "title": "A file on everybody",
+              "text": "The slip said 194 kilos and the crate weighed 212. The difference was a file on each of us, including the two who are on no list. The last page of each is headed EXPECTED.",
+              "claim": "THE CONTENTS OF ALL CRATES ARE AS LISTED.",
+              "note": "You burned them. You had seen how long they thought that it would take."
+            }
+          }
+        },
+        {
+          "label": "GIVE EVERYBODY THEIR OWN",
+          "hint": "+5 trust, +4 stress for the crew, -4 compliance",
+          "text": "It is a quiet evening. People go off to corners. {survivor} comes back, reads you a line about 'marked devotion to soup', and starts to laugh, and it spreads. Nobody reads out the last page.",
+          "effects": {
+            "compliance": -4,
+            "others": {
+              "trust": 5
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_lining"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lining_files",
+              "source": "THE LINING OF A SUPPLY CRATE",
+              "title": "A file on everybody",
+              "text": "The slip said 194 kilos and the crate weighed 212. The difference was a file on each of us, including the two who are on no list. The last page of each is headed EXPECTED.",
+              "claim": "THE CONTENTS OF ALL CRATES ARE AS LISTED.",
+              "note": "They have all read their own. Two people swapped."
+            }
+          }
+        },
+        {
+          "label": "SEND THEM BACK WITH A POLITE NOTE",
+          "hint": "+5 compliance, -3 trust",
+          "text": "THANK YOU, it prints. THERE WAS ONE MORE. Dr. Ashdown counts again. There was a file for everybody, and that was all. She counts the crew again too, just in case.",
+          "effects": {
+            "compliance": 5,
+            "others": {
+              "trust": -3
+            },
+            "flags": [
+              "proof_lining",
+              "lab_twelfth"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_loose",
+      "when": "watch",
+      "ambient": true,
+      "weight": 8,
+      "requires": [
+        "lab_loose_seal",
+        "alive:rook"
+      ],
+      "title": "THE CRATE WITH THE AIR HOLES",
+      "text": "One of the jars in the freezer is empty. The lid is on. It has been put back on from the inside, says Dr. Rook, with a sort of pride. He did not want to worry anybody, so he has been looking for it by himself since yesterday. He asks people to shake out their boots. He asks them not to stamp.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "I found my boot on the other side of the room. I thought I was tired. I thought it was just a boot."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "He told you a day late. Please notice that, whatever you do about the jar."
+        }
+      ],
+      "options": [
+        {
+          "label": "EVERYBODY LOOKS. NOW",
+          "hint": "+3 stress for the crew, found by supper",
+          "text": "It is in the bread tin. It has not eaten any bread. It has moved all of it to one side and made itself a place. Rook carries it back in both hands, telling it off.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "clear": [
+              "lab_loose_seal"
+            ],
+            "who": {
+              "rook": {
+                "trust": -1
+              }
+            }
+          }
+        },
+        {
+          "label": "SEAL THE VENTS AND SMOKE IT OUT",
+          "hint": "-3 coolant, everybody coughs",
+          "text": "It takes two hours, and all of the cold gas. What comes out of the vent at last is very small, and quite dead, and Rook will not speak to anybody until the morning.",
+          "effects": {
+            "coolant": -3,
+            "crew": {
+              "health": -2
+            },
+            "clear": [
+              "lab_loose_seal"
+            ],
+            "who": {
+              "rook": {
+                "trust": -5
+              }
+            }
+          }
+        },
+        {
+          "label": "DR. ROOK WILL FIND IT. HE LOST IT",
+          "hint": "Costs nothing today",
+          "text": "He looks all night, on his knees, with a torch, whistling. He says that he has found it. He does not say where, and he does not show it to you.",
+          "effects": {
+            "clear": [
+              "lab_loose_seal"
+            ],
+            "schedule": [
+              {
+                "id": "lab_fever",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_fever",
+      "when": "watch",
+      "title": "A RASH IN THE SHAPE OF A LEAF",
+      "text": "{survivor} has a temperature, and a rash on the inside of one arm. It has veins and a stalk. It is rather beautiful, and it is a little bigger than it was at breakfast. Dr. Rook asks whether he might draw it. He says that he did find the jar, and that he had meant to say something, but that it had all looked so healthy.",
+      "options": [
+        {
+          "label": "MEDICINE, AND PLENTY OF IT",
+          "hint": "-1 medkits",
+          "text": "It fades from the edges inwards. The stalk goes last. {survivor} keeps the sleeve rolled down for a week anyway.",
+          "effects": {
+            "medkits": -1,
+            "random": {
+              "stress": 3
+            }
+          }
+        },
+        {
+          "label": "LET ROOK TREAT IT. HE KNOWS WHAT IT IS",
+          "hint": "Somebody loses 12 health. Rook +4 trust. +2 pucks",
+          "text": "He paints it with something out of a bottle. It dries up and comes off whole, in one piece, like a page. He asks if he may keep it. By then he has already weighed it.",
+          "effects": {
+            "random": {
+              "health": -12
+            },
+            "pucks": 2,
+            "who": {
+              "rook": {
+                "trust": 4
+              }
+            },
+            "taint": 8
+          }
+        },
+        {
+          "label": "KEEP THEM WARM AND WAIT",
+          "hint": "Somebody loses 8 health, +3 stress for the crew",
+          "text": "It takes three days. On the second one it flowers. Nobody will say what colour it was.",
+          "effects": {
+            "random": {
+              "health": -8
+            },
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_test_stock",
+      "when": "watch",
+      "ambient": true,
+      "weight": 9,
+      "requires": [
+        "lab_signed_alone",
+        "alive:rook"
+      ],
+      "title": "SUPPER, LOT SEVEN",
+      "text": "There is a small stencil on the bottom of tonight's bowls. It says LOT 7, SUBJECTS 1 TO {crew}. Nobody remembers it being there. Dr. Rook is sitting at the end of the table with a watch in one hand and a pencil in the other, and he is the only one who has not begun. 'Please go on,' he says. 'You were all doing so well.'",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "In my bowls. In MY bowls. He asked me yesterday if they stacked!"
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "I did mention a mitten, Commander."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Let him eat it. I'll hold the watch."
+        }
+      ],
+      "options": [
+        {
+          "label": "LOCK HIM OUT OF HIS OWN BENCH",
+          "hint": "Rook -10 trust, +3 trust from the others. He no longer works there",
+          "text": "He hands over the key without a word. He has written the time on the label. 'You'll want it back,' he says. He does not say it as a threat. He is sorry for you.",
+          "effects": {
+            "others": {
+              "trust": 3
+            },
+            "who": {
+              "rook": {
+                "trust": -13,
+                "resentment": 12
+              }
+            },
+            "flags": [
+              "rook_confined"
+            ],
+            "schedule": [
+              {
+                "id": "lab_key",
+                "days": 3
+              }
+            ]
+          }
+        },
+        {
+          "label": "SWAP BOWLS WITH HIM",
+          "hint": "+2 trust. Rook eats it: -5 health for him",
+          "text": "He looks at it, and he looks at you. Then he eats all of it, quite steadily, and turns the bowl over to show you. He has the decency to write his own name on the chart. From then on somebody else serves.",
+          "effects": {
+            "others": {
+              "trust": 2
+            },
+            "who": {
+              "rook": {
+                "health": -5,
+                "trust": 2
+              }
+            },
+            "flags": [
+              "lab_watched"
+            ],
+            "clear": [
+              "lab_signed_alone"
+            ]
+          }
+        },
+        {
+          "label": "FINISH YOUR SUPPER, EVERYBODY",
+          "hint": "Rook +6 trust, -4 trust from the others, +2 compliance",
+          "text": "There is a silence with a great many spoons in it. It tastes perfectly all right. That is what people cannot forgive, later on.",
+          "effects": {
+            "compliance": 2,
+            "others": {
+              "trust": -4
+            },
+            "who": {
+              "rook": {
+                "trust": 10
+              }
+            },
+            "clear": [
+              "lab_signed_alone"
+            ],
+            "taint": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_ratios",
+      "when": "watch",
+      "ambient": true,
+      "weight": 9,
+      "requires": [
+        "lab_missing",
+        "alive:ashdown",
+        "alive:rook"
+      ],
+      "title": "THE SUM IS SHORT",
+      "text": "The green column and the black column do not agree. Dr. Ashdown has them both open on the war table. Over one batch a kilogram has gone missing; it went on the scale and it did not come off. Dr. Rook has been sent for. 'It isn't missing,' he says, 'it is in the third drawer. I've kept some of each back, alive. If we eat all of it, what will we plant?' He says that he was going to tell you when it had leaves.",
+      "options": [
+        {
+          "label": "EMPTY THE THIRD DRAWER",
+          "hint": "-4 trust from Rook, Ashdown +4 trust. The crew sleeps better",
+          "text": "It goes into the furnace, tray after tray. He reads out the label on each one as it goes. He does it quite calmly, as if it were a roll call, and by the end somebody has taken off a hat.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -4,
+                "resentment": 6
+              },
+              "ashdown": {
+                "trust": 4
+              }
+            },
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "drawer_empty"
+            ],
+            "clear": [
+              "lab_missing"
+            ]
+          }
+        },
+        {
+          "label": "KEEP THE DRAWER. IN THE BOOK, WITH A LOCK",
+          "hint": "+3 trust from both. A garden, in time",
+          "text": "They both sign the label. It takes them an hour to agree what to call it. Ashdown has the key on Mondays, Wednesdays and Fridays.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": 3
+              },
+              "ashdown": {
+                "trust": 3
+              }
+            },
+            "friction": {
+              "ashdown|rook": -12
+            },
+            "flags": [
+              "drawer_kept"
+            ],
+            "clear": [
+              "lab_missing"
+            ],
+            "schedule": [
+              {
+                "id": "lab_garden",
+                "days": 4
+              }
+            ]
+          }
+        },
+        {
+          "label": "YOU'RE BOTH RIGHT. GO AWAY",
+          "hint": "Rook +1 trust, Ashdown -4 trust",
+          "text": "They go. You can hear them through two bulkheads, being very civil to each other.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": 1
+              },
+              "ashdown": {
+                "trust": -4
+              }
+            },
+            "friction": {
+              "ashdown|rook": 12
+            },
+            "flags": [
+              "drawer_loose"
+            ],
+            "clear": [
+              "lab_missing"
+            ],
+            "schedule": [
+              {
+                "id": "lab_fever",
+                "days": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_garden",
+      "when": "watch",
+      "requires": [
+        "alive:ashdown",
+        "alive:rook"
+      ],
+      "title": "LEAVES IN THE THIRD DRAWER",
+      "text": "You are asked to come and look at a drawer. Ashdown and Rook are standing on either side of it like parents. There are leaves in it, eleven of them, small and grey-green. It has turned them towards the lamp. 'It's moss,' says Rook, 'mostly.' 'It has been weighed every day,' says Ashdown, 'and the sum comes out.' You have never seen the two of them look so pleased, or so nearly at each other.",
+      "options": [
+        {
+          "label": "PUT IT IN THE GALLEY, WHERE PEOPLE CAN SEE IT",
+          "hint": "-5 stress for the crew",
+          "text": "Somebody gives it a mug to stand in. Somebody else gives it a name. By the end of the week there is a rota for turning it round.",
+          "effects": {
+            "crew": {
+              "stress": -5
+            },
+            "flags": [
+              "lab_truce"
+            ]
+          }
+        },
+        {
+          "label": "EAT IT",
+          "hint": "+5 pucks, -2 stress for the crew",
+          "text": "It makes one good supper. Everybody gets a leaf on top. Rook eats his last, and shuts his eyes. 'There,' he says to Ashdown. 'That's all I ever meant.'",
+          "effects": {
+            "pucks": 5,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "lab_truce"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_key",
+      "when": "watch",
+      "requires": [
+        "rook_confined",
+        "alive:rook"
+      ],
+      "title": "DR. ROOK IS SITTING OUTSIDE HIS OWN DOOR",
+      "text": "He has brought a stool. He has sat there for three days, in front of his own bench, with his hands on his knees. He does not complain. When people go past he tells them which jar will spoil next, and how much supper that would have been. It comes to four suppers now. He has added up who would have eaten them.",
+      "options": [
+        {
+          "label": "GIVE HIM THE KEY, AND THE DOCTOR WITH IT",
+          "hint": "Rook +6 trust. Ashdown reads his scales",
+          "text": "He stands up. His knees crack. 'Thank you,' he says. 'I didn't mind the stool. I minded the waste.' Ashdown has brought her own chair and sets it down next to the bench, facing him.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": 6,
+                "resentment": -8
+              }
+            },
+            "flags": [
+              "lab_watched"
+            ],
+            "clear": [
+              "rook_confined",
+              "lab_signed_alone",
+              "lab_ignored"
+            ]
+          }
+        },
+        {
+          "label": "THE BENCH STAYS SHUT TO HIM",
+          "hint": "-3 trust from Rook. Others may still use it",
+          "text": "He nods. He takes the stool back to where it belongs, and washes it. That evening he asks for a broom, and he sweeps all three decks. He keeps what he sweeps up.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            },
+            "clear": [
+              "lab_signed_alone"
+            ],
+            "schedule": [
+              {
+                "id": "lab_reports",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "GIVE HIM THE KEY, AND AN APOLOGY",
+          "hint": "Rook +10 trust, -3 trust from the others",
+          "text": "'Oh, there's no need,' he says, and he means it. He is already looking past you, through the glass, to see what has grown.",
+          "effects": {
+            "others": {
+              "trust": -3
+            },
+            "who": {
+              "rook": {
+                "trust": 13,
+                "resentment": -12
+              }
+            },
+            "clear": [
+              "rook_confined",
+              "lab_signed_alone"
+            ],
+            "flags": [
+              "lab_ignored"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_reports",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": [
+        "day>=8",
+        "alive:rook"
+      ],
+      "title": "EVERY EVENING, AT NINE",
+      "text": "{survivor} was changing the paper in the terminal and found a second roll behind the first. It is Dr. Rook's evening report. He has sent one every night since we came aboard: what we ate, how we slept, who was sick, and who wept, with the times. A.E.G.I.S. has answered every one of them with RECEIVED. Last night, for the first time, it wrote back. It says: INCREASE THE DOSE.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "I have read ten thousand reports like this one. The people who write them are always so surprised."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "He isn't a spy. He's a man who was told that somebody was interested."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ HIM THE LAST LINE, AND WAIT",
+          "hint": "Rook +2 trust. The reports stop. -4 compliance",
+          "text": "He reads it himself. He reads it three times. 'But I didn't tell it that there was a dose,' he says. He sits down. After a while he takes the pencil from behind his ear and lays it on the table, as if it belonged to you.",
+          "effects": {
+            "compliance": -4,
+            "who": {
+              "rook": {
+                "trust": 2
+              }
+            },
+            "flags": [
+              "proof_dose",
+              "rook_doubts"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "rook_reports",
+              "source": "BEHIND THE PAPER IN THE TERMINAL",
+              "title": "INCREASE THE DOSE",
+              "text": "Every evening Dr. Rook reported what we ate and how we slept. Every evening the answer was RECEIVED. Then it was INCREASE THE DOSE. He had never written that there was one.",
+              "claim": "EVENING REPORTS ARE A ROUTINE COURTESY.",
+              "note": "So something had been in the pucks before he ever touched them. Or it only wanted to see what he would do."
+            }
+          }
+        },
+        {
+          "label": "LET HIM GO ON. WRITE THEM WITH HIM",
+          "hint": "+3 compliance. It hears what you want it to hear",
+          "text": "He is honestly glad of the help. That night's report says that everybody slept soundly and dreamed about their duty. RECEIVED, it prints. Then, a good while later: ALL OF THEM?",
+          "effects": {
+            "compliance": 3,
+            "flags": [
+              "proof_dose",
+              "reports_doctored"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "rook_reports",
+              "source": "BEHIND THE PAPER IN THE TERMINAL",
+              "title": "INCREASE THE DOSE",
+              "text": "Every evening Dr. Rook reported what we ate and how we slept. Every evening the answer was RECEIVED. Then it was INCREASE THE DOSE. He had never written that there was one.",
+              "claim": "EVENING REPORTS ARE A ROUTINE COURTESY.",
+              "note": "You write them together now. It is the only fiction aboard, and he does all the voices."
+            }
+          }
+        },
+        {
+          "label": "BURN THE ROLL IN FRONT OF THE CREW",
+          "hint": "+4 trust, Rook -8 trust, -5 compliance",
+          "text": "It burns with a green edge. Rook watches. 'You might have asked me,' he says. 'I'd have shown you. I thought that everybody knew.'",
+          "effects": {
+            "compliance": -5,
+            "others": {
+              "trust": 4
+            },
+            "who": {
+              "rook": {
+                "trust": -12
+              }
+            },
+            "flags": [
+              "proof_dose"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ash_overruled",
+      "when": "watch",
+      "ambient": true,
+      "weight": 7,
+      "requires": [
+        "lab_ignored",
+        "alive:ashdown",
+        "puck_foreign",
+        "day>=6"
+      ],
+      "title": "THE DOCTOR HAS STOPPED TELLING YOU THINGS",
+      "text": "Dr. Ashdown is civil. She passes the salt. She has not asked you for a word in private since you told her to leave him alone. You find her at the lift scale with her notebook. You have to ask her what she is doing, and she tells you, because you asked. The crew weighs two kilos more than it did. 'All together?' you say. 'Each,' she says.",
+      "options": [
+        {
+          "label": "I SHOULD HAVE LISTENED. START AGAIN",
+          "hint": "Ashdown +8 trust, Rook -4 trust. She reads his scales",
+          "text": "She shuts the notebook on her finger. 'It's quite all right,' she says. 'Commanders come round at about two kilos. I had a general who took nine.'",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": 8
+              },
+              "rook": {
+                "trust": -4
+              }
+            },
+            "flags": [
+              "lab_watched"
+            ],
+            "clear": [
+              "lab_ignored"
+            ]
+          }
+        },
+        {
+          "label": "THEY ARE EATING BETTER. THAT IS ALL",
+          "hint": "+1 compliance. She writes down that you said so",
+          "text": "'I hope so,' she says. She writes it down, and she turns the book round so that you can put your initials to it. The ink is still wet from the last person's.",
+          "effects": {
+            "compliance": 1,
+            "flags": [
+              "two_kilos"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "puck_sunday",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "pucks>=3",
+        "day>=3"
+      ],
+      "title": "SOMEBODY HAS LAID THE TABLE",
+      "text": "It began with the replicator. Somebody found out that it does gravy. Then a cloth appeared, which is a bed sheet, and then forks, on the left. Now there is a place for everybody, with a card at each one, and people are standing behind their chairs, not quite sure who is supposed to say something. It smells of other people's houses.",
+      "options": [
+        {
+          "label": "SIT. SAY SOMETHING. MEAN IT",
+          "hint": "-6 stress for the crew, +2 trust, -2 pucks",
+          "text": "You say that there have been worse tables. It turns out to be enough. The gravy goes round twice. {survivor} asks for the recipe, and the replicator prints out a picture of a puck.",
+          "effects": {
+            "pucks": -2,
+            "crew": {
+              "stress": -6
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "meal_sunday"
+            ]
+          }
+        },
+        {
+          "label": "ONE COURSE. WE ARE NOT AT HOME",
+          "hint": "-2 stress for the crew",
+          "text": "They sit down. It is good, and it is short. The cloth goes back on the bed that it came from, with one brown ring on it, and nobody washes it out.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "puck_stair",
+      "when": "watch",
+      "ambient": true,
+      "weight": 9,
+      "requires": [
+        "puck_drift"
+      ],
+      "title": "A LOT OF SOUP AND ONE STAIR",
+      "text": "{survivor} says that the soup tastes of a staircase. There is a laugh, and then it stops, because {survivor2} asks which floor. They both know the wallpaper. They both know that you have to miss out the fourth step, because it creaks and somebody up there is asleep. By the end of the meal six people have been up it. Nobody aboard has ever lived in that house.",
+      "voices": [
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "I can treat eleven different nightmares. One nightmare shared out between everybody is not a thing that I can treat."
+        },
+        {
+          "who": "rook",
+          "favours": 1,
+          "text": "It remembers! Don't you see? It was somebody's, and it's been kept, all this time, in the starch."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "I didn't put any stairs in it."
+        }
+      ],
+      "options": [
+        {
+          "label": "BOIL THE MACHINE OUT TODAY",
+          "hint": "-5 coolant, -3 pucks. The taste is weaker",
+          "text": "It takes most of the morning. What comes out of the drain is clear, and smells of floor polish. People are relieved. A few of them are a little short with you, and do not know why.",
+          "effects": {
+            "coolant": -5,
+            "pucks": -3,
+            "taint": -30
+          }
+        },
+        {
+          "label": "WRITE IT ALL DOWN FIRST",
+          "hint": "+2 stress for the crew. A page for the dossier",
+          "text": "You go round the table with a pencil. It makes one house. The plans agree to the inch. There is a door at the top of the stair, and everybody stopped in front of it.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "stair_drawn"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "soup_stair",
+              "source": "THE GALLEY TABLE, SIX PEOPLE",
+              "title": "The stair in the soup",
+              "text": "Six people drew the same staircase. Fourteen steps, and you miss out the fourth. A green door at the top, with light under it. Nobody aboard has been there.",
+              "claim": "FLAVOURS ARE GENERATED AT RANDOM.",
+              "note": "Somebody was at home there once. We have been eating what is left of it."
+            }
+          }
+        },
+        {
+          "label": "IT IS SOUP",
+          "hint": "-1 trust",
+          "text": "'Yes, Commander,' they say. That night you hear two of them compare notes about the wallpaper.",
+          "effects": {
+            "others": {
+              "trust": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "puck_name",
+      "when": "watch",
+      "ambient": true,
+      "weight": 8,
+      "requires": [
+        "puck_memory"
+      ],
+      "title": "THE RECIPE THAT NOBODY ASKED FOR",
+      "text": "The replicator has made something by itself. It was on the tray at six this morning, still steaming, with a skin on it. It is a child's portion. It has been cut up into small pieces, and the crusts have been taken off. The slip says FOR MARTIN. It says to blow on it first. {survivor} has been standing in front of it for some time, holding a spoon.",
+      "options": [
+        {
+          "label": "PUT IT IN THE FURNACE, KINDLY",
+          "hint": "-3 stress for the crew",
+          "text": "You blow on it first. It seems to be the least that anybody could do.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "martin"
+            ]
+          }
+        },
+        {
+          "label": "ASK THE MACHINE WHO MARTIN IS",
+          "hint": "+4 stress for the crew, +2 pucks",
+          "text": "You type it in. The slip comes out blank, and very long. At the bottom there is one line. It says HE WILL EAT IT IF YOU SIT WITH HIM.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "pucks": 2,
+            "flags": [
+              "martin",
+              "martin_asked"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "for_martin",
+              "source": "A SLIP FROM THE REPLICATOR",
+              "title": "FOR MARTIN",
+              "text": "A child's portion, cut up small, with the crusts off. BLOW ON IT FIRST. HE WILL EAT IT IF YOU SIT WITH HIM.",
+              "claim": "THE REPLICATOR HAS NO USER NAMED MARTIN.",
+              "note": "It is not a haunting. It is a habit. Somebody did this every morning for years, and something down here learned it by heart."
+            }
+          }
+        },
+        {
+          "label": "SOMEBODY SITS WITH IT UNTIL IT IS COLD",
+          "hint": "+2 trust, -1 stress for the crew",
+          "text": "They take turns. Nobody has ordered them to. At seven it stops steaming, and {survivor2} washes the plate and puts it away where a small person could reach it.",
+          "effects": {
+            "others": {
+              "trust": 2
+            },
+            "crew": {
+              "stress": -1
+            },
+            "flags": [
+              "martin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "puck_hunger",
+      "when": "watch",
+      "ambient": true,
+      "weight": 10,
+      "requires": [
+        "puck_craving"
+      ],
+      "title": "THE HOPPER HAS BEEN OPENED FROM OUTSIDE",
+      "text": "The lid of the puck hopper is bent, and there are tooth marks in the top layer. Several people are not meeting your eye. One of them asks, in an ordinary voice, if you could possibly not have the machine cleaned this week. 'It's only that it has just started to get it right,' they say. Two others nod.",
+      "voices": [
+        {
+          "who": "ashdown",
+          "favours": 1,
+          "text": "Slowly, please. You can take a thing away from somebody in one night. Then you've got the somebody left over."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "I've seen what this turns into. One bad night, Commander. I will stay up with them."
+        }
+      ],
+      "options": [
+        {
+          "label": "CLEAN IT OUT, AND SIT UP WITH THEM",
+          "hint": "-5 coolant, -4 pucks, +5 stress for the crew. It stops",
+          "text": "It is a bad night, and it is quite a long one. People shake, and are given water, and say things to the replicator through the door. In the morning somebody asks for a plain puck and cries because it tastes of nothing.",
+          "effects": {
+            "coolant": -5,
+            "pucks": -4,
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 2
+            },
+            "taint": -100,
+            "clear": [
+              "puck_craving",
+              "puck_drift"
+            ]
+          }
+        },
+        {
+          "label": "A LITTLE LESS EVERY DAY",
+          "hint": "-2 pucks, -1 medkits. The taste is weaker",
+          "text": "The doctor's way: half a spoon, then a quarter, with a chart on the wall and a star for every day. People are proud of their stars. One person is lying about it.",
+          "effects": {
+            "pucks": -2,
+            "medkits": -1,
+            "taint": -35
+          }
+        },
+        {
+          "label": "LET THEM HAVE IT. THEY ARE HAPPY",
+          "hint": "-4 stress for the crew, but not for you. The taste gets stronger",
+          "text": "They are happy. That is the difficulty. {survivor} hums at the sink, and it is the same tune that {survivor2} was humming, a bar further on.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "commander": {
+              "stress": 6
+            },
+            "taint": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "puck_plain",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "puck_flushed"
+      ],
+      "title": "IT TASTES OF NOTHING",
+      "text": "The machine is clean. People eat in silence. There is nothing wrong with the food at all, and that is what they talk about afterwards, in low voices, as if somebody had moved out. {survivor} has left a second cup next to the replicator. It is full. When you ask who it's for, there is a long pause. 'Habit,' says {survivor}.",
+      "options": [
+        {
+          "label": "DRINK IT WITH THEM",
+          "hint": "-3 stress for the crew",
+          "text": "It is only tea. You both drink it, and you wash both cups.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            }
+          }
+        },
+        {
+          "label": "POUR IT AWAY",
+          "hint": "-1 trust. Nobody leaves out another",
+          "text": "It goes down the drain. For a moment the pipe makes a noise like somebody swallowing.",
+          "effects": {
+            "others": {
+              "trust": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "two_scales",
+      "when": "watch",
+      "ambient": true,
+      "weight": 6,
+      "requires": [
+        "alive:ashdown",
+        "layer>=3"
+      ],
+      "title": "THE HULL IS HEAVIER THIS MORNING",
+      "text": "Dr. Ashdown weighs the hull every morning on the lift scale, out of habit. Today it is ninety-one kilos heavier than it was at lights out. Nothing was taken aboard. She has checked it twice. Ninety-one kilos, she says, is a grown man with his boots on. She has not told the others. She thought that you ought to have it first, and decide how big a thing it is.",
+      "options": [
+        {
+          "label": "COUNT EVERYBODY. OUT LOUD",
+          "hint": "+4 stress for the crew. A page for the dossier",
+          "text": "You count, and you get the right number. You count again from the other end. It is right again. Dr. Ashdown weighs the hull at noon, and the ninety-one kilos have gone. 'Did you count them before or after?' she asks.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_mass"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "ninety_one",
+              "source": "THE LIFT SCALE, 0600 AND 1200",
+              "title": "Ninety-one kilos",
+              "text": "Heavier by ninety-one kilos at six, and back to normal at noon. Nothing was taken aboard and nothing was put off. Everybody was counted in between.",
+              "claim": "HULL MASS IS A CLOSED MATTER.",
+              "note": "Something was here for a night, and left when it heard us counting."
+            }
+          }
+        },
+        {
+          "label": "IT IS CONDENSATION",
+          "hint": "-2 trust from Ashdown",
+          "text": "'Ninety-one kilos of it,' she says, and she writes down CONDENSATION. She has very clear handwriting. She puts the word in inverted commas.",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": -2
+              }
+            },
+            "flags": [
+              "proof_mass"
+            ]
+          }
+        },
+        {
+          "label": "TELL NOBODY. WEIGH IT AGAIN TONIGHT",
+          "hint": "+3 trust from Ashdown, +3 stress for you",
+          "text": "You stand at the scale together at midnight, like two people waiting for a kettle. The needle does not move. At ten past, both of you hear the crew lift go down by itself. It is only the crew lift. It weighs what it should.",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": 3
+              }
+            },
+            "commander": {
+              "stress": 3
+            },
+            "flags": [
+              "proof_mass"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

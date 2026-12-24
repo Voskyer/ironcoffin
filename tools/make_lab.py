@@ -1,4 +1,4 @@
-"""v0.31 the science section and the newcomers (no PixelLab here, it only finishes what was painted). Run from the repo root, after unzipping nothing:
+"""v0.31 the science section and the newcomers (no PixelLab here, it only finishes what was painted). Run from the repo root:
 python3 tools/pack_looks.py sheets ashdown ashdown_u <folder> and rook rook_u <folder>   the uniform sheets, from the clips
 python3 tools/make_lab.py                                                                everything else below
 python3 tools/make_table.py                                                              eat and talk sheets, as for everybody
@@ -74,6 +74,9 @@ def faces():
                         mouth = 52 <= y <= 60 and 66 <= x <= 82
                         if p[3] and light(p) < 62 and hsv(p)[1] < 0.35 and not mouth:
                             im.putpixel((x, y), p)
+            box = coat.getchannel("A").getbbox()                   # a mood keeps the outline of the portrait
+            whole, im = im, Image.new("RGBA", im.size)
+            im.paste(whole.crop(box), box)
             worn(im, f"people/moods/{who}_{m}.png", f"people/moods/{who}_u_{m}.png")
 
 

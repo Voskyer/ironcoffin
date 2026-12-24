@@ -153,9 +153,14 @@ public sealed class Lab
         OnHold = null;
     }
 
-    /// <summary>Lights out: a held batch that nobody is watching may be in the hopper by the morning.</summary>
+    /// <summary>What the science section eats: it grows its own supper on trays under the bench and drinks what drips off the freezer, a plate and a cup each,
+    /// so that the first ten days are no hungrier for having them aboard (lock 45). A Rook who is locked out of the bench eats out of the stores.</summary>
+    public int OwnPlates => (Alive("ashdown") != null ? 1 : 0) + (RookAboard ? 1 : 0);
+
+    /// <summary>Lights out: the section's own trays; and a held batch that nobody is watching may be in the hopper by the morning.</summary>
     public void Night()
     {
+        _s.Rations += OwnPlates; _s.Water += OwnPlates;
         if (OnHold == null || Watched || _s.Roll() >= SignsAlone) return;
         _s.Story.Flags.Add("lab_signed_alone");
         Release("signed_alone");
@@ -186,12 +191,4 @@ public sealed partial class TankSim
     public Lab Lab => _lab ??= new Lab(this);
     public Galley Galley => _galley ??= new Galley(this);
     public Vetting Vetting => _vetting ??= new Vetting(this);
-
-    /// <summary>The two of the science section bring their own tins and bottles aboard, enough for about ten days: the first days are no hungrier for having them (lock 45).</summary>
-    public const float OwnTins = 10f, OwnWater = 10f;
-    public void PackScience()
-    {
-        int n = Living.Count(c => c.Id is "ashdown" or "rook");
-        Rations += n * OwnTins; Water += n * OwnWater;
-    }
 }

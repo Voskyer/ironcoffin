@@ -180,6 +180,18 @@
     "blind": [
       "Can't shoot what I can't see. I mean I CAN. I'd just be doing it for the exercise.",
       "Give me a bearing, give me a smell, give me anything. This is like playing darts in a cupboard."
+    ],
+    "menu": [
+      "Beer, boss. Actual beer. All right, it's a lie with a head on it. Best lie I've been told all year.",
+      "Pie with a burnt edge. I'd die for that edge. Put me down for that."
+    ],
+    "drift": [
+      "Supper tasted of somebody's wedding. Not mine. I'd remember. I was sick at mine.",
+      "I bit into a dumpling and I missed my dog, boss. I never had a dog."
+    ],
+    "recruit": [
+      "So who's the one in the cage? I took them down a smoke. They said thanks. That's one point.",
+      "Tell the doctor to do her tests. Then let me play them at cards. I'll know in three hands."
     ]
   },
   "requests": [

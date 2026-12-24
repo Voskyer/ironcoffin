@@ -56,7 +56,7 @@ public static class ThreadTests
                 var o = StoryData.Card(s, e).Options[pick];
                 string said = o.Enabled ? o.Apply() : "";
                 if (said.Length < 40 || said.Contains('{')) bad.Add($"{e.Id}/{pick}: says \"{said}\"");
-                if (s.Rations < 0f || s.Living.Count() != 9) bad.Add($"{e.Id}/{pick}: somebody or something is gone");
+                if (s.Rations < 0f || s.Living.Count() != 11) bad.Add($"{e.Id}/{pick}: somebody or something is gone");
             }
         Check("threads: every new card can be played to the end every way, and the last way is always open", cards.Count >= 25 && bad.Count == 0, $"{cards.Count} cards  {string.Join("; ", bad)}");
     }

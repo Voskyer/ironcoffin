@@ -46,7 +46,7 @@ public static class PolishTests
         var crew = GameState.NewRun();
         var ids = crew.Crew.Select(c => c.Id).Append(crew.Commander.Id).ToList();
         Check("table: everybody has their own eating and talking frames, from the front and from behind",
-            ids.Count == 9 && ids.All(id => new[] { Facing.SE, Facing.SW, Facing.NE, Facing.NW }.All(f => CrewSheets.Find(id, CrewAction.Eat, f) is { Frames: 6 } && CrewSheets.Find(id, CrewAction.Talk, f) is { Frames: 13 })));
+            ids.Count == 11 && ids.All(id => new[] { Facing.SE, Facing.SW, Facing.NE, Facing.NW }.All(f => CrewSheets.Find(id, CrewAction.Eat, f) is { Frames: 6 } && CrewSheets.Find(id, CrewAction.Talk, f) is { Frames: 13 })));
         Check("speech: a mouth is marked on every portrait", ids.All(MoodPortrait.HasMouth));
 
         // speech

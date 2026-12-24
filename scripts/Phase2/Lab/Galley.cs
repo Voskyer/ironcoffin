@@ -102,7 +102,7 @@ public sealed class Galley
         _s.Pucks -= d.Pucks; _s.Water -= d.Water;
         bool off = Drift >= Odd;
         foreach (var c in _s.Living.Where(c => c.Food != Share.None)) TankSim.Mood(c, stress: -Lift(d, c, run) * (off ? 0.5f : 1f));
-        _s.Say(off ? d.Drifted : d.Line);
+        _s.Say(_s.Fill(off ? d.Drifted : d.Line));
         _s.Overnight.Add(off ? "drift" : "menu");
         return run + 1;
     }

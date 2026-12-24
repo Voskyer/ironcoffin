@@ -180,6 +180,18 @@
     "blind": [
       "Interference, my foot. That's not weather. That's somebody leaning on the button.",
       "Every gauge down there disagrees with every other gauge. So I'm using my hand. It's a good hand. It's a bit cooked."
+    ],
+    "menu": [
+      "Coffee! It's made from a brick and I don't care. I fixed two pumps before I'd even sat down.",
+      "The replicator's running hot since you made it do gravy. She likes it, though. You can hear her showing off."
+    ],
+    "drift": [
+      "I had the back off that replicator. There's nothing in there. So where's it getting a swing in a garden from?",
+      "It isn't broken, that's the thing. I can mend broken. It's working, and it's remembering something."
+    ],
+    "recruit": [
+      "Scan them, shake them, whatever you like. Just nobody lets them near a dial until I've seen them hold a spanner.",
+      "People lie. Put them in the pod. The pod doesn't care if they've got nice eyes."
     ]
   },
   "requests": [

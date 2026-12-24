@@ -49,7 +49,7 @@ public static class LookTests
         bad.Clear();
         var all = Everybody();
         foreach (var c in all) Look(c.BaseLook + Wardrobe.Suffix);
-        Check("looks: ten uniforms (nine people and the other Hale), each with every sheet, a portrait and five moods", bad.Count == 0 && all.Select(c => c.BaseLook).Distinct().Count() == 10, string.Join("; ", bad.Take(5)));
+        Check("looks: twelve uniforms (eleven people and the other Hale), each with every sheet, a portrait and five moods", bad.Count == 0 && all.Select(c => c.BaseLook).Distinct().Count() == 12, string.Join("; ", bad.Take(5)));
 
         // nobody slips back into the old clothes halfway through a gesture
         foreach (var c in all)
@@ -167,7 +167,7 @@ public static class LookTests
     {
         var t = main.Tank;
         var people = t.Crew.Where(c => c.IsHuman).ToList();
-        bool now = t.Sim.Day >= 2 && people.Count == 9 && people.All(c => c.Uniform && Art.PortraitOf(c).EndsWith("_u"));
+        bool now = t.Sim.Day >= 2 && people.Count == 11 && people.All(c => c.Uniform && Art.PortraitOf(c).EndsWith("_u"));
         bool read = SaveGame.Read() is { } d && SaveGame.RestoreRun(d) is var run && run.Commander.Look == "hale_f_u" && run.Crew.All(c => c.Uniform);
         Check("uniforms: through the real scene, off until the stand-down is slept out, on at the first terminal, and in that morning's autosave with the chosen Hale", !dressedBefore && now && read, $"before {dressedBefore}, now {now}, saved {read}");
     }

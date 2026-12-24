@@ -69,7 +69,6 @@ public sealed partial class TankSim
         s.Story.AddFriction("kessler", "okafor", 22f);
         s.Story.AddFriction("ashdown", "rook", 34f);
         foreach (var (item, n) in st.Banked) s.Stow(item, n);
-        s.PackScience();
         return s;
     }
 

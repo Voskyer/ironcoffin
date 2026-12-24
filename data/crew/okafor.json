@@ -180,6 +180,18 @@
     "blind": [
       "The set shows snow. I have been staring at it for so long that I have begun to report on the snow.",
       "When the picture drops out, please do not ask me what I think is there. I will tell you, and it will be worse."
+    ],
+    "menu": [
+      "It is irregular to be served curry in a combat zone. I should like to report that I had two bowls.",
+      "My father cooked on Fridays, sir. Badly. The machine has reproduced it to the letter, including the bad part."
+    ],
+    "drift": [
+      "The tea tasted of a railway platform. I have never been fond of trains, and I found that I was waiting for one.",
+      "I must report a flavour that I cannot account for. I've put it under 'personnel'."
+    ],
+    "recruit": [
+      "There is a person in the cargo lock with no papers. I would be easier if somebody aboard had signed for them, even in pencil.",
+      "They stood up when I came in. Either that's manners, or somebody has trained them. I did both myself, so I ought to be able to tell."
     ]
   },
   "requests": [

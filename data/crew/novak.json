@@ -176,6 +176,18 @@
     "blind": [
       "The pipes sound different here. Like they're holding their breath. I'm not making it up. I might be making it up.",
       "If the radar doesn't know, and the radio's lying, and the terminal's... who do we ask? Is there a list?"
+    ],
+    "menu": [
+      "Sorry, can I just say? Dumplings. That's all. Sorry. Dumplings.",
+      "I didn't know I'd forgotten about cake. Does that make sense? I'd forgotten that there was something to forget."
+    ],
+    "drift": [
+      "Sorry, this'll sound stupid. The coffee knew my name. Not said it. Just knew it.",
+      "I dreamed about the soup, and then somebody else told me my dream. I'd really like somebody to say that's normal."
+    ],
+    "recruit": [
+      "They've got nobody in there with them. I sat by the bars for a bit. I didn't say anything useful.",
+      "What if they're nice? And what if they're nice and they're not? How do you do it? How do you decide?"
     ]
   },
   "requests": [

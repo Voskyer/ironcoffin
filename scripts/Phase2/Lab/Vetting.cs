@@ -20,6 +20,7 @@ public enum Berth { None, Waiting, Aboard, Away, Betrayed }
 public sealed class Vetting
 {
     public const string Rig = "scan", Sane = "sane", Fractured = "fractured", Liability = "liability", Saboteur = "saboteur";
+    public static readonly string[] Truths = { Sane, Fractured, Liability, Saboteur };
     /// <summary>For the checks and the screenshots: everybody met is this, if they can be.</summary>
     public static string Force;
     /// <summary>Out of a hundred: how often each kind of person shows green, amber and (the rest) red. The three probes see different things.</summary>
@@ -100,7 +101,7 @@ public sealed class Vetting
         st.At = where; st.Since = _s.Day;
         if (where != Berth.Waiting) Running = null;
         var f = _s.Story.Flags;
-        f.Add($"recruit_{id}_met");
+        f.Add("recruit_seen"); f.Add($"recruit_{id}_met");
         foreach (string end in new[] { "aboard", "left", "betrayed" }) f.Remove($"recruit_{id}_{end}");
         if (where is Berth.Aboard) f.Add($"recruit_{id}_aboard");
         if (where is Berth.Away) f.Add($"recruit_{id}_left");

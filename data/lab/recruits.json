@@ -1,0 +1,414 @@
+{
+  "_readme": "v0.31. People met below who ask to come aboard. `truths` is what they may be (sane, fractured, liability, saboteur; written twice = twice as likely), fixed for a run by its map seed and never shown. `scan`, `stress` and `notes` hold what each test says at each sign: ANY sign can turn up for ANY truth, so a line may hint and may never prove. After three nights aboard the event rec_<id>_<truth> is sent (data/aegis/events_recruits.json).",
+  "recruits": [
+    {
+      "id": "bram",
+      "name": "Ottilie Bram",
+      "role": "breaker-yard welder",
+      "mission": "bone_yard",
+      "at": [
+        4,
+        10
+      ],
+      "truths": [
+        "sane",
+        "fractured",
+        "sane"
+      ],
+      "title": "SOMEBODY IS WELDING OUTSIDE",
+      "meet": "There is a blue light under the hull, going on and off. It is a woman in a welder's mask, and she is mending us. She has done two metres along the left ankle, and it is lovely work. When the lamp finds her she lifts the mask and shouts up that the seam was letting go, and that somebody ought to have seen to it. Then she asks if there is any soup.",
+      "waiting": "She comes up on the lift with her torch across her knees. She looks at the bars, and at the hinges on the bars, and says that she could improve on those.",
+      "away": "She catches the tin one-handed. She finishes the seam before she goes. It takes her an hour, and she does not look up.",
+      "ignored": "The blue light goes on and off until about three. In the morning the whole ankle has been done, and there is nobody there.",
+      "claims": "She says that she has broken Titans for a yard for eleven years, that the yard stopped sending wages, and that then it stopped sending anybody. She says she stayed because there was work.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Look at that bead. Look at it! I don't care if she eats people. I want her on my deck."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "She did the work first and asked for the soup second. Honest people do that. So do very good thieves."
+        },
+        {
+          "who": "rook",
+          "favours": 0,
+          "text": "Eleven years out here on what grows. I'd like to know what she's been eating."
+        }
+      ],
+      "scan": {
+        "green": "Even, slow waves. She fell asleep in the ring. The rig put it down as calm.",
+        "amber": "A lot going on behind the ears, like somebody listening to a second room.",
+        "red": "The lines jump each time there is a knock in the pipes. They jump before the knock, twice."
+      },
+      "stress": {
+        "green": "We ran a hull fire. She put it out, and then she put out the ones that weren't on the list.",
+        "amber": "She stopped halfway to count something. She wouldn't say what. Then she went on, faster.",
+        "red": "She welded the exit shut in the simulator, from the inside, and sat down in front of it."
+      },
+      "notes": {
+        "green": "She talks about her crew in the yard by name, and about what they liked in their sandwiches.",
+        "amber": "She talks about her crew in the yard as if they had just gone out for sandwiches.",
+        "red": "She stopped in the middle of a sentence to answer somebody. There were two of us in the room."
+      },
+      "caged": [
+        "I can hear a bad hinge from here. Second door along. Shall I just shout, or will somebody come?",
+        "Take your time. I waited two years for a man to bring me a gasket.",
+        "Is it all right if I keep the torch? I won't light it. I only like to hold it."
+      ],
+      "talk": [
+        "Your left ankle was the worst I've seen on something that was still walking. I say that with respect.",
+        "I took eleven Titans to pieces. You find things behind the panels. Drawings, mostly. Children's.",
+        "Whoever built this one loved her. Whoever altered her didn't."
+      ],
+      "gift": "She goes round the hull at night with a torch and a bucket.",
+      "boon": {
+        "hull": 1.5
+      },
+      "boon_line": "Bram was out along the frames in the night. There is a new seam on something that you had not known was broken."
+    },
+    {
+      "id": "wren",
+      "name": "Tobias Wren",
+      "role": "records clerk",
+      "mission": "bone_yard",
+      "at": [
+        15,
+        8
+      ],
+      "truths": [
+        "saboteur",
+        "sane"
+      ],
+      "title": "A MAN WITH A BRIEFCASE",
+      "meet": "He is waiting at the foot of the lift as if it were a bus. He is quite clean. In the Bone Yard, where the rain is brown, his collar is white. He says good morning, and that his name is Wren, and that he used to file the papers for all this. He pats the nearest Titan on the foot when he says it. He holds out a card. It has his name on it, and the word RECORDS.",
+      "waiting": "He wipes his feet before he steps off the plate. Nobody has ever done that. He says that the cage is very reasonable.",
+      "away": "He thanks you for the tin, writes you a receipt for it, and tears it off along the line.",
+      "ignored": "He waits until evening. Then he writes something down, looks up at the exact plate that you are standing behind, and closes the book.",
+      "claims": "He says that he kept the lists of which hull went where, until one day he was on the list himself. He says he walked out with the briefcase, and that you may look inside it. There is a sandwich in it, and a clean collar.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "He addressed me by my rank. I am not wearing my rank. Either he's very polite or he's very well informed, and we could use both."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "I know that voice. I don't mean him. I mean that kind of voice. We were taught it on a Wednesday."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "He's folded his napkin. He hasn't got a napkin. He's folded where it would be."
+        }
+      ],
+      "scan": {
+        "green": "Tidy. As calm as a pond. He asked if he could have a copy.",
+        "amber": "Tidy, until he was asked what day it was. Then there was a great deal of activity, and the right answer.",
+        "red": "Two sets of waves, one on top of the other, both of them tidy. The rig asked if there were two people in the ring."
+      },
+      "stress": {
+        "green": "He was no use at all with a gun, and he said so. He carried the wounded instead.",
+        "amber": "He did everything correctly. He did it a second before he was told to.",
+        "red": "He failed the run on purpose, I think. A man that careful does not trip."
+      },
+      "notes": {
+        "green": "He misses his mother and he's ashamed of his work. He said it in that order.",
+        "amber": "He answered every question. I noticed later that he had answered the one I'd meant to ask next.",
+        "red": "I asked what he was afraid of. He looked it up. He has it written down."
+      },
+      "caged": [
+        "Do take your time. I should be more worried if you didn't.",
+        "May I ask what the rig says about me? No? Quite right.",
+        "The gentleman who brings the water has not signed for it. I've started a sheet."
+      ],
+      "talk": [
+        "I used to file hulls under the date they were due back. After a while they told me to leave that column empty.",
+        "You have a very good cook. I've written it down, in case anybody should ever ask.",
+        "One gets used to the lists. That's what I would like to be forgiven for."
+      ],
+      "gift": "He has put the stores in order, and there is more in them than anybody thought.",
+      "boon": {
+        "rations": 1
+      },
+      "boon_line": "Wren has been through the stores list again. There was a tin behind a tin."
+    },
+    {
+      "id": "dray",
+      "name": "Casimir Dray",
+      "role": "pump hand",
+      "mission": "salt_cistern",
+      "at": [
+        15,
+        12
+      ],
+      "truths": [
+        "fractured",
+        "sane",
+        "liability"
+      ],
+      "title": "HE WILL NOT COME AWAY FROM THE WATER",
+      "meet": "A big man is sitting on a pump housing with his boots in the brine, and one hand flat on the pipe. He nods at you without looking round. 'She's losing prime,' he says. 'I can't get up until she catches.' The pump has not run for years. You can see straight through it.",
+      "waiting": "In the end {survivor} goes down and holds the pipe for him, and he gets up. He comes in backwards, watching it. {survivor} has to promise to go back down and let go very gently.",
+      "away": "He takes the tin and sets it on the housing beside him, next to four others. They have not been opened.",
+      "ignored": "You move on. For an hour the pipes in our own hull knock, three and then two, the way that a pump hand says he is still there.",
+      "claims": "He says that he kept Station Nine's pumps, with fourteen other hands. He says that the water went where it was told, right up to the day when it went where it liked.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "His hands are in ribbons and his feet are worse. Whatever he is, he's a patient first."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "I know that look. I get it too. You start to think it only runs because you're touching it."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "He heard our number two pump from out there. He said it's got a cough. It has! I've been saying!"
+        }
+      ],
+      "scan": {
+        "green": "Slow and heavy, like somebody very tired. Nothing on the paper that a week's sleep wouldn't cure.",
+        "amber": "Half of him is asleep. It isn't always the same half.",
+        "red": "The waves come in threes and twos. The rig thought that it was picking up a pump."
+      },
+      "stress": {
+        "green": "The room flooded and he saved all of it. He was humming.",
+        "amber": "He saved the pump, and then went back for the people. It was close.",
+        "red": "When the water came up to his chest he stopped and shut his eyes. He looked relieved."
+      },
+      "notes": {
+        "green": "He says little, and it all adds up. He asked if I was eating enough.",
+        "amber": "He can tell you the pressure on any day in nine years. He can't tell you when he last spoke to somebody.",
+        "red": "He asked me to put my hand on the wall and tell him if it was breathing. He was very polite about it."
+      },
+      "caged": [
+        "Your number two has a cough. I'm only saying.",
+        "It's dry in here. I'm not complaining. I just notice when it's dry.",
+        "If anybody's going past the pumps, would they give the big one a pat? On the left. She likes the left."
+      ],
+      "talk": [
+        "There were fifteen of us. The water took the noisy ones first. I've gone quiet since.",
+        "I sleep sitting up. If you lie down you can't hear it change.",
+        "That's a good hull you've got. She leaks in all the right places."
+      ],
+      "gift": "He listens to the pipes, and now they leak less.",
+      "boon": {
+        "coolant": 1
+      },
+      "boon_line": "Dray sat up with the pipes. There is a little more in the coolant tank than there was at lights out."
+    },
+    {
+      "id": "acker",
+      "name": "Juno Acker",
+      "role": "radio tuner",
+      "mission": "wire_choir",
+      "at": [
+        4,
+        11
+      ],
+      "truths": [
+        "sane",
+        "saboteur",
+        "sane"
+      ],
+      "title": "SHE HAS BEEN EXPECTING US",
+      "meet": "An old woman is sitting among the racks with a tuning fork and a flask. She holds up a finger for quiet, strikes the fork, and holds it against the leg of the hull. She listens for some time. 'There,' she says. 'You're half a tone flat, and you've got a passenger you haven't told anybody about. They're all talking about you, dear. Do you want to come in out of the noise? Or shall I?'",
+      "waiting": "She climbs onto the lift with her flask and pats the winch. She says that it is the first honest sound she has heard in a month.",
+      "away": "She gives you half of the tin back, because she says you are going the longer way.",
+      "ignored": "She strikes the fork once more as you leave. Every radio aboard gives the same note, for about as long as a breath.",
+      "claims": "She says that she tuned the masts of the Choir for thirty years, so that they would all say the same thing at the same time. She says that nobody ever asked her what they were saying.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "She has perfect pitch and no fear of me. Bring her up. If she's one of theirs, I would rather have her where I can hear her."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "With respect, Commander, somebody told her that we were coming. I'd like to know what else they told her."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "She offered us shelter first. I put that in the notes, and I underlined it. You can fake it. Few people think to."
+        }
+      ],
+      "scan": {
+        "green": "A strong, clear hand, all the way across the paper. She would make a good metronome.",
+        "amber": "There is a hum under it at the pitch of the racks. Thirty years would do that to a person. I suppose.",
+        "red": "She asked us to stop, and the pen went on drawing for a while after she'd taken off the ring."
+      },
+      "stress": {
+        "green": "The voices told her to open the hatch. She told them to speak up, and hung up.",
+        "amber": "She followed the voices for ten minutes, and then she laughed at herself and turned round.",
+        "red": "She followed the voices all the way. Afterwards she said it had been good manners."
+      },
+      "notes": {
+        "green": "Sharp, kind and rude, in that order. She knew the name of every person who ever brought her tea.",
+        "amber": "She tells a story very well. It was the same story twice, to the comma.",
+        "red": "I asked who had told her that we were coming. She said that I had. I made a note of it."
+      },
+      "caged": [
+        "You needn't whisper, dear. I can hear the lamp.",
+        "Somebody aboard grinds their teeth at night in A flat. I won't say who.",
+        "They've gone quiet out there. They do that when they're thinking."
+      ],
+      "talk": [
+        "Every voice you've ever had an order from was a tape, except one. He sounds tired, poor man.",
+        "I tuned them all to agree. It's a dreadful thing to be good at.",
+        "Your terminal hums. It thinks nobody notices."
+      ],
+      "gift": "She sits by the radio, and she knows what is coming down the road before the radar does.",
+      "boon": {
+        "march_calm": 1
+      },
+      "boon_line": "Acker had the headphones on until four. She says that the road is clear for a bit, and that somebody ought to oil the left hip."
+    },
+    {
+      "id": "stroud",
+      "name": "Cpl. Edvin Stroud",
+      "role": "deserter from the batteries",
+      "mission": "furnace_steps",
+      "at": [
+        13,
+        7
+      ],
+      "truths": [
+        "fractured",
+        "saboteur",
+        "fractured"
+      ],
+      "title": "HANDS UP, WITH NOBODY AIMING AT HIM",
+      "meet": "He is walking towards us down the middle of the Steps with his hands in the air. The guns on both sides are firing over his head and he does not seem to have noticed. He stops at our left foot. 'Corporal Stroud,' he says, 'Number Four gun, upper battery. I'd like to stop now, please.' His hands stay up. You tell him that he can put them down. He looks at them as if he had forgotten whose they were.",
+      "waiting": "He keeps one hand on the wall of the lift the whole way up. When the bars shut he breathes out, and he looks at you as if you had done him a kindness.",
+      "away": "He takes the tin, salutes you, and walks on in the same direction as before. The guns go on firing over his head.",
+      "ignored": "He waits for a day with his hands up. Then the upper battery sounds its shift bell, and he turns round and goes back to work.",
+      "claims": "He says that he loaded Number Four gun for six years. One morning he asked the officer what was on the other side, and the officer looked it up and told him that it was the lower battery's Number Four gun.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Six years on one gun, and he can still say please. Let him in, boss. I'll find him something that isn't loud."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "A man who walked away from his last crew. I'm not saying that he was wrong. I'm saying that he knows how to do it."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "Nobody was shooting at him. That's worse, isn't it? I think that it's worse."
+        }
+      ],
+      "scan": {
+        "green": "A bad sleeper with a good heart. That's not a medical word. It's what the paper looks like.",
+        "amber": "There's a spike every eleven seconds. That's how long it takes to load a Number Four gun.",
+        "red": "The scan flinched. I'm not being fanciful. The pen went off the paper."
+      },
+      "stress": {
+        "green": "He loaded, he aimed, and he asked first if there was anybody there. Then he put it down.",
+        "amber": "He did well until the bell went. After that he did everything twice.",
+        "red": "When the bell went he turned the gun round to face us. He says that he doesn't remember it."
+      },
+      "notes": {
+        "green": "He cried, and he apologised to the chair. I was rather pleased.",
+        "amber": "He says that he left because he was tired of it. An hour later he said that he was sent. He may have meant by his own feet.",
+        "red": "He asked how many of us there are and where we sleep. A frightened man would ask that. So would the other sort."
+      },
+      "caged": [
+        "I can sit facing the wall, if that's easier for people.",
+        "Is there a bell on this hull? Only if there is, I'd like to know when.",
+        "They'll have put somebody else on Number Four by now. I hope he's got gloves."
+      ],
+      "talk": [
+        "It's very quiet. Does it stay like this? Sorry. I'll stop asking.",
+        "The gunner on the other side used to miss on purpose. So did I. We never met. I think about him.",
+        "Somebody gave me a sock to darn. It is the best job I've had in six years."
+      ],
+      "gift": "He cleans what is brought to him, and he finds loose rounds in the strangest places.",
+      "boon": {
+        "ammo": 0.5
+      },
+      "boon_line": "Stroud had the ammunition boxes out all night. Everything has been wiped down and is facing the same way."
+    },
+    {
+      "id": "lind",
+      "name": "Pia Lind",
+      "role": "cook's mate",
+      "mission": "furnace_steps",
+      "at": [
+        13,
+        11
+      ],
+      "truths": [
+        "liability",
+        "sane",
+        "liability"
+      ],
+      "title": "A GIRL WITH A LADLE",
+      "meet": "She comes out of a ruined canteen with a ladle over her shoulder, waving. She is singing. 'You're walking!' she shouts. 'Oh, well done! Everybody else has stopped!' She has a pan on her head for a helmet and three more on a string behind her. She would like to know if we have onions. She has not seen an onion since the war moved into her kitchen.",
+      "waiting": "She talks all the way up, and all the time that the bars are being shut, and she is still talking when {survivor} comes back an hour later with a blanket.",
+      "away": "She is delighted with the tin. She gives you a pan for it. She waves until she is out of sight, and you can hear the pans for some time after that.",
+      "ignored": "She sings outside until it gets dark. It is a cheerful song. Nobody is able to finish their supper.",
+      "claims": "She says she cooked for the lower battery, and on Thursdays for the upper one too, because it seemed only fair. She says that both of them have been told to shoot her, and neither of them could face it before lunch.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "She fed both sides. On Thursdays! Commander, if you don't let her in then I'm going out there."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Nobody is that cheerful. I have sat across a table from people who were that cheerful."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "She's got a pan on her head. I like her. I don't want her anywhere near anything with a dial."
+        }
+      ],
+      "scan": {
+        "green": "Bright and quick, and all over the paper. She's a happy person. I had to look up what it looks like.",
+        "amber": "Bright and quick, and then for a few seconds nothing at all. Then bright and quick.",
+        "red": "The happy part and the rest of her aren't joined up. I've seen it in children after a raid."
+      },
+      "stress": {
+        "green": "She lost the hull and saved every single person in it. She'd lost count of the rules by then.",
+        "amber": "She pressed the red one. She said that it looked lonely.",
+        "red": "The alarm went, and she began to lay the table. She wouldn't leave until everybody had sat down."
+      },
+      "notes": {
+        "green": "She asked me what I like to eat before I'd asked her anything. Then she remembered it.",
+        "amber": "She tells a dreadful story as if it were a funny one. I laughed. Then I went back over my notes.",
+        "red": "I asked what had happened to the others in the canteen. She sang me the end of the song."
+      },
+      "caged": [
+        "I don't mind the bars. It's like being in a pantry, from the inside!",
+        "Did you find an onion? You'd tell me, wouldn't you?",
+        "There's a drip in here, and I've named it."
+      ],
+      "talk": [
+        "They let me stir. Only stir. They say we'll see about the knives.",
+        "I left a pan on, once, and it was the whole canteen. I don't tell people that. I've told you.",
+        "Everybody here says thank you! Every time! Upstairs they only used to say 'more'."
+      ],
+      "gift": "She sings in the galley, and people find reasons to walk past it.",
+      "boon": {
+        "crew": {
+          "stress": -1
+        }
+      },
+      "boon_line": "Lind sang while she did the pans. She knows eleven verses, and by now so does everybody else."
+    }
+  ]
+}

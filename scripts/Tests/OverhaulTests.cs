@@ -48,7 +48,7 @@ public static class OverhaulTests
             {
                 var g = decks[s.Deck];
                 if (!g.Walkable(a)) bad.Add($"{s.Id} {a} not walkable");
-                if (!Around(a).Any(n => g.At(n) == s.Prop)) bad.Add($"{s.Id} {a} touches no {s.Prop}");
+                if (!Around(a).Any(n => g.At(n) == s.Prop || s.Prop == 'B' && g.At(n) == 'Y')) bad.Add($"{s.Id} {a} touches no {s.Prop}");
             }
         bad.AddRange(stations.SelectMany(s => s.Access.Select(a => (s.Deck, a))).GroupBy(k => k).Where(k => k.Count() > 1).Select(k => $"{k.Key} shared"));
         Check("layout: every place to stand is on the floor, beside its station, and belongs to one station", bad.Count == 0, string.Join("; ", bad.Take(5)));
@@ -58,7 +58,7 @@ public static class OverhaulTests
             guns.All(id => stations.Any(s => s.Id == id && !s.Living) && AutoDuty.ZoneOf(id) != null));
         var heroes = stations.Where(s => guns.Contains(s.Id)).Select(s => string.Join("+", s.Hero.Select(h => TankArt.PropTile(s.Deck, h)).Where(t => t != TankArt.Covered))).ToList();
         Check("ordnance: no two of them are drawn with the same machine", heroes.Distinct().Count() == guns.Length && heroes.All(h => h != ""), string.Join(" ", heroes));
-        Check("home: a bunk each for nine, two spare double bunks, three showers and two basins", stations.First(s => s.Id == "bunks").Access.Length == 9
+        Check("home: a bunk each for eleven, two of them in the double bunks, three showers and two basins", stations.First(s => s.Id == "bunks").Access.Length == 11
             && CrewPoses.Showers.Count == 3 && stations.First(s => s.Id == "washroom").Access.Length == 5);
         Check("chairs: war table, sonar, terminal and radio each have their own, all different, with a back that is drawn over the sitter",
             new[] { "wartable", "radar", "terminal", "radio" }.All(id => stations.First(s => s.Id == id).Access.Any(CrewPoses.Chairs.ContainsKey))

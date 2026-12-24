@@ -1,0 +1,897 @@
+{
+  "_readme": "v0.31: what the people from below turn out to be. rec_<id>_<truth> is sent by the code (Lab/Vetting.cs) three nights after they were let in; an option that needs doubted_<id> is the reward for never having left them alone. turned_<id>_after: what became of the ones who were sent on.",
+  "events": [
+    {
+      "id": "rec_bram_sane",
+      "when": "watch",
+      "requires": [
+        "recruit_bram_aboard"
+      ],
+      "title": "BRAM HAS FOUND SOMETHING BEHIND A PANEL",
+      "text": "She has been through the frames on Deck 3 with her torch, and she wants you to see a weld. It is a very good one. It is on the inside of a panel that was closed before the hull ever left the yard, and next to it somebody has scratched a row of sums. 'That's my writing,' says Bram. 'I'm a breaker. I never built one in my life.' She does not seem frightened. She looks like somebody who has found an old coat.",
+      "options": [
+        {
+          "label": "ASK HER WHAT THE SUMS SAY",
+          "hint": "+6 hull. A page for the dossier",
+          "text": "She reads them off with her thumb. They are the weights of the deck that was cut out. 'So I took this one apart too,' she says. 'And somebody put it back together.' She mends the panel, and then she mends the four next to it.",
+          "effects": {
+            "hull": 6,
+            "flags": [
+              "proof_bram"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "bram_weld",
+              "source": "BEHIND A PANEL ON DECK 3",
+              "title": "Her own writing",
+              "text": "A row of sums beside a weld, inside a panel that was closed at the yard. Bram says that it is her handwriting. She says that she only ever broke hulls.",
+              "claim": "THIS HULL WAS ISSUED NEW.",
+              "note": "She took it to pieces. She thought that they were for scrap."
+            }
+          }
+        },
+        {
+          "label": "GIVE HER A BUNK OF HER OWN",
+          "hint": "-3 stress for the crew, +3 hull",
+          "text": "Nobody makes a speech. There is a mug with her name on it, done in weld. She did it herself, and she did everybody else's as well.",
+          "effects": {
+            "hull": 3,
+            "crew": {
+              "stress": -3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_bram_fractured",
+      "when": "watch",
+      "requires": [
+        "recruit_bram_aboard"
+      ],
+      "title": "SHE IS SHUTTING THE DOORS",
+      "text": "There is a smell of welding on Deck 2, and there should not be. Bram is on her knees at the washroom door. She has welded it shut. She has done three hatches since midnight, very neatly. 'They get in through the rooms,' she says. She is talking to somebody on her left. There is nobody there. 'Danny says to leave you one. So I've left you one.'",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "She isn't dangerous. She's guarding us. It's only that she is guarding us from the washroom."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "Ask her how long Danny's been dead. No, don't. Ask her what he likes."
+        }
+      ],
+      "options": [
+        {
+          "label": "SIT DOWN NEXT TO HER, AND TALK TO DANNY",
+          "hint": "+5 stress for you, -1 fuel. She stays",
+          "text": "It takes until four. Danny is quite reasonable, as it turns out. He would like somebody to keep a watch, that is all. You put his name on the roster. She cuts the doors open again and polishes the edges.",
+          "effects": {
+            "fuel": -1,
+            "commander": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "danny"
+            ]
+          }
+        },
+        {
+          "label": "TAKE AWAY THE TORCH",
+          "hint": "-4 hull, +4 stress for the crew. She stays",
+          "text": "She gives it to you handle first. Then she does not know what to do with her hands. Three doors have to be cut by somebody who is less good at it.",
+          "effects": {
+            "hull": -4,
+            "crew": {
+              "stress": 4
+            }
+          }
+        },
+        {
+          "label": "SHE WAS NEVER ALONE. SOMEBODY SAW THE FIRST DOOR",
+          "hint": "One door and one bad night",
+          "text": "Whoever had the watch sat down on the threshold and would not move. She did not weld round them. She thought about it, and then she asked them to hold the lamp.",
+          "requires": [
+            "doubted_bram"
+          ],
+          "effects": {
+            "crew": {
+              "stress": 1
+            }
+          }
+        },
+        {
+          "label": "PUT HER OFF, WITH HER TORCH",
+          "hint": "-3 trust, and she goes",
+          "text": "She checks the ankle on the way down. She tells Danny to mind the step.",
+          "effects": {
+            "others": {
+              "trust": -3
+            },
+            "recruit": {
+              "bram": "left"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_wren_saboteur",
+      "when": "watch",
+      "requires": [
+        "recruit_wren_aboard"
+      ],
+      "title": "THE CLERK HAS CLOSED HIS BOOK",
+      "text": "The core gauge has said fifty all morning. {survivor} hit it, and now it says eighty. The needle had been held down with a paper clip. It is a very neat paper clip. Two of the ration crates have been filled with receipts. On the war table is a sheet in a beautiful hand, headed RETURN DATE, with our number on it. The column is not empty any more. Mr. Wren is sitting beside the cargo lift with his briefcase on his knees, waiting for it to be over.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "I did say a Wednesday."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "The book, Commander. Whatever else he did, he'll have written it down properly."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT HIM DOWN WHERE HE CAME FROM",
+          "hint": "-4 rations, +18 heat. He goes",
+          "text": "'I'm so sorry,' he says from the plate, going down. He sounds it, too. 'It was the first time that anybody had offered me a biscuit.' There is a light waiting for him at the bottom.",
+          "effects": {
+            "rations": -4,
+            "heat": 18,
+            "recruit": {
+              "wren": "betrayed"
+            }
+          }
+        },
+        {
+          "label": "KEEP THE BOOK. THEN PUT HIM DOWN",
+          "hint": "-4 rations, +18 heat, -4 compliance. He goes. A page for the dossier",
+          "text": "He does fight for the book, a little, in a clerk's sort of way. It has every hull in it, and every date. Ours has been filled in, rubbed out and filled in again. Somebody could not make up their mind.",
+          "effects": {
+            "rations": -4,
+            "heat": 18,
+            "compliance": -4,
+            "flags": [
+              "proof_wren"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "wren_book",
+              "source": "TOBIAS WREN'S BOOK",
+              "title": "RETURN DATE",
+              "text": "Every hull that was ever sent down, with the date that it was expected to stop sending. Ours has been written in, rubbed out and written in again.",
+              "claim": "NO SUCH LIST IS KEPT.",
+              "note": "He was not sent to sink us. He was sent to see whether we would be on time."
+            },
+            "recruit": {
+              "wren": "betrayed"
+            }
+          }
+        },
+        {
+          "label": "HE WAS NEVER ALONE. YOU HAVE THE PAPER CLIP",
+          "hint": "+4 heat. He goes",
+          "text": "He had got as far as the gauge when a hand came down on his shoulder. He looked at it with something like relief. 'Ah,' he said. 'Good. I did wonder if you would.'",
+          "requires": [
+            "doubted_wren"
+          ],
+          "effects": {
+            "heat": 4,
+            "others": {
+              "trust": 3
+            },
+            "recruit": {
+              "wren": "betrayed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_wren_sane",
+      "when": "watch",
+      "requires": [
+        "recruit_wren_aboard"
+      ],
+      "title": "THE CLERK WOULD LIKE TO MAKE A CORRECTION",
+      "text": "Mr. Wren has asked for five minutes and a clean table. He takes his book out of the briefcase, turns to a page and shows you a column headed RETURN DATE. There is a line for our hull. It has a date in it. The date was last week. 'I filled it in myself,' he says, 'before I met you. I thought that you ought to have it. One doesn't often get to be wrong in ink.' He holds out the pen.",
+      "options": [
+        {
+          "label": "CROSS IT OUT TOGETHER",
+          "hint": "-5 stress for the crew, -3 compliance. A page for the dossier",
+          "text": "It takes two people to hold the book flat. He rules the line, and you sign next to it. He has never in his life made a mess in a ledger. He makes one now, a big one, and he looks ten years younger.",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": -5
+            },
+            "flags": [
+              "proof_wren"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "wren_book",
+              "source": "TOBIAS WREN'S BOOK",
+              "title": "RETURN DATE",
+              "text": "Every hull that was ever sent down, with the date that it was expected to stop sending. Ours was last week.",
+              "claim": "NO SUCH LIST IS KEPT.",
+              "note": "Crossed out in two hands. He says that it is the first correction in nineteen years."
+            }
+          }
+        },
+        {
+          "label": "KEEP THE DATE. IT IS GOOD TO KNOW",
+          "hint": "+3 trust, +4 stress for you",
+          "text": "You leave it in. He understands. 'I'd want to know as well,' he says. He writes STILL WALKING after it, very small, in pencil.",
+          "effects": {
+            "others": {
+              "trust": 3
+            },
+            "commander": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_wren"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_dray_fractured",
+      "when": "watch",
+      "requires": [
+        "recruit_dray_aboard"
+      ],
+      "title": "THE MAN IN THE WATER TANK",
+      "text": "The drinking water tastes of brine, and the tank is making a noise. It is Dray. He is standing in it, up to his chest in the dark, with one hand on the wall. He has been in there since lights out. 'It's all right,' he says. 'I've got her. You can go to bed.' He has brought his own salt.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Fourteen hands drowned and he kept hold. Nobody has ever told him that his shift is over. So tell him."
+        }
+      ],
+      "options": [
+        {
+          "label": "GET IN WITH HIM",
+          "hint": "-4 water, +4 stress for you. He stays",
+          "text": "It is extremely cold. You ask him what she needs, and he says somebody to take over. So you say that you will. He looks at you for a long time. Then he lets go of the wall, one finger after another, and sleeps for two days.",
+          "effects": {
+            "water": -4,
+            "commander": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "dray_sleeps"
+            ]
+          }
+        },
+        {
+          "label": "OPEN THE DRAIN",
+          "hint": "-10 water. He stays",
+          "text": "It goes down past his chest and his knees and his boots. He watches it go. After that he is quite ordinary. He never touches a pipe again, and the leaks come back.",
+          "effects": {
+            "water": -10,
+            "crew": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "label": "HE WAS NEVER ALONE. HE GOT AS FAR AS THE LADDER",
+          "hint": "-1 water. He stays",
+          "text": "Whoever was with him held on to his braces. He was quite nice about it. They sat at the bottom of the ladder together and listened to it until the morning.",
+          "requires": [
+            "doubted_dray"
+          ],
+          "effects": {
+            "water": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_dray_sane",
+      "when": "watch",
+      "requires": [
+        "recruit_dray_aboard"
+      ],
+      "title": "DRAY HAS MADE A PUMP",
+      "text": "It is made out of a kettle, two mess tins and the clutch from a dead winch. It is the ugliest thing aboard. Dray sets it down on the galley floor, puts one end of the hose in the bilge, and kicks it. It coughs. Then out of the other end comes clean water, a thin stream of it, and it goes on coming. He stands with his cap in his hands and lets people look.",
+      "options": [
+        {
+          "label": "PUT IT WHERE EVERYBODY CAN HEAR IT",
+          "hint": "+8 water, -2 stress for the crew",
+          "text": "It goes tock, tock, tock, all night long. People complain of it at breakfast. They have all slept like stones.",
+          "effects": {
+            "water": 8,
+            "crew": {
+              "stress": -2
+            }
+          }
+        },
+        {
+          "label": "PUT IT ON THE CORE",
+          "hint": "+10 coolant",
+          "text": "He fits it in an afternoon. He pats the pipe on the left. The needle drops a little, as if somebody had let out a breath.",
+          "effects": {
+            "coolant": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_dray_liability",
+      "when": "watch",
+      "requires": [
+        "recruit_dray_aboard"
+      ],
+      "title": "THE WRONG VALVE",
+      "text": "There is water on the stairs. We have no stairs. It is coming down the shaft of the crew lift. Dray is at the bottom with a wheel in his hands, and the wheel is not attached to anything. 'I turned her the way we always turned her,' he says. He is crying, and he does not stop working. 'She goes the other way here. Nobody said that she goes the other way.'",
+      "options": [
+        {
+          "label": "EVERYBODY ON THE BUCKETS",
+          "hint": "-6 water, -4 coolant, +3 fatigue all round. He stays",
+          "text": "It takes a watch. He carries two buckets for everybody else's one. Afterwards {survivor} paints an arrow on every valve in the hull, a big one, and nobody says who it is for.",
+          "effects": {
+            "water": -6,
+            "coolant": -4,
+            "crew": {
+              "fatigue": 3
+            },
+            "others": {
+              "trust": 2
+            }
+          }
+        },
+        {
+          "label": "KEEP HIM AWAY FROM THE PIPES",
+          "hint": "-6 water, -4 coolant. He stays, and does nothing",
+          "text": "He sits on his hands. You had thought that it was only a way of speaking.",
+          "effects": {
+            "water": -6,
+            "coolant": -4,
+            "crew": {
+              "stress": 3
+            }
+          }
+        },
+        {
+          "label": "SOMEBODY WAS WITH HIM, AND SHUT IT",
+          "hint": "-2 water. He stays",
+          "text": "It was open for as long as it takes to say 'not that one'. He has asked for a list. He has learned it by heart, and he says it to himself, going round.",
+          "requires": [
+            "doubted_dray"
+          ],
+          "effects": {
+            "water": -2
+          }
+        },
+        {
+          "label": "HE WOULD BE BETTER OFF ON DRY LAND",
+          "hint": "-6 water, -4 trust. He goes",
+          "text": "He thinks so too. That is the worst of it. He asks which way the sea is.",
+          "effects": {
+            "water": -6,
+            "others": {
+              "trust": -4
+            },
+            "recruit": {
+              "dray": "left"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_acker_sane",
+      "when": "watch",
+      "requires": [
+        "recruit_acker_aboard"
+      ],
+      "title": "ACKER HAS HEARD HERSELF",
+      "text": "She has had the headphones on since supper. When you come past, she takes them off and holds them out to you. It is a woman's voice, reading numbers, quite young. 'That's me,' says Acker. 'Thirty years ago. I had a cold.' She lets you listen to the end. 'It's still going out,' she says. 'They never got anybody else. Every hull that was ever sent the wrong way was sent there by me, with a cold.'",
+      "options": [
+        {
+          "label": "LET HER ANSWER IT",
+          "hint": "-6 compliance, +4 trust, and the road is quieter. A page for the dossier",
+          "text": "She leans in to the microphone. 'This is Juno Acker,' she says. 'I've changed my mind.' She reads the numbers backwards, all of them, from memory. All over the band the tape hesitates, and then it stops.",
+          "effects": {
+            "compliance": -6,
+            "others": {
+              "trust": 4
+            },
+            "march_calm": 4,
+            "flags": [
+              "proof_acker",
+              "acker_answered"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "acker_tape",
+              "source": "THE RADIO, AFTER SUPPER",
+              "title": "With a cold",
+              "text": "The voice on the number stations is Juno Acker, thirty years ago. She was told that they were for testing the sound.",
+              "claim": "NUMBER STATIONS ARE UNATTENDED AND CARRY NO MEANING.",
+              "note": "She read them backwards. She says it will not undo anything. She says that it was good manners."
+            }
+          }
+        },
+        {
+          "label": "TURN IT OFF AND SIT WITH HER",
+          "hint": "-4 stress for the crew",
+          "text": "'Thank you, dear,' she says after a time. 'I'd rather hear the kettle.' She tells you exactly what note the kettle is.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_acker_saboteur",
+      "when": "watch",
+      "requires": [
+        "recruit_acker_aboard"
+      ],
+      "title": "SHE HAS BEEN KEEPING THEM INFORMED",
+      "text": "The tuning fork is on the leg of the radio, and it is ringing. It has been ringing since yesterday. Acker is asleep in her chair beside it, or she has her eyes shut. {survivor} put on the headphones. It is our position. It is our position, and our speed, and what we had for supper, one long steady note with a wobble in it. 'I did tell you that they were talking about you,' says Acker, without opening her eyes.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Don't waste her. A liar whom they trust is the best thing that a crew can own."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "She taught me to whistle. I thought. I don't know what I thought."
+        }
+      ],
+      "options": [
+        {
+          "label": "SHE GOES DOWN ON THE LIFT, TODAY",
+          "hint": "Something heard: +20 noise. She goes",
+          "text": "She takes her flask. 'You were very good company,' she says. 'I said so to them, too. I don't suppose that it'll make any difference.' She holds up a finger for quiet as the plate goes down.",
+          "effects": {
+            "noise": 20,
+            "crew": {
+              "stress": 3
+            },
+            "recruit": {
+              "acker": "betrayed"
+            }
+          }
+        },
+        {
+          "label": "KEEP HER, AND CHOOSE WHAT SHE SENDS",
+          "hint": "+10 noise, +5 stress for you, -5 compliance. She stays",
+          "text": "She is delighted. It has been years since anybody gave her something interesting to say. From tonight on we are forty kilometres south of here, and we are having goose.",
+          "effects": {
+            "noise": 10,
+            "compliance": -5,
+            "commander": {
+              "stress": 5
+            },
+            "march_calm": 2,
+            "flags": [
+              "acker_turned"
+            ]
+          }
+        },
+        {
+          "label": "SHE WAS NEVER ALONE. THE FORK WAS TAKEN AWAY AT ONCE",
+          "hint": "+4 noise. She goes",
+          "text": "It rang for about a minute. She had not even hidden it. 'I did wonder which of you would mind,' she says. She gives the fork to whoever caught her, as a present.",
+          "requires": [
+            "doubted_acker"
+          ],
+          "effects": {
+            "noise": 4,
+            "others": {
+              "trust": 2
+            },
+            "recruit": {
+              "acker": "betrayed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_stroud_fractured",
+      "when": "watch",
+      "requires": [
+        "recruit_stroud_aboard"
+      ],
+      "title": "THE BELL ON DECK 1",
+      "text": "Somebody dropped a pan in the galley. It rang. Before it had stopped ringing Stroud was at the breech of the main cannon with a shell in his arms. He has loaded it. He has laid it. There is nothing out there. His hand is on the lever, and he is looking at it as if it were somebody else's, and saying 'Number Four ready' over and over again, very quietly, so as not to wake people.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "It's his hands, boss. The hands don't know yet. Somebody has to tell the hands."
+        }
+      ],
+      "options": [
+        {
+          "label": "SAY IT: 'NUMBER FOUR, STAND DOWN'",
+          "hint": "+4 stress for you, +3 trust. He stays",
+          "text": "You say it in the voice that they would have used. You did not know that you had that voice. His hand comes off the lever. He asks if it was a good shift, and you tell him that it was the last one.",
+          "effects": {
+            "commander": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "stroud_down"
+            ]
+          }
+        },
+        {
+          "label": "PULL HIM OFF IT",
+          "hint": "The gun fires: -1 shells, +20 noise. He stays",
+          "text": "The shell goes away into the dark, and it lands somewhere, on something. He sits on the floor with his fingers in his ears until the next evening. {survivor} hangs a cloth over every pan.",
+          "effects": {
+            "shells": -1,
+            "noise": 20,
+            "crew": {
+              "stress": 4
+            }
+          }
+        },
+        {
+          "label": "HE WAS NEVER ALONE. SOMEBODY HAD HIS SLEEVE",
+          "hint": "Nothing but a fright",
+          "text": "They got as far as the magazine. Whoever was with him just held on, and said that the bell was a pan, that it was only a pan, and in the end it was.",
+          "requires": [
+            "doubted_stroud"
+          ],
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_stroud_saboteur",
+      "when": "watch",
+      "requires": [
+        "recruit_stroud_aboard"
+      ],
+      "title": "THE CORPORAL IS STILL ON DUTY",
+      "text": "There are two shells fewer in the rack than there were at supper. There is a lamp in the mortar hatch that was not there either, and it is blinking. Stroud is standing next to it at attention. He has his cap on. 'Upper battery wants to know your range,' he says. 'I did say that I would like to stop. They said that I could, after this one.' From a long way off there comes a very small thud, and then a whistle.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "He could have hit us with the first one, boss. A Number Four man doesn't miss by that much. Give him his wrong number."
+        }
+      ],
+      "options": [
+        {
+          "label": "COVER THE LAMP AND RUN FOR IT",
+          "hint": "-10 hull, -2 shells. He goes",
+          "text": "It lands where we had been. So does the next one. When it is quiet you go to look for him, and the hatch is open, and there is a cap on the lift plate, folded.",
+          "effects": {
+            "hull": -10,
+            "shells": -2,
+            "crew": {
+              "stress": 4
+            },
+            "recruit": {
+              "stroud": "betrayed"
+            }
+          }
+        },
+        {
+          "label": "GIVE HIM A RANGE. A WRONG ONE",
+          "hint": "-3 hull, -2 shells, +12 noise. He goes",
+          "text": "You tell him nine hundred more than it is. He looks at you. He knows. 'Nine hundred more,' he says into the lamp, letter by letter, and he hits the last one very hard. Then he climbs down by himself and walks off with his hands up.",
+          "effects": {
+            "hull": -3,
+            "shells": -2,
+            "noise": 12,
+            "others": {
+              "trust": 2
+            },
+            "recruit": {
+              "stroud": "betrayed"
+            }
+          }
+        },
+        {
+          "label": "HE WAS NEVER ALONE. THE LAMP NEVER GOT LIT",
+          "hint": "-1 shells. He goes",
+          "text": "'He asked me for a match,' says whoever was with him. 'I asked him what for, and he told me.' Stroud is already undoing the strap of his cap. He seems very tired.",
+          "requires": [
+            "doubted_stroud"
+          ],
+          "effects": {
+            "shells": -1,
+            "recruit": {
+              "stroud": "left"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_lind_liability",
+      "when": "watch",
+      "requires": [
+        "recruit_lind_aboard"
+      ],
+      "title": "LIND PRESSED THE LONELY ONE",
+      "text": "The galley is on fire, and Lind is singing to it. She had only wanted to warm up the plates. There was a red switch and a green switch, and nobody ever used the red one, and she had felt bad for it. She has got everybody out. She has got the cat out. We have no cat. She is very proud of having remembered the cat.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "I said nothing with a dial! I said it on the first day! I didn't think that I had to say switches!"
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "She got everyone out first, Commander. Even the ones who weren't there."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT IT OUT. THEN GIVE HER A HUG",
+          "hint": "-5 rations, -3 coolant. She stays",
+          "text": "It is out in ten minutes. She has saved the big pan. That evening she lays the table, and puts down a saucer, and no one has the heart to say anything about the saucer.",
+          "effects": {
+            "rations": -5,
+            "coolant": -3,
+            "others": {
+              "trust": 2
+            }
+          }
+        },
+        {
+          "label": "PUT IT OUT. SHE DOES NOT COOK AGAIN",
+          "hint": "-5 rations, -3 coolant, +3 stress for the crew. She stays",
+          "text": "She says that it is quite all right. She says it brightly, several times. The singing stops, and it turns out that people had been setting their watches by it.",
+          "effects": {
+            "rations": -5,
+            "coolant": -3,
+            "crew": {
+              "stress": 3
+            }
+          }
+        },
+        {
+          "label": "SOMEBODY WAS NEXT TO HER WITH A BUCKET",
+          "hint": "-1 rations. She stays",
+          "text": "It never got further than a tea towel. She has asked if the red switch can have a little hat on it, so that she'll know. It has a little hat on it now.",
+          "requires": [
+            "doubted_lind"
+          ],
+          "effects": {
+            "rations": -1,
+            "crew": {
+              "stress": -2
+            }
+          }
+        },
+        {
+          "label": "FIND HER ANOTHER KITCHEN",
+          "hint": "-5 rations, -5 trust. She goes",
+          "text": "She waves until you cannot see her any more. She has left the big pan. There is an onion in it. Nobody knows where she got it.",
+          "effects": {
+            "rations": -5,
+            "others": {
+              "trust": -5
+            },
+            "recruit": {
+              "lind": "left"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rec_lind_sane",
+      "when": "watch",
+      "requires": [
+        "recruit_lind_aboard"
+      ],
+      "title": "THURSDAY",
+      "text": "It is Thursday, and Lind has asked if she can use the long-range lamp. On Thursdays she used to cook for the upper battery. She would like to send them the menu. She does it every week, she says, she has only missed the one. She has written it out on the back of a chart: soup, with a joke, and then pudding, with a better one. {survivor} is holding the lamp for her. There is a queue to add something.",
+      "options": [
+        {
+          "label": "SEND THE MENU",
+          "hint": "-6 stress for the crew, +6 noise, and the road is quieter",
+          "text": "It takes an hour. When it is done there is nothing, for a long while. Then on the left a light blinks: THANK YOU. SEND SALT. Then one blinks on the right. It says the same thing.",
+          "effects": {
+            "noise": 6,
+            "crew": {
+              "stress": -6
+            },
+            "march_calm": 3,
+            "flags": [
+              "lind_thursday"
+            ]
+          }
+        },
+        {
+          "label": "NO LIGHTS. READ IT TO US INSTEAD",
+          "hint": "-3 stress for the crew",
+          "text": "She does all the voices. The joke about the soup is very old. The one about the pudding cannot be repeated, and it is, all week.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turned_bram_after",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "turned_bram",
+        "!recruit_bram_aboard",
+        "lift_fixed"
+      ],
+      "title": "THE SAME WELD, FURTHER ON",
+      "text": "There is a hull beside the road, lying on its side. It is an old one, and somebody has mended it. The seam goes all the way round, bright blue and beautiful, and it does not hold anything together, because there is nothing inside. At the end of it is a tin. It is the one that you gave to Ottilie Bram. It has been washed, and there is a gasket in it, in our size.",
+      "options": [
+        {
+          "label": "SEND SOMEBODY FOR THE GASKET",
+          "hint": "+1 spares, +2 stress for the crew",
+          "text": "It fits. It has fitted the left ankle all along. She must have measured it while we were making up our minds.",
+          "outside": true,
+          "effects": {
+            "spares": 1,
+            "crew": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "label": "FLASH THE LAMP TWICE AND WALK ON",
+          "hint": "-1 stress for the crew",
+          "text": "A long way back, between two dead hulls, a blue light goes on, and off, and on.",
+          "effects": {
+            "crew": {
+              "stress": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turned_dray_after",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "turned_dray",
+        "!recruit_dray_aboard",
+        "lift_fixed"
+      ],
+      "title": "THREE, AND THEN TWO",
+      "text": "It is the pipes again. Three knocks and then two. {survivor} says that it's the cold. It is a long way from Station Nine to here, and nobody could have walked it. The coolant gauge has gone up a little. Nobody can account for that either.",
+      "options": [
+        {
+          "label": "KNOCK BACK",
+          "hint": "+4 coolant, +2 stress for the crew",
+          "text": "Two, and then three. There is a pause, about as long as a man would need to put his cap back on. It does not come again.",
+          "effects": {
+            "coolant": 4,
+            "crew": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "label": "IT IS THE COLD",
+          "hint": "Nothing changes",
+          "text": "It goes on until the morning. It is very regular. You find that you have been keeping count.",
+          "effects": {
+            "commander": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turned_lind_after",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "turned_lind",
+        "!recruit_lind_aboard",
+        "lift_fixed"
+      ],
+      "title": "A PAN IN THE ROAD",
+      "text": "There is a pan in the middle of the road. A kilometre further on there is another one. The third has a note in it, held down with a stone. It says: HELLO! I WENT ON AHEAD! THERE IS NOTHING HERE! LOVE, PIA. The writing gets larger towards the end, as if she had been running out of time, or of light.",
+      "options": [
+        {
+          "label": "LEAVE HER A NOTE IN THE NEXT ONE",
+          "hint": "-1 rations, -2 stress for the crew",
+          "text": "You put a tin in it, and an onion drawn on a piece of card. {survivor} drew it. It is a very good onion.",
+          "outside": true,
+          "effects": {
+            "rations": -1,
+            "crew": {
+              "stress": -2
+            }
+          }
+        },
+        {
+          "label": "STEP OVER THE PAN",
+          "hint": "+3 stress for the crew",
+          "text": "You step over it. You step over the next one. After that there are no more, and that is worse.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "turned_acker_after",
+      "when": "watch",
+      "ambient": true,
+      "weight": 5,
+      "requires": [
+        "turned_acker",
+        "!recruit_acker_aboard",
+        "lift_fixed"
+      ],
+      "title": "SOMEBODY IS HUMMING ON EVERY CHANNEL",
+      "text": "It is an old woman's voice. It is on every channel at once, under the static, and it is humming a dance tune, a little fast. Every so often it stops, and then there is the sound of a flask being opened. Kessler's old lists have a word for this. The word is not 'hostile'. It is 'at home'.",
+      "options": [
+        {
+          "label": "LISTEN TO THE END OF IT",
+          "hint": "-3 stress for the crew, -1 compliance",
+          "text": "It has a great many verses. At the end she says good night to each of you by name, and gets all of them right.",
+          "effects": {
+            "compliance": -1,
+            "crew": {
+              "stress": -3
+            }
+          }
+        },
+        {
+          "label": "SHUT OFF THE SET",
+          "hint": "+1 compliance",
+          "text": "It stops. The kettle has begun to hum. It is the same tune, but that is just what you would expect of a kettle.",
+          "effects": {
+            "compliance": 1,
+            "commander": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

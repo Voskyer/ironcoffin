@@ -1,0 +1,9 @@
+{
+  "_about": "v0.31. The science section's lines on the hull drawing (see floorplan.json for the rules). Repurposed corners of the decks that are there: nothing was built on.",
+  "floorplan": [
+    {"id": "fp_lab", "deck": 2, "at": [6, 5], "filed": "BERTHS 41 AND 42", "filed_note": "TWO BERTHS. RESERVED FOR ATTACHED PERSONNEL. NOT TO BE USED.", "label": "SCIENCE BENCH", "note": "Two beds were taken out, and the bolts were used for a bench. There is a drain in the floor under it. Bedrooms do not have drains.", "reveal": ["lab_open", "lab_sample"], "doubt": ["day>=2"]},
+    {"id": "fp_freezer", "deck": 2, "at": [5, 5], "filed": "LINEN", "filed_note": "CLEAN LINEN. NO POWER NEEDED.", "label": "SPECIMEN FREEZER", "note": "The linen cupboard draws more current than the galley does. There are four drawers in it, and each one has a lock on the outside.", "reveal": ["lab_sample"], "doubt": ["lab_open"]},
+    {"id": "fp_scan", "deck": 2, "at": [3, 8], "filed": "HAIRDRESSER", "filed_note": "ONE CHAIR. ONE HOOD. MORALE.", "label": "BRAIN-SCAN RIG", "note": "It has a chair and it has a hood. The straps are not for haircuts. Whoever altered the drawing had a sense of humour, or no time.", "reveal": ["recruit_seen"], "doubt": ["day>=3"]},
+    {"id": "fp_sim", "deck": 1, "at": [7, 10], "filed": "CHAPEL OF REST", "filed_note": "THREE COUCHES. QUIET IS REQUESTED.", "label": "SIMULATOR BAY", "note": "Three pods for gun drill. The programme list has a second page, and on it the enemy is always one of the crew.", "reveal": ["recruit_seen"], "doubt": ["day>=2"]}
+  ]
+}

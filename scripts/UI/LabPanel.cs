@@ -154,7 +154,7 @@ public partial class LabPanel : CanvasLayer
         var (input, output, waste, missing) = lab.Balance(h);
         _page.AddChild(UiKit.Label($"{LabData.Line("on_hold")} {h.Kind.Name}: {h.Pucks:0} PUCKS", 14, UiKit.Amber));
         _page.AddChild(Text($"ON THE SCALE {input:0.0} kg  =  PUCKS {output:0.0} kg  +  WASTE {waste:0.0} kg" + (missing > 0f ? $"  +  NOT ACCOUNTED FOR {missing:0.0} kg" : ""), 13, missing > 0f ? UiKit.Alarm : UiKit.Phosphor));
-        _page.AddChild(Text(lab.Finding(h)));
+        _page.AddChild(Text(Tank.Sim.Fill(lab.Finding(h))));
         Row((LabData.Line("release"), "", () => lab.Release()), (LabData.Line("test"), lab.NoTest, () => lab.Test()), (LabData.Line("burn"), "", lab.Burn));
     }
 

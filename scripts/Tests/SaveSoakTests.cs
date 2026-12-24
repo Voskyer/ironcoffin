@@ -43,6 +43,12 @@ public static class SaveSoakTests
             $"day {s.Day} lift {s.Lift.Fixed} 3-C {Rooms.Open(s, Hideout.Door)} taken in {s.Story.Has("stow_here")} guests {s.Passengers.Count()} {pilot.Log.Why}");
         if (!Full(s) || !t.Cycle.CanSave) return;
 
+        // the science section in the middle of its work: a batch on the bench, a sample in the freezer, a menu, a taste, somebody in the cage half looked at
+        s.Lab.Store("marsh_bulb"); s.Lab.Store("tar_grub"); s.Lab.Start(0, false);
+        s.Galley.Order("curry"); s.Galley.Order("tea"); s.Galley.Taste(37f);
+        if (s.Vetting.Waiting == null) s.Vetting.Meet(LabData.Person("dray")).Options[0].Apply();
+        s.Vetting.Begin(Probe.Notes); s.Vetting.Begin(Probe.Scan);
+        string lab = Json.Stringify(s.Lab.Capture());
         Check($"saves ({who}): written", SaveGame.Write(t), SaveGame.LastError);
         string first = Text();
         var disk = SaveGame.Read();
@@ -64,6 +70,7 @@ public static class SaveSoakTests
         Check($"saves ({who}): the same people off the Small Mercy are on Deck 2, in the same spirits",
             string.Join(",", s2.Passengers.OrderBy(x => x)) == guests && string.Join(",", s2.Passengers.OrderBy(x => x).Select(x => $"{s2.SpiritOf(x):0.##}")) == spirits
             && s2.GuestFood == s.GuestFood && s2.GuestWater == s.GuestWater, $"{guests} / {spirits}");
+        Check($"saves ({who}): bench, freezer, menu, taste and the person in the cage are as they were", Json.Stringify(s2.Lab.Capture()) == lab && s2.Lab.OnBench != null && s2.Vetting.Waiting != null && s2.Vetting.Running == Probe.Scan, lab);
         Check($"saves ({who}): the same doors are open", string.Join(",", TankLayout.Doors.Where(d => Rooms.Open(s2, d.id)).Select(d => d.id)) == doors, doors);
 
         Check($"saves ({who}): saved again", SaveGame.Write(t2), SaveGame.LastError);

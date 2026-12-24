@@ -117,7 +117,7 @@ public static partial class DataCheck
             }
         foreach (var (_, o) in Lists["orders"].Where(o => !Sv.B(o.entry, "follow_up"))) open.Enqueue(Sv.S(o, "id"));
         foreach (var (_, e) in Lists["events"].Where(e => Sv.B(e.entry, "ambient") || Sv.S(e.entry, "when") == "broadcast")) open.Enqueue(Sv.S(e, "id"));
-        foreach (string id in SentByCode) open.Enqueue(id);
+        foreach (string id in SentByCode.Concat(LabSent)) open.Enqueue(id);
         var seen = new HashSet<string>(open);
         while (open.Count > 0) foreach (string id in links.GetValueOrDefault(open.Dequeue()) ?? new()) if (seen.Add(id)) open.Enqueue(id);
         foreach (var (file, e) in story.Where(e => !seen.Contains(Sv.S(e.entry, "id")))) Bad(file, $"{Sv.S(e, "id")}: no run can ever get to it");

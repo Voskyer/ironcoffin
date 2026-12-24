@@ -89,7 +89,7 @@ public static partial class DataCheck
         var sendable = orders.Concat(events).Select(e => Sv.S(e.entry, "id")).ToHashSet();
 
         // ---- every flag anything can set ----
-        Flags.UnionWith(CodeFlags);
+        Flags.UnionWith(CodeFlags); Flags.UnionWith(LabFlags);
         foreach (var (_, o) in orders)
             foreach (string verb in new[] { "obeyed_", "defied_", "deferred_" }) Flags.Add(verb + Sv.S(o, "id").ToLowerInvariant().Replace('-', '_'));
         Flags.UnionWith(Lists["transmissions"].Select(e => "heard_" + Sv.S(e.entry, "id")));
@@ -118,7 +118,7 @@ public static partial class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Lab(sendable); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 
@@ -154,7 +154,7 @@ public static partial class DataCheck
             if (when != "morning" && options.Count < 2) Bad(file, $"{id}: a decision card needs at least 2 options");
             if (options.Count > 0 && options.All(o => o.ContainsKey("requires") || Sv.B(o, "outside"))) Bad(file, $"{id}: at least one option must always be available (soft-lock)");
             Options(file, id, options, sendable);
-            bool sent = Scheduled.Contains(id) || SentByCode.Contains(id) || Sv.B(e, "ambient") || when == "broadcast";
+            bool sent = Scheduled.Contains(id) || SentByCode.Contains(id) || LabSent.Contains(id) || Sv.B(e, "ambient") || when == "broadcast";
             if (!sent) Bad(file, $"event {id} can never happen: nothing schedules it");
         }
         foreach (int day in new[] { 1, 5, 9 })
@@ -289,7 +289,7 @@ public static partial class DataCheck
         foreach (string id in Sv.Strings(e, "cancel")) if (!sendable.Contains(id)) Bad(file, $"cancel: '{id}' does not exist");
         foreach (var (pair, _) in Sv.D(e, "friction"))
             if (pair.AsString().Split('|') is not { Length: 2 } two || two.Any(x => x != "speaker" && !Crew.Contains(x))) Bad(file, $"friction: bad pair '{pair}'");
-        Detour(file, e, sendable);
+        Detour(file, e, sendable); LabEffect(file, e);
         if (e.ContainsKey("finale") && !StoryData.Endings.Any(x => x.Final && x.Id == Sv.S(e, "finale"))) Bad(file, $"finale: no final ending '{Sv.S(e, "finale")}'");
         if (e.ContainsKey("stewards") && !Effects.StewardOrders.Contains(Sv.S(e, "stewards"))) Bad(file, $"stewards: unknown order '{Sv.S(e, "stewards")}'");
         if (e.ContainsKey("promise"))

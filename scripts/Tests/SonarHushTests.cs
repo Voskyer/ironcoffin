@@ -73,7 +73,7 @@ public static partial class SonarTests
         {
             ("the radio", _t.ToggleRadio, _t.ToggleRadio), ("the comms log", _t.OpenDossier, _t.ToggleRadio), ("the codex", _t.OpenCodex, _t.ToggleRadio),
             ("the sector map", _t.ToggleRoute, _t.CloseRoute), ("the intercom", _t.ToggleIntercom, _t.ToggleIntercom), ("the gunnery log", _t.ToggleGuns, _t.ToggleGuns),
-            ("the Duty Board", _t.ToggleDuty, _t.ToggleDuty), ("the care sheet", _t.ToggleCare, _t.ToggleCare),
+            ("the science sheet", () => { s.March.Stations = false; _t.ToggleLab(); }, () => { _t.ToggleLab(); s.March.Stations = true; }), ("the Duty Board", _t.ToggleDuty, _t.ToggleDuty), ("the care sheet", _t.ToggleCare, _t.ToggleCare),
             ("a personnel file", () => _t.OpenFile(_t.Crew.First(p => p.Id == "okafor")), _t.CloseFile),
         };
         foreach (var (name, open, shut) in menus)

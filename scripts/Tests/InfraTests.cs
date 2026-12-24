@@ -204,7 +204,7 @@ public static class InfraTests
             && n.Aegis.Defied == t.Aegis.Defied && n.Aegis.Deferred == t.Aegis.Deferred && (n.Aegis.Pending?.Code ?? "") == (t.Aegis.Pending?.Code ?? ""));
         Check("save/load: radio intercepts and dial", n.Radio.Log.Count == t.Radio.Log.Count && n.Radio.Heard("numbers_orders") && Mathf.IsEqualApprox(n.Radio.Frequency, 121.5f)
             && n.Radio.Log.Select(i => i.Day).SequenceEqual(t.Radio.Log.Select(i => i.Day)));
-        Check("save/load: abandoned crew are still abandoned", n.Run.Abandoned.Select(c => c.Id).OrderBy(x => x).SequenceEqual(new[] { "brandt", "kessler", "novak", "pereira", "tanaka", "volkova" }));
+        Check("save/load: abandoned crew are still abandoned", n.Run.Abandoned.Select(c => c.Id).OrderBy(x => x).SequenceEqual(new[] { "ashdown", "brandt", "kessler", "novak", "pereira", "rook", "tanaka", "volkova" }));
         Check("save/load: alignment, flags, Steward stance, grudges and scheduled consequences", ns.Story.Alignment == sim.Story.Alignment && ns.Story.Track == Track.Defiant
             && ns.Story.Has("proof_air") && ns.Story.Has("hatch_opened") && ns.Story.Flags.SetEquals(sim.Story.Flags) && ns.Story.Stage == StewardStage.Logging
             && ns.Story.Pressure == sim.Story.Pressure && ns.Story.FrictionOf("okafor", "reyes") == 44f && ns.Story.Due.SequenceEqual(sim.Story.Due)

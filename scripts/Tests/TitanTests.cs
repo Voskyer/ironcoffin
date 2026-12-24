@@ -63,12 +63,12 @@ public static class TitanTests
             if (Art.Tex(tile).GetWidth() != 128) bad.Add($"{tile} is not drawn as one piece");
         }
         int cells = Cells(g).Count(c => g.At(c) is 'B' or 'Y');
-        var owners = CrewRoster.Crewmates().Append(CrewRoster.Commander()).Select(c => "props/bunk_" + c.Id).ToList();
+        var owners = CrewRoster.Crewmates().Append(CrewRoster.Commander()).Where(c => c.Id is not ("ashdown" or "rook")).Select(c => "props/bunk_" + c.Id).ToList();
         var bunks = TankLayout.BuildStations().First(s => s.Id == "bunks");
-        Check("bunks: every bed is one piece exactly 1x2 cells, nine with an owner and two double bunks, none shared and none cut off",
+        Check("bunks: every bed is one piece exactly 1x2 cells, nine with an owner and two double bunks for the science section, none shared and none cut off",
             bad.Count == 0 && beds.Count == 11 && cells == 22 && owners.All(o => beds.Count(b => TankArt.PropTile(1, b) == o) == 1)
             && beds.Select(b => TankArt.PropTile(1, b)).Distinct().Count() == 11, string.Join("; ", bad.Take(4)) + $" {beds.Count} beds on {cells} cells");
-        Check("bunks: each bed has its own place to stand at its foot", bunks.Access.Length == 9 && bunks.Access.All(a => g.Walkable(a) && g.At(a + Vector2I.Up) == 'B')
+        Check("bunks: each bed has its own place to stand at its foot", bunks.Access.Length == 11 && bunks.Access.All(a => g.Walkable(a) && g.At(a + Vector2I.Up) is 'B' or 'Y')
             && bunks.Access.Select(a => a + Vector2I.Up).All(beds.Contains));
     }
 

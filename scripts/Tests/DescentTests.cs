@@ -142,7 +142,7 @@ public static class DescentTests
                 string said = o.Apply();
                 tried++;
                 if (said.Length < 40 || said.Contains('{')) bad.Add($"{e.Id}/{pick}: says \"{said}\"");
-                if (s.Living.Count() != 9) bad.Add($"{e.Id}/{pick}: somebody is gone");
+                if (s.Living.Count() != 11) bad.Add($"{e.Id}/{pick}: somebody is gone");
             }
         Check("descent cards: every option of all " + New().Count + " scenes can be chosen and says something", bad.Count == 0 && tried >= 70, string.Join("; ", bad.Take(5)));
         bad.Clear();
@@ -202,7 +202,7 @@ public static class DescentTests
                 { bad.Add($"{e.Id}/{pick} -> {id}"); continue; }
                 reached.Add(id);
                 if (last.Options.Count != 2 || last.Options[0].Enabled || !last.Options[^1].Enabled || last.Options[^1].Apply() != "") bad.Add($"{id}: the last card must let her walk on");
-                if (!RouteData.Mission(s.March.Following).Repeat || s.Hull <= 0f || s.Living.Count() != 9) bad.Add($"{id}: the run does not go on");
+                if (!RouteData.Mission(s.March.Following).Repeat || s.Hull <= 0f || s.Living.Count() != 11) bad.Add($"{id}: the run does not go on");
                 s.Finale("walk_up");
                 if (s.Events.Count(x => x.Kind == "finale") != 1) bad.Add($"{id}: it ended twice");
                 if (!s.Story.Dossier.Any(d => d.Id == id)) bad.Add($"{id}: not filed");
