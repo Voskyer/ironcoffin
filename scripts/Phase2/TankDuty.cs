@@ -10,6 +10,7 @@ public partial class TankScene
 {
     public bool DutyOpen; // the Duty Board (planning)
     public bool GunsOpen; // the gunnery log (planning)
+    public bool PlanOpen; // the hull drawing (v0.31)
     public bool LogOpen;  // the hacked log behind the terminal (v0.30)
     const float StewardShiftSpeed = 4f;
 
@@ -49,6 +50,16 @@ public partial class TankScene
         bool open = !LogOpen;
         CloseSheets();
         LogOpen = open;
+        Sfx?.Play("toggle", -8f);
+    }
+
+    /// <summary>The hull's own drawing, right or wrong (FloorLog).</summary>
+    public void TogglePlan()
+    {
+        if (!AtInstruments) return;
+        bool open = !PlanOpen;
+        CloseSheets();
+        PlanOpen = open;
         Sfx?.Play("toggle", -8f);
     }
 

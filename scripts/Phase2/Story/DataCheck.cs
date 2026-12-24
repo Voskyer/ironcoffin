@@ -34,6 +34,7 @@ public static partial class DataCheck
         new(CrewVoices.Dir, "subjects", new[] { "id", "for", "label", "hint", "variants" }, new[] { "group" }),
         new(Lore.Dir, "codex", new[] { "id", "title", "source", "text" }, new[] { "note" }),
         new(Lore.Dir, "doors", new[] { "id", "look", "tag", "name", "text", "inspect", "leave", "listen", "claim", "note" }, Array.Empty<string>()),
+        new(Lore.Dir, "floorplan", new[] { "id", "deck", "filed", "filed_note", "label", "note", "reveal" }, new[] { "at", "doubt", "berths" }),
         new(Lore.Dir, "rooms", new[] { "id", "label", "requires", "refuse", "reveal", "features" }, Array.Empty<string>()),
         new(Phase1.PrologueData.Dir, "beats", new[] { "id", "header", "focus", "cast", "lines" }, new[] { "asleep", "alarm", "sleepers", "portrait" }),
         new(CrewVoices.Dir, "moods", new[] { "id", "label", "calm" }, Array.Empty<string>()),
@@ -47,7 +48,8 @@ public static partial class DataCheck
     static readonly string[] CodeFlags =
     {
         "hatch_opened", "stewards_discovered", "stewards_activated", "steward_reaction_due", "steward_link_cut", "stewards_remote_started",
-        "door_open_1a", "door_open_1b", "door_open_1c", "door_open_2a", "door_open_2b", "door_open_3a", "door_open_3b", "door_open_3c",
+        "door_open_1a", "door_open_1b", "door_open_1c", "door_open_2a", "door_open_2b", "door_open_3a", "door_open_3b", "door_open_3c", "door_open_3d",
+        "listened_1a", "listened_1b", "listened_1c", "listened_2a", "listened_2b", "listened_3a", "listened_3b", "listened_3c", "listened_3d",
         "guide_care", "used_scope", "rescued_someone", "exiled_someone", "mercy_log", "mercy_dragged",
         "mercy_saved_hask", "mercy_saved_wick", "mercy_saved_renn", "mercy_saved_marrow", "mercy_saved_goat",
         "mercy_ledger", "lift_running",
@@ -108,7 +110,7 @@ public static partial class DataCheck
             Walk(root, (key, v) =>
             {
                 if (key is "effects" or "miss_effects" or "opening" && v.VariantType == Variant.Type.Dictionary) Effect(file, v.AsGodotDictionary(), sendable);
-                else if (key is "requires" or "needs" or "waits" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
+                else if (key is "requires" or "needs" or "waits" or "reveal" or "doubt" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
                 if (key == "voices" && v.VariantType == Variant.Type.Array) // whoever speaks up on a card has to be somebody who can be aboard
                     foreach (string who in v.AsGodotArray().Where(x => x.VariantType == Variant.Type.Dictionary).Select(x => Sv.S(x.AsGodotDictionary(), "who")).Where(w => !Crew.Contains(w))) Bad(file, $"voices: no crewmate '{who}'");
                 if (v.VariantType == Variant.Type.String)
@@ -116,7 +118,7 @@ public static partial class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 
