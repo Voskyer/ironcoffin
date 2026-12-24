@@ -28,21 +28,32 @@ print(f"# Campaign soak: {len(runs)} runs\n")
 print("Bands are 10th percentile / median / 90th percentile.\n")
 
 print("## How runs end\n")
+print("A run that reaches one of the nine endings at Zero Point is a finished run, whatever happens after it. KEEP WALKING does not undo an ending.\n")
 rows = []
 for name, g in groups():
     if not g: continue
-    lost = [r for r in g if r["end"] == "lost"]
-    why = Counter(r["why"] for r in lost)
-    rows.append([name, len(g), share(sum(r["end"] == "tours" for r in g), len(g)), share(sum(r["end"] == "days" for r in g), len(g)), share(len(lost), len(g)),
-                 share(sum(r["end"] == "hung" for r in g), len(g)), band([r["days"] for r in lost]) if lost else "-", "; ".join(f"{k} x{v}" for k, v in why.most_common(3)) or "-"])
-table(["players", "runs", "all standing orders done", "still walking at the cap", "lost", "hung", "day lost", "lost to"], rows)
+    done = [r for r in g if r.get("ending")]
+    open_ = [r for r in g if not r.get("ending")]
+    lost = [r for r in open_ if r["end"] == "lost"]
+    why = Counter(r["why"] for r in g if r["end"] == "lost")
+    rows.append([name, len(g), share(len(done), len(g)), band([r["reached"]["ending"] for r in done]) if done else "-", band([r.get("ending_hull", 0) for r in done]) if done else "-",
+                 share(len(lost), len(g)), band([r["days"] for r in lost]) if lost else "-", share(sum(r["end"] != "lost" and r["end"] != "hung" for r in open_), len(g)),
+                 share(sum(r["end"] == "hung" for r in g), len(g)), share(sum(r["end"] == "lost" for r in done), len(done)) if done else "-", "; ".join(f"{k} x{v}" for k, v in why.most_common(3)) or "-"])
+table(["players", "runs", "reached an ending", "day of the ending", "hull at the ending", "lost before an ending", "day lost", "no ending at the day cap", "hung", "of the finished, lost afterwards", "lost to"], rows)
+ends = Counter(r["ending"] for r in runs if r.get("ending"))
+table(["ending", "runs", "by stance"], [[k, v, ", ".join(f"{s} {n}" for s, n in Counter(r["stance"] for r in runs if r.get("ending") == k).most_common())] for k, v in ends.most_common()])
+rows = []
+for name, g in groups():
+    if not g: continue
+    rows.append([name] + [share(sum(1 for r in g if f"layer_{n}" in r["reached"]), len(g)) for n in range(2, 8)])
+table(["players", "reached Layer II", "III", "IV", "V", "VI", "VII"], rows)
 for s in ["Mixed", "Loyal", "Defiant"]:
     g = [r for r in runs if r["stance"] == s]
-    if g: print(f"- {s}: lost {share(sum(r['end']=='lost' for r in g), len(g))}, final compliance {band([r['daily'][-1]['compliance'] for r in g])}, final alignment {band([r['daily'][-1]['alignment'] for r in g])}")
+    if g: print(f"- {s}: lost before an ending {share(sum(r['end']=='lost' and not r.get('ending') for r in g), len(g))}, final compliance {band([r['daily'][-1]['compliance'] for r in g])}, final alignment {band([r['daily'][-1]['alignment'] for r in g])}")
 print()
 
 print("## The day each thing is reached\n")
-keys = ["mission_1", "door_3d", "lift", "mission_2", "rescue", "mission_3", "mission_4", "mission_6", "mission_9", "stewards", "interfering", "rogue"] + ["door_" + d for d in ["1c", "3c", "1a", "2b", "3a", "1b", "2a", "3b"]]
+keys = ["mission_1", "door_3d", "lift", "mission_2", "rescue", "mission_3", "mission_4", "mission_5", "mission_6", "mission_7", "mission_8", "ending", "stewards", "interfering", "rogue"] + ["door_" + d for d in ["1c", "3c", "1a", "2b", "3a", "1b", "2a", "3b"]]
 rows = []
 for k in keys:
     row = [k]

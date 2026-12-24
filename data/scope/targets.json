@@ -64,6 +64,38 @@
       "text": "A Tier II walker, kneeling, long cold. The hatches have been cut from outside. Ash has drifted up to the gun deck. Somebody has whitewashed a cross on it for us to aim at.",
       "claim": "Range target, unoccupied.",
       "note": "Unoccupied is the word they use for it now."
+    },
+    {
+      "id": "HOLLOW TITAN",
+      "shape": "rogue",
+      "title": "Lamps on every deck, and nobody at them",
+      "text": "A hull of our own class with every lamp lit and one green screen showing through a tear in her plate. She walks a straight line, turns exactly, and walks it back.",
+      "claim": "Rogue hull. No crew.",
+      "note": "She is still doing what she was last told. Nobody has told her anything since."
+    },
+    {
+      "id": "BATTERY TRAIN",
+      "shape": "battery",
+      "title": "A siege gun on rails",
+      "text": "A gun longer than this hull on a rail carriage with an armoured shed behind it. It fires, rolls back a carriage length, and is pushed forward again by nothing that can be seen.",
+      "claim": "Enemy battery.",
+      "note": "It was ours before somebody told it that we were the enemy."
+    },
+    {
+      "id": "NO-PLATE",
+      "shape": "drowned",
+      "title": "A hull that nobody built",
+      "text": "A keel, ribs and legs, standing in water that it does not disturb. There is no plate, no seam and no rivet line on it anywhere that the lamp can reach.",
+      "claim": "No such contact.",
+      "note": "The radar holds it. The terminal says that the radar is mistaken."
+    },
+    {
+      "id": "FALSE HULL",
+      "shape": "copy",
+      "title": "One of ours, drawn from memory",
+      "text": "A Colossus with too many joints in one leg and her guns in the wrong place. She carries our number. Her lamps point inwards.",
+      "claim": "Friendly hull. Do not engage.",
+      "note": "It answers our hail in our own voices."
     }
   ]
 }

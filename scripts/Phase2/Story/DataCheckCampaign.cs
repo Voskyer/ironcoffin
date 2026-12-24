@@ -18,6 +18,8 @@ public static partial class DataCheck
     static void Scenes()
     {
         foreach (var (_, e) in Lists["events"]) Scheduled.UnionWith(DataFile.Objects(e, "options").Select(o => Sv.S(o, "next")).Where(n => n != ""));
+        foreach (string list in new[] { "encounters", "halt_events" })
+            foreach (var (_, e) in Lists[list]) Scheduled.UnionWith(DataFile.Objects(e, "options").Select(o => Sv.S(o, "next")).Where(n => n != ""));
         Scheduled.UnionWith(Lists["missions"].Select(m => Sv.S(m.entry, "then")).Where(t => t != ""));
         Scheduled.UnionWith(Lists["missions"].SelectMany(m => DataFile.Strings(m.entry, "after")));
     }
@@ -35,7 +37,11 @@ public static partial class DataCheck
             if (m.Own && RouteData.Encounters.Count(e => e.Missions.Contains(m.Id)) < m.Least) _bad.Add($"mission {m.Id}: needs {m.Least}+ encounters of its own");
             foreach (string id in m.First.Where(id => !road.Contains(id))) _bad.Add($"mission {m.Id}: first '{id}' is not an encounter");
             if (m.Blind is < 0 or > 80 || m.Risk is < 0f or > 2f) _bad.Add($"mission {m.Id}: blind must be 0-80 and risk 0-2");
-            foreach (var (k, _) in m.Upkeep) if (k.AsString() is not ("heat" or "coolant")) _bad.Add($"mission {m.Id}: upkeep knows heat and coolant, not '{k}'");
+            foreach (var (k, _) in m.Upkeep) if (k.AsString() is not ("heat" or "coolant" or "hull" or "stress" or "floor")) _bad.Add($"mission {m.Id}: upkeep knows heat, coolant, hull, stress and floor, not '{k}'");
+            if (m.Lure != "" && RouteData.Encounters.FirstOrDefault(e => e.Id == m.Lure) is not { } pull) _bad.Add($"mission {m.Id}: lure '{m.Lure}' is not an encounter");
+            else if (m.Lure != "" && !RouteData.Encounters.First(e => e.Id == m.Lure).Missions.Contains(m.Id)) _bad.Add($"mission {m.Id}: its lure must belong to it");
+            foreach (string kind in m.Threats.Where(k => !GunTable.Classes.Contains(k) && !Threat.Kinds.Contains(k))) _bad.Add($"mission {m.Id}: no enemy '{kind}'");
+            if (m.Wear is < 0.5f or > 3f) _bad.Add($"mission {m.Id}: wear must be 0.5 to 3");
             if (!m.Peaceful) continue;
             var own = RouteData.Encounters.Where(e => e.Missions.Contains(m.Id)).ToList();
             if (own.Count < m.Least || own.Any(e => e.Kind == "enemy" || e.Options.Any(o => o.Gun != "" || Contact(o.Effects)))) _bad.Add($"mission {m.Id} is peaceful: it needs {m.Least}+ encounters of its own, and none may bring an enemy");
@@ -47,7 +53,8 @@ public static partial class DataCheck
                 foreach (var o in DataFile.Objects(e, "options"))
                 {
                     string id = Sv.S(e, "id"), gun = Sv.S(o, "gun");
-                    Keys(file, id + " option", o, OptionNeed, OptionMay.Except(new[] { "next" }).Concat(new[] { "gun", "miss", "miss_effects" }));
+                    Keys(file, id + " option", o, OptionNeed, OptionMay.Concat(new[] { "gun", "miss", "miss_effects" }));
+                    if (o.ContainsKey("next") && !events.Contains(Sv.S(o, "next"))) Bad(file, $"{id}: next '{Sv.S(o, "next")}' does not exist");
                     if (gun != "" && !SnapGuns.Contains(gun)) Bad(file, $"{id}: unknown gun '{gun}'");
                     if (gun != "" && (Sv.S(o, "miss") == "" || !o.ContainsKey("miss_effects"))) Bad(file, $"{id}: a shot needs words and effects for a miss");
                     if (gun == "" && (o.ContainsKey("miss") || o.ContainsKey("miss_effects"))) Bad(file, $"{id}: a miss without a gun");

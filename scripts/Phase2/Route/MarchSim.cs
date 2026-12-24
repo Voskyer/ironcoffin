@@ -55,7 +55,7 @@ public sealed partial class TankSim
     public string MissionMorning()
     {
         var m = March;
-        if (m.Underway && m.Mission is { Pressure: > 0f } hard) Story.Pressure += hard.Pressure;
+        if (m.Underway && m.Down && m.Mission is { Pressure: > 0f } hard) Story.Pressure += hard.Pressure;
         if (!m.HasMission)
         {
             if (m.NextDay == 0 || Day < m.NextDay || m.Following == "") return "";
@@ -87,10 +87,12 @@ public sealed partial class TankSim
         Sights.Walked();
         Heat = Mathf.Clamp(Heat + ground.Heat + Sv.F(m.Mission.Upkeep, "heat"), 20f, 120f);
         Coolant = Mathf.Max(0f, Coolant - Sv.F(m.Mission.Upkeep, "coolant"));
-        Hull = Mathf.Max(0f, Hull - ground.Wear * m.WearFactor);
+        // what a layer takes from her every watch stops at its floor (v0.30): it brings a sound hull down to a worn one, and never finishes a failing one
+        float worn = Hull > Sv.F(m.Mission.Upkeep, "floor") ? Sv.F(m.Mission.Upkeep, "hull") : 0f;
+        Hull = Mathf.Max(0f, Hull - ground.Wear * m.WearFactor - worn);
         foreach (var h in Living)
         {
-            h.Stress += ground.Stress + m.ExtraStress;
+            h.Stress += ground.Stress + m.ExtraStress + Sv.F(m.Mission.Upkeep, "stress");
             if (ground.Rad && SuitDays <= 0) h.Health -= 4f;
             ClampNeeds(h);
         }

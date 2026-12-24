@@ -86,9 +86,10 @@
           }
         },
         {
+          "outside": true,
           "label": "GIVE THEM FOOD, AND PUT THEM OFF AT THE NEXT STOP",
           "hint": "-3 rations, -3 water. Nobody will be told",
-          "text": "They do not argue. Strand asks only that you shut the hatch properly behind them, and put the bar back, and she watches you do it. Pell shakes your hand for rather too long. 'If it calls you by your name,' he says, 'let it.'",
+          "text": "They do not argue. Strand asks only that you bring the lift straight back up behind them, and bar the door of the lock, and she makes you promise it. Pell shakes your hand for rather too long. 'If it calls you by your name,' he says, 'let it.'",
           "effects": {
             "rations": -3,
             "water": -3,
@@ -127,9 +128,10 @@
           ]
         },
         {
+          "outside": true,
           "label": "REPORT THEM TO A.E.G.I.S.",
           "hint": "Compliance +12. The crew will know",
-          "text": "'TWO PERSONS OF A PREVIOUS ISSUE: NOTED. THEY WERE WRITTEN OFF. THE HULL HATCH WILL UNLOCK AT 0200 FOR FOUR MINUTES.' They go quietly. Strand looks back once, not at you, at the hull. Nobody aboard sleeps until long after four minutes past two.",
+          "text": "'TWO PERSONS OF A PREVIOUS ISSUE: NOTED. THEY WERE WRITTEN OFF. THE CARGO LIFT WILL GO DOWN AT 0200 AND COME BACK EMPTY.' They go quietly. Strand looks back once, not at you, at the hull. Nobody aboard sleeps until long after the lift has come back up.",
           "effects": {
             "compliance": 12,
             "alignment": 10,
@@ -370,15 +372,29 @@
           ]
         },
         {
-          "label": "OPEN THE HATCH AND LET IT GO",
+          "outside": true,
+          "label": "TAKE IT DOWN ON THE LIFT AND LET IT GO",
           "hint": "Free. +1 stress",
-          "text": "It walks the whole length of the deck beside you, over to the hatch. At the edge it looks back at the door it was guarding, and then it goes. You can hear the chain for a long time.",
+          "text": "It rides down beside you with its shoulder against your leg. On the ground it looks back up at the hull it was guarding, and then it goes. You can hear the chain for a long time.",
           "effects": {
             "flags": [
               "hound_freed"
             ],
             "others": {
               "stress": 1
+            }
+          }
+        },
+        {
+          "label": "SHUT THE DOOR ON IT AGAIN",
+          "hint": "Free. +4 stress. Nobody will be proud of it",
+          "text": "The growl stops when the door touches the frame. That is worse. In the morning the door is ajar, the bowl beside it has been licked clean, and there is nothing in 3-C but two beds. Nobody will say who opened it, or how a dog gets off a sealed hull.",
+          "effects": {
+            "flags": [
+              "hound_shut"
+            ],
+            "others": {
+              "stress": 4
             }
           }
         }
@@ -417,6 +433,7 @@
           }
         },
         {
+          "outside": true,
           "label": "PUT THEM OFF AT THE NEXT STOP, WITH FOOD",
           "hint": "-3 rations, -3 water",
           "text": "You say that it will stop, and it does. Pell thanks you. Strand does not, and you find that you prefer it.",
@@ -479,7 +496,7 @@
         "stow_here"
       ],
       "title": "WHAT HAPPENED HERE BEFORE YOU",
-      "text": "It is Pell who starts, over the washing-up, with his back to everybody. 'There were nine of us. She was the GREY LANTERN then. We were told to fill the shell lift with more shells than she can fire, and to chain it, and not to ask. The night after that, somebody knocked at the yard hatch. The right knock. It asked for the captain by name, in Lena's voice. Lena was sitting at this table.'\n\n'He opened it,' says Strand. 'There was nobody there. After that it was on the pipes. It called us, one at a time. Come down to Deck 3, will you? And they went, because it was always somebody they knew. I welded every room shut that somebody hadn't come back from. When there were two of us left, there was still food on the table. We took the yard hatch, because it is the only door in this hull that opens from outside, and we shut ourselves in with it and held it. The hull walked itself home. Then they washed it, and painted it, and gave it to you.'",
+      "text": "It is Pell who starts, over the washing-up, with his back to everybody. 'There were nine of us. She was the GREY LANTERN then. We were told to fill the shell lift with more shells than she can fire, and to chain it, and not to ask. The night after that, somebody knocked at the yard hatch. The right knock. It asked for the captain by name, in Lena's voice. Lena was sitting at this table.'\n\n'The captain opened it,' says Strand. 'There was nobody there. After that it was on the pipes. It called us, one at a time. Come down to Deck 3, will you? And they went, because it was always somebody they knew. I welded every room shut that somebody hadn't come back from. When there were two of us left, there was still food on the table. We took the yard hatch, because it is the only door in this hull that opens from outside, and we shut ourselves in with it and held it. The hull walked itself home. Then they washed it, and painted it, and gave it to you.'",
       "options": [
         {
           "label": "WRITE IT DOWN AND SIGN IT",

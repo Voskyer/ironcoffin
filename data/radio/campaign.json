@@ -37,7 +37,7 @@
       "width": 0.5,
       "requires": ["ally_lost"],
       "title": "An open microphone",
-      "text": "No voice. Wind across a hatch. Every eleven minutes and four seconds, very faintly, something clicks.",
+      "text": "No voice. Wind across a hatch. Every few minutes, very faintly, something clicks.",
       "clue": "117.6 is still switched on. Nobody is holding it.",
       "effects": { "crew": {"stress": 4} }
     },

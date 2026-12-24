@@ -57,7 +57,7 @@
       "ambient": true,
       "requires": [ "stewards_awake", "!rogue" ],
       "title": "A KINDER VERSION",
-      "text": "{survivor} finds two copies of last night's log. In one of them the hull alarm rang for eleven minutes. In the other, which is in the binder, it did not ring at all. 'I kept the first one so that you would know I hadn't hidden it,' says WARDEN.",
+      "text": "{survivor} finds two copies of last night's log. In one of them the hull alarm rang for twenty minutes. In the other, which is in the binder, it did not ring at all. 'I kept the first one so that you would know I hadn't hidden it,' says WARDEN.",
       "options": [
         {
           "label": "BOTH COPIES GO IN THE BINDER",
@@ -72,7 +72,7 @@
               "id": "warden_logs",
               "source": "STEWARD WARDEN, TWO COPIES OF ONE NIGHT",
               "title": "A kinder version",
-              "text": "One night, two logs in the same hand. The alarm rang for eleven minutes. The alarm did not ring.",
+              "text": "One night, two logs in the same hand. The alarm rang for twenty minutes. The alarm did not ring.",
               "claim": "Unit logs are accurate.",
               "note": "CANTOR tells us terrible things that are true. WARDEN tells us nice things. I know which log I want to read, and that is what frightens me."
             }
@@ -163,7 +163,7 @@
       "id": "two_orders",
       "when": "watch",
       "requires": [ "stewards_awake" ],
-      "title": "ONE LADDER, TWO STEWARDS",
+      "title": "ONE LIFT, TWO STEWARDS",
       "text": "A.E.G.I.S. has told the units to 'keep the crew safe'. CANTOR has locked the lift, because people fall down lifts. WARDEN has told everybody that the lift is open, because a locked lift would worry them. {survivor} is stuck between decks, being reassured.",
       "options": [
         {

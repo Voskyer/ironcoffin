@@ -153,7 +153,9 @@
       "The Small Mercy keeps very poor radio discipline. I find that I have started listening for it.",
       "Renn sends a clean fist. Untrained, but clean. If I were allowed to know she existed I would say she had promise."
     ],
-    "mercy": ["The Small Mercy is struck off. I have struck her off myself, in my own hand, so that it was at least done neatly."],
+    "mercy": [
+      "The Small Mercy is struck off. I have struck her off myself, in my own hand, so that it was at least done neatly."
+    ],
     "ledger": [
       "If one side sends both orders, Commander, then I have been very careful for twenty years on behalf of nobody in particular.",
       "I looked for the regulation that forbids a captain to keep accounts. There is one. It is dated the week after her first entry.",
@@ -258,7 +260,7 @@
         {
           "label": "SEND IT AS WRITTEN",
           "hint": "+6 compliance. Volkova will never forgive her.",
-          "text": "She sent it. Volkova watched her do it from the ladder.",
+          "text": "She sent it. Volkova watched her do it from the lift gate.",
           "effects": {
             "compliance": 6,
             "alignment": 3,
@@ -562,6 +564,14 @@
     "mercy": [
       "There are more of us than A.E.G.I.S. will admit to. I have started leaving a space on the watch list. I have not written what it is for.",
       "I said it was a trick. I said that somebody was using her voice. I have apologised to Renn. She said, 'It's all right, I'd have thought so too.' It isn't all right."
+    ],
+    "hel_shelf": [
+      "The name is on the stores manifests and nowhere in the standing orders. I find that I check which of the two I am reading before I believe it.",
+      "We are staged, Commander. That is the word it used. One stages equipment."
+    ],
+    "hel_deep": [
+      "I advised you to cross that flat. I should like that entered against me, not against you.",
+      "The survey said firm. I have read a great many surveys. I am reading them differently now."
     ]
   }
 }

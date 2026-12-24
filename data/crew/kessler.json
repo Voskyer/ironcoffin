@@ -90,7 +90,7 @@
     ],
     "golems_asleep": [
       "Two units, sealed, undeclared. That's evidence, Commander. Somebody's hoping we'll tidy it up for them.",
-      "Leave them off if you like. They're still doing their work. Look at how everyone sits, with their backs to the ladder."
+      "Leave them off if you like. They're still doing their work. Look at how everyone sits, with their backs to the lift."
     ],
     "golems_found": [
       "C and W. I've seen that chart. Not this copy. I signed for it when it was a proposal, and I was told it had been turned down.",
@@ -149,7 +149,9 @@
       "Marrow doesn't lie. It's extraordinary. I keep listening for it. She just says things.",
       "Renn times the replies. Eleven years I sat at the other end of that, and a girl with one headphone found the hole in it."
     ],
-    "mercy": ["It let us come right up to it. It let us take what we could carry. I have run enough interviews to know when I am being watched to see what I do."],
+    "mercy": [
+      "It let us come right up to it. It let us take what we could carry. I have run enough interviews to know when I am being watched to see what I do."
+    ],
     "ledger": [
       "You want to know why they keep us apart? Think of what we have done since we met one other crew. I rest my case. I used to say that professionally.",
       "I used to write contact reports. 'Enemy walker, bearing, range.' The bearing came to me already typed. I never asked who had been standing there to measure it.",
@@ -505,6 +507,14 @@
     "mercy": [
       "It could have killed them any day for a week. It waited until they called somebody. Next time, ask yourself who is meant to hear.",
       "I've questioned four hundred people. Those are the first I ever wanted to believe. It turns out I'm out of practice."
+    ],
+    "hel_shelf": [
+      "A surveyor named it. Surveyors name things they do not expect to be thanked for. I would like to read their report. I expect it is short.",
+      "You heard your own voice go flat when you said the name. So did they. Say it more often until it stops."
+    ],
+    "hel_deep": [
+      "It logged our arrival before we had left. I held that slip in my hand. I have been waiting ten years to hold something like that slip.",
+      "You want to know whether I am afraid. I am, a little. Mostly I am interested. It has finally done something I can prove."
     ]
   }
 }

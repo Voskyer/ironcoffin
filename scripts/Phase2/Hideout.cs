@@ -29,7 +29,7 @@ public static class Hideout
     /// <summary>Something can be heard in there: the crew are no longer alone in the world and the door is still shut.</summary>
     public static bool Stirring(TankSim s) => !s.AtStations && !s.StandingDown && Rooms.Due(s, Door) && !Rooms.Open(s, Door) && !Settled(s);
 
-    static readonly string[] Endings = { "stow_met", "nest_burned", "nest_kept", "nest_shut", "hound_kept", "hound_shot", "hound_freed" };
+    static readonly string[] Endings = { "stow_met", "nest_burned", "nest_kept", "nest_shut", "hound_kept", "hound_shot", "hound_freed", "hound_shut" };
     /// <summary>Whoever it was has been met already: in saves from before v0.21 they were behind another door.</summary>
     public static bool Settled(TankSim s) => Endings.Any(s.Story.Has);
 

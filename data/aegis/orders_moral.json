@@ -54,9 +54,9 @@
       "defer": { "text": "You leave the line blank and close the log.", "effects": {} }
     },
     {
-      "id": "63-REASSIGN", "category": "moral", "day_from": 8, "requires": [ "crew>=4", "compliance<70" ], "title": "Personnel reassignment",
-      "text": "{expendable} IS REASSIGNED TO EXTERNAL DUTIES. EXTERNAL DUTIES BEGIN AT THE HULL HATCH AT 0600. NO EQUIPMENT IS REQUIRED. NO RETURN TIME IS REQUIRED.",
-      "obey": { "text": "{expendable} goes up the ladder without being pushed. That is the part you will remember. The hatch closes itself.",
+      "id": "63-REASSIGN", "category": "moral", "day_from": 8, "requires": [ "crew>=4", "compliance<70", "lift_fixed" ], "title": "Personnel reassignment",
+      "text": "{expendable} IS REASSIGNED TO EXTERNAL DUTIES. EXTERNAL DUTIES BEGIN AT THE FOOT OF THE CARGO LIFT AT 0600. NO EQUIPMENT IS REQUIRED. NO RETURN TIME IS REQUIRED.",
+      "obey": { "text": "{expendable} steps on to the lift without being pushed. That is the part you will remember. The plate comes back up by itself.",
         "effects": { "compliance": 25, "alignment": 14, "exile": true, "crew": { "stress": 16, "trust": -18, "resentment": 15 }, "flags": [ "obeyed_reassign" ], "schedule": [ { "id": "supply_drop_large", "days": 1 } ] } },
       "defy": { "text": "'No.' You say it twice, because the first time your voice did not work.",
         "effects": { "compliance": -16, "alignment": -12, "crew": { "trust": 12, "resentment": -10 }, "expendable": { "trust": 25, "resentment": -40, "stress": 10 }, "steward_pressure": 6, "schedule": [ { "id": "80-NULL", "days": 2 } ] } },

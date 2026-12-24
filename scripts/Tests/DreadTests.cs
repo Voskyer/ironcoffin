@@ -37,6 +37,7 @@ public static class DreadTests
             z.Morning(_ => OrderReply.Defy);
             z.Sim.March.Vista = "salt_flats";
             z.Sim.GiveMission(blind.Id);
+            z.Sim.March.Used.Add(blind.Lure); // under the tar (v0.30): until then she is still on the shelf
             for (int day = 2; day < 40 && !(jam && clear); day++)
                 for (int w = 0; w < 4; w++)
                 {
@@ -67,7 +68,7 @@ public static class DreadTests
             }
             if (ScopeArt.Shapes.Values.Any(k => k.File == d.File) || Periscope.All.Concat(Periscope.Targets).Any(k => k.Shape == d.Id)) bad.Add($"{d.Id} is something the radar or the dossier knows");
         }
-        Check("dread: eight shapes, three or more for every country, each only where it belongs, feet in the ground, never one the radar or the dossier knows", ScopeMood.Shapes.Count == 8 && bad.Count == 0, string.Join("; ", bad.Take(5)));
+        Check("dread: ten shapes, three or more for every country, each only where it belongs, feet in the ground, never one the radar or the dossier knows", ScopeMood.Shapes.Count == 10 && bad.Count == 0, string.Join("; ", bad.Take(5)));
         Check("dread: seldom in fog, often in a jam, and never a blink (each one is there for seconds)", ScopeDread.Every(0.35f) > 30f && ScopeDread.Every(1f) is >= 15f and < 20f && ScopeDread.Every(0.35f) > ScopeDread.Every(0.55f));
 
         // the glass

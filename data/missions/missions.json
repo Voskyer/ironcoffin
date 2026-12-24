@@ -24,7 +24,7 @@
       "target_text": "A derelict Bastion walker, kneeling on open ground. Stationary. Listed as unmanned.",
       "dispatch": [
         "FLASH TRAFFIC. AUTHORITY: ORTHO. RELAY: A.E.G.I.S. PRIORITY: IMMEDIATE.",
-        "COLOSSUS-IV // PALE ANCHOR IS ABOARD, SEALED AND UNPROVEN. ITS MAIN BATTERY HAS NOT BEEN FIRED UNDER THIS CREW.",
+        "COLOSSUS-IV // PALE ANCHOR IS ABOARD, SEALED AND UNPROVEN, ON THE ASH SHELF OF HEL. ITS MAIN BATTERY HAS NOT BEEN FIRED UNDER THIS CREW.",
         "MISSION 1: LIVE-FIRE WEAPONS TEST. WALK TO RANGE MARKER 9. DESTROY THE TARGET THERE.",
         "THE TARGET IS STATIONARY. THE TARGET IS UNMANNED. THE TARGET WILL NOT RETURN FIRE.",
         "ONE PROOF SHELL HAS BEEN RACKED FOR THE PURPOSE. IT IS NOT TO BE SPENT ON ANYTHING ELSE.",
@@ -165,7 +165,7 @@
       "target_text": "A relay station with fourteen keepers and no food convoy for nine days. It stopped answering on the fifth.",
       "dispatch": [
         "MISSION 2: PATROL AND RELIEF. RELAY STATION MAST SEVENTEEN HAS SENT ONE DISTRESS CALL AND THEN NOTHING.",
-        "PROCEED OVERLAND. STORES FOR FOUR DAYS AND PLATE FOR THE HULL HAVE BEEN DROPPED WHERE YOU STAND. NOTHING WILL BE DROPPED ON THE WAY.",
+        "PROCEED OVERLAND ACROSS THE ASH SHELF. STORES FOR FOUR DAYS AND PLATE FOR THE HULL HAVE BEEN DROPPED WHERE YOU STAND. NOTHING WILL BE DROPPED ON THE WAY.",
         "THE MAST IS TO BE RESTORED. THE KEEPERS ARE A SECONDARY CONCERN."
       ],
       "accept": {
@@ -304,7 +304,8 @@
       "target_text": "A route beacon in the middle of the interference. Every road in this region is measured from it. Nobody has been to look at it in eleven years.",
       "dispatch": [
         "MISSION 3: THE BLIND ZONE. PROCEED TO BEACON ZERO AND CONFIRM THAT IT IS LIT. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
-        "INTERFERENCE IS EXPECTED. RADAR WILL FAIL WITHOUT WARNING. THIS IS NOT A FAULT AND IS NOT TO BE REPORTED.",
+        "THE SHORTEST ROAD CROSSES A SURVEYED FLAT AT GRID 0. THE FLAT IS FIRM. IT WILL BEAR A COLOSSUS. CROSS IT. DO NOT GO ROUND.",
+        "BEYOND THE FLAT, INTERFERENCE IS EXPECTED. RADAR WILL FAIL WITHOUT WARNING. THIS IS NOT A FAULT AND IS NOT TO BE REPORTED.",
         "VOICES WILL BE HEARD ON THE RADIO THAT CONTRADICT THIS ORDER. THEY ARE NOT AUTHORITY. ONLY THIS TERMINAL IS AUTHORITY."
       ],
       "accept": {
@@ -395,7 +396,8 @@
       "late": "YOU ARE OVERDUE AT BEACON ZERO. DO NOT LISTEN TO THE VOICES ON THE RADIO, COMMANDER.",
       "layer": 2,
       "layer_name": "THE BLIND TRENCH",
-      "delay": 9
+      "delay": 9,
+      "lure": "tar_maw"
     },
     {
       "id": "long_patrol",
@@ -683,6 +685,7 @@
       "I can hear it walking when it is standing still. I can't choose. Don't ask me."
     ],
     "finale_title": "THE END OF THE ROAD DOWN",
+    "lost_after": "THE DESCENT WAS ALREADY OVER. She reached the bottom on her own legs, and the ending below was hers. This is only where she stopped walking afterwards.",
     "finale_note": "The descent is over. There are no more layers under this one. She can stop here, or walk on under standing orders for as long as she holds together.",
     "finale_leave": "END THE RUN HERE",
     "finale_leave_hint": "Back to the main menu. CONTINUE takes her up again from this morning",

@@ -7,8 +7,27 @@
       "label": "HOW ARE YOU HOLDING UP?",
       "hint": "Asking is half of it.",
       "variants": [
-        { "say": "holding_bad", "requires": ["their_strain>=55"], "effects": {"speaker": {"trust": 2, "stress": -5}} },
-        { "say": "holding_ok", "effects": {"speaker": {"trust": 1, "stress": -2}} }
+        {
+          "say": "holding_bad",
+          "requires": [
+            "their_strain>=55"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": -5
+            }
+          }
+        },
+        {
+          "say": "holding_ok",
+          "effects": {
+            "speaker": {
+              "trust": 1,
+              "stress": -2
+            }
+          }
+        }
       ]
     },
     {
@@ -16,10 +35,30 @@
       "for": "crew",
       "label": "WHAT DO YOU MAKE OF THE STEWARDS?",
       "hint": "It does not calm anybody down.",
-      "requires": ["stewards_known"],
+      "requires": [
+        "stewards_known"
+      ],
       "variants": [
-        { "say": "stewards_off", "requires": ["stewards_asleep"], "effects": {"speaker": {"trust": 1}} },
-        { "say": "stewards_on", "effects": {"speaker": {"trust": 1, "stress": 1}} }
+        {
+          "say": "stewards_off",
+          "requires": [
+            "stewards_asleep"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "say": "stewards_on",
+          "effects": {
+            "speaker": {
+              "trust": 1,
+              "stress": 1
+            }
+          }
+        }
       ]
     },
     {
@@ -28,9 +67,36 @@
       "label": "THIS MORNING'S ORDER",
       "hint": "Hear what they thought of your answer.",
       "variants": [
-        { "say": "aegis_obeyed", "requires": ["last_obeyed"], "effects": {"speaker": {"trust": 1}} },
-        { "say": "aegis_defied", "requires": ["last_defied"], "effects": {"speaker": {"trust": 1}} },
-        { "say": "aegis_none", "effects": {"speaker": {"stress": -1}} }
+        {
+          "say": "aegis_obeyed",
+          "requires": [
+            "last_obeyed"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "say": "aegis_defied",
+          "requires": [
+            "last_defied"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "say": "aegis_none",
+          "effects": {
+            "speaker": {
+              "stress": -1
+            }
+          }
+        }
       ]
     },
     {
@@ -39,9 +105,37 @@
       "label": "WHAT DO YOU THINK IS OUT THERE?",
       "hint": "The radio, the periscope, the dark.",
       "variants": [
-        { "say": "out_scope", "requires": ["has_scope"], "effects": {"speaker": {"trust": 1, "stress": 1}} },
-        { "say": "out_radio", "requires": ["has_radio"], "effects": {"speaker": {"trust": 1}} },
-        { "say": "out_none", "effects": {"speaker": {"trust": 1}} }
+        {
+          "say": "out_scope",
+          "requires": [
+            "has_scope"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "out_radio",
+          "requires": [
+            "has_radio"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "say": "out_none",
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        }
       ]
     },
     {
@@ -49,19 +143,72 @@
       "for": "crew",
       "label": "WHAT DO YOU MAKE OF THIS HULL?",
       "hint": "Nobody hands a scrap crew a Colossus.",
-      "variants": [{"say": "hull_new", "requires": ["day<=3"], "effects": {"speaker": {"trust": 1, "stress": 1}}}, {"say": "hull_known", "effects": {"speaker": {"trust": 1}}}],
-      "requires": ["!ally_met"]
+      "variants": [
+        {
+          "say": "hull_new",
+          "requires": [
+            "day<=3"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "hull_known",
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        }
+      ],
+      "requires": [
+        "!ally_met"
+      ]
     },
     {
       "id": "mission",
       "for": "crew",
       "label": "HOW DO YOU THINK IT WENT?",
       "hint": "The last mission, and the one before it.",
-      "requires": ["missions>=1"],
+      "requires": [
+        "missions>=1"
+      ],
       "variants": [
-        { "say": "mission_test", "requires": ["missions<2", "guns_proved"], "effects": {"speaker": {"trust": 2}} },
-        { "say": "mission_unfired", "requires": ["missions<2"], "effects": {"speaker": {"trust": 2}} },
-        { "say": "mission_ops", "effects": {"speaker": {"trust": 2}} }
+        {
+          "say": "mission_test",
+          "requires": [
+            "missions<2",
+            "guns_proved"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2
+            }
+          }
+        },
+        {
+          "say": "mission_unfired",
+          "requires": [
+            "missions<2"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2
+            }
+          }
+        },
+        {
+          "say": "mission_ops",
+          "effects": {
+            "speaker": {
+              "trust": 2
+            }
+          }
+        }
       ]
     },
     {
@@ -69,14 +216,77 @@
       "for": "crew",
       "label": "THE SMALL MERCY",
       "hint": "Four people and a goat.",
-      "requires": ["ally_met"],
+      "requires": [
+        "ally_met"
+      ],
       "variants": [
-        { "say": "ally_shame", "requires": ["ally_killed"], "effects": {"speaker": {"stress": 1}} },
-        { "say": "ally_shame", "requires": ["ally_turned"], "effects": {"speaker": {"stress": 1}} },
-        { "say": "ally_bad", "requires": ["ally_lost"], "effects": {"speaker": {"trust": 1, "stress": 1}} },
-        { "say": "mercy", "requires": ["mercy_aboard"], "effects": {"speaker": {"stress": -2, "trust": 2}} },
-        { "say": "ally_good", "requires": ["ally_talking", "!mercy_down"], "effects": {"speaker": {"stress": -2, "trust": 1}} },
-        { "say": "ally_new", "effects": {"speaker": {"trust": 1}} }
+        {
+          "say": "ally_shame",
+          "requires": [
+            "ally_killed"
+          ],
+          "effects": {
+            "speaker": {
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "ally_shame",
+          "requires": [
+            "ally_turned"
+          ],
+          "effects": {
+            "speaker": {
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "ally_bad",
+          "requires": [
+            "ally_lost"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "mercy",
+          "requires": [
+            "mercy_aboard"
+          ],
+          "effects": {
+            "speaker": {
+              "stress": -2,
+              "trust": 2
+            }
+          }
+        },
+        {
+          "say": "ally_good",
+          "requires": [
+            "ally_talking",
+            "!mercy_down"
+          ],
+          "effects": {
+            "speaker": {
+              "stress": -2,
+              "trust": 1
+            }
+          }
+        },
+        {
+          "say": "ally_new",
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        }
       ]
     },
     {
@@ -84,10 +294,31 @@
       "for": "crew",
       "label": "WHAT DO YOU MAKE OF THE CAPTAIN'S LEDGER?",
       "hint": "Red leather. Nobody will sit next to it.",
-      "requires": ["mercy_ledger"],
+      "requires": [
+        "mercy_ledger"
+      ],
       "variants": [
-        { "say": "ledger_names", "requires": ["ledger_names"], "effects": {"speaker": {"trust": 2, "stress": 1}} },
-        { "say": "ledger", "effects": {"speaker": {"trust": 2, "stress": 1}} }
+        {
+          "say": "ledger_names",
+          "requires": [
+            "ledger_names"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "ledger",
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 1
+            }
+          }
+        }
       ]
     },
     {
@@ -95,10 +326,30 @@
       "for": "crew",
       "label": "WHO DO YOU THINK ORTHO IS?",
       "hint": "Careful. It is only a question.",
-      "requires": ["missions>=1"],
+      "requires": [
+        "missions>=1"
+      ],
       "variants": [
-        { "say": "ortho_far", "requires": ["clue_far_ortho"], "effects": {"speaker": {"trust": 2, "stress": 1}} },
-        { "say": "ortho_known", "effects": {"speaker": {"trust": 1}} }
+        {
+          "say": "ortho_far",
+          "requires": [
+            "clue_far_ortho"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "ortho_known",
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        }
       ]
     },
     {
@@ -108,9 +359,39 @@
       "label": "OFFER REASSURANCE",
       "hint": "Calms them, if they still believe you. Instead of an order.",
       "variants": [
-        { "say": "reassure_bad", "requires": ["their_resentment>=40"], "effects": {"speaker": {"resentment": -1, "stress": -1}} },
-        { "say": "reassure_bad", "requires": ["their_trust<30"], "effects": {"speaker": {"trust": 1, "stress": -1}} },
-        { "say": "reassure_good", "effects": {"speaker": {"trust": 2, "stress": -7}} }
+        {
+          "say": "reassure_bad",
+          "requires": [
+            "their_resentment>=40"
+          ],
+          "effects": {
+            "speaker": {
+              "resentment": -1,
+              "stress": -1
+            }
+          }
+        },
+        {
+          "say": "reassure_bad",
+          "requires": [
+            "their_trust<30"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 1,
+              "stress": -1
+            }
+          }
+        },
+        {
+          "say": "reassure_good",
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": -7
+            }
+          }
+        }
       ]
     },
     {
@@ -120,11 +401,67 @@
       "label": "GIVE A STERN ORDER",
       "hint": "Steadies people who respect you. Insults the rest.",
       "variants": [
-        { "say": "order_bad", "requires": ["their_resentment>=40"], "effects": {"speaker": {"trust": -3, "resentment": 5, "stress": 4}} },
-        { "say": "order_good", "requires": ["belief:Orders are sacred"], "effects": {"speaker": {"trust": 2, "resentment": -2, "stress": -4}} },
-        { "say": "order_good", "requires": ["belief:Somebody must be in charge"], "effects": {"speaker": {"trust": 2, "resentment": -2, "stress": -4}} },
-        { "say": "order_good", "requires": ["their_trust>=55"], "effects": {"speaker": {"resentment": -3, "stress": -4}} },
-        { "say": "order_bad", "effects": {"speaker": {"trust": -3, "resentment": 4, "stress": 3}} }
+        {
+          "say": "order_bad",
+          "requires": [
+            "their_resentment>=40"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": -3,
+              "resentment": 5,
+              "stress": 4
+            }
+          }
+        },
+        {
+          "say": "order_good",
+          "requires": [
+            "belief:Orders are sacred"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "resentment": -2,
+              "stress": -4
+            }
+          }
+        },
+        {
+          "say": "order_good",
+          "requires": [
+            "belief:Somebody must be in charge"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "resentment": -2,
+              "stress": -4
+            }
+          }
+        },
+        {
+          "say": "order_good",
+          "requires": [
+            "their_trust>=55"
+          ],
+          "effects": {
+            "speaker": {
+              "resentment": -3,
+              "stress": -4
+            }
+          }
+        },
+        {
+          "say": "order_bad",
+          "effects": {
+            "speaker": {
+              "trust": -3,
+              "resentment": 4,
+              "stress": 3
+            }
+          }
+        }
       ]
     },
     {
@@ -132,11 +469,42 @@
       "for": "crew",
       "label": "WHY DO YOU THINK THE DOORS ARE SEALED?",
       "hint": "Everybody has a theory.",
-      "requires": ["missions>=1"],
+      "requires": [
+        "missions>=1"
+      ],
       "variants": [
-        { "say": "doors_known", "requires": ["proof_doors"], "effects": { "speaker": { "trust": 2, "stress": 1 } } },
-        { "say": "doors_known", "requires": ["proof_first_crew"], "effects": { "speaker": { "trust": 2, "stress": 1 } } },
-        { "say": "doors_shut", "effects": { "speaker": { "trust": 1 } } }
+        {
+          "say": "doors_known",
+          "requires": [
+            "proof_doors"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "doors_known",
+          "requires": [
+            "proof_first_crew"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "doors_shut",
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        }
       ]
     },
     {
@@ -144,51 +512,206 @@
       "for": "commander",
       "label": "TAKE A MINUTE ALONE",
       "hint": "Nobody is looking.",
-      "variants": [{"say": "self_bad", "requires": ["their_strain>=50"], "effects": {"speaker": {"stress": -5}}}, {"say": "self_ok", "effects": {"speaker": {"stress": -3}}}]
+      "variants": [
+        {
+          "say": "self_bad",
+          "requires": [
+            "their_strain>=50"
+          ],
+          "effects": {
+            "speaker": {
+              "stress": -5
+            }
+          }
+        },
+        {
+          "say": "self_ok",
+          "effects": {
+            "speaker": {
+              "stress": -3
+            }
+          }
+        }
+      ]
     },
     {
       "id": "report",
       "for": "steward",
       "label": "REPORT YOUR INSTRUCTIONS",
       "hint": "Find out whose list it is working from.",
-      "variants": [{"say": "report_wrong", "requires": ["their_stage>=3"]}, {"say": "report_calm"}]
+      "variants": [
+        {
+          "say": "report_wrong",
+          "requires": [
+            "their_stage>=3"
+          ]
+        },
+        {
+          "say": "report_calm"
+        }
+      ]
     },
     {
       "id": "crew",
       "for": "steward",
       "label": "WHAT DO YOU MAKE OF THE CREW?",
       "hint": "It has been watching them.",
-      "variants": [{"say": "crew_wrong", "requires": ["their_stage>=3"], "effects": {"commander": {"stress": 2}}}, {"say": "crew_calm"}]
+      "variants": [
+        {
+          "say": "crew_wrong",
+          "requires": [
+            "their_stage>=3"
+          ],
+          "effects": {
+            "commander": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "say": "crew_calm"
+        }
+      ]
     },
     {
       "id": "trial",
       "for": "steward",
       "label": "WHY WERE YOU PUT ABOARD?",
       "hint": "It may even know.",
-      "variants": [{"say": "trial_wrong", "requires": ["their_stage>=3"], "effects": {"commander": {"stress": 2}}}, {"say": "trial_calm"}]
+      "variants": [
+        {
+          "say": "trial_wrong",
+          "requires": [
+            "their_stage>=3"
+          ],
+          "effects": {
+            "commander": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "say": "trial_calm"
+        }
+      ]
     },
     {
       "id": "firm",
       "for": "steward",
       "label": "GIVE IT A DIRECT ORDER",
       "hint": "A little less pressure on the leash, while it still listens.",
-      "variants": [{"say": "firm_wrong", "requires": ["their_stage>=3"], "effects": {"commander": {"stress": 3}}}, {"say": "firm_calm", "effects": {"steward_pressure": -0.5}}]
+      "variants": [
+        {
+          "say": "firm_wrong",
+          "requires": [
+            "their_stage>=3"
+          ],
+          "effects": {
+            "commander": {
+              "stress": 3
+            }
+          }
+        },
+        {
+          "say": "firm_calm",
+          "effects": {
+            "steward_pressure": -0.5
+          }
+        }
+      ]
     },
     {
       "id": "work",
       "for": "steward",
       "label": "WHAT IS THE MISSION FOR?",
       "hint": "They may know. They may even say.",
-      "requires": ["missions>=1"],
-      "variants": [{"say": "mission_wrong", "requires": ["their_stage>=3"], "effects": {}}, {"say": "mission_calm", "effects": {}}]
+      "requires": [
+        "missions>=1"
+      ],
+      "variants": [
+        {
+          "say": "mission_wrong",
+          "requires": [
+            "their_stage>=3"
+          ],
+          "effects": {}
+        },
+        {
+          "say": "mission_calm",
+          "effects": {}
+        }
+      ]
     },
     {
-      "id": "vault", "for": "crew", "label": "WHAT DO YOU MAKE OF THE SHELLS IN 1-C?", "hint": "Two hundred and twelve of them.", "requires": ["vault_found"],
-      "variants": [{ "say": "vault", "effects": { "speaker": { "trust": 2, "stress": 1 } } }]
+      "id": "vault",
+      "for": "crew",
+      "label": "WHAT DO YOU MAKE OF THE SHELLS IN 1-C?",
+      "hint": "Two hundred and twelve of them.",
+      "requires": [
+        "vault_found"
+      ],
+      "variants": [
+        {
+          "say": "vault",
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 1
+            }
+          }
+        }
+      ]
     },
     {
-      "id": "old_crew", "for": "crew", "label": "HOW ARE YOU GETTING ON WITH PELL AND STRAND?", "hint": "The last two of the crew before us.", "requires": ["stow_here"],
-      "variants": [{ "say": "old_crew", "effects": { "speaker": { "trust": 2, "stress": -2 } } }]
+      "id": "old_crew",
+      "for": "crew",
+      "label": "HOW ARE YOU GETTING ON WITH PELL AND STRAND?",
+      "hint": "The last two of the crew before us.",
+      "requires": [
+        "stow_here"
+      ],
+      "variants": [
+        {
+          "say": "old_crew",
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hel",
+      "for": "crew",
+      "label": "WHAT DO YOU MAKE OF HEL?",
+      "hint": "The world under the hull. Nobody aboard chose it.",
+      "requires": [
+        "missions>=1"
+      ],
+      "variants": [
+        {
+          "say": "hel_deep",
+          "requires": [
+            "maw_down"
+          ],
+          "effects": {
+            "speaker": {
+              "trust": 2,
+              "stress": 1
+            }
+          }
+        },
+        {
+          "say": "hel_shelf",
+          "effects": {
+            "speaker": {
+              "trust": 1
+            }
+          }
+        }
+      ]
     }
   ]
 }

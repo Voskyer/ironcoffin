@@ -98,6 +98,12 @@ public sealed class Mission
     public float Risk => Sv.F(Data, "risk", 1f);
     public int Blind => Sv.I(Data, "blind");
     public float Pressure => Sv.F(Data, "pressure");
+    /// <summary>v0.30. `Lure` = the encounter that takes her down into this layer: it is always the first thing met, and until it is met the hull
+    /// still counts as being in the layer above. `Threats` = what hunts here in place of the surface's four kinds (empty = those).
+    /// `Wear` = how much harder this layer's ground is on the hull than the same ground would be above.</summary>
+    public string Lure => Sv.S(Data, "lure");
+    public string[] Threats => DataFile.Strings(Data, "threats");
+    public float Wear => Sv.F(Data, "wear", 1f);
     /// <summary>What a watch of walking draws from the stores on top of the ground.</summary>
     public Dict Upkeep => Sv.D(Data, "upkeep");
     public string S(string key) => Sv.S(Data, key);

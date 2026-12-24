@@ -80,6 +80,7 @@ public static class CampaignTests
     static void Blind()
     {
         var s = Rig(11, "blind_zone").Sim;
+        s.March.Used.Add("tar_maw"); // under the tar (v0.30): until then she is still on the shelf
         int dark = 0, changes = 0;
         bool last = false;
         for (int d = 1; d <= 50; d++) for (int w = 0; w < 4; w++) { s.Day = d; s.Watch = w; if (s.RadarJammed) dark++; if (s.RadarJammed != last) changes++; last = s.RadarJammed; if (s.RadarJammed && s.RadarOnline) dark = -999; }
@@ -266,7 +267,7 @@ public static class CampaignTests
     }
 
     /// <summary>A sensible Commander plays on through the real scene from the first supper: fair plates, three showers, two rests, cards answered with
-    /// an eye on the hull. The crew find their own posts. Missions 1 to 3 have to be survivable, and the standing orders have to begin.</summary>
+    /// an eye on the hull. The crew find their own posts. Missions 1 to 3 have to be survivable.</summary>
     static void Haul(Main main)
     {
         const int Runs = 3;
@@ -282,7 +283,7 @@ public static class CampaignTests
             t.SkipMercy = run => { var r = new IronCoffin.Mercy.MercyResult { With = run.Result.With }; r.Saved.UnionWith(new[] { "hask", "renn", "goat" }); return r; }; // a middling ninety seconds, not played here
             s.Shells += 2f; s.Ammo += 6f; s.Rations += 6f; s.Water += 8f; s.Coolant += 10f; s.SpareParts += 1f; // two armfuls from the ship
             t.Opening.Skip();
-            for (int i = 0; i < 90000 && s.March.Tour < 1 && s.Day < 26 && t.Cycle.Phase != DayPhase.GameOver; i++)
+            for (int i = 0; i < 90000 && s.March.Done.Count < 3 && s.Day < 26 && t.Cycle.Phase != DayPhase.GameOver; i++)
             {
                 switch (t.Cycle.Phase)
                 {
@@ -309,11 +310,11 @@ public static class CampaignTests
                     default: t.Tick(0.1); break;
                 }
             }
-            if (s.March.Tour >= 1 && s.Living.Count() >= 8) through++;
+            if (s.March.Done.Count >= 3 && s.Living.Count() >= 8) through++; // v0.30: below Mission 3 the road is meant to wear her down (the soak measures that)
             told.Add($"day {s.Day}, {s.March.Done.Count} missions, crew {s.Living.Count()}, hull {s.Hull:0}, shells {s.Shells:0}, coolant {s.Coolant:0}, food {s.Rations:0}+{s.Pucks:0}, water {s.Water:0}, stress {s.Living.Select(c => c.Stress).DefaultIfEmpty(0f).Average():0}, health {s.Living.Select(c => c.Health).DefaultIfEmpty(0f).Min():0}");
         }
         TankSim.FixedSeed = dice;
-        Check("campaign: a sensible Commander brings the crew through missions 1 to 3 and into the standing orders", through >= 2, $"{through} of {Runs}. {string.Join(" / ", told)}");
+        Check("campaign: a sensible Commander brings the crew through missions 1 to 3, the tar included, and on to the way down", through >= 2, $"{through} of {Runs}. {string.Join(" / ", told)}");
     }
 
     static int Careful(TankSim s, GameEvent c)

@@ -96,7 +96,7 @@
     ],
     "golems_found": [
       "I TOLD you. I told you there was mass we couldn't account for. Four hundred kilos on the manifest marked 'ballast'. Ballast with eyes.",
-      "They're not ours. Listen to me. Nothing Command hides from you is for you. Those are the jailers. We've been sleeping over the jailers."
+      "They're not ours. Listen to me. Nothing Command hides from you is for you. Those are the jailers. We've been sleeping over the jailers since the night we dropped."
     ],
     "reactor": [
       "That reactor's going to go, and the only hatch is on the same deck.",
@@ -151,7 +151,9 @@
       "Item: they gave us water and asked for salt. Item: that is not a fair price. Item: they knew. I don't have a column for that.",
       "I counted what they've got. It's nothing. It took me four minutes. They gave us some of it."
     ],
-    "mercy": ["I timed it from the hatch. Ninety. It was exactly ninety. I have never hated a round number before."],
+    "mercy": [
+      "I timed it from the hatch. Ninety. It was exactly ninety. I have never hated a round number before."
+    ],
     "ledger": [
       "I read the prices again last night. One loaf, two hundred metres of wire. One coat, a kilo of nails. That's what it's cost, all this. And nobody's ever sent us the total.",
       "I checked her sums. I was hoping for a mistake. She's better than me.",
@@ -279,7 +281,7 @@
         {
           "label": "TWO KEYS: YOU AND OKAFOR",
           "hint": "Fair on paper. They hate it.",
-          "text": "Two keys, two signatures for every tin. It takes eleven minutes to get a cracker out now.",
+          "text": "Two keys, two signatures for every tin. It takes twenty minutes to get a cracker out now.",
           "requires": [
             "alive:okafor"
           ],
@@ -546,6 +548,14 @@
     "mercy": [
       "I said I would shut the hatch. I had my hand on it the whole time. I want you to know that I wouldn't have.",
       "I've done the food again with them in it. It's bad. I've hidden some from myself so that I'd be pleased when I found it."
+    ],
+    "hel_shelf": [
+      "RETURN EMPTIES: NO. I have never once seen a depot that did not want its boxes back. Not once. Write that down.",
+      "Hel. I am keeping a list of what it has cost us so far. The planet is the first line."
+    ],
+    "hel_deep": [
+      "They dropped the stores before we fell. Enough for the trench, to the tin. Somebody packed for where we are now.",
+      "I counted us in and I am counting us down. So far the number is the same. I intend to keep it so."
     ]
   }
 }

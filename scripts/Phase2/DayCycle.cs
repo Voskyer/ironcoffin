@@ -215,6 +215,7 @@ public sealed partial class DayCycle
         if (why == null) return false;
         Phase = DayPhase.GameOver;
         Current = null;
+        if (_sim.Story.Has(TankSim.DescentDone)) why += "\n\n" + RouteData.Line("lost_after"); // an ending reached is kept, whatever came after it (v0.30)
         if (_aegis.Epilogue() is { Length: > 0 } end) why += "\n\n" + end;
         Lost?.Invoke(why);
         return true;

@@ -258,3 +258,11 @@ A page with `requires` stays out of the list until they hold once. Then it is op
 ## Words that are retired
 
 The player's machine is a Titan, `COLOSSUS-IV // PALE ANCHOR`: call it the hull, the Pale Anchor, the Colossus or the Titan, never a tank (the check fails on "tank" unless the same line is about water or coolant). The orders come from ORTHO, in orbit; A.E.G.I.S. is the terminal aboard that prints them. `M.O.T.H.E.R.` and `AEROS` are not used. Nothing in `lore/` or `prologue/` may mention the Stewards: both can be read before they are found.
+
+## Hel (v0.30)
+- **Missions** may carry `lure` (the id of an encounter of that mission: it is always the first thing met, and until it is met the hull still counts as the layer above), `threats` (the kinds of contact met there instead of the four of the surface; each needs a target in `scope/targets.json` and, if new, a class in `balance/gunnery.json`), `wear` (0.5 to 3, multiplies the wear of the ground) and in `upkeep` also `hull` and `stress` a watch, with `floor` (the hull below which `hull` is no longer taken).
+- **Encounter and halt-event options** may carry `next`: a `scene` event opened as soon as the card is closed.
+- **Orders** may carry `waits`, like `watch` events: once due they stay due until the tests hold.
+- **`lore/hacklog.json`**: lines of the sheet and `reels`: `id`, `label`, `depth` (2 to 7), `text`, `claim` (what A.E.G.I.S. says), `note`, optional `requires` and `effects`. Pulling one sets `log_<id>`. Nothing above depth 7 may say what ORTHO is.
+- **Tests for `requires`:** `layer>=n` (the layer she is in) and `reels>=n` (reels read).
+

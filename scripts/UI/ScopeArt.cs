@@ -82,6 +82,14 @@ public static class ScopeArt
         ["strider"] = new("s_strider", 0.95f, true, (c, p, s, t) => Lamp(c, p + new Vector2(-4, -112) * s, Amber, t % 3.1f < 1.2f ? 0.8f : 0.1f, s * 0.7f)),
         ["core"] = new("s_core", 1.05f, true, (c, p, s, t) => Lamp(c, p + new Vector2(0, -96) * s, Pale, 0.35f + 0.25f * Mathf.Sin(t * 0.5f), s * 2f)),
         ["printer"] = new("s_printer", 0.85f, false),
+        // v0.30: Hel
+        ["rogue"] = new("s_rogue", 1.05f, true, (c, p, s, t) => Lamp(c, p + new Vector2(-10, -96) * s, new Color("8be08a"), 0.5f + 0.4f * Mathf.Sin(t * 1.3f), s * 0.8f)),
+        ["battery"] = new("s_battery", 1.05f, true, (c, p, s, t) => Smoke(c, p + new Vector2(-70, -110) * s, t, s)),
+        ["drowned"] = new("s_drowned", 1f, true, Sunk: 10f),
+        ["copy"] = new("s_copy", 1f, true),
+        ["cairn"] = new("s_cairn", 0.6f, false),
+        ["mired"] = new("s_mired", 0.55f, false, (c, p, s, t) => Lamp(c, p + new Vector2(8, -138) * s, Amber, 0.6f + 0.2f * Mathf.Sin(t * 0.7f), s * 0.6f), 6f),
+        ["aid"] = new("s_aid", 0.7f, true, (c, p, s, t) => Lamp(c, p + new Vector2(-40, -100) * s, Red, 0.75f, s * 0.5f)),
     };
 
     /// <summary>How big a shape looks at a range, against its size at arm's length.</summary>

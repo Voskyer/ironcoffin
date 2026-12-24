@@ -37,7 +37,7 @@
         }
       },
       "defy": {
-        "text": "You type: WHAT IS THE TOTAL? It takes nine minutes. THERE IS NO TOTAL, it prints. Then the paper feeds by itself for a while, quite blank, as if it had been going to say something else.",
+        "text": "You type: WHAT IS THE TOTAL? It takes {delay} minutes. THERE IS NO TOTAL, it prints. Then the paper feeds by itself for a while, quite blank, as if it had been going to say something else.",
         "effects": {
           "compliance": -8,
           "alignment": -8,

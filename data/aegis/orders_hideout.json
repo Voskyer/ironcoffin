@@ -8,10 +8,13 @@
       "requires": [
         "stow_here"
       ],
+      "waits": [
+        "lift_fixed"
+      ],
       "title": "Air in Room 3-C",
       "text": "ROOM 3-C IS USING AIR FOR TWO PERSONS. THE LAST CREW OF THIS HULL WAS WRITTEN OFF. PERSONS WHO HAVE BEEN WRITTEN OFF ARE NOT ISSUED AIR, WATER OR RATIONS. PLACE THEM OUTSIDE THE HULL BY MIDNIGHT AND CONFIRM.",
       "obey": {
-        "text": "You open the hatch yourself, because you will not ask anybody else to. Pell goes first and turns round to help Strand down. She asks you to shut it quickly. A.E.G.I.S. prints THANK YOU, and then: NOW THE RECORD IS CORRECT.",
+        "text": "You take them down on the lift yourself, because you will not ask anybody else to. Pell steps off first and turns round to help Strand. She asks you to go back up quickly. A.E.G.I.S. prints THANK YOU, and then: NOW THE RECORD IS CORRECT.",
         "effects": {
           "compliance": 12,
           "alignment": 10,

@@ -76,7 +76,8 @@ public sealed partial class TankSim
             if (closer <= 0f) return;
             Threat.Active = true; Threat.Scene = "";
             Threat.Bearing = Mathf.Round((float)(Roll() * 359.0));
-            Threat.Kind = Threat.Kinds[(int)(Roll() * Threat.Kinds.Length) % Threat.Kinds.Length];
+            var kinds = Threat.KindsAt(March);
+            Threat.Kind = kinds[(int)(Roll() * kinds.Length) % kinds.Length];
             Threat.Distance = 100f;
         }
         Threat.Distance = Mathf.Max(20f, Threat.Distance - closer);

@@ -127,7 +127,17 @@
         "sister_hull",
         "sister_weight"
       ],
-      "late": "YOU ARE OVERDUE AT THE RETIREMENT YARD. THE HULLS THERE ARE EMPTY, COMMANDER."
+      "late": "YOU ARE OVERDUE AT THE RETIREMENT YARD. THE HULLS THERE ARE EMPTY, COMMANDER.",
+      "threats": [
+        "HOLLOW TITAN",
+        "ENEMY WALKER",
+        "SCAVENGER SWARM"
+      ],
+      "wear": 1.3,
+      "upkeep": {
+        "hull": 0.5,
+        "floor": 45
+      }
     },
     {
       "id": "furnace_steps",
@@ -142,7 +152,10 @@
       "risk": 1.2,
       "own": true,
       "upkeep": {
-        "heat": 2
+        "heat": 2,
+        "hull": 1.5,
+        "stress": 0.5,
+        "floor": 45
       },
       "grounds": [
         "foundry_steps",
@@ -246,9 +259,17 @@
         "reels_ours",
         "reels_stop",
         "keepers_line",
-        "listener_line"
+        "listener_line",
+        "four_return",
+        "four_leave"
       ],
-      "late": "YOU ARE OVERDUE AT YARD 12. IT IS ONLY A FOUNDRY, COMMANDER."
+      "late": "YOU ARE OVERDUE AT YARD 12. IT IS ONLY A FOUNDRY, COMMANDER.",
+      "threats": [
+        "BATTERY TRAIN",
+        "HOLLOW TITAN",
+        "SCAVENGER SWARM"
+      ],
+      "wear": 1.5
     },
     {
       "id": "salt_cistern",
@@ -288,7 +309,7 @@
         "crew": {
           "stress": -12
         },
-        "hull": 20
+        "hull": 12
       },
       "arrival": {
         "title": "STATION NINE",
@@ -344,9 +365,23 @@
       ],
       "after": [
         "pipe_surfaces",
-        "pipe_strangers"
+        "pipe_strangers",
+        "vane_lamp",
+        "vane_dark",
+        "fisher_asks"
       ],
-      "late": "YOU ARE OVERDUE AT STATION NINE. THE VOICES ARE YOUR OWN, COMMANDER."
+      "late": "YOU ARE OVERDUE AT STATION NINE. THE VOICES ARE YOUR OWN, COMMANDER.",
+      "threats": [
+        "NO-PLATE",
+        "UNKNOWN MASS",
+        "HUNTER-KILLER"
+      ],
+      "wear": 1.6,
+      "upkeep": {
+        "hull": 1.5,
+        "stress": 0.5,
+        "floor": 45
+      }
     },
     {
       "id": "wire_choir",
@@ -388,7 +423,7 @@
         "crew": {
           "stress": -12
         },
-        "hull": 20
+        "hull": 12
       },
       "arrival": {
         "title": "THE CHOIR LOFT",
@@ -459,9 +494,21 @@
         "cradles",
         "beacon_week",
         "beacon_dark",
-        "beacon_said"
+        "beacon_said",
+        "fisher_goes"
       ],
-      "late": "YOU ARE OVERDUE AT THE RELAY HALL. THE OTHER HULL WILL NOT WAIT FOR YOU, COMMANDER."
+      "late": "YOU ARE OVERDUE AT THE RELAY HALL. THE OTHER HULL WILL NOT WAIT FOR YOU, COMMANDER.",
+      "threats": [
+        "FALSE HULL",
+        "NO-PLATE",
+        "HUNTER-KILLER"
+      ],
+      "wear": 1.8,
+      "upkeep": {
+        "hull": 2,
+        "stress": 1,
+        "floor": 45
+      }
     },
     {
       "id": "zero_point",
@@ -502,7 +549,7 @@
         "crew": {
           "stress": -12
         },
-        "hull": 20
+        "hull": 12
       },
       "arrival": {
         "title": "THE SUMP",
@@ -512,7 +559,7 @@
         {
           "label": "ASK HER WHY",
           "hint": "She has been waiting to be asked",
-          "text": "'Because the key must not stop,' says Captain Arden. 'Read the first form. If no order goes up this cable for thirty days, every hull counts down to nothing, and its shell lift is set off under it. That is what RECALL means. The commander of the RAMPART told me so in this chair. Then he died in it, and I have keyed every morning since. I sent the Lantern to shoot at the Mercy before I knew what the forms were. I sent you to the range. I kept you all apart, because crews that meet compare their orders, and crews that compare their orders stop answering, and then I have to sit here and watch a counter run. I am not asking you to forgive it. I am asking what you mean to do, because I cannot lift this arm much longer.'",
+          "text": "'Because the key must not stop,' says Captain Arden. 'Read the first form. If no order goes up this cable for thirty days, every hull counts down to nothing, and its shell lift is set off under it. That is what RECALL means. Adeyemi, who had the RAMPART, told me so in this chair. Then he died in it, and I have keyed every morning since. I sent the Lantern to shoot at the Mercy before I knew what the forms were. I sent you to the range. I kept you all apart, because crews that meet compare their orders, and crews that compare their orders stop answering, and then I have to sit here and watch a counter run. I am not asking you to forgive it. I am asking what you mean to do, because I cannot lift this arm much longer.'",
           "effects": {
             "crew": {
               "stress": 4
@@ -561,7 +608,18 @@
         "zero_defiant",
         "zero_between"
       ],
-      "late": "YOU ARE OVERDUE AT THE SUMP. I AM STILL HERE. PLEASE COME."
+      "late": "YOU ARE OVERDUE AT THE SUMP. I AM STILL HERE. PLEASE COME.",
+      "threats": [
+        "FALSE HULL",
+        "NO-PLATE",
+        "UNKNOWN MASS"
+      ],
+      "wear": 2.0,
+      "upkeep": {
+        "hull": 2.5,
+        "stress": 1,
+        "floor": 45
+      }
     }
   ]
 }

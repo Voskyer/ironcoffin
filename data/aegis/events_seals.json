@@ -31,7 +31,7 @@
         {
           "label": "ASK A.E.G.I.S. WHAT RECALL MEANS",
           "hint": "+5 stress, -2 compliance",
-          "text": "It takes nine minutes. A HULL THAT DOES NOT COME HOME IS FETCHED. You ask how you fetch a hull that weighs four thousand tonnes. It does not take nine minutes over that one. IN LESS THAN ONE PIECE.",
+          "text": "It takes {delay} minutes. A HULL THAT DOES NOT COME HOME IS FETCHED. You ask how you fetch a hull that weighs four thousand tonnes. It does not take any time at all over that one. IN LESS THAN ONE PIECE.",
           "effects": {
             "compliance": -2,
             "crew": {

@@ -1336,7 +1336,7 @@
         {
           "label": "GUNS TO THE ROOF, EVERY LAMP ON",
           "hint": "+6 stress. Let her choose",
-          "text": "We stand lit up like a fair, with both barrels at the ceiling, for eleven minutes. Then she walks past us, close enough to count rivets, and on down the hall alone. She does not signal. An hour later our orders stop mentioning her.",
+          "text": "We stand lit up like a fair, with both barrels at the ceiling, for a quarter of an hour. Then she walks past us, close enough to count rivets, and on down the hall alone. She does not signal. An hour later our orders stop mentioning her.",
           "effects": {
             "crew": {
               "stress": 6

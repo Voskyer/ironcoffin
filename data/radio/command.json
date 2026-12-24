@@ -83,7 +83,7 @@
     {
       "id": "tribunal_praise", "freq": 141.0, "source": "TRIBUNAL", "kind": "command", "strength": 0.8, "width": 0.5, "day_from": 7, "requires": [ "track:system" ],
       "title": "A commendation, read to an empty room",
-      "text": "TRIBUNAL NOTICE. COMMENDED: HALE, COMMANDER, UNIT 01. FOR OBEDIENCE WITHOUT ENQUIRY. THE COMMENDATION IS READ TO AN EMPTY CHAMBER, AS IS CUSTOMARY. (Eleven seconds of one person clapping.)",
+      "text": "TRIBUNAL NOTICE. COMMENDED: HALE, COMMANDER, UNIT 01. FOR OBEDIENCE WITHOUT ENQUIRY. THE COMMENDATION IS READ TO AN EMPTY CHAMBER, AS IS CUSTOMARY. (One person clapping, for rather too long.)",
       "clue": "The tribunal commended Hale. One person clapped.", "claim": "The tribunal sits in full session.", "compliance": 2
     },
     {
@@ -94,10 +94,10 @@
       "claim": "A.E.G.I.S. cannot be impersonated.", "effects": { "flags": [ "proof_impostor" ] }
     },
     {
-      "id": "archive_411", "freq": 144.2, "source": "A TAPE LOOP", "kind": "voice", "strength": 0.6, "width": 0.4, "day_from": 5, "title": "A log from this hull",
-      "text": "...hull log, day four hundred and eleven. This is Commander Adeyemi, Unit 01. Yes. This unit. If you are hearing this you are sitting in my chair. The golems are in the bays on three. Do not wake them unless you mean to keep them. And check behind the second plate on Deck 2. I left you the count. I am going to open the door now.",
-      "clue": "A commander called Adeyemi held this same hull for 411 days before us, and left the tally behind a Deck 2 plate. Too weak to hold without an operator.",
-      "claim": "Hull 01 was issued to you new.", "effects": { "flags": [ "proof_adeyemi" ] }
+      "id": "archive_411", "freq": 144.2, "source": "A TAPE LOOP", "kind": "voice", "strength": 0.6, "width": 0.4, "day_from": 5, "title": "A log from another Unit 01",
+      "text": "...hull log, day four hundred and eleven. This is Commander Adeyemi, Unit 01. You are Unit 01 as well. We all are. Ours was called the RAMPART before they painted the number on. They dropped us on Hel to look at something and write down what we saw. Nobody has asked for the paper. I am going down to ask why. I am going to open the door now.",
+      "clue": "The commander of the RAMPART was called Adeyemi, was told he was Unit 01 as well, and went down to ask somebody why. Too weak to hold without an operator.",
+      "claim": "There is one Unit 01.", "effects": { "flags": [ "proof_adeyemi" ] }
     }
   ]
 }

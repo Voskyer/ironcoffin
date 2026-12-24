@@ -90,7 +90,7 @@
     },
     {
       "id": "antenna_splice", "priority": 6, "day_from": 4, "title": "A second cable",
-      "text": "A cable has been clamped onto our antenna mast from the outside. It is neat work, in Command grey, with a lead seal. It runs off across the ash toward the red light. Everything our radio 'receives' comes down the same wire as our orders.",
+      "text": "A cable has been clamped onto our antenna mast from the outside. It is neat work, in Command grey, with a lead seal. It runs off along the hull and down the leg to the last relay we passed, and it pays out behind us as we walk. Half of what our radio 'receives' comes down the same wire as our orders.",
       "claim": "Radio intercepts are enemy deception.", "note": "Some of what we hear on the radio is piped in. The trick is to learn which.",
       "options": [
         {

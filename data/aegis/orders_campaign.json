@@ -19,7 +19,7 @@
         }
       },
       "defy": {
-        "text": "There is nothing green in our sector, you type. There is a pause of eleven minutes. THAT IS WHAT WE SAID, it prints.",
+        "text": "There is nothing green in our sector, you type. There is a pause of {delay} minutes. THAT IS WHAT WE SAID, it prints.",
         "effects": { "compliance": -8, "alignment": -8, "others": {"trust": 4}, "schedule": [{"id": "ally_gift", "days": 3}] }
       },
       "defer": { "text": "You ask it to confirm the colour. There are four greens on her, and it takes four forms.", "effects": {} }

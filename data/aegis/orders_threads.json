@@ -70,7 +70,7 @@
         }
       },
       "defy": {
-        "text": "You set a time with the LONG PATIENCE: six o'clock, every evening, five minutes. Each of you will read out that day's order, and the other one will listen. A.E.G.I.S. prints NO. Then it prints it again, nine minutes later, as if somebody else had wanted a turn.",
+        "text": "You set a time with the LONG PATIENCE: six o'clock, every evening, five minutes. Each of you will read out that day's order, and the other one will listen. A.E.G.I.S. prints NO. Then it prints it again, {delay} minutes later, as if somebody else had wanted a turn.",
         "effects": {
           "compliance": -10,
           "alignment": -9,

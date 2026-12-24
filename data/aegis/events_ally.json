@@ -156,7 +156,7 @@
               "title": "Eleven minutes",
               "text": "Renn, signals on the Small Mercy, times every reply from ORTHO. Eleven minutes and four seconds, always. Radio crosses an orbit in a fraction of one second.",
               "claim": "ORTHO WATCHES FROM ORBIT.",
-              "note": "Eleven minutes there and back is out past the fifth planet. There is nothing there on any chart they have. Nor on ours."
+              "note": "At the speed of a radio, that is a hundred million kilometres off. There is nothing there on any chart they have. Nor on ours."
             }
           },
           "next": "split_orders"
@@ -175,7 +175,7 @@
               "title": "Eleven minutes",
               "text": "Renn, signals on the Small Mercy, times every reply from ORTHO. Eleven minutes and four seconds, always. Radio crosses an orbit in a fraction of one second.",
               "claim": "ORTHO WATCHES FROM ORBIT.",
-              "note": "Eleven minutes there and back is out past the fifth planet. There is nothing there on any chart they have. Nor on ours."
+              "note": "At the speed of a radio, that is a hundred million kilometres off. There is nothing there on any chart they have. Nor on ours."
             }
           },
           "next": "split_orders"
@@ -196,7 +196,7 @@
               "title": "Eleven minutes",
               "text": "Renn, signals on the Small Mercy, times every reply from ORTHO. Eleven minutes and four seconds, always. Radio crosses an orbit in a fraction of one second.",
               "claim": "ORTHO WATCHES FROM ORBIT.",
-              "note": "Eleven minutes there and back is out past the fifth planet. There is nothing there on any chart they have. Nor on ours."
+              "note": "At the speed of a radio, that is a hundred million kilometres off. There is nothing there on any chart they have. Nor on ours."
             }
           },
           "next": "split_orders"
@@ -390,7 +390,7 @@
         {
           "label": "FIRE WIDE, AND TELL ORTHO YOU HIT",
           "hint": "-1 shell, -4 compliance",
-          "text": "The hill beside them jumps. The lamps go out, all at once. Then one, just one: two short, one long. TARGET DESTROYED, you type, and for the next eleven minutes you do not breathe very much.",
+          "text": "The hill beside them jumps. The lamps go out, all at once. Then one, just one: two short, one long. TARGET DESTROYED, you type, and until the answer comes you do not breathe very much.",
           "requires": ["shells>=1"],
           "effects": {
             "shells": -1,
@@ -531,7 +531,7 @@
         {
           "outside": true, "label": "TAKE THE NOTEBOOK",
           "hint": "+5 stress. Learn something",
-          "text": "Six years of times. Eleven minutes and four seconds, over and over. On the last page the number is different. It says: NINE. And underneath: IT'S GETTING CLOSER.",
+          "text": "Six years of times. Eleven minutes and four seconds, over and over. On the last page, written here at the bottom of the lock, the number is different. It says: NINE. And underneath: IT'S GETTING CLOSER.",
           "effects": {
             "crew": { "stress": 5 },
             "overnight": ["ally"],
@@ -541,7 +541,7 @@
               "id": "renns_notebook",
               "source": "THE DRY LOCK",
               "title": "Renn's notebook",
-              "text": "Six years of reply times from ORTHO. Always eleven minutes and four seconds, until last week. The last entry says nine.",
+              "text": "Six years of reply times from ORTHO. Always eleven minutes and four seconds, wherever she took it. The last entry was taken at the bottom of the dry lock. It says nine.",
               "claim": "ORTHO WATCHES FROM ORBIT.",
               "note": "It is getting closer."
             }

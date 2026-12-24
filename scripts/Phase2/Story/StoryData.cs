@@ -15,6 +15,8 @@ public abstract class StoryEntry
     /// <summary>Written for the empty first day (TankSim.Alone): it only turns up then, and nothing else on the radio or in the scope does.</summary>
     public bool Alone;
     public string[] Requires = System.Array.Empty<string>();
+    /// <summary>A scheduled order or event stays on the list, however late, until these hold (unlike `requires`, which drops it).</summary>
+    public string[] Waits = System.Array.Empty<string>();
     public Dict Effects = new();
 
     public bool Fits(TankSim s) => s.Day >= DayFrom && s.Day <= DayTo && Conditions.All(Requires, s);
@@ -23,7 +25,7 @@ public abstract class StoryEntry
     {
         File = file; Id = Sv.S(d, "id"); Title = Sv.S(d, "title"); Text = Sv.S(d, "text"); Claim = Sv.S(d, "claim"); Note = Sv.S(d, "note");
         DayFrom = Sv.I(d, "day_from", 1); DayTo = Sv.I(d, "day_to", 9999); Weight = Sv.F(d, "weight", 1f); Alone = Sv.B(d, "alone");
-        Requires = DataFile.Strings(d, "requires"); Effects = Sv.D(d, "effects");
+        Requires = DataFile.Strings(d, "requires"); Waits = DataFile.Strings(d, "waits"); Effects = Sv.D(d, "effects");
         return (T)this;
     }
 }
@@ -77,15 +79,13 @@ public sealed class StoryEvent : StoryEntry
     public string When = "morning";
     public bool Ambient, Repeat;
     public List<StoryOption> Options = new();
-    /// <summary>A scheduled event stays on the list, however late, until these hold (unlike `requires`, which drops it).</summary>
-    public string[] Waits = System.Array.Empty<string>();
     /// <summary>What the crew say about it before the Commander decides.</summary>
     public List<RoadVoice> Voices = new();
 
     public static StoryEvent From(string file, Dict d) => new StoryEvent
     {
         When = Sv.S(d, "when", "morning"), Ambient = Sv.B(d, "ambient"), Repeat = Sv.B(d, "repeat"),
-        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(), Voices = RoadVoice.List(d), Waits = DataFile.Strings(d, "waits"),
+        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(), Voices = RoadVoice.List(d),
     }.Read<StoryEvent>(file, d);
 }
 

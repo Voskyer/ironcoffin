@@ -51,11 +51,13 @@ public sealed class March
     public int Tour => Done.Count(id => RouteData.Mission(id) is { Repeat: true });
     public int Escalated => Mission is { Repeat: true } ? Mathf.Min(Tour, RouteData.Escalation("cap")) : 0;
     public float RiskFactor => (Mission?.Risk ?? 1f) * (1f + Escalated * RouteData.Climb("risk"));
-    public float WearFactor => 1f + Escalated * RouteData.Climb("wear");
+    public float WearFactor => (Mission?.Wear ?? 1f) * (1f + Escalated * RouteData.Climb("wear"));
+    /// <summary>Has she gone down into the layer her mission is in? False only between the order that lures her and the thing that takes her (v0.30).</summary>
+    public bool Down => Mission is not { Lure.Length: > 0 } m || Used.Contains(m.Lure);
     public float ExtraStress => Escalated * RouteData.Climb("stress");
 
     /// <summary>How deep she is (v0.29): the mission she is on, else the deepest one done. Standing orders are walked at the depth reached.</summary>
-    public Mission Deepest => Mission is { Layer: > 0 } now ? now : Done.Select(RouteData.Mission).Where(d => d is { Layer: > 0 }).OrderByDescending(d => d.Layer).FirstOrDefault() ?? RouteData.Missions.FirstOrDefault();
+    public Mission Deepest => Mission is { Layer: > 0 } now && Down ? now : Done.Select(RouteData.Mission).Where(d => d is { Layer: > 0 }).OrderByDescending(d => d.Layer).FirstOrDefault() ?? RouteData.Missions.FirstOrDefault();
     public int Layer => Deepest?.Layer ?? 1;
     /// <summary>Minutes ORTHO takes to answer here. It gets less on the way down.</summary>
     public int Reply => Deepest is { Delay: >= 0 } d ? d.Delay : 11;

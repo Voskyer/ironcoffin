@@ -9,7 +9,7 @@
         "mercy_aboard"
       ],
       "title": "Persons without a hull",
-      "text": "PALE ANCHOR HAS A CREW OF 9. PALE ANCHOR IS USING AIR FOR MORE THAN 9. THE SMALL MERCY DID NOT EXIST, AND NOBODY CAN HAVE SURVIVED HER. PLACE THE DIFFERENCE ON THE RAMP AT 0600. THEY WILL BE COLLECTED.",
+      "text": "PALE ANCHOR HAS A CREW OF 9. PALE ANCHOR IS USING AIR FOR MORE THAN 9. THE SMALL MERCY DID NOT EXIST, AND NOBODY CAN HAVE SURVIVED HER. PLACE THE DIFFERENCE ON THE CARGO LIFT AT 0600. THEY WILL BE COLLECTED.",
       "obey": {
         "text": "You tell them yourself, at the table. They finish their soup first. It is very polite. The vehicle is on time and it has no windows. A.E.G.I.S. prints: CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT.",
         "effects": {
@@ -43,7 +43,7 @@
         }
       },
       "defy": {
-        "text": "You type: WE HAVE COUNTED AGAIN AND THERE ARE NINE. It takes nine minutes to answer. SO IT IS, it prints. The air gauge on Deck 2 has been reading nine ever since, and nobody has dared to ask who changed it.",
+        "text": "You type: WE HAVE COUNTED AGAIN AND THERE ARE NINE. It takes {delay} minutes to answer. SO IT IS, it prints. The air gauge on Deck 2 has been reading nine ever since, and nobody has dared to ask who changed it.",
         "effects": {
           "compliance": -8,
           "alignment": -8,

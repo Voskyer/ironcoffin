@@ -7,7 +7,7 @@
       "options": [
         {
           "label": "CUT THE BOLT", "hint": "You keep the food. -3 compliance, +12 noise",
-          "text": "It takes nine minutes and a lot of swearing. The bolt hangs on the galley wall now, like a fish somebody is proud of.",
+          "text": "It takes half the watch and a lot of swearing. The bolt hangs on the galley wall now, like a fish somebody is proud of.",
           "effects": { "noise": 12, "compliance": -3, "crew": { "trust": 4, "stress": -3 } }
         },
         {
@@ -129,7 +129,7 @@
         },
         {
           "label": "BURN IT UNREAD", "hint": "{survivor} saw the handwriting. -3 trust, +3 stress",
-          "text": "It burns with a chemical green edge. {survivor} watches from the ladder and does not say anything until Thursday.",
+          "text": "It burns with a chemical green edge. {survivor} watches from the lift gate and does not say anything until Thursday.",
           "effects": { "crew": { "trust": -3, "stress": 3 }, "alignment": -2 }
         },
         {
@@ -161,7 +161,7 @@
     },
     {
       "id": "blame_paid", "when": "watch", "requires": [ "crew>=3" ], "title": "WHAT THE BLAME COSTS",
-      "text": "{expendable} comes to supper with a split lip and says it was the ladder. The ladder is on the other side of the hull from where it happened.",
+      "text": "{expendable} comes to supper with a split lip and says it was the lift gate. The lift is at the other end of the hull from where it happened.",
       "options": [
         {
           "label": "TELL THEM IT WAS YOU", "hint": "-6 compliance. Mends most of it.",

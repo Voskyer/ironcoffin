@@ -222,7 +222,7 @@
         {
           "label": "KEEP AN EYE ON THEM",
           "hint": "The table goes quiet.",
-          "text": "Everyone looked at {rescued}. {rescued} looked at the hatch ladder.",
+          "text": "Everyone looked at {rescued}. {rescued} looked at the hatch.",
           "effects": { "crew": {"stress": 4}, "friction_top": 6 }
         },
         {
@@ -612,7 +612,7 @@
         {
           "label": "SO WE MIND OUR WORDING",
           "hint": "+trust. Everyone gets more careful.",
-          "text": "Somebody wrote SAY WHAT YOU MEAN over the ladder. CANTOR read it, and approved it.",
+          "text": "Somebody wrote SAY WHAT YOU MEAN over the lift gate. CANTOR read it, and approved it.",
           "effects": { "speaker": {"trust": 4, "stress": -3}, "flags": ["cantor_wording"] }
         },
         {

@@ -97,7 +97,7 @@
       "It says on the plate it's a trial. I did what I was told for ten years so I wouldn't get into trouble. And I was in it the whole time. I was in the trouble."
     ],
     "reactor": [
-      "She's hot. I'll go. I don't mind going, I mind it when there's nobody on the ladder behind me.",
+      "She's hot. I'll go. I don't mind going, I mind it when there's nobody down there with me.",
       "The core's running high and the return pipe's gone quiet. It's not meant to go quiet. I'm only the stoker, but it isn't."
     ],
     "dark": [
@@ -149,7 +149,9 @@
       "Renn said hello to me. By name. I didn't know anyone outside knew my name.",
       "Dov does the same job as me. He's younger than me! Nobody's ever younger than me."
     ],
-    "mercy": ["We went and GOT them. We just went and got them! And then I was sick. Both of those."],
+    "mercy": [
+      "We went and GOT them. We just went and got them! And then I was sick. Both of those."
+    ],
     "ledger": [
       "What if we just asked them? The enemy? I don't mean on the radio. I mean, what if somebody got out and walked over with some biscuits?",
       "I read the bit about the ford. I thought I'd got it the wrong way round. I read it with my finger. I hadn't got it the wrong way round.",
@@ -394,7 +396,7 @@
     ],
     "holding_bad": [
       "I'm fine. No. Sorry. I'm not, I don't think. I've been counting rivets so I don't have to count anything else.",
-      "My chest goes tight on the ladder. I got to the bottom today and I couldn't remember if I was going up."
+      "My chest goes tight in the lift. The gate opened today and I couldn't remember if I was going up."
     ],
     "stewards_off": [
       "Can we not? Sorry. I just think if we don't say it, they stay off. I know that's not how it works.",
@@ -499,6 +501,14 @@
     "mercy": [
       "They stayed! They're here! Sorry. I know it's sad. It is sad. But they're HERE.",
       "It walked away in the dark and I felt every step in my teeth. I've been counting to nine all day. I don't want to know why."
+    ],
+    "hel_shelf": [
+      "Is it... is it a real name? Hel? Or is it just what they call it? Sorry. I don't know why that matters.",
+      "I thought we'd be told what we were waiting for. Once we were down. I thought that was the point of coming down."
+    ],
+    "hel_deep": [
+      "I can hear the tar. Up there. It moves. It's all right, it's slow. Sorry. I'm just telling you it moves.",
+      "Somebody is in charge of this. They knew about the hole. That's... that's nearly a comfort? Is that wrong?"
     ]
   }
 }

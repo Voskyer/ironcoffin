@@ -3,8 +3,8 @@
   "sightings": [
     {
       "id": "wreck_01", "shape": "wreck", "title": "A burned hull with our number on it",
-      "text": "A hull, same class as ours, burned out and half sunk in ash. The turret number is 01. The hatch is open. From the inside.",
-      "claim": "You are Unit 01. There is one Unit 01.", "note": "Either there are two of us or there has been one before.",
+      "text": "A hull, same class as ours, burned out and half sunk in ash. The number on her turret is 01, the same as ours. The hatch is open. From the inside.",
+      "claim": "You are Unit 01. There is one Unit 01.", "note": "Every hull I have asked is Unit 01. This one was, too.",
       "effects": { "flags": [ "proof_scope_01" ], "crew": { "stress": 4 } }
     },
     {
@@ -26,14 +26,14 @@
     },
     {
       "id": "relay_tower", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "pylon_forest", "graveyard"], "shape": "tower", "day_from": 3, "title": "The relay",
-      "text": "A lattice mast, taller than the periscope can frame, with one red light. Cables run from its foot into the ash in every direction. One of them runs to us.",
-      "claim": "Command is seven light years away.", "note": "Command is four hundred metres away, on a pole.",
+      "text": "A lattice mast, taller than the periscope can frame, with one red light. Cables run from its foot into the ash in every direction. One of them runs along the road we came by.",
+      "claim": "COMMAND SPEAKS TO YOU FROM ORBIT.", "note": "Whatever speaks to us comes out of a pole, four hundred metres off.",
       "effects": { "flags": [ "proof_scope_relay" ], "crew": { "stress": 4 } }
     },
     {
-      "id": "our_ship", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "frozen_sea", "graveyard"], "shape": "ship", "day_from": 3, "title": "The ship we came down from",
-      "text": "The drop ship. It is on the ground, canted over, its hold doors open, a few hundred metres behind us. It has been there long enough to rust through. We left it eleven days ago.",
-      "claim": "Your vessel remains on station in orbit.", "note": "The pods we slept in are down here. So how long were we asleep after the drop?",
+      "id": "our_ship", "grounds": ["ash_plain", "salt_flats", "slag_field", "dead_ground", "frozen_sea", "graveyard"], "shape": "ship", "day_from": 3, "title": "A ship with our name on the bow",
+      "text": "A ship like the one we slept in for ten years. It is on the ground, canted over, with its hold doors open, and it has been here long enough to rust through. The name on the bow is the name of ours. Nine pods stand open in the hold.",
+      "claim": "Your vessel remains on station in orbit.", "note": "Ours was in orbit on the day we dropped. So this one is not ours. It only had the same name, and the same nine beds.",
       "effects": { "flags": [ "proof_scope_ship" ], "crew": { "stress": 6 } }
     },
     {
@@ -71,8 +71,8 @@
     },
     {
       "id": "tracks_ours", "grounds": ["ash_plain", "salt_flats", "dead_ground", "graveyard", "pylon_forest", "canyon"], "shape": "tracks", "day_from": 4, "title": "Our own footprints",
-      "text": "Footprints in the ash, each the size of a house, leading away from under the periscope. They are ours: the left one has the cracked toe plate. They go out in a long circle and come back to where we are sitting.",
-      "claim": "Unit 01 has held position since deployment.", "note": "We have driven a full circle and none of us remembers it.",
+      "text": "Footprints in the ash, each the size of a house, going off to the north. They are ours: the left one has the cracked toe plate. They cross the road ahead of us, and the ash has been lying in them for a year.",
+      "claim": "THIS HULL WAS ISSUED TO YOU NEW.", "note": "This hull has walked here before. We have not.",
       "effects": { "flags": [ "proof_scope_tracks" ], "crew": { "stress": 5 } }
     },
     {

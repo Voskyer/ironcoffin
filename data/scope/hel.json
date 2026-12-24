@@ -1,0 +1,81 @@
+{
+  "_readme": "v0.30. Things seen on Hel that the first passes did not have: the surveyors' cairn on the shelf, what stands in the tar at Grid 0, and Sister Vane's post on the Furnace Steps. Fields: data/README.md.",
+  "sightings": [
+    {
+      "id": "cairn",
+      "grounds": [
+        "ash_plain",
+        "salt_flats",
+        "dead_ground",
+        "canyon",
+        "slag_field"
+      ],
+      "shape": "cairn",
+      "day_from": 2,
+      "title": "A surveyors' cairn",
+      "text": "Stacked stones as high as a man, a brass signal horn on a tripod, and a pair of boots set side by side at the foot of it. There is a plate wired to the stones: HEL SURVEY, PARTY 3. THE SHELF ENDS FORTY KM ON. WE DID NOT WALK ON THE FLAT.",
+      "claim": "SURVEY PARTIES WERE WITHDRAWN IN GOOD ORDER.",
+      "note": "Nobody who is withdrawn in good order leaves their boots.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        },
+        "flags": [
+          "proof_cairn"
+        ]
+      }
+    },
+    {
+      "id": "mired",
+      "grounds": [
+        "tar_maw"
+      ],
+      "shape": "mired",
+      "title": "Three in the tar",
+      "text": "Three people in the lake, up to the chest, a long way out. One is holding a lamp over their head with both hands, and it is lit. None of them is moving. The tar round them has a skin on it that has not been broken for a very long time.",
+      "claim": "NO PERSONNEL HAVE ENTERED GRID 0.",
+      "note": "The lamp is a survey lamp. Somebody is still filling it, or it has never needed filling.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "tar_boots",
+      "grounds": [
+        "tar_maw"
+      ],
+      "shape": "cairn",
+      "title": "A cairn at the edge",
+      "text": "The last cairn on the shelf stands at the very edge of the tar, leaning in. The plate on it has one line, cut with a knife and not stamped: IT IS NOT A FLAT.",
+      "claim": "GRID 0 IS A SURVEYED FLAT.",
+      "note": "The stones are from the rim. Somebody stood here long enough to build it, and knew.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        },
+        "flags": [
+          "proof_cairn"
+        ]
+      }
+    },
+    {
+      "id": "aid_tent",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "aid",
+      "title": "A tent between the guns",
+      "text": "Sandbags, a tent and a red lamp on a pole, on a landing that both batteries can reach. Somebody is carrying a bucket from it to a row of blankets, and does not look up when a shell goes over.",
+      "claim": "THE FURNACE STEPS HOLD NO NON-COMBATANTS.",
+      "note": "The blankets are two colours, one from each wall.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    }
+  ]
+}

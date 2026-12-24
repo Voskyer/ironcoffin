@@ -87,7 +87,7 @@
         {
           "label": "ASK A.E.G.I.S. TO RELEASE IT",
           "hint": "+4 compliance, -3 hull, lose a watch",
-          "text": "Eleven minutes. Then CANTOR lets go, all at once, and the foot comes down like a building.",
+          "text": "Six minutes. Then CANTOR lets go, all at once, and the foot comes down like a building.",
           "effects": { "compliance": 4, "march_delay": 1, "hull": -3 }
         }
       ]
@@ -152,7 +152,7 @@
         {
           "label": "ADD THE NAMES OF WHAT WE SHOT",
           "hint": "+3 stress, +2 trust",
-          "text": "It takes longer. It needs a bigger wall. People stop and read it now, on the way to the ladder.",
+          "text": "It takes longer. It needs a bigger wall. People stop and read it now, on the way to the lift.",
           "effects": { "crew": {"stress": 3}, "others": {"trust": 2}, "alignment": -2 }
         },
         {
@@ -211,7 +211,7 @@
         {
           "label": "FILL IN YOUR OWN NAME AND SEND IT BACK",
           "hint": "-5 compliance, +4 trust",
-          "text": "THANK YOU, it says, eleven minutes later. FILED. You feel quite well, considering.",
+          "text": "THANK YOU, it says, {delay} minutes later. FILED. You feel quite well, considering.",
           "effects": { "compliance": -5, "others": {"trust": 4}, "flags": ["proof_condolence"] }
         },
         { "label": "BURN IT", "hint": "+3 stress", "text": "It burns like any paper. The next one says ORTHO REGRETS THE DELAY.", "effects": {"crew": {"stress": 3}} }
@@ -249,7 +249,7 @@
           "effects": { "rations": -2, "others": {"trust": 3}, "crew": {"stress": -2} }
         },
         {
-          "label": "SHOW THEM THE LADDER",
+          "label": "SHOW THEM THE WAY OUT",
           "hint": "-2 trust",
           "text": "They thank you for the opening of the door. They mean it. That's the part that stays.",
           "effects": { "others": {"trust": -2} }

@@ -88,7 +88,7 @@
         {
           "label": "HAND IT TO A.E.G.I.S.",
           "hint": "+10 compliance, -7 trust. It will not come back",
-          "text": "There is a slot under the terminal that nobody has ever seen open. It opens. The ledger fits it exactly. THANK YOU, it prints, nine minutes later, and then, which it has never done before, it prints it again.",
+          "text": "There is a slot under the terminal that nobody has ever seen open. It opens. The ledger fits it exactly. THANK YOU, it prints, {delay} minutes later, and then, which it has never done before, it prints it again.",
           "effects": {
             "compliance": 10,
             "alignment": 8,
@@ -155,7 +155,7 @@
               "stress": 4
             },
             "flags": [
-              "ledger_names",
+              "ledger_names", "ledger_shared",
               "proof_chain"
             ],
             "overnight": [

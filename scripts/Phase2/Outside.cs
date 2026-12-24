@@ -28,7 +28,7 @@ public static class Outside
     {
         var m = s.March;
         foreach (string at in new[] { m.Vista, m.Walked > 0 ? m.Leg?.Ground ?? "" : "", m.Ground }) if (at != "" && Exists(at)) return at;
-        var any = All.Where(v => v != "graveyard" && !Deep(v)).OrderBy(v => v, System.StringComparer.Ordinal).ToList();
+        var any = All.Where(v => RouteData.Terrains.Any(t => t.Id == v && !t.Deep)).OrderBy(v => v, System.StringComparer.Ordinal).ToList();
         return any.Count == 0 ? "" : any[March.Mix(m.RunSeed, "outside", m.Done.Count) % any.Count];
     }
 

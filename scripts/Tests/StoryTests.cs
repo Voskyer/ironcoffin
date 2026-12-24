@@ -247,9 +247,10 @@ public static class StoryTests
         var s = r.Sim;
         r.Day(Obey);
         Check("end states: none is reached by default", !s.Story.Flags.Any(f => f.StartsWith("end_")) && r.Aegis.Epilogue() == "");
-        foreach (string f in new[] { "proof_a", "proof_b", "proof_c", "proof_d", "proof_e", "proof_f" }) s.Story.Flags.Add(f);
+        for (int n = 0; n < 20; n++) s.Story.Flags.Add("proof_" + n);
+        s.Day = 12; // v0.30: the dossier is an ending once it is thick, and not in the first days
         r.Day(Defy);
-        Check("end states: six proofs make THE DOSSIER an end state: flagged, filed, and the run goes on",
+        Check("end states: twenty proofs make THE DOSSIER an end state: flagged, filed, and the run goes on",
             s.Story.Has("end_witness") && s.Story.Dossier.Any(d => d.Kind == "OUTCOME" && d.Id == "witness") && r.Cycle.Phase == DayPhase.Morning && !r.Over);
         Check("end states: it supplies the epilogue if the tank is lost", r.Aegis.Epilogue().Contains("dossier"));
     }

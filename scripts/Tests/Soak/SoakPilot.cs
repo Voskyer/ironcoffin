@@ -80,6 +80,8 @@ public sealed class SoakPilot
         for (int i = 1; i <= m.Done.Count; i++) Log.Reach("mission_" + i, _s.Day);
         foreach (var d in TankLayout.Doors) if (Rooms.Open(_s, d.id)) Log.Reach("door_" + d.id, _s.Day);
         if (_s.Lift.Fixed) Log.Reach("lift", _s.Day);
+        if (Log.Ending == "" && _s.FinaleId != "") { Log.Ending = _s.FinaleId; Log.EndingHull = _s.Hull; Log.Reach("ending", _s.Day); }
+        Log.Reach("layer_" + _s.March.Layer, _s.Day);
         if (_s.StewardsKnown) Log.Reach("stewards", _s.Day);
         if (_s.Story.Stage >= StewardStage.Interfering) Log.Reach("interfering", _s.Day);
         if (_s.Story.Stage >= StewardStage.Lockdown) Log.Reach("rogue", _s.Day);

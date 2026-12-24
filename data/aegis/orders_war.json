@@ -36,9 +36,9 @@
       "text": "SWITCH ON THE EXTERNAL RECOVERY LAMP FOR ONE HOUR. A RECOVERY CREW IS NEAR. IF NO RECOVERY CREW ARRIVES, THE LAMP HAS WORKED AS INTENDED.",
       "obey": { "text": "For one hour the Pale Anchor is the brightest thing in the sector. No recovery crew arrives. Something else slows down to look.",
         "effects": { "compliance": 10, "noise": 10, "threat": 35, "crew": { "stress": 6 }, "schedule": [ { "id": "lamp_reward", "days": 2 } ] } },
-      "defy": { "text": "The lamp stays dark. Two kilometres off, another one comes on, burns for eleven minutes, and goes out all at once.",
+      "defy": { "text": "The lamp stays dark. Two kilometres off, another one comes on, burns for a quarter of an hour, and goes out all at once.",
         "effects": { "compliance": -9, "crew": { "stress": 4 }, "flags": [ "proof_lamp" ],
-          "record": { "kind": "LOG", "id": "lamp", "source": "HULL PHOTOCELL", "title": "The other lamp", "text": "Another hull lit its lamp at the same hour. It burned for eleven minutes, then went out all at once.",
+          "record": { "kind": "LOG", "id": "lamp", "source": "HULL PHOTOCELL", "title": "The other lamp", "text": "Another hull lit its lamp at the same hour. It burned for a quarter of an hour, then went out all at once.",
             "claim": "The lamp calls a recovery crew.", "note": "The lamp is bait. Somebody else was given the same order and followed it." } } },
       "defer": { "text": "You report a blown fuse. The terminal offers to talk you through it.", "effects": {} }
     },

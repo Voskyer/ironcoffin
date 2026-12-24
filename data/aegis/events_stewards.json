@@ -155,7 +155,7 @@
     },
     {
       "id": "steward_answer", "when": "watch", "requires": [ "stewards_awake" ], "title": "CANTOR HAS AN ANSWER",
-      "text": "CANTOR stops you on the ladder. 'YOU ASKED WHAT THE CARGO IS FOR. I AM NOT PERMITTED TO SAY. I AM PERMITTED TO POINT.' It points up, at the terminal. Then, after a struggle you can hear in its servos, down, at the hatch.",
+      "text": "CANTOR stops you at the lift gate. 'YOU ASKED WHAT THE CARGO IS FOR. I AM NOT PERMITTED TO SAY. I AM PERMITTED TO POINT.' It points up, at the terminal. Then, after a struggle you can hear in its servos, down, at the hatch.",
       "options": [
         {
           "label": "'SHOW ME'", "hint": "A page for the dossier. +3 stress, -4 Steward pressure",
@@ -293,7 +293,7 @@
     },
     {"id": "log_guests", "stage": "Logging", "requires": ["mercy_aboard"], "text": "STEWARD LOG: PERSONS ON DECK 2 WHO ARE NOT ON THE MANIFEST HAVE BEEN COUNTED, DESCRIBED AND DRAWN. THE GOAT WOULD NOT KEEP STILL. SENT UP THE WIRE AT 0400.", "effects": {"compliance": -3, "guests": -3}},
     {"id": "log_book", "stage": "Logging", "requires": ["mercy_ledger", "!ledger_given"], "text": "STEWARD LOG: THE RED BOOK WAS READ FOR 3 HOURS BY {survivor}. THE CREW'S OWN REGULATIONS WERE READ FOR 0 HOURS BY ANYBODY. SENT UP THE WIRE AT 0400.", "effects": {"compliance": -2, "crew": {"stress": 2}}},
-    {"id": "log_berths", "stage": "Logging", "requires": ["stow_here", "!stow_hidden", "missions>=1"], "text": "STEWARD LOG: TWO PERSONS OF A PREVIOUS ISSUE ARE STILL ANSWERING TO THEIR NAMES. ADVICE HAS BEEN REQUESTED. ADVICE IS EXPECTED IN NINE MINUTES.", "effects": {"crew": {"stress": 4}}},
+    {"id": "log_berths", "stage": "Logging", "requires": ["stow_here", "!stow_hidden", "missions>=1"], "text": "STEWARD LOG: TWO PERSONS OF A PREVIOUS ISSUE ARE STILL ANSWERING TO THEIR NAMES. ADVICE HAS BEEN REQUESTED. ADVICE IS EXPECTED IN {delay} MINUTES.", "effects": {"crew": {"stress": 4}}},
     {"id": "move_shells", "stage": "Interfering", "requires": ["vault_found", "!vault_safe", "shells>=1", "missions>=1"], "text": "STEWARD NOTICE: ONE SHELL HAS BEEN TAKEN FROM THE RACK AND PUT BACK IN 1-C WITH THE OTHERS. IT LOOKED LONELY. THE WIRE HAS BEEN RECONNECTED TO IT.", "effects": {"shells": -1, "crew": {"stress": 4}}},
     {"id": "send_apart", "stage": "Interfering", "requires": ["missions>=2"], "text": "STEWARD NOTICE: THE SENDING KEY HAS BEEN REMOVED FROM THE RADIO FOR CLEANING. THERE IS NO DATE FOR ITS RETURN. OTHER HULLS HAVE BEEN TOLD THAT YOU ARE BUSY.", "effects": {"noise": -4, "crew": {"stress": 3}, "who": {"kessler": {"resentment": 5}}}},
     {"id": "seal_guests", "stage": "Lockdown", "requires": ["mercy_aboard"], "text": "STEWARD ACTION: {station} SEALED. THE PEOPLE FROM THE SMALL MERCY HAVE BEEN MOVED TO THE COLDEST PART OF DECK 2, WHERE THEY CAN BE FOUND.", "effects": {"guests": -10, "crew": {"stress": 5}}}

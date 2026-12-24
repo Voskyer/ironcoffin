@@ -10,6 +10,7 @@ public partial class TankScene
 {
     public bool DutyOpen; // the Duty Board (planning)
     public bool GunsOpen; // the gunnery log (planning)
+    public bool LogOpen;  // the hacked log behind the terminal (v0.30)
     const float StewardShiftSpeed = 4f;
 
     public void ToggleCare()
@@ -37,6 +38,17 @@ public partial class TankScene
         bool open = !GunsOpen;
         CloseSheets();
         GunsOpen = open;
+        Sfx?.Play("toggle", -8f);
+    }
+
+    /// <summary>The back of the A.E.G.I.S. terminal. There is nothing to open until somebody has spliced into the drum.</summary>
+    public void ToggleLog()
+    {
+        if (!AtInstruments) return;
+        if (!HackLog.Known(Sim)) { Refuse(HackLog.Line("shut")); return; }
+        bool open = !LogOpen;
+        CloseSheets();
+        LogOpen = open;
         Sfx?.Play("toggle", -8f);
     }
 

@@ -37,7 +37,7 @@
       "id": "wet_blankets",
       "kind": "halt",
       "title": "WET BLANKETS",
-      "text": "The core will not come down. The pumps are doing what pumps can. {survivor} is standing at the top of the ladder with an armful of blankets and a look you have learned to be careful of.",
+      "text": "The core will not come down. The pumps are doing what pumps can. {survivor} is standing at the lift gate with an armful of blankets and a look you have learned to be careful of.",
       "voices": [
         {
           "who": "reyes",
@@ -130,7 +130,7 @@
       "id": "who_walks_first",
       "kind": "halt",
       "title": "AN ARGUMENT ABOUT NOTHING",
-      "text": "It starts over who left a mug on the core housing. By the time you are down the ladder it is about ten years, and a door that somebody did not hold open in the first week, and {survivor} has a spanner in one hand and has forgotten it is there.",
+      "text": "It starts over who left a mug on the core housing. By the time you are down there it is about ten years, and a door that somebody did not hold open in the first week, and {survivor} has a spanner in one hand and has forgotten it is there.",
       "voices": [
         {
           "who": "tanaka",

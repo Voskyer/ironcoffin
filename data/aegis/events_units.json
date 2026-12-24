@@ -477,7 +477,7 @@
         {
           "label": "SEND A REPORT ON THE TWO OF THEM",
           "hint": "More pressure from the units, -4 stress",
-          "text": "You write: CANTOR: DOES AS IT IS TOLD. WARDEN: DOES AS IT LIKES. It takes nine minutes. A.E.G.I.S. prints: THIS IS THE FIRST CORRECT REPORT WE HAVE HAD FROM ANY HULL. Then it prints: DO NOT SEND ANOTHER.",
+          "text": "You write: CANTOR: DOES AS IT IS TOLD. WARDEN: DOES AS IT LIKES. It takes {delay} minutes. A.E.G.I.S. prints: THIS IS THE FIRST CORRECT REPORT WE HAVE HAD FROM ANY HULL. Then it prints: DO NOT SEND ANOTHER.",
           "effects": {
             "steward_pressure": 3,
             "crew": {

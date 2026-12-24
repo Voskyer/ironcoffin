@@ -16,7 +16,7 @@
       "Dry mouth. I gave the order to close that hatch with a dry mouth, as well."
     ],
     "fatigue": [
-      "I can't afford to be tired where they can see it. I'll be tired on the ladder, between decks."
+      "I can't afford to be tired where they can see it. I'll be tired in the lift, between decks."
     ],
     "health": [
       "It hurts. Add it to the bill."
@@ -32,7 +32,7 @@
       "{rescued} is at the table. Six days late. I'll take six days late. I'll take it and not ask what it cost them."
     ],
     "exiled": [
-      "I sent one of mine up that ladder. There isn't a word for what I am now. The terminal has one. It's 'exemplary'."
+      "I sent one of mine down on that lift. There isn't a word for what I am now. The terminal has one. It's 'exemplary'."
     ],
     "hatch": [
       "I've had my head outside. Everything it told me about that door was wrong, and I closed it on {abandoned_last} because of what it told me.",
@@ -63,7 +63,7 @@
       "Two of them standing in the dark under our feet. I left people outside and kept those. I haven't decided what that makes me."
     ],
     "golems_found": [
-      "Ten years in command of that ship and I never opened those bays. It never occurred to me. I wonder what else it never occurred to me to open."
+      "I signed for this hull and never asked what was behind two bolted doors. It never occurred to me. I wonder what else I've signed for."
     ],
     "reactor": [
       "The deck's warm through my boots. Reyes hasn't joked about it this morning. That's the gauge I watch."
@@ -127,7 +127,7 @@
       "I looked at my own face in the dead side of the radar glass. It looks as if it knows what it's doing. I'll take its word for it."
     ],
     "self_bad": [
-      "Sat on the ladder with my forehead on the third rung. Counted to sixty, then to ninety. Then I got up, because nobody else is going to.",
+      "Sat in the lift with my forehead on the bars and the gate shut. Counted to sixty, then to ninety. Then I got up, because nobody else is going to.",
       "I practised saying 'I don't know' out loud. It came out as an order. I'll have to keep working on it."
     ]
   }

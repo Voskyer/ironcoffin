@@ -6,7 +6,8 @@
     "frozen_sea",
     "rust_marsh",
     "vent_field",
-    "cable_roots"
+    "cable_roots",
+    "tar_maw"
   ],
   "dread": [
     {
@@ -33,7 +34,8 @@
         "slag_field",
         "rust_marsh",
         "salt_cistern",
-        "the_sump"
+        "the_sump",
+        "tar_maw"
       ]
     },
     {
@@ -91,7 +93,8 @@
         "vent_field",
         "salt_cistern",
         "the_sump",
-        "cinder_flow"
+        "cinder_flow",
+        "tar_maw"
       ]
     },
     {
@@ -107,6 +110,30 @@
         "cable_roots",
         "vent_field",
         "rust_marsh"
+      ]
+    },
+    {
+      "id": "finger",
+      "file": "s_dread_finger",
+      "scale": 0.6,
+      "sunk": 10,
+      "grounds": [
+        "salt_cistern",
+        "vent_field",
+        "the_sump",
+        "cable_roots"
+      ]
+    },
+    {
+      "id": "ridge",
+      "file": "s_dread_ridge",
+      "scale": 0.7,
+      "sunk": 14,
+      "grounds": [
+        "salt_cistern",
+        "the_sump",
+        "rust_marsh",
+        "tar_maw"
       ]
     }
   ],

@@ -83,7 +83,7 @@ public sealed partial class AegisTerminal
     {
         while (Script.Count > 0) if (Take(StoryData.Order(Script.Dequeue())) is { } scripted) return scripted;
         if (!Live) return null;
-        foreach (var due in _sim.Story.Due.Where(d => d.day <= _sim.Day && StoryData.Order(d.id) != null).OrderBy(d => d.day).ToList())
+        foreach (var due in _sim.Story.Due.Where(d => d.day <= _sim.Day && StoryData.Order(d.id) is { } o && Conditions.All(o.Waits, _sim)).OrderBy(d => d.day).ToList())
         {
             _sim.Story.Due.Remove(due);
             var o = StoryData.Order(due.id);
@@ -165,7 +165,7 @@ public sealed partial class AegisTerminal
     /// <summary>How this run would be remembered if it ended now.</summary>
     public string Epilogue()
     {
-        var end = StoryData.Endings.LastOrDefault(e => _sim.Story.Has("end_" + e.Id));
+        var end = StoryData.Endings.FirstOrDefault(e => e.Id == _sim.FinaleId) ?? StoryData.Endings.LastOrDefault(e => _sim.Story.Has("end_" + e.Id));
         return end == null ? "" : _sim.Fill(end.Epilogue);
     }
 

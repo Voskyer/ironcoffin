@@ -11,6 +11,8 @@ public sealed class Threat
     /// <summary>The ambush it came out of (an encounter's id): its guns have words of their own until it moves.</summary>
     public string Scene = "";
     public static readonly string[] Kinds = { "HUNTER-KILLER", "SCAVENGER SWARM", "UNKNOWN MASS", "ENEMY WALKER" };
+    /// <summary>What hunts where she is now: a layer of the descent has its own (`threats` on its mission), everywhere else the four above.</summary>
+    public static string[] KindsAt(March m) => m.Mission is { Threats.Length: > 0 } deep && m.Down ? deep.Threats : Kinds;
 }
 
 public sealed partial class TankSim
@@ -32,7 +34,8 @@ public sealed partial class TankSim
             t.Active = true;
             t.Distance = 80f + (float)Roll() * 20f;
             t.Bearing = (float)(Roll() * 360.0);
-            t.Kind = Threat.Kinds[(int)(Roll() * Threat.Kinds.Length) % Threat.Kinds.Length];
+            var kinds = Threat.KindsAt(March);
+            t.Kind = kinds[(int)(Roll() * kinds.Length) % kinds.Length];
             t.Scene = "";
             Spotted();
             return;

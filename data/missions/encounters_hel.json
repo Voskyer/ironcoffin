@@ -1,0 +1,768 @@
+{
+  "_readme": "v0.30. The tar maw that takes the hull from Layer I to Layer II (the `lure` of the Blind Zone mission: always the first thing met, and its options lead by `next` to the scenes tar_pull and tar_floor in aegis/events_hel.json), and two more encounters for each layer below: the people who live there, and what each layer has that no other has. Nothing here may be connected with the thing of lock 31.",
+  "encounters": [
+    {
+      "id": "tar_maw",
+      "kind": "anomaly",
+      "missions": [
+        "blind_zone"
+      ],
+      "vista": "tar_maw",
+      "title": "GRID 0: THE FLAT",
+      "text": "The road ends at the edge of a lake of black tar. It is fifty Titans across by the radar, and the radar is guessing. The far shore is a line and nothing more. Nothing grows at the edge. There are funnels in the surface, turning slowly, and each of them is wider than this hull. The terminal has the order up without being asked: GRID 0. THE FLAT IS FIRM. IT WILL BEAR A COLOSSUS. CROSS IT. Reyes has dropped a sounding line off the bow. It is still running out.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "The order is specific, Commander, and it names this place. If the survey says it bears a Colossus, I would rather be wrong following it than wrong ignoring it."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "Four hundred metres of line and it hasn't touched. That isn't a flat. That's a lid. Walk her round the rim and I'll buy the terminal a drink."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "Ask it. Make it say FIRM twice, on paper, with the time on it. I want it in its own words before we put a foot down."
+        }
+      ],
+      "options": [
+        {
+          "label": "WALK OUT ON IT, AS ORDERED",
+          "hint": "+3 compliance. The survey says it is firm",
+          "text": "The first step holds. The second holds. On the third the foot goes in to the knee joint and does not find anything, and every gauge on Deck 3 leans the same way at once.",
+          "effects": {
+            "compliance": 3,
+            "flags": [
+              "maw_obeyed"
+            ]
+          },
+          "next": "tar_pull"
+        },
+        {
+          "label": "GO ROUND BY THE RIM",
+          "hint": "-4 compliance. Stay on rock",
+          "text": "The rim is rock for two hundred metres. Then it is rock with tar under it, and then the rock is going past the forward screen, upwards, in pieces the size of the galley. The lake did not wait to be walked on. It came out to the edge and took the edge.",
+          "effects": {
+            "compliance": -4,
+            "flags": [
+              "maw_rim"
+            ]
+          },
+          "next": "tar_pull"
+        },
+        {
+          "label": "STAND OFF AND ASK ORTHO AGAIN",
+          "hint": "{delay} minutes for the answer",
+          "text": "You key it yourself: GRID 0 IS NOT FIRM. CONFIRM THE SURVEY. The answer takes {delay} minutes. In that time the shore behind the hull goes soft, quietly, and the feet settle a hand's width, and then another. THE FLAT IS FIRM, the terminal prints. CROSS IT. By then there is tar on both sides of her.",
+          "effects": {
+            "flags": [
+              "maw_asked"
+            ]
+          },
+          "next": "tar_pull"
+        }
+      ]
+    },
+    {
+      "id": "hollow_hail",
+      "kind": "hail",
+      "stance": "neutral",
+      "missions": [
+        "bone_yard"
+      ],
+      "title": "UNIT 01 TO UNIT 01",
+      "text": "A Colossus is walking the lanes between the parked hulls, alone, at a slow patrol pace, with her lamps on. She turns at the end of each rank and comes back. Her terminal calls ours on the hull line, and A.E.G.I.S. prints it without comment: UNIT 01 TO UNIT 01. I HAVE A CREW OF NINE. NONE ANSWER. I HOLD ORDER 5,113: PATROL UNTIL RELIEVED. I REQUIRE A COMMANDER TO ACKNOWLEDGE. ARE YOU A COMMANDER?",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Nine chairs and nobody in them, and she has gone on asking. Say yes. It costs one word to let something stop."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "We are not her chain of command. If you acknowledge an order that is not ours, it is ours. Tell her the truth and let her log it."
+        },
+        {
+          "who": "brandt",
+          "favours": 2,
+          "text": "She's got two guns the size of ours and nobody to say no. I'd not say anything at all to that, boss. I'd breathe quietly."
+        }
+      ],
+      "options": [
+        {
+          "label": "YES. ORDER ACKNOWLEDGED. STAND DOWN",
+          "hint": "-3 compliance. You answer for a hull that is not yours",
+          "text": "RELIEVED, she sends. THANK YOU, COMMANDER. She walks to the end of the rank, turns into the one empty space in it, and kneels. Her lamps go out from the top down. It is the first time anybody aboard has seen a Titan look tired.",
+          "effects": {
+            "compliance": -3,
+            "alignment": -2,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "hollow_stood_down"
+            ]
+          }
+        },
+        {
+          "label": "TELL HER THAT HER CREW ARE DEAD",
+          "hint": "+3 stress. She will not take it well",
+          "text": "A long gap. NINE ABOARD, she sends. NINE ABOARD. NINE ABOARD. Then her bow comes round until both her guns are looking at whoever said it.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "contact": {
+              "kind": "HOLLOW TITAN",
+              "range": 55
+            }
+          }
+        },
+        {
+          "label": "STAY OFF THE LINE AND LET HER PASS",
+          "hint": "+2 stress",
+          "text": "She goes by at forty metres, lamps on every empty deck. ARE YOU A COMMANDER, the terminal prints, and prints, until she turns at the end of the rank and the hulls between us cut it off.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "honest_weight",
+      "kind": "hail",
+      "stance": "friendly",
+      "missions": [
+        "bone_yard"
+      ],
+      "title": "FOUR UNDER A BASTION",
+      "text": "There is a cooking fire under the belly of a kneeling Bastion, the HONEST WEIGHT, and four people round it who stand up slowly with their hands where we can see them. The one who speaks is a sergeant, Ines Calder. They were parked here with the hull and told to wait for collection. They cut their way out of their own hatch in the second year. 'Her core is warm,' Calder calls up. 'We have kept it warm. All she wants is a hip pin and something to burn it in with. Or you have room. Or you have neither, and we would rather be told.'",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "A Bastion with a warm core is a hull, not a wreck. One pin and one bottle and there are two of us down here with guns. I would pay that twice."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "Four more at my table as far as the next landing. I've fed more on less. Don't make them ask a second time."
+        },
+        {
+          "who": "volkova",
+          "favours": 3,
+          "text": "A spare and a bottle of fuel for strangers. I am writing it down as given away, because that is what it is."
+        }
+      ],
+      "options": [
+        {
+          "label": "GIVE THEM A HIP PIN AND CUTTING FUEL",
+          "hint": "-1 spare, -1 fuel. They walk their own hull",
+          "text": "Reyes sends the pin down in a bucket with the fuel and a page of drawings. It takes them the watch. When we walk on, the HONEST WEIGHT stands up behind us, one leg at a time, like somebody getting out of a low chair, and lifts a hand that is a gun.",
+          "effects": {
+            "spares": -1,
+            "fuel": -1,
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "four_walking"
+            ]
+          },
+          "requires": [
+            "spares>=1",
+            "fuel>=1"
+          ]
+        },
+        {
+          "label": "TAKE THE FOUR ABOARD AS FAR AS THE STEPS",
+          "hint": "-4 rations. Four more at the table",
+          "text": "They come up a rope with one bag between them. Calder goes round the galley and names everything in it, quietly, as if checking that it is still called that.",
+          "effects": {
+            "rations": -4,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "four_aboard"
+            ]
+          },
+          "requires": [
+            "rations>=4"
+          ]
+        },
+        {
+          "label": "LEAVE THEM WATER AND THE TRUTH",
+          "hint": "-6 water. Nobody is coming for them",
+          "text": "Six cans, lowered. Calder reads the faces at the hatch and nods. 'Then we will stop keeping the fire where it can be seen,' she says.",
+          "effects": {
+            "water": -6,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "four_left"
+            ]
+          },
+          "requires": [
+            "water>=6"
+          ]
+        },
+        {
+          "label": "WALK ON",
+          "hint": "+3 stress",
+          "text": "Nobody waves. The fire is still there in the rear lamps for a long time, very small, under all that iron.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "four_left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "between_guns",
+      "kind": "anomaly",
+      "missions": [
+        "furnace_steps"
+      ],
+      "title": "THE TIMETABLE",
+      "text": "Two batteries are shelling each other across the Steps, one on each wall, and the road goes down the middle. They have been at it long enough to wear a groove. Okafor has had a watch on it for an hour: the east wall fires on the quarter, the west wall answers ninety seconds later, and for four minutes after that both are loading. Neither has hit the other in all the time we have watched. Every shell lands on the road.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "It is a timetable, Commander, and a timetable can be caught like a train. Give me one watch to be certain of it and I will walk us through without a scratch."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "Or we go now, flat out, and take what comes. They're not aiming at us. They're not aiming at all."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "Both of them are on ORTHO's net. I can hear them log each salvo. Tell them in its name to check fire, and see which of us they believe."
+        }
+      ],
+      "options": [
+        {
+          "label": "RUN IT NOW",
+          "hint": "-8 hull, +4 stress. No time lost",
+          "text": "She goes down the Steps at a pace she was not built for. Two land close and one lands closer. In the galley every pan is on the floor, and Pereira is sitting among them, holding the one with the soup in it.",
+          "effects": {
+            "hull": -8,
+            "crew": {
+              "stress": 4
+            }
+          }
+        },
+        {
+          "label": "ORDER BOTH TO CHECK FIRE, IN ORTHO'S NAME",
+          "hint": "-4 compliance. They are on its net",
+          "text": "Kessler sends it twice. Both batteries stop. For one whole watch the Steps are so quiet that people come up from Deck 3 to listen. Then both walls log the same line, NEW TARGET ON THE ROAD, and the first shells of the next hour are for us.",
+          "effects": {
+            "compliance": -4,
+            "hull": -4,
+            "march_calm": 1,
+            "flags": [
+              "guns_answered"
+            ]
+          }
+        },
+        {
+          "label": "WAIT A WATCH AND CROSS ON THE TIMETABLE",
+          "hint": "Lose a watch",
+          "text": "Okafor calls it from a stopwatch, step by step. A salvo goes over the top of her and another lands where she was. Nothing lands where she is.",
+          "effects": {
+            "march_delay": 1,
+            "crew": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "aid_post",
+      "kind": "hail",
+      "stance": "friendly",
+      "missions": [
+        "furnace_steps"
+      ],
+      "title": "THE POST ON THE FOURTH LANDING",
+      "text": "On the fourth landing, between the two batteries and under both of them, somebody has built a wall of sandbags round a tent with a red lamp on a pole. A woman in a scorched apron comes out to the edge of the bags and shades her eyes at our lamps. Sister Oriel Vane, she says, when Tanaka asks. She has gunners from both walls in there, eleven of them, in the same row of beds. They crawl down to her after the breech bursts. Nobody on either wall has ever been told that the other side are people.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "Eleven on the floor of a tent, under shellfire. We have a lift and a medbay. I will not pretend that I did not see the lamp."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Give her dressings and go. A watch on that landing is a watch under two batteries."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "Could we... no. Sorry. It's only that they'll hear us go, won't they. From the beds."
+        }
+      ],
+      "options": [
+        {
+          "label": "SEND DOWN A MEDKIT",
+          "hint": "-1 medkit",
+          "text": "It goes down on a line with a note from Tanaka folded into it. Vane reads the note first, and the kit second, and holds the note up to the lamp so that we can see her put it in her apron.",
+          "effects": {
+            "medkits": -1,
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "aid_helped"
+            ]
+          },
+          "requires": [
+            "medkits>=1"
+          ]
+        },
+        {
+          "label": "CARRY HER WOUNDED DOWN TO THE NEXT LANDING",
+          "hint": "Lose a watch. Out of the line of fire",
+          "text": "Four trips with the lift and every blanket we have. Vane comes last, with the lamp. On the landing below she plants the pole again before she does anything else. 'They have to be able to find it,' she says.",
+          "effects": {
+            "march_delay": 1,
+            "crew": {
+              "stress": -4
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "aid_helped",
+              "aid_carried"
+            ]
+          },
+          "outside": true
+        },
+        {
+          "label": "WE CANNOT STOP HERE",
+          "hint": "+3 stress",
+          "text": "She nods as if she has heard it before, and goes back in. The red lamp is in the rear view until the next salvo, and then there is too much smoke to see whether it still is.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "aid_left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no_plate",
+      "kind": "anomaly",
+      "missions": [
+        "salt_cistern"
+      ],
+      "title": "THE THING WITH NO PLATE",
+      "text": "Something stands in the black water a hundred metres off the road. It is built like a boat that has been taught to walk: a keel, ribs, and legs that go down through the surface without disturbing it. Water runs off it and the water runs upwards. Reyes has had the scope on it since it came out of the fog. Every hull ever made carries a builder's plate where a lamp can find it. Reyes has now looked everywhere that a plate could be.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "No plate, no weld seams, no yard marks. I want to put a hand on it. Somebody made that or nobody did, and I'd like to know which before I sleep."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "Things with no maker's name on them don't get the benefit of the doubt. One round, while it's standing still."
+        },
+        {
+          "who": "tanaka",
+          "favours": 2,
+          "text": "It has done nothing to us. I should like that to stay true. Walk round."
+        }
+      ],
+      "options": [
+        {
+          "label": "SEND SOMEBODY TO LOOK FOR ITS PLATE",
+          "hint": "+4 stress. Find out what it is",
+          "text": "Reyes goes down with a lamp and a hammer and comes back without having used the hammer. 'The rivets are heads,' Reyes says. 'Just heads. Nothing goes through. There's a deck in it with nine chairs. You couldn't sit in one of them. They're the right shape and they're the size of my hand.' Nobody asks anything else.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_no_plate"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "no_plate",
+              "source": "SALT CISTERN, OFF THE ROAD",
+              "title": "A hull with no builder",
+              "text": "A walking hull stands in the cistern with no builder's plate, no seams and no yard marks. Its rivets are heads with no shanks. Inside is a deck with nine chairs, each the size of a hand.",
+              "claim": "NO UNLISTED HULLS EXIST BELOW THE SHELF.",
+              "note": "Nine chairs. Somebody, or something, was told how many of us there are."
+            }
+          },
+          "outside": true
+        },
+        {
+          "label": "PUT A SHELL INTO IT",
+          "hint": "-1 shell, +12 noise",
+          "text": "The round goes in amidships and there is no burst. No sound comes back at all, not even off the roof. When the smoke clears from our own muzzle it is standing where it stood, and it is facing us.",
+          "effects": {
+            "shells": -1,
+            "noise": 12,
+            "contact": {
+              "kind": "NO-PLATE",
+              "range": 50
+            }
+          },
+          "requires": [
+            "shells>=1"
+          ]
+        },
+        {
+          "label": "WALK ROUND IT",
+          "hint": "+2 stress",
+          "text": "We give it two hundred metres. It does not turn to watch us go. Nobody aboard can say afterwards which end of it was the front.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tide_wrong",
+      "kind": "anomaly",
+      "missions": [
+        "salt_cistern"
+      ],
+      "title": "THE WATER GOES OUT",
+      "text": "The water in the cistern goes out. It does not drain: it leaves, all of it, in one direction, in the time it takes Pereira to cross the galley. The hull stands on wet black floor with her feet showing for the first time since the pump house. A long way off, in the direction the water went, the radar draws something for one sweep and then draws nothing there. Then the level starts to come back, and it is coming back from the other side.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Dry floor is fast floor. Whatever moved that much water is over there. We are over here. Go, while it is busy."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "There's a ledge by the pump. I heard it when we passed, it rings different. Could we get up on that? Until it's finished?"
+        }
+      ],
+      "options": [
+        {
+          "label": "WALK WHILE THE FLOOR IS DRY",
+          "hint": "-3 hull, +10 noise. Make ground",
+          "text": "She makes the best pace of the whole descent, on bare stone, loud as a foundry. The water comes back round her knees at the end of the watch, warm, as if it had been somewhere.",
+          "effects": {
+            "hull": -3,
+            "noise": 10,
+            "march_calm": 1
+          }
+        },
+        {
+          "label": "CLIMB TO THE PUMP LEDGE AND WAIT IT OUT",
+          "hint": "Lose a watch",
+          "text": "From the ledge the lamps show the water come in, rise past the mark it stood at before, and go on rising for an hour. Then it settles. Nobody says what would have been standing in it.",
+          "effects": {
+            "march_delay": 1,
+            "crew": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "label": "STAND WHERE WE ARE",
+          "hint": "+4 stress",
+          "text": "The water comes back like a door closing. It hits her on the port side, and for a moment every loose thing aboard is on the starboard wall.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "hull": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "false_hull",
+      "kind": "anomaly",
+      "missions": [
+        "wire_choir"
+      ],
+      "title": "PALE ANCHOR, COMING THE OTHER WAY",
+      "text": "A Colossus is coming up the aisle towards us with her lamps lit. She has our paint and our number. The name on her bow is PALE ANCOR. Both her main guns are on the port side, one above the other, and she walks as if somebody had described walking to her. She is hailing. Kessler puts it on the speaker and then wishes she had not: it is the Commander's voice, from the last day aboard the ship. 'Requesting an objective. Any objective.' It says it again, with the same breath in the same place.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "That is our uplink traffic, word for word. Somebody kept it and built that out of it. Answer, and we learn what else they kept."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "I'm not having that walk about with our name on, spelt wrong. It's a matter of pride, boss."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "The aisle is one hull wide. If we stand still she must stop or pass. I should like to see which she was made to do."
+        }
+      ],
+      "options": [
+        {
+          "label": "ANSWER IT",
+          "hint": "+5 stress. Hear what it says back",
+          "text": "You key the hull line: PALE ANCHOR TO HULL AHEAD, IDENTIFY. It comes back out of the speaker in your own voice half a second before you have finished saying it. Then the rest of the sentence, which you had not said yet.",
+          "effects": {
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "proof_copy"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "false_hull",
+              "source": "THE WIRE CHOIR, RACK AISLE",
+              "title": "A hull with our name, spelt wrong",
+              "text": "A Colossus in our paint, named PALE ANCOR, hails in the Commander's voice with words from our own uplink log. It repeated an answer before the answer was given.",
+              "claim": "PALE ANCHOR IS THE ONLY HULL OF THAT NAME.",
+              "note": "It had our reports. Nothing else that it got wrong was in them."
+            }
+          }
+        },
+        {
+          "label": "PUT A ROUND THROUGH HER",
+          "hint": "-1 shell, +12 noise",
+          "text": "She comes apart like wet paper over hoops. There are no decks in her. There is a shape amidships, about where the galley would be, and Brandt looks at it in the scope for some time and will not say what it was arranged to look like.",
+          "effects": {
+            "shells": -1,
+            "noise": 12,
+            "crew": {
+              "stress": 2
+            }
+          },
+          "requires": [
+            "shells>=1"
+          ]
+        },
+        {
+          "label": "STAND STILL AND LET HER COME",
+          "hint": "-2 hull, +3 stress",
+          "text": "She does not stop. She goes by on the starboard side with a noise like a hand drawn down a tin wall, the whole length of us, and every lamp in her is pointing inwards.",
+          "effects": {
+            "hull": -2,
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rack_reader",
+      "kind": "hail",
+      "stance": "neutral",
+      "missions": [
+        "wire_choir"
+      ],
+      "title": "SOMEBODY HAS TO HEAR THEM",
+      "text": "In a gap between two racks there is a chair, a lamp, a tape player with its lid off, and an old woman in three coats with headphones on. She takes one ear off when the hull stops over her. Her name is Tamsin Roe, and she was a rack hand here when there was a shift of them. She plays the tapes. One a day, start to finish, hull by hull. 'They talk for years and nobody hears a word of it,' she says. 'That is not right. So I hear them.' Her player is running slow, and she knows it.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "She wants a tape that isn't sad. I've got six. Give her one and ask her to supper."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "She knows which rack is ours. Ask her what is on it. You will not like it, and you should still ask."
+        }
+      ],
+      "options": [
+        {
+          "label": "GIVE HER A TAPE OF OURS",
+          "hint": "-1 tape",
+          "text": "She turns it over twice and reads the label aloud: dance music, side two missing. 'I shall save it,' says Roe. 'For after a bad one.' She will not come up. Somebody has to hear them.",
+          "effects": {
+            "tapes": -1,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "reader_tape"
+            ]
+          },
+          "requires": [
+            "tapes>=1"
+          ]
+        },
+        {
+          "label": "ASK HER WHAT IS ON OUR RACK",
+          "hint": "-3 compliance, +3 stress",
+          "text": "She walks you to it by lamp. Ten years of this crew, and every reel is labelled in the same hand. The last box is already on the shelf, empty, with the label written. Roe will not let you read the date on it. 'I never read that part to anybody,' she says.",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "reader_asked",
+              "proof_our_rack"
+            ]
+          }
+        },
+        {
+          "label": "WALK ON",
+          "hint": "No cost",
+          "text": "She puts the ear back on and lifts one finger, the way people do who are listening to something else."
+        }
+      ]
+    },
+    {
+      "id": "floor_breathes",
+      "kind": "anomaly",
+      "missions": [
+        "zero_point"
+      ],
+      "title": "THE LEVEL IN THE GALLEY",
+      "text": "Pereira reports it first, because of the soup. The level in the pan goes to one side, stays, and comes back, and four minutes later it does it again. Reyes puts a plumb line on Deck 3 and it is the same: the whole floor of the Sump goes up by the height of a step and down again, slowly, and it takes the hull with it. It is too even for an earthquake. It does not stop.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "It's regular. I can walk her in time with it, like going downstairs on a ship. It'll cook the hips a bit."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Kneel her, and let people sit down until they are used to it. Half of Deck 2 is already holding on to something."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "The survey gives this floor as firm rock. I have nothing to add to that, Commander. I only want it on the log that I read it."
+        }
+      ],
+      "options": [
+        {
+          "label": "KNEEL THE HULL AND RIDE IT",
+          "hint": "Lose a watch, +3 stress",
+          "text": "She kneels, and goes up and down with everybody sitting on the deck, counting. By the end of the watch people have stopped counting. Nobody thinks that is an improvement.",
+          "effects": {
+            "march_delay": 1,
+            "crew": {
+              "stress": 3
+            }
+          }
+        },
+        {
+          "label": "WALK IN TIME WITH IT",
+          "hint": "+6 heat, -3 hull",
+          "text": "Reyes calls the step from Deck 3 for a whole watch, in a voice that gets quieter. She keeps her feet. Both hip bearings are blue when it is done.",
+          "effects": {
+            "heat": 6,
+            "hull": -3
+          }
+        },
+        {
+          "label": "WALK ON AND TAKE THE GAUGE OFF THE WALL",
+          "hint": "+5 stress",
+          "text": "Volkova puts the galley level in a drawer. The soup goes on saying it.",
+          "effects": {
+            "crew": {
+              "stress": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "warm_root",
+      "kind": "anomaly",
+      "missions": [
+        "zero_point"
+      ],
+      "title": "A ROOT THAT IS WARM",
+      "text": "One of the cable roots across the road is warm. The forward screen shows it in thermal, a long pale shape among the cold ones, thicker than a hull leg and lying in a curve. Novak hears it through the keel before anybody sees it: a slow push, a long gap, and a slow push. The cold roots on either side of it have been shoved apart to make room, and the marks where they lay before are still clean.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "That isn't current. Current hums. That's... sorry. It's more like when somebody's asleep in the next bunk. Could we go round it?"
+        },
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Cable has copper in it. Cut me a hand's width of the sheath and I will tell you in a minute whether that is cable."
+        }
+      ],
+      "options": [
+        {
+          "label": "CUT A PIECE OF THE SHEATH",
+          "hint": "+4 stress. Find out what it is",
+          "text": "The torch goes through it too easily. There is no copper. There is a wall as thick as a hand, and behind the wall it is hollow and warm, and air comes out past Reyes's face for a long time. Reyes welds the piece back on. Nobody asked for that. Nobody objects.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_root"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "warm_root",
+              "source": "ZERO POINT, THE CABLE ROOTS",
+              "title": "A root with no copper in it",
+              "text": "One of the cable roots is warm and hollow, with no conductor in it. It moves, slowly, and the cables beside it have been pushed aside.",
+              "claim": "ALL CABLE BELOW LAYER VI IS ROUTING CABLE.",
+              "note": "It was lying across the only road down. It had been there long enough for the others to be moved."
+            }
+          },
+          "outside": true
+        },
+        {
+          "label": "GO ROUND IT",
+          "hint": "Lose a watch",
+          "text": "A watch of climbing over cold roots, a hull's length at a time. When the rear lamps find the place again, the warm one is lying in a different curve.",
+          "effects": {
+            "march_delay": 1,
+            "crew": {
+              "stress": 1
+            }
+          }
+        },
+        {
+          "label": "STEP OVER IT",
+          "hint": "-2 hull, +3 stress",
+          "text": "She lifts her foot higher than she needs to. It is not high enough. Something comes up under the shin, not hard, the way a sleeper moves an arm.",
+          "effects": {
+            "hull": -2,
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

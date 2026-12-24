@@ -413,7 +413,7 @@
         "compared_orders"
       ],
       "title": "THE LIST HAS CHANGED",
-      "text": "ENEMY WALKERS, REVISED LIST. ADDED THIS MORNING: LONG PATIENCE. REASON: CONVERSATION. ADDED THIS MORNING: PALE ANCHOR. {survivor} reads the last line three times. Nine minutes later it is printed again without our name in it, and with an apology for the inconvenience.",
+      "text": "ENEMY WALKERS, REVISED LIST. ADDED THIS MORNING: LONG PATIENCE. REASON: CONVERSATION. ADDED THIS MORNING: PALE ANCHOR. {survivor} reads the last line three times. {delay} minutes later, by the clock, it is printed again without our name in it, and with an apology for the inconvenience.",
       "effects": {
         "crew": {
           "stress": 4
@@ -493,8 +493,7 @@
       "requires": [
         "ledger_names",
         "missions>=3",
-        "water<=24"
-      ],
+        "water<=24", "!ledger_given" ],
       "title": "THE COLUMN NOBODY READ",
       "text": "The water is low, so Volkova has been through the Captain's Ledger again, looking for how the Small Mercy managed. There is a column down the right of every page that nobody read, because it is only numbers. It is her water issue, week by week. In six years it was cut thirty-one times, always by a quarter, always for one week. Volkova has laid the dates beside the other list. Each cut starts the day after the Small Mercy came near another crew. The issue went back to normal when she was alone again.",
       "voices": [
@@ -536,7 +535,7 @@
         {
           "label": "ASK A.E.G.I.S. HOW AN ISSUE IS SET",
           "hint": "+2 compliance. An answer, of a kind",
-          "text": "ISSUE IS SET BY DEPOT STOCK AND ROUTE LENGTH, it prints. Then, after eleven minutes, a second line that nobody asked for: CREW ARE REMINDED THAT STORES BOOKS ARE NOT A PERSONAL RECORD.",
+          "text": "ISSUE IS SET BY DEPOT STOCK AND ROUTE LENGTH, it prints. Then, after {delay} minutes, a second line that nobody asked for: CREW ARE REMINDED THAT STORES BOOKS ARE NOT A PERSONAL RECORD.",
           "effects": {
             "compliance": 2,
             "crew": {

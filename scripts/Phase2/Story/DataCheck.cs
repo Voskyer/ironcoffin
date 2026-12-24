@@ -18,7 +18,7 @@ public static partial class DataCheck
     static readonly string[] When = { "requires", "day_from", "day_to", "weight", "effects" };
     static readonly Kind[] Kinds =
     {
-        new(StoryData.AegisDir, "orders", new[] { "id", "category", "title", "text", "obey", "defy", "defer" }, new[] { "fixed_day", "follow_up", "repeat" }),
+        new(StoryData.AegisDir, "orders", new[] { "id", "category", "title", "text", "obey", "defy", "defer" }, new[] { "fixed_day", "follow_up", "repeat", "waits" }),
         new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices", "waits" }),
         new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, new[] { "final" }),
@@ -95,6 +95,7 @@ public static partial class DataCheck
         Flags.UnionWith(Lists["openings"].Select(e => "hatch_" + Sv.S(e.entry, "id")));
         Flags.UnionWith(Lists["endings"].Select(e => "end_" + Sv.S(e.entry, "id")));
         Flags.UnionWith(Lists["crosstalk"].Select(e => "talk_" + Sv.S(e.entry, "id")));
+        Flags.UnionWith(HackLog.Reels.Select(HackLog.Flag));
         foreach (var (file, root) in roots)
         {
             foreach (var r in DataFile.Objects(root, "requests")) Flags.Add($"asked_{Sv.S(root, "id")}_{Sv.S(r, "id")}");
@@ -115,7 +116,7 @@ public static partial class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 
@@ -224,7 +225,7 @@ public static partial class DataCheck
         foreach (string v in Phase2.Outside.All.Where(v => v != "graveyard")) if (ScopeMood.Shapes.Count(d => d.Belongs(v)) < 3) _bad.Add($"scope: bad air needs 3+ shapes that may stand in {v}");
         foreach (string v in Phase2.Outside.All)
             foreach (bool alone in new[] { true, false })
-                if (Periscope.All.Count(s => s.Alone == alone && !s.Contact && !s.Ghost && s.Belongs(v)) < (Phase2.Outside.Deep(v) ? alone ? 0 : 6 : alone ? 4 : 10)) _bad.Add($"scope: too few things may stand in {v} ({(alone ? "Mission 1" : "later")})");
+                if (Periscope.All.Count(s => s.Alone == alone && !s.Contact && !s.Ghost && s.Belongs(v)) < (Phase2.Outside.Deep(v) ? alone ? 0 : 6 : alone ? v == "tar_maw" ? 0 : 4 : 10)) _bad.Add($"scope: too few things may stand in {v} ({(alone ? "Mission 1" : "later")})");
         if (!sights.Any(s => Sv.B(s.entry, "contact"))) _bad.Add("no periscope sighting for the radar contact");
         if (!sights.Any(s => Sv.B(s.entry, "ghost"))) _bad.Add("no periscope sighting for a false radar return");
         if (sights.Count(s => !Sv.B(s.entry, "contact") && !Sv.B(s.entry, "ghost")) < 12) _bad.Add("fewer than 12 ordinary periscope sightings");

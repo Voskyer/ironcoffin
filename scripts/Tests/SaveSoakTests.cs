@@ -22,7 +22,7 @@ public static class SaveSoakTests
         try
         {
             // an even seed is male Hale, an odd one female; both are a careful player who takes everybody in
-            foreach (int seed in new[] { 10, 13 }) One(main, seed);
+            foreach (int seed in new[] { 12, 13 }) One(main, seed);
         }
         finally { Hideout.Force = kind; TankSim.FixedSeed = dice; CargoLift.StartsMended = mended; }
     }

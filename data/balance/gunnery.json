@@ -1,21 +1,140 @@
 {
   "_readme": "Every number the guns use. Change one, save, then press RELOAD NUMBERS in the gunnery log ([G] in planning) or restart. Chances are 0 to 1 (0.55 = 55%). aim_blind = no fix at all, aim_radar = one instrument (a ping or a scope mark), aim_marked = both. Costs are per use. Ranges run from 0 (on the hull) to about 100. What each number means: data/README.md, 'Gun numbers'.",
   "weapons": [
-    { "id": "cannon", "name": "MAIN CANNON I", "aim_blind": 0.15, "aim_radar": 0.45, "aim_marked": 0.70, "bonus_scope_and_breech": 0.05, "bonus_wartable": 0.10, "bonus_magazine": 0.05, "bonus_drilled": 0.05, "bonus_annex": 0.05, "bonus_stationary": 0.15, "chance_cap": 0.95, "shells": 1, "noise": 35, "miss_draws_in": 10 },
-    { "id": "cannon2", "name": "MAIN CANNON II", "same_as": "cannon" },
-    { "id": "salvo", "name": "BOTH GUNS", "chance_cap": 0.98, "shells": 2, "noise": 55, "miss_draws_in": 10 },
-    { "id": "mortar", "name": "SIEGE MORTAR", "aim_blind": 0.10, "aim_radar": 0.35, "aim_marked": 0.60, "shells": 1, "noise": 16, "range_min": 40, "miss_drives_off": 10 },
-    { "id": "mines", "name": "MINE CHUTE", "ammo": 2, "noise": 3, "range_min": 15, "range_max": 60, "drives_off": 25 },
-    { "id": "bolters", "name": "SIDE BOLTERS", "chance": 0.60, "ammo": 1, "noise": 15, "watch_noise": 6, "range_max": 60, "watch_drives_off": 14, "miss_leaves_at": 45 },
-    { "id": "mgbelly", "name": "BELLY GUN", "chance": 0.60, "ammo": 1, "noise": 15, "miss_leaves_at": 45 },
-    { "id": "torpedo", "name": "TORPEDOES", "chance": 0.85, "shells": 2, "noise": 45, "hull_cost": 3, "range_sure": 30, "miss_leaves_at": 60 }
+    {
+      "id": "cannon",
+      "name": "MAIN CANNON I",
+      "aim_blind": 0.15,
+      "aim_radar": 0.45,
+      "aim_marked": 0.7,
+      "bonus_scope_and_breech": 0.05,
+      "bonus_wartable": 0.1,
+      "bonus_magazine": 0.05,
+      "bonus_drilled": 0.05,
+      "bonus_annex": 0.05,
+      "bonus_stationary": 0.15,
+      "chance_cap": 0.95,
+      "shells": 1,
+      "noise": 35,
+      "miss_draws_in": 10
+    },
+    {
+      "id": "cannon2",
+      "name": "MAIN CANNON II",
+      "same_as": "cannon"
+    },
+    {
+      "id": "salvo",
+      "name": "BOTH GUNS",
+      "chance_cap": 0.98,
+      "shells": 2,
+      "noise": 55,
+      "miss_draws_in": 10
+    },
+    {
+      "id": "mortar",
+      "name": "SIEGE MORTAR",
+      "aim_blind": 0.1,
+      "aim_radar": 0.35,
+      "aim_marked": 0.6,
+      "shells": 1,
+      "noise": 16,
+      "range_min": 40,
+      "miss_drives_off": 10
+    },
+    {
+      "id": "mines",
+      "name": "MINE CHUTE",
+      "ammo": 2,
+      "noise": 3,
+      "range_min": 15,
+      "range_max": 60,
+      "drives_off": 25
+    },
+    {
+      "id": "bolters",
+      "name": "SIDE BOLTERS",
+      "chance": 0.6,
+      "ammo": 1,
+      "noise": 15,
+      "watch_noise": 6,
+      "range_max": 60,
+      "watch_drives_off": 14,
+      "miss_leaves_at": 45
+    },
+    {
+      "id": "mgbelly",
+      "name": "BELLY GUN",
+      "chance": 0.6,
+      "ammo": 1,
+      "noise": 15,
+      "miss_leaves_at": 45
+    },
+    {
+      "id": "torpedo",
+      "name": "TORPEDOES",
+      "chance": 0.85,
+      "shells": 2,
+      "noise": 45,
+      "hull_cost": 3,
+      "range_sure": 30,
+      "miss_leaves_at": 60
+    }
   ],
-  "hull": { "impact_damage": 12, "impact_damage_defended": 6 },
-  "ambush": { "mines_chance": 0.70, "scramble_penalty": 0.10 },
+  "hull": {
+    "impact_damage": 12,
+    "impact_damage_defended": 6
+  },
+  "ambush": {
+    "mines_chance": 0.7,
+    "scramble_penalty": 0.1
+  },
   "classes": [
-    { "kind": "SIEGE WALKER", "hit": 0.10, "damage": 1.5, "note": "Slow, tall and heavily armed. Easy to hit. Do not let it reach us." },
-    { "kind": "STRIDER PACK", "hit": -0.10, "damage": 0.75, "note": "Light, quick and never where the last echo was. The bolters see them better than the main guns do." },
-    { "kind": "BOARDING SWARM", "hit": -0.20, "damage": 1.0, "note": "Dozens of small engines with ladders. A main gun is the wrong answer." }
+    {
+      "kind": "SIEGE WALKER",
+      "hit": 0.1,
+      "damage": 1.5,
+      "note": "Slow, tall and heavily armed. Easy to hit. Do not let it reach us."
+    },
+    {
+      "kind": "STRIDER PACK",
+      "hit": -0.1,
+      "damage": 0.75,
+      "note": "Light, quick and never where the last echo was. The bolters see them better than the main guns do."
+    },
+    {
+      "kind": "BOARDING SWARM",
+      "hit": -0.2,
+      "damage": 1.0,
+      "note": "Dozens of small engines with ladders. A main gun is the wrong answer."
+    },
+    {
+      "kind": "HOLLOW TITAN",
+      "hit": 0.05,
+      "damage": 1.1,
+      "note": "A hull like ours with nobody in it. It does not dodge and it does not stop. It hits as hard as we do."
+    },
+    {
+      "kind": "BATTERY TRAIN",
+      "hit": 0.1,
+      "damage": 1.15,
+      "note": "A siege gun on rails. Easy to hit and slow to turn. Do not be where it is pointing."
+    },
+    {
+      "kind": "NO-PLATE",
+      "hit": -0.15,
+      "damage": 1.0,
+      "note": "A thing built like a hull by nobody. Shells go into it and do less than they should."
+    },
+    {
+      "kind": "FALSE HULL",
+      "hit": -0.05,
+      "damage": 1.15,
+      "note": "A bad copy of us. It knows where we aim, because it has read how we aim."
+    }
   ],
-  "stores": { "ammo_per_packed_shell": 4, "filter_days": 3 }
+  "stores": {
+    "ammo_per_packed_shell": 4,
+    "filter_days": 3
+  }
 }

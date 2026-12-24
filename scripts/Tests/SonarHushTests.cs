@@ -89,6 +89,7 @@ public static partial class SonarTests
         if (blind != null)
         {
             s.GiveMission(blind.Id);
+            s.March.Used.Add(blind.Lure); // under the tar (v0.30)
             for (int d = 2; d < 60 && (jam == null || clear == null); d++)
                 for (int w = 0; w < 4; w++)
                 {

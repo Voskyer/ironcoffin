@@ -92,7 +92,7 @@
       "Leave them off. I've got the shares worked out and there's no line on the sheet for somebody who only watches."
     ],
     "golems_found": [
-      "So there were eleven of us all along. And I laid nine places. I've been rude for a decade, Commander. I'm that upset about it I can't tell if I'm frightened.",
+      "So there were eleven of us from the day we came aboard. And I laid nine places. I've been rude since the drop, Commander. I'm that upset about it I can't tell if I'm frightened.",
       "Model C and model W. And what's that make us? I'll tell you what you call a thing you give two sorts of feed to. I grew up on a farm."
     ],
     "reactor": [
@@ -147,7 +147,9 @@
       "That goat ate my shopping list. I respect it.",
       "Marrow told me what they put in their stew. I've not slept. I'm sending them an onion."
     ],
-    "mercy": ["I made too much soup. I always make too much soup when I'm frightened. Eat it, please. It's looking at me."],
+    "mercy": [
+      "I made too much soup. I always make too much soup when I'm frightened. Eat it, please. It's looking at me."
+    ],
     "ledger": [
       "If there's somebody over there cooking for the other side, then I hope they've got an oven that works. That's as far as I've got with it. I hope that they've got an oven.",
       "I looked in the middle column. She's got the bread in there. She's got every loaf, and who it went to. I had to go and stand in the cold store for a bit.",
@@ -506,6 +508,14 @@
     "mercy": [
       "More at the table. I've had to put the bread at both ends. Do you know how long it is since I had to put the bread at both ends?",
       "That goat has been in my flour. I'm furious. I've given it a name for when I'm furious."
+    ],
+    "hel_shelf": [
+      "You know what they call the bit of a kitchen where the plates wait to go out? The pass. That's us, my love. We're on the pass.",
+      "Hel, is it? Well. I've cooked in a prison. You can make a home in anywhere with a stove."
+    ],
+    "hel_deep": [
+      "I had a pan on when she went under. Didn't spill. I'm prouder of that than I ought to be.",
+      "It's quiet down here. It was never quiet on the shelf, there was the wind. I've started humming so the soup has company."
     ]
   }
 }

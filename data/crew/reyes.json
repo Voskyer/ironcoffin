@@ -98,7 +98,7 @@
     ],
     "golems_found": [
       "Oh, look at them. LOOK at them. Don't wake them. Oh, I want to open one up so badly. No. Yes. No.",
-      "Somebody's been servicing these. Fresh oil at the knee, and I didn't do it. I've been the only engineer on this hull for ten years. So who did?"
+      "Somebody's been servicing these. Fresh oil at the knee, and I didn't do it. I'm the only engineer this hull has got. So who did?"
     ],
     "reactor": [
       "She's running a fever. Give me somebody on the core or give me a priest.",
@@ -153,7 +153,9 @@
       "Their engine is held together with wire and spite. Wick showed me. I nearly cried. I nearly proposed.",
       "The kid's running a Tier I plant at a hundred and thirty per cent on coolant he boils himself. I have notes. So does he."
     ],
-    "mercy": ["My hands still smell of that door. I've washed them four times. I don't really mind it."],
+    "mercy": [
+      "My hands still smell of that door. I've washed them four times. I don't really mind it."
+    ],
     "ledger": [
       "Somebody's got a big board somewhere with all of us on it. And whenever two of the pieces touch, they get moved. That's not a war, that's tidying.",
       "Same stamp on her shells as on my reactor casing. Yard 12. They made the hole and they made the plug.",
@@ -497,7 +499,7 @@
       "I'd love to see its cooling. You can't think that hard about people you don't care about without getting warm."
     ],
     "ortho_far": [
-      "Past the fifth planet. You know what's good about that? It's COLD out there. That's where I'd put it, if it was very big and running very hot.",
+      "A hundred million kilometres out. You know what's good about that? It's COLD out there. That's where I'd put it, if it was very big and running very hot.",
       "If it takes eleven minutes, somebody down here is filling in for it the rest of the time. Think about how fast that terminal answers you."
     ],
     "mission_unfired": [
@@ -527,6 +529,14 @@
     "mercy": [
       "Best cut I ever made, that lift door. Ragged as a dog's dinner. I'd frame it if it hadn't blown up.",
       "I keep doing the sum. What weighs enough to do that with one foot? I don't like the number. I've rubbed it out."
+    ],
+    "hel_shelf": [
+      "Ash in every intake and nothing to walk to. She was built for more than standing on a shelf. So was I, nearly.",
+      "They named a planet after a place you get sent for not dying properly. Somebody in routing has a sense of humour. Find them and I'll oil them."
+    ],
+    "hel_deep": [
+      "Nineteen hundred metres through tar and not a seal wept. I could kiss her. She was built for this, you know. That's the bit that bothers me.",
+      "Nobody builds a hull that can ride a tar pit by accident. Somebody drew that. Somebody tested it."
     ]
   }
 }

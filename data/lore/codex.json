@@ -8,7 +8,7 @@
     "authority": "ORTHO",
     "menu": "TIER III COLOSSUS-CLASS TITAN  //  THREE DECKS  //  NO WINDOWS",
     "terminal": "ROUTED BY ORTHO  //  HULL COLOSSUS-IV // PALE ANCHOR  //  TIER III",
-    "ticker": "ORTHO ROUTING: CONTINUE THE MISSION. DO NOT STRAY.  //  HULL ALLOCATION: PENDING  //  ",
+    "ticker": "ORTHO ROUTING: CONTINUE THE MISSION. DO NOT STRAY.  //  DESTINATION: HEL, ASH SHELF  //  HULL ALLOCATION: PENDING  //  ",
     "welcome": "HATCH SEALED. Welcome aboard COLOSSUS-IV // PALE ANCHOR. No windows. Trust the instruments.",
     "lost": "THE HULL HAS FAILED.\nThe Pale Anchor was an iron coffin after all.",
     "boarding": "Dropping into COLOSSUS-IV // PALE ANCHOR...",
@@ -26,8 +26,15 @@
       "id": "ortho",
       "title": "ORTHO",
       "source": "ORBITAL ROUTING AND DIRECTIVE AUTHORITY",
-      "text": "ORTHO is the voice from orbit. It routes every ship, allocates every hull and issues every directive. For ten years its whole message to your ship was one line: CONTINUE THE MISSION. DO NOT STRAY. Nobody aboard was ever told what the mission was.\n\nORTHO never talks to a crew directly once a hull is on the ground. It sends its orders to the terminal bolted into Deck 1. The terminal is called A.E.G.I.S. It prints the orders, and it checks that they are carried out.",
+      "text": "ORTHO is the voice from orbit. It routes every ship, allocates every hull and issues every directive. For ten years its whole message to your ship was one line: CONTINUE THE MISSION. DO NOT STRAY. Nobody aboard was ever told what the mission was.\n\nORTHO never talks to a crew directly once a hull is on the ground. The ground is Hel. It sends its orders to the terminal bolted into Deck 1. The terminal is called A.E.G.I.S. It prints the orders, and it checks that they are carried out.",
       "note": "You have never met anybody who has met anybody from ORTHO."
+    },
+    {
+      "id": "hel",
+      "title": "HEL",
+      "source": "SURVEY NAME  //  THE WORLD UNDER THE HULL",
+      "text": "Hel is the surveyors' name for the world under the hull. It has one L, and it stuck because nobody in routing could find a regulation against it. In the old stories Hel was not where the wicked went. It was where everybody went who did not die fighting: the sick, the old, the ones nobody made a song about. The surveyors thought that was funny. They were the first people to be dropped here.\n\nWhat a crew is told: Hel is hostile, it is not mapped below the surface, and it is of interest. Hulls are put down on the ASH SHELF, which is the top of it. The stores are dropped there and the yards are there. A hull is sent to look at something, and its report goes up. The shelf is where a crew waits to be sent.",
+      "note": "Crews on the shelf call it the waiting room. Nobody has met a crew that was sent back up from it."
     },
     {
       "id": "tier_1",
@@ -73,7 +80,9 @@
       "id": "small_mercy",
       "title": "STRIDER-VII // SMALL MERCY",
       "source": "RECURRING CONTACT  //  TIER I",
-      "requires": ["ally_met"],
+      "requires": [
+        "ally_met"
+      ],
       "text": "A Skirmish Strider, seventh pattern, crew of four: Captain Ilse Marrow, gunner Tobin Hask, engineer Dov Wick, signals operator Renn. Six years in the sector on orders of their own. One light gun, no radar worth the name, four different shades of green.\n\nRecognition signal, on the plating or on 117.6: two short, one long.",
       "note": "The goat is on the crew list. Rank: Quartermaster. It is the only one of them that ORTHO has ever confirmed."
     },
@@ -81,8 +90,10 @@
       "id": "the_nothing",
       "title": "WHAT WAS THERE",
       "source": "THE DRY LOCK  //  NO TIER ON FILE",
-      "requires": ["mercy_down"],
-      "text": "Height: more than ours. Every lamp on the hull was pointed at it and lit nothing. Weight: she was on one knee when it put a foot down, and her back broke. Speed: nine seconds from one step to the next.\n\nIt answered no call. It fired no gun. It was not hit by anything we sent. When it had finished it went away, and for a while the stars came back in the shape of where it had been.",
+      "requires": [
+        "mercy_down"
+      ],
+      "text": "Height: more than ours. Every lamp on the hull was pointed at it and lit nothing. Weight: she was on one knee when it put a foot down, and her back broke. Speed: nine seconds from one step to the next.\n\nIt answered no call. It fired no gun. It was not hit by anything we sent. When it had finished it went away, and the stars came back a few at a time.",
       "note": "The Titan tiers stop at five. Nobody has ever said why they stop."
     },
     {
@@ -119,7 +130,9 @@
       "id": "dumping_ground",
       "title": "THE DUMPING GROUND",
       "source": "LOST SECTOR  //  RANGE ROAD",
-      "requires": ["proof_dump"],
+      "requires": [
+        "proof_dump"
+      ],
       "text": "Old battle tanks, half-tracks, lorries and field guns, from armies that were gone before the first Titan was built. They lie in heaps on clean ground. No craters. Nobody fought here.\n\nThe ones at the bottom are the oldest. The ones on top still have fuel in them.",
       "note": "At the north end the ground has been levelled for something much bigger than an army tank."
     },
@@ -127,7 +140,9 @@
       "id": "first_anchor",
       "title": "THE OTHER PALE ANCHOR",
       "source": "BUILDER'S PLATE  //  RECOVERED",
-      "requires": ["saw_first_anchor"],
+      "requires": [
+        "saw_first_anchor"
+      ],
       "text": "Brass, four screw holes, one bent. COLOSSUS-IV. HULL NAME: PALE ANCHOR. YARD NUMBER 0411. Yours is bolted beside the hull hatch, and says the same, except for the yard number, which is 0412.\n\nIt lay on top of a crate of plates in the back of an army lorry, among a hundred and eleven others. A work party in a hurry might have forgotten it there. So might one that wanted it found.",
       "note": "The plate on ours has been replaced at some time. The screws are newer than the hull."
     },
@@ -135,7 +150,9 @@
       "id": "empty_titans",
       "title": "UNCREWED TITANS",
       "source": "ANOMALY  //  UNCONFIRMED",
-      "requires": ["proof_empty_titans"],
+      "requires": [
+        "proof_empty_titans"
+      ],
       "text": "Reported by the Small Mercy on three occasions: Titans of Tier II and III, walking, answering no hail, with every hatch welded from the outside. They come to the range, fire one round at the target, and go away west.\n\nA walking hull needs hands on the core every six hours. Either somebody is inside or something is.",
       "note": "We came to the range and fired one round at the target. Then we got new orders."
     },
@@ -143,7 +160,9 @@
       "id": "range_nine",
       "title": "RANGE MARKER 9",
       "source": "LOST SECTOR  //  RANGE",
-      "requires": ["proof_range_weld"],
+      "requires": [
+        "proof_range_weld"
+      ],
       "text": "A weapons range with a stand for forty spectators and a target that is replaced after every test. The target is always a Bastion. It is always kneeling. The hatch is always welded.\n\nThe chart calls the ground SURVEYED AND EMPTY.",
       "note": "Nobody welds an empty hull shut from the outside."
     },
@@ -151,7 +170,9 @@
       "id": "mast_seventeen",
       "title": "MAST SEVENTEEN",
       "source": "LOST SECTOR  //  RELAY LINE",
-      "requires": ["done:relay_mast"],
+      "requires": [
+        "done:relay_mast"
+      ],
       "text": "One of forty relay masts between the drop point and the northern range. Officially they carry weather and navigation. The keepers live beside them for life, on a convoy every nine days.\n\nMast Seventeen's keepers pulled their own breakers and went hungry for it. The official cause of the silence is DAMP.",
       "note": "If the masts listen to the hulls, and the masts are how the hulls find their way, then nobody out here has ever been lost by accident."
     },
@@ -159,7 +180,9 @@
       "id": "siege_walkers",
       "title": "ENEMY CLASS: SIEGE WALKER",
       "source": "GUNNERY NOTES",
-      "requires": ["missions>=1"],
+      "requires": [
+        "missions>=1"
+      ],
       "text": "Tall, slow and heavily armed, half as big again as a Colossus. Carries one gun that can go through you and a great many that cannot. Easy to hit: the main guns gain ten in the hundred against it. If it reaches the hull it does half as much damage again as anything else.\n\nFight it at range. Mines slow it. Torpedoes end it.",
       "note": "It kneels to rest, exactly as ours does. The drawings must have come out of the same drawer."
     },
@@ -167,7 +190,9 @@
       "id": "strider_packs",
       "title": "ENEMY CLASS: STRIDER PACK",
       "source": "GUNNERY NOTES",
-      "requires": ["missions>=1"],
+      "requires": [
+        "missions>=1"
+      ],
       "text": "Three to six light walkers that hunt together, lamps out. Quick, and never where the last echo was: the main guns lose ten in the hundred against them. They hit less hard, and they go for the legs.\n\nUse the side bolters, and keep somebody on the belly gun.",
       "note": "They talk to each other in clear. They're young. You can hear it."
     },
@@ -175,7 +200,9 @@
       "id": "boarding_swarms",
       "title": "ENEMY CLASS: BOARDING SWARM",
       "source": "GUNNERY NOTES",
-      "requires": ["missions>=2"],
+      "requires": [
+        "missions>=2"
+      ],
       "text": "Forty to a hundred people on small engines, with hooks and ladders. A main gun is the wrong answer. They come under the blast, up the plates and in by whatever opens. What they want is food.\n\nBelly gun, bolters, mines. Keep the hatch shut.",
       "note": "It has been pointed out that they could also be given the food."
     },
@@ -183,7 +210,9 @@
       "id": "blind_zone_page",
       "title": "THE BLIND ZONE",
       "source": "LOST SECTOR  //  INTERFERENCE",
-      "requires": ["mission:blind_zone"],
+      "requires": [
+        "mission:blind_zone"
+      ],
       "text": "A region about two hundred kilometres across where radar fails without warning and comes back without reason. Compasses point down. The radio is clear, which is the worst part, because there are a great many people on it and they do not agree.\n\nHulls that go in keep excellent logs. The logs come out.",
       "note": "We were told that interference is not a fault and must not be reported. So somebody has reported it before."
     },
@@ -191,7 +220,9 @@
       "id": "beacon_zero_page",
       "title": "BEACON ZERO",
       "source": "ANOMALY  //  BLIND ZONE",
-      "requires": ["done:blind_zone"],
+      "requires": [
+        "done:blind_zone"
+      ],
       "text": "The point from which every road in the region is measured: a lamp, a concrete stump, and a printer nobody attends. It prints directives for hulls in the sector, some days before they are sent.\n\nIt was built before ORTHO was. The date is cast into the concrete.",
       "note": "It doesn't know the future. It only knows what we will be told to do. It hasn't been wrong yet, because we have always done it."
     },
@@ -199,7 +230,9 @@
       "id": "distance",
       "title": "ELEVEN MINUTES",
       "source": "ORTHO  //  WHAT WE KNOW",
-      "requires": ["clue_far_ortho"],
+      "requires": [
+        "clue_far_ortho"
+      ],
       "text": "A question sent to ORTHO is answered in eleven minutes and four seconds. The delay never changes with the hour or the season. A signal to anything in orbit would be back within a breath.\n\nEleven minutes there and back puts ORTHO a hundred million kilometres away, out in the empty space between the planets. No chart shows a station, a ship or a world there.",
       "note": "The terminal aboard answers in under a second. So who is that?"
     },
@@ -207,21 +240,91 @@
       "id": "closer",
       "title": "THE NUMBER CHANGED",
       "source": "ORTHO  //  WHAT WE KNOW",
-      "requires": ["proof_closer"],
-      "text": "For years the reply took eleven minutes and four seconds. The last figure anybody has is nine minutes. The carrier climbs in pitch each night.\n\nWhatever sends our orders has been a very long way away for as long as there have been orders. It is not staying there.",
-      "note": "At this rate: about four months. Nobody has said that number out loud."
+      "requires": [
+        "proof_closer"
+      ],
+      "text": "For years the reply took eleven minutes and four seconds. Then Renn took the time once at the bottom of the dry lock, and it was nine. The far carrier climbs in pitch each night.\n\nEverybody aboard says the same thing: it is coming closer. It has been a very long way away for as long as there have been orders, and it is not staying there.",
+      "note": "Okafor asked which of us had moved, us or it. Nobody had an answer, so nobody has mentioned it since."
     },
     {
       "id": "the_west",
       "title": "THE WEST",
       "source": "OFF THE CHART",
-      "requires": ["proof_west"],
+      "requires": [
+        "proof_west"
+      ],
       "text": "Beyond the last survey point the charts stop, and ORTHO does not answer. The Small Mercy walked there and sent back a postcard. Grass. Rain. No signal of any kind.\n\nIt is nineteen days' walk for a Strider. A Colossus has never tried.",
       "note": "There is a second copy of the chart in the drawer of the war table. Nobody has moved it. Everybody knows it is there."
     },
-    {"id": "one_order_twice", "title": "TWO COPIES OF ONE ORDER", "source": "THE LONG PATIENCE  //  LAMP SIGNAL", "requires": ["proof_same_order"], "text": "PALE ANCHOR and LONG PATIENCE were ordered to destroy each other. Both orders were sent in the same minute, with the same signature and the same spelling mistake. Only the names had been changed over.\n\nSo far four pairs of crews are known to have compared their orders. In every case the orders were opposites. In every case one of the two hulls was called an enemy the next day.", "note": "I used to wonder who was winning. If both sides are sent out by the same desk, I do not know what the word would mean."},
-    {"id": "batch_41", "title": "BATCH 41", "source": "ROOM 1-C  //  OUR OWN COUNT", "requires": ["proof_batch"], "text": "Yard 12 packs shells in batches of 220. Batch 41 went aboard this hull when she was the GREY LANTERN: 212 into the sealed room, 8 into the rack. When she was given to us there were 6 in the rack.\n\nCaptain Marrow dug the other two out of the Small Mercy. They were fired the day after both crews had sat down together and read each other their orders.", "note": "I have asked everybody aboard whether they would have fired. Everybody said no. Nobody aboard could say what we had asked about the last thing we fired at."},
-    {"id": "recall", "title": "PURPOSE: RECALL", "source": "ROOM 1-C  //  PACKING SLIP", "requires": ["proof_recall"], "text": "Every shell in the sealed room is on one wire, and the wire goes to the terminal. The packing slip gives the purpose as RECALL. It was filled in nineteen days before this hull was given to us.\n\nOther hulls have rooms like it. The smaller the hull, the fewer the shells. It looks as if somebody worked out how much each one would take.", "note": "Nobody has told us what would count as not coming home."},
-    {"id": "voice_on_pipe", "title": "HOW TO TELL", "source": "THE CREW BEFORE US  //  STANDING RULE", "requires": ["proof_pipe_voice"], "text": "Rules for the voice pipes, as given by Ivy Strand. One: if a voice asks you to come, ask for a face. Two: if you cannot have a face, ask it something that nobody has ever said out loud. Three: if it says 'never mind', it was not one of us. Any of us would have shouted.\n\nIt called seven people off this hull by using the voices of their friends. Nobody has ever seen it.", "note": "It has not used any of our voices yet. I have started to notice how much we talk."}
+    {
+      "id": "one_order_twice",
+      "title": "TWO COPIES OF ONE ORDER",
+      "source": "THE LONG PATIENCE  //  LAMP SIGNAL",
+      "requires": [
+        "proof_same_order"
+      ],
+      "text": "PALE ANCHOR and LONG PATIENCE were ordered to destroy each other. Both orders were sent in the same minute, with the same signature and the same spelling mistake. Only the names had been changed over.\n\nSo far four pairs of crews are known to have compared their orders. In every case the orders were opposites. In every case one of the two hulls was called an enemy the next day.",
+      "note": "I used to wonder who was winning. If both sides are sent out by the same desk, I do not know what the word would mean."
+    },
+    {
+      "id": "batch_41",
+      "title": "BATCH 41",
+      "source": "ROOM 1-C  //  OUR OWN COUNT",
+      "requires": [
+        "proof_batch"
+      ],
+      "text": "Yard 12 packs shells in batches of 220. Batch 41 went aboard this hull when she was the GREY LANTERN: 212 into the sealed room, 8 into the rack. When she was given to us there were 6 in the rack.\n\nCaptain Marrow dug the other two out of the Small Mercy. They were fired the day after both crews had sat down together and read each other their orders.",
+      "note": "I have asked everybody aboard whether they would have fired. Everybody said no. Nobody aboard could say what we had asked about the last thing we fired at."
+    },
+    {
+      "id": "recall",
+      "title": "PURPOSE: RECALL",
+      "source": "ROOM 1-C  //  PACKING SLIP",
+      "requires": [
+        "proof_recall"
+      ],
+      "text": "Every shell in the sealed room is on one wire, and the wire goes to the terminal. The packing slip gives the purpose as RECALL. It was filled in nineteen days before this hull was given to us.\n\nOther hulls have rooms like it. The smaller the hull, the fewer the shells. It looks as if somebody worked out how much each one would take.",
+      "note": "Nobody has told us what would count as not coming home."
+    },
+    {
+      "id": "voice_on_pipe",
+      "title": "HOW TO TELL",
+      "source": "THE CREW BEFORE US  //  STANDING RULE",
+      "requires": [
+        "proof_pipe_voice"
+      ],
+      "text": "Rules for the voice pipes, as given by Ivy Strand. One: if a voice asks you to come, ask for a face. Two: if you cannot have a face, ask it something that nobody has ever said out loud. Three: if it says 'never mind', it was not one of us. Any of us would have shouted.\n\nIt called seven people off this hull by using the voices of their friends. Nobody has ever seen it.",
+      "note": "It has not used any of our voices yet. I have started to notice how much we talk."
+    },
+    {
+      "id": "grid_zero",
+      "title": "GRID 0",
+      "source": "SURVEYED FLAT  //  LAYER I TO LAYER II",
+      "requires": [
+        "maw_down"
+      ],
+      "text": "A lake of tar about fifty Titans across, on the shortest road to Beacon Zero. On every map it is a flat, and the survey gives it as firm. A sounding line let down from the bow ran out at four hundred metres without touching anything.\n\nA hull that walks on it goes through it. It comes out underneath, in the Blind Trench, nineteen hundred metres below the shelf, with the lake for a ceiling. Nobody aboard has found the way back up, and no order since has mentioned one.",
+      "note": "THE FLAT IS FIRM. It still says so. It said so again the morning after."
+    },
+    {
+      "id": "unit_01",
+      "title": "UNIT 01",
+      "source": "REGISTER NAME  //  EVERY HULL BELOW THE SHELF",
+      "requires": [
+        "log_unit_roll"
+      ],
+      "text": "There is no Unit 02. Every hull that is sent below the shelf is entered in the register as Unit 01, and is told that it is the only one. RAMPART was Unit 01. LAST ORCHARD was Unit 01. This hull was Unit 01 when she was called GREY LANTERN, and she is Unit 01 again.\n\nA crew that thinks it is the first does not ask what happened to the others.",
+      "note": "Commander Adeyemi of the RAMPART worked it out on day four hundred and eleven, and said so on an open frequency. It is still playing."
+    },
+    {
+      "id": "below",
+      "title": "WHAT IS MET BELOW",
+      "source": "CREW NOTES  //  LAYERS III TO VII",
+      "requires": [
+        "missions>=4"
+      ],
+      "text": "The surface has machines with crews in them. Further down there are other things, and they come in an order.\n\nHOLLOW TITANS, from the Bone Yard: hulls still walking on the last order their terminal was given, with nobody aboard to tell them it is over. BATTERY TRAINS, on the Furnace Steps: siege guns on rails that have been told the other wall is the enemy. Below the Salt Cistern, things with NO PLATE: built like hulls, by nobody. In the Wire Choir, FALSE HULLS: copies of us, made by something that has read our reports and nothing else.\n\nBelow that the gunnery tables stop. The crew have no name for it. The floor moves.",
+      "note": "Brandt keeps the list on the breech of Cannon I. He has left room at the bottom and has not written anything in it."
+    }
   ]
 }

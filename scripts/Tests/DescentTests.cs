@@ -18,7 +18,7 @@ public static class DescentTests
     static TankSim NoLift(string mission) { _broken = true; var s = At(mission); _broken = false; return s; }
 
     /// <summary>A hull that has done everything above the given mission, with stores for any choice, the lift running and these flags set.</summary>
-    static TankSim At(string mission, params string[] flags)
+    internal static TankSim At(string mission, params string[] flags)
     {
         bool keep = CargoLift.StartsMended;
         CargoLift.StartsMended = !_broken;

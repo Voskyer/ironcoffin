@@ -14,6 +14,10 @@ public sealed class SoakLog
     public Stance Stance;
     /// <summary>"days" (still going at the cap), "tours" (as many standing orders done as asked for), "lost", or "hung" (the day would not end).</summary>
     public string End = "days", Why = "";
+    /// <summary>The ending this run reached at the bottom ("" = none) and the hull it had left that day. A run that has an ending is a finished run,
+    /// whatever the player did afterwards: KEEP WALKING does not undo it (v0.30).</summary>
+    public string Ending = "";
+    public float EndingHull;
     public readonly List<Dict> Daily = new();
     /// <summary>The day something first happened: mission_1.., door_3d.., lift, rescue, stewards.</summary>
     public readonly Dictionary<string, int> Reached = new();
@@ -45,7 +49,7 @@ public sealed class SoakLog
         });
     }
 
-    public string Line() => $"seed {Seed} {Tier}/{Stance}: {End}{(Why != "" ? " (" + Why + ")" : "")} day {Days}, missions {Daily.LastOrDefault()?["done"] ?? 0}, crew {Daily.LastOrDefault()?["crew"] ?? 0}, " +
+    public string Line() => $"seed {Seed} {Tier}/{Stance}: {(Ending != "" ? $"ENDING {Ending} day {Reached.GetValueOrDefault("ending")}, then " : "")}{End}{(Why != "" ? " (" + Why + ")" : "")} day {Days}, missions {Daily.LastOrDefault()?["done"] ?? 0}, crew {Daily.LastOrDefault()?["crew"] ?? 0}, " +
         $"lift {(Reached.TryGetValue("lift", out int l) ? "day " + l : "never")}, rescue {(Rescue.Count > 0 ? $"{Rescue["saved"]}/{Rescue["alive"]}" : "none")}, stalled {Stalled}{(Deaths.Count > 0 ? ", dead: " + string.Join("; ", Deaths) : "")}";
 
     public Dict ToDict()
@@ -54,7 +58,7 @@ public sealed class SoakLog
         var count = new Dict(); foreach (var (k, v) in Count) count[k] = v;
         return new Dict
         {
-            ["seed"] = Seed, ["tier"] = Tier.ToString(), ["stance"] = Stance.ToString(), ["end"] = End, ["why"] = Why, ["days"] = Days, ["stalled"] = Stalled, ["stalled_at"] = StalledAt,
+            ["seed"] = Seed, ["tier"] = Tier.ToString(), ["stance"] = Stance.ToString(), ["end"] = End, ["why"] = Why, ["ending"] = Ending, ["ending_hull"] = EndingHull, ["days"] = Days, ["stalled"] = Stalled, ["stalled_at"] = StalledAt,
             ["reached"] = reached, ["count"] = count, ["deaths"] = new Godot.Collections.Array(Deaths.Select(d => (Variant)d)), ["rescue"] = Rescue, ["daily"] = new Godot.Collections.Array(Daily.Select(d => (Variant)d)),
         };
     }

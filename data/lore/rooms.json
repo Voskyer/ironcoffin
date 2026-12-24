@@ -238,7 +238,7 @@
           "text": "The counter on the wall has a stop for every deck. One, two, three. Under the three the paint is worn through to bare metal, where a lot of fingers have pressed a button that is not there. All these shells came up this way. From where?",
           "do": "SEND THE EMPTY CAGE DOWN",
           "hint": "The crew will hear it.",
-          "result": "It passes Deck 3 and keeps going. The cable runs out for eleven minutes. When it comes back up there is a tin mug in it, half full, still hot.",
+          "result": "It passes Deck 3 and keeps going. The cable runs out for a quarter of an hour. When it comes back up there is a tin mug in it, half full, still hot.",
           "effects": {
             "commander": {
               "stress": 6
@@ -559,10 +559,10 @@
             1
           ],
           "title": "GEAR TRAIN",
-          "text": "Every tooth on this wheel is stamped with a serial number. The numbers are not in order. They come from eleven different hulls.",
+          "text": "Every tooth on this wheel is stamped with a serial number. The numbers are not in order. They come from fourteen different hulls.",
           "do": "COPY DOWN THE NUMBERS",
           "hint": "Filed in the dossier as evidence.",
-          "result": "Eleven hulls. You know nine of the names. You walked past them in the dumping ground on your first day.",
+          "result": "Fourteen hulls. Kessler has heard nine of the names, on the radio, on nights when it was only a list being read out.",
           "effects": {
             "flags": [
               "proof_drive"
@@ -571,8 +571,8 @@
               "kind": "LOG",
               "id": "room_drive_serials",
               "source": "ROOM 3-B, DRIVE HALL",
-              "title": "ELEVEN SERIAL NUMBERS",
-              "text": "The legs were built from the legs of eleven other hulls. The oldest number is older than the yard.",
+              "title": "FOURTEEN SERIAL NUMBERS",
+              "text": "The legs were built from the legs of fourteen other hulls. The oldest number is older than the yard.",
               "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
               "note": "What is left of you will walk in something else one day."
             }

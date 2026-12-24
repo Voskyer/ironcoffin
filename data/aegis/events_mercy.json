@@ -73,7 +73,7 @@
       "id": "mercy_falls",
       "when": "scene",
       "title": "ONE STEP",
-      "text": "It takes one step. You do not see it. You feel it come up through both of your own legs, and you see the Small Mercy, quite suddenly, be flat. Then there are nine seconds with nothing in them. Then the next step, further off. Then nine seconds. The white drains out of the tube, and the stars come back, a few at a time, in the shape of something walking away. It never fired. It never made a sound. On 117.6 somebody is tapping: two short, one long. {radar} has a gauge on her core. It is climbing. 'Ninety seconds,' says {radar}. 'About ninety seconds.'",
+      "text": "It takes one step. You do not see it. You feel it come up through both of your own legs, and you see the Small Mercy, quite suddenly, be flat. Then there are nine seconds with nothing in them. Then the next step, further off. Then nine seconds. The white drains out of the tube, and the stars come back, a few at a time, from the bottom of the sky upwards, until none are missing. It never fired. It never made a sound. On 117.6 somebody is tapping: two short, one long. {radar} has a gauge on her core. It is climbing. 'Ninety seconds,' says {radar}. 'About ninety seconds.'",
       "voices": [
         {
           "who": "tanaka",
@@ -157,7 +157,7 @@
         {
           "label": "FIND THEM A BED",
           "hint": "A plate each, every day. They will work. Compliance -6",
-          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. The goat was first on the lift, and first off it.",
+          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. Somebody has already found the kettle without being shown where it is.",
           "effects": {
             "compliance": -6,
             "alignment": -6,
@@ -216,7 +216,7 @@
         {
           "label": "REPORT THEM TO ORTHO",
           "hint": "+12 compliance, -10 trust",
-          "text": "PERSONS WITHOUT A HULL WILL BE COLLECTED, it prints, nine minutes later. A vehicle comes. It has no windows and nobody gets out of it. They walk up the ramp by themselves, because you asked them to. One of them turns round to wave, and does not know what to do with the hand.",
+          "text": "PERSONS WITHOUT A HULL WILL BE COLLECTED, it prints, {delay} minutes later. A vehicle comes. It has no windows and nobody gets out of it. They walk up the ramp by themselves, because you asked them to. One of them turns round to wave, and does not know what to do with the hand.",
           "effects": {
             "compliance": 12,
             "alignment": 10,
@@ -248,7 +248,7 @@
         {
           "label": "FIND THEM A BED",
           "hint": "A plate each, every day. They will work. Compliance -6",
-          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. The goat was first on the lift, and first off it.",
+          "text": "Pereira has the soup on before you have finished the sentence. There is an argument about who gives up which blanket, and it is the best argument there has been aboard for months. Somebody has already found the kettle without being shown where it is.",
           "effects": {
             "compliance": -6,
             "alignment": -6,
@@ -307,7 +307,7 @@
         {
           "label": "REPORT THEM TO ORTHO",
           "hint": "+12 compliance, -10 trust",
-          "text": "PERSONS WITHOUT A HULL WILL BE COLLECTED, it prints, nine minutes later. A vehicle comes. It has no windows and nobody gets out of it. They walk up the ramp by themselves, because you asked them to. One of them turns round to wave, and does not know what to do with the hand.",
+          "text": "PERSONS WITHOUT A HULL WILL BE COLLECTED, it prints, {delay} minutes later. A vehicle comes. It has no windows and nobody gets out of it. They walk up the ramp by themselves, because you asked them to. One of them turns round to wave, and does not know what to do with the hand.",
           "effects": {
             "compliance": 12,
             "alignment": 10,

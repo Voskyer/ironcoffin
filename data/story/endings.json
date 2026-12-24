@@ -33,7 +33,7 @@
         "became_relay"
       ],
       "text": "THE RELAY THANKS YOU FOR YOUR VOICE. IT FITS.",
-      "claim": "Command is seven light years away.",
+      "claim": "COMMAND SPEAKS TO YOU FROM ORBIT.",
       "note": "Command is whoever holds the microphone. Today that is us.",
       "epilogue": "Hale read what was printed, and a hundred and eleven crews believed it. In time the microphone stopped being warm, and Hale stopped noticing which words came from Hale."
     },
@@ -67,11 +67,12 @@
       "id": "witness",
       "title": "The dossier",
       "requires": [
-        "proof>=6"
+        "proof>=20",
+        "day>=12"
       ],
-      "text": "YOUR DOSSIER NOW CONTAINS SIX ITEMS WE DID NOT ISSUE. PLEASE STOP NOTICING THINGS.",
+      "text": "YOUR DOSSIER NOW CONTAINS TWENTY ITEMS WE DID NOT ISSUE. PLEASE STOP NOTICING THINGS.",
       "claim": "There is nothing to find.",
-      "note": "Six separate proofs. It lies about the air, the hull, the war and the count. We have it in writing.",
+      "note": "Twenty separate proofs. It lies about the air, the hull, the war and the count. We have it in writing.",
       "epilogue": "What they left was the dossier: page after page of what the terminal said beside what they saw. The next crew found it behind a Deck 2 plate, under the tally marks."
     },
     {
@@ -139,6 +140,7 @@
       "title": "Two hulls",
       "requires": [
         "ally_free",
+        "!mercy_down",
         "clue_far_ortho",
         "missions>=3"
       ],
@@ -297,6 +299,30 @@
     },
     {
       "requires": [
+        "four_stood"
+      ],
+      "text": "On the top step of the Furnace Steps a Bastion is still standing where both batteries can see her, with her lamps on."
+    },
+    {
+      "requires": [
+        "four_at_yard"
+      ],
+      "text": "On the slip at Yard 12 there is a cooking fire under a hull that is half plated, and somebody is reading her welds."
+    },
+    {
+      "requires": [
+        "aid_helped"
+      ],
+      "text": "There is a red lamp on a pole, one landing lower than it used to be."
+    },
+    {
+      "requires": [
+        "aid_left"
+      ],
+      "text": "Tanaka never did find the red lamp again."
+    },
+    {
+      "requires": [
         "patience_carries"
       ],
       "text": "Somewhere above, the LONG PATIENCE is still reading it out to every hull she meets."
@@ -380,6 +406,37 @@
         "proof_hull_count"
       ],
       "text": "They had been told once how many hulls there were. It was the number Arden gave, to the hull."
+    },
+    {
+      "requires": [
+        "log_open",
+        "!log_sealed"
+      ],
+      "text": "The drum behind the terminal was still turning, with Kessler's wire on it. It had written all of this down before it happened."
+    },
+    {
+      "requires": [
+        "log_sealed"
+      ],
+      "text": "The casing behind the terminal was sealed with the proper wax. Kessler had the wire in her breast pocket the whole time."
+    },
+    {
+      "requires": [
+        "fisher_stays"
+      ],
+      "text": "Abel Crane had come all the way down, and was the only one of them who was good at not going any further."
+    },
+    {
+      "requires": [
+        "hollow_stood_down"
+      ],
+      "text": "In the Bone Yard a Colossus is kneeling in the one space that was empty, relieved, with her lamps out."
+    },
+    {
+      "requires": [
+        "reader_tape"
+      ],
+      "text": "Between two racks in the Wire Choir an old woman is playing dance music, side one, to four thousand hulls."
     }
   ]
 }

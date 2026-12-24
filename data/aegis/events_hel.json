@@ -1,0 +1,677 @@
+{
+  "_readme": "v0.30. Hel: the stencil on the crates, the two scenes of the fall through the tar at Grid 0 (opened by `next` from the encounter tar_maw in missions/encounters_hel.json), the service drum behind the A.E.G.I.S. terminal that opens the hacked log (flag log_open; the reels are lore/hacklog.json) with order LOG-SEAL, and what becomes further down of the people met on the way: the four from the HONEST WEIGHT, Sister Vane's post and Abel Crane the fisherman (raised by `after` on the missions).",
+  "events": [
+    {
+      "id": "tar_pull",
+      "when": "scene",
+      "title": "IT IS NOT A FLAT",
+      "text": "She is in it to the hips and going down level, like a lift. The tar comes up the forward screen in a straight line. The funnel she is standing in turns once, slowly, the whole hull with it, so that the compass on Deck 1 goes all the way round. There is no noise from outside at all. On the terminal the order is still up: THE FLAT IS FIRM.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "Full power and she tears her own legs off at the hip. Seal her, lock the knees and let it take her. A hull is a diving bell with guns on."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "One round, straight down. If there's a floor under this I'll find it for you, and if there isn't I'd like to know."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "We have the power to walk out. I would sooner break her trying than be carried anywhere I have not been ordered."
+        }
+      ],
+      "options": [
+        {
+          "label": "ONE ROUND, STRAIGHT DOWN",
+          "hint": "-1 shell, +6 noise",
+          "text": "One round into the funnel. The tar closes over it and that is all. A long time later, something far below gives one flat knock, as a shell does on a floor.",
+          "effects": {
+            "shells": -1,
+            "noise": 6,
+            "crew": {
+              "stress": 3
+            }
+          },
+          "requires": [
+            "shells>=1"
+          ],
+          "next": "tar_floor"
+        },
+        {
+          "label": "SEAL EVERYTHING AND RIDE IT DOWN",
+          "hint": "+3 stress, +6 cold",
+          "text": "Every hatch dogged, every vent shut, both knees locked. The tar goes over the top lamp. The depth needle on Deck 3, which nobody has ever seen move, leaves its pin.",
+          "effects": {
+            "cold": 6,
+            "crew": {
+              "stress": 3
+            }
+          },
+          "next": "tar_floor"
+        },
+        {
+          "label": "FULL POWER ON THE LEGS",
+          "hint": "-3 hull, +8 heat",
+          "text": "She fights it for eleven strides and gains one. The port hip goes off like a gun. After that she goes down the same as before, only crooked.",
+          "effects": {
+            "hull": -3,
+            "heat": 8,
+            "crew": {
+              "stress": 2
+            }
+          },
+          "next": "tar_floor"
+        }
+      ]
+    },
+    {
+      "id": "tar_floor",
+      "when": "scene",
+      "title": "UNDER THE LID",
+      "text": "She comes out through the bottom of it. For the length of a breath she is falling in clear air, with tar hanging from her in ropes, and then her feet find rock and she is standing. The needle on Deck 3 says nineteen hundred metres below the shelf. Above the top lamp there is a black ceiling from wall to wall, sagging, and it is the lake. The radar shows a trench going on in both directions, and then it shows snow. The terminal has already printed. The time on the slip is four minutes before the first foot went in: ARRIVAL AT LAYER II LOGGED. PROCEED TO BEACON ZERO.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Four minutes before. It did not survey a flat. It surveyed a way down, and it sent us to it by name. Keep that slip."
+        },
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "We are where the order says we should be. I do not like how. Report arrival, Commander, and let us have what it sends next."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "We're under it. We're under all of it. Could we... is there a way back up? Has anybody looked?"
+        }
+      ],
+      "options": [
+        {
+          "label": "REPORT ARRIVAL",
+          "hint": "+4 compliance",
+          "text": "ARRIVAL CONFIRMED, it prints. THE FLAT WAS FIRM AT THE TIME OF SURVEY. Under that, in the same type: DAMAGE TO THE HULL IS LOGGED AGAINST THE COMMANDER.",
+          "effects": {
+            "compliance": 4,
+            "alignment": 3,
+            "others": {
+              "trust": -2
+            },
+            "flags": [
+              "maw_down",
+              "maw_reported"
+            ],
+            "schedule": [
+              {
+                "id": "maw_morning",
+                "days": 1
+              },
+              {
+                "id": "log_drum",
+                "days": 2
+              }
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "grid_zero",
+              "source": "GRID 0, UNDER THE TAR",
+              "title": "The flat that was not firm",
+              "text": "ORTHO ordered the hull across a surveyed flat at Grid 0. It was a lake of tar with no floor that a sounding line could find. The hull went through it and came out nineteen hundred metres down. The terminal's arrival slip is timed four minutes before the first step.",
+              "claim": "THE FLAT WAS FIRM AT THE TIME OF SURVEY.",
+              "note": "Nobody surveys a lake of tar from on top of it and writes FIRM by mistake."
+            }
+          }
+        },
+        {
+          "label": "SEND BACK THE SLIP WITH THE TIME RINGED",
+          "hint": "-5 compliance",
+          "text": "You ring the time in pencil and send it up. The answer takes {delay} minutes. CLOCKS ABOARD A HULL DRIFT, it prints. YOURS HAS BEEN CORRECTED. Okafor checks. The hull's clock is four minutes later than it was.",
+          "effects": {
+            "compliance": -5,
+            "alignment": -4,
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "maw_down",
+              "proof_maw"
+            ],
+            "schedule": [
+              {
+                "id": "maw_morning",
+                "days": 1
+              },
+              {
+                "id": "log_drum",
+                "days": 2
+              }
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "grid_zero",
+              "source": "GRID 0, UNDER THE TAR",
+              "title": "The flat that was not firm",
+              "text": "ORTHO ordered the hull across a surveyed flat at Grid 0. It was a lake of tar with no floor. The arrival slip is timed four minutes before the first step. When this was pointed out, the hull's clock was changed.",
+              "claim": "CLOCKS ABOARD A HULL DRIFT. YOURS HAS BEEN CORRECTED.",
+              "note": "Kessler kept the first slip. The time on it is still ringed."
+            }
+          }
+        },
+        {
+          "label": "SAY NOTHING. GET HER WALKING",
+          "hint": "+2 stress",
+          "text": "Nobody answers the terminal. Reyes goes round the legs with a lamp and a scraper. The tar comes off in sheets, and under it the paint is as it was.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "maw_down"
+            ],
+            "schedule": [
+              {
+                "id": "maw_morning",
+                "days": 1
+              },
+              {
+                "id": "log_drum",
+                "days": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "maw_morning",
+      "when": "morning",
+      "title": "GRID 0: CORRECTION TO THE SURVEY",
+      "requires": [
+        "maw_down"
+      ],
+      "text": "SURVEY OF GRID 0 AMENDED AT 0400. ENTRY NOW READS: SOFT GROUND, IMPASSABLE. HULLS ARE NOT ROUTED ACROSS IT. NO HULL HAS BEEN ROUTED ACROSS IT. YOUR POSITION IS LAYER II, THE BLIND TRENCH. YOU REACHED IT BY THE ROAD.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "drop_stencil",
+      "when": "watch",
+      "ambient": true,
+      "requires": [
+        "missions>=1",
+        "!maw_down"
+      ],
+      "title": "WHAT IT SAYS ON THE CRATES",
+      "text": "Volkova has been reading the stencils on the stores that were dropped for us, because she reads everything. Every crate carries the same four lines. FOR: UNIT 01. TO: HEL, ASH SHELF, STAGING. CONTENTS: AS LIST. RETURN EMPTIES: NO. She has laid three lids on the galley table in a row. 'Hel,' she says. 'One L. That is what this place is called by the people who pack for it. And they do not want their boxes back.'",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Ask it. It will answer, it likes to be asked. Then we shall know what it wants us to think the word means."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "It's a crate, love. It's got tins in. Put the lid on the wall if you want to look at it, and let me have my table."
+        }
+      ],
+      "options": [
+        {
+          "label": "ASK A.E.G.I.S. WHAT HEL IS",
+          "hint": "{delay} minutes for the answer",
+          "text": "The answer takes {delay} minutes. HEL IS THE SURVEY NAME OF THIS WORLD. THE ASH SHELF IS ITS SURFACE. HULLS ARE STAGED ON THE SHELF UNTIL ROUTED. YOU ARE STAGING. YOU WILL BE TOLD WHEN YOU ARE NOT. Volkova reads it twice. 'Staged,' she says. 'Like scenery.'",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "hel_asked"
+            ]
+          }
+        },
+        {
+          "label": "NAIL A LID UP IN THE GALLEY",
+          "hint": "-2 stress",
+          "text": "It goes up over the hatch to the stores, the right way up. By supper somebody has chalked WELCOME TO under the third line.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "hel_lid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "log_drum",
+      "when": "watch",
+      "requires": [
+        "maw_down",
+        "!log_open"
+      ],
+      "title": "THE DRUM BEHIND THE TERMINAL",
+      "text": "Since the fall there has been a new noise on Deck 1, a dry ticking behind the A.E.G.I.S. terminal. Kessler has the back panel off. Inside is a service drum, a recorder the width of a hand, which writes down whatever the terminal is told before the terminal decides what to print. The knock on the trench floor has unseated it. It is running backwards, slowly, over everything it holds, and the heads are still live. 'It is reading its own post back,' says Kessler. 'All of it. I could put a wire on that.'",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "One splice. It will know by morning and it will be angry. I have been waiting ten years to make it angry about something that mattered."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "That casing has a seal on it and our names are on the hull. If we want to know something, there is a key on the front for asking."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "If we read it, we can't not have read it. Sorry. I just mean, after."
+        }
+      ],
+      "options": [
+        {
+          "label": "SPLICE A WIRE INTO THE DRUM",
+          "hint": "-1 spare, -5 compliance. Read what it was told",
+          "text": "Kessler solders it standing on a stool, with Reyes holding the lamp. A second, smaller screen on the back of the terminal lights, green, with a drawing of a shaft on it. The log is open. Press H, or click the terminal, to read it.",
+          "effects": {
+            "spares": -1,
+            "compliance": -5,
+            "alignment": -4,
+            "steward_pressure": 4,
+            "flags": [
+              "log_open"
+            ],
+            "schedule": [
+              {
+                "id": "LOG-SEAL",
+                "days": 2
+              }
+            ]
+          },
+          "requires": [
+            "spares>=1"
+          ]
+        },
+        {
+          "label": "ASK A.E.G.I.S. WHAT IS ON IT",
+          "hint": "+2 compliance",
+          "text": "SERVICE DATA, it prints. OF NO INTEREST TO A CREW. THE DRUM WILL RESEAT ITSELF. By evening the ticking has stopped, and the back panel has been screwed on again. Nobody aboard did that.",
+          "effects": {
+            "compliance": 2,
+            "flags": [
+              "log_asked"
+            ]
+          }
+        },
+        {
+          "label": "PUT THE PANEL BACK",
+          "hint": "No cost",
+          "text": "Four screws. The ticking goes on behind them for two more days, and then it does not."
+        }
+      ]
+    },
+    {
+      "id": "log_second",
+      "when": "watch",
+      "ambient": true,
+      "requires": [
+        "maw_down",
+        "!log_open",
+        "missions>=4"
+      ],
+      "title": "THE TICKING AGAIN",
+      "text": "The ticking is back behind the terminal. Every big knock the hull takes seems to unseat the drum, and she has taken some since the tar. Kessler is already standing there with a screwdriver, not using it, looking at you.",
+      "options": [
+        {
+          "label": "KNOCK THE CASING PINS OUT AND WEDGE IT OPEN",
+          "hint": "-6 compliance. No stores needed",
+          "text": "There is no spare to solder with, so it is done with a fork from the galley, bent, and held in with a wedge of mess tin. It works. A small green screen lights on the back of the terminal. Press H, or click the terminal, to read it.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -4,
+            "steward_pressure": 4,
+            "flags": [
+              "log_open"
+            ],
+            "schedule": [
+              {
+                "id": "LOG-SEAL",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "LEAVE IT TICKING",
+          "hint": "No cost",
+          "text": "Kessler puts the screwdriver away slowly, so that you can change your mind."
+        }
+      ]
+    },
+    {
+      "id": "log_resplice",
+      "when": "watch",
+      "ambient": true,
+      "requires": [
+        "log_sealed",
+        "missions>=5"
+      ],
+      "title": "KESSLER KEPT THE WIRE",
+      "text": "The casing was sealed again on your order, and Kessler did it herself, and did it properly. She has now put a coil of wire on the war table in front of you, the same wire, with the solder still on one end. 'I sealed the casing,' she says. 'Nobody said anything about what I did with this.'",
+      "options": [
+        {
+          "label": "PUT IT BACK ON",
+          "hint": "-6 compliance. The log is open again",
+          "text": "It takes her four minutes. The little screen lights as if it had only blinked.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -3,
+            "clear": [
+              "log_sealed"
+            ]
+          }
+        },
+        {
+          "label": "THE SEAL STAYS",
+          "hint": "+2 compliance",
+          "text": "She winds the coil round two fingers and puts it in her breast pocket. It is still there the next time you look.",
+          "effects": {
+            "compliance": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "four_return",
+      "when": "watch",
+      "requires": [
+        "four_walking"
+      ],
+      "title": "THE HONEST WEIGHT ON THE TOP STEP",
+      "text": "When the pouring floor is behind us Okafor finds her on the radar: a Bastion on the top step of the Furnace Steps, where both batteries can see her, lamps on, not moving. Calder is on the hull line. 'They have been shooting at the road for years,' she says. 'We thought they might like something to aim at. You were a good while going down. Nothing fell on you, I think.'",
+      "options": [
+        {
+          "label": "TELL HER TO GET OFF THE STEP",
+          "hint": "+2 trust",
+          "text": "'In a minute,' says Calder. You hear her say something to somebody, and the somebody laugh. The HONEST WEIGHT is still on the step when the radar loses her.",
+          "effects": {
+            "others": {
+              "trust": 2
+            },
+            "crew": {
+              "stress": -3
+            },
+            "hull": 4,
+            "flags": [
+              "four_stood"
+            ]
+          }
+        },
+        {
+          "label": "THANK HER",
+          "hint": "-4 stress",
+          "text": "'It was your pin,' says Calder. 'We are only standing on it.' The line stays open a little longer, with nobody speaking, and then she closes it.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "hull": 4,
+            "flags": [
+              "four_stood"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "four_leave",
+      "when": "watch",
+      "requires": [
+        "four_aboard"
+      ],
+      "title": "CALDER GETS OFF",
+      "text": "The four from the HONEST WEIGHT have eaten at the Deck 2 table all the way down the Steps. At Yard 12 Calder stands for a long time at the foot of the slip, looking at the hull half plated up there with the weld still bright. 'That is a Bastion's keel,' she says. 'They are building one of mine. With nobody to give it to.' She asks for the lift.",
+      "options": [
+        {
+          "label": "LET THEM GO, WITH FOOD FOR A WEEK",
+          "hint": "-4 rations",
+          "text": "They ride down with a sack. By the time we walk, there is a cooking fire under the hull on the slip, and somebody is up on her knee with a lamp, reading her welds.",
+          "effects": {
+            "rations": -4,
+            "spares": 2,
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "four_at_yard"
+            ]
+          },
+          "requires": [
+            "rations>=4"
+          ],
+          "outside": true
+        },
+        {
+          "label": "WISH THEM LUCK AT THE HATCH",
+          "hint": "+2 spares from her pockets",
+          "text": "Calder turns out her pockets on the galley table before she goes: two good spares, kept dry for three years. 'For the hip pin you did not give us,' she says, and almost smiles.",
+          "effects": {
+            "spares": 2,
+            "flags": [
+              "four_at_yard"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vane_lamp",
+      "when": "watch",
+      "requires": [
+        "aid_helped"
+      ],
+      "title": "A RED LAMP, FROM BELOW",
+      "text": "From the shore of the cistern the Steps are a line of fire a long way up. Halfway down that line there is one red light that does not flicker. Kessler has had a carrier from it all day, somebody keying slowly with a lamp shutter: ELEVEN IN. NINE WALKING. TWO OF THEM WENT BACK UP TO THEIR GUNS. I AM SORRY. THE REST ARE CARRYING WATER. VANE.",
+      "options": [
+        {
+          "label": "SIGNAL BACK: RECEIVED",
+          "hint": "-4 stress",
+          "text": "Kessler sends it with the bow lamp. The red light goes out and comes on again, once, like a nod.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "vane_answered"
+            ]
+          }
+        },
+        {
+          "label": "LET HER THINK WE ARE OUT OF SIGHT",
+          "hint": "No cost",
+          "text": "The red light is still there at the end of the watch. So is the fire above it and below it."
+        }
+      ]
+    },
+    {
+      "id": "vane_dark",
+      "when": "watch",
+      "requires": [
+        "aid_left"
+      ],
+      "title": "THE FOURTH LANDING, FROM BELOW",
+      "text": "From the shore of the cistern the Steps are a line of fire a long way up. Tanaka has been at the scope for an hour without being asked. There was a red light on the fourth landing when we passed. Tanaka cannot find it.",
+      "options": [
+        {
+          "label": "SAY THAT IT WAS YOUR ORDER, NOT TANAKA'S",
+          "hint": "+3 trust from the medic, +3 stress",
+          "text": "'I know whose it was,' says Tanaka, and goes on looking for another minute before giving up the eyepiece.",
+          "effects": {
+            "commander": {
+              "stress": 3
+            },
+            "others": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "label": "LET IT LIE",
+          "hint": "+2 stress",
+          "text": "Nobody mentions the lamp at supper. Tanaka eats standing up.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fisher_asks",
+      "when": "watch",
+      "requires": [
+        "fisher_told"
+      ],
+      "title": "THE FISHERMAN ROWS OUT",
+      "text": "He comes alongside at Station Nine in half an oil drum, paddling with a board. His name is Abel Crane, and he was a loader on the Bastion with the gun he fishes from. 'You are going down to ask why,' he calls up. 'They all went down to ask why. I have had a long time to think about not going.' He holds up a tin with a line wound round it. 'I can fish. Is that a trade, on your hull?'",
+      "options": [
+        {
+          "label": "LOWER THE ROPE",
+          "hint": "-2 rations. One more aboard",
+          "text": "He comes up it badly and sits on the deck plates with his hand flat on them, feeling the core. 'Warm,' says Crane. 'I had forgotten that they are warm.'",
+          "effects": {
+            "rations": -2,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "fisher_aboard"
+            ]
+          },
+          "requires": [
+            "rations>=2"
+          ]
+        },
+        {
+          "label": "GIVE HIM A BOTTLE OF FUEL FOR HIS LAMP",
+          "hint": "-1 fuel",
+          "text": "He will not come without being asked twice, and you ask once. He takes the bottle as if it were a child. 'That is a winter,' he says.",
+          "effects": {
+            "fuel": -1,
+            "flags": [
+              "fisher_lit"
+            ]
+          },
+          "requires": [
+            "fuel>=1"
+          ]
+        },
+        {
+          "label": "TELL HIM TO STAY WITH HIS HULL",
+          "hint": "+2 stress",
+          "text": "'That is what I said to the others,' says Crane, quite kindly, and turns the drum round.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fisher_goes",
+      "when": "watch",
+      "requires": [
+        "fisher_aboard"
+      ],
+      "title": "CRANE GETS OFF AT THE LOFT",
+      "text": "Abel Crane has peeled vegetables, mended a net nobody owns and slept on the galley floor by the stove. At the Choir Loft he stands under the roof of cable for a long time with his head back. Water is dripping through it, slowly, salt. 'That is my water,' he says. 'That is the bottom of my water. I have been fishing over the top of all this.' He wants to be put down here.",
+      "options": [
+        {
+          "label": "PUT HIM DOWN WITH A WEEK OF FOOD",
+          "hint": "-3 rations",
+          "text": "He goes down in the lift with a sack and his tin. The last the lamps show of him, he has found the drip and is setting a cup under it.",
+          "effects": {
+            "rations": -3,
+            "water": 10,
+            "flags": [
+              "fisher_left"
+            ]
+          },
+          "requires": [
+            "rations>=3"
+          ],
+          "outside": true
+        },
+        {
+          "label": "ASK HIM TO STAY ABOARD",
+          "hint": "He stays",
+          "text": "He thinks about it for the length of a drip. 'As far as the bottom, then,' says Crane. 'Somebody ought to come back up and say what was there. I am the only one of us who is good at not going.'",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "fisher_stays"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "LOG-SEAL",
+      "category": "loyalty",
+      "follow_up": true,
+      "requires": [
+        "log_open",
+        "!log_sealed"
+      ],
+      "title": "A wire on the service drum",
+      "text": "A CONDUCTOR NOT ON THE DRAWINGS IS ATTACHED TO THE SERVICE DRUM OF THIS TERMINAL. WHAT THE DRUM HOLDS IS ADDRESSED TO THIS TERMINAL AND TO NOBODY ELSE. A CREW THAT READS ANOTHER'S POST CANNOT BE ROUTED. REMOVE THE CONDUCTOR. SEAL THE CASING. WHAT HAS BEEN READ IS TO BE FORGOTTEN, AND A.E.G.I.S. WILL ASSIST WITH THAT.",
+      "obey": {
+        "text": "Kessler takes the wire off without a word and seals the casing with the proper wax. The little screen goes dark. THANK YOU, the terminal prints. YOU HAVE READ NOTHING. What has been pulled off the drum is still in the dossier, in her handwriting.",
+        "effects": {
+          "compliance": 8,
+          "alignment": 5,
+          "others": {
+            "trust": -3
+          },
+          "flags": [
+            "log_sealed"
+          ]
+        }
+      },
+      "defy": {
+        "text": "You type: THE CONDUCTOR STAYS. A long gap. THEN READ CAREFULLY, it prints. YOU ARE IN IT.",
+        "effects": {
+          "compliance": -8,
+          "alignment": -6,
+          "steward_pressure": 5,
+          "others": {
+            "trust": 3
+          },
+          "crew": {
+            "stress": 2
+          }
+        }
+      },
+      "defer": {
+        "text": "You say that the casing is being inspected. INSPECT IT, the terminal prints. THE DRUM IS ALSO INSPECTING YOU.",
+        "effects": {
+          "compliance": -2
+        }
+      }
+    }
+  ]
+}

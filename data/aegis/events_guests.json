@@ -105,8 +105,8 @@
         "mercy_aboard",
         "mercy_saved_renn"
       ],
-      "title": "NINE MINUTES FOR A SMALL QUESTION",
-      "text": "Renn has been timing the terminal. She has filled four pages. 'Ask it something small,' she says. {survivor} types: HOW MUCH WATER IS THERE? The answer comes at once. 'Now ask it how many people there are aboard.'\n\n{survivor} types it. Nothing comes. Renn lays her watch on the desk, and everybody finds somewhere to sit. Nine minutes later it prints: 9. 'It knows about the water by itself,' says Renn. 'But it had to go and ask somebody about us.'",
+      "title": "A SLOW ANSWER TO A SMALL QUESTION",
+      "text": "Renn has been timing the terminal. She has filled four pages. 'Ask it something small,' she says. {survivor} types: HOW MUCH WATER IS THERE? The answer comes at once. 'Now ask it how many people there are aboard.'\n\n{survivor} types it. Nothing comes. Renn lays her watch on the desk, and everybody finds somewhere to sit. It is {delay} minutes before it prints: 9. 'It knows about the water by itself,' says Renn. 'But it had to go and ask somebody about us.'",
       "voices": [
         {
           "who": "reyes",
@@ -141,7 +141,7 @@
               "id": "slow_questions",
               "source": "RENN, SIGNALS, SMALL MERCY",
               "title": "WHICH QUESTIONS ARE SLOW",
-              "text": "The terminal answers at once about water, heat, coolant and the date. It takes nine minutes to answer anything about people: who, how many, and why.",
+              "text": "The terminal answers at once about water, heat, coolant and the date. It takes {delay} minutes to answer anything about people: who, how many, and why.",
               "claim": "A.E.G.I.S. IS ABOARD. A.E.G.I.S. ANSWERS YOU ITSELF.",
               "note": "So the terminal runs the hull. Something else runs us."
             }
@@ -150,7 +150,7 @@
         {
           "label": "ASK IT HOW MANY PEOPLE THERE ARE REALLY",
           "hint": "+5 stress, -2 compliance",
-          "text": "Eighteen minutes, this time. There and back, twice. It prints: YOU TELL US. Renn writes that down as well. Her hand is not quite steady.",
+          "text": "Twice as long, this time. There and back, and there and back again. It prints: YOU TELL US. Renn writes that down as well. Her hand is not quite steady.",
           "effects": {
             "compliance": -2,
             "crew": {
@@ -410,7 +410,7 @@
         {
           "label": "SAY NOTHING. LET THE LEVEL RISE",
           "hint": "+3 water, -3 trust. The guests sink",
-          "text": "Nobody mentions it. The level goes up a little every night. The people from the Small Mercy grow slower on the ladders, and are always the first to say that they are fine.",
+          "text": "Nobody mentions it. The level goes up a little every night. The people from the Small Mercy grow slower on their feet, and are always the first to say that they are fine.",
           "effects": {
             "water": 3,
             "others": {

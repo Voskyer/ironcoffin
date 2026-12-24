@@ -76,9 +76,9 @@ public sealed partial class TankSim
         if (Events.Count > 0) return;
         var m = March;
         int owed = m.Mission.Least - m.Met;
-        bool sure = owed > 0 && m.WatchesLeft <= owed + 1;
+        bool sure = owed > 0 && m.WatchesLeft <= owed + 1 || !m.Down; // what takes her down does not wait for the dice
         if (Roll() >= ground.Risk * m.RiskFactor * (m.Calm > 0 ? 0.35f : 1f) && !sure) return;
-        var met = m.Mission.First.Where(id => !m.Used.Contains(id)).Select(id => RouteData.Encounters.First(e => e.Id == id)).FirstOrDefault()
+        var met = RouteData.Encounters.FirstOrDefault(e => !m.Down && e.Id == m.Mission.Lure) ?? m.Mission.First.Where(id => !m.Used.Contains(id)).Select(id => RouteData.Encounters.First(e => e.Id == id)).FirstOrDefault()
             ?? StoryData.Pick(this, RouteData.Encounters.Where(e => Belongs(e) && !m.Used.Contains(e.Id) && (e.Ground.Length == 0 || e.Ground.Contains(ground.Id)) && !(e.Kind == "enemy" && Threat.Active) && e.Fits(this)));
         if (met == null) return;
         m.Used.Add(met.Id);
@@ -108,8 +108,10 @@ public sealed partial class TankSim
         foreach (var o in kept)
             Offer(card, o, () =>
             {
+                string said = Fill(o.Text);
                 Effects.Apply(this, o.Effects);
-                return Fill(o.Text);
+                if (StoryData.Event(o.Next) is { } next) card.Then = StoryData.Card(this, next); // v0.30: a road event may lead straight into a written scene
+                return said;
             });
         // a voice for one of the guns is a voice for the fight
         return Council.Weigh(this, card, e.Voices.Select(v => v with { Favours = e.Options[v.Favours].Gun != "" ? 0 : kept.IndexOf(e.Options[v.Favours]) + (fight ? 1 : 0) }));
@@ -136,7 +138,7 @@ public sealed partial class TankSim
 
     // ---------- sectors where the instruments fail ----------
     /// <summary>Is the radar drowned in interference this watch? Settled by the sector and the hour, so it is the same after loading a save.</summary>
-    public bool RadarJammed => March.Mission is { Blind: > 0 } m && March.Mix(March.RunSeed, "blind", Day * 4 + Watch) / 11 % 100 < m.Blind;
+    public bool RadarJammed => March.Mission is { Blind: > 0 } m && March.Down && March.Mix(March.RunSeed, "blind", Day * 4 + Watch) / 11 % 100 < m.Blind;
     bool _wasJammed;
 
     /// <summary>Tell the crew when the picture goes and when it comes back.</summary>

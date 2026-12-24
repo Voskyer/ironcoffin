@@ -13,7 +13,7 @@ public static class Conditions
     static readonly Regex Test = new(@"^([a-z_]+)(<=|>=|==|<|>)(-?\d+(?:\.\d+)?)$", RegexOptions.Compiled);
     public static readonly string[] Words = { "abandoned", "no_abandoned", "rogue", "quota", "silent", "radar_contact", "stewards_awake", "stewards_asleep", "stewards_known", "last_obeyed", "last_defied", "has_radio", "has_scope", "walking", "halted", "on_range", "at_stations", "standing_down", "radar_jammed", "alone", "lift_fixed" };
     public static readonly string[] Numbers =
-        { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks", "ammo", "spares", "fuel", "noise", "cold", "missions", "tour", "road_left", "halts_made" };
+        { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks", "ammo", "spares", "fuel", "noise", "cold", "missions", "tour", "road_left", "halts_made", "layer", "reels" };
     /// <summary>Numbers about whoever is speaking.</summary>
     public static readonly string[] Personal = { "their_trust", "their_resentment", "their_stress", "their_strain", "their_health", "their_stage" };
     static readonly string[] Prefixes = { "track", "alive", "lost", "belief", "mission", "done" };
@@ -82,7 +82,7 @@ public static class Conditions
         "day" => s.Day, "compliance" => s.Compliance, "alignment" => s.Story.Alignment, "hull" => s.Hull, "heat" => s.Heat,
         "rations" => s.Rations, "water" => s.Water, "crew" => s.Living.Count(), "lost" => s.Lost.Count(), "proof" => s.Story.Proofs,
         "friction" => s.TopRivals() is { } r ? s.Story.FrictionOf(r.a.Id, r.b.Id) : 0f, "stage" => (int)s.Story.Stage,
-        "coolant" => s.Coolant, "shells" => s.Shells, "morale" => s.Morale, "medkits" => s.Medkits, "batteries" => s.Batteries, "tapes" => s.Tapes, "pucks" => s.Pucks, "ammo" => s.Ammo, "spares" => s.SpareParts, "fuel" => s.Fuel, "noise" => s.Noise, "cold" => s.Cold, "missions" => s.March.Done.Count, "tour" => s.March.Tour, "road_left" => s.March.WatchesLeft, "halts_made" => s.March.Rested.Count,
+        "coolant" => s.Coolant, "shells" => s.Shells, "morale" => s.Morale, "medkits" => s.Medkits, "batteries" => s.Batteries, "tapes" => s.Tapes, "pucks" => s.Pucks, "ammo" => s.Ammo, "spares" => s.SpareParts, "fuel" => s.Fuel, "noise" => s.Noise, "cold" => s.Cold, "missions" => s.March.Done.Count, "tour" => s.March.Tour, "road_left" => s.March.WatchesLeft, "halts_made" => s.March.Rested.Count, "layer" => s.March.Layer, "reels" => HackLog.Read(s),
         "deferred" => s.Story.Flags.Count(f => f.StartsWith("deferred_")), _ => 0f,
     };
 

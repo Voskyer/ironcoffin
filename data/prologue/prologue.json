@@ -2,83 +2,312 @@
   "_readme": "The cold open before the 90 seconds: beats played in order on the Phase 1 ship deck. \"header\" is the place and time; \"focus\" the cell the camera looks at; \"cast\" puts people on the deck (\"who\" is a crew id or \"commander\", \"at\" a floor cell, \"face\" se / sw / nw / ne, \"act\" idle / work / drink / sim, the last only in one of the two drill pods at 14,11 and 15,11); anyone not in the cast is out of sight. \"asleep\": true puts everybody where the scramble will find them. \"lines\" are spoken in order; \"who\" is a crew id, \"commander\", \"ORTHO\" or \"\" for a plain caption. \"sleepers\": true shows whoever is in a pod asleep in it, and \"portrait\" hangs one person's picture beside the scene. Never he or she of the Commander: the player chose. Nothing here may mention the Stewards.",
   "beats": [
     {
-      "id": "hale", "header": "COMMANDER HALE  //  HYPERSLEEP BAY  //  0455 SHIP TIME", "focus": [ 7, 4 ], "sleepers": true, "portrait": "commander",
-      "cast": [ { "who": "commander", "at": [ 7, 3 ], "face": "sw", "act": "idle" } ],
-      "lines": [
-        { "who": "", "text": "Somebody has to stay awake. For ten years it has mostly been Hale." },
-        { "who": "commander", "text": "Okafor. Brandt. Both breathing. Novak's asleep against a pipe again." },
-        { "who": "", "text": "Hale obeyed an order once, and eleven people were left behind. Hale has counted heads every night since." },
-        { "who": "commander", "text": "Eight of them, and me. Good. Nobody gets left behind." }
-      ]
-    },
-    {
-      "id": "galley", "header": "ORBITAL ROUTE 7-C  //  DAY 3,650  //  0540 SHIP TIME", "focus": [ 6, 12 ],
+      "id": "hale",
+      "header": "COMMANDER HALE  //  HYPERSLEEP BAY  //  0455 SHIP TIME",
+      "focus": [
+        7,
+        4
+      ],
+      "sleepers": true,
+      "portrait": "commander",
       "cast": [
-        { "who": "pereira", "at": [ 5, 11 ], "face": "sw", "act": "work" },
-        { "who": "volkova", "at": [ 9, 13 ], "face": "nw", "act": "work" },
-        { "who": "tanaka", "at": [ 2, 13 ], "face": "se", "act": "drink" },
-        { "who": "commander", "at": [ 6, 14 ], "face": "ne", "act": "idle" }
+        {
+          "who": "commander",
+          "at": [
+            7,
+            3
+          ],
+          "face": "sw",
+          "act": "idle"
+        }
       ],
       "lines": [
-        { "who": "", "text": "Ten years into their 'mission.' Ten years on standby, waiting. The crew has gotten lax." },
-        { "who": "pereira", "text": "Same pan. Same burnt corner. I'm told a man can get attached." },
-        { "who": "volkova", "text": "Four hundred and twelve tins. Four hundred and twelve yesterday. I count them so that something aboard is certain." }
+        {
+          "who": "",
+          "text": "Somebody has to stay awake. For ten years it has mostly been Hale."
+        },
+        {
+          "who": "commander",
+          "text": "Okafor. Brandt. Both breathing. Novak's asleep against a pipe again."
+        },
+        {
+          "who": "",
+          "text": "Hale obeyed an order once, and eleven people were left behind. Hale has counted heads every night since."
+        },
+        {
+          "who": "commander",
+          "text": "Eight of them, and me. Good. Nobody gets left behind."
+        }
       ]
     },
     {
-      "id": "valves", "header": "GRATED SPINE  //  0910 SHIP TIME", "focus": [ 8, 8 ],
+      "id": "galley",
+      "header": "ORBITAL ROUTE 7-C  //  DAY 3,650  //  0540 SHIP TIME",
+      "focus": [
+        6,
+        12
+      ],
       "cast": [
-        { "who": "reyes", "at": [ 7, 7 ], "face": "ne", "act": "work" },
-        { "who": "novak", "at": [ 9, 7 ], "face": "ne", "act": "work" },
-        { "who": "commander", "at": [ 11, 8 ], "face": "nw", "act": "idle" }
+        {
+          "who": "pereira",
+          "at": [
+            5,
+            11
+          ],
+          "face": "sw",
+          "act": "work"
+        },
+        {
+          "who": "volkova",
+          "at": [
+            9,
+            13
+          ],
+          "face": "nw",
+          "act": "work"
+        },
+        {
+          "who": "tanaka",
+          "at": [
+            2,
+            13
+          ],
+          "face": "se",
+          "act": "drink"
+        },
+        {
+          "who": "commander",
+          "at": [
+            6,
+            14
+          ],
+          "face": "ne",
+          "act": "idle"
+        }
       ],
       "lines": [
-        { "who": "reyes", "text": "Valve nine. Greased it Tuesday. It'll be valve nine again on Tuesday." },
-        { "who": "novak", "text": "Permission to grease valve ten?" },
-        { "who": "reyes", "text": "You're already greasing it, Eli." }
+        {
+          "who": "",
+          "text": "Ten years into their 'mission.' Ten years on standby, waiting. The crew has gotten lax."
+        },
+        {
+          "who": "pereira",
+          "text": "Same pan. Same burnt corner. I'm told a man can get attached."
+        },
+        {
+          "who": "volkova",
+          "text": "Four hundred and twelve tins. Four hundred and twelve yesterday. I count them so that something aboard is certain."
+        }
       ]
     },
     {
-      "id": "drill", "header": "BRIEFING ROOM  //  1400  //  COMBAT DRILL 2,204", "focus": [ 14, 13 ],
+      "id": "valves",
+      "header": "GRATED SPINE  //  0910 SHIP TIME",
+      "focus": [
+        8,
+        8
+      ],
       "cast": [
-        { "who": "brandt", "at": [ 14, 11 ], "face": "sw", "act": "sim" },
-        { "who": "okafor", "at": [ 15, 11 ], "face": "sw", "act": "sim" },
-        { "who": "kessler", "at": [ 13, 13 ], "face": "se", "act": "idle" },
-        { "who": "commander", "at": [ 15, 14 ], "face": "ne", "act": "idle" }
+        {
+          "who": "reyes",
+          "at": [
+            7,
+            7
+          ],
+          "face": "ne",
+          "act": "work"
+        },
+        {
+          "who": "novak",
+          "at": [
+            9,
+            7
+          ],
+          "face": "ne",
+          "act": "work"
+        },
+        {
+          "who": "commander",
+          "at": [
+            11,
+            8
+          ],
+          "face": "nw",
+          "act": "idle"
+        }
       ],
       "lines": [
-        { "who": "okafor", "text": "Contact, bearing oh four oh. Simulated." },
-        { "who": "brandt", "text": "Firing. Simulated. Hit. I always hit, it's my pod." },
-        { "who": "kessler", "text": "That makes two thousand, two hundred and four wars we've won in this room." },
-        { "who": "brandt", "text": "Best of two thousand, two hundred and five?" }
+        {
+          "who": "reyes",
+          "text": "Valve nine. Greased it Tuesday. It'll be valve nine again on Tuesday."
+        },
+        {
+          "who": "novak",
+          "text": "Permission to grease valve ten?"
+        },
+        {
+          "who": "reyes",
+          "text": "You're already greasing it, Eli."
+        }
       ]
     },
     {
-      "id": "ask", "header": "BRIDGE NOOK  //  1620  //  UPLINK TO ORTHO", "focus": [ 14, 3 ],
+      "id": "drill",
+      "header": "BRIEFING ROOM  //  1400  //  COMBAT DRILL 2,204",
+      "focus": [
+        14,
+        13
+      ],
       "cast": [
-        { "who": "commander", "at": [ 13, 3 ], "face": "se", "act": "work" },
-        { "who": "okafor", "at": [ 16, 2 ], "face": "nw", "act": "work" }
+        {
+          "who": "brandt",
+          "at": [
+            14,
+            11
+          ],
+          "face": "sw",
+          "act": "sim"
+        },
+        {
+          "who": "okafor",
+          "at": [
+            15,
+            11
+          ],
+          "face": "sw",
+          "act": "sim"
+        },
+        {
+          "who": "kessler",
+          "at": [
+            13,
+            13
+          ],
+          "face": "se",
+          "act": "idle"
+        },
+        {
+          "who": "commander",
+          "at": [
+            15,
+            14
+          ],
+          "face": "ne",
+          "act": "idle"
+        }
       ],
       "lines": [
-        { "who": "commander", "text": "Hale to ORTHO routing. Ten years on station. Requesting an objective. Any objective." },
-        { "who": "ORTHO", "text": "Continue the mission. Do not stray." },
-        { "who": "commander", "text": "Then tell me what the mission is." },
-        { "who": "ORTHO", "text": "Continue the mission. Do not stray." },
-        { "who": "okafor", "text": "Logged, Commander. Same as the last four hundred." }
+        {
+          "who": "okafor",
+          "text": "Contact, bearing oh four oh. Simulated."
+        },
+        {
+          "who": "brandt",
+          "text": "Firing. Simulated. Hit. I always hit, it's my pod."
+        },
+        {
+          "who": "kessler",
+          "text": "That makes two thousand, two hundred and four wars we've won in this room."
+        },
+        {
+          "who": "brandt",
+          "text": "Best of two thousand, two hundred and five?"
+        }
       ]
     },
     {
-      "id": "night", "header": "SLEEP ROTATION  //  0200 SHIP TIME", "focus": [ 13, 10 ], "asleep": true, "cast": [],
+      "id": "ask",
+      "header": "BRIDGE NOOK  //  1620  //  UPLINK TO ORTHO",
+      "focus": [
+        14,
+        3
+      ],
+      "cast": [
+        {
+          "who": "commander",
+          "at": [
+            13,
+            3
+          ],
+          "face": "se",
+          "act": "work"
+        },
+        {
+          "who": "okafor",
+          "at": [
+            16,
+            2
+          ],
+          "face": "nw",
+          "act": "work"
+        }
+      ],
       "lines": [
-        { "who": "", "text": "Lights down. The pods hum. Nobody aboard dreams of anything new." }
+        {
+          "who": "commander",
+          "text": "Hale to ORTHO routing. Ten years on station. Requesting an objective. Any objective."
+        },
+        {
+          "who": "ORTHO",
+          "text": "Continue the mission. Do not stray."
+        },
+        {
+          "who": "commander",
+          "text": "Then tell me what the mission is."
+        },
+        {
+          "who": "ORTHO",
+          "text": "Continue the mission. Do not stray."
+        },
+        {
+          "who": "okafor",
+          "text": "Logged, Commander. Same as the last four hundred."
+        }
       ]
     },
     {
-      "id": "call", "header": "PRIORITY TRAFFIC  //  0213  //  ORTHO TO ALL HANDS", "focus": [ 13, 12 ], "asleep": true, "alarm": true, "cast": [],
+      "id": "night",
+      "header": "SLEEP ROTATION  //  0200 SHIP TIME",
+      "focus": [
+        13,
+        10
+      ],
+      "asleep": true,
+      "cast": [],
       "lines": [
-        { "who": "ORTHO", "text": "EMERGENCY CALL, SECTOR 9. A HULL IS ALLOCATED TO YOUR CREW: COLOSSUS-IV, PALE ANCHOR. TIER THREE." },
-        { "who": "commander", "text": "A Colossus? Check that. We're six weeks from the breakers. Nobody hands a crew like us a Titan." },
-        { "who": "ORTHO", "text": "ALLOCATION STANDS. THE DROP HATCH SEALS IN NINETY SECONDS. DO NOT STRAY." }
+        {
+          "who": "",
+          "text": "Lights down. The pods hum. Nobody aboard dreams of anything new."
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "header": "PRIORITY TRAFFIC  //  0213  //  ORTHO TO ALL HANDS",
+      "focus": [
+        13,
+        12
+      ],
+      "asleep": true,
+      "alarm": true,
+      "cast": [],
+      "lines": [
+        {
+          "who": "ORTHO",
+          "text": "EMERGENCY CALL, SECTOR 9. A HULL IS ALLOCATED TO YOUR CREW: COLOSSUS-IV, PALE ANCHOR. TIER THREE."
+        },
+        {
+          "who": "ORTHO",
+          "text": "DROP POINT: THE ASH SHELF, SURFACE OF HEL. YOUR HULL IS STANDING THERE NOW."
+        },
+        {
+          "who": "commander",
+          "text": "A Colossus? Check that. We're six weeks from the breakers. Nobody hands a crew like us a Titan."
+        },
+        {
+          "who": "ORTHO",
+          "text": "ALLOCATION STANDS. THE DROP HATCH SEALS IN NINETY SECONDS. DO NOT STRAY."
+        }
       ]
     }
   ]

@@ -96,7 +96,7 @@
       "Leave them be, Commander. Something that's never been woken has never been ordered to hurt anybody."
     ],
     "golems_found": [
-      "They've stood down there in the dark for ten years, upright, awake enough to listen. I wouldn't do that to anything. What kind of people would do that to something?",
+      "They were standing down there in the dark before we ever came aboard, upright, awake enough to listen. I wouldn't do that to anything. What kind of people would do that to something?",
       "Nobody is hurt. Good. Good. Then please, everyone, breathe. They're not doing anything. That is the whole of the trouble, I know. But they aren't."
     ],
     "reactor": [
@@ -151,7 +151,9 @@
       "That arm of Wick's needs watching. So does Wick. So do they all, and there is nobody over there but them to do it.",
       "They share a cup, the four of them. I ought to disapprove."
     ],
-    "mercy": ["Everybody who came through that hatch was breathing. I wanted that on record. I shall say the other part to you later, by myself."],
+    "mercy": [
+      "Everybody who came through that hatch was breathing. I wanted that on record. I shall say the other part to you later, by myself."
+    ],
     "ledger": [
       "I looked at the three shells that she drew, the ones with no stamp. I have seen a wound like that once. I was told that it was a fall.",
       "I have treated shell wounds all my life. It never occurred to me to ask where the shell went to school.",
@@ -170,7 +172,7 @@
       "They call it a success. On my sheet it is Tuesday, and everyone is a little worse."
     ],
     "ambush": [
-      "Nobody died. I said that to myself on every rung of the ladder. Nobody died, nobody died.",
+      "Nobody died. I said that to myself all the way down in the lift. Nobody died, nobody died.",
       "There were people in those as well. I am not asking you for anything. I just won't be the one who doesn't say it."
     ],
     "blind": [
@@ -391,7 +393,7 @@
         {
           "label": "COMMAND SAYS THERE IS NO SUCH PERSON",
           "hint": "+3 compliance. Tanaka goes very quiet.",
-          "text": "He stood for five minutes anyway, alone, by the hatch ladder.",
+          "text": "He stood for five minutes anyway, alone, by the hull hatch.",
           "effects": {
             "compliance": 3,
             "alignment": 3,
@@ -550,6 +552,14 @@
     "mercy": [
       "You asked what I was for, once. That was what I was for.",
       "They wake up at the same time every night. I sit with them. Nobody says anything about it, and in the morning it isn't mentioned, and that is correct."
+    ],
+    "hel_shelf": [
+      "It is a place for people who are not wanted anywhere else, as I understand the name. I have worked on wards like that. The patients know.",
+      "Everybody aboard is waiting for something to be decided about them. That is not good for people. I can show you the sleep charts."
+    ],
+    "hel_deep": [
+      "Nobody was hurt in the fall. I keep saying it, because it is the only good news I have and I want it used.",
+      "They ask me whether there is a way back up. I tell them that I am a medic. It is an answer, of a kind."
     ]
   }
 }

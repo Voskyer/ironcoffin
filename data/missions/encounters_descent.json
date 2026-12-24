@@ -705,7 +705,7 @@
         {
           "label": "CALL THE ROLL ON EVERY DECK, FACE TO FACE",
           "hint": "+3 stress, +3 trust",
-          "text": "It takes twenty minutes to walk all three decks. Novak was already on the ladder. He comes back up it very red.",
+          "text": "It takes twenty minutes to walk all three decks. Novak was already in the lift. He comes back very red.",
           "effects": {
             "crew": {
               "stress": 3

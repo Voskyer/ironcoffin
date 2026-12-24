@@ -69,8 +69,8 @@
       "I'm in. I'm in, and I'm not going to say what I was going to say. Got any of that pear stuff?"
     ],
     "exiled": [
-      "You put one of ours up the ladder. I've shot people for less and felt better about it.",
-      "I keep looking at the gun and thinking: that's the honest way. You point it, it goes off. Not a form. Not a ladder."
+      "You put one of ours off this hull. I've shot people for less and felt better about it.",
+      "I keep looking at the gun and thinking: that's the honest way. You point it, it goes off. Not a form. Not a lift going down."
     ],
     "hatch": [
       "You opened it. Good. I've been staring at that wheel for a week like a dog at a door.",
@@ -98,8 +98,8 @@
       "Walked past the bays. Those green lamps. It's like being winked at by something patient."
     ],
     "golems_found": [
-      "Ten years on that ship and the whole time there's two of THOSE packed in the hold like tinned ham? What do they eat? Don't tell me. I know what they eat.",
-      "Right. So that's why there were eleven seats and nine of us. I've been putting my feet up on that thing's chair."
+      "Every night since the drop we've been sleeping on top of two of THOSE, packed down there like tinned ham? What do they eat? Don't tell me. I know what they eat.",
+      "Right. So that's why this hull has eleven hooks in the suit rack and nine of us. I've been hanging my cap on that thing's hook."
     ],
     "reactor": [
       "It's hot enough to cook on down there. Not a joke. I cooked on it.",
@@ -153,7 +153,9 @@
       "That Hask can lift a breech block on his own. I'm not jealous. I'd just like it known that I could too, once.",
       "I like the Mercy. Four people, one gun, no sense at all. Proper crew."
     ],
-    "mercy": ["I had both guns on it and all the lamps, and I couldn't have told you which way up it was. I don't want to talk about it. I'd like to stand near somebody, if that's all right."],
+    "mercy": [
+      "I had both guns on it and all the lamps, and I couldn't have told you which way up it was. I don't want to talk about it. I'd like to stand near somebody, if that's all right."
+    ],
     "ledger": [
       "If I ever meet the lad who loads for the other side, I'm going to ask him what they tell him about us. I bet it's the same speech. I bet it's word for word.",
       "Fifty-eight out of sixty-one. I've been shot at with my own stuff, boss. I've probably shot at somebody with it as well.",
@@ -558,6 +560,14 @@
     "mercy": [
       "We got people OUT, boss. Out of a burning hull, in a minute and a half. I've been a gunner for twenty years and I never once got anybody out of anything.",
       "I looked straight at it. Down the barrel. There was nothing there. I've aimed at nothing before, but it never leaned."
+    ],
+    "hel_shelf": [
+      "Hel. One L. They couldn't even spare us the second one, boss. That's rationing.",
+      "A waiting room with a firing range in it. I've been in worse. The drinks were better."
+    ],
+    "hel_deep": [
+      "We fell through the floor of the world and the terminal says we took the road. I'd like to meet the road.",
+      "I used to wonder how deep you'd have to go to get away from orders. Turns out they're stacked down here waiting."
     ]
   }
 }
