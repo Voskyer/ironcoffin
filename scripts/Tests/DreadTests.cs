@@ -26,7 +26,7 @@ public static class DreadTests
         var levels = new List<float>();
         foreach (string v in Outside.All.Where(v => v != "graveyard")) { s.March.Vista = v; levels.Add(ScopeMood.Interference(s)); }
         s.March.Vista = "";
-        bool fog = !s.Alone && levels.Count(l => l > 0f) == ScopeMood.Fog.Length && ScopeMood.Fog.Length is >= 2 and <= 4 && levels.All(l => l < 0.5f);
+        bool fog = !s.Alone && levels.Count(l => l > 0f) == ScopeMood.Fog.Length && ScopeMood.Fog.Length is >= 2 and <= 7 && levels.All(l => l < 0.5f);
         Check("dread: no interference on Mission 1 or in open country; fog country has a little by nature", alone && fog, $"{alone} {string.Join(" ", levels)}");
 
         var blind = RouteData.Missions.FirstOrDefault(m => m.Blind > 0);

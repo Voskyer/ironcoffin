@@ -19,6 +19,8 @@ public static class Outside
         .SelectMany(r => Sv.D(r, key)).ToDictionary(p => p.Key.AsString(), p => p.Value.AsGodotArray().Select(v => v.AsSingle()).ToArray());
 
     public static IEnumerable<string> All => Lines.Keys;
+    /// <summary>A country of the descent (v0.29): ground marked `deep` in data/missions/terrain.json.</summary>
+    public static bool Deep(string vista) => RouteData.Terrains.Any(t => t.Deep && t.Id == vista);
     public static bool Exists(string vista) => Lines.ContainsKey(vista) && Art.Exists("scope/" + vista);
 
     /// <summary>Where the hull is standing: a place with a picture of its own, else the ground under the road, else the last ground it crossed.</summary>
@@ -26,7 +28,7 @@ public static class Outside
     {
         var m = s.March;
         foreach (string at in new[] { m.Vista, m.Walked > 0 ? m.Leg?.Ground ?? "" : "", m.Ground }) if (at != "" && Exists(at)) return at;
-        var any = All.Where(v => v != "graveyard").OrderBy(v => v, System.StringComparer.Ordinal).ToList();
+        var any = All.Where(v => v != "graveyard" && !Deep(v)).OrderBy(v => v, System.StringComparer.Ordinal).ToList();
         return any.Count == 0 ? "" : any[March.Mix(m.RunSeed, "outside", m.Done.Count) % any.Count];
     }
 

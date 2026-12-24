@@ -1,0 +1,567 @@
+{
+  "_readme": "v0.29. Layers III to VII of the descent: five missions that follow THE BLIND ZONE, in this order, each once. `layer`, `layer_name`, `delay` (minutes ORTHO takes to answer there), `grounds` (the only ground on its map), `own` (only what was written for it is met on the road) and `after` (scenes opened once the target is dealt with, each only if its own `requires` holds: old choices are paid for here). Nothing in this file may name what is in the sealed bays. Fields: data/README.md.",
+  "missions": [
+    {
+      "id": "bone_yard",
+      "code": "MISSION 4",
+      "title": "LAYER III: THE BONE YARD",
+      "layer": 3,
+      "layer_name": "THE BONE YARD",
+      "delay": 7,
+      "columns": 3,
+      "test": false,
+      "least": 2,
+      "risk": 1.15,
+      "own": true,
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "halts": [
+        "hulk_lee",
+        "shelter"
+      ],
+      "target": "THE PARADE GROUND",
+      "target_text": "The retirement yard: a sunken valley where hulls are parked when they are done with. The order is to count them.",
+      "dispatch": [
+        "MISSION 4: THE ROAD GOES DOWN FROM HERE. DESCEND TO THE RETIREMENT YARD AND COUNT THE HULLS PARKED THERE. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "THE HULLS IN THE YARD ARE RETIRED. THEY ARE EMPTY. LAMPS AND KNOCKING ARE SETTLING METAL AND ARE NOT TO BE REPORTED.",
+        "REPLIES FROM ROUTING WILL NOW REACH YOU IN SEVEN MINUTES. THIS IS AN IMPROVEMENT AND IS NOT TO BE REMARKED ON."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
+      "arrival": {
+        "title": "THE PARADE GROUND",
+        "text": "A valley floor of parked hulls, rank behind rank, down into the fog. Striders at the front, Bastions behind them, and one Colossus at the back with her bow towards you. Every hatch in sight has a bead of weld round it, laid from the outside. Brandt counts lamps. Eleven are lit, low down, where a galley would be. Then somebody in the nearest Bastion knocks on her own plate, three and three, the way we do."
+      },
+      "options": [
+        {
+          "label": "KNOCK BACK, HULL TO HULL",
+          "hint": "-6 compliance. Bring her in until the plates touch",
+          "text": "You walk her in until the two hulls touch at the shoulder, and Reyes knocks with a spanner. It takes an hour to get a count out of them. Four alive in that Bastion. They were told that they were being rested. They ask, very politely, what year it is. Then they ask you not to tell them.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -6,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "yard_answered",
+              "proof_yard"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "bone_yard",
+              "source": "RETIREMENT YARD",
+              "title": "Four alive in a retired hull",
+              "text": "A Bastion in the third rank, hatch welded from outside, answered our knock. Four people. They were told it was a rest.",
+              "claim": "THE HULLS IN THE YARD ARE RETIRED. THEY ARE EMPTY.",
+              "note": "Eleven galleys had a lamp on. We knocked on one."
+            }
+          }
+        },
+        {
+          "label": "CUT A HATCH OPEN",
+          "hint": "-1 cutting fuel, -10 compliance. Somebody has to go down",
+          "text": "The weld comes off in one long peel. Four people are sitting at a table inside with their hands flat on it. None of them stands up. The oldest says that they were promised a relief crew, and that you are not it, and would you mind shutting the door, because of the cold. You leave it open. From the ridge you look back, and one of them has come out and is sitting on the hull's shoulder with her face turned up.",
+          "outside": true,
+          "requires": [
+            "fuel>=1"
+          ],
+          "effects": {
+            "fuel": -1,
+            "compliance": -10,
+            "alignment": -10,
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "yard_answered",
+              "yard_opened",
+              "proof_yard"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "bone_yard",
+              "source": "RETIREMENT YARD",
+              "title": "A hatch cut open in the yard",
+              "text": "Four people in a retired Bastion, welded in from outside. We cut the weld. They did not want to leave. One came out to look at the sky.",
+              "claim": "THE HULLS IN THE YARD ARE RETIRED. THEY ARE EMPTY.",
+              "note": "They were waiting for a relief crew. We were not it."
+            }
+          }
+        },
+        {
+          "label": "COUNT THEM AND REPORT",
+          "hint": "What you were sent to do. +10 compliance, +20 coolant, +1 shell",
+          "text": "Two hundred and six hulls. You send the figure. The reply takes seven minutes: TWO HUNDRED AND SIX IS CORRECT. It was correct before you counted.",
+          "effects": {
+            "compliance": 10,
+            "alignment": 6,
+            "coolant": 20,
+            "shells": 1,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "yard_counted"
+            ]
+          }
+        }
+      ],
+      "after": [
+        "rank_hit",
+        "rank_faked",
+        "rank_refused",
+        "sister_hull",
+        "sister_weight"
+      ],
+      "late": "YOU ARE OVERDUE AT THE RETIREMENT YARD. THE HULLS THERE ARE EMPTY, COMMANDER."
+    },
+    {
+      "id": "furnace_steps",
+      "code": "MISSION 5",
+      "title": "LAYER IV: THE FURNACE STEPS",
+      "layer": 4,
+      "layer_name": "THE FURNACE STEPS",
+      "delay": 5,
+      "columns": 3,
+      "test": false,
+      "least": 2,
+      "risk": 1.2,
+      "own": true,
+      "upkeep": {
+        "heat": 2
+      },
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "halts": [
+        "pour_floor",
+        "hulk_lee"
+      ],
+      "target": "YARD 12",
+      "target_text": "The foundry that stamps every shell we carry, and that built this hull. The order is to see whether it is still pouring.",
+      "dispatch": [
+        "MISSION 5: DESCEND THE FURNACE STEPS TO YARD 12 AND REPORT WHETHER IT IS STILL POURING. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "YARD 12 BUILT THIS HULL. YOU ARE NOT BEING RETURNED TO IT. DO NOT LET THE CREW SAY SO.",
+        "REPLIES FROM ROUTING: FIVE MINUTES."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
+      "arrival": {
+        "title": "YARD 12",
+        "text": "The steps end on a pouring floor the size of a town square. The ladles are still going, on chains, with nobody at them: one fills, crosses, tips and goes back. On the slip stands a hull half plated, Colossus class, with the weld still bright. At the back, behind glass, is the issue office: a desk, a book as long as a door, and shelf after shelf of tape reels in boxes with hull names on them."
+      },
+      "options": [
+        {
+          "label": "TAKE THE ISSUE BOOK",
+          "hint": "-8 compliance. Read what was issued, and to whom",
+          "text": "It takes two of them to carry it up. Volkova will not let anybody put a cup down near it.",
+          "outside": true,
+          "effects": {
+            "compliance": -8,
+            "alignment": -8,
+            "flags": [
+              "register_taken",
+              "proof_register"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "yard_twelve",
+              "source": "YARD 12, ISSUE OFFICE",
+              "title": "The issue book of Yard 12",
+              "text": "Every hull the yard has built, who it was issued to, and what became of them. One page for each hull. Ours has been issued twice.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
+              "note": "The second line on our page is us. There is a third."
+            }
+          }
+        },
+        {
+          "label": "READ IT THROUGH THE GLASS",
+          "hint": "-3 compliance. One page, by the scope",
+          "text": "The book lies open at one page. Okafor reads it out a line at a time and Kessler writes it down. It is our page.",
+          "effects": {
+            "compliance": -3,
+            "alignment": -3,
+            "flags": [
+              "proof_register"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "yard_twelve",
+              "source": "YARD 12, ISSUE OFFICE",
+              "title": "One page of the issue book",
+              "text": "Read through the office window with the scope: the page for COLOSSUS-IV. She has been issued twice.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
+              "note": "The second line on the page is us. There is a third."
+            }
+          }
+        },
+        {
+          "label": "REPORT THAT IT IS POURING",
+          "hint": "What you were sent to do. +10 compliance, +2 shells, +20 coolant",
+          "text": "YARD 12 POURING, you send. Five minutes. THANK YOU. A HULL IS DUE OFF THE SLIP IN NINETEEN DAYS. IT HAS A CREW ALREADY.",
+          "effects": {
+            "compliance": 10,
+            "alignment": 6,
+            "shells": 2,
+            "coolant": 20,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "yard_reported"
+            ]
+          }
+        }
+      ],
+      "after": [
+        "proof_rounds",
+        "proof_rounds_blind",
+        "empty_line",
+        "reels_ours",
+        "reels_stop",
+        "keepers_line",
+        "listener_line"
+      ],
+      "late": "YOU ARE OVERDUE AT YARD 12. IT IS ONLY A FOUNDRY, COMMANDER."
+    },
+    {
+      "id": "salt_cistern",
+      "code": "MISSION 6",
+      "title": "LAYER V: THE SALT CISTERN",
+      "layer": 5,
+      "layer_name": "THE SALT CISTERN",
+      "delay": 4,
+      "columns": 3,
+      "test": false,
+      "least": 2,
+      "risk": 1.25,
+      "own": true,
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "halts": [
+        "pump_house",
+        "pour_floor"
+      ],
+      "target": "STATION NINE",
+      "target_text": "A listening station in a flooded cavern. Its pumps have stopped. The order is to start them.",
+      "dispatch": [
+        "MISSION 6: DESCEND TO THE CISTERN AND RESTART THE PUMPS AT LISTENING STATION NINE. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "YOU WILL HEAR VOICES IN THE WATER. SOUND CARRIES IN A CISTERN. THE VOICES ARE YOUR OWN.",
+        "REPLIES FROM ROUTING: FOUR MINUTES."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
+      "arrival": {
+        "title": "STATION NINE",
+        "text": "The cistern is a cavern with a floor of black water, and she wades it to the knee joints. In the middle a mast stands out of the water with brass horns on it the size of doors, and every horn points down. It is not a mast for sending. It listens, and what it has heard it plays back into the water, and the water is in every hull's pipes. The pumps have stopped. The water is over the lowest horn. From that horn, in bubbles, somebody is calling a name."
+      },
+      "options": [
+        {
+          "label": "RESTART THE PUMPS",
+          "hint": "What you were sent to do. +10 compliance, +30 water",
+          "text": "Reyes does it off our own coolant take-off, hull to pump house, and nobody gets wet. The water goes down a hand's breadth an hour. As each horn comes clear it starts to speak.",
+          "effects": {
+            "compliance": 10,
+            "alignment": 6,
+            "water": 30,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "cistern_pumped"
+            ]
+          }
+        },
+        {
+          "label": "LET IT DROWN",
+          "hint": "-10 compliance. One horn at a time goes quiet",
+          "text": "You stand her off and wait. By morning the water is over the fourth horn. The pipes aboard are quieter than they have ever been. Pereira says the kettle sounds wrong without it.",
+          "effects": {
+            "compliance": -10,
+            "alignment": -10,
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "cistern_drowned"
+            ]
+          }
+        },
+        {
+          "label": "FILL OUR TANKS AND LISTEN",
+          "hint": "+24 water, -3 compliance",
+          "text": "The water is sweet under the salt. You fill every can, and for one watch everybody who is off duty sits on Deck 3 with an ear to a pipe. Nobody says what they heard. Two of them ask to be moved to the day shift.",
+          "effects": {
+            "water": 24,
+            "compliance": -3,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "cistern_heard"
+            ]
+          }
+        }
+      ],
+      "after": [
+        "pipe_surfaces",
+        "pipe_strangers"
+      ],
+      "late": "YOU ARE OVERDUE AT STATION NINE. THE VOICES ARE YOUR OWN, COMMANDER."
+    },
+    {
+      "id": "wire_choir",
+      "code": "MISSION 7",
+      "title": "LAYER VI: THE WIRE CHOIR",
+      "layer": 6,
+      "layer_name": "THE WIRE CHOIR",
+      "delay": 2,
+      "columns": 3,
+      "test": false,
+      "least": 2,
+      "risk": 1.3,
+      "blind": 25,
+      "pressure": 3,
+      "own": true,
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "halts": [
+        "rack_hall",
+        "pump_house"
+      ],
+      "target": "THE CHOIR LOFT",
+      "target_text": "The relay hall that every mast and beacon answers to. Another hull has been sent there too.",
+      "dispatch": [
+        "MISSION 7: DESCEND TO THE RELAY HALL AND STAND AT ITS DOORS. ANOTHER HULL IS ON ITS WAY THERE. IT IS NOT A FRIEND. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "WHAT IS RACKED IN THE HALL IS STORES. IT IS NOT TO BE COUNTED, WOKEN OR SPOKEN TO.",
+        "REPLIES FROM ROUTING: TWO MINUTES."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
+      "arrival": {
+        "title": "THE CHOIR LOFT",
+        "text": "A hall so long that the far end of it has weather. Cable hangs from the roof in ropes as thick as a leg. Under the cable, in racks nine high, stand machines the shape of a broad man, bolted in at the shoulders, each with a dark glass where a face would be. Okafor stops counting at four thousand. Two cradles near the door are empty. The plate on them gives a hull number, and it is ours. Every cable in the roof runs the same way, and it is down."
+      },
+      "options": [
+        {
+          "label": "STAND AT THE DOORS AS ORDERED",
+          "hint": "What you were sent to do. +8 compliance, +20 coolant",
+          "text": "She stands in the doors with her back to the racks. It is harder than it sounds. The reply comes in two minutes: GOOD. DO NOT TURN ROUND.",
+          "effects": {
+            "compliance": 8,
+            "alignment": 5,
+            "coolant": 20,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "choir_guarded"
+            ]
+          }
+        },
+        {
+          "label": "PULL THE MAIN CABLE OFF ITS PINS",
+          "hint": "-12 compliance, -4 hull. Half the hall goes dark",
+          "text": "She takes it in both gun mounts and leans back. It comes away like a root. The racks go dark in a wave down the hall, a thousand at a time, and a long way under us a bell begins to ring and is not answered.",
+          "effects": {
+            "compliance": -12,
+            "alignment": -12,
+            "hull": -4,
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "choir_cut"
+            ]
+          }
+        },
+        {
+          "label": "COUNT THEM",
+          "hint": "-3 compliance. Know how many there are",
+          "text": "Okafor counts by racks. Twenty-four are missing from the cradles by the door, two to a hull, twelve hulls. The rest have never been anywhere. There are enough here for every hull there is, forty times over.",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "choir_counted",
+              "proof_choir"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "wire_choir",
+              "source": "THE RELAY HALL",
+              "title": "Four thousand in the racks",
+              "text": "Racks of machines, switched off, nine high. Twenty-four are out, two to a hull. Two cradles carry our hull number.",
+              "claim": "WHAT IS RACKED IN THE HALL IS STORES.",
+              "note": "Stores get counted. We were told not to."
+            }
+          }
+        }
+      ],
+      "after": [
+        "patience_open",
+        "patience_apart",
+        "patience_stranger",
+        "cradles",
+        "beacon_week",
+        "beacon_dark",
+        "beacon_said"
+      ],
+      "late": "YOU ARE OVERDUE AT THE RELAY HALL. THE OTHER HULL WILL NOT WAIT FOR YOU, COMMANDER."
+    },
+    {
+      "id": "zero_point",
+      "code": "MISSION 8",
+      "title": "LAYER VII: ZERO POINT",
+      "layer": 7,
+      "layer_name": "ZERO POINT",
+      "delay": 0,
+      "columns": 2,
+      "test": false,
+      "least": 1,
+      "risk": 1.1,
+      "pressure": 3,
+      "own": true,
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "halts": [
+        "rack_hall",
+        "pump_house"
+      ],
+      "target": "THE SUMP",
+      "target_text": "The bottom. Every cable ends here. The order is only to come.",
+      "dispatch": [
+        "MISSION 8: DESCEND TO THE SUMP. THERE IS NOTHING BELOW IT. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "YOU WILL NOT NEED THE TERMINAL FOR REPLIES DOWN THERE. ASK OUT LOUD.",
+        "COME ALONE IF YOU CAN. BRING THEM IF YOU MUST."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
+      "arrival": {
+        "title": "THE SUMP",
+        "text": "The road ends in a round hall under a shaft that goes up out of sight. All the cable there is comes down that shaft and into one steel desk. On the desk are a sending key worn through to the brass, a book of printed forms, and a lamp. Behind it, in a chair bolted to the floor, sits a woman in a GREY LANTERN coat with a blanket over her knees. She is alive. She is very tired. When our lamps cross her she lifts one hand to shade her eyes, and with the other she goes on keying.\n\nThere is no orbit in it, and there never was. ORTHO is this desk. The answers came slowly up top because seven masts each took their time copying them. You ask your question out loud, through the hailer, and she answers before the echo. 'Hale,' she says. 'Good. I asked for you. I have kept the line under your name clear.'"
+      },
+      "options": [
+        {
+          "label": "ASK HER WHY",
+          "hint": "She has been waiting to be asked",
+          "text": "'Because the key must not stop,' says Captain Arden. 'Read the first form. If no order goes up this cable for thirty days, every hull counts down to nothing, and its shell lift is set off under it. That is what RECALL means. The commander of the RAMPART told me so in this chair. Then he died in it, and I have keyed every morning since. I sent the Lantern to shoot at the Mercy before I knew what the forms were. I sent you to the range. I kept you all apart, because crews that meet compare their orders, and crews that compare their orders stop answering, and then I have to sit here and watch a counter run. I am not asking you to forgive it. I am asking what you mean to do, because I cannot lift this arm much longer.'",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "zero_reached",
+              "arden_asked"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "zero_point",
+              "source": "THE SUMP",
+              "title": "ORTHO is a desk",
+              "text": "One desk, one sending key, a book of forms printed years ahead, and one person keying them by hand: Capt. Arden, last commander of this hull when she was the GREY LANTERN. If the key stops for thirty days every hull is recalled.",
+              "claim": "ORTHO IS THE ORBITAL ROUTING AND DIRECTIVE AUTHORITY.",
+              "note": "It was never in orbit. Seven masts copied each answer down. That was the eleven minutes."
+            }
+          }
+        },
+        {
+          "label": "SAY NOTHING. LET HER TALK",
+          "hint": "She will, in the end",
+          "text": "She keys to the end of the form and lays her hand flat. 'Thirty days,' she says. 'If nothing goes up this cable for thirty days, every hull is recalled: the shells behind your port door go off under you. I did not build it. I was called down to it, the way you have been. I have kept you apart and I have kept you alive, and I could not find a way to do the second without the first. Now you are here, and I can stop finding ways.'",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "zero_reached"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "zero_point",
+              "source": "THE SUMP",
+              "title": "ORTHO is a desk",
+              "text": "One desk, one sending key, a book of forms printed years ahead, and one person keying them by hand: Capt. Arden, last commander of this hull when she was the GREY LANTERN. If the key stops for thirty days every hull is recalled.",
+              "claim": "ORTHO IS THE ORBITAL ROUTING AND DIRECTIVE AUTHORITY.",
+              "note": "It was never in orbit. Seven masts copied each answer down. That was the eleven minutes."
+            }
+          }
+        }
+      ],
+      "after": [
+        "zero_pell",
+        "zero_system",
+        "zero_defiant",
+        "zero_between"
+      ],
+      "late": "YOU ARE OVERDUE AT THE SUMP. I AM STILL HERE. PLEASE COME."
+    }
+  ]
+}

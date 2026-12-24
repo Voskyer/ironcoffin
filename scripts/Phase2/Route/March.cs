@@ -54,6 +54,14 @@ public sealed class March
     public float WearFactor => 1f + Escalated * RouteData.Climb("wear");
     public float ExtraStress => Escalated * RouteData.Climb("stress");
 
+    /// <summary>How deep she is (v0.29): the mission she is on, else the deepest one done. Standing orders are walked at the depth reached.</summary>
+    public Mission Deepest => Mission is { Layer: > 0 } now ? now : Done.Select(RouteData.Mission).Where(d => d is { Layer: > 0 }).OrderByDescending(d => d.Layer).FirstOrDefault() ?? RouteData.Missions.FirstOrDefault();
+    public int Layer => Deepest?.Layer ?? 1;
+    /// <summary>Minutes ORTHO takes to answer here. It gets less on the way down.</summary>
+    public int Reply => Deepest is { Delay: >= 0 } d ? d.Delay : 11;
+    public static string Roman(int n) => n is >= 1 and <= 7 ? new[] { "I", "II", "III", "IV", "V", "VI", "VII" }[n - 1] : n.ToString();
+    public string Depth => Deepest is { Layer: > 0 } d ? $"LAYER {Roman(d.Layer)}: {d.LayerName}" : "";
+
     public bool HasMission => Mission != null;
     public int At => Plan.Count > 0 ? Plan[0] : 0;
     public RouteLeg Leg => Map != null && Plan.Count > 1 ? Map.Leg(Plan[0], Plan[1]) : null;
@@ -81,7 +89,7 @@ public sealed class March
         GivenDay = day;
     }
 
-    void Lay() => Map = Mission is { } m ? RouteMap.Build(Mix(RunSeed, m.Id, Done.Count), m.Columns, Done.Count == 0 ? "DROP POINT" : "HERE", m.Target, m.Brisk, m.Stops) : null;
+    void Lay() => Map = Mission is { } m ? RouteMap.Build(Mix(RunSeed, m.Id, Done.Count), m.Columns, Done.Count == 0 ? "DROP POINT" : "HERE", m.Target, m.Brisk, m.Stops, m.Grounds) : null;
 
     /// <summary>The same everywhere and every time, unlike string.GetHashCode.</summary>
     public static int Mix(int seed, string id, int n)

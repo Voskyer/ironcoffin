@@ -62,16 +62,24 @@ def main():
     frost.crop((edge, edge, edge + RES, edge + RES)).save(os.path.join(OUT, "fx_frost.png"))
 
     # ash: smoke is half there, flakes and embers wholly; the last 48 columns are folded over the first so that the strip closes
-    ash, fold = keyed("fx_ash", 34, 150), 48
-    wide = ash.width - fold
-    out = ash.crop((0, 0, wide, ash.height))
-    a, b, o = ash.load(), ash.load(), out.load()
+    closed(keyed("fx_ash", 34, 150)).save(os.path.join(OUT, "fx_ash.png"))
+    # v0.29, the air of the deep layers: steam over the cistern, sparks off the furnaces, dust and glints in the choir
+    closed(keyed("fx_steam", 26, 170)).save(os.path.join(OUT, "fx_steam.png"))
+    closed(keyed("fx_sparks", 70, 110, by_max=True)).save(os.path.join(OUT, "fx_sparks.png"))
+    closed(keyed("fx_motes", 80, 140, by_max=True)).save(os.path.join(OUT, "fx_motes.png"))
+
+
+def closed(strip, fold=48):
+    """A strip that can drift past for ever: its last columns are folded over its first."""
+    wide = strip.width - fold
+    out = strip.crop((0, 0, wide, strip.height))
+    a, o = strip.load(), out.load()
     for x in range(fold):
         t = x / fold
-        for y in range(ash.height):
-            p, q = a[x, y], b[wide + x, y]
+        for y in range(strip.height):
+            p, q = a[x, y], a[wide + x, y]
             o[x, y] = tuple(int(p[i] * t + q[i] * (1 - t)) for i in range(4))
-    out.save(os.path.join(OUT, "fx_ash.png"))
+    return out
 
 
 main()

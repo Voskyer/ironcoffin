@@ -32,7 +32,7 @@ public static class GroundTests
             var size = Art.Tex("scope/" + v).GetSize();
             if (size.X != 360f * PeriscopeView.PerDegree || size.Y != PeriscopeView.Res) bad.Add($"{v}: strip is {size}");
         }
-        Check("ground: all nine countries have open ground at every bearing, higher than the farthest feet stand", Outside.All.Count() == 9 && bad.Count == 0, string.Join("; ", bad.Take(4)));
+        Check("ground: all nineteen countries have open ground at every bearing, higher than the farthest feet stand", Outside.All.Count() == 19 && bad.Count == 0, string.Join("; ", bad.Take(4)));
     }
 
     static void Feet()

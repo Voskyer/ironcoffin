@@ -10,9 +10,15 @@
       "steel_days": 2,
       "peaceful": true,
       "brisk": true,
-      "halts": ["shelter", "bunker", "spring"],
+      "halts": [
+        "shelter",
+        "bunker",
+        "spring"
+      ],
       "least": 2,
-      "first": ["dumped_hulls"],
+      "first": [
+        "dumped_hulls"
+      ],
       "then": "ping_unknown",
       "target": "RANGE MARKER 9",
       "target_text": "A derelict Bastion walker, kneeling on open ground. Stationary. Listed as unmanned.",
@@ -24,17 +30,34 @@
         "ONE PROOF SHELL HAS BEEN RACKED FOR THE PURPOSE. IT IS NOT TO BE SPENT ON ANYTHING ELSE.",
         "THE ROAD IS ONE DAY LONG, WITH TWO HALTS. NO OTHER UNIT IS IN YOUR SECTOR. NOBODY STANDS DOWN UNTIL THE TARGET IS DESTROYED."
       ],
-      "accept": { "shells": 1 },
+      "accept": {
+        "shells": 1
+      },
       "stations": [
-        { "who": "", "text": "Battle stations. Everybody runs for a place most of them have only ever sat at in a simulator." },
-        { "who": "hale", "text": "All decks, this is Hale. Breathe out. Now listen." },
+        {
+          "who": "",
+          "text": "Battle stations. Everybody runs for a place most of them have only ever sat at in a simulator."
+        },
+        {
+          "who": "hale",
+          "text": "All decks, this is Hale. Breathe out. Now listen."
+        },
         {
           "who": "hale",
           "text": "An hour ago we were asleep on a ship with nothing to do. I know. I was there. But we have run this drill two thousand times, and the drill does not know what year it is."
         },
-        { "who": "brandt", "text": "Both breeches closed. They are bigger than the ones in the pod." },
-        { "who": "reyes", "text": "Deck 3. She is lit, she is steady, and she is beautiful. Nobody touch anything." },
-        { "who": "hale", "text": "Then here is all of it. Keep calm. Do the next small thing, then the one after that. If your hands shake, let them, and work anyway." },
+        {
+          "who": "brandt",
+          "text": "Both breeches closed. They are bigger than the ones in the pod."
+        },
+        {
+          "who": "reyes",
+          "text": "Deck 3. She is lit, she is steady, and she is beautiful. Nobody touch anything."
+        },
+        {
+          "who": "hale",
+          "text": "Then here is all of it. Keep calm. Do the next small thing, then the one after that. If your hands shake, let them, and work anyway."
+        },
         {
           "who": "hale",
           "text": "Watch each other's backs. If somebody goes quiet, go and stand next to them. That is an order, and it is the only one I care about today."
@@ -44,7 +67,14 @@
           "text": "The target is a dead hull that cannot shoot back. It is one day's walk. We get there, we put one shell in it, and then we eat. Nobody leaves a post until it is done. Set the road."
         }
       ],
-      "boost": { "crew": {"stress": -8}, "others": {"trust": 3} },
+      "boost": {
+        "crew": {
+          "stress": -8
+        },
+        "others": {
+          "trust": 3
+        }
+      },
       "boost_text": "The crew are steadier for it: less shaken by anything until tomorrow night.",
       "arrival": {
         "title": "RANGE MARKER 9",
@@ -53,8 +83,12 @@
         "text": "The target kneels on the plain exactly where the chart puts it: a Bastion walker with its head down and its guns pointing at the ground. It does not move. It is not going to.",
         "scope": "Through the scope: no lamps, no heat, no tracks. Somebody has welded the crew hatch shut. The weld is on the outside.",
         "effects": {
-          "crew": { "stress": 2 },
-          "flags": ["proof_range_weld"],
+          "crew": {
+            "stress": 2
+          },
+          "flags": [
+            "proof_range_weld"
+          ],
           "record": {
             "kind": "SCOPE",
             "id": "range_weld",
@@ -71,17 +105,49 @@
       "miss_both": "Two holes in the plain, one each side of it. Somebody on Deck 1 is swearing very quietly.",
       "success": {
         "text": "The hulk takes the shell, stands for a second longer, and folds. Sixty tonnes of plate go down without a sound, and then the sound arrives. Somewhere below somebody is cheering, and somebody else is telling them to stop.",
-        "effects": { "compliance": 8, "alignment": 3, "crew": {"stress": -6}, "others": {"trust": 3}, "rations": 4, "coolant": 15, "flags": ["guns_proved"] }
+        "effects": {
+          "compliance": 8,
+          "alignment": 3,
+          "crew": {
+            "stress": -6
+          },
+          "others": {
+            "trust": 3
+          },
+          "rations": 4,
+          "coolant": 15,
+          "flags": [
+            "guns_proved"
+          ]
+        }
       },
       "faked": {
         "text": "You log a hit. A.E.G.I.S. takes eleven seconds to answer, which is ten more than usual. RESULT ACCEPTED, it prints. RESULT NOTED.",
-        "effects": { "compliance": -4, "alignment": -6, "others": {"trust": 2}, "flags": ["faked_test"] }
+        "effects": {
+          "compliance": -4,
+          "alignment": -6,
+          "others": {
+            "trust": 2
+          },
+          "flags": [
+            "faked_test"
+          ]
+        }
       },
       "refused": {
         "text": "You leave it kneeling there. ORTHO wants a reason, and you give it one, and it files the answer without printing where.",
-        "effects": { "compliance": -12, "alignment": -8, "flags": ["refused_test"] }
+        "effects": {
+          "compliance": -12,
+          "alignment": -8,
+          "flags": [
+            "refused_test"
+          ]
+        }
       },
-      "late": "THE TEST WINDOW HAS CLOSED. ORTHO NOTES THE DELAY."
+      "late": "THE TEST WINDOW HAS CLOSED. ORTHO NOTES THE DELAY.",
+      "layer": 1,
+      "layer_name": "THE ASH SHELF",
+      "delay": 11
     },
     {
       "id": "relay_mast",
@@ -91,7 +157,10 @@
       "test": false,
       "least": 2,
       "risk": 1.1,
-      "upkeep": { "coolant": 2, "heat": 2 },
+      "upkeep": {
+        "coolant": 2,
+        "heat": 2
+      },
       "target": "MAST SEVENTEEN",
       "target_text": "A relay station with fourteen keepers and no food convoy for nine days. It stopped answering on the fifth.",
       "dispatch": [
@@ -99,43 +168,90 @@
         "PROCEED OVERLAND. STORES FOR FOUR DAYS AND PLATE FOR THE HULL HAVE BEEN DROPPED WHERE YOU STAND. NOTHING WILL BE DROPPED ON THE WAY.",
         "THE MAST IS TO BE RESTORED. THE KEEPERS ARE A SECONDARY CONCERN."
       ],
-      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 2,
+        "pucks": 6,
+        "ammo": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
       "arrival": {
         "title": "MAST SEVENTEEN",
         "text": "The mast is sound. Its breakers have been pulled by hand and laid out in a neat row, with a note: IT WAS LISTENING TO US, NOT FOR US. In the hut behind it are fourteen people, very thin, who stand up when you come in because they think you are the inspection."
       },
       "options": [
         {
-          "outside": true, "label": "LAND FOOD AND WATER, THEN FIX THE MAST",
+          "outside": true,
+          "label": "LAND FOOD AND WATER, THEN FIX THE MAST",
           "hint": "-4 rations, -4 water. +6 compliance, the crew are glad of it",
           "text": "They do not cheer. They form a line without being asked and pass the tins along it, and the last one in the line is crying. The lamp on the mast begins to turn.",
-          "requires": ["rations>=6", "water>=6"],
-          "effects": { "rations": -4, "water": -4, "compliance": 6, "others": {"trust": 4}, "crew": {"stress": -4}, "flags": ["mast_awake", "keepers_fed"] }
+          "requires": [
+            "rations>=6",
+            "water>=6"
+          ],
+          "effects": {
+            "rations": -4,
+            "water": -4,
+            "compliance": 6,
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "mast_awake",
+              "keepers_fed"
+            ]
+          }
         },
         {
-          "outside": true, "label": "CARRY THE KEEPERS TO THE NEXT MARKET",
+          "outside": true,
+          "label": "CARRY THE KEEPERS TO THE NEXT MARKET",
           "hint": "-2 rations, -8 compliance. The mast stays switched off",
           "text": "Fourteen people sit very straight along the Deck 2 bulkhead for a day and a night and touch nothing. When they climb down at the market, somebody has polished every handrail.",
-          "requires": ["rations>=2"],
+          "requires": [
+            "rations>=2"
+          ],
           "effects": {
             "rations": -2,
             "compliance": -8,
             "alignment": -10,
-            "others": { "trust": 5 },
-            "crew": { "hygiene": -6 },
+            "others": {
+              "trust": 5
+            },
+            "crew": {
+              "hygiene": -6
+            },
             "spares": 2,
-            "flags": ["mast_dead", "keepers_moved", "proof_mast"]
+            "flags": [
+              "mast_dead",
+              "keepers_moved",
+              "proof_mast"
+            ]
           }
         },
         {
-          "outside": true, "label": "LISTEN ON THE MAST YOURSELF FOR ONE WATCH",
+          "outside": true,
+          "label": "LISTEN ON THE MAST YOURSELF FOR ONE WATCH",
           "hint": "Learn something. +4 stress",
           "text": "Forty minutes of your own galley, recorded yesterday, played back a little slower than life. The head keeper watches your face. 'Yes,' he says. 'That is why.'",
           "effects": {
-            "crew": { "stress": 4 },
+            "crew": {
+              "stress": 4
+            },
             "compliance": 2,
             "rations": -2,
-            "flags": ["proof_mast", "mast_awake"],
+            "flags": [
+              "proof_mast",
+              "mast_awake"
+            ],
             "record": {
               "kind": "RADIO",
               "id": "mast_tape",
@@ -151,10 +267,25 @@
           "label": "TELL THE KEEPERS TO PUT THE BREAKERS BACK",
           "hint": "What you were sent to do. +12 compliance, -5 trust",
           "text": "You tell them through the loudhailer. Two of them go and do it, slowly, holding on to each other. The mast hums and the lamp at the top begins to turn. On the radio something clears its throat. Nobody waves.",
-          "effects": { "compliance": 12, "alignment": 8, "coolant": 20, "shells": 1, "others": {"trust": -5}, "flags": ["mast_awake", "keepers_left"] }
+          "effects": {
+            "compliance": 12,
+            "alignment": 8,
+            "coolant": 20,
+            "shells": 1,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "mast_awake",
+              "keepers_left"
+            ]
+          }
         }
       ],
-      "late": "YOU ARE OVERDUE AT MAST SEVENTEEN. THE MAST IS STILL SILENT. ORTHO HAS LOGGED THAT AGAINST YOU."
+      "late": "YOU ARE OVERDUE AT MAST SEVENTEEN. THE MAST IS STILL SILENT. ORTHO HAS LOGGED THAT AGAINST YOU.",
+      "layer": 1,
+      "layer_name": "THE ASH SHELF",
+      "delay": 11
     },
     {
       "id": "blind_zone",
@@ -166,7 +297,9 @@
       "risk": 1.1,
       "blind": 45,
       "pressure": 2,
-      "upkeep": { "heat": 1 },
+      "upkeep": {
+        "heat": 1
+      },
       "target": "BEACON ZERO",
       "target_text": "A route beacon in the middle of the interference. Every road in this region is measured from it. Nobody has been to look at it in eleven years.",
       "dispatch": [
@@ -174,22 +307,45 @@
         "INTERFERENCE IS EXPECTED. RADAR WILL FAIL WITHOUT WARNING. THIS IS NOT A FAULT AND IS NOT TO BE REPORTED.",
         "VOICES WILL BE HEARD ON THE RADIO THAT CONTRADICT THIS ORDER. THEY ARE NOT AUTHORITY. ONLY THIS TERMINAL IS AUTHORITY."
       ],
-      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 3, "ammo": 6, "pucks": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
       "arrival": {
         "title": "BEACON ZERO",
         "text": "A concrete stump, a lamp behind wire, and a printer under a tin roof with paper heaped to the knee. It has been printing your orders. The heap goes back eleven years. The top sheet is dated next week."
       },
       "options": [
         {
-          "outside": true, "label": "TAKE NEXT WEEK'S SHEET",
+          "outside": true,
+          "label": "TAKE NEXT WEEK'S SHEET",
           "hint": "-6 compliance. Know what is coming",
           "text": "You fold it into your coat. The printer stops, waits, and prints a second copy.",
           "effects": {
             "compliance": -6,
             "alignment": -6,
-            "crew": { "stress": 4 },
-            "flags": ["proof_beacon", "beacon_read"],
-            "schedule": [{"id": "beacon_sheet", "days": 1}],
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "proof_beacon",
+              "beacon_read"
+            ],
+            "schedule": [
+              {
+                "id": "beacon_sheet",
+                "days": 1
+              }
+            ],
             "record": {
               "kind": "LOG",
               "id": "beacon_zero",
@@ -202,19 +358,44 @@
           }
         },
         {
-          "outside": true, "label": "CUT THE LAMP",
+          "outside": true,
+          "label": "CUT THE LAMP",
           "hint": "-12 compliance. The interference may lift",
           "text": "It takes one pair of pliers. All across the band the hiss goes out like a tide, and in the quiet you can hear how many people have been calling.",
-          "effects": { "compliance": -12, "alignment": -14, "others": {"trust": 4}, "flags": ["beacon_cut", "proof_beacon"] }
+          "effects": {
+            "compliance": -12,
+            "alignment": -14,
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "beacon_cut",
+              "proof_beacon"
+            ]
+          }
         },
         {
           "label": "CONFIRM THAT IT IS LIT",
           "hint": "What you were sent to do. +12 compliance",
           "text": "You report the lamp. The printer rattles. CONFIRMED, it says, and under that, already printed before you spoke: THE COMMANDER WILL REPORT THE LAMP.",
-          "effects": { "compliance": 12, "alignment": 8, "coolant": 20, "shells": 1, "crew": {"stress": 5}, "flags": ["beacon_lit"] }
+          "effects": {
+            "compliance": 12,
+            "alignment": 8,
+            "coolant": 20,
+            "shells": 1,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "beacon_lit"
+            ]
+          }
         }
       ],
-      "late": "YOU ARE OVERDUE AT BEACON ZERO. DO NOT LISTEN TO THE VOICES ON THE RADIO, COMMANDER."
+      "late": "YOU ARE OVERDUE AT BEACON ZERO. DO NOT LISTEN TO THE VOICES ON THE RADIO, COMMANDER.",
+      "layer": 2,
+      "layer_name": "THE BLIND TRENCH",
+      "delay": 9
     },
     {
       "id": "long_patrol",
@@ -225,8 +406,23 @@
       "repeat": true,
       "target": "SURVEY POINT",
       "target_text": "A cairn with a transponder in it. Walk there, read the number off it, walk on.",
-      "dispatch": ["STANDING ORDER: SECTOR PATROL. PROCEED TO THE NEXT SURVEY POINT AND REPORT WHAT IS THERE.", "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."],
-      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "dispatch": [
+        "STANDING ORDER: SECTOR PATROL. PROCEED TO THE NEXT SURVEY POINT AND REPORT WHAT IS THERE.",
+        "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 2,
+        "pucks": 6,
+        "ammo": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
       "arrival": {
         "title": "SURVEY POINT",
         "text": "A cairn, a transponder, and a tin box with the log of every hull that has stood here. The last three entries are in the same hand."
@@ -236,13 +432,27 @@
           "label": "SIGN IN BY RADIO",
           "hint": "+5 compliance, a small supply drop",
           "text": "The transponder chirps. An hour later a chute comes down through the murk, nearly where it was meant to.",
-          "effects": { "compliance": 5, "rations": 4, "water": 4, "coolant": 10 }
+          "effects": {
+            "compliance": 5,
+            "rations": 4,
+            "water": 4,
+            "coolant": 10
+          }
         },
         {
-          "outside": true, "label": "TAKE THE LOG WITH YOU",
+          "outside": true,
+          "label": "TAKE THE LOG WITH YOU",
           "hint": "-4 compliance. The crew want to read it",
           "text": "They pass it round the table all evening. Forty hulls signed in here. Thirty-one of them never signed in at the next one.",
-          "effects": { "compliance": -4, "alignment": -4, "others": {"trust": 3, "stress": 2}, "tapes": 1 }
+          "effects": {
+            "compliance": -4,
+            "alignment": -4,
+            "others": {
+              "trust": 3,
+              "stress": 2
+            },
+            "tapes": 1
+          }
         }
       ],
       "late": "YOU ARE OVERDUE AT THE SURVEY POINT.",
@@ -264,32 +474,94 @@
         "SURVIVORS ARE NOT PART OF THE CLAIM.",
         "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."
       ],
-      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 2, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 2,
+        "pucks": 6,
+        "ammo": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
       "arrival": {
         "title": "THE CLAIM",
         "text": "She lies on her side in a trench she dug herself, falling. The magazine door is intact. So is the crew door, and somebody is knocking on the inside of it, slowly, the way you knock when you have been knocking for days."
       },
       "options": [
         {
-          "outside": true, "label": "OPEN THE CREW DOOR FIRST",
+          "outside": true,
+          "label": "OPEN THE CREW DOOR FIRST",
           "hint": "-1 medkit, +1 shell. The crew will remember it",
           "text": "Two of them, alive. They do not ask who you are. By the time they have drunk something the other salvage crews are on the ridge, and you leave with one shell and both of them.",
-          "requires": ["medkits>=1"],
-          "effects": { "medkits": -1, "shells": 1, "compliance": -6, "alignment": -6, "others": {"trust": 5}, "crew": {"stress": -3}, "flags": ["claim_survivors"] }
+          "requires": [
+            "medkits>=1"
+          ],
+          "effects": {
+            "medkits": -1,
+            "shells": 1,
+            "compliance": -6,
+            "alignment": -6,
+            "others": {
+              "trust": 5
+            },
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "claim_survivors"
+            ]
+          }
         },
         {
-          "outside": true, "label": "STRIP THE MAGAZINE",
+          "outside": true,
+          "label": "STRIP THE MAGAZINE",
           "hint": "+3 shells, +8 ammo, +1 spare. +8 stress",
           "text": "It takes two hours. The knocking goes on for one of them. Nobody aboard mentions it at any point, but nobody eats much that evening.",
-          "effects": { "shells": 3, "ammo": 8, "spares": 1, "compliance": 6, "alignment": 6, "crew": {"stress": 8}, "flags": ["claim_knocking"] }
+          "effects": {
+            "shells": 3,
+            "ammo": 8,
+            "spares": 1,
+            "compliance": 6,
+            "alignment": 6,
+            "crew": {
+              "stress": 8
+            },
+            "flags": [
+              "claim_knocking"
+            ]
+          }
         },
         {
-          "outside": true, "label": "TAKE WHAT IS LYING OUTSIDE AND GO",
+          "outside": true,
+          "label": "TAKE WHAT IS LYING OUTSIDE AND GO",
           "hint": "+4 ammo, +15 coolant",
           "text": "You leave a crowbar against the crew door, on the outside, where the next people will see it. It is not enough, and you know it, and you walk on.",
-          "effects": { "ammo": 4, "coolant": 15, "crew": {"stress": 3} }
+          "effects": {
+            "ammo": 4,
+            "coolant": 15,
+            "crew": {
+              "stress": 3
+            }
+          }
         },
-        {"label": "LOG THE CLAIM AND GO", "hint": "+3 compliance. Take nothing", "text": "You read the number on her side to the terminal, and it thanks you. Something inside the wreck is knocking. It could be a loose door. You say so, out loud, and walk on.", "effects": {"compliance": 3, "crew": {"stress": 3}, "flags": ["claim_knocking"]}}
+        {
+          "label": "LOG THE CLAIM AND GO",
+          "hint": "+3 compliance. Take nothing",
+          "text": "You read the number on her side to the terminal, and it thanks you. Something inside the wreck is knocking. It could be a loose door. You say so, out loud, and walk on.",
+          "effects": {
+            "compliance": 3,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "claim_knocking"
+            ]
+          }
+        }
       ],
       "late": "THE CLAIM HAS BEEN LOST. ORTHO NOTES WHO LOST IT."
     },
@@ -304,8 +576,23 @@
       "risk": 1.25,
       "target": "CROSSING POINT",
       "target_text": "A ford on the enemy's supply road. A siege walker is expected there. ORTHO does not say how it knows.",
-      "dispatch": ["STANDING ORDER: INTERCEPTION. AN ENEMY SIEGE WALKER WILL USE THE FORD. BE THERE FIRST. IT DOES NOT CROSS.", "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."],
-      "accept": { "rations": 27, "water": 54, "fuel": 2, "coolant": 10, "shells": 3, "pucks": 6, "ammo": 6, "crew": {"stress": -12}, "hull": 20 },
+      "dispatch": [
+        "STANDING ORDER: INTERCEPTION. AN ENEMY SIEGE WALKER WILL USE THE FORD. BE THERE FIRST. IT DOES NOT CROSS.",
+        "STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "pucks": 6,
+        "ammo": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      },
       "arrival": {
         "title": "THE FORD",
         "text": "You are in the reeds with the engines low when it comes down to the water. It is half as tall again as this hull and it is walking like something very tired. Behind it, on foot, holding a rope, come about sixty people."
@@ -315,27 +602,69 @@
           "label": "ENGAGE THE WALKER",
           "hint": "It becomes a contact at range 60. +8 compliance",
           "text": "The first shell is in the breech before you finish the sentence. The rope goes slack as sixty people let go of it at once and run.",
-          "requires": ["shells>=1"],
-          "effects": { "compliance": 8, "contact": {"kind": "SIEGE WALKER", "range": 60}, "crew": {"stress": 4}, "flags": ["ford_fought"] }
+          "requires": [
+            "shells>=1"
+          ],
+          "effects": {
+            "compliance": 8,
+            "contact": {
+              "kind": "SIEGE WALKER",
+              "range": 60
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "ford_fought"
+            ]
+          }
         },
         {
           "label": "LET THE PEOPLE CROSS, THEN ENGAGE",
           "hint": "It is ready for you: contact at range 40",
           "text": "You count them across. Sixty-one. The walker waits for the last one too, and then it turns its lamps on you, because it knew all along that you were there.",
-          "requires": ["shells>=1"],
-          "effects": { "contact": {"kind": "SIEGE WALKER", "range": 40}, "others": {"trust": 4}, "alignment": -4, "flags": ["ford_spared"] }
+          "requires": [
+            "shells>=1"
+          ],
+          "effects": {
+            "contact": {
+              "kind": "SIEGE WALKER",
+              "range": 40
+            },
+            "others": {
+              "trust": 4
+            },
+            "alignment": -4,
+            "flags": [
+              "ford_spared"
+            ]
+          }
         },
         {
           "label": "REPORT THE FORD EMPTY",
           "hint": "-10 compliance. Keep the shells",
           "text": "It takes them an hour to cross. The walker stops on the far bank and stands there for a while, facing the reeds. Then it dips its lamps, once, and goes.",
-          "effects": { "compliance": -10, "alignment": -10, "crew": {"stress": -3}, "flags": ["ford_spared"] }
+          "effects": {
+            "compliance": -10,
+            "alignment": -10,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "ford_spared"
+            ]
+          }
         }
       ],
       "late": "THE ENEMY HAS CROSSED THE FORD. YOU WERE NOT THERE. ORTHO HAS NOTED IT."
     }
   ],
-  "escalation": { "risk": 0.12, "wear": 0.15, "stress": 0.5, "cap": 6 },
+  "escalation": {
+    "risk": 0.12,
+    "wear": 0.15,
+    "stress": 0.5,
+    "cap": 6
+  },
   "seat": {
     "fight": "TO THE GUNS",
     "fight_hint": "Find it, mark it, fire. The gunnery station is on [V]",
@@ -344,7 +673,20 @@
     "committed": "ROAD SET. The hull walks at the start of the next watch, and keeps walking until it has to stop.",
     "live": "The watches are running. The road can only be looked at until the day is over.",
     "held": "Standing still. The road can be set from the WAR TABLE or with [M].",
-    "sulk": ["You will do what you want. You always do.", "Don't ask me. You will only go the other way.", "I walk where the floor walks."],
-    "shaken": ["Please, just... one that ends. Any road that ends.", "I can hear it walking when it is standing still. I can't choose. Don't ask me."]
+    "sulk": [
+      "You will do what you want. You always do.",
+      "Don't ask me. You will only go the other way.",
+      "I walk where the floor walks."
+    ],
+    "shaken": [
+      "Please, just... one that ends. Any road that ends.",
+      "I can hear it walking when it is standing still. I can't choose. Don't ask me."
+    ],
+    "finale_title": "THE END OF THE ROAD DOWN",
+    "finale_note": "The descent is over. There are no more layers under this one. She can stop here, or walk on under standing orders for as long as she holds together.",
+    "finale_leave": "END THE RUN HERE",
+    "finale_leave_hint": "Back to the main menu. CONTINUE takes her up again from this morning",
+    "finale_stay": "KEEP WALKING",
+    "finale_stay_hint": "Standing orders, at the depth she has reached"
   }
 }

@@ -9,8 +9,10 @@ namespace IronCoffin.Phase2;
 /// <summary>A kind of ground: how fast the hull crosses it and what a watch of walking there costs.</summary>
 public sealed record Terrain(string Id, string Name, float Weight, float Pace, float Risk, float Wear, float Heat, float Noise, float Stress, bool Rad, string Look, string Hazard)
 {
+    /// <summary>Ground of the descent (v0.29): only on the map of a mission that names it.</summary>
+    public bool Deep { get; init; }
     public static Terrain From(Dict d) => new(Sv.S(d, "id"), Sv.S(d, "name"), Sv.F(d, "weight", 1f), Sv.F(d, "pace", 12f), Sv.F(d, "risk"), Sv.F(d, "wear"), Sv.F(d, "heat"), Sv.F(d, "noise"),
-        Sv.F(d, "stress"), Sv.B(d, "rad"), Sv.S(d, "look"), Sv.S(d, "hazard"));
+        Sv.F(d, "stress"), Sv.B(d, "rad"), Sv.S(d, "look"), Sv.S(d, "hazard")) { Deep = Sv.B(d, "deep") };
 
     /// <summary>How hard the ground is on hull and crew, 1 (easy) to 5: wear, heat, radiation, slow going and nerves together.</summary>
     public int Difficulty => Mathf.Clamp(Mathf.RoundToInt(0.6f + Wear * 0.9f + Mathf.Max(0f, Heat) * 0.22f + (Rad ? 1.2f : 0f) + Stress * 0.4f + (16f - Pace) * 0.1f), 1, 5);
@@ -19,7 +21,11 @@ public sealed record Terrain(string Id, string Name, float Weight, float Pace, f
 }
 
 /// <summary>A kind of stopping place, and what can be done there.</summary>
-public sealed record Halt(string Id, string Name, float Weight, string Text, string[] Services, string[] Places);
+public sealed record Halt(string Id, string Name, float Weight, string Text, string[] Services, string[] Places)
+{
+    /// <summary>A stopping place of the descent: only on the map of a mission that names it.</summary>
+    public bool Deep { get; init; }
+}
 
 /// <summary>One thing the crew can spend a watch on at a halt. `Advocate` asks for it (with `Say`) while the `When` tests hold.</summary>
 public sealed record Service(string Id, StoryOption Option, string Advocate, string Say, string[] When);
@@ -78,6 +84,15 @@ public sealed class Mission
     public string[] First => DataFile.Strings(Data, "first");
     /// <summary>The scene that opens the moment the mission is closed.</summary>
     public string Then => Sv.S(Data, "then");
+    /// <summary>The descent (v0.29). `Layer` 1 to 7 with its name, and how many minutes ORTHO takes to answer there. `Grounds` = the only kinds of
+    /// ground on its map (empty = the ordinary ones). `Own` = only what was written for it is met on the way. `After` = scenes that open once
+    /// the target is dealt with, each only if its own tests hold: this is where old choices are paid for.</summary>
+    public int Layer => Sv.I(Data, "layer");
+    public string LayerName => Sv.S(Data, "layer_name");
+    public int Delay => Sv.I(Data, "delay", -1);
+    public string[] Grounds => DataFile.Strings(Data, "grounds");
+    public bool Own => Sv.B(Data, "own");
+    public string[] After => DataFile.Strings(Data, "after");
     /// <summary>How much likelier trouble is than the ground alone would have it / the share of watches with no radar, in percent /
     /// what the Stewards gain each morning on this road.</summary>
     public float Risk => Sv.F(Data, "risk", 1f);
@@ -111,7 +126,7 @@ public static class RouteData
 
     static List<T> Load<T>(string key, System.Func<string, Dict, T> make) => DataFile.List(Dir, key, Errors).Select(e => make(e.file, e.entry)).ToList();
     public static List<Terrain> Terrains => _terrain ??= Load("terrain", (_, d) => Terrain.From(d));
-    public static List<Halt> Halts => _halts ??= Load("halts", (_, d) => new Halt(Sv.S(d, "id"), Sv.S(d, "name"), Sv.F(d, "weight", 1f), Sv.S(d, "text"), DataFile.Strings(d, "services"), DataFile.Strings(d, "places")));
+    public static List<Halt> Halts => _halts ??= Load("halts", (_, d) => new Halt(Sv.S(d, "id"), Sv.S(d, "name"), Sv.F(d, "weight", 1f), Sv.S(d, "text"), DataFile.Strings(d, "services"), DataFile.Strings(d, "places")) { Deep = Sv.B(d, "deep") });
     public static List<Service> Services => _services ??= Load("services", (_, d) => new Service(Sv.S(d, "id"), StoryOption.From(d), Sv.S(d, "advocate"), Sv.S(d, "say"), DataFile.Strings(d, "when")));
     public static List<Encounter> Encounters => _encounters ??= Load("encounters", Encounter.From);
     /// <summary>What can come up while the hull stands at a stopping place.</summary>

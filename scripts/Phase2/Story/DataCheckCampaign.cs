@@ -19,6 +19,7 @@ public static partial class DataCheck
     {
         foreach (var (_, e) in Lists["events"]) Scheduled.UnionWith(DataFile.Objects(e, "options").Select(o => Sv.S(o, "next")).Where(n => n != ""));
         Scheduled.UnionWith(Lists["missions"].Select(m => Sv.S(m.entry, "then")).Where(t => t != ""));
+        Scheduled.UnionWith(Lists["missions"].SelectMany(m => DataFile.Strings(m.entry, "after")));
     }
 
     static void Campaign(List<(string file, Dict root)> roots)
@@ -29,6 +30,9 @@ public static partial class DataCheck
         foreach (var m in RouteData.Missions)
         {
             if (m.Then != "" && !events.Contains(m.Then)) _bad.Add($"mission {m.Id}: then '{m.Then}' does not exist");
+            foreach (string id in m.After.Where(id => !events.Contains(id))) _bad.Add($"mission {m.Id}: after '{id}' does not exist");
+            foreach (string g in m.Grounds.Where(g => RouteData.Terrains.All(t => t.Id != g))) _bad.Add($"mission {m.Id}: no ground '{g}'");
+            if (m.Own && RouteData.Encounters.Count(e => e.Missions.Contains(m.Id)) < m.Least) _bad.Add($"mission {m.Id}: needs {m.Least}+ encounters of its own");
             foreach (string id in m.First.Where(id => !road.Contains(id))) _bad.Add($"mission {m.Id}: first '{id}' is not an encounter");
             if (m.Blind is < 0 or > 80 || m.Risk is < 0f or > 2f) _bad.Add($"mission {m.Id}: blind must be 0-80 and risk 0-2");
             foreach (var (k, _) in m.Upkeep) if (k.AsString() is not ("heat" or "coolant")) _bad.Add($"mission {m.Id}: upkeep knows heat and coolant, not '{k}'");
@@ -101,6 +105,7 @@ public static partial class DataCheck
                 string id = list + "/" + Sv.S(e, "id");
                 From(id, e);
                 if (Sv.S(e, "then") is { Length: > 0 } then) links[id].Add(then);
+                links[id].UnionWith(DataFile.Strings(e, "after"));
                 open.Enqueue(id);
             }
         foreach (var (_, o) in Lists["orders"].Where(o => !Sv.B(o.entry, "follow_up"))) open.Enqueue(Sv.S(o, "id"));

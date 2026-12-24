@@ -71,6 +71,17 @@ public static class ScopeArt
         ["pack"] = new("s_pack", 0.8f, true),
         ["ladders"] = new("s_ladders", 0.9f, true, (c, p, s, t) => Dust(c, p, t, s)),
         ["hulk"] = new("s_target", 1.1f, true),
+        // ---------- the descent (v0.29) ----------
+        ["sister"] = new("s_sister", 1.05f, true),
+        ["ladle"] = new("s_ladle", 1f, true, (c, p, s, t) => Lamp(c, p + new Vector2(0, -52) * s, Amber, 0.55f + 0.3f * Mathf.Sin(t * 0.9f), s * 1.6f)),
+        ["cast"] = new("s_cast", 1f, true),
+        ["horns"] = new("s_horns", 0.95f, true),
+        ["pump"] = new("s_pump", 0.95f, true, (c, p, s, t) => Smoke(c, p + new Vector2(20, -120) * s, t, s)),
+        ["rack"] = new("s_rack", 1f, true, (c, p, s, t) => Lamp(c, p + new Vector2(0, -150) * s, Red, t % 5.2f < 0.25f ? 0.9f : 0.06f, s * 0.7f)),
+        ["rows"] = new("s_units", 1f, true),
+        ["strider"] = new("s_strider", 0.95f, true, (c, p, s, t) => Lamp(c, p + new Vector2(-4, -112) * s, Amber, t % 3.1f < 1.2f ? 0.8f : 0.1f, s * 0.7f)),
+        ["core"] = new("s_core", 1.05f, true, (c, p, s, t) => Lamp(c, p + new Vector2(0, -96) * s, Pale, 0.35f + 0.25f * Mathf.Sin(t * 0.5f), s * 2f)),
+        ["printer"] = new("s_printer", 0.85f, false),
     };
 
     /// <summary>How big a shape looks at a range, against its size at arm's length.</summary>

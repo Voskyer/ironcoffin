@@ -1,32 +1,613 @@
 {
   "_readme": "What the hull walks over and where it may stop. pace = km a watch, risk = chance of an encounter each watch (0 to 1), wear = hull a watch, heat / noise / stress = added each watch, rad = burns people without working filters. See data/README.md, 'Missions and the route map'.",
   "terrain": [
-    { "id": "salt_flats", "name": "SALT FLATS", "weight": 3, "pace": 16, "risk": 0.35, "wear": 0.5, "heat": 2, "noise": 4, "stress": 0, "rad": false, "look": "flat", "hazard": "No cover. A walking hull shows for forty kilometres." },
-    { "id": "ash_plain", "name": "ASH PLAIN", "weight": 3, "pace": 13, "risk": 0.25, "wear": 1, "heat": 4, "noise": 3, "stress": 0, "rad": false, "look": "dots", "hazard": "Ash in the intakes. The core runs warm." },
-    { "id": "ruined_city", "name": "RUINED CITY", "weight": 2, "pace": 9, "risk": 0.42, "wear": 2, "heat": 2, "noise": 8, "stress": 1, "rad": false, "look": "blocks", "hazard": "Streets fall in under the feet. Somebody always lives there." },
-    { "id": "canyon", "name": "CANYON ROAD", "weight": 2, "pace": 11, "risk": 0.18, "wear": 1.5, "heat": 1, "noise": 10, "stress": 1, "rad": false, "look": "ridges", "hazard": "Good cover, but every footfall echoes." },
-    { "id": "slag_field", "name": "SLAG FIELD", "weight": 2, "pace": 11, "risk": 0.15, "wear": 1.5, "heat": 9, "noise": 3, "stress": 0, "rad": false, "look": "waves", "hazard": "The ground is still hot. Watch the core." },
-    { "id": "frozen_sea", "name": "FROZEN SEA", "weight": 2, "pace": 12, "risk": 0.12, "wear": 1, "heat": -4, "noise": 5, "stress": 2, "rad": false, "look": "cracks", "hazard": "Cools the core. The ice cracks and groans all night." },
-    { "id": "dead_ground", "name": "DEAD GROUND", "weight": 2, "pace": 15, "risk": 0.12, "wear": 0.5, "heat": 2, "noise": 3, "stress": 1, "rad": true, "look": "cross", "hazard": "Radiation. Harmless in working filters, burns without." },
-    { "id": "pylon_forest", "name": "PYLON FOREST", "weight": 2, "pace": 9, "risk": 0.3, "wear": 2.5, "heat": 3, "noise": 6, "stress": 0, "rad": false, "look": "masts", "hazard": "Dead cables foul the legs. Breakdowns." }
+    {
+      "id": "salt_flats",
+      "name": "SALT FLATS",
+      "weight": 3,
+      "pace": 16,
+      "risk": 0.35,
+      "wear": 0.5,
+      "heat": 2,
+      "noise": 4,
+      "stress": 0,
+      "rad": false,
+      "look": "flat",
+      "hazard": "No cover. A walking hull shows for forty kilometres."
+    },
+    {
+      "id": "ash_plain",
+      "name": "ASH PLAIN",
+      "weight": 3,
+      "pace": 13,
+      "risk": 0.25,
+      "wear": 1,
+      "heat": 4,
+      "noise": 3,
+      "stress": 0,
+      "rad": false,
+      "look": "dots",
+      "hazard": "Ash in the intakes. The core runs warm."
+    },
+    {
+      "id": "ruined_city",
+      "name": "RUINED CITY",
+      "weight": 2,
+      "pace": 9,
+      "risk": 0.42,
+      "wear": 2,
+      "heat": 2,
+      "noise": 8,
+      "stress": 1,
+      "rad": false,
+      "look": "blocks",
+      "hazard": "Streets fall in under the feet. Somebody always lives there."
+    },
+    {
+      "id": "canyon",
+      "name": "CANYON ROAD",
+      "weight": 2,
+      "pace": 11,
+      "risk": 0.18,
+      "wear": 1.5,
+      "heat": 1,
+      "noise": 10,
+      "stress": 1,
+      "rad": false,
+      "look": "ridges",
+      "hazard": "Good cover, but every footfall echoes."
+    },
+    {
+      "id": "slag_field",
+      "name": "SLAG FIELD",
+      "weight": 2,
+      "pace": 11,
+      "risk": 0.15,
+      "wear": 1.5,
+      "heat": 9,
+      "noise": 3,
+      "stress": 0,
+      "rad": false,
+      "look": "waves",
+      "hazard": "The ground is still hot. Watch the core."
+    },
+    {
+      "id": "frozen_sea",
+      "name": "FROZEN SEA",
+      "weight": 2,
+      "pace": 12,
+      "risk": 0.12,
+      "wear": 1,
+      "heat": -4,
+      "noise": 5,
+      "stress": 2,
+      "rad": false,
+      "look": "cracks",
+      "hazard": "Cools the core. The ice cracks and groans all night."
+    },
+    {
+      "id": "dead_ground",
+      "name": "DEAD GROUND",
+      "weight": 2,
+      "pace": 15,
+      "risk": 0.12,
+      "wear": 0.5,
+      "heat": 2,
+      "noise": 3,
+      "stress": 1,
+      "rad": true,
+      "look": "cross",
+      "hazard": "Radiation. Harmless in working filters, burns without."
+    },
+    {
+      "id": "pylon_forest",
+      "name": "PYLON FOREST",
+      "weight": 2,
+      "pace": 9,
+      "risk": 0.3,
+      "wear": 2.5,
+      "heat": 3,
+      "noise": 6,
+      "stress": 0,
+      "rad": false,
+      "look": "masts",
+      "hazard": "Dead cables foul the legs. Breakdowns."
+    },
+    {
+      "id": "titan_ranks",
+      "name": "THE RANKS",
+      "weight": 2,
+      "pace": 12,
+      "risk": 0.22,
+      "wear": 0.8,
+      "heat": 1,
+      "noise": 6,
+      "stress": 1,
+      "rad": false,
+      "look": "blocks",
+      "hazard": "Parked hulls in rows, and the road goes between their feet. Any one of them could be awake.",
+      "deep": true
+    },
+    {
+      "id": "rust_marsh",
+      "name": "RUST MARSH",
+      "weight": 2,
+      "pace": 9,
+      "risk": 0.18,
+      "wear": 1.6,
+      "heat": 0,
+      "noise": 3,
+      "stress": 1,
+      "rad": false,
+      "look": "waves",
+      "hazard": "Red water to the knee joints, and old plate under it that shifts. Slow going.",
+      "deep": true
+    },
+    {
+      "id": "foundry_steps",
+      "name": "FOUNDRY STEPS",
+      "weight": 2,
+      "pace": 10,
+      "risk": 0.2,
+      "wear": 1.2,
+      "heat": 6,
+      "noise": 5,
+      "stress": 1,
+      "rad": false,
+      "look": "ridges",
+      "hazard": "Steps cut for something bigger than a Colossus, with a furnace mouth on every landing. The core runs hot.",
+      "deep": true
+    },
+    {
+      "id": "cinder_flow",
+      "name": "CINDER FLOW",
+      "weight": 2,
+      "pace": 11,
+      "risk": 0.3,
+      "wear": 1.5,
+      "heat": 8,
+      "noise": 3,
+      "stress": 1,
+      "rad": false,
+      "look": "cracks",
+      "hazard": "A crust over slag that has not finished cooling. It holds a foot, mostly.",
+      "deep": true
+    },
+    {
+      "id": "salt_cistern",
+      "name": "SALT CISTERN",
+      "weight": 2,
+      "pace": 10,
+      "risk": 0.2,
+      "wear": 1,
+      "heat": -2,
+      "noise": 7,
+      "stress": 1,
+      "rad": false,
+      "look": "waves",
+      "hazard": "A cavern with a floor of black water. Every step comes back off the roof twice.",
+      "deep": true
+    },
+    {
+      "id": "vent_field",
+      "name": "VENT FIELD",
+      "weight": 2,
+      "pace": 9,
+      "risk": 0.28,
+      "wear": 1.4,
+      "heat": 7,
+      "noise": 4,
+      "stress": 1,
+      "rad": false,
+      "look": "dots",
+      "hazard": "Boiling vents that open without warning. Steam in the intakes, and the scope sees nothing.",
+      "deep": true
+    },
+    {
+      "id": "wire_nave",
+      "name": "THE NAVE",
+      "weight": 2,
+      "pace": 13,
+      "risk": 0.25,
+      "wear": 0.5,
+      "heat": 1,
+      "noise": 8,
+      "stress": 2,
+      "rad": false,
+      "look": "masts",
+      "hazard": "A hall with a flat floor and cable for a roof. Fast, loud, and nowhere to stand out of sight.",
+      "deep": true
+    },
+    {
+      "id": "rack_aisles",
+      "name": "RACK AISLES",
+      "weight": 2,
+      "pace": 10,
+      "risk": 0.3,
+      "wear": 0.8,
+      "heat": 2,
+      "noise": 5,
+      "stress": 2,
+      "rad": false,
+      "look": "cross",
+      "hazard": "Aisles one hull wide between racks nine high. Nothing in them moves. Everybody watches them anyway.",
+      "deep": true
+    },
+    {
+      "id": "the_sump",
+      "name": "THE SUMP",
+      "weight": 2,
+      "pace": 9,
+      "risk": 0.2,
+      "wear": 1.2,
+      "heat": 0,
+      "noise": 4,
+      "stress": 2,
+      "rad": false,
+      "look": "flat",
+      "hazard": "Oil-black water at the bottom of everything, and no wind at all. The flakes go up.",
+      "deep": true
+    },
+    {
+      "id": "cable_roots",
+      "name": "CABLE ROOTS",
+      "weight": 2,
+      "pace": 8,
+      "risk": 0.25,
+      "wear": 1.6,
+      "heat": 1,
+      "noise": 3,
+      "stress": 2,
+      "rad": false,
+      "look": "masts",
+      "hazard": "Cable as thick as a hull leg, lying in coils. It has to be climbed, and some of it is live.",
+      "deep": true
+    }
   ],
   "halts": [
-    { "id": "shelter", "name": "CRAG SHELTER", "weight": 3, "text": "Rock on three sides and a ledge that fits a hull as if it had been cut for one. The engines tick as they cool.", "services": ["patch", "cool", "rest", "count"], "places": ["GALLOWS CRAG", "THE LEE", "WIDOW'S SHELF", "STONE COAT", "THE OVERHANG", "HOB'S SHOULDER"] },
-    { "id": "bunker", "name": "RELAY BUNKER", "weight": 2, "text": "A relay post, abandoned in good order: chairs pushed in, cups washed, the visitors' book closed on its pen.", "services": ["search", "patch", "count", "rest"], "places": ["RELAY 31", "POST TWELVE", "RELAY 08", "SIGNAL HOUSE", "POST NINE"] },
-    { "id": "wreck", "name": "WRECK FIELD", "weight": 2, "text": "Eleven hulls lying the way they fell. The smallest is still bigger than a street. Someone has already had the easy parts.", "services": ["salvage", "patch", "cool", "count"], "places": ["THE KNEELING ELEVEN", "BREAKER'S ROW", "OLD FIRST COLUMN", "THE RIBS"] },
-    { "id": "market", "name": "WALKER MARKET", "weight": 2, "text": "Six small walkers parked nose to tail with their ramps down and blankets spread on them. Nobody uses names. Everybody looks at your guns first and your hands second.", "services": ["trade_ammo", "trade_parts", "trade_water", "rest"], "places": ["TIN CROSSING", "HANDSHAKE", "THE NINE RAMPS", "SMALL CHANGE"] },
-    { "id": "spring", "name": "COLD SPRING", "weight": 2, "text": "Meltwater, falling into a basin as wide as the hull. The counter says it is clean. Everybody asks the counter twice.", "services": ["fill", "cool", "rest", "patch"], "places": ["CLEAR BASIN", "TIN CUP", "LONG DRINK", "THE STEPS"] }
+    {
+      "id": "shelter",
+      "name": "CRAG SHELTER",
+      "weight": 3,
+      "text": "Rock on three sides and a ledge that fits a hull as if it had been cut for one. The engines tick as they cool.",
+      "services": [
+        "patch",
+        "cool",
+        "rest",
+        "count"
+      ],
+      "places": [
+        "GALLOWS CRAG",
+        "THE LEE",
+        "WIDOW'S SHELF",
+        "STONE COAT",
+        "THE OVERHANG",
+        "HOB'S SHOULDER"
+      ]
+    },
+    {
+      "id": "bunker",
+      "name": "RELAY BUNKER",
+      "weight": 2,
+      "text": "A relay post, abandoned in good order: chairs pushed in, cups washed, the visitors' book closed on its pen.",
+      "services": [
+        "search",
+        "patch",
+        "count",
+        "rest"
+      ],
+      "places": [
+        "RELAY 31",
+        "POST TWELVE",
+        "RELAY 08",
+        "SIGNAL HOUSE",
+        "POST NINE"
+      ]
+    },
+    {
+      "id": "wreck",
+      "name": "WRECK FIELD",
+      "weight": 2,
+      "text": "Eleven hulls lying the way they fell. The smallest is still bigger than a street. Someone has already had the easy parts.",
+      "services": [
+        "salvage",
+        "patch",
+        "cool",
+        "count"
+      ],
+      "places": [
+        "THE KNEELING ELEVEN",
+        "BREAKER'S ROW",
+        "OLD FIRST COLUMN",
+        "THE RIBS"
+      ]
+    },
+    {
+      "id": "market",
+      "name": "WALKER MARKET",
+      "weight": 2,
+      "text": "Six small walkers parked nose to tail with their ramps down and blankets spread on them. Nobody uses names. Everybody looks at your guns first and your hands second.",
+      "services": [
+        "trade_ammo",
+        "trade_parts",
+        "trade_water",
+        "rest"
+      ],
+      "places": [
+        "TIN CROSSING",
+        "HANDSHAKE",
+        "THE NINE RAMPS",
+        "SMALL CHANGE"
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "COLD SPRING",
+      "weight": 2,
+      "text": "Meltwater, falling into a basin as wide as the hull. The counter says it is clean. Everybody asks the counter twice.",
+      "services": [
+        "fill",
+        "cool",
+        "rest",
+        "patch"
+      ],
+      "places": [
+        "CLEAR BASIN",
+        "TIN CUP",
+        "LONG DRINK",
+        "THE STEPS"
+      ]
+    },
+    {
+      "id": "hulk_lee",
+      "name": "UNDER A PARKED HULL",
+      "weight": 2,
+      "text": "A retired Colossus with room under her belly for another. Her legs are locked and her plates still turn the wind. Nobody looks up at her hatches for long.",
+      "services": [
+        "patch",
+        "cool",
+        "rest",
+        "salvage"
+      ],
+      "places": [
+        "THE LEE OF NUMBER NINE",
+        "UNDER THE OLD LADY",
+        "FOUR LEGS AND A ROOF",
+        "THE DRY BELLY",
+        "WIDOW'S PORCH"
+      ],
+      "deep": true
+    },
+    {
+      "id": "pour_floor",
+      "name": "A COLD POURING FLOOR",
+      "weight": 2,
+      "text": "A foundry floor that went cold years ago, with the last pour still in the moulds. It is flat, it is dry, and the ladles overhead do not move.",
+      "services": [
+        "patch",
+        "cool",
+        "count",
+        "rest"
+      ],
+      "places": [
+        "FLOOR SIX",
+        "THE LAST POUR",
+        "COLD LADLES",
+        "THE MOULD ROOM",
+        "NUMBER TWO SLIP"
+      ],
+      "deep": true
+    },
+    {
+      "id": "pump_house",
+      "name": "A PUMP HOUSE",
+      "weight": 2,
+      "text": "A concrete house on legs over the water, with one pump still turning. The water it lifts is sweet. Nobody can say where it sends it.",
+      "services": [
+        "fill",
+        "cool",
+        "rest",
+        "patch"
+      ],
+      "places": [
+        "PUMP HOUSE FOUR",
+        "THE SWEET PIPE",
+        "THE TURNING WHEEL",
+        "LOW WATER MARK",
+        "THE STAND-PIPE"
+      ],
+      "deep": true
+    },
+    {
+      "id": "rack_hall",
+      "name": "A SIDE CHAPEL",
+      "weight": 2,
+      "text": "A side hall off the main one, racked to the roof like the rest. One aisle has been left empty, and a hull fits in it.",
+      "services": [
+        "rest",
+        "count",
+        "patch",
+        "cool"
+      ],
+      "places": [
+        "THE EMPTY AISLE",
+        "CHAPEL NINE",
+        "THE QUIET SIDE",
+        "UNDER THE GALLERY",
+        "THE VESTRY"
+      ],
+      "deep": true
+    }
   ],
   "services": [
-    { "id": "patch", "label": "PATCH THE HULL", "hint": "+12 hull", "text": "Plates over the worst of it, welded from the inside, chalked with the date.", "effects": { "hull": 12, "noise": 6 }, "advocate": "novak", "say": "She is weeping at the seams, Commander. Give me one watch and a torch.", "when": ["hull<85"] },
-    { "id": "cool", "label": "LET THE CORE COOL", "hint": "-30 heat", "text": "Rods in, vents open, and nobody on Deck 3 raises their voice for four hours. The needle comes down slowly and stays down.", "effects": { "heat": -30 }, "advocate": "reyes", "say": "She has been running hot since the last ridge. Let her breathe before I have to make her.", "when": ["heat>=55"] },
-    { "id": "rest", "label": "STAND THE CREW DOWN", "hint": "Everyone: -10 stress, -8 fatigue", "text": "Boots off. Somebody deals cards, somebody sleeps sitting up, and the deck is still for the first time in days.", "effects": { "crew": { "stress": -10, "fatigue": -8 } }, "advocate": "tanaka", "say": "I am not asking for a holiday. I am telling you what I see in their hands.", "when": ["morale<72"] },
-    { "id": "count", "label": "COUNT THE STORES OUT LOUD", "hint": "Crew: -4 resentment, +2 trust", "text": "Every tin on the table, every number read out, everybody watching. It comes out right. That is worth more than another tin.", "effects": { "others": { "resentment": -4, "trust": 2 } }, "advocate": "pereira", "say": "Let me lay it all out on the table where they can see it. People argue less with a tin than with a number.", "when": [] },
-    { "id": "search", "outside": true, "label": "SEARCH THE POST", "hint": "+5 rations, +1 medkit, +1 tape", "text": "A locked press, a crate behind it, and a tape marked FOR WHOEVER IS NEXT.", "effects": { "rations": 5, "medkits": 1, "tapes": 1 }, "advocate": "kessler", "say": "People who wash their cups before they run leave things behind. Give me an hour in there.", "when": [] },
-    { "id": "salvage", "outside": true, "label": "STRIP A DEAD HULL", "hint": "+1 shell, +4 ammo, +1 spare, +1 cutting fuel, crew +3 stress", "text": "They work quickly and do not read the names over the bunks. One of them does, and stops talking.", "effects": { "shells": 1, "ammo": 4, "spares": 1, "fuel": 1, "crew": { "stress": 3 } }, "advocate": "volkova", "say": "Those hulls are full of things nobody needs any more. We do.", "when": [] },
-    { "id": "trade_ammo", "outside": true, "label": "TRADE FOOD FOR ROUNDS", "hint": "-3 rations, +1 shell, +4 ammo", "text": "A woman with a welder's squint counts your tins, then her shells, then your tins again.", "requires": ["rations>=6"], "effects": { "rations": -3, "shells": 1, "ammo": 4 }, "advocate": "brandt", "say": "Trade the tins. I have never stopped anything with a tin.", "when": ["shells<4"] },
-    { "id": "trade_parts", "outside": true, "label": "TRADE A TAPE FOR COOLANT", "hint": "-1 tape, +25 coolant", "text": "He holds the tape up to the light to check that there is tape in it. He does not ask what is on it.", "requires": ["tapes>=1"], "effects": { "tapes": -1, "coolant": 25 }, "advocate": "reyes", "say": "They have coolant in drums. I would sell them my boots.", "when": ["coolant<40"] },
-    { "id": "trade_water", "outside": true, "label": "SELL WATER, BUY FOOD", "hint": "-4 water, +4 rations", "text": "Dried beans, dried fish, and something dried that the seller calls fish.", "requires": ["water>=8"], "effects": { "water": -4, "rations": 4 }, "advocate": "pereira", "say": "I can do something with those beans. I can do nothing with nothing.", "when": ["rations<14"] },
-    { "id": "fill", "label": "FILL EVERY CAN", "hint": "+24 water", "text": "A hose goes out of the pipe hatch and into the basin, and everybody takes a turn on the pump, soaked and pretending to mind.", "effects": { "water": 24, "crew": { "hygiene": 10, "stress": -2 } }, "advocate": "tanaka", "say": "Fill everything that has a lid. Then fill the cups.", "when": [] }
+    {
+      "id": "patch",
+      "label": "PATCH THE HULL",
+      "hint": "+12 hull",
+      "text": "Plates over the worst of it, welded from the inside, chalked with the date.",
+      "effects": {
+        "hull": 12,
+        "noise": 6
+      },
+      "advocate": "novak",
+      "say": "She is weeping at the seams, Commander. Give me one watch and a torch.",
+      "when": [
+        "hull<85"
+      ]
+    },
+    {
+      "id": "cool",
+      "label": "LET THE CORE COOL",
+      "hint": "-30 heat",
+      "text": "Rods in, vents open, and nobody on Deck 3 raises their voice for four hours. The needle comes down slowly and stays down.",
+      "effects": {
+        "heat": -30
+      },
+      "advocate": "reyes",
+      "say": "She has been running hot since the last ridge. Let her breathe before I have to make her.",
+      "when": [
+        "heat>=55"
+      ]
+    },
+    {
+      "id": "rest",
+      "label": "STAND THE CREW DOWN",
+      "hint": "Everyone: -10 stress, -8 fatigue",
+      "text": "Boots off. Somebody deals cards, somebody sleeps sitting up, and the deck is still for the first time in days.",
+      "effects": {
+        "crew": {
+          "stress": -10,
+          "fatigue": -8
+        }
+      },
+      "advocate": "tanaka",
+      "say": "I am not asking for a holiday. I am telling you what I see in their hands.",
+      "when": [
+        "morale<72"
+      ]
+    },
+    {
+      "id": "count",
+      "label": "COUNT THE STORES OUT LOUD",
+      "hint": "Crew: -4 resentment, +2 trust",
+      "text": "Every tin on the table, every number read out, everybody watching. It comes out right. That is worth more than another tin.",
+      "effects": {
+        "others": {
+          "resentment": -4,
+          "trust": 2
+        }
+      },
+      "advocate": "pereira",
+      "say": "Let me lay it all out on the table where they can see it. People argue less with a tin than with a number.",
+      "when": []
+    },
+    {
+      "id": "search",
+      "outside": true,
+      "label": "SEARCH THE POST",
+      "hint": "+5 rations, +1 medkit, +1 tape",
+      "text": "A locked press, a crate behind it, and a tape marked FOR WHOEVER IS NEXT.",
+      "effects": {
+        "rations": 5,
+        "medkits": 1,
+        "tapes": 1
+      },
+      "advocate": "kessler",
+      "say": "People who wash their cups before they run leave things behind. Give me an hour in there.",
+      "when": []
+    },
+    {
+      "id": "salvage",
+      "outside": true,
+      "label": "STRIP A DEAD HULL",
+      "hint": "+1 shell, +4 ammo, +1 spare, +1 cutting fuel, crew +3 stress",
+      "text": "They work quickly and do not read the names over the bunks. One of them does, and stops talking.",
+      "effects": {
+        "shells": 1,
+        "ammo": 4,
+        "spares": 1,
+        "fuel": 1,
+        "crew": {
+          "stress": 3
+        }
+      },
+      "advocate": "volkova",
+      "say": "Those hulls are full of things nobody needs any more. We do.",
+      "when": []
+    },
+    {
+      "id": "trade_ammo",
+      "outside": true,
+      "label": "TRADE FOOD FOR ROUNDS",
+      "hint": "-3 rations, +1 shell, +4 ammo",
+      "text": "A woman with a welder's squint counts your tins, then her shells, then your tins again.",
+      "requires": [
+        "rations>=6"
+      ],
+      "effects": {
+        "rations": -3,
+        "shells": 1,
+        "ammo": 4
+      },
+      "advocate": "brandt",
+      "say": "Trade the tins. I have never stopped anything with a tin.",
+      "when": [
+        "shells<4"
+      ]
+    },
+    {
+      "id": "trade_parts",
+      "outside": true,
+      "label": "TRADE A TAPE FOR COOLANT",
+      "hint": "-1 tape, +25 coolant",
+      "text": "He holds the tape up to the light to check that there is tape in it. He does not ask what is on it.",
+      "requires": [
+        "tapes>=1"
+      ],
+      "effects": {
+        "tapes": -1,
+        "coolant": 25
+      },
+      "advocate": "reyes",
+      "say": "They have coolant in drums. I would sell them my boots.",
+      "when": [
+        "coolant<40"
+      ]
+    },
+    {
+      "id": "trade_water",
+      "outside": true,
+      "label": "SELL WATER, BUY FOOD",
+      "hint": "-4 water, +4 rations",
+      "text": "Dried beans, dried fish, and something dried that the seller calls fish.",
+      "requires": [
+        "water>=8"
+      ],
+      "effects": {
+        "water": -4,
+        "rations": 4
+      },
+      "advocate": "pereira",
+      "say": "I can do something with those beans. I can do nothing with nothing.",
+      "when": [
+        "rations<14"
+      ]
+    },
+    {
+      "id": "fill",
+      "label": "FILL EVERY CAN",
+      "hint": "+24 water",
+      "text": "A hose goes out of the pipe hatch and into the basin, and everybody takes a turn on the pump, soaked and pretending to mind.",
+      "effects": {
+        "water": 24,
+        "crew": {
+          "hygiene": 10,
+          "stress": -2
+        }
+      },
+      "advocate": "tanaka",
+      "say": "Fill everything that has a lid. Then fill the cups.",
+      "when": []
+    }
   ]
 }

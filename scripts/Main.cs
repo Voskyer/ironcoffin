@@ -103,6 +103,7 @@ public partial class Main : Node
         Tank = new TankScene { Run = State, Sfx = Sfx, Name = "TankScene", Loaded = loaded, DayStarted = AutoSave, Paced = !InstantTransitions, OpenOnDispatch = loaded == null && (PlayOpening || !InstantTransitions) };
         Tank.Lost += msg => { State.Phase = GamePhase.GameOver; ShowOverlay(msg, true); };
         AddChild(Tank);
+        Tank.Sim.OnLeave = () => App.I?.CallDeferred(nameof(App.GoTo), App.MenuScene);
     }
 
     /// <summary>Start of every day, once the morning terminal is up: write the save.</summary>

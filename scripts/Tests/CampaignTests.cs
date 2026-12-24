@@ -96,7 +96,7 @@ public static class CampaignTests
         var m = r.Sim.March;
         var order = new List<string>();
         float risk = m.RiskFactor, wear = m.WearFactor;
-        foreach (string id in new[] { "live_fire", "relay_mast", "blind_zone" }) m.Done.Add(id);
+        foreach (var done in RouteData.Missions.Where(x => !x.Repeat)) m.Done.Add(done.Id); // the whole descent is behind her
         for (int i = 0; i < 9; i++) { order.Add(m.Following); m.Done.Add(m.Following); }
         r.Sim.GiveMission(m.Following);
         Check("sector operations: patrol, salvage and interception take turns, and every one done makes the next harder, up to a limit", order.Distinct().Count() == 3 && order[0] == order[3] && m.RiskFactor > risk && m.WearFactor > wear && m.ExtraStress > 0f && m.Escalated == RouteData.Escalation("cap"),

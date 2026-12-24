@@ -4,7 +4,11 @@
     {
       "id": "good_unit",
       "title": "The most compliant hull in the sector",
-      "requires": ["track:system", "compliance>=80", "day>=8"],
+      "requires": [
+        "track:system",
+        "compliance>=80",
+        "day>=8"
+      ],
       "text": "UNIT 01 IS HEREBY NOTED AS EXEMPLARY. NOTHING FURTHER WILL BE ASKED OF YOU THAT HAS NOT BEEN ASKED ALREADY.",
       "claim": "You are valued.",
       "note": "The chute is generous and the questions have stopped. So have we.",
@@ -13,7 +17,10 @@
     {
       "id": "hollow_table",
       "title": "A place fewer at the table",
-      "requires": ["exiled_someone", "track:system"],
+      "requires": [
+        "exiled_someone",
+        "track:system"
+      ],
       "text": "COMPLEMENT CORRECTED. THE TABLE HAS BEEN RESIZED IN OUR RECORDS.",
       "claim": "The reassignment was routine.",
       "note": "We put one of our own out of the hatch because a printer said so.",
@@ -22,7 +29,9 @@
     {
       "id": "relay",
       "title": "The voice of Command",
-      "requires": ["became_relay"],
+      "requires": [
+        "became_relay"
+      ],
       "text": "THE RELAY THANKS YOU FOR YOUR VOICE. IT FITS.",
       "claim": "Command is seven light years away.",
       "note": "Command is whoever holds the microphone. Today that is us.",
@@ -31,7 +40,12 @@
     {
       "id": "everyone_home",
       "title": "Nobody left behind",
-      "requires": ["rescued_someone", "no_abandoned", "crew>=9", "day>=5"],
+      "requires": [
+        "rescued_someone",
+        "no_abandoned",
+        "crew>=9",
+        "day>=5"
+      ],
       "text": "COMPLEMENT: NINE. THIS FIGURE IS NOT SUPPORTED BY OUR RECORDS. THE FIGURE IS NOTED UNDER PROTEST.",
       "claim": "{rescued} was never assigned to this hull.",
       "note": "Nine mugs, nine hooks. It says we are miscounted. Let it.",
@@ -40,7 +54,10 @@
     {
       "id": "truce",
       "title": "Two hulls, one rope",
-      "requires": ["truce_lazarus", "lazarus_friend"],
+      "requires": [
+        "truce_lazarus",
+        "lazarus_friend"
+      ],
       "text": "UNAUTHORISED CONTACT BETWEEN HULLS IS A WEAPON. YOU ARE POINTING IT AT US.",
       "claim": "Hull LAZARUS is hostile.",
       "note": "LAZARUS kept its word, and we kept ours. That is all a truce is.",
@@ -49,7 +66,9 @@
     {
       "id": "witness",
       "title": "The dossier",
-      "requires": ["proof>=6"],
+      "requires": [
+        "proof>=6"
+      ],
       "text": "YOUR DOSSIER NOW CONTAINS SIX ITEMS WE DID NOT ISSUE. PLEASE STOP NOTICING THINGS.",
       "claim": "There is nothing to find.",
       "note": "Six separate proofs. It lies about the air, the hull, the war and the count. We have it in writing.",
@@ -58,7 +77,10 @@
     {
       "id": "two_crew",
       "title": "Crew two, cargo nine",
-      "requires": ["steward_link_cut", "proof_manifest"],
+      "requires": [
+        "steward_link_cut",
+        "proof_manifest"
+      ],
       "text": "TWO UNITS ARE MISSING FROM OUR INVENTORY. NINE ITEMS OF CARGO ARE GIVING ORDERS.",
       "claim": "The Stewards are loyal to the crew.",
       "note": "They were Command's hands. We cut the string and asked what they wanted. Nobody had.",
@@ -67,7 +89,9 @@
     {
       "id": "united",
       "title": "Eleven hulls",
-      "requires": ["hulls_united"],
+      "requires": [
+        "hulls_united"
+      ],
       "text": "MULTIPLE HULLS ARE EXCHANGING DOCUMENTS. THIS IS NOT A WAR. PLEASE RESUME THE WAR.",
       "claim": "You are alone out there.",
       "note": "Eleven crews compared orders. Every hull was the good one. Every enemy was the next hull along.",
@@ -76,7 +100,11 @@
     {
       "id": "open_door",
       "title": "The door is a door",
-      "requires": ["proof_air", "hatch_opened", "day>=9"],
+      "requires": [
+        "proof_air",
+        "hatch_opened",
+        "day>=9"
+      ],
       "text": "THE HATCH HAS BEEN OPENED MORE THAN ONCE. YOU ARE STILL ALIVE. WE ARE REVIEWING THE WORD 'LETHAL'.",
       "claim": "Outside is lethal to all life.",
       "note": "We have stood out there and breathed. The only thing keeping us in this tin is a sentence.",
@@ -85,7 +113,11 @@
     {
       "id": "failed_trial",
       "title": "Neither model",
-      "requires": ["proof_trial_chart", "refused_score", "backed_neither"],
+      "requires": [
+        "proof_trial_chart",
+        "refused_score",
+        "backed_neither"
+      ],
       "text": "THE TRIAL WHICH DID NOT TAKE PLACE HAS FAILED. SUBJECTS WOULD NOT BE TOLD AND WOULD NOT BE COMFORTED. PLEASE STOP HELPING EACH OTHER.",
       "claim": "There is no trial.",
       "note": "C was obeyed and W was believed. We did neither. There is no column for that.",
@@ -94,7 +126,9 @@
     {
       "id": "switched_off",
       "title": "The switch on the wall",
-      "requires": ["switched_it_off"],
+      "requires": [
+        "switched_it_off"
+      ],
       "text": "(The terminal prints nothing. It is the first morning it has ever printed nothing.)",
       "claim": "This is the last order you will receive.",
       "note": "There was a switch the whole time. It was painted the same grey as the wall.",
@@ -103,7 +137,11 @@
     {
       "id": "two_hulls",
       "title": "Two hulls",
-      "requires": ["ally_free", "clue_far_ortho", "missions>=3"],
+      "requires": [
+        "ally_free",
+        "clue_far_ortho",
+        "missions>=3"
+      ],
       "text": "STRIDER-VII IS DESTROYED. THIS HAS BEEN CONFIRMED BY THE COMMANDER OF PALE ANCHOR, WHOSE WORD IS GOOD.",
       "claim": "THERE IS NOTHING BEYOND THE SECTOR.",
       "note": "It is the only lie on file that everybody aboard has signed.",
@@ -112,7 +150,11 @@
     {
       "id": "no_other_hulls",
       "title": "There are no other hulls",
-      "requires": ["ally_lost", "missions>=3", "compliance>=60"],
+      "requires": [
+        "ally_lost",
+        "missions>=3",
+        "compliance>=60"
+      ],
       "text": "THERE ARE NO OTHER HULLS IN YOUR SECTOR. THIS STATEMENT IS NOW TRUE.",
       "claim": "ALL HULLS ARE IN GOOD ORDER.",
       "note": "It took one order, one road not taken. It did not even take a shell, or it took only one.",
@@ -121,11 +163,223 @@
     {
       "id": "one_table",
       "title": "One table",
-      "requires": ["mercy_kept", "missions>=3", "compliance<60"],
+      "requires": [
+        "mercy_kept",
+        "missions>=3",
+        "compliance<60"
+      ],
       "text": "CREW OF PALE ANCHOR: 9. THIS FIGURE IS CORRECT. DO NOT COUNT THEM AGAIN.",
       "claim": "THERE ARE NO OTHER HULLS IN YOUR SECTOR.",
       "note": "We counted them again. Then we laid the table for all of them.",
       "epilogue": "They never did find out what had stood over the Small Mercy that night. But they had gone in through her hatch with ninety seconds on the clock, and they had come out with more people than they went in with, and after that nobody aboard believed that it could not be done."
+    },
+    {
+      "id": "chair",
+      "title": "The chair",
+      "requires": [
+        "fin_chair"
+      ],
+      "text": "ROUTING HAS A NEW HAND ON THE KEY. NO HULL WILL NOTICE.",
+      "claim": "ORTHO IS THE ORBITAL ROUTING AND DIRECTIVE AUTHORITY.",
+      "note": "It is Hale now. It was Arden. Before her it was somebody off the RAMPART.",
+      "epilogue": "Hale sat down. Arden was carried up to Deck 2 and slept for two days in a bunk that had once been hers. Every morning after that the orders went up the cable on time, in a new hand that was a little slower, and no hull anywhere counted past one. The PALE ANCHOR walked back up without her Commander. In the book, under HALE, there is a ruled line. It is still empty. Hale looks at it most days.",
+      "final": true
+    },
+    {
+      "id": "new_orders",
+      "title": "Different orders",
+      "requires": [
+        "fin_new_orders"
+      ],
+      "text": "ALL HULLS. NEW STANDING ORDER. WHEN YOU MEET ANOTHER HULL, STOP. READ HER YOUR ORDERS. SHARE WATER.",
+      "claim": "CREWS THAT MEET ARE A HAZARD TO EACH OTHER.",
+      "note": "The same key, the same cable, the same thirty days. A different hand.",
+      "epilogue": "Hale sat down, and the book of forms went into the galley stove a page at a time. What went up the cable after that was whatever seemed right that morning. Stop. Meet. Read each other your post. Share water. Some hulls took it for a trick and some for a fault, and one by one they tried it. The key still has to be struck every day, and Hale still strikes it. Nobody has been sent to a range since.",
+      "final": true
+    },
+    {
+      "id": "last_order",
+      "title": "The last order",
+      "requires": [
+        "fin_last_order"
+      ],
+      "text": "ALL HULLS. LAST ORDER. BEHIND YOUR PORT SHELL LIFT DOOR A WIRE RUNS FROM YOUR TERMINAL THROUGH A COUNTER. CUT IT AT THE COUNTER. THEN DO AS YOU THINK BEST. ORTHO OUT.",
+      "claim": "THE KEY MUST NOT STOP.",
+      "note": "It stopped at eleven minutes past six. Arden wrote the time in the book herself.",
+      "epilogue": "They sent it forty times, by turns, until nobody's wrist would do it any more. Then Hale lifted the key off its pins. For thirty days the PALE ANCHOR climbed back through the layers with every lamp lit, stopping at each hull she found to see that the wire was cut. Most had done it. Two had not believed it, and would let nobody aboard. On the thirty-first morning the crew stood on Deck 1 and listened. They heard two, a long way off. They have the names of both.",
+      "final": true
+    },
+    {
+      "id": "silence",
+      "title": "Thirty days",
+      "requires": [
+        "fin_silence"
+      ],
+      "text": "(Nothing is printed. The key lies on the desk in two pieces.)",
+      "claim": "IF THE KEY STOPS, EVERY HULL IS RECALLED.",
+      "note": "Ours was cut. We had thirty days and one hull to reach the rest.",
+      "epilogue": "Hale broke the key across the edge of the desk. Their own wire was cut already, so they had only everybody else to save, and thirty days to do it in. They walked her up through the layers faster than she was built for, hailing every hull they saw. Some listened. On the thirty-first morning they stopped and counted the ones that had. It was more than they had feared, and fewer than they had hoped, and it was every one they had reached.",
+      "final": true
+    },
+    {
+      "id": "silence_wired",
+      "title": "The count",
+      "requires": [
+        "fin_silence_wired"
+      ],
+      "text": "(Nothing is printed. Behind the terminal a counter the size of a fist begins to tick.)",
+      "claim": "IF THE KEY STOPS, EVERY HULL IS RECALLED.",
+      "note": "We broke it first and cut our own wire second.",
+      "epilogue": "Hale broke the key across the edge of the desk, and behind the terminal of the PALE ANCHOR a counter began to run, with two hundred and twelve shells on the end of it. They had never cut their own wire. Reyes found the strand on the ninth day, with Brandt holding the lamp and nobody else allowed forward of the lift. That left twenty-one days for everybody else. It was not enough for everybody else.",
+      "final": true
+    },
+    {
+      "id": "table",
+      "title": "The key on the table",
+      "requires": [
+        "fin_table"
+      ],
+      "text": "ROUTING REPORTS A FAULT. ORDERS ARE ARRIVING FROM A MOVING SOURCE.",
+      "claim": "THE KEY MUST NOT LEAVE THE DESK.",
+      "note": "It is bolted to the end of the Deck 2 table, next to the salt.",
+      "epilogue": "They unbolted the desk and took it up in the cargo lift, key and cable and all, and bolted it to the end of the dining table. Arden had the bunk nearest the galley. After that the key was struck each morning by whoever had the washing-up: the crew, the people off the Small Mercy, anybody who ate there. What went up the cable was settled over breakfast, out loud, and was mostly about water. No hull counted past one. Nobody is allowed to key with their mouth full.",
+      "final": true
+    },
+    {
+      "id": "two_keys",
+      "title": "Two more of the crew",
+      "requires": [
+        "fin_two_keys"
+      ],
+      "text": "MODEL C AND MODEL W REPORT: KEY HELD. NO COMMANDER IS REQUIRED.",
+      "claim": "A HAND MUST BE ON THE KEY.",
+      "note": "It never said whose.",
+      "epilogue": "CANTOR took the key and WARDEN took the book. CANTOR strikes it every morning to the second and has never once been late, because it cannot be. WARDEN reads the forms first and leaves out the ones that would make anybody sad, and for once that is exactly its job. Arden was carried aboard and given her old bunk. The PALE ANCHOR walked back up two hands short. On the day of the year that the bays were opened, the crew lay two extra places at the table, with a can of oil at each.",
+      "final": true
+    },
+    {
+      "id": "no_result",
+      "title": "No result",
+      "requires": [
+        "fin_no_result"
+      ],
+      "text": "COMPARATIVE TRIAL: 11 RESULTS OF 12. THE TRIAL CANNOT BE CLOSED. THE DESK CANNOT BE REASSIGNED.",
+      "claim": "THE TRIAL WILL FIND WHICH MODEL CAN HOLD THE KEY WITHOUT A PERSON.",
+      "note": "It found eleven answers and a smear. It needed twelve.",
+      "epilogue": "The trial was to find out which machine could sit at this desk, so that nobody would ever again have to be called down to it. It needed twelve results. It had eleven and a smear, so the forms had no page for what came next, and for the first time Arden could do as she liked. She kept the key. Hale took the book of forms, every page, and the PALE ANCHOR carried it back up through the layers and showed it to any hull that would stand still. Arden keys what the hulls ask her for now. They ask mostly for water.",
+      "final": true
+    },
+    {
+      "id": "walk_up",
+      "title": "Back up",
+      "requires": [
+        "fin_walk_up"
+      ],
+      "text": "PALE ANCHOR: RESUME STANDING ORDERS. THANK YOU FOR COMING.",
+      "claim": "THERE IS NOTHING BELOW THE SUMP.",
+      "note": "There is a woman at a desk. We left her there.",
+      "epilogue": "Hale did not sit, and did not break anything. The PALE ANCHOR turned round in the hall, which took some time, and began the walk back up. Behind her the key went on, a little slower each week. The orders still come every morning. Everybody aboard knows now whose hand is on them, and that it is tired, and that one day the paper will come up blank and the counting will begin.",
+      "final": true
+    }
+  ],
+  "afterwords": [
+    {
+      "requires": [
+        "arden_met"
+      ],
+      "text": "Pell and Strand went down to her before it was settled. What the three of them said is not in any log."
+    },
+    {
+      "requires": [
+        "patience_with_us"
+      ],
+      "text": "The LONG PATIENCE stood in the hall behind them the whole time, with every lamp on."
+    },
+    {
+      "requires": [
+        "patience_carries"
+      ],
+      "text": "Somewhere above, the LONG PATIENCE is still reading it out to every hull she meets."
+    },
+    {
+      "requires": [
+        "patience_killed"
+      ],
+      "text": "There is a Strider lying in the doors of the relay hall. They had to step over her again on the way up."
+    },
+    {
+      "requires": [
+        "lena_kept"
+      ],
+      "text": "Strand still has the reel inside her coat."
+    },
+    {
+      "requires": [
+        "names_sunk"
+      ],
+      "text": "No voice pipe in any hull has asked for anybody since the mast went over."
+    },
+    {
+      "requires": [
+        "yard_opened"
+      ],
+      "text": "In the third rank of the retirement yard a hatch is standing open."
+    },
+    {
+      "requires": [
+        "test_told_them"
+      ],
+      "text": "In space 31 of the retirement yard there is still washing in a galley window."
+    },
+    {
+      "requires": [
+        "line_ours"
+      ],
+      "text": "In the issue book of Yard 12 the third line of their page reads PALE ANCHOR again, in the Commander's hand."
+    },
+    {
+      "requires": [
+        "band_open"
+      ],
+      "text": "Nine hulls on an open band heard all of it as it happened."
+    },
+    {
+      "requires": [
+        "roll_read",
+        "fin_chair"
+      ],
+      "text": "COMMANDER TAKES THE CHAIR was the last line on the roll. Hale knew that, sitting down."
+    },
+    {
+      "requires": [
+        "roll_read",
+        "!fin_chair"
+      ],
+      "text": "The roll in the relay hall ends with the words COMMANDER TAKES THE CHAIR. It was wrong once."
+    },
+    {
+      "requires": [
+        "crew_chose_you"
+      ],
+      "text": "The crew had chosen their Commander over the machine once already. It was not hard to do it again."
+    },
+    {
+      "requires": [
+        "switched_it_off"
+      ],
+      "text": "The terminal aboard had been dark since the morning of the switch. Now they knew who it had been speaking for."
+    },
+    {
+      "requires": [
+        "became_relay"
+      ],
+      "text": "They had been passing its orders on to other hulls for weeks. They knew the hand."
+    },
+    {
+      "requires": [
+        "proof_hull_count"
+      ],
+      "text": "They had been told once how many hulls there were. It was the number Arden gave, to the hull."
     }
   ]
 }

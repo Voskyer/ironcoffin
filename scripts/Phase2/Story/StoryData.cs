@@ -103,7 +103,9 @@ public sealed class StewardAct : StoryEntry
 public sealed class Ending : StoryEntry
 {
     public string Epilogue = "";
-    public static Ending From(string file, Dict d) => new Ending { Epilogue = Sv.S(d, "epilogue") }.Read<Ending>(file, d);
+    /// <summary>One of the ways the descent ends (v0.29): reached only through the effect `finale`, and it wins as the epilogue.</summary>
+    public bool Final;
+    public static Ending From(string file, Dict d) => new Ending { Epilogue = Sv.S(d, "epilogue"), Final = Sv.B(d, "final") }.Read<Ending>(file, d);
 }
 
 /// <summary>Everything written for A.E.G.I.S., loaded once from res://data/aegis/ and res://data/story/.</summary>

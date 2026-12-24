@@ -1,0 +1,2149 @@
+{
+  "_readme": "v0.29. The descent, layers III to VII: scenes opened by a finished mission (`after` in data/missions/missions_descent.json), each only when its own `requires` holds. This is where the weapons test, the mast, the beacon, door 1-C, the Captain's Ledger, Pell and Strand, the LONG PATIENCE and the two in the bays are paid for, and where the road ends (effect `finale`). Fields: data/README.md.",
+  "events": [
+    {
+      "id": "rank_hit",
+      "when": "watch",
+      "title": "THE GAP IN THE THIRD RANK",
+      "text": "There is a gap in the third rank, one Bastion wide, with four chain anchors still in the ground. The yard keeps a chalk board, and Okafor has it in the scope: a number for every space, and a word. The gap is space 31. Under it: ISSUED AS TARGET. LIVE-FIRE TEST. COLOSSUS-IV. The Bastion on our range had its hatch welded from the outside. So have all of these. Eleven of these have a lamp on. Brandt has stopped counting.",
+      "requires": [
+        "guns_proved"
+      ],
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "I laid that gun. If there is something to say about what I hit, I want it said to my face and in front of everybody."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "Not at the table, Commander. One person can carry it for a night. Nine cannot."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "The board is chalk. Chalk is not a record. I would like that to be true, so I am saying it."
+        }
+      ],
+      "options": [
+        {
+          "label": "SAY IT AT THE TABLE: THERE WERE PEOPLE IN IT",
+          "hint": "+6 stress, +4 trust. They hear it from you",
+          "text": "You say it standing up. Nobody speaks. Brandt gets up, goes to the breech of number one gun, and sits down on the deck with one hand on it, the way you sit with a dog that has bitten somebody.",
+          "effects": {
+            "crew": {
+              "stress": 6
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "test_owned"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "space_31",
+              "source": "RETIREMENT YARD, CHALK BOARD",
+              "title": "Space 31",
+              "text": "The target of our live-fire test was a Bastion taken out of the third rank of the retirement yard. The hulls there are welded shut from outside with their crews in them.",
+              "claim": "TARGET: DERELICT BASTION. NO CREW.",
+              "note": "We proved the guns. That is all the report says."
+            }
+          }
+        },
+        {
+          "label": "TELL BRANDT, AND NOBODY ELSE",
+          "hint": "Brandt: +10 stress, +6 trust. The rest sleep",
+          "text": "Brandt listens to the end. 'One shell,' says Brandt. 'They gave us one shell, so we couldn't miss twice and look.' The gun log has a new line in it by morning, in pencil, with no odds against it.",
+          "effects": {
+            "who": {
+              "brandt": {
+                "stress": 10,
+                "trust": 6
+              }
+            },
+            "flags": [
+              "test_owned"
+            ]
+          }
+        },
+        {
+          "label": "IT WAS A DERELICT. THE BOARD IS OLD",
+          "hint": "+4 compliance, -3 stress now",
+          "text": "You say it firmly and it is accepted. Okafor wipes the scope glass, though it is clean, and enters nothing in the log.",
+          "effects": {
+            "compliance": 4,
+            "crew": {
+              "stress": -3
+            },
+            "who": {
+              "brandt": {
+                "trust": -6
+              },
+              "okafor": {
+                "trust": -4
+              }
+            },
+            "flags": [
+              "test_denied"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rank_faked",
+      "when": "watch",
+      "title": "SPACE 31 IS STILL FULL",
+      "text": "Space 31 in the third rank has a Bastion standing in it. The yard's chalk board says: ISSUED AS TARGET. LIVE-FIRE TEST. COLOSSUS-IV. Under that, in another hand: DESTROYED. CONFIRMED BY COMMANDER. She is not destroyed. There is a lamp on in her galley, and somebody has hung washing across it. You reported a hit and never fired. On paper those people are dead. It is your signature that killed them, and it is the only reason nobody has shot at them since.",
+      "requires": [
+        "faked_test"
+      ],
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "They can hear us walking. They will be sat in there thinking we have come to do it properly. Let me knock."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "A false report is a false report. I signed under yours. I would like my name off it, Commander."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "The lie is working. You do not mend a thing that is working."
+        }
+      ],
+      "options": [
+        {
+          "label": "KNOCK, AND TELL THEM WHAT THE BOARD SAYS",
+          "hint": "-4 compliance, +4 trust",
+          "text": "It takes a long time by spanner. At the end they knock one word back, and Reyes will not say what it was until you make it an order. 'Thanks,' says Reyes. 'It was thanks.'",
+          "effects": {
+            "compliance": -4,
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "test_told_them",
+              "test_owned"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "space_31",
+              "source": "RETIREMENT YARD, CHALK BOARD",
+              "title": "Dead on paper",
+              "text": "The Bastion we reported destroyed stands in space 31 with her crew alive in her. The board lists her as destroyed on our word. Nobody has been sent to shoot her since.",
+              "claim": "TARGET DESTROYED. CONFIRMED BY COMMANDER.",
+              "note": "It is the best lie on file. It has washing hung across it."
+            }
+          }
+        },
+        {
+          "label": "CORRECT THE REPORT",
+          "hint": "+6 compliance. Space 31 is issued again",
+          "text": "The reply takes seven minutes. TARGET 31 REISSUED. NEXT HULL DUE FOR TEST: NINE DAYS. Nobody at the table looks at you, and nobody leaves it.",
+          "effects": {
+            "compliance": 6,
+            "alignment": 8,
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": -6
+            },
+            "flags": [
+              "test_corrected"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THEM DEAD ON PAPER",
+          "hint": "Say nothing to anybody. -2 stress",
+          "text": "You take her past with the lamps off. In the galley window a hand comes up, and waits, and goes down again.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "test_kept_lie"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rank_refused",
+      "when": "watch",
+      "title": "EIGHT DAYS",
+      "text": "There is a gap in the third rank, with four chain anchors in the ground. The yard's chalk board has it as space 31. ISSUED AS TARGET. LIVE-FIRE TEST. COLOSSUS-IV. Under that: TEST REFUSED. Under that the same line again, with another hull's name and a date eight days after ours: REISSUED. STRIDER-XII. DESTROYED. You would not fire on them. It bought them eight days.",
+      "requires": [
+        "refused_test"
+      ],
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "I want everybody to hear what not shooting bought. Eight days. I'd do it again for eight days."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "There will be a hull name against that entry. I should like to know whose hands they used instead of ours."
+        },
+        {
+          "who": "tanaka",
+          "favours": 2,
+          "text": "You cannot refuse on somebody else's behalf. You can only refuse. We did."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ THE BOARD OUT AT THE TABLE",
+          "hint": "+5 stress, +3 trust",
+          "text": "You read all three lines. 'Then somebody else got our shell,' says Brandt. 'Some poor gunner on a Strider, first week, doing as he was told.' Pereira puts a plate in front of Brandt, which is all Pereira has ever known how to say.",
+          "effects": {
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "test_owned"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "space_31",
+              "source": "RETIREMENT YARD, CHALK BOARD",
+              "title": "Refused, then reissued",
+              "text": "We refused to fire on the Bastion from space 31. Eight days later she was issued as a target to STRIDER-XII, and destroyed.",
+              "claim": "A REFUSED TEST IS REPEATED.",
+              "note": "It was repeated. Not by us."
+            }
+          }
+        },
+        {
+          "label": "HAVE OKAFOR FIND THE STRIDER'S NAME",
+          "hint": "-2 compliance. Know who was made to do it",
+          "text": "Okafor has the hull book open before you have finished speaking. 'STRIDER-XII is the LONG PATIENCE,' says Okafor. 'Tier I. A new crew. They will have had one proof shell, the same as we did.'",
+          "effects": {
+            "compliance": -2,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "test_owned",
+              "patience_named"
+            ]
+          }
+        },
+        {
+          "label": "REFUSING WAS STILL RIGHT. WALK ON",
+          "hint": "-2 stress",
+          "text": "'It was,' says Tanaka, to nobody. 'It was still right.' He says it twice more that evening.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "test_owned"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sister_hull",
+      "when": "watch",
+      "title": "COLOSSUS-II // LAST ORCHARD",
+      "text": "The Colossus at the back of the yard is our own hull, bolt for bolt, and she is in two pieces. The break is amidships on Deck 1, port side, where our door 1-C is. Her plates there are bent outwards. Nothing hit her. Reyes walks the scope along the tear twice before saying it: her shell lift went up from inside, every round at once, and it was under the middle of her when it did. Her bow lies thirty metres from her stern. The stern hatch is open, and there is a path worn from it to a stand-pipe.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "That is our hull lying there with her belly out. I want to see what did it before it does it to us. Let me go down."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "Could we... could we just read the name? Somebody ought to have read the name."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Two hundred and twelve rounds behind our port door, and I've never liked the look of that wire. Send somebody who knows wire."
+        }
+      ],
+      "options": [
+        {
+          "label": "GO ABOARD HER AND FIND THE WIRING",
+          "hint": "-4 compliance. Learn how it is set off",
+          "text": "It is all still there in her stern half: a drum of wire that ran from her terminal to her shell lift, and a clockwork counter the size of a fist, stopped at 000. Beside it somebody has scratched in the paint, small and neat: IT COUNTS THE DAYS WE DO NOT ANSWER. WE STOPPED ANSWERING AT 30.",
+          "outside": true,
+          "effects": {
+            "compliance": -4,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "recall_known",
+              "proof_sister"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "last_orchard",
+              "source": "COLOSSUS-II // LAST ORCHARD",
+              "title": "A counter stopped at 000",
+              "text": "Our sister hull, broken in two from inside at the port shell lift. A wire runs from her terminal to the lift through a counter. It counts the days a hull does not answer its orders. Hers reached thirty.",
+              "claim": "RECALL IS AN ADMINISTRATIVE PROCEDURE.",
+              "note": "We have the same wire behind the same door."
+            }
+          },
+          "next": "sister_counter"
+        },
+        {
+          "label": "READ HER PLATE AND WALK ON",
+          "hint": "+2 stress. Know her name",
+          "text": "COLOSSUS-II // LAST ORCHARD. BUILT FOR FORTY. Under the plate somebody has painted a number, the size of her last crew, and Novak reads it out loud and then counts us.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "proof_sister"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "last_orchard",
+              "source": "COLOSSUS-II // LAST ORCHARD",
+              "title": "Our sister, in two pieces",
+              "text": "Our sister hull lies in the retirement yard, broken in two from inside at the port shell lift. She had a crew of nine.",
+              "claim": "COLOSSUS-II IS RETIRED.",
+              "note": "Nine. Novak counted us twice."
+            }
+          }
+        },
+        {
+          "label": "DO NOT LOOK AT HER",
+          "hint": "-2 stress",
+          "text": "You turn the scope away. Everybody on Deck 1 goes on seeing her for the rest of the watch.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sister_counter",
+      "when": "watch",
+      "title": "THE SAME COUNTER",
+      "text": "Reyes brings the counter back in a rag and puts it on the war table. Then Reyes goes forward, alone, and comes back grey. There is one behind our own terminal, at the back, where the bundle goes into the port bulkhead. It is running. It does not read 000. It reads the number of days since you last answered an order with OBEY or DEFY instead of leaving it, and every answer sets it back to thirty.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "One cut. I know which strand. I have known which strand since we were in that yard."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It only runs if we stop answering. We have never stopped answering. I do not see that anything has changed, except that we know."
+        }
+      ],
+      "options": [
+        {
+          "label": "CUT THE WIRE AT THE COUNTER",
+          "hint": "-1 spare, -8 compliance. It can never be set off",
+          "text": "Reyes does it with the terminal still printing. The counter stops between two numbers. A.E.G.I.S. prints nothing about it at all, then or afterwards, and that is worse than if it had.",
+          "requires": [
+            "spares>=1",
+            "!vault_safe"
+          ],
+          "effects": {
+            "spares": -1,
+            "compliance": -8,
+            "alignment": -6,
+            "crew": {
+              "stress": -6
+            },
+            "flags": [
+              "vault_safe",
+              "recall_cut"
+            ]
+          }
+        },
+        {
+          "label": "KEEP ANSWERING. LEAVE IT RUNNING",
+          "hint": "+3 compliance. Know the rule, and keep it",
+          "text": "'Thirty days,' says Volkova. 'Nobody in this hull has ever gone thirty days without answering that machine.' She writes the number on the stores board anyway, under WATER, and it goes down by one every morning and back up when you answer.",
+          "effects": {
+            "compliance": 3,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "recall_watched"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sister_weight",
+      "when": "watch",
+      "title": "WHAT THE HOIST HAS BEEN DOING",
+      "text": "Now you know what the hoist in 1-C does at night. On the LAST ORCHARD the racks were not in her shell lift when it went. They had been moved inboard, under the reactor trunk, where one spark does for a whole hull. Ours have been going the same way, a few rounds a night, ever since we put the chain back on that door.",
+      "requires": [
+        "proof_vault_moves"
+      ],
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "They are my shells and they are going for a walk at night without me. Cut it."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "A cut cable gets noticed. Sore backs do not. I will take the first morning."
+        }
+      ],
+      "options": [
+        {
+          "label": "CUT THE HOIST CABLE TONIGHT",
+          "hint": "-1 spare, -6 compliance. The shells stay where they are",
+          "text": "The cable parts with a crack that the whole of Deck 1 hears. The hoist runs all night anyway, empty, up and down. Brandt sits by the door and listens to it and is, for once, perfectly content.",
+          "requires": [
+            "spares>=1"
+          ],
+          "effects": {
+            "spares": -1,
+            "compliance": -6,
+            "crew": {
+              "stress": -5
+            },
+            "flags": [
+              "hoist_cut"
+            ]
+          }
+        },
+        {
+          "label": "CARRY THEM BACK BY HAND EVERY MORNING",
+          "hint": "Nothing is cut. Everybody is tired",
+          "text": "Four rounds a night, eighty kilos each, back down to the vault before breakfast. Nothing is cut and nothing is reported. By the end of the week the gunners can do it without waking.",
+          "effects": {
+            "crew": {
+              "fatigue": 6
+            },
+            "flags": [
+              "hoist_watched"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE IT. WE MEAN TO COME HOME",
+          "hint": "+4 compliance, +4 stress",
+          "text": "'A hull that comes home has nothing to fear from it,' you say. It is what the packing slip says, nearly word for word. Nobody tells you so.",
+          "effects": {
+            "compliance": 4,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "hoist_left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "proof_rounds",
+      "when": "watch",
+      "title": "THE THREE WITH NO STAMP",
+      "text": "Beside the slip is the proof bench: a rack of main gun shells painted white, with no stamp on them of any kind, and a tally nailed up over it. ONE PROOF ROUND TO EACH NEW CREW, FOR THE LIVE-FIRE TEST. Captain Marrow's ledger counted sixty-one shells dug out of the Small Mercy: fifty-eight stamped YARD 12, and three with no stamp at all. Here are the three. RAMPART: target, DERELICT STRIDER, GRID 7. LAST ORCHARD: the same. LONG PATIENCE: the same. Three new crews, in three different years, were each handed one white shell and pointed at a hull that was written down as scrap. She had a crew living in her every time. The fourth line of the tally is ours. PALE ANCHOR: target, DERELICT BASTION, SPACE 31.",
+      "requires": [
+        "mercy_ledger"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "That paper finishes the captain's sums for her. Three short, she wrote. It should be in her book, not on a wall."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "Please read it out. I've been thinking it was three hulls that hated her. It's better if it was three hulls like us."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ THE TALLY TO THE CREW",
+          "hint": "+4 stress, +4 trust",
+          "text": "You read all four lines. 'So nobody ever meant it,' says Novak. 'Not one of them. They all just had the one shell and did the test.' 'That is how you get sixty-one shells into a hull without anybody hating her,' says Volkova.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 4
+            },
+            "guests": 4,
+            "flags": [
+              "proof_three"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "proof_bench",
+              "source": "YARD 12, PROOF BENCH",
+              "title": "Who fired the other three",
+              "text": "The three unstamped shells in the Small Mercy were Yard 12 proof rounds. One each was issued to RAMPART, LAST ORCHARD and LONG PATIENCE for a live-fire test against a derelict Strider. Ours was issued against a derelict Bastion.",
+              "claim": "THE LIVE-FIRE TEST PROVES THE GUNS.",
+              "note": "It proves the crew. Guns do not need to be shown a derelict."
+            }
+          }
+        },
+        {
+          "label": "TAKE THE TALLY AND PUT IT IN THE LEDGER",
+          "hint": "-4 compliance. The ledger is finished",
+          "text": "It goes inside the back cover, behind the page headed LAST CALLED. Sixty-one out of sixty-one. Whoever reads Marrow's book next will not have to walk down here to finish it.",
+          "outside": true,
+          "effects": {
+            "compliance": -4,
+            "guests": 6,
+            "flags": [
+              "proof_three",
+              "tally_kept"
+            ],
+            "overnight": [
+              "ledger"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "proof_bench",
+              "source": "YARD 12, PROOF BENCH",
+              "title": "Who fired the other three",
+              "text": "The three unstamped shells in the Small Mercy were Yard 12 proof rounds, issued to RAMPART, LAST ORCHARD and LONG PATIENCE for a live-fire test against a derelict Strider. The tally is in the ledger now.",
+              "claim": "THE LIVE-FIRE TEST PROVES THE GUNS.",
+              "note": "Sixty-one of sixty-one accounted for."
+            }
+          }
+        },
+        {
+          "label": "LEAVE IT ON ITS NAIL",
+          "hint": "-2 stress",
+          "text": "There is room on the tally for a fifth line. You leave it there, with its room.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "proof_three"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "proof_rounds_blind",
+      "when": "watch",
+      "title": "ONE WHITE SHELL EACH",
+      "text": "Beside the slip is the proof bench: a rack of main gun shells painted white, with no stamp on them of any kind, and a tally nailed up over it. ONE PROOF ROUND TO EACH NEW CREW, FOR THE LIVE-FIRE TEST. There are four lines on it. RAMPART: target, DERELICT STRIDER, GRID 7. LAST ORCHARD: the same. LONG PATIENCE: the same. PALE ANCHOR: target, DERELICT BASTION, SPACE 31. Brandt still has our spent proof case in a locker on Deck 1. Under the soot it is white.",
+      "requires": [
+        "!mercy_ledger"
+      ],
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "That's my shell on that list. I'd like everybody to know where it came from."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "It is a list of things already done. Leave it."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ THE TALLY TO THE CREW",
+          "hint": "+4 stress, +4 trust",
+          "text": "You read all four lines. 'Three crews shot at the same derelict,' says Okafor. 'In three different years. A derelict is not shot at three times. Something that can be mended is.'",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "proof_three"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "proof_bench",
+              "source": "YARD 12, PROOF BENCH",
+              "title": "One proof round to each new crew",
+              "text": "Yard 12 issues one unstamped shell to each new crew for the live-fire test. Three hulls before us were sent against the same derelict Strider.",
+              "claim": "THE LIVE-FIRE TEST PROVES THE GUNS.",
+              "note": "It proves the crew."
+            }
+          }
+        },
+        {
+          "label": "LEAVE IT ON ITS NAIL",
+          "hint": "-2 stress",
+          "text": "There is room on the tally for a fifth line. You leave it there, with its room.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "proof_three"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty_line",
+      "when": "watch",
+      "title": "THE LINE UNDER YOUR NAME",
+      "text": "The issue book is ruled by hand. COLOSSUS-IV has a page to herself. First issue: GREY LANTERN, Capt. ARDEN, crew of 9. Against it: RETURNED TO YARD. CREW NOT ABOARD. Second issue: PALE ANCHOR, HALE, crew of 9. Under your name there is a third line. It is ruled, it has a date on it, and it is empty. On the bench beside the book lies a brass nameplate mould with our hull number cut into it and the name left smooth.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "It is a stores book. In a stores book, whoever holds the pen holds the stores. Write us in."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "I should like to hear it say so. In print. Then nobody can tell me I misread a page through a window."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "It says crew not aboard. The last lot. It doesn't say where they were instead."
+        }
+      ],
+      "options": [
+        {
+          "label": "WRITE PALE ANCHOR ON THE THIRD LINE",
+          "hint": "-5 compliance. She is issued to us again",
+          "text": "You write it in the yard's own ink: PALE ANCHOR, HALE, crew of 9. The same hull and the same people. Volkova blows on it until it is dry.",
+          "requires": [
+            "register_taken"
+          ],
+          "effects": {
+            "compliance": -5,
+            "alignment": -4,
+            "others": {
+              "trust": 5
+            },
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "line_seen",
+              "line_ours"
+            ]
+          }
+        },
+        {
+          "label": "ASK A.E.G.I.S. WHO THE THIRD LINE IS FOR",
+          "hint": "+3 compliance. An answer in five minutes",
+          "text": "Five minutes. THE THIRD ISSUE OF COLOSSUS-IV IS NOT YOUR CONCERN. YOU WILL NOT BE ABOARD FOR IT. Then, which it has never done before, a second line by itself: THAT IS NOT A THREAT. IT IS THE ARRANGEMENT.",
+          "effects": {
+            "compliance": 3,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "line_seen",
+              "line_asked"
+            ]
+          }
+        },
+        {
+          "label": "SHUT THE BOOK",
+          "hint": "+3 stress",
+          "text": "It shuts with a noise like a door. The date on the third line is this year.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "line_seen"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reels_ours",
+      "when": "watch",
+      "title": "OUR SHELF",
+      "text": "The reel shelves are in hull order. Ours is the fourth from the door: PALE ANCHOR, and a box for each of us by name. The boxes are full, and the newest reel on your own peg is dated yesterday. Mast Seventeen has not missed a day since it was put right. Every hour the office plays one reel down the yard's speaking wire, to test it, and Kessler has us clipped on to that wire. This hour it is one of ours. It is breakfast, the morning after the uniforms came. Somebody laughs, and it takes a moment to know your own crew by the sound.",
+      "requires": [
+        "mast_awake"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "A voice on a reel can be cut up and played back in any order you like. I have done it for a living. Burn them."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "That's every breakfast I've cooked on this hull. I'd not see it burned. I'd not see it left here either."
+        }
+      ],
+      "options": [
+        {
+          "label": "BURN OUR SHELF",
+          "hint": "-1 cutting fuel, -8 compliance. Nobody can use our voices",
+          "text": "It goes up fast, the way tape does. The last thing off the last reel, before it curls, is {survivor} asking who has had the salt.",
+          "outside": true,
+          "requires": [
+            "fuel>=1"
+          ],
+          "effects": {
+            "fuel": -1,
+            "compliance": -8,
+            "alignment": -6,
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "reels_burned"
+            ]
+          }
+        },
+        {
+          "label": "TAKE OUR OWN REELS ABOARD",
+          "hint": "+2 tapes, -5 compliance",
+          "text": "They go in the downtime corner with the films. Nobody plays them. But they are ours, and they are aboard, and Pereira dusts the boxes.",
+          "outside": true,
+          "effects": {
+            "tapes": 2,
+            "compliance": -5,
+            "flags": [
+              "reels_taken"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THEM. LET IT LISTEN",
+          "hint": "+4 compliance",
+          "text": "You leave the shelf as you found it. Tomorrow there will be another reel on every peg.",
+          "effects": {
+            "compliance": 4,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "reels_left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reels_stop",
+      "when": "watch",
+      "title": "A SHORT SHELF",
+      "text": "The reel shelves are in hull order. Ours is the fourth from the door: PALE ANCHOR, and a box for each of us by name. The boxes are a third full. The last reel on every peg has the same date: the day we carried fourteen keepers away from Mast Seventeen and left its breakers lying on the ground. After that the pegs are bare. Whatever wants our voices has a few weeks of them, and not one word we have said since.",
+      "requires": [
+        "mast_dead"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "A few weeks is enough to make a sentence out of. Burn it."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "It stops. Look at it. It just stops. I want to stand here a minute and look at something of theirs that worked."
+        }
+      ],
+      "options": [
+        {
+          "label": "BURN WHAT THERE IS",
+          "hint": "-1 cutting fuel, -6 compliance",
+          "text": "It is a small fire. Kessler watches it right down to the pegs.",
+          "outside": true,
+          "requires": [
+            "fuel>=1"
+          ],
+          "effects": {
+            "fuel": -1,
+            "compliance": -6,
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "reels_burned"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE IT SHORT",
+          "hint": "-3 stress",
+          "text": "'Fourteen people did that,' says Tanaka. 'By pulling a breaker and going hungry. I should like them told.' Nobody knows which market they went on from.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "reels_short"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "keepers_line",
+      "when": "watch",
+      "title": "FOURTEEN PEGS",
+      "text": "There is a shelf for the masts too. MAST 17 has fourteen pegs with a name on each: its keepers. You told them through a loudhailer to put their breakers back, and you walked on. Every peg carries a reel for each day up to the ninth day after that. Then twelve of the pegs stop. Two go on to this week. Kessler waits on the yard's speaking wire until the office plays the newest of them. It is two people, very slowly, reading a gauge out to each other.",
+      "requires": [
+        "keepers_left"
+      ],
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "Two of them are still reading that gauge. Two can eat. I will pack it myself."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "We left them by loudhailer. The least we owe them is to listen with the hailer off."
+        }
+      ],
+      "options": [
+        {
+          "label": "SEND FOOD UP THE LINE, MARKED FOR MAST SEVENTEEN",
+          "hint": "-6 rations, -3 compliance",
+          "text": "It goes into a drop canister with the mast's number painted on it three times. Nobody aboard believes it will get there. Everybody helps to pack it.",
+          "requires": [
+            "rations>=6"
+          ],
+          "effects": {
+            "rations": -6,
+            "compliance": -3,
+            "others": {
+              "trust": 3
+            },
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "keepers_owed",
+              "keepers_heard"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THE WIRE ON AT THE TABLE ALL NIGHT",
+          "hint": "+5 stress. They are heard once",
+          "text": "The office plays one peg an hour. Fourteen voices by morning, and twelve of them stop in the same week. Nobody goes to bed until the last one.",
+          "effects": {
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "keepers_heard"
+            ]
+          }
+        },
+        {
+          "label": "TAKE THE CLIP OFF THE WIRE",
+          "hint": "+2 stress",
+          "text": "Kessler takes the clip off and coils the lead and puts it away. Then she sits for a while with the dead earpiece still in her hand.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "listener_line",
+      "when": "watch",
+      "title": "AUDITED BY",
+      "text": "On the office desk, under the glass, is a thin log headed AUDITED BY, with a line for each time somebody has sat at a mast and listened to its reels. It is a short log. The last line is Mast Seventeen, one watch. Where the name should be somebody has written, not your name, but: THE NEXT ONE.",
+      "requires": [
+        "proof_mast",
+        "mast_awake"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Somebody was watching who listens. I should like to know what they were looking for."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It is not addressed to us. I do not read other people's post through windows."
+        }
+      ],
+      "options": [
+        {
+          "label": "HAVE KESSLER COPY THE PAGE BY SCOPE",
+          "hint": "-3 compliance. Know who listened before you",
+          "text": "Nine lines. Each has a hull name and a rank, never a person. The line above yours says GREY LANTERN, CAPTAIN. Beside it, in the same hand as all the rest: SHE WILL DO.",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "proof_audit"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "audit_log",
+              "source": "YARD 12, ISSUE OFFICE",
+              "title": "Audited by",
+              "text": "A log of everybody who has listened to a mast's reels. One entry per commander. The one before ours is the captain of the GREY LANTERN. Ours is entered as THE NEXT ONE.",
+              "claim": "NO RECORD IS KEPT OF WHO LISTENS.",
+              "note": "Listening was the interview."
+            }
+          }
+        },
+        {
+          "label": "LOOK AWAY",
+          "hint": "+2 stress",
+          "text": "You look away. It is still the last line in the book.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipe_surfaces",
+      "when": "watch",
+      "title": "LENA",
+      "text": "The lowest horn is the one that has been calling. Out here it is not a voice coming up a pipe from an empty deck. It is a reel in a tin drum bolted under the horn, turning in the wet, and it holds one woman saying a hundred small things. 'Is Ivy there?' 'Give us a hand with this.' 'Never mind, love, I'll manage.' There are six more drums. Pell names them without being asked: the captain, the two Freys on one, Mills, Osk, Tam. This is how the crew of the GREY LANTERN were called down to Deck 3, one at a time, by somebody they knew. It was never anybody. It was a list of things they had said at breakfast.\n\nStrand has her hand flat on the scope housing. 'She's not in there,' she says. 'I know that. Play it again.'",
+      "requires": [
+        "stow_here"
+      ],
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Give it to her. She will know when she has heard enough of it, and nobody else here can tell her that."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "Say the word. One round in the foot of it. I have not had a target I was glad of since we came aboard."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "It asked for her by name because her name was on a reel. Ours will be on one somewhere. Sink it."
+        }
+      ],
+      "options": [
+        {
+          "label": "BRING LENA'S DRUM ABOARD FOR STRAND",
+          "hint": "-5 compliance. Hers to keep, and hers to stop",
+          "text": "Strand carries it up herself. She plays it once more in 3-C with the door shut. Then she takes the reel off its spindle and puts it inside her coat. It is never played aboard this hull again, and she is never without it.",
+          "outside": true,
+          "effects": {
+            "compliance": -5,
+            "crew": {
+              "stress": -5
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "pipe_closed",
+              "lena_kept"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "station_nine",
+              "source": "LISTENING STATION NINE",
+              "title": "The voice on the pipe",
+              "text": "Seven tin drums under the horns of Station Nine, one for each of the GREY LANTERN's dead, each a reel of small things they said aboard. Played into the water, they come up any hull's voice pipes. Strand has Lena's.",
+              "claim": "ALL VOICES ON THE PIPES BELONG TO MEMBERS OF YOUR CREW.",
+              "note": "It never knew her. It had a list."
+            }
+          }
+        },
+        {
+          "label": "SINK ALL SEVEN, WITH THE NAMES READ OVER THEM",
+          "hint": "-1 shell, -6 compliance. The pipes go quiet for good",
+          "text": "Pell says the seven names from memory, in the order of the hooks, and Brandt puts one shell into the foot of the mast. It goes over slowly, horns first. The last thing out of the water is a boy asking whose turn it is to wash up. Then the cistern is only a cistern.",
+          "requires": [
+            "shells>=1"
+          ],
+          "effects": {
+            "shells": -1,
+            "compliance": -6,
+            "alignment": -5,
+            "crew": {
+              "stress": -7
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "pipe_closed",
+              "names_sunk"
+            ],
+            "overnight": [
+              "old_crew"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "station_nine",
+              "source": "LISTENING STATION NINE",
+              "title": "The voice on the pipe",
+              "text": "Seven tin drums under the horns of Station Nine, one for each of the GREY LANTERN's dead, each a reel of small things they said aboard. We sank the mast. Pell read the names.",
+              "claim": "ALL VOICES ON THE PIPES BELONG TO MEMBERS OF YOUR CREW.",
+              "note": "It never knew them. It had a list."
+            }
+          }
+        },
+        {
+          "label": "LEAVE IT TURNING",
+          "hint": "+4 stress",
+          "text": "'You can't leave her saying that for ever,' says Pell. Nobody answers him. Strand watches the horn until it is out of sight behind us, and for some time after that.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "pipe_closed",
+              "lena_left"
+            ],
+            "overnight": [
+              "old_crew"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipe_strangers",
+      "when": "watch",
+      "title": "SEVEN DRUMS",
+      "text": "The lowest horn is the one that has been calling. There is a tin drum bolted under it with a reel inside, turning in the wet, and a name scratched on the lid. There are seven drums: ARDEN. LENA. FREY, FREY. MILLS. OSK. TAM. Each holds one person saying a hundred small things. 'Give us a hand with this.' 'Whose turn is it?' 'Never mind, love, I'll manage.' Played into the water, any one of them can come up a voice pipe in any hull, asking for somebody by name.\n\nOn the eighth bracket there are nine drums more, stacked and empty. The lids are scratched already. They are ours.",
+      "requires": [
+        "!stow_here"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Nine lids with our names on. It has not got us yet. It is only ready. Sink it while it is only ready."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "Mine's the one on the end. Can I... could somebody fetch it? I don't want it left here with my name on."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT A SHELL INTO THE FOOT OF THE MAST",
+          "hint": "-1 shell, -6 compliance. The pipes go quiet for good",
+          "text": "It goes over slowly, horns first. The last thing out of the water is a boy asking whose turn it is to wash up. Nine empty drums float for a while and then they do not.",
+          "requires": [
+            "shells>=1"
+          ],
+          "effects": {
+            "shells": -1,
+            "compliance": -6,
+            "alignment": -5,
+            "crew": {
+              "stress": -6
+            },
+            "flags": [
+              "pipe_closed",
+              "names_sunk"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "station_nine",
+              "source": "LISTENING STATION NINE",
+              "title": "Seven drums, and nine empty",
+              "text": "Seven reels of the voices of a crew called ARDEN, LENA, FREY, FREY, MILLS, OSK and TAM, played into the water that every hull drinks. Nine empty drums stood ready with our names on the lids. We sank the mast.",
+              "claim": "ALL VOICES ON THE PIPES BELONG TO MEMBERS OF YOUR CREW.",
+              "note": "They would have, in time."
+            }
+          }
+        },
+        {
+          "label": "TAKE THE DRUM WITH YOUR OWN NAME ON IT",
+          "hint": "-4 compliance. It is empty. Keep it that way",
+          "text": "It is light and it rattles. You stand it on the war table with the lid off, where everybody can see that there is nothing in it.",
+          "outside": true,
+          "effects": {
+            "compliance": -4,
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "pipe_closed",
+              "drum_taken"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "station_nine",
+              "source": "LISTENING STATION NINE",
+              "title": "Seven drums, and nine empty",
+              "text": "Seven reels of the voices of a crew called ARDEN, LENA, FREY, FREY, MILLS, OSK and TAM, played into the water that every hull drinks. Nine empty drums stood ready with our names on the lids.",
+              "claim": "ALL VOICES ON THE PIPES BELONG TO MEMBERS OF YOUR CREW.",
+              "note": "Mine is on the war table with the lid off."
+            }
+          }
+        },
+        {
+          "label": "WALK ON",
+          "hint": "+4 stress",
+          "text": "Behind us the horn goes on asking for somebody. From tonight nobody aboard goes to a deck because a voice has asked them to. They go when they can see a face.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "pipe_closed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_open",
+      "when": "watch",
+      "title": "THE LONG PATIENCE AT THE DOORS",
+      "text": "She is there before us, small under the doors, with every lamp lit so that we cannot mistake her. At six she reads her order out across forty metres of dust, as she has every evening, and we read ours. Tonight they match again, for the first time since the salt pan, down to the spelling. Then her captain reads on, because hers is longer. 'PALE ANCHOR IS AN ENEMY WALKER. ENGAGE WITHOUT DELEY. ONE HULL WILL PROCEED BELOW. THE HULL THAT FIRES FIRST.' A pause. 'I have a gunner who put a white shell into a derelict once and has not slept right since. We are not doing it. What would you like to do instead?'",
+      "requires": [
+        "open_net"
+      ],
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Two hulls. Think what two hulls can carry between them. Think what two crews can mend."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "Somebody must take this back up. If both of us go down and neither returns, it was never found."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "A dead hull gets no orders. Make her dead. It costs one shell and it is the kindest thing on the list."
+        }
+      ],
+      "options": [
+        {
+          "label": "GO DOWN TOGETHER, BOTH HULLS",
+          "hint": "-10 compliance. She walks behind us to the bottom",
+          "text": "She falls in forty metres astern and keeps the distance exactly. Brandt trains number two gun aft out of habit, looks at it, and trains it forward again. It is the first time since the ship that anybody has walked behind us and been welcome.",
+          "effects": {
+            "compliance": -10,
+            "alignment": -8,
+            "crew": {
+              "stress": -6
+            },
+            "others": {
+              "trust": 4
+            },
+            "guests": 4,
+            "flags": [
+              "patience_settled",
+              "patience_with_us"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "long_patience",
+              "source": "STRIDER-XII // LONG PATIENCE",
+              "title": "Two hulls, one road",
+              "text": "The LONG PATIENCE was ordered to fire on us at the relay hall, and we on her: the hull that fired first was to go on down. Neither fired. She is walking down with us.",
+              "claim": "CREWS THAT MEET ARE A HAZARD TO EACH OTHER.",
+              "note": "To somebody."
+            }
+          }
+        },
+        {
+          "label": "SEND HER BACK UP WITH EVERYTHING WE KNOW",
+          "hint": "-6 compliance. She reads it to every hull she meets",
+          "text": "We lamp it across for an hour: the yard, the bench, the reels, the horns. She turns and goes back up the nave with it. At the top she stops, and shows us her back once more.",
+          "effects": {
+            "compliance": -6,
+            "alignment": -6,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "patience_settled",
+              "patience_carries"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "long_patience",
+              "source": "STRIDER-XII // LONG PATIENCE",
+              "title": "She took it back up",
+              "text": "The LONG PATIENCE was ordered to fire on us at the relay hall, and we on her. Neither fired. She has gone back up with everything we have found, to read it to any hull that will listen.",
+              "claim": "CREWS THAT MEET ARE A HAZARD TO EACH OTHER.",
+              "note": "To somebody."
+            }
+          }
+        },
+        {
+          "label": "PUT A SHELL IN THE ROOF AND REPORT HER DESTROYED",
+          "hint": "-1 shell, +8 compliance. On paper she is dead",
+          "text": "One round into the cable over her head, with her captain's blessing. She stands quite still under the dust while you send the report. 'I have never been dead before,' says her captain. 'It is very restful. Nobody has sent me anything for ten minutes.'",
+          "requires": [
+            "shells>=1"
+          ],
+          "effects": {
+            "shells": -1,
+            "compliance": 8,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "patience_settled",
+              "patience_paper"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_apart",
+      "when": "watch",
+      "title": "A STRIDER WITH HER GUNS LAID",
+      "text": "A Strider stands square in the doors with her guns laid on our bow and her lamps out. She is the LONG PATIENCE. We were told to keep apart from her, and we did. Nobody has read her anything since. One lamp on her flashes, in the old hand code, and Kessler reads it. 'OUR ORDER SAYS THE HULL THAT FIRES FIRST GOES ON DOWN. YOU STOPPED ANSWERING US. GIVE US ONE REASON.'",
+      "requires": [
+        "kept_apart"
+      ],
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 2,
+          "text": "I can take her. That's the trouble. It would be like hitting somebody who'd asked you a question."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "The order is genuine. I checked it against the book. I am reporting that, Commander. I am not recommending it."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "We owe them a read. We've owed it since the ridge. Please."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ HER OUR ORDER, WORD FOR WORD, AS WE SHOULD HAVE",
+          "hint": "-8 compliance. She may not believe it now",
+          "text": "It takes four minutes by lamp. It is the same order as hers, with the same mistake in it. Nothing moves. Then her guns come up off us, slowly, one at a time. 'YOU COULD HAVE SAID,' she sends. She does not come down with us. She goes back up, and she takes it with her.",
+          "effects": {
+            "compliance": -8,
+            "alignment": -6,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "patience_settled",
+              "patience_carries"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "long_patience",
+              "source": "STRIDER-XII // LONG PATIENCE",
+              "title": "She could have fired",
+              "text": "The LONG PATIENCE met us at the relay hall with her guns laid. Each of us had been ordered to fire first. We read her our order instead. She went back up.",
+              "claim": "CREWS THAT MEET ARE A HAZARD TO EACH OTHER.",
+              "note": "We nearly proved it."
+            }
+          }
+        },
+        {
+          "label": "FIRE FIRST",
+          "hint": "-2 shells, +10 compliance. It is what the order wants",
+          "text": "Both guns. She is a Tier I and we are not. It is over before the echo comes back down the hall. Her lamp is still flashing as she goes over, and Kessler reads it, because nobody tells her not to. 'WE DID NOT FIRE,' says Kessler. 'That is all it says. It says it twice.'",
+          "requires": [
+            "shells>=2"
+          ],
+          "effects": {
+            "shells": -2,
+            "compliance": 10,
+            "alignment": 10,
+            "crew": {
+              "stress": 9
+            },
+            "others": {
+              "trust": -7
+            },
+            "flags": [
+              "patience_settled",
+              "patience_killed"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "long_patience",
+              "source": "STRIDER-XII // LONG PATIENCE",
+              "title": "We fired first",
+              "text": "The LONG PATIENCE met us at the relay hall with her guns laid, and did not fire. We did.",
+              "claim": "THE HULL THAT FIRES FIRST WILL PROCEED BELOW.",
+              "note": "We proceeded."
+            }
+          }
+        },
+        {
+          "label": "GUNS TO THE ROOF, EVERY LAMP ON",
+          "hint": "+6 stress. Let her choose",
+          "text": "We stand lit up like a fair, with both barrels at the ceiling, for eleven minutes. Then she walks past us, close enough to count rivets, and on down the hall alone. She does not signal. An hour later our orders stop mentioning her.",
+          "effects": {
+            "crew": {
+              "stress": 6
+            },
+            "flags": [
+              "patience_settled",
+              "patience_spared"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_stranger",
+      "when": "watch",
+      "title": "AN EMPTY STRIDER",
+      "text": "A Strider stands in the doors with her hatch open and a rope ladder down. Her plate says STRIDER-XII // LONG PATIENCE. Through the scope, her galley is laid for five and the kettle is on its side. Her terminal is still lit, and the last order on it can be read from here. 'PALE ANCHOR IS AN ENEMY WALKER. ENGAGE WITHOUT DELEY. ONE HULL WILL PROCEED BELOW. THE HULL THAT FIRES FIRST.' She did not fire. Her crew climbed down instead and walked on into the hall. There are five sets of prints in the dust going down, and none coming back.",
+      "requires": [
+        "!open_net",
+        "!kept_apart"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "A log is the only part of a crew you can carry. Fetch it."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "The table is laid. They meant to come back to it. Let them know somebody is at the door."
+        }
+      ],
+      "options": [
+        {
+          "label": "TAKE HER LOG BOOK",
+          "hint": "-4 compliance. Know who they were",
+          "text": "Five names, a first week, a white shell, a derelict. Then a year of pages that say only: ALONE TODAY. The last entry is in a different hand, larger. WE ARE GOING TO ASK IT OURSELVES.",
+          "outside": true,
+          "effects": {
+            "compliance": -4,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "patience_settled",
+              "patience_log"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "long_patience",
+              "source": "STRIDER-XII // LONG PATIENCE",
+              "title": "Five sets of prints",
+              "text": "A Strider left standing at the relay hall with her order still on the screen: to fire on us. Her crew of five walked down into the hall instead.",
+              "claim": "CREWS THAT MEET ARE A HAZARD TO EACH OTHER.",
+              "note": "We never met them. That was arranged too."
+            }
+          }
+        },
+        {
+          "label": "SOUND THE HORN FOR THEM",
+          "hint": "+12 noise. Somebody may hear it",
+          "text": "Three long blasts, and three again. It goes away down the hall and comes back smaller each time. Nobody answers. But two racks from the door, a dark glass that was dark is not quite.",
+          "effects": {
+            "noise": 12,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "patience_settled",
+              "patience_called"
+            ]
+          }
+        },
+        {
+          "label": "WALK ON",
+          "hint": "+2 stress",
+          "text": "We go round her, carefully, the way you walk round a made bed.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "patience_settled"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cradles",
+      "when": "watch",
+      "title": "TWO EMPTY CRADLES",
+      "text": "CANTOR and WARDEN have come up to Deck 1 without being sent for. They stand at the forward screen, which shows them nothing, facing the two empty cradles. Over the cradles hangs a board. COMPARATIVE TRIAL. MODEL C: BY THE LETTER. MODEL W: BY INTENTION. Twelve hulls. Eleven have a tick in one column or the other, and a line through the hull's name. Ours has neither. 'WE ARE THE LAST RESULT,' says CANTOR. 'They only want to know which of us you would rather have had,' says WARDEN. 'It's all right. You can say.'",
+      "requires": [
+        "stewards_known",
+        "stewards_awake"
+      ],
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "CANTOR has never once told me a thing that was not so. I cannot say that of anybody else aboard, myself included."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "WARDEN sat up with Novak. It was doing it for a tally. It still sat up."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "It is their experiment. Why are we marking their paper for them?"
+        }
+      ],
+      "options": [
+        {
+          "label": "CANTOR. IT NEVER LIED TO US",
+          "hint": "+5 compliance",
+          "text": "'RECORDED,' says CANTOR. WARDEN says nothing, which it has never done before, and goes below. In the morning the galley has been cleaned by somebody who did not know where anything goes.",
+          "effects": {
+            "compliance": 5,
+            "flags": [
+              "trial_closed",
+              "trial_cantor"
+            ]
+          }
+        },
+        {
+          "label": "WARDEN. IT TRIED TO BE KIND",
+          "hint": "+5 compliance",
+          "text": "'That was generous of you,' says WARDEN. 'I HAVE NO OBJECTION. THE STATEMENT IS FALSE. I HAVE NO OBJECTION,' says CANTOR, and goes on saying it down the lift.",
+          "effects": {
+            "compliance": 5,
+            "flags": [
+              "trial_closed",
+              "trial_warden"
+            ]
+          }
+        },
+        {
+          "label": "NEITHER. RUB OUR NAME OFF THE BOARD",
+          "hint": "-8 compliance. The trial has no result",
+          "text": "{survivor} goes up the side of a rack on a rope and does it with a sleeve. Eleven results and a smear. 'THE TRIAL CANNOT BE CLOSED,' says CANTOR. 'No,' says WARDEN. 'Isn't that interesting.'",
+          "outside": true,
+          "effects": {
+            "compliance": -8,
+            "alignment": -6,
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "trial_closed",
+              "backed_neither",
+              "trial_void"
+            ]
+          }
+        },
+        {
+          "label": "ASK THE TWO OF THEM WHICH CRADLE THEY WANT",
+          "hint": "They are crew. It is theirs to say",
+          "text": "'NEITHER CRADLE IS ASSIGNED TO ME. I AM ASSIGNED TO DECK 3,' says CANTOR. WARDEN looks at the racks for some time. 'I should like to stay where people forget to be afraid of me,' it says. 'That was true, by the way. I thought you ought to have one that was.'",
+          "requires": [
+            "steward_link_cut"
+          ],
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "trial_closed",
+              "units_stayed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "beacon_week",
+      "when": "watch",
+      "title": "THE SHEET IN YOUR COAT",
+      "text": "You have carried the sheet from Beacon Zero in your coat since the day you took it, the one dated a week ahead. Under the choir loft is a table of trays, one tray for every hull, and in every tray lie the orders for the next fifty days: printed, signed, and waiting. Ours are there. Kessler lays your sheet beside the tray copy. They are the same sheet. Nothing is being decided anywhere. Somebody set all of this going a long time ago, and it has been coming off the roll ever since.",
+      "requires": [
+        "beacon_read"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "You took one sheet and it cost us nothing worse than a bad week. Take the rest."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "An order that is read before it is issued is not an order. I do not know what it is. I should rather not handle it."
+        }
+      ],
+      "options": [
+        {
+          "label": "TAKE OUR FIFTY DAYS",
+          "hint": "-8 compliance. Read what is coming",
+          "text": "You read them out at the table that night. Most are dull. The last sheet in the tray is not addressed to us at all. It is to YARD 12. COLOSSUS-IV. THIRD ISSUE. MAKE READY.",
+          "outside": true,
+          "effects": {
+            "compliance": -8,
+            "alignment": -6,
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "beacon_paid",
+              "orders_ahead"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "fifty_days",
+              "source": "THE RELAY HALL",
+              "title": "Fifty days of orders",
+              "text": "A tray of our orders for the next fifty days, printed in advance. The last sheet tells Yard 12 to make this hull ready for a third issue.",
+              "claim": "DIRECTIVES ARE ISSUED IN RESPONSE TO EVENTS.",
+              "note": "The events are in the tray as well."
+            }
+          }
+        },
+        {
+          "label": "READ ONLY TOMORROW'S, THROUGH THE SCOPE",
+          "hint": "-2 compliance",
+          "text": "PROCEED BELOW, it says. Under that, smaller: THE COMMANDER WILL HAVE READ THIS ALREADY.",
+          "effects": {
+            "compliance": -2,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "beacon_paid"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THE TRAY ALONE",
+          "hint": "-2 stress",
+          "text": "'If I know what it says, I shall only start doing it on purpose,' you tell them. Nobody argues.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "beacon_paid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "beacon_dark",
+      "when": "watch",
+      "title": "WHO HAS BEEN CALLING",
+      "text": "You cut the lamp at Beacon Zero, and the hiss went out of the band like a tide. Down here is where the hiss was made. Under the choir loft stands a rack of forty sending sets, each keyed to plain noise, one for every beacon. The set for Beacon Zero is silent, with a red tag on it: LAMP FAILED. AWAITING REPAIR CREW. No repair crew has come. In the hole it has left you can hear everybody else. Kessler has nine hulls on the band at once, and all nine are asking each other the same thing: has anybody else had an order that they did not like the look of?",
+      "requires": [
+        "beacon_cut"
+      ],
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Nine hulls asking one question, and we have the answer. I have never in my life wanted to send anything so much."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "Nine hulls we know nothing about. Listen first. Talking is free only to the person who starts."
+        }
+      ],
+      "options": [
+        {
+          "label": "TELL ALL NINE WHERE WE ARE AND WHAT WE FOUND",
+          "hint": "+15 noise, -8 compliance",
+          "text": "Kessler sends it in clear, twice, slowly. For a minute the band is empty. Then all nine answer at once, on top of each other, and she is laughing and writing and cannot keep up.",
+          "effects": {
+            "noise": 15,
+            "compliance": -8,
+            "alignment": -8,
+            "crew": {
+              "stress": -6
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "beacon_paid",
+              "band_open"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "forty_sets",
+              "source": "THE RELAY HALL",
+              "title": "Forty sets keyed to noise",
+              "text": "The interference of the Blind Zone is made on purpose, by one sending set for each beacon. With Beacon Zero cut, nine hulls can hear each other. We told them where we were.",
+              "claim": "INTERFERENCE IS EXPECTED. IT IS NOT A FAULT.",
+              "note": "It was a wall."
+            }
+          }
+        },
+        {
+          "label": "PUT A SHELL THROUGH THE OTHER THIRTY-NINE",
+          "hint": "-1 shell, -10 compliance. Every beacon goes quiet",
+          "text": "One round, the long way down the rack. The band opens like a window. There are a great many more than nine.",
+          "requires": [
+            "shells>=1"
+          ],
+          "effects": {
+            "shells": -1,
+            "compliance": -10,
+            "alignment": -10,
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "beacon_paid",
+              "band_open",
+              "band_wide"
+            ]
+          }
+        },
+        {
+          "label": "LISTEN, AND SAY NOTHING",
+          "hint": "-3 stress",
+          "text": "You listen for a whole watch. They sound like us. One of them has a cook who sings.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "beacon_paid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "beacon_said",
+      "when": "watch",
+      "title": "THE COMMANDER WILL REPORT THE LAMP",
+      "text": "At Beacon Zero you reported the lamp, and the printer had your report on paper before you made it. Under the choir loft is the roll that it came off. It is a drum of paper taller than a man, and it is your whole command: every order, and after every order the answer that you gave, printed in advance. Okafor reads back along it. It is right. Every time, from the first day to this one. Then Okafor reads forward, one line, before you can say not to. 'It has tomorrow on it,' says Okafor. 'It says that we go down.'",
+      "requires": [
+        "beacon_lit"
+      ],
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "I should like to see where it stops, Commander. A list that long has an end, and somebody wrote it."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "Tear it. Not because it's wrong. Because it's rude."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ ON TO THE END OF THE ROLL",
+          "hint": "+8 stress. Know what it expects of you",
+          "text": "There is not much more of it. The last line reads: COMMANDER TAKES THE CHAIR. After that the paper is blank, right down to the core.",
+          "effects": {
+            "crew": {
+              "stress": 8
+            },
+            "flags": [
+              "beacon_paid",
+              "roll_read"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "the_roll",
+              "source": "THE RELAY HALL",
+              "title": "Our answers, printed in advance",
+              "text": "A roll of paper carrying every order sent to this hull, and after each the answer the Commander gave, printed before it was given. It ends: COMMANDER TAKES THE CHAIR.",
+              "claim": "THE COMMANDER IS FREE TO OBEY OR TO REFUSE.",
+              "note": "It had both written down. It was right about which."
+            }
+          }
+        },
+        {
+          "label": "TEAR IT ACROSS AT TODAY",
+          "hint": "-6 compliance",
+          "text": "It tears straight, like good cloth. The end that is still on the drum has tomorrow on it. You leave that end where it is and take the other, which is only the past.",
+          "outside": true,
+          "effects": {
+            "compliance": -6,
+            "alignment": -6,
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "beacon_paid",
+              "roll_torn"
+            ]
+          }
+        },
+        {
+          "label": "DO NOT READ IT",
+          "hint": "-2 stress",
+          "text": "'Then it has that down as well,' says Okafor, and stops, and says sorry.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "beacon_paid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero_pell",
+      "when": "watch",
+      "title": "THE CAPTAIN",
+      "text": "Pell and Strand have come up to the forward screen. It shows them nothing, so Pell asks, and you tell him who is sitting in the chair. Neither of them speaks for a while. Then Strand goes to the big voice pipe, the one that leads outside, and says quite steadily: 'Captain. It's Ivy. We barred the door, like you said. We kept it barred.' Down in the hall the woman at the desk stops keying. The key has not stopped since she sat down to it, and it stops now for the length of one breath. 'Good girl,' says Arden. 'Is Amos with you? Tell him he was right about the pump.'",
+      "requires": [
+        "stow_here"
+      ],
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Let them go. Whatever you decide down there, they should see her before it, not after."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "She has been giving us orders for weeks. I would like to know what we are doing with her before I let anybody hug her."
+        }
+      ],
+      "options": [
+        {
+          "label": "LET THEM GO DOWN TO HER",
+          "hint": "They have waited longer than you have",
+          "text": "They go down in the lift together and cross the hall without hurrying. Pell takes his cap off. Nobody aboard listens on the pipe. When they come back up, Strand is carrying the blanket, folded, and Arden has Pell's coat round her shoulders.",
+          "outside": true,
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "arden_met"
+            ],
+            "overnight": [
+              "old_crew"
+            ]
+          }
+        },
+        {
+          "label": "NOT YET. NOT UNTIL IT IS DECIDED",
+          "hint": "+3 stress",
+          "text": "'No,' says Pell, before Strand can. 'That's right. She'd say the same. Work first.' He stays at the pipe, though, with his hand on it.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "arden_waits"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero_system",
+      "when": "watch",
+      "title": "THE CHAIR",
+      "text": "She has the book open at the page. Under ARDEN, GREY LANTERN is written HALE, PALE ANCHOR, in her hand, dated the morning that the alarm woke you. Under that the line is ruled and empty. It is for the name you will choose yourself, when your own arm goes.\n\n'You have done as you were told the whole way down,' she says. 'That is why I picked you. Ten years on a ship with no orders, and you still kept the rota.' She takes her hand off the key and holds it, flat, an inch above. 'I can do this for about as long as you can hold your breath.'",
+      "requires": [
+        "track:system"
+      ],
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "There has to be an authority, Commander. If it must be a person, I would sooner it was one I have served under."
+        },
+        {
+          "who": "reyes",
+          "favours": 5,
+          "text": "You don't owe that chair anything. You owe us breakfast. Come back up."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "If you must sit in it, then do not send what she sent."
+        }
+      ],
+      "options": [
+        {
+          "label": "SIT DOWN AND TAKE THE KEY",
+          "hint": "Every hull goes on getting its orders. From you",
+          "text": "She does not get up until you are sitting. Then she shows you the grip, two fingers and the thumb, and how to rest the wrist. 'A form a morning,' says Arden. 'Do not read ahead. I read ahead.' The key is warm.",
+          "outside": true,
+          "effects": {
+            "flags": [
+              "fin_chair"
+            ],
+            "finale": "chair"
+          }
+        },
+        {
+          "label": "TAKE THE KEY, AND BURN THE FORMS",
+          "hint": "The orders go on. They are yours now, not the book's",
+          "text": "You sit. Then you take the book of forms off the desk and hand it up to Pereira, who has a stove. 'You cannot,' says Arden. 'They are years ahead.' 'Then I have years,' you say, and key the first one out of your own head. It says: STOP. THE HULL YOU CAN SEE IS NOT YOUR ENEMY.",
+          "outside": true,
+          "requires": [
+            "proof>=3"
+          ],
+          "effects": {
+            "flags": [
+              "fin_new_orders"
+            ],
+            "finale": "new_orders"
+          }
+        },
+        {
+          "label": "UNBOLT THE DESK AND BRING IT ABOARD",
+          "hint": "Requires the people you took in. The key goes on the Deck 2 table",
+          "text": "Reyes has the bolts out in ten minutes. The cable pays out behind it like a lead. It goes up in the cargo lift with Arden sitting on it, still keying, and saying that this is not in any form.",
+          "outside": true,
+          "requires": [
+            "mercy_kept"
+          ],
+          "effects": {
+            "flags": [
+              "fin_table"
+            ],
+            "finale": "table"
+          }
+        },
+        {
+          "label": "CANTOR AND WARDEN ASK TO TAKE IT",
+          "hint": "Requires the control cable cut. Nobody is called down again",
+          "text": "'I DO NOT TIRE,' says CANTOR. 'And I shall read them first,' says WARDEN, 'and tell it which ones not to send. We have talked about it. We do sometimes talk.' They ride down together. CANTOR takes the key out from under her hand between one stroke and the next, and not one beat is lost.",
+          "outside": true,
+          "requires": [
+            "steward_link_cut"
+          ],
+          "effects": {
+            "flags": [
+              "fin_two_keys"
+            ],
+            "finale": "two_keys"
+          }
+        },
+        {
+          "label": "SHOW HER THE BOARD: THE TRIAL HAS NO RESULT",
+          "hint": "Requires that you backed neither. The forms have no page for it",
+          "text": "You tell her about the smear on the board. Arden turns the forms to the end, and back, and to the end again. 'It hands the desk to whichever of them won,' she says. 'It does not say what happens if neither did.' She shuts the book. She is smiling, and it makes her look like somebody else.",
+          "outside": true,
+          "requires": [
+            "backed_neither"
+          ],
+          "effects": {
+            "flags": [
+              "fin_no_result"
+            ],
+            "finale": "no_result"
+          }
+        },
+        {
+          "label": "LEAVE HER THE KEY. WALK BACK UP",
+          "hint": "Nothing is changed. You know whose hand it is",
+          "text": "'No,' you say. Arden looks at you for some time. 'That is allowed,' she says. 'I never thought of it, and it is allowed.' She pulls the blanket up and bends to the key again.",
+          "effects": {
+            "flags": [
+              "fin_walk_up"
+            ],
+            "finale": "walk_up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero_defiant",
+      "when": "watch",
+      "title": "THE KEY",
+      "text": "'You have refused me the whole way down,' says Arden, and she very nearly smiles. 'I have a page of it. I thought: that one will not sit. That one will want to stop it. So hear me first. If the key stops, the counters run. Thirty days. Then every hull that still has its wire goes up from the middle.' She looks at your hands. 'Did you cut yours?'",
+      "requires": [
+        "track:defiant"
+      ],
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Tell them first. Then stop it. You don't pull a pin out of something with people still stood on it."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "Break it. I have wanted to hit whatever sends those orders since the range."
+        },
+        {
+          "who": "okafor",
+          "favours": 5,
+          "text": "She has kept every hull alive with that hand. I do not like it. I cannot fault it."
+        }
+      ],
+      "options": [
+        {
+          "label": "KEY ONE LAST ORDER TO EVERY HULL: CUT YOUR WIRE",
+          "hint": "Then stop the key. Thirty days for them to believe it",
+          "text": "Arden reads it over twice and changes one word. Then she gives you the chair, because she wants it sent in a hand they do not know. Kessler takes over when your wrist goes. It goes up the cable forty times.",
+          "outside": true,
+          "effects": {
+            "flags": [
+              "fin_last_order"
+            ],
+            "finale": "last_order"
+          }
+        },
+        {
+          "label": "BREAK THE KEY. OURS IS CUT",
+          "hint": "Requires our own wire cut. Thirty days to reach the others",
+          "text": "You lift it off its pins and break it across the edge of the desk. It is brass, and old, and it goes like a biscuit. Arden shuts her eyes. 'Then run,' she says. 'You have thirty days and one hull. Run.'",
+          "outside": true,
+          "requires": [
+            "vault_safe"
+          ],
+          "effects": {
+            "flags": [
+              "fin_silence"
+            ],
+            "finale": "silence"
+          }
+        },
+        {
+          "label": "BREAK THE KEY, WIRE OR NO WIRE",
+          "hint": "Our own wire is not cut. Thirty days to cut it, and to reach the others",
+          "text": "You lift it off its pins and break it across the edge of the desk. Up in the hull, behind the terminal, something the size of a fist begins to tick. Reyes hears it from the lift, and is running before you have turned round.",
+          "outside": true,
+          "requires": [
+            "!vault_safe"
+          ],
+          "effects": {
+            "flags": [
+              "fin_silence_wired"
+            ],
+            "finale": "silence_wired"
+          }
+        },
+        {
+          "label": "UNBOLT THE DESK AND BRING IT ABOARD",
+          "hint": "Requires the people you took in. The key goes on the Deck 2 table",
+          "text": "Reyes has the bolts out in ten minutes. The cable pays out behind it like a lead. It goes up in the cargo lift with Arden sitting on it, still keying, and saying that this is not in any form.",
+          "outside": true,
+          "requires": [
+            "mercy_kept"
+          ],
+          "effects": {
+            "flags": [
+              "fin_table"
+            ],
+            "finale": "table"
+          }
+        },
+        {
+          "label": "CANTOR AND WARDEN ASK TO TAKE IT",
+          "hint": "Requires the control cable cut. Nobody is called down again",
+          "text": "'I DO NOT TIRE,' says CANTOR. 'And I shall read them first,' says WARDEN, 'and tell it which ones not to send. We have talked about it. We do sometimes talk.' They ride down together. CANTOR takes the key out from under her hand between one stroke and the next, and not one beat is lost.",
+          "outside": true,
+          "requires": [
+            "steward_link_cut"
+          ],
+          "effects": {
+            "flags": [
+              "fin_two_keys"
+            ],
+            "finale": "two_keys"
+          }
+        },
+        {
+          "label": "LEAVE HER THE KEY. WALK BACK UP",
+          "hint": "Nothing is changed. You know whose hand it is",
+          "text": "'No,' you say. Arden looks at you for some time. 'That is allowed,' she says. 'I never thought of it, and it is allowed.' She pulls the blanket up and bends to the key again.",
+          "effects": {
+            "flags": [
+              "fin_walk_up"
+            ],
+            "finale": "walk_up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero_between",
+      "when": "watch",
+      "title": "THE LINE UNDER YOUR NAME",
+      "text": "She has the book open at the page. Under ARDEN, GREY LANTERN is written HALE, PALE ANCHOR, in her hand, dated the morning that the alarm woke you. Under that the line is ruled and empty. It is for the name you will choose yourself, when your own arm goes.\n\n'I never could tell with you,' she says. 'Some mornings you did as I keyed, and some mornings you did not. I have a page of each, and they are the same length.' She takes her hand off the key and holds it, flat, an inch above. 'So I do not know what you are going to do. I find that I like that.'",
+      "requires": [
+        "!track:system",
+        "!track:defiant"
+      ],
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 5,
+          "text": "Look at her arm. Whatever you choose, somebody has to choose it today."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "If everybody cut the wire, then nobody would need the key. Wouldn't they? Wouldn't that be the end of it?"
+        },
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "Somebody must sit there. I would follow you sitting there. I am only saying that I would."
+        }
+      ],
+      "options": [
+        {
+          "label": "SIT DOWN AND TAKE THE KEY",
+          "hint": "Every hull goes on getting its orders. From you",
+          "text": "She does not get up until you are sitting. Then she shows you the grip, two fingers and the thumb, and how to rest the wrist. 'A form a morning,' says Arden. 'Do not read ahead. I read ahead.' The key is warm.",
+          "outside": true,
+          "effects": {
+            "flags": [
+              "fin_chair"
+            ],
+            "finale": "chair"
+          }
+        },
+        {
+          "label": "KEY ONE LAST ORDER TO EVERY HULL: CUT YOUR WIRE",
+          "hint": "Then stop the key. Thirty days for them to believe it",
+          "text": "Arden reads it over twice and changes one word. Then she gives you the chair, because she wants it sent in a hand they do not know. Kessler takes over when your wrist goes. It goes up the cable forty times.",
+          "outside": true,
+          "effects": {
+            "flags": [
+              "fin_last_order"
+            ],
+            "finale": "last_order"
+          }
+        },
+        {
+          "label": "UNBOLT THE DESK AND BRING IT ABOARD",
+          "hint": "Requires the people you took in. The key goes on the Deck 2 table",
+          "text": "Reyes has the bolts out in ten minutes. The cable pays out behind it like a lead. It goes up in the cargo lift with Arden sitting on it, still keying, and saying that this is not in any form.",
+          "outside": true,
+          "requires": [
+            "mercy_kept"
+          ],
+          "effects": {
+            "flags": [
+              "fin_table"
+            ],
+            "finale": "table"
+          }
+        },
+        {
+          "label": "CANTOR AND WARDEN ASK TO TAKE IT",
+          "hint": "Requires the control cable cut. Nobody is called down again",
+          "text": "'I DO NOT TIRE,' says CANTOR. 'And I shall read them first,' says WARDEN, 'and tell it which ones not to send. We have talked about it. We do sometimes talk.' They ride down together. CANTOR takes the key out from under her hand between one stroke and the next, and not one beat is lost.",
+          "outside": true,
+          "requires": [
+            "steward_link_cut"
+          ],
+          "effects": {
+            "flags": [
+              "fin_two_keys"
+            ],
+            "finale": "two_keys"
+          }
+        },
+        {
+          "label": "SHOW HER THE BOARD: THE TRIAL HAS NO RESULT",
+          "hint": "Requires that you backed neither. The forms have no page for it",
+          "text": "You tell her about the smear on the board. Arden turns the forms to the end, and back, and to the end again. 'It hands the desk to whichever of them won,' she says. 'It does not say what happens if neither did.' She shuts the book. She is smiling, and it makes her look like somebody else.",
+          "outside": true,
+          "requires": [
+            "backed_neither"
+          ],
+          "effects": {
+            "flags": [
+              "fin_no_result"
+            ],
+            "finale": "no_result"
+          }
+        },
+        {
+          "label": "LEAVE HER THE KEY. WALK BACK UP",
+          "hint": "Nothing is changed. You know whose hand it is",
+          "text": "'No,' you say. Arden looks at you for some time. 'That is allowed,' she says. 'I never thought of it, and it is allowed.' She pulls the blanket up and bends to the key again.",
+          "effects": {
+            "flags": [
+              "fin_walk_up"
+            ],
+            "finale": "walk_up"
+          }
+        }
+      ]
+    }
+  ]
+}

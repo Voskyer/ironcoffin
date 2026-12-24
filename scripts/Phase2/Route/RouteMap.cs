@@ -37,6 +37,7 @@ public sealed class RouteMap
     public bool Brisk { get; private init; }
     public readonly List<RouteNode> Nodes = new();
     public readonly List<RouteLeg> Legs = new();
+    List<Terrain> _grounds;
     public RouteNode Start => Nodes[0];
     public RouteNode Target => Nodes[^1];
     public RouteNode Node(int id) => Nodes[id];
@@ -44,11 +45,13 @@ public sealed class RouteMap
     public RouteLeg Leg(int a, int b) => Legs.FirstOrDefault(l => l.From == a && l.To == b);
 
     /// <summary>`brisk` = a one-day march (every leg one watch, a halt at every place); `stops` = the kinds of place allowed on it (empty = all).</summary>
-    public static RouteMap Build(int seed, int columns, string from, string target, bool brisk = false, string[] stops = null)
+    public static RouteMap Build(int seed, int columns, string from, string target, bool brisk = false, string[] stops = null, string[] grounds = null)
     {
         var rng = new Random(seed);
         var map = new RouteMap { Brisk = brisk };
-        var places = RouteData.Halts.Where(h => stops is not { Length: > 0 } || stops.Contains(h.Id)).ToList();
+        // the ground and the stopping places of the descent turn up only where a mission asks for them, so every older map stays as it was
+        map._grounds = RouteData.Terrains.Where(t => grounds is { Length: > 0 } ? grounds.Contains(t.Id) : !t.Deep).ToList();
+        var places = RouteData.Halts.Where(h => stops is { Length: > 0 } ? stops.Contains(h.Id) : !h.Deep).ToList();
         var names = new HashSet<string>();
         map.Nodes.Add(new RouteNode(0, 0, 0, 0f, 0.5f, from, ""));
         var rows = new List<List<RouteNode>> { new() { map.Nodes[0] } };
@@ -101,7 +104,8 @@ public sealed class RouteMap
             {
                 // roads near the middle of the map are short and busy, the ones round the outside long and quiet
                 float edge = Mathf.Abs((a[i].Y + b[j].Y) / 2f - 0.5f) * 2f;
-                var pool = RouteData.Terrains.Where(t => !used.Contains(t.Id)).ToList();
+                var pool = _grounds.Where(t => !used.Contains(t.Id)).ToList();
+                if (pool.Count == 0) pool = _grounds;
                 var ground = Weighted(rng, pool, t => t.Weight * Mathf.Lerp(0.4f + t.Risk * 4f, 1.7f - t.Risk * 3.2f, edge));
                 used.Add(ground.Id);
                 int km = Mathf.RoundToInt(11f + 10f * edge + (float)rng.NextDouble() * 9f);

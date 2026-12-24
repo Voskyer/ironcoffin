@@ -18,7 +18,7 @@ public static class Effects
     public static readonly string[] Scopes = { "speaker", "commander", "crew", "others", "worst", "random", "expendable", "rivals", "deck3" };
     public static readonly string[] Person = { "trust", "resentment", "stress", "health", "fatigue", "hunger", "thirst", "hygiene", "food", "water_share" };
     public static readonly string[] Other =
-        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping", "detour", "board" };
+        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping", "detour", "board", "finale" };
     public static readonly string[] StewardOrders = { "discover", "activate", "sleep", "cut" };
 
     public static void Apply(TankSim s, Dict e, CrewMember speaker = null)
@@ -76,6 +76,7 @@ public static class Effects
         if (Sv.B(e, "rescue") && s.LostOne is { } saved) s.OnRescue?.Invoke(saved);
         if (Sv.B(e, "exile") && s.Expendable is { } gone) s.OnExile?.Invoke(gone);
         if (Sv.B(e, "board")) s.BoardMercy();
+        if (Sv.S(e, "finale") is { Length: > 0 } end) s.Finale(end);
         if (e.ContainsKey("promise") && speaker != null) s.MakePromise(speaker, Sv.S(e, "promise"), Sv.S(e, "promise_text"));
         if (e.ContainsKey("record"))
         {

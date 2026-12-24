@@ -19,7 +19,8 @@ public sealed class Sighting : StoryEntry
     public string[] Grounds = System.Array.Empty<string>();
     public bool Far;
 
-    public bool Belongs(string vista) => Grounds.Length == 0 || Grounds.Contains(vista);
+    /// <summary>Something that may stand anywhere stands anywhere up top. Down in the descent only what was written for a country stands in it.</summary>
+    public bool Belongs(string vista) => Grounds.Length == 0 ? !Outside.Deep(vista) : Grounds.Contains(vista);
 
     public static Sighting From(string file, Dict d) =>
         new Sighting { Shape = Sv.S(d, "shape"), Contact = Sv.B(d, "contact"), Ghost = Sv.B(d, "ghost"), Grounds = DataFile.Strings(d, "grounds"), Far = Sv.B(d, "far") }.Read<Sighting>(file, d);

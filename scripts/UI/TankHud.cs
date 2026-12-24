@@ -219,7 +219,7 @@ public partial class TankHud : CanvasLayer
             : "";
 
         var p = Tank.Aegis.Pending;
-        _aegis.Text = $"{Lore.Tier}\nROUTED BY {Lore.Authority}\n{AegisTerminal.Name}  OBEYED {Tank.Aegis.Obeyed}  DEFIED {Tank.Aegis.Defied}  DEFERRED {Tank.Aegis.Deferred}" +
+        _aegis.Text = $"{Lore.Tier}\nROUTED BY {Lore.Authority}: REPLY {s.March.Reply} MIN\n{s.March.Depth}\n{AegisTerminal.Name}  OBEYED {Tank.Aegis.Obeyed}  DEFIED {Tank.Aegis.Defied}  DEFERRED {Tank.Aegis.Deferred}" +
                       (p != null ? $"\nOPEN ORDER: {p.Code}" : "");
         _log.Text = string.Join("\n", s.Log.Skip(Mathf.Max(0, s.Log.Count - 7)).Select(l => "> " + l));
         Silent.Refresh();

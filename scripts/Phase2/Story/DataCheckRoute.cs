@@ -11,9 +11,9 @@ public static partial class DataCheck
     static readonly Kind[] RoadKinds =
     {
         new(RouteData.Dir, "missions", new[] { "id", "code", "title", "columns", "test", "target", "target_text", "dispatch", "accept", "arrival", "late" },
-            new[] { "steel_days", "stations", "boost", "boost_text", "options", "miss", "miss_both", "success", "faked", "refused", "repeat", "peaceful", "least", "first", "then", "risk", "blind", "pressure", "upkeep", "brisk", "halts", "report" }),
-        new(RouteData.Dir, "terrain", new[] { "id", "name", "weight", "pace", "risk", "wear", "heat", "noise", "stress", "rad", "look", "hazard" }, Array.Empty<string>()),
-        new(RouteData.Dir, "halts", new[] { "id", "name", "weight", "text", "services", "places" }, Array.Empty<string>()),
+            new[] { "steel_days", "stations", "boost", "boost_text", "options", "miss", "miss_both", "success", "faked", "refused", "repeat", "peaceful", "least", "first", "then", "risk", "blind", "pressure", "upkeep", "brisk", "halts", "report", "layer", "layer_name", "delay", "grounds", "own", "after" }),
+        new(RouteData.Dir, "terrain", new[] { "id", "name", "weight", "pace", "risk", "wear", "heat", "noise", "stress", "rad", "look", "hazard" }, new[] { "deep" }),
+        new(RouteData.Dir, "halts", new[] { "id", "name", "weight", "text", "services", "places" }, new[] { "deep" }),
         new(RouteData.Dir, "services", new[] { "id", "label", "hint", "text", "effects", "advocate", "say", "when" }, new[] { "outside" }),
         new(RouteData.Dir, "encounters", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "stance", "ground", "missions", "vista", "foe" }),
         new(RouteData.Dir, "halt_events", new[] { "id", "kind", "title", "text", "voices", "options" }, new[] { "missions", "places" }),

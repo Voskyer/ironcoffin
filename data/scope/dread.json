@@ -1,14 +1,123 @@
 {
-  "_readme": "v0.26. What the bad air does to the scope. `fog`: the countries where the haze alone is enough to show things that are not on the radar. `dread`: shapes that stand at the far edge of the ground for a few seconds while the air is bad (fog, the Blind Zone, a jammed radar) and are never filed, never a target and never on the radar. `file` = picture in assets/art/scope, `scale` = size at the far edge, `sunk` = rows of it under the ground, `grounds` = the only countries it may stand in (left out = any). Never on Mission 1, never on the march to the Small Mercy. Fields: data/README.md.",
-  "fog": ["dead_ground", "pylon_forest", "frozen_sea"],
+  "_readme": "v0.26. What the bad air does to the scope. `fog`: the countries where the haze alone is enough to show things that are not on the radar. `dread`: shapes that stand at the far edge of the ground for a few seconds while the air is bad (fog, the Blind Zone, a jammed radar) and are never filed, never a target and never on the radar. `file` = picture in assets/art/scope, `scale` = size at the far edge, `sunk` = rows of it under the ground, `grounds` = the only countries it may stand in (left out = any). Never on Mission 1, never on the march to the Small Mercy. Fields: data/README.md. v0.29: `air` = what drifts past the lens in a country of the descent instead of the ash of the surface: steam, sparks, motes, drip or soot (UI/ScopeAir.cs).",
+  "fog": [
+    "dead_ground",
+    "pylon_forest",
+    "frozen_sea",
+    "rust_marsh",
+    "vent_field",
+    "cable_roots"
+  ],
   "dread": [
-    { "id": "tall", "file": "s_dread_tall", "scale": 0.46, "sunk": 4 },
-    { "id": "twin", "file": "s_dread_twin", "scale": 0.42, "sunk": 5 },
-    { "id": "crab", "file": "s_dread_crab", "scale": 0.5, "sunk": 12, "grounds": ["salt_flats", "frozen_sea", "ash_plain", "slag_field"] },
-    { "id": "back", "file": "s_dread_back", "scale": 0.62, "sunk": 16, "grounds": ["canyon", "slag_field", "ash_plain", "dead_ground"] },
-    { "id": "arms", "file": "s_dread_arms", "scale": 0.44, "sunk": 4, "grounds": ["pylon_forest", "dead_ground"] },
-    { "id": "gallows", "file": "s_dread_gallows", "scale": 0.44, "sunk": 5, "grounds": ["dead_ground", "ruined_city", "ash_plain"] },
-    { "id": "long", "file": "s_dread_long", "scale": 0.6, "sunk": 5, "grounds": ["canyon", "salt_flats", "frozen_sea", "slag_field"] },
-    { "id": "mast", "file": "s_dread_mast", "scale": 0.44, "sunk": 4, "grounds": ["ruined_city", "pylon_forest", "dead_ground"] }
-  ]
+    {
+      "id": "tall",
+      "file": "s_dread_tall",
+      "scale": 0.46,
+      "sunk": 4
+    },
+    {
+      "id": "twin",
+      "file": "s_dread_twin",
+      "scale": 0.42,
+      "sunk": 5
+    },
+    {
+      "id": "crab",
+      "file": "s_dread_crab",
+      "scale": 0.5,
+      "sunk": 12,
+      "grounds": [
+        "salt_flats",
+        "frozen_sea",
+        "ash_plain",
+        "slag_field",
+        "rust_marsh",
+        "salt_cistern",
+        "the_sump"
+      ]
+    },
+    {
+      "id": "back",
+      "file": "s_dread_back",
+      "scale": 0.62,
+      "sunk": 16,
+      "grounds": [
+        "canyon",
+        "slag_field",
+        "ash_plain",
+        "dead_ground",
+        "titan_ranks",
+        "cinder_flow",
+        "foundry_steps"
+      ]
+    },
+    {
+      "id": "arms",
+      "file": "s_dread_arms",
+      "scale": 0.44,
+      "sunk": 4,
+      "grounds": [
+        "pylon_forest",
+        "dead_ground",
+        "wire_nave",
+        "rack_aisles",
+        "cable_roots"
+      ]
+    },
+    {
+      "id": "gallows",
+      "file": "s_dread_gallows",
+      "scale": 0.44,
+      "sunk": 5,
+      "grounds": [
+        "dead_ground",
+        "ruined_city",
+        "ash_plain",
+        "foundry_steps",
+        "titan_ranks",
+        "rack_aisles"
+      ]
+    },
+    {
+      "id": "long",
+      "file": "s_dread_long",
+      "scale": 0.6,
+      "sunk": 5,
+      "grounds": [
+        "canyon",
+        "salt_flats",
+        "frozen_sea",
+        "slag_field",
+        "vent_field",
+        "salt_cistern",
+        "the_sump",
+        "cinder_flow"
+      ]
+    },
+    {
+      "id": "mast",
+      "file": "s_dread_mast",
+      "scale": 0.44,
+      "sunk": 4,
+      "grounds": [
+        "ruined_city",
+        "pylon_forest",
+        "dead_ground",
+        "wire_nave",
+        "cable_roots",
+        "vent_field",
+        "rust_marsh"
+      ]
+    }
+  ],
+  "air": {
+    "foundry_steps": "sparks",
+    "cinder_flow": "sparks",
+    "salt_cistern": "drip",
+    "vent_field": "steam",
+    "wire_nave": "motes",
+    "rack_aisles": "motes",
+    "the_sump": "soot",
+    "cable_roots": "soot"
+  }
 }

@@ -68,7 +68,7 @@ public sealed partial class TankSim
     }
 
     // ---------- on the road ----------
-    bool Belongs(Encounter e) => March.Mission is { Peaceful: true } ? e.Missions.Contains(March.MissionId) : e.Missions.Length == 0 || e.Missions.Contains(March.MissionId);
+    bool Belongs(Encounter e) => March.Mission is { Peaceful: true } or { Own: true } ? e.Missions.Contains(March.MissionId) : e.Missions.Length == 0 || e.Missions.Contains(March.MissionId);
 
     /// <summary>Something on the road, or nothing. At most one a watch, and every journey has at least as many as its mission asks for.</summary>
     void Meet(Terrain ground)

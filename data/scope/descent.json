@@ -1,0 +1,575 @@
+{
+  "_readme": "v0.29. What may stand in the scope in the ten countries of the descent (layers III to VII), seven for each layer. Down there only these stand: a sighting with no `grounds` belongs to the surface. Nothing here is the thing that brought down the Small Mercy (lock 31). Fields: data/README.md.",
+  "sightings": [
+    {
+      "id": "yard_sister",
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "shape": "sister",
+      "title": "A Colossus with a scaffold on her knee",
+      "text": "Our own class, parked nose out, with scaffolding still up round her left knee. Somebody began to mend her and was told to stop.",
+      "claim": "RETIRED HULLS ARE BEYOND REPAIR.",
+      "note": "The scaffold has this year's paint on it.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "yard_lit",
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "shape": "tank_lit",
+      "title": "A galley lamp",
+      "text": "A Bastion in the second rank with one lamp lit, low down. It goes out while you are looking at it, the way a lamp goes out when somebody has seen you looking.",
+      "claim": "THE HULLS IN THE YARD ARE EMPTY.",
+      "note": "Lamps do not mind being looked at.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "yard_washing",
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "shape": "tank",
+      "title": "Washing on a gun barrel",
+      "text": "A parked hull with four shirts pegged along her main gun. They are dry, and they move in the wind. The hatch behind them is welded.",
+      "claim": "THE HULLS IN THE YARD ARE EMPTY.",
+      "note": "There is a way out on to that barrel. It is not the hatch.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "yard_sitter",
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "shape": "figure",
+      "title": "Somebody on a hull's shoulder",
+      "text": "A person sitting on the shoulder of a Strider with their legs hanging, looking straight up. They do not wave. They do not look down once.",
+      "claim": "NO PERSONNEL ARE STATIONED IN THE YARD.",
+      "note": "Up is the only way that they have not tried.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "yard_kneeler",
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "shape": "strider",
+      "title": "A Strider on her knees",
+      "text": "A Strider kneeling in her place, hatch welded, with a chalk number on her shin: 114. Somebody has chalked something under it, smaller, and wiped it off again.",
+      "claim": "EVERY HULL IN THE YARD IS NUMBERED.",
+      "note": "A number is not what was wiped off."
+    },
+    {
+      "id": "yard_crane",
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "shape": "crane",
+      "title": "The yard crane, working",
+      "text": "The crane at the head of the valley is lowering something into the fourth rank on four chains. It is a Bastion. Her engines are cold and her galley lamp is on.",
+      "claim": "THE YARD RECEIVES RETIRED HULLS.",
+      "note": "They were not retired this morning. Somebody is still making tea.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "yard_graves",
+      "grounds": [
+        "titan_ranks",
+        "rust_marsh"
+      ],
+      "shape": "crosses",
+      "title": "Crosses in the lee of a hull",
+      "text": "A row of small crosses made of deck grating, in the mud beside a parked Bastion. Her hatch is welded. So whoever made them was outside.",
+      "claim": "NO PERSONNEL ARE STATIONED IN THE YARD.",
+      "note": "Then somebody is here who was never stationed.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "yard12_ladle",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "ladle",
+      "title": "A ladle crossing by itself",
+      "text": "A ladle on a chain, full and glowing, crossing between two furnaces with nobody at either end. It tips into a mould, rights itself and goes back.",
+      "claim": "YARD 12 IS FULLY STAFFED.",
+      "note": "By chains."
+    },
+    {
+      "id": "yard12_leg",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "cast",
+      "title": "A leg, standing on its own foot",
+      "text": "A Colossus leg, cast and trimmed, standing alone on a landing with a tag wired to the knee. It is a left leg. Ours creaks on the left.",
+      "claim": "NO REPLACEMENT PARTS ARE HELD FOR THIS HULL.",
+      "note": "It is being held somewhere. It has a tag.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "yard12_slip",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "sister",
+      "title": "A hull on the slip",
+      "text": "A Colossus on the building slip, plated to the waist, with the weld still bright. Her nameplate bracket is on already. There is nothing in it.",
+      "claim": "NO NEW HULLS OF THIS CLASS ARE BEING BUILT.",
+      "note": "She is being built quite quickly.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "yard12_crane",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "crane",
+      "title": "A crane with a brass plate",
+      "text": "A crane swinging one small bright thing out over the slip on a hook: a nameplate, face inwards. It hangs there, turning, and the crane waits.",
+      "claim": "HULL NAMES ARE ASSIGNED BY ROUTING.",
+      "note": "It is waiting to be told what to stamp."
+    },
+    {
+      "id": "yard12_doors",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "lights",
+      "title": "A row of furnace doors",
+      "text": "Seven furnace doors along a landing, opening and shutting in turn, as if somebody were walking along and looking into each.",
+      "claim": "YARD 12 IS FULLY STAFFED.",
+      "note": "Seven doors. Nobody.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "yard12_tally",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "figure",
+      "title": "A man with a tally board",
+      "text": "A man at the foot of the slip with a board, counting plates. He turns a page as we pass. When the glass steadies he is a coat on a hook, and the page is still turning.",
+      "claim": "THE PERISCOPE OPTICS ARE SUBJECT TO ARTEFACTS.",
+      "note": "The coat has a yard number on the back. It is stitched, not printed.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "yard12_core",
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "shape": "core",
+      "title": "A core on a trolley",
+      "text": "A reactor core on a rail trolley, packed round with straw like an egg. The stencil on the crate reads COLOSSUS-IV. SPARE.",
+      "claim": "YOUR REACTOR IS WITHIN ITS SERVICE LIFE.",
+      "note": "Somebody thinks that we shall want another.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "nine_horns",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "horns",
+      "title": "A mast of horns",
+      "text": "A mast standing in the water with brass horns on it, every one of them turned downwards. Water drips from the lowest. It is the only thing in the cavern that has been polished.",
+      "claim": "LISTENING STATIONS MONITOR THE ENEMY.",
+      "note": "They are pointed at the water. We are what is in the water.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "nine_pump",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "pump",
+      "title": "A pump, turning",
+      "text": "A pump house on legs, with one wheel going round and a plume of steam off the bearing. The pipe out of it is as wide as a door and goes straight up into the roof.",
+      "claim": "THE CISTERN SUPPLIES NO ONE.",
+      "note": "It supplies somebody a doorway's worth an hour."
+    },
+    {
+      "id": "nine_wreck",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "wreck",
+      "title": "A hull lying in the water",
+      "text": "A hull on her side, half under. There is a line of washing on the hatch that is uppermost, and a fishing float on the water beside her.",
+      "claim": "THERE ARE NO SURVIVORS OF A RECALL.",
+      "note": "One of them has shirts.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "nine_wader",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "figure",
+      "title": "Somebody wading",
+      "text": "A person up to the waist in the water, a long way off, carrying a tin drum on their head, away from the mast. They do not hurry and they do not look round.",
+      "claim": "NO PERSONNEL ARE STATIONED IN THE CISTERN.",
+      "note": "Whatever is in the drum, they did not want it left there.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "nine_lamps",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "lights",
+      "title": "Lamps under the water",
+      "text": "A row of lamps lit under the surface, in a straight line, leading to the mast. It is a cable, and it is carrying something.",
+      "claim": "THE CISTERN IS DISUSED.",
+      "note": "Disused things are not lit from underneath.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "nine_stack",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "tower",
+      "title": "A vent stack",
+      "text": "A stack standing out of the water with a red lamp on top, letting go a breath of steam on a slow count. It has been doing it for so long that the roof above is worn clean.",
+      "claim": "VENTING IS IRREGULAR AND CANNOT BE PREDICTED.",
+      "note": "Kessler has it at one breath every forty seconds, all day."
+    },
+    {
+      "id": "nine_drinker",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "strider",
+      "title": "A Strider at the pump",
+      "text": "A Strider standing to her hips in the water with a hose from the pump house in her filler. The hose is pulsing. Her lamps are on. Nobody comes out to see who we are.",
+      "claim": "YOU ARE THE ONLY HULL AT THIS DEPTH.",
+      "note": "She is drinking. Somebody opened the filler cap.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "choir_rack",
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "shape": "rack",
+      "title": "One rack with a lamp on",
+      "text": "A single rack among thousands with a red lamp lit on its frame. In it, nine dark glasses, and one that is not quite dark.",
+      "claim": "WHAT IS RACKED IN THE HALL IS STORES.",
+      "note": "Stores do not have one of them awake.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "choir_rows",
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "shape": "rows",
+      "title": "Rows of them, switched off",
+      "text": "A row at floor level, bolted in at the shoulders. Every one has its hands open, palm up, as if it had just put something down.",
+      "claim": "WHAT IS RACKED IN THE HALL IS STORES.",
+      "note": "Okafor says they are all left-handed. Nobody knows what to do with that.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "choir_leg",
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "shape": "strider",
+      "title": "A Strider built into the wall",
+      "text": "A Strider with no hatch, standing in a bay of the racks as if it were one of them. Cables go into it where a crew would. Its lamp comes on when the glass finds it.",
+      "claim": "ONLY CREWED HULLS ARE IN SERVICE.",
+      "note": "Then that one is not in service. It is only awake.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "choir_printer",
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "shape": "printer",
+      "title": "A printer in the aisle",
+      "text": "A printer standing in the middle of an aisle, running, with paper heaped round its feet. The scope can read the top sheet. The date on it is next week.",
+      "claim": "DIRECTIVES ARE ISSUED IN RESPONSE TO EVENTS.",
+      "note": "It is the same model as the one aboard.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "choir_duster",
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "shape": "figure",
+      "title": "Somebody dusting",
+      "text": "A person in a long coat going along the bottom row with a cloth, glass by glass. They reach the end of the aisle, turn, and start again at the beginning.",
+      "claim": "NO PERSONNEL ARE STATIONED IN THE RELAY HALL.",
+      "note": "The cloth is a crew jersey.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "choir_crowd",
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "shape": "crowd",
+      "title": "People standing in an aisle",
+      "text": "Eleven people standing close together in an aisle, facing a rack, quite still. They are in coats, not plate. They are a crew, off something.",
+      "claim": "YOU ARE THE ONLY CREW AT THIS DEPTH.",
+      "note": "None of them turns round. It is not that they have not heard us.",
+      "effects": {
+        "crew": {
+          "stress": 5
+        }
+      }
+    },
+    {
+      "id": "choir_door",
+      "grounds": [
+        "wire_nave",
+        "rack_aisles"
+      ],
+      "shape": "door",
+      "title": "A door with our number on it",
+      "text": "A door in its frame, standing in the aisle, a long way from any wall. It has a hull number on it in the yard's stencil. It is our number.",
+      "claim": "THE PERISCOPE OPTICS ARE SUBJECT TO ARTEFACTS.",
+      "note": "It is the size of door 1-C.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "sump_drum",
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "shape": "core",
+      "title": "What the cables go into",
+      "text": "A drum the size of a house, wound round and round with every cable that comes down the shaft. There is one pale lamp on it, and the lamp is steady.",
+      "claim": "THERE IS NOTHING BELOW THE RELAY HALL.",
+      "note": "There is one lamp.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "sump_printer",
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "shape": "printer",
+      "title": "A printer to its knees in paper",
+      "text": "A printer on the bare floor, standing in its own paper to the knees. It is not printing. It has the look of something that has been told to wait.",
+      "claim": "ALL DIRECTIVES ORIGINATE IN ORBIT.",
+      "note": "The paper feeds from a slot in the floor.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "sump_sitter",
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "shape": "figure",
+      "title": "Somebody sitting on a cable",
+      "text": "A person sitting on a coil of cable with their back to us and their elbows on their knees. The coat is a commander's, of an older cut than ours. They are not breathing. The name across the shoulders is RAMPART.",
+      "claim": "THE RAMPART WAS LOST TO ENEMY ACTION.",
+      "note": "He was carried out here and sat down facing the way he came.",
+      "effects": {
+        "crew": {
+          "stress": 5
+        }
+      }
+    },
+    {
+      "id": "sump_seven",
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "shape": "lights",
+      "title": "Seven lamps in a row",
+      "text": "Seven lamps on a rail, one for each level of the way down. Six are lit. The seventh comes on while you have it in the glass.",
+      "claim": "YOUR POSITION IS NOT TRACKED.",
+      "note": "It came on when our foot touched the floor.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "sump_bastion",
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "shape": "tank",
+      "title": "A hull that walked down",
+      "text": "A Bastion standing in the black water with her hatch open and a ladder down. The rungs are worn bright in the middle. People have used that ladder a great deal, all in one direction.",
+      "claim": "NO HULL HAS BEEN BELOW THE RELAY HALL.",
+      "note": "It is worn on the tops of the rungs. Nobody climbed back up.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "sump_plates",
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "shape": "crosses",
+      "title": "Nameplates, stood on edge",
+      "text": "Hull nameplates set upright in the floor in rows, like stones. There is a gap in the nearest row, one plate wide, with the slot already cut.",
+      "claim": "HULL NAMES ARE NOT REUSED.",
+      "note": "The slot is the width of ours. Novak measured it against his thumb, twice.",
+      "effects": {
+        "crew": {
+          "stress": 4
+        }
+      }
+    },
+    {
+      "id": "sump_shaft",
+      "grounds": [
+        "the_sump",
+        "cable_roots"
+      ],
+      "shape": "tower",
+      "title": "The foot of the shaft",
+      "text": "A tower of cable going straight up out of the glass. It is the only thing down here that goes up. Something small is climbing it, very slowly, a hand at a time.",
+      "claim": "THERE IS NO WAY DOWN BUT THE ROAD.",
+      "note": "Then that is somebody who wanted another way out.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    }
+  ]
+}

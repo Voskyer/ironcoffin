@@ -28,12 +28,25 @@ STRIPS = {
     "frozen_sea": [("sea2", 0, 30), ("salt2", 0, 40), ("sea2", 1, 30)],
     "dead_ground": [("dead", 0, 30), ("dead", 1, 30), ("dead2", 0, 40)],
     "pylon_forest": [("pylon", 0, 20), ("pylon2", 0, 20), ("pylon", 1, 20)],
+    # v0.29, the descent: two countries a layer, III to VII
+    "titan_ranks": [("ranks_a", 0, 60), ("ranks_b", 0, 60), ("ranks_c", 1, 60)],
+    "rust_marsh": [("marsh", 0, 40), ("marsh2", 0, 50), ("marsh", 1, 40)],
+    "foundry_steps": [("foundry", 0, 90), ("foundry2", 0, 90), ("foundry", 1, 90)],
+    "cinder_flow": [("cinder", 0, 50), ("cinder2", 0, 50), ("cinder", 1, 50)],
+    "salt_cistern": [("cistern", 0, 90), ("cistern2", 0, 90), ("cistern", 1, 90)],
+    "vent_field": [("vents", 0, 70), ("vents2", 0, 90), ("vents", 1, 70)],
+    "wire_nave": [("nave", 0, 80), ("nave2", 0, 90), ("nave", 1, 80)],
+    "rack_aisles": [("racks", 0, 90), ("racks2", 0, 90), ("racks", 1, 90)],
+    "the_sump": [("sump", 0, 90), ("sump2", 0, 90), ("sump", 1, 90)],
+    "cable_roots": [("roots", 0, 90), ("roots2", 0, 90), ("roots", 1, 90)],
 }
 
 # ground -> (picture of open ground, how far its colours are pulled toward the landscape's own)
 GROUNDS = {
     "ash_plain": ("ground_ash", 0.35), "graveyard": ("ground_mud", 0.55), "salt_flats": ("ground_salt", 0.3), "ruined_city": ("ground_city", 0.3), "canyon": ("canyon3", 0.2),
     "slag_field": ("ground_slag", 0.25), "frozen_sea": ("ground_ice", 0.3), "dead_ground": ("ground_ash", 0.7), "pylon_forest": ("ground_moor", 0.45),
+    "titan_ranks": ("ranks", 0.2), "rust_marsh": ("marsh", 0.2), "foundry_steps": ("cinder", 0.5), "cinder_flow": ("cinder", 0.2), "salt_cistern": ("vents", 0.45),
+    "vent_field": ("vents", 0.2), "wire_nave": ("nave", 0.25), "rack_aisles": ("nave", 0.5), "the_sump": ("shore", 0.3), "cable_roots": ("shore", 0.45),
 }
 QUARTER, LEVEL = WIDE // 4, 160  # LEVEL: from this row down it is ground on every bearing
 
@@ -42,10 +55,33 @@ def lum(p):
     return p[0] * 0.3 + p[1] * 0.59 + p[2] * 0.11
 
 
+def ranks(which):
+    """The Bone Yard: the Titans already in the game, parked in rows on an empty valley floor and lost in its fog, row behind row.
+    a = standing ranks, b = kneeling Bastions with a gap in the row, c = both, thinner."""
+    im = Image.open(os.path.join(SRC, "ranks.png")).convert("RGB")
+    fog = (118, 118, 108)
+    rows = {"a": [("s_titan", 0.16, 176, 30, 0.72), ("s_titan", 0.22, 186, 44, 0.55), ("s_titan", 0.30, 199, 62, 0.34)],
+            "b": [("s_target", 0.15, 176, 34, 0.72), ("s_target", 0.21, 187, 50, 0.52), ("s_titan", 0.30, 200, 66, 0.34)],
+            "c": [("s_titan", 0.15, 176, 36, 0.74), ("s_target", 0.2, 186, 58, 0.56), ("s_wreck", 0.26, 198, 150, 0.4)]}[which]
+    for n, (name, k, foot, gap, haze) in enumerate(rows):
+        shape = silhouette(name)
+        shape = shape.resize((max(1, round(shape.width * k)), max(1, round(shape.height * k))), Image.BOX)
+        veil = Image.new("RGBA", shape.size, fog + (0,))
+        veil.putalpha(shape.getchannel("A").point(lambda a: int(a * haze)))
+        shape = Image.alpha_composite(shape, veil)
+        for i, x in enumerate(range(-shape.width // 2 + n * 11, W, gap)):
+            if which == "b" and n == 1 and i == 7:  # one place in the row is empty, and has been for a while
+                continue
+            im.paste(shape, (x, foot - shape.height), shape)
+    return im
+
+
 def fit(name, flip, top):
-    im = Image.open(os.path.join(SRC, name + ".png")).convert("RGB").crop((0, top, W, top + H))
+    im = (ranks(name[-1]) if name.startswith("ranks_") else Image.open(os.path.join(SRC, name + ".png")).convert("RGB")).crop((0, top, W, top + H))
     if name == "city":  # half a house at the edge would be left hanging in the fade
         im.paste(im.crop((44, 0, 45, H)).resize((44, H)), (0, 0))
+    if name == "sump2":  # painted a shade lighter than its neighbours: the join showed as a block
+        im = ImageEnhance.Brightness(im).enhance(0.74)
     im = im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
     return ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(0.8)).enhance(0.86)
 
@@ -172,7 +208,7 @@ def silhouette(name):
         im.paste((0, 0, 0, 0), (198, 0, im.width, 46))
     if name == "s_dread_back":  # it brought a hill of its own: the country's ground closes over it instead
         im = im.crop((0, 0, im.width, 156))
-    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face") or name.startswith("s_dread_"):
+    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face", "s_sister", "s_ladle", "s_cast", "s_horns", "s_pump", "s_rack", "s_units", "s_strider", "s_core", "s_printer") or name.startswith("s_dread_"):
         im = largest(im)
     px = im.load()
     for y in range(im.height):
@@ -182,7 +218,7 @@ def silhouette(name):
                 px[x, y] = (0, 0, 0, 0)
                 continue
             l = lum((r, g, b))
-            lamp = max(r, g, b) > 215 and max(r, g, b) - min(r, g, b) > 110 and name in ("s_mass", "s_ladders", "s_siege2", "s_tower", "s_titan", "s_stilt", "s_hunter", "s_dread_tall", "s_dread_gallows", "s_dread_crab")
+            lamp = max(r, g, b) > 215 and max(r, g, b) - min(r, g, b) > 110 and name in ("s_mass", "s_ladders", "s_siege2", "s_tower", "s_titan", "s_stilt", "s_hunter", "s_dread_tall", "s_dread_gallows", "s_dread_crab", "s_ladle", "s_cast", "s_core", "s_printer", "s_strider")
             if name == "s_guns" and r > 190 and g < 200 and b < 130:  # the muzzle flashes: these guns are long dead
                 px[x, y] = (0, 0, 0, 0)
             elif name == "s_guns" and r > g + 60 and y < 26:

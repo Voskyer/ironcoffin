@@ -51,6 +51,19 @@ public static partial class ScopeShots
             await shot($"scope_sheet_{page + 1}");
             root.QueueFree();
         }
+        // v0.29: the ten countries of layers III to VII, two tiles each, with something of their own standing in them.
+        var deep = new Control { Scale = Vector2.One * 1.15f };
+        layer.AddChild(deep);
+        int k = 0;
+        foreach (string v in RouteData.Missions.SelectMany(m => m.Grounds))
+            foreach (var sight in Periscope.All.Where(x => x.Grounds.Contains(v) && x.Shape != "empty").GroupBy(x => x.Shape).Select(g => g.First()).Take(k < 6 ? 2 : 1))
+            {
+                if (k >= across * down) break;
+                deep.AddChild(new Tile { Position = new Vector2(k % across * 232, k / across * 232), Size = new Vector2(230, 230), Shape = sight.Shape, Vista = v, Bearing = k * 61f % 360f, Range = 30f + k * 23f % 50f });
+                k++;
+            }
+        await shot("scope_descent");
+        deep.QueueFree();
         layer.QueueFree();
     }
 

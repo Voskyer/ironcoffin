@@ -199,6 +199,7 @@ public sealed partial class TankSim
         March.Finish(Day);
         Overnight.Add("mission");
         if (m.Then != "") Raise(m.Then);
+        foreach (string id in m.After) if (StoryData.Event(id) is { } e && Conditions.All(e.Requires, this)) Raise(id);
         return Fill(text);
     }
 

@@ -63,7 +63,7 @@ public partial class PeriscopeView : Control
             if (f.Target && Sim.Sights.Marked) Bracket(foot, t);
         }
         ScopeDread.Nothing(this, Scope, Sim);
-        Weather(t);
+        if (!ScopeAir.Draw(this, vista, t, Scope.Bearing)) Weather(t);
         DrawSetTransform(Vector2.Zero);
         _wear.Draw(this, Scope, Sim, t, air);
         Lens(t, true);
