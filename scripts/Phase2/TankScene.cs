@@ -122,6 +122,7 @@ public partial class TankScene : Node2D
         AddChild(new TerminalOverlay { Tank = this });
         AddChild(new EventModal { Tank = this });
         if (loading) { RestoreFrom(Loaded); return; }
+        Sim.Lab.Trays(); // the first day's, brought aboard
         SetDeck(2);
         Sim.Say(Lore.Hull("welcome"));
         Sim.Say($"Boarded: {humans.Count} crew (incl. Commander). Abandoned at the hatch: {Run.Abandoned.Count()}.");

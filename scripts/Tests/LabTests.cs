@@ -299,6 +299,13 @@ public static class LabTests
         t.Lab.Restore(new Godot.Collections.Dictionary());
         bool blank = t.Lab.Freezer.Count == 0 && t.Lab.OnHold == null && t.Vetting.Waiting == null && t.Galley.Food == Galley.Plain && t.Galley.Taint == 0f;
         Vetting.Force = keep;
+        // a run saved before there was a science section: nobody of it is aboard, and nobody of it was left behind either
+        var state = GameState.NewRun();
+        foreach (var c in state.Crew) c.Status = CrewStatus.Boarded;
+        var old = SaveGame.CaptureRun(state);
+        old["crew"] = new Godot.Collections.Array(old["crew"].AsGodotArray().Where(v => Sv.S(v.AsGodotDictionary(), "id") is not ("ashdown" or "rook")));
+        var then = SaveGame.RestoreRun(new Godot.Collections.Dictionary { ["run"] = old });
+        Check("lab: a run from before v0.31 goes on with the nine it had, and the two scientists are not taken for abandoned", then.Survivors.Count() == state.Survivors.Count() - 2 && !then.Abandoned.Any());
         Check("lab: freezer, bench, shelf, menu, taste and the person in the cage all survive a save, and an older save simply has none", same && blank, same ? "" : Json.Stringify(t.Lab.Capture()));
     }
 }

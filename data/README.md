@@ -58,7 +58,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
   "compliance": -8, "alignment": -10, "steward_pressure": 4,
   "rations": 4, "water": -2, "pucks": 0, "coolant": -10, "shells": -1, "medkits": 1, "batteries": -1, "tapes": 1, "spares": 1, "fuel": 1, "ammo": 2,
   "noise": 15, "heat": 10, "hull": -5, "cold": 20, "quota_days": 3, "threat": 10,
-  "march_delay": 1, "march_calm": 2, "guests": 5, "contact": { "kind": "ENEMY WALKER", "range": 65 },
+  "march_delay": 1, "march_calm": 2, "guests": 5, "taint": 10, "specimen": "slag_crab", "recruit": { "bram": "aboard" }, "contact": { "kind": "ENEMY WALKER", "range": 65 },
   "ping": true, "mission": "next", "overnight": ["ally"],
   "crew": { "stress": 5, "trust": -3 },
   "who": { "okafor": { "trust": -10, "resentment": 8 } },
@@ -80,6 +80,7 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `rescue` brings the abandoned crewmate aboard, `exile` puts the least trusting crewmate out, `ghost` puts a false contact on the radar for the day, `threat` moves the real contact closer, `unlock` reopens stations a Steward sealed.
 - `march_delay` keeps the hull standing for that many watches, `march_calm` makes encounters rarer for that many, `contact` puts a new contact on the radar at that range (nothing happens if there already is one). A `kind` listed under `classes` in `balance/gunnery.json` is harder or easier to hit and hits harder or softer.
 - `guests` lifts or lowers the spirits of everybody from the Small Mercy who is aboard (nothing happens if nobody is).
+- `taint` puts a foreign taste in the replicator (minus cleans it), `specimen` puts one sample of a species from `lab/lab.json` in the freezer, `recruit` says where a newcomer is now: `aboard`, `left` or `betrayed` (v0.31).
 - `ping` shows an unknown blip on the radar that is no enemy, `mission` gives a mission by id (`next` = the one that follows), `overnight` marks something for the crew to talk about at the next meal.
 - `detour` takes the hull off its road for `watches` watches, flat out, and raises the event `then` when she gets there; the mission's road waits where it was left. `board` starts the 90 seconds inside the Small Mercy as soon as the card is closed (words for it: `lore/mercy.json`). Never show or describe what brought her down (CLAUDE.md lock 31).
 - `promise` rules: `food`, `water`, `care:Shower`, `care:Rest`, `care:Med`, `station:<id>`, `docked`, `lights`. Checked at lights out like any breakfast promise.
@@ -254,6 +255,11 @@ A page with `requires` stays out of the list until they hold once. Then it is op
 ## Endings (`story/endings.json`)
 
 `{ "id", "title", "requires", "text", "claim", "note", "epilogue" }`. An ending never stops the game. The first time its `requires` hold it sets `end_<id>` and files a dossier page; when the run is finally lost, the last one reached is how the story is told.
+
+## The science section (`lab/`, v0.31)
+- `lab.json`: `lines` (every word on the science sheet), `species` (kilos in one sample, how much of it is food, taint, what a test finds) and `dishes` (price, stress, who loves it; `drink` for the cup).
+- `recruits.json`: who comes to the cargo lift, on which `mission`, what they may turn out to be (`truths`: `sane fractured liability saboteur`; naming one twice makes it likelier) and what each test shows. Every truth needs an event `rec_<id>_<truth>` in `aegis/events_recruits.json`, raised three nights after they are let in, and it should have an option that needs `doubted_<id>`.
+- Never let a line on the sheet say what somebody is. Flags are listed in CLAUDE.md, "The science section".
 
 ## Words that are retired
 

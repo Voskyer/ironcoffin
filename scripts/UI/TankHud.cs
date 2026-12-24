@@ -117,7 +117,7 @@ public partial class TankHud : CanvasLayer
         lv.AddChild(_endDay);
         _progress = UiKit.Label("", 12, UiKit.Amber);
         lv.AddChild(_progress);
-        lv.AddChild(UiKit.Label("Portrait: their file. Card keys: zone.\nSHIFT+click a station: emergency order.\nNobody selected: click things to use them.\nWASD pan  WHEEL zoom  RMB deselect\nESC pause / save / options", 11, UiKit.PhosphorDim));
+        lv.AddChild(UiKit.Label("Portrait: their file. Card keys: zone.\nSHIFT+click a station: emergency order.\nWASD pan  WHEEL zoom  ESC pause", 11, UiKit.PhosphorDim));
         root.AddChild(left);
         _left = left;
 

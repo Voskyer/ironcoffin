@@ -157,10 +157,12 @@ public sealed class Lab
     /// so that the first ten days are no hungrier for having them aboard (lock 45). A Rook who is locked out of the bench eats out of the stores.</summary>
     public int OwnPlates => (Alive("ashdown") != null ? 1 : 0) + (RookAboard ? 1 : 0);
 
+    public void Trays() { _s.Rations += OwnPlates; _s.Water += OwnPlates; }
+
     /// <summary>Lights out: the section's own trays; and a held batch that nobody is watching may be in the hopper by the morning.</summary>
     public void Night()
     {
-        _s.Rations += OwnPlates; _s.Water += OwnPlates;
+        Trays();
         if (OnHold == null || Watched || _s.Roll() >= SignsAlone) return;
         _s.Story.Flags.Add("lab_signed_alone");
         Release("signed_alone");
