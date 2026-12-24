@@ -11,9 +11,9 @@ namespace IronCoffin.UI;
 /// depth marked on it, the reels within reach, and whatever has been pulled off them. Everything it says is data/lore/hacklog.json.</summary>
 public partial class HackLogPanel : CanvasLayer
 {
-    const int Wide = 640;
-    /// <summary>Where the seven layers lie on the plate, top to bottom, in its own pixels.</summary>
-    static readonly float[] Levels = { 62f, 118f, 168f, 216f, 262f, 312f, 392f };
+    const int Wide = 700;
+    /// <summary>Where the nine circles lie on the plate, top to bottom, in its own pixels (measured on the picture).</summary>
+    public static readonly float[] Levels = { 62f, 126f, 173f, 220f, 268f, 316f, 360f, 405f, 485f };
     public TankScene Tank;
     UiRoot _root;
     Label _state, _text;
@@ -32,13 +32,13 @@ public partial class HackLogPanel : CanvasLayer
         AddChild(_root);
         var panel = UiKit.Panel(UiKit.Phosphor, 10);
         panel.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
-        panel.OffsetLeft = -500; panel.OffsetRight = 500; panel.OffsetTop = 90;
+        panel.OffsetLeft = -520; panel.OffsetRight = 520; panel.OffsetTop = 90;
         _root.AddSheet(panel);
         var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 14);
         panel.AddChild(row);
 
-        var plate = new TextureRect { Texture = Art.Tex("log/shaft"), StretchMode = TextureRect.StretchModeEnum.Keep, CustomMinimumSize = new Vector2(256, 448), MouseFilter = Control.MouseFilterEnum.Ignore };
+        var plate = new TextureRect { Texture = Art.Tex("log/shaft"), StretchMode = TextureRect.StretchModeEnum.Keep, CustomMinimumSize = new Vector2(256, 544), MouseFilter = Control.MouseFilterEnum.Ignore };
         _mark = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         _mark.Draw += DrawMark;
         plate.AddChild(UiKit.FullRect(_mark));
@@ -59,19 +59,25 @@ public partial class HackLogPanel : CanvasLayer
         head.AddChild(names);
         v.AddChild(head);
         v.AddChild(UiKit.Chevrons(6f));
+        // two columns, so that every reel and the longest text fit under the crew strip without a scroll bar
+        var grid = new GridContainer { Columns = 2, MouseFilter = Control.MouseFilterEnum.Ignore };
+        grid.AddThemeConstantOverride("h_separation", 6);
+        grid.AddThemeConstantOverride("v_separation", 3);
+        v.AddChild(grid);
         foreach (var reel in HackLog.Reels)
         {
             var key = UiKit.Button("", 12);
             key.Alignment = HorizontalAlignment.Left;
-            key.CustomMinimumSize = new Vector2(Wide, 22);
+            key.CustomMinimumSize = new Vector2((Wide - 6) / 2, 22);
+            key.ClipText = true;
             key.Pressed += () => Press(reel);
-            v.AddChild(key);
+            grid.AddChild(key);
             _keys.Add((reel, key));
         }
         v.AddChild(new HSeparator());
         _text = UiKit.Label("", 12);
         _text.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _text.CustomMinimumSize = new Vector2(Wide, 150);
+        _text.CustomMinimumSize = new Vector2(Wide, 210);
         v.AddChild(_text);
         var close = UiKit.Button("[ENTER] SHUT THE CASING, BACK TO THE DECK", 14, heavy: true);
         close.CustomMinimumSize = new Vector2(0, 32);
@@ -94,8 +100,10 @@ public partial class HackLogPanel : CanvasLayer
         float y = Levels[layer - 1], pulse = 0.55f + 0.45f * Mathf.Sin(Tank.Anim * 3f);
         _mark.DrawLine(new Vector2(6, y), new Vector2(250, y), new Color(UiKit.Amber, 0.35f + 0.3f * pulse), 1f);
         _mark.DrawColoredPolygon(new[] { new Vector2(2, y - 6), new Vector2(14, y), new Vector2(2, y + 6) }, new Color(UiKit.Amber, pulse));
-        foreach (var reel in HackLog.Reels.Where(r => HackLog.Pulled(Tank.Sim, r)))
-            _mark.DrawRect(new Rect2(238, Levels[Mathf.Clamp(reel.Depth, 1, Levels.Length) - 1] - 3 + HackLog.Reels.IndexOf(reel) % 3 * 5 - 5, 8, 3), UiKit.Phosphor);
+        // one short bar for each reel, beside the circle it came from: lit once it has been read
+        foreach (var level in HackLog.Reels.GroupBy(r => r.Depth))
+            foreach (var (reel, i) in level.Select((r, i) => (r, i)))
+                _mark.DrawRect(new Rect2(238, Levels[Mathf.Clamp(level.Key, 1, Levels.Length) - 1] + 4 + i * 5, 10, 3), HackLog.Pulled(Tank.Sim, reel) ? UiKit.Phosphor : new Color(UiKit.Phosphor, 0.22f));
     }
 
     public override void _Process(double delta)
@@ -109,7 +117,7 @@ public partial class HackLogPanel : CanvasLayer
         foreach (var (reel, key) in _keys)
         {
             bool read = HackLog.Pulled(s, reel), reach = HackLog.InReach(s, reel);
-            key.Text = read ? $"  READ    {reel.Label}" : reach && HackLog.Spliced(s) ? $"  PULL    {reel.Label}" : $"  ----    LAYER {March.Roman(reel.Depth)}: {(reach ? HackLog.Line("sealed_short") : HackLog.Line("out_of_reach"))}";
+            key.Text = read ? $" READ  {reel.Label}" : reach && HackLog.Spliced(s) ? $" PULL  {reel.Label}" : $" ----  CIRCLE {March.Roman(reel.Depth)}: {(reach ? HackLog.Line("sealed_short") : HackLog.Line("out_of_reach"))}";
             key.Disabled = !read && !(reach && HackLog.Spliced(s));
             UiKit.Lit(key, _shown == reel);
         }

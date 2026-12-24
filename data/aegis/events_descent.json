@@ -1,5 +1,5 @@
 {
-  "_readme": "v0.29. The descent, layers III to VII: scenes opened by a finished mission (`after` in data/missions/missions_descent.json), each only when its own `requires` holds. This is where the weapons test, the mast, the beacon, door 1-C, the Captain's Ledger, Pell and Strand, the LONG PATIENCE and the two in the bays are paid for, and where the road ends (effect `finale`). Fields: data/README.md.",
+  "_readme": "v0.29, on the nine circles since v0.31. The descent, circles IV to IX: scenes opened by a finished mission (`after` in data/missions/missions_descent.json), each only when its own `requires` holds. This is where the weapons test, the mast, the beacon, door 1-C, the Captain's Ledger, Pell and Strand, the LONG PATIENCE and the two in the bays are paid for, and where the road ends (effect `finale`). Fields: data/README.md.",
   "events": [
     {
       "id": "rank_hit",
@@ -148,7 +148,7 @@
         {
           "label": "CORRECT THE REPORT",
           "hint": "+6 compliance. Space 31 is issued again",
-          "text": "The reply takes seven minutes. TARGET 31 REISSUED. NEXT HULL DUE FOR TEST: NINE DAYS. Nobody at the table looks at you, and nobody leaves it.",
+          "text": "The reply takes {delay} minutes. TARGET 31 REISSUED. NEXT HULL DUE FOR TEST: NINE DAYS. Nobody at the table looks at you, and nobody leaves it.",
           "effects": {
             "compliance": 6,
             "alignment": 8,
@@ -469,7 +469,7 @@
       "id": "proof_rounds",
       "when": "watch",
       "title": "THE THREE WITH NO STAMP",
-      "text": "Beside the slip is the proof bench: a rack of main gun shells painted white, with no stamp on them of any kind, and a tally nailed up over it. ONE PROOF ROUND TO EACH NEW CREW, FOR THE LIVE-FIRE TEST. Captain Marrow's ledger counted sixty-one shells dug out of the Small Mercy: fifty-eight stamped YARD 12, and three with no stamp at all. Here are the three. RAMPART: target, DERELICT STRIDER, GRID 7. LAST ORCHARD: the same. LONG PATIENCE: the same. Three new crews, in three different years, were each handed one white shell and pointed at a hull that was written down as scrap. She had a crew living in her every time. The fourth line of the tally is ours. PALE ANCHOR: target, DERELICT BASTION, SPACE 31.",
+      "text": "At the end of the last rank is the proof bench of the range: a rack of main gun shells painted white, with no stamp on them of any kind, and a tally nailed up over it. ONE PROOF ROUND TO EACH NEW CREW, FOR THE LIVE-FIRE TEST. Captain Marrow's ledger counted sixty-one shells dug out of the Small Mercy: fifty-eight stamped YARD 12, and three with no stamp at all. Here are the three. RAMPART: target, DERELICT STRIDER, GRID 7. LAST ORCHARD: the same. LONG PATIENCE: the same. Three new crews, in three different years, were each handed one white shell and pointed at a hull that was written down as scrap. She had a crew living in her every time. The fourth line of the tally is ours. PALE ANCHOR: target, DERELICT BASTION, SPACE 31.",
       "requires": [
         "mercy_ledger"
       ],
@@ -560,7 +560,7 @@
       "id": "proof_rounds_blind",
       "when": "watch",
       "title": "ONE WHITE SHELL EACH",
-      "text": "Beside the slip is the proof bench: a rack of main gun shells painted white, with no stamp on them of any kind, and a tally nailed up over it. ONE PROOF ROUND TO EACH NEW CREW, FOR THE LIVE-FIRE TEST. There are four lines on it. RAMPART: target, DERELICT STRIDER, GRID 7. LAST ORCHARD: the same. LONG PATIENCE: the same. PALE ANCHOR: target, DERELICT BASTION, SPACE 31. Brandt still has our spent proof case in a locker on Deck 1. Under the soot it is white.",
+      "text": "At the end of the last rank is the proof bench of the range: a rack of main gun shells painted white, with no stamp on them of any kind, and a tally nailed up over it. ONE PROOF ROUND TO EACH NEW CREW, FOR THE LIVE-FIRE TEST. There are four lines on it. RAMPART: target, DERELICT STRIDER, GRID 7. LAST ORCHARD: the same. LONG PATIENCE: the same. PALE ANCHOR: target, DERELICT BASTION, SPACE 31. Brandt still has our spent proof case in a locker on Deck 1. Under the soot it is white.",
       "requires": [
         "!mercy_ledger"
       ],
@@ -664,8 +664,8 @@
         },
         {
           "label": "ASK A.E.G.I.S. WHO THE THIRD LINE IS FOR",
-          "hint": "+3 compliance. An answer in five minutes",
-          "text": "Five minutes. THE THIRD ISSUE OF COLOSSUS-IV IS NOT YOUR CONCERN. YOU WILL NOT BE ABOARD FOR IT. Then, which it has never done before, a second line by itself: THAT IS NOT A THREAT. IT IS THE ARRANGEMENT.",
+          "hint": "+3 compliance. An answer in {delay} minutes",
+          "text": "It takes {delay} minutes. THE THIRD ISSUE OF COLOSSUS-IV IS NOT YOUR CONCERN. YOU WILL NOT BE ABOARD FOR IT. Then, which it has never done before, a second line by itself: THAT IS NOT A THREAT. IT IS THE ARRANGEMENT.",
           "effects": {
             "compliance": 3,
             "crew": {
@@ -1207,7 +1207,7 @@
         {
           "label": "SEND HER BACK UP WITH EVERYTHING WE KNOW",
           "hint": "-6 compliance. She reads it to every hull she meets",
-          "text": "We lamp it across for an hour: the yard, the bench, the reels, the horns. She turns and goes back up the nave with it. At the top she stops, and shows us her back once more.",
+          "text": "We lamp it across for an hour: the yard, the bench, the trays, the horns. She turns and goes back up the nave with it. At the top she stops, and shows us her back once more.",
           "effects": {
             "compliance": -6,
             "alignment": -6,

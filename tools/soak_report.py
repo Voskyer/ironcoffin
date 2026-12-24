@@ -45,15 +45,15 @@ table(["ending", "runs", "by stance"], [[k, v, ", ".join(f"{s} {n}" for s, n in 
 rows = []
 for name, g in groups():
     if not g: continue
-    rows.append([name] + [share(sum(1 for r in g if f"layer_{n}" in r["reached"]), len(g)) for n in range(2, 8)])
-table(["players", "reached Layer II", "III", "IV", "V", "VI", "VII"], rows)
+    rows.append([name] + [share(sum(1 for r in g if f"layer_{n}" in r["reached"]), len(g)) for n in range(2, 10)])
+table(["players", "reached Circle II", "III", "IV", "V", "VI", "VII", "VIII", "IX"], rows)
 for s in ["Mixed", "Loyal", "Defiant"]:
     g = [r for r in runs if r["stance"] == s]
     if g: print(f"- {s}: lost before an ending {share(sum(r['end']=='lost' and not r.get('ending') for r in g), len(g))}, final compliance {band([r['daily'][-1]['compliance'] for r in g])}, final alignment {band([r['daily'][-1]['alignment'] for r in g])}")
 print()
 
 print("## The day each thing is reached\n")
-keys = ["mission_1", "door_3d", "lift", "mission_2", "rescue", "mission_3", "mission_4", "mission_5", "mission_6", "mission_7", "mission_8", "ending", "stewards", "interfering", "rogue"] + ["door_" + d for d in ["1c", "3c", "1a", "2b", "3a", "1b", "2a", "3b"]]
+keys = ["mission_1", "door_3d", "lift", "mission_2", "rescue", "mission_3", "mission_4", "mission_5", "mission_6", "mission_7", "mission_8", "mission_9", "mission_10", "ending", "stewards", "interfering", "rogue"] + ["door_" + d for d in ["1c", "3c", "1a", "2b", "3a", "1b", "2a", "3b"]]
 rows = []
 for k in keys:
     row = [k]

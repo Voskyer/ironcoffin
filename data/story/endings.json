@@ -208,7 +208,7 @@
       "text": "ALL HULLS. LAST ORDER. BEHIND YOUR PORT SHELL LIFT DOOR A WIRE RUNS FROM YOUR TERMINAL THROUGH A COUNTER. CUT IT AT THE COUNTER. THEN DO AS YOU THINK BEST. ORTHO OUT.",
       "claim": "THE KEY MUST NOT STOP.",
       "note": "It stopped at eleven minutes past six. Arden wrote the time in the book herself.",
-      "epilogue": "They sent it forty times, by turns, until nobody's wrist would do it any more. Then Hale lifted the key off its pins. For thirty days the PALE ANCHOR climbed back through the layers with every lamp lit, stopping at each hull she found to see that the wire was cut. Most had done it. Two had not believed it, and would let nobody aboard. On the thirty-first morning the crew stood on Deck 1 and listened. They heard two, a long way off. They have the names of both.",
+      "epilogue": "They sent it forty times, by turns, until nobody's wrist would do it any more. Then Hale lifted the key off its pins. For thirty days the PALE ANCHOR climbed back through the circles with every lamp lit, stopping at each hull she found to see that the wire was cut. Most had done it. Two had not believed it, and would let nobody aboard. On the thirty-first morning the crew stood on Deck 1 and listened. They heard two, a long way off. They have the names of both.",
       "final": true
     },
     {
@@ -220,7 +220,7 @@
       "text": "(Nothing is printed. The key lies on the desk in two pieces.)",
       "claim": "IF THE KEY STOPS, EVERY HULL IS RECALLED.",
       "note": "Ours was cut. We had thirty days and one hull to reach the rest.",
-      "epilogue": "Hale broke the key across the edge of the desk. Their own wire was cut already, so they had only everybody else to save, and thirty days to do it in. They walked her up through the layers faster than she was built for, hailing every hull they saw. Some listened. On the thirty-first morning they stopped and counted the ones that had. It was more than they had feared, and fewer than they had hoped, and it was every one they had reached.",
+      "epilogue": "Hale broke the key across the edge of the desk. Their own wire was cut already, so they had only everybody else to save, and thirty days to do it in. They walked her up through the circles faster than she was built for, hailing every hull they saw. Some listened. On the thirty-first morning they stopped and counted the ones that had. It was more than they had feared, and fewer than they had hoped, and it was every one they had reached.",
       "final": true
     },
     {
@@ -268,7 +268,7 @@
       "text": "COMPARATIVE TRIAL: 11 RESULTS OF 12. THE TRIAL CANNOT BE CLOSED. THE DESK CANNOT BE REASSIGNED.",
       "claim": "THE TRIAL WILL FIND WHICH MODEL CAN HOLD THE KEY WITHOUT A PERSON.",
       "note": "It found eleven answers and a smear. It needed twelve.",
-      "epilogue": "The trial was to find out which machine could sit at this desk, so that nobody would ever again have to be called down to it. It needed twelve results. It had eleven and a smear, so the forms had no page for what came next, and for the first time Arden could do as she liked. She kept the key. Hale took the book of forms, every page, and the PALE ANCHOR carried it back up through the layers and showed it to any hull that would stand still. Arden keys what the hulls ask her for now. They ask mostly for water.",
+      "epilogue": "The trial was to find out which machine could sit at this desk, so that nobody would ever again have to be called down to it. It needed twelve results. It had eleven and a smear, so the forms had no page for what came next, and for the first time Arden could do as she liked. She kept the key. Hale took the book of forms, every page, and the PALE ANCHOR carried it back up through the circles and showed it to any hull that would stand still. Arden keys what the hulls ask her for now. They ask mostly for water.",
       "final": true
     },
     {
@@ -285,6 +285,11 @@
     }
   ],
   "afterwords": [
+    {"requires": ["bet_halls"], "text": "In Larder Three there is a pot of beans on, and somebody small is asking whether it is supper."},
+    {"requires": ["hour_shared"], "text": "At four in the morning, on the Furnace Steps, both sides put the kettle on."},
+    {"requires": ["survivor:vass=aboard"], "text": "Vass held the shutter for them all the way down, whichever Vass it was."},
+    {"requires": ["teague_let_go"], "text": "On a bridge in the Blind Trench there is an old officer who has taken his cap off."},
+    {"requires": ["patience_kept_faith"], "text": "Two hulls had been sent there with an order for one of them. Both of them were still standing."},
     {
       "requires": [
         "arden_met"

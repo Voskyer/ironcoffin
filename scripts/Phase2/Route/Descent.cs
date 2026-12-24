@@ -4,7 +4,7 @@ using IronCoffin.Core;
 
 namespace IronCoffin.Phase2;
 
-/// <summary>The end of the descent (v0.29). The seven layers are ordinary missions (data/missions/missions_descent.json); what is special is only
+/// <summary>The end of the descent (v0.29). The nine circles are ordinary missions (data/missions/missions_descent.json); what is special is only
 /// the last card: an option at Zero Point carries the effect `"finale": "<ending id>"`, the ending is filed, and one more card says how it came out
 /// and lets the Commander stop there or keep walking on standing orders. Nothing here ends the run by itself (lock 14).</summary>
 public sealed partial class TankSim
@@ -27,6 +27,7 @@ public sealed partial class TankSim
         Story.Flags.Add("end_" + end.Id);
         Story.Flags.Add(DescentDone);
         FileRecord("OUTCOME", end.Id, Lore.Designation, end.Title, end.Text, end.Claim, end.Note);
+        Account.Write(this);
         Overnight.Add("finale");
         Events.Enqueue(FinaleCard(end));
     }

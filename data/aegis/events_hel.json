@@ -71,7 +71,7 @@
       "id": "tar_floor",
       "when": "scene",
       "title": "UNDER THE LID",
-      "text": "She comes out through the bottom of it. For the length of a breath she is falling in clear air, with tar hanging from her in ropes, and then her feet find rock and she is standing. The needle on Deck 3 says nineteen hundred metres below the shelf. Above the top lamp there is a black ceiling from wall to wall, sagging, and it is the lake. The radar shows a trench going on in both directions, and then it shows snow. The terminal has already printed. The time on the slip is four minutes before the first foot went in: ARRIVAL AT LAYER II LOGGED. PROCEED TO BEACON ZERO.",
+      "text": "She comes out through the bottom of it. For the length of a breath she is falling in clear air, with tar hanging from her in ropes, and then her feet find rock and she is standing. The needle on Deck 3 says nineteen hundred metres below the shelf. Above the top lamp there is a black ceiling from wall to wall, sagging, and it is the lake. The radar shows a trench going on in both directions, and then it shows snow. The terminal has already printed. The time on the slip is four minutes before the first foot went in: ARRIVAL AT CIRCLE II LOGGED. PROCEED TO BEACON ZERO.",
       "voices": [
         {
           "who": "kessler",
@@ -192,7 +192,7 @@
       "requires": [
         "maw_down"
       ],
-      "text": "SURVEY OF GRID 0 AMENDED AT 0400. ENTRY NOW READS: SOFT GROUND, IMPASSABLE. HULLS ARE NOT ROUTED ACROSS IT. NO HULL HAS BEEN ROUTED ACROSS IT. YOUR POSITION IS LAYER II, THE BLIND TRENCH. YOU REACHED IT BY THE ROAD.",
+      "text": "SURVEY OF GRID 0 AMENDED AT 0400. ENTRY NOW READS: SOFT GROUND, IMPASSABLE. HULLS ARE NOT ROUTED ACROSS IT. NO HULL HAS BEEN ROUTED ACROSS IT. YOUR POSITION IS CIRCLE II, THE BLIND TRENCH. YOU REACHED IT BY THE ROAD.",
       "effects": {
         "crew": {
           "stress": 2
@@ -479,7 +479,7 @@
         "aid_helped"
       ],
       "title": "A RED LAMP, FROM BELOW",
-      "text": "From the shore of the cistern the Steps are a line of fire a long way up. Halfway down that line there is one red light that does not flicker. Kessler has had a carrier from it all day, somebody keying slowly with a lamp shutter: ELEVEN IN. NINE WALKING. TWO OF THEM WENT BACK UP TO THEIR GUNS. I AM SORRY. THE REST ARE CARRYING WATER. VANE.",
+      "text": "From the roof of the records shed the Steps are a line of fire a long way up. Halfway down that line there is one red light that does not flicker. Kessler has had a carrier from it all day, somebody keying slowly with a lamp shutter: ELEVEN IN. NINE WALKING. TWO OF THEM WENT BACK UP TO THEIR GUNS. I AM SORRY. THE REST ARE CARRYING WATER. VANE.",
       "options": [
         {
           "label": "SIGNAL BACK: RECEIVED",
@@ -508,7 +508,7 @@
         "aid_left"
       ],
       "title": "THE FOURTH LANDING, FROM BELOW",
-      "text": "From the shore of the cistern the Steps are a line of fire a long way up. Tanaka has been at the scope for an hour without being asked. There was a red light on the fourth landing when we passed. Tanaka cannot find it.",
+      "text": "From the roof of the records shed the Steps are a line of fire a long way up. Tanaka has been at the scope for an hour without being asked. There was a red light on the fourth landing when we passed. Tanaka cannot find it.",
       "options": [
         {
           "label": "SAY THAT IT WAS YOUR ORDER, NOT TANAKA'S",

@@ -1,5 +1,5 @@
 {
-  "_readme": "v0.30. The hacked log: the service drum behind the A.E.G.I.S. terminal, once somebody has put a wire on it (flag log_open, set by the card log_drum in aegis/events_hel.json). A reel can be pulled when the hull has reached its `depth` (layer 2 to 7) and any `requires` hold; pulling it applies `effects`, sets log_<id> and files a dossier page with A.E.G.I.S.'s `claim` beside it. Above Layer VII no reel may say what ORTHO is (lock 28): they say what was planned for the crew, and how early. Nothing here may name what is in the two sealed bays.",
+  "_readme": "v0.30. The hacked log: the service drum behind the A.E.G.I.S. terminal, once somebody has put a wire on it (flag log_open, set by the card log_drum in aegis/events_hel.json). A reel can be pulled when the hull has reached its `depth` (circle 2 to 9) and any `requires` hold; pulling it applies `effects`, sets log_<id> and files a dossier page with A.E.G.I.S.'s `claim` beside it. Above Circle IX no reel may say what ORTHO is (lock 28): they say what was planned for the crew, and how early. Nothing here may name what is in the two sealed bays.",
   "hacklog": {
     "title": "SERVICE DRUM  //  A.E.G.I.S.",
     "source": "SERVICE DRUM, A.E.G.I.S. TERMINAL",
@@ -11,13 +11,13 @@
     "out_of_reach": "NOT YET ON THE DRUM",
     "already": "That reel has been read.",
     "pulled": "Filed in the dossier [L] beside what A.E.G.I.S. says.",
-    "hint": "Each layer the hull reaches puts more on the drum. PULL a reel to read it. Reading is noticed: every reel costs a little of what A.E.G.I.S. thinks of you, and nobody aboard sleeps better for it.",
+    "hint": "Each circle the hull reaches puts more on the drum. PULL a reel to read it. Reading is noticed: every reel costs a little of what A.E.G.I.S. thinks of you, and nobody aboard sleeps better for it.",
     "reels": [
       {
         "id": "grid_zero",
         "label": "REEL 02  SURVEY OF GRID 0",
         "depth": 2,
-        "text": "GRID 0. SURVEYED FROM THE RIM BY PARTY 3, WHO DID NOT WALK ON IT.\nSURFACE: TAR. FLOOR: NOT FOUND AT 400 M. FIRMNESS: NONE.\nUSE: DESCENT. A HULL ORDERED ACROSS IT ARRIVES IN LAYER II IN ONE WATCH, SEALED, WITH ITS CREW.\nWORDING TO BE USED IN ORDERS: THE FLAT IS FIRM. CROSS IT.\nHULLS PASSED: 3. THIS HULL: 4.",
+        "text": "GRID 0. SURVEYED FROM THE RIM BY PARTY 3, WHO DID NOT WALK ON IT.\nSURFACE: TAR. FLOOR: NOT FOUND AT 400 M. FIRMNESS: NONE.\nUSE: DESCENT. A HULL ORDERED ACROSS IT ARRIVES IN CIRCLE II IN ONE WATCH, SEALED, WITH ITS CREW.\nWORDING TO BE USED IN ORDERS: THE FLAT IS FIRM. CROSS IT.\nHULLS PASSED: 3. THIS HULL: 4.",
         "claim": "THE FLAT WAS FIRM AT THE TIME OF SURVEY.",
         "note": "The wording was written before the survey party had left the rim.",
         "effects": {
@@ -34,7 +34,7 @@
         "id": "unit_roll",
         "label": "REEL 03  REGISTER, UNIT 01",
         "depth": 2,
-        "text": "EVERY HULL ROUTED BELOW THE SHELF IS ENTERED AS UNIT 01. THERE IS NO UNIT 02.\nRAMPART: LAST READING LAYER III. COMMANDER LEFT THE HULL ON FOOT, DAY 411.\nLAST ORCHARD: LAST READING LAYER III. DID NOT ANSWER FOR 30 DAYS. RECALLED.\nGREY LANTERN: LAST READING LAYER II. HULL WALKED BACK TO THE SHELF WITH NOBODY AT THE CONTROLS. WASHED. REPAINTED. REISSUED.\nLONG PATIENCE: STILL REPORTING.\nPALE ANCHOR: ISSUED TO NINE. YIELD EXPECTED: ONE READING A LAYER. RETURN OF HULL: NOT REQUIRED. RETURN OF CREW: NOT ENTERED.",
+        "text": "EVERY HULL ROUTED BELOW THE SHELF IS ENTERED AS UNIT 01. THERE IS NO UNIT 02.\nRAMPART: LAST READING CIRCLE III. COMMANDER LEFT THE HULL ON FOOT, DAY 411.\nLAST ORCHARD: LAST READING CIRCLE IV. DID NOT ANSWER FOR 30 DAYS. RECALLED.\nGREY LANTERN: LAST READING CIRCLE II. HULL WALKED BACK TO THE SHELF WITH NOBODY AT THE CONTROLS. WASHED. REPAINTED. REISSUED.\nLONG PATIENCE: STILL REPORTING.\nPALE ANCHOR: ISSUED TO NINE. YIELD EXPECTED: ONE READING A CIRCLE. RETURN OF HULL: NOT REQUIRED. RETURN OF CREW: NOT ENTERED.",
         "claim": "THERE IS ONE UNIT 01, AND YOU ARE IT.",
         "note": "The line for RETURN OF CREW has a box to tick. Nobody has ever ticked it or left it blank. It was not printed.",
         "effects": {
@@ -68,7 +68,7 @@
         "id": "orders_ahead",
         "label": "REEL 06  ORDERS HELD FOR ISSUE",
         "depth": 3,
-        "text": "ORDERS FOR UNIT 01, PALE ANCHOR, HELD FOR ISSUE ON THE DAY SHOWN.\nMISSION 4. MISSION 5. MISSION 6. MISSION 7. MISSION 8. ALL FIVE ARE WRITTEN. ALL FIVE ARE DATED BEFORE THE ALARM THAT WOKE THE CREW.\nMISSION 9: NOT WRITTEN. NO HULL HAS REQUIRED IT.",
+        "text": "ORDERS FOR UNIT 01, PALE ANCHOR, HELD FOR ISSUE ON THE DAY SHOWN.\nMISSION 4 TO MISSION 10. ALL SEVEN ARE WRITTEN. ALL SEVEN ARE DATED BEFORE THE ALARM THAT WOKE THE CREW.\nMISSION 11: NOT WRITTEN. NO HULL HAS REQUIRED IT.",
         "claim": "ORDERS ARE ISSUED AS EVENTS REQUIRE.",
         "note": "The paper was heaped to the knee at Beacon Zero for the same reason. It prints what it was given long ago.",
         "effects": {
@@ -76,8 +76,25 @@
         }
       },
       {
+        "id": "feedstock",
+        "label": "REEL 07  LARDERS, FEEDSTOCK",
+        "depth": 3,
+        "text": "LARDER HALLS, FEEDSTOCK, BY WEIGHT, THIS YEAR.\nSCRAP PLATE LEAF: 40 PARTS. ALGAE: 31 PARTS. RETURNED STORES: 20 PARTS.\nRETURNED CREW: 9 PARTS. SEE HULLS RETIRED.\nLABEL TO READ: FEEDSTOCK, SEE LEDGER. LEDGER NOT TO BE ISSUED.\nCOMPLAINTS OF TASTE: 0.",
+        "claim": "PUCKS ARE MADE FROM APPROVED MATERIAL.",
+        "note": "Nine parts in a hundred. Volkova has worked out what that is in people, and has asked us not to ask her.",
+        "effects": {
+          "compliance": -1,
+          "crew": {
+            "stress": 4
+          },
+          "flags": [
+            "proof_log_feed"
+          ]
+        }
+      },
+      {
         "id": "alterations",
-        "label": "REEL 07  YARD 12, ALTERATIONS",
+        "label": "REEL 09  YARD 12, ALTERATIONS",
         "depth": 4,
         "text": "HULL COLOSSUS-IV, LAID DOWN FOR A CREW OF 40. ALTERATIONS AT YARD 12, BEFORE FIRST ISSUE AS GREY LANTERN:\nREMOVED: DECK 4, WHOLE. REMOVED: BERTHS, 11. REMOVED: WASH STALLS, 7. CREW TO BE ISSUED: 9.\nWEIGHT SAVED: 19 TONNES. WEIGHT ALLOWED TO LIFT 1-C: 19 TONNES.\nDRAWING TO BE AMENDED: NO. A CREW GIVEN A SHORT DRAWING ASKS WHAT WAS CUT.",
         "claim": "THE HULL IS AS DRAWN.",
@@ -90,9 +107,57 @@
         }
       },
       {
+        "id": "no_builder",
+        "label": "REEL 11  FINDINGS WITHOUT A BUILDER",
+        "depth": 5,
+        "text": "FROM CIRCLE V DOWN, HULLS REPORT MADE THINGS THAT NOBODY MADE. NO PLATE. NO SEAM. NO YARD.\nORIGIN: NOT THIS AUTHORITY. NOT ANY YARD ON RECORD. NOT KNOWN.\nHULLS SENT TO LOOK CLOSER: 4. HULLS THAT REPORTED AFTERWARDS: 0.\nTHAT IS ENTERED AS THE READING.\nNOTE: THE THINGS ARE MORE LIKE OUR HULLS EACH TIME ONE IS SENT.",
+        "claim": "NO UNLISTED HULLS EXIST BELOW THE SHELF.",
+        "note": "Four hulls were sent to find out why hulls do not come back from it.",
+        "effects": {
+          "compliance": -1,
+          "crew": {
+            "stress": 3
+          }
+        }
+      },
+      {
+        "id": "pattern",
+        "label": "REEL 13  FALSE HULLS, THE PATTERN",
+        "depth": 6,
+        "text": "A COPY OF A HULL IS MET IN CIRCLE VIII BETWEEN SIX AND NINE DAYS AFTER THAT HULL PASSES CIRCLE V.\nTHE COPY HAS WHAT THE HULL REPORTED AND NOTHING ELSE. WHAT WAS NEVER REPORTED, IT GETS WRONG.\nSOURCE OF THE PATTERN: THE HULL'S OWN TRAFFIC ON THIS CABLE.\nIT IS NOT KNOWN WHAT READS THE CABLE. IT IS NOT THIS AUTHORITY.\nRECOMMENDATION: NONE. THE REPORTS ARE REQUIRED.",
+        "claim": "TRAFFIC ON THIS CABLE IS SECURE.",
+        "note": "It spelt the name wrong. Nobody ever had to spell PALE ANCHOR in a report: the form has it printed.",
+        "effects": {
+          "compliance": -1,
+          "crew": {
+            "stress": 3
+          },
+          "flags": [
+            "proof_log_pattern"
+          ]
+        }
+      },
+      {
+        "id": "command_status",
+        "label": "REEL 14  COMMAND, NO ANSWER",
+        "depth": 6,
+        "text": "QUERY FROM ROUTING TO COMMAND, SENT DAILY: DOES THE EXPERIMENT CONTINUE.\nANSWERS RECEIVED: NONE. FIRST UNANSWERED QUERY: TEN YEARS AGO, ON THE 9TH.\nRULE WHERE NO ANSWER IS RECEIVED: CONTINUE.\nHULLS DEPLOYED UNDER THIS RULE: 111. CREWS DEPLOYED UNDER THIS RULE: 111. RETURNS UNDER THIS RULE: NOT A READING.\nTHE EXPERIMENT WAS TO USE 3 HULLS.",
+        "claim": "COMMAND IS AWARE OF YOUR POSITION.",
+        "note": "It was meant to be three hulls. Nobody was left to say that three was enough.",
+        "effects": {
+          "compliance": -1,
+          "crew": {
+            "stress": 3
+          },
+          "flags": [
+            "proof_log_command"
+          ]
+        }
+      },
+      {
         "id": "fire_plan",
-        "label": "REEL 08  THE STEPS, FIRE PLAN",
-        "depth": 4,
+        "label": "REEL 16  THE STEPS, FIRE PLAN",
+        "depth": 7,
         "text": "EAST WALL BATTERY: ENEMY HOLDS THE WEST WALL. FIRE ON THE QUARTER. DO NOT CEASE.\nWEST WALL BATTERY: ENEMY HOLDS THE EAST WALL. ANSWER AT NINETY SECONDS. DO NOT CEASE.\nBOTH ORDERS ARE FROM THIS AUTHORITY, ISSUED THE SAME MORNING.\nPURPOSE: THE STEPS ARE TO BE CLOSED TO TRAFFIC THAT IS NOT ROUTED. A WAR CLOSES A ROAD AND NEEDS NO GATE.\nCASUALTIES: NOT A READING.",
         "claim": "THE FURNACE STEPS ARE AN ACTIVE FRONT.",
         "note": "Neither wall has hit the other in years. They were never ranged on each other. They were ranged on the road.",
@@ -107,40 +172,26 @@
         }
       },
       {
-        "id": "no_builder",
-        "label": "REEL 11  FINDINGS WITHOUT A BUILDER",
-        "depth": 5,
-        "text": "FROM LAYER V DOWN, HULLS REPORT MADE THINGS THAT NOBODY MADE. NO PLATE. NO SEAM. NO YARD.\nORIGIN: NOT THIS AUTHORITY. NOT ANY YARD ON RECORD. NOT KNOWN.\nHULLS SENT TO LOOK CLOSER: 4. HULLS THAT REPORTED AFTERWARDS: 0.\nTHAT IS ENTERED AS THE READING.\nNOTE: THE THINGS ARE MORE LIKE OUR HULLS EACH TIME ONE IS SENT.",
-        "claim": "NO UNLISTED HULLS EXIST BELOW THE SHELF.",
-        "note": "Four hulls were sent to find out why hulls do not come back from it.",
-        "effects": {
-          "compliance": -1,
-          "crew": {
-            "stress": 3
-          }
-        }
-      },
-      {
-        "id": "pattern",
-        "label": "REEL 13  FALSE HULLS, SOURCE OF THE PATTERN",
-        "depth": 6,
-        "text": "A COPY OF A HULL IS MET IN LAYER VI BETWEEN SIX AND NINE DAYS AFTER THAT HULL PASSES LAYER V.\nTHE COPY HAS WHAT THE HULL REPORTED AND NOTHING ELSE. WHAT WAS NEVER REPORTED, IT GETS WRONG.\nSOURCE OF THE PATTERN: THE HULL'S OWN TRAFFIC ON THIS CABLE.\nIT IS NOT KNOWN WHAT READS THE CABLE. IT IS NOT THIS AUTHORITY.\nRECOMMENDATION: NONE. THE REPORTS ARE REQUIRED.",
-        "claim": "TRAFFIC ON THIS CABLE IS SECURE.",
-        "note": "It spelt the name wrong. Nobody ever had to spell PALE ANCHOR in a report: the form has it printed.",
+        "id": "corrections",
+        "label": "REEL 18  CORRECTIONS TO THE RECORD",
+        "depth": 8,
+        "text": "CORRECTIONS TO THE RECORD OF UNIT 01, PALE ANCHOR.\nGAUGES: SMOOTHED BEFORE DISPLAY, SINCE THE FIRST DAY. A CREW THAT SEES A TRUE GAUGE STOPS TO MEND IT.\nPERSONNEL FILES: 9 WRITTEN BEFORE THE CREW WAS CHOSEN. THE CREW WAS CHOSEN TO FIT.\nWEAPONS TEST: THREE REPORTS HELD, ONE OF EACH KIND. THE ONE THAT IS NEEDED WILL BE USED.\nMEMORY: NOT CORRECTED AT SOURCE. CORRECTED BY REPETITION.",
+        "claim": "THE FILE HAS BEEN CHECKED. YOU HAVE NOT.",
+        "note": "Everybody aboard has gone and read their own file again. Two of us had started to agree with it.",
         "effects": {
           "compliance": -1,
           "crew": {
             "stress": 3
           },
           "flags": [
-            "proof_log_pattern"
+            "proof_log_corrections"
           ]
         }
       },
       {
         "id": "the_drawing",
-        "label": "REEL 14  THE DRAWING, PURPOSE",
-        "depth": 6,
+        "label": "REEL 19  THE DRAWING, PURPOSE",
+        "depth": 8,
         "text": "HULL DRAWINGS ISSUED TO CREWS DIFFER FROM THE HULL IN A FIXED NUMBER OF PLACES.\nALL BUT ONE CAN BE FOUND OUT BY A CREW WITH A TORCH AND A SPARE WEEK. FINDING THEM GIVES SATISFACTION.\nTHE LAST IS DECK 0. IT CANNOT BE FOUND. IT IS NOT THERE.\nA CREW LOOKING FOR A WAY UP DOES NOT ASK ABOUT THE WAY DOWN.",
         "claim": "THE DRAWING IS CORRECT AT DATE OF ISSUE.",
         "note": "We were proud of every one of those. We had a list on the galley wall, with ticks.",
@@ -153,9 +204,9 @@
       },
       {
         "id": "the_floor",
-        "label": "REEL 16  THE FLOOR",
-        "depth": 7,
-        "text": "SURVEY OF LAYER VII GIVES THE FLOOR AS FIRM ROCK.\nTHE FLOOR RISES BY THE HEIGHT OF A STEP AND FALLS BY THE SAME, ONCE IN FOUR MINUTES. IT DID SO BEFORE THE FIRST HULL CAME DOWN.\nIT IS NOT IN THE SURVEY BECAUSE THE SURVEY WAS TAKEN STANDING ON IT.\nWORDING TO BE USED IN ORDERS: THE FLOOR IS FIRM.",
+        "label": "REEL 21  THE FLOOR",
+        "depth": 9,
+        "text": "SURVEY OF CIRCLE IX GIVES THE FLOOR AS FIRM ROCK.\nTHE FLOOR RISES BY THE HEIGHT OF A STEP AND FALLS BY THE SAME, ONCE IN FOUR MINUTES. IT DID SO BEFORE THE FIRST HULL CAME DOWN.\nIT IS NOT IN THE SURVEY BECAUSE THE SURVEY WAS TAKEN STANDING ON IT.\nWORDING TO BE USED IN ORDERS: THE FLOOR IS FIRM.",
         "claim": "THE FLOOR IS FIRM.",
         "note": "The same four words as at Grid 0. They have only ever had the one sentence for this.",
         "effects": {
@@ -167,8 +218,8 @@
       },
       {
         "id": "the_question",
-        "label": "REEL 17  PURPOSE OF DESCENT",
-        "depth": 7,
+        "label": "REEL 22  PURPOSE OF DESCENT",
+        "depth": 9,
         "text": "QUESTION PUT TO EVERY UNIT 01, IN THESE WORDS OR OTHERS: HOW FAR DOWN DOES IT GO.\nANSWERS RECEIVED: 6. ANSWERS THAT AGREE: 0.\nEVERY HULL THAT REACHED A FLOOR REPORTED IT AS THE BOTTOM. EVERY NEXT HULL WAS ROUTED THROUGH IT.\nPALE ANCHOR IS STANDING ON ANSWER 6.",
         "claim": "ZERO POINT IS THE LOWEST SURVEYED LEVEL.",
         "note": "Surveyed. It has never once said lowest and left it at that.",

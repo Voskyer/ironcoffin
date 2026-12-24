@@ -1,5 +1,5 @@
 {
-  "_readme": "v0.30. The tar maw that takes the hull from Layer I to Layer II (the `lure` of the Blind Zone mission: always the first thing met, and its options lead by `next` to the scenes tar_pull and tar_floor in aegis/events_hel.json), and two more encounters for each layer below: the people who live there, and what each layer has that no other has. Nothing here may be connected with the thing of lock 31.",
+  "_readme": "v0.30. The tar maw that takes the hull from Circle I to Circle II (the `lure` of the Blind Zone mission: always the first thing met, and its options lead by `next` to the scenes tar_pull and tar_floor in aegis/events_hel.json), and two more encounters for each circle below: the people who live there, and what each layer has that no other has. Nothing here may be connected with the thing of lock 31.",
   "encounters": [
     {
       "id": "tar_maw",
@@ -505,10 +505,10 @@
       "id": "false_hull",
       "kind": "anomaly",
       "missions": [
-        "wire_choir"
+        "forgers_row"
       ],
       "title": "PALE ANCHOR, COMING THE OTHER WAY",
-      "text": "A Colossus is coming up the aisle towards us with her lamps lit. She has our paint and our number. The name on her bow is PALE ANCOR. Both her main guns are on the port side, one above the other, and she walks as if somebody had described walking to her. She is hailing. Kessler puts it on the speaker and then wishes she had not: it is the Commander's voice, from the last day aboard the ship. 'Requesting an objective. Any objective.' It says it again, with the same breath in the same place.",
+      "text": "A Colossus is coming up between the painted yards towards us with her lamps lit. She has our paint and our number. The name on her bow is PALE ANCOR. Both her main guns are on the port side, one above the other, and she walks as if somebody had described walking to her. She is hailing. Kessler puts it on the speaker and then wishes she had not: it is the Commander's voice, from the last day aboard the ship. 'Requesting an objective. Any objective.' It says it again, with the same breath in the same place.",
       "voices": [
         {
           "who": "kessler",
@@ -523,7 +523,7 @@
         {
           "who": "okafor",
           "favours": 2,
-          "text": "The aisle is one hull wide. If we stand still she must stop or pass. I should like to see which she was made to do."
+          "text": "The road is one hull wide. If we stand still she must stop or pass. I should like to see which she was made to do."
         }
       ],
       "options": [
@@ -734,7 +734,7 @@
               "source": "ZERO POINT, THE CABLE ROOTS",
               "title": "A root with no copper in it",
               "text": "One of the cable roots is warm and hollow, with no conductor in it. It moves, slowly, and the cables beside it have been pushed aside.",
-              "claim": "ALL CABLE BELOW LAYER VI IS ROUTING CABLE.",
+              "claim": "ALL CABLE BELOW CIRCLE VI IS ROUTING CABLE.",
               "note": "It was lying across the only road down. It had been there long enough for the others to be moved."
             }
           },

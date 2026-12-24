@@ -177,7 +177,7 @@ public static class RouteTests
         bool third = got.Mission?.Id == "blind_zone" && next.Aegis.Traffic.Any(t => t.Contains("MISSION 3"));
         if (got.HasMission) got.Take(got.Map.Shortest);
         Walk(next);
-        Check("missions: the second is given on the spot after the test, the third with the morning traffic, and after the third the road goes down", gone && second && third && got.Done.Count >= 3 && (got.Mission?.Id ?? got.Following) == "bone_yard", string.Join(",", got.Done));
+        Check("missions: the second is given on the spot after the test, the third with the morning traffic, and after the third the road goes down", gone && second && third && got.Done.Count >= 3 && (got.Mission?.Id ?? got.Following) == "long_table", string.Join(",", got.Done));
         var idle = new StoryRig(3);
         Check("march: a run without a mission rolls no extra dice and never walks", !idle.Sim.March.HasMission && idle.Sim.MissionMorning() == "" && idle.Sim.March.Status(idle.Sim) == "HALTED");
         var late = Rig(5);

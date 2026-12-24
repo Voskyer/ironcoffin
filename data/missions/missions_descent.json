@@ -1,13 +1,137 @@
 {
-  "_readme": "v0.29. Layers III to VII of the descent: five missions that follow THE BLIND ZONE, in this order, each once. `layer`, `layer_name`, `delay` (minutes ORTHO takes to answer there), `grounds` (the only ground on its map), `own` (only what was written for it is met on the road) and `after` (scenes opened once the target is dealt with, each only if its own `requires` holds: old choices are paid for here). Nothing in this file may name what is in the sealed bays. Fields: data/README.md.",
+  "_readme": "v0.31. Circles III to IX of the descent: seven missions that follow THE BLIND ZONE, in this order, each once. `layer` (the number of the circle), `layer_name`, `circle` (what it is about), `delay` (minutes ORTHO takes to answer there), `grounds` (the only ground on its map), `own` (only what was written for it is met on the road) and `after` (scenes opened once the target is dealt with, each only if its own `requires` holds: old choices are paid for here). Nothing in this file may name what is in the sealed bays. Fields: data/README.md.",
   "missions": [
     {
-      "id": "bone_yard",
+      "id": "long_table",
       "code": "MISSION 4",
-      "title": "LAYER III: THE BONE YARD",
+      "title": "CIRCLE III, GLUTTONY: THE LONG TABLE",
       "layer": 3,
-      "layer_name": "THE BONE YARD",
+      "layer_name": "THE LARDER HALLS",
+      "circle": "GLUTTONY",
       "delay": 7,
+      "target": "THE LONG TABLE",
+      "target_text": "The dining hall of the old victualling yard. Every larder in the halls runs to it. The order is to draw rations.",
+      "own": true,
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "halts": [
+        "larder_dock",
+        "shelter"
+      ],
+      "columns": 3,
+      "test": false,
+      "least": 2,
+      "risk": 1.1,
+      "dispatch": [
+        "MISSION 4: THE ROAD GOES DOWN FROM HERE. DESCEND TO THE LARDER HALLS AND DRAW RATIONS AT THE LONG TABLE. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "THE FOOD IN THE HALLS IS SAFE. THE CREW MAY SIT DOWN. THE CREW ARE ENCOURAGED TO SIT DOWN.",
+        "REPLIES FROM ROUTING WILL NOW REACH YOU IN SEVEN MINUTES. THIS IS AN IMPROVEMENT AND IS NOT TO BE REMARKED ON."
+      ],
+      "arrival": {
+        "title": "THE LONG TABLE",
+        "text": "One table, laid, running away down the hall until the lamps give out. There is a cloth on it. There is roast meat, and bread, and pears. People are sitting at it, on both sides, all the way down, and every one of them is eating, and every one of them is so thin that the light comes through their hands. Nobody looks up. The nearest puts down a clean bone, reaches, and takes another, and has not yet swallowed the first. There are nine chairs pulled out, together, at this end."
+      },
+      "options": [
+        {
+          "label": "DRAW RATIONS FROM THE STORE, AS ORDERED",
+          "hint": "What you were sent to do. +10 compliance, +8 rations",
+          "text": "It comes in sealed cases, up a hoist, and nobody has to sit down for it. ENJOY YOUR MEAL, prints the terminal. Pereira opens one, smells it, and shuts it, and marks all of them with a cross in chalk. It is quite good food. They eat it last.",
+          "effects": {
+            "compliance": 10,
+            "alignment": 6,
+            "rations": 8,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "table_drawn"
+            ]
+          }
+        },
+        {
+          "label": "PULL SOMEBODY AWAY FROM IT",
+          "hint": "-6 compliance. Somebody has to go down",
+          "text": "{survivor} takes the nearest one under the arms and lifts. She weighs nothing. She goes on chewing. Twenty paces from the table she stops, and looks at her hands, and says in an ordinary voice that she is absolutely starving. They get eleven out before the hall notices. Marsh's people take them, and give them each one spoon of thin soup, and it stays down.",
+          "outside": true,
+          "effects": {
+            "compliance": -6,
+            "alignment": -6,
+            "crew": {
+              "stress": 3
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "table_pulled",
+              "proof_table"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "long_table",
+              "source": "THE LARDER HALLS",
+              "title": "Eleven people away from the table",
+              "text": "People sit at the long table and eat, and starve. Twenty paces away from it they know that they are hungry.",
+              "claim": "THE FOOD IN THE HALLS IS SAFE.",
+              "note": "It is perfectly safe. It is only that it is not anything."
+            }
+          }
+        },
+        {
+          "label": "PUSH THE NINE CHAIRS IN",
+          "hint": "-2 compliance, -2 stress",
+          "text": "You do it with the toe of the hull, very gently, all nine at once. Down the length of the table, for a moment, the sound of eating stops.",
+          "effects": {
+            "compliance": -2,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "table_refused"
+            ]
+          }
+        }
+      ],
+      "after": [
+        "lund_supper",
+        "noon_after",
+        "teague_signal"
+      ],
+      "late": "YOU ARE OVERDUE AT THE LONG TABLE. YOUR PLACES ARE LAID, COMMANDER.",
+      "threats": [
+        "SCAVENGER SWARM",
+        "BOARDING SWARM",
+        "ENEMY WALKER"
+      ],
+      "wear": 1.15,
+      "upkeep": {
+        "hull": 0.4,
+        "floor": 45
+      },
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 20
+      }
+    },
+    {
+      "id": "bone_yard",
+      "code": "MISSION 5",
+      "title": "CIRCLE IV, GREED: THE BONE YARD",
+      "layer": 4,
+      "layer_name": "THE BONE YARD",
+      "circle": "GREED",
+      "delay": 5,
       "columns": 3,
       "test": false,
       "least": 2,
@@ -24,9 +148,9 @@
       "target": "THE PARADE GROUND",
       "target_text": "The retirement yard: a sunken valley where hulls are parked when they are done with. The order is to count them.",
       "dispatch": [
-        "MISSION 4: THE ROAD GOES DOWN FROM HERE. DESCEND TO THE RETIREMENT YARD AND COUNT THE HULLS PARKED THERE. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "MISSION 5: DESCEND TO THE RETIREMENT YARD AND COUNT THE HULLS PARKED THERE. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
         "THE HULLS IN THE YARD ARE RETIRED. THEY ARE EMPTY. LAMPS AND KNOCKING ARE SETTLING METAL AND ARE NOT TO BE REPORTED.",
-        "REPLIES FROM ROUTING WILL NOW REACH YOU IN SEVEN MINUTES. THIS IS AN IMPROVEMENT AND IS NOT TO BE REMARKED ON."
+        "REPLIES FROM ROUTING: FIVE MINUTES."
       ],
       "accept": {
         "rations": 27,
@@ -105,7 +229,7 @@
         {
           "label": "COUNT THEM AND REPORT",
           "hint": "What you were sent to do. +10 compliance, +20 coolant, +1 shell",
-          "text": "Two hundred and six hulls. You send the figure. The reply takes seven minutes: TWO HUNDRED AND SIX IS CORRECT. It was correct before you counted.",
+          "text": "Two hundred and six hulls. You send the figure. The reply takes {delay} minutes: TWO HUNDRED AND SIX IS CORRECT. It was correct before you counted.",
           "effects": {
             "compliance": 10,
             "alignment": 6,
@@ -124,6 +248,8 @@
         "rank_hit",
         "rank_faked",
         "rank_refused",
+        "proof_rounds",
+        "proof_rounds_blind",
         "sister_hull",
         "sister_weight"
       ],
@@ -135,153 +261,22 @@
       ],
       "wear": 1.3,
       "upkeep": {
-        "hull": 0.5,
+        "hull": 0.6,
         "floor": 45
       }
     },
     {
-      "id": "furnace_steps",
-      "code": "MISSION 5",
-      "title": "LAYER IV: THE FURNACE STEPS",
-      "layer": 4,
-      "layer_name": "THE FURNACE STEPS",
-      "delay": 5,
-      "columns": 3,
-      "test": false,
-      "least": 2,
-      "risk": 1.2,
-      "own": true,
-      "upkeep": {
-        "heat": 2,
-        "hull": 1.5,
-        "stress": 0.5,
-        "floor": 45
-      },
-      "grounds": [
-        "foundry_steps",
-        "cinder_flow"
-      ],
-      "halts": [
-        "pour_floor",
-        "hulk_lee"
-      ],
-      "target": "YARD 12",
-      "target_text": "The foundry that stamps every shell we carry, and that built this hull. The order is to see whether it is still pouring.",
-      "dispatch": [
-        "MISSION 5: DESCEND THE FURNACE STEPS TO YARD 12 AND REPORT WHETHER IT IS STILL POURING. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
-        "YARD 12 BUILT THIS HULL. YOU ARE NOT BEING RETURNED TO IT. DO NOT LET THE CREW SAY SO.",
-        "REPLIES FROM ROUTING: FIVE MINUTES."
-      ],
-      "accept": {
-        "rations": 27,
-        "water": 54,
-        "fuel": 2,
-        "coolant": 10,
-        "shells": 3,
-        "ammo": 6,
-        "pucks": 6,
-        "crew": {
-          "stress": -12
-        },
-        "hull": 20
-      },
-      "arrival": {
-        "title": "YARD 12",
-        "text": "The steps end on a pouring floor the size of a town square. The ladles are still going, on chains, with nobody at them: one fills, crosses, tips and goes back. On the slip stands a hull half plated, Colossus class, with the weld still bright. At the back, behind glass, is the issue office: a desk, a book as long as a door, and shelf after shelf of tape reels in boxes with hull names on them."
-      },
-      "options": [
-        {
-          "label": "TAKE THE ISSUE BOOK",
-          "hint": "-8 compliance. Read what was issued, and to whom",
-          "text": "It takes two of them to carry it up. Volkova will not let anybody put a cup down near it.",
-          "outside": true,
-          "effects": {
-            "compliance": -8,
-            "alignment": -8,
-            "flags": [
-              "register_taken",
-              "proof_register"
-            ],
-            "record": {
-              "kind": "LOG",
-              "id": "yard_twelve",
-              "source": "YARD 12, ISSUE OFFICE",
-              "title": "The issue book of Yard 12",
-              "text": "Every hull the yard has built, who it was issued to, and what became of them. One page for each hull. Ours has been issued twice.",
-              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
-              "note": "The second line on our page is us. There is a third."
-            }
-          }
-        },
-        {
-          "label": "READ IT THROUGH THE GLASS",
-          "hint": "-3 compliance. One page, by the scope",
-          "text": "The book lies open at one page. Okafor reads it out a line at a time and Kessler writes it down. It is our page.",
-          "effects": {
-            "compliance": -3,
-            "alignment": -3,
-            "flags": [
-              "proof_register"
-            ],
-            "record": {
-              "kind": "LOG",
-              "id": "yard_twelve",
-              "source": "YARD 12, ISSUE OFFICE",
-              "title": "One page of the issue book",
-              "text": "Read through the office window with the scope: the page for COLOSSUS-IV. She has been issued twice.",
-              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
-              "note": "The second line on the page is us. There is a third."
-            }
-          }
-        },
-        {
-          "label": "REPORT THAT IT IS POURING",
-          "hint": "What you were sent to do. +10 compliance, +2 shells, +20 coolant",
-          "text": "YARD 12 POURING, you send. Five minutes. THANK YOU. A HULL IS DUE OFF THE SLIP IN NINETEEN DAYS. IT HAS A CREW ALREADY.",
-          "effects": {
-            "compliance": 10,
-            "alignment": 6,
-            "shells": 2,
-            "coolant": 20,
-            "crew": {
-              "stress": 3
-            },
-            "flags": [
-              "yard_reported"
-            ]
-          }
-        }
-      ],
-      "after": [
-        "proof_rounds",
-        "proof_rounds_blind",
-        "empty_line",
-        "reels_ours",
-        "reels_stop",
-        "keepers_line",
-        "listener_line",
-        "four_return",
-        "four_leave"
-      ],
-      "late": "YOU ARE OVERDUE AT YARD 12. IT IS ONLY A FOUNDRY, COMMANDER.",
-      "threats": [
-        "BATTERY TRAIN",
-        "HOLLOW TITAN",
-        "SCAVENGER SWARM"
-      ],
-      "wear": 1.5
-    },
-    {
       "id": "salt_cistern",
       "code": "MISSION 6",
-      "title": "LAYER V: THE SALT CISTERN",
+      "title": "CIRCLE V, WRATH: THE SALT CISTERN",
       "layer": 5,
       "layer_name": "THE SALT CISTERN",
+      "circle": "WRATH",
       "delay": 4,
       "columns": 3,
       "test": false,
       "least": 2,
-      "risk": 1.25,
+      "risk": 1.2,
       "own": true,
       "grounds": [
         "salt_cistern",
@@ -309,7 +304,7 @@
         "crew": {
           "stress": -12
         },
-        "hull": 12
+        "hull": 20
       },
       "arrival": {
         "title": "STATION NINE",
@@ -366,8 +361,9 @@
       "after": [
         "pipe_surfaces",
         "pipe_strangers",
-        "vane_lamp",
-        "vane_dark",
+        "bread_drop",
+        "halls_word",
+        "grey_again",
         "fisher_asks"
       ],
       "late": "YOU ARE OVERDUE AT STATION NINE. THE VOICES ARE YOUR OWN, COMMANDER.",
@@ -376,9 +372,10 @@
         "UNKNOWN MASS",
         "HUNTER-KILLER"
       ],
-      "wear": 1.6,
+      "wear": 1.45,
       "upkeep": {
-        "hull": 1.5,
+        "heat": 1,
+        "hull": 1,
         "stress": 0.5,
         "floor": 45
       }
@@ -386,10 +383,11 @@
     {
       "id": "wire_choir",
       "code": "MISSION 7",
-      "title": "LAYER VI: THE WIRE CHOIR",
+      "title": "CIRCLE VI, HERESY: THE WIRE CHOIR",
       "layer": 6,
       "layer_name": "THE WIRE CHOIR",
-      "delay": 2,
+      "circle": "HERESY",
+      "delay": 3,
       "columns": 3,
       "test": false,
       "least": 2,
@@ -410,7 +408,7 @@
       "dispatch": [
         "MISSION 7: DESCEND TO THE RELAY HALL AND STAND AT ITS DOORS. ANOTHER HULL IS ON ITS WAY THERE. IT IS NOT A FRIEND. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
         "WHAT IS RACKED IN THE HALL IS STORES. IT IS NOT TO BE COUNTED, WOKEN OR SPOKEN TO.",
-        "REPLIES FROM ROUTING: TWO MINUTES."
+        "REPLIES FROM ROUTING: THREE MINUTES."
       ],
       "accept": {
         "rations": 27,
@@ -433,7 +431,7 @@
         {
           "label": "STAND AT THE DOORS AS ORDERED",
           "hint": "What you were sent to do. +8 compliance, +20 coolant",
-          "text": "She stands in the doors with her back to the racks. It is harder than it sounds. The reply comes in two minutes: GOOD. DO NOT TURN ROUND.",
+          "text": "She stands in the doors with her back to the racks. It is harder than it sounds. The reply comes in {delay} minutes: GOOD. DO NOT TURN ROUND.",
           "effects": {
             "compliance": 8,
             "alignment": 5,
@@ -499,6 +497,254 @@
       ],
       "late": "YOU ARE OVERDUE AT THE RELAY HALL. THE OTHER HULL WILL NOT WAIT FOR YOU, COMMANDER.",
       "threats": [
+        "NO-PLATE",
+        "STRIDER PACK",
+        "HUNTER-KILLER"
+      ],
+      "wear": 1.55,
+      "upkeep": {
+        "hull": 1.25,
+        "stress": 0.5,
+        "floor": 45
+      }
+    },
+    {
+      "id": "furnace_steps",
+      "code": "MISSION 8",
+      "title": "CIRCLE VII, VIOLENCE: THE FURNACE STEPS",
+      "layer": 7,
+      "layer_name": "THE FURNACE STEPS",
+      "circle": "VIOLENCE",
+      "delay": 2,
+      "columns": 3,
+      "test": false,
+      "least": 2,
+      "risk": 1.25,
+      "own": true,
+      "upkeep": {
+        "heat": 2,
+        "hull": 1.75,
+        "stress": 0.5,
+        "floor": 45
+      },
+      "grounds": [
+        "foundry_steps",
+        "cinder_flow"
+      ],
+      "halts": [
+        "pour_floor",
+        "hulk_lee"
+      ],
+      "target": "YARD 12",
+      "target_text": "The foundry that stamps every shell we carry, and that built this hull. The order is to see whether it is still pouring.",
+      "dispatch": [
+        "MISSION 8: DESCEND THE FURNACE STEPS TO YARD 12 AND REPORT WHETHER IT IS STILL POURING. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "YARD 12 BUILT THIS HULL. YOU ARE NOT BEING RETURNED TO IT. DO NOT LET THE CREW SAY SO.",
+        "REPLIES FROM ROUTING: TWO MINUTES."
+      ],
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 12
+      },
+      "arrival": {
+        "title": "YARD 12",
+        "text": "The steps end on a pouring floor the size of a town square. The ladles are still going, on chains, with nobody at them: one fills, crosses, tips and goes back. On the slip stands a hull half plated, Colossus class, with the weld still bright. At the back, behind glass, is the issue office: a desk, a book as long as a door, and shelf after shelf of tape reels in boxes with hull names on them."
+      },
+      "options": [
+        {
+          "label": "TAKE THE ISSUE BOOK",
+          "hint": "-8 compliance. Read what was issued, and to whom",
+          "text": "It takes two of them to carry it up. Volkova will not let anybody put a cup down near it.",
+          "outside": true,
+          "effects": {
+            "compliance": -8,
+            "alignment": -8,
+            "flags": [
+              "register_taken",
+              "proof_register"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "yard_twelve",
+              "source": "YARD 12, ISSUE OFFICE",
+              "title": "The issue book of Yard 12",
+              "text": "Every hull the yard has built, who it was issued to, and what became of them. One page for each hull. Ours has been issued twice.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
+              "note": "The second line on our page is us. There is a third."
+            }
+          }
+        },
+        {
+          "label": "READ IT THROUGH THE GLASS",
+          "hint": "-3 compliance. One page, by the scope",
+          "text": "The book lies open at one page. Okafor reads it out a line at a time and Kessler writes it down. It is our page.",
+          "effects": {
+            "compliance": -3,
+            "alignment": -3,
+            "flags": [
+              "proof_register"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "yard_twelve",
+              "source": "YARD 12, ISSUE OFFICE",
+              "title": "One page of the issue book",
+              "text": "Read through the office window with the scope: the page for COLOSSUS-IV. She has been issued twice.",
+              "claim": "THIS HULL WAS ISSUED TO YOU NEW.",
+              "note": "The second line on the page is us. There is a third."
+            }
+          }
+        },
+        {
+          "label": "REPORT THAT IT IS POURING",
+          "hint": "What you were sent to do. +10 compliance, +2 shells, +20 coolant",
+          "text": "YARD 12 POURING, you send. {delay} minutes. THANK YOU. A HULL IS DUE OFF THE SLIP IN NINETEEN DAYS. IT HAS A CREW ALREADY.",
+          "effects": {
+            "compliance": 10,
+            "alignment": 6,
+            "shells": 2,
+            "coolant": 20,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "yard_reported"
+            ]
+          }
+        }
+      ],
+      "after": [
+        "empty_line",
+        "reels_ours",
+        "reels_stop",
+        "keepers_line",
+        "listener_line",
+        "four_return",
+        "four_leave"
+      ],
+      "late": "YOU ARE OVERDUE AT YARD 12. IT IS ONLY A FOUNDRY, COMMANDER.",
+      "threats": [
+        "BATTERY TRAIN",
+        "HOLLOW TITAN",
+        "SCAVENGER SWARM"
+      ],
+      "wear": 1.7
+    },
+    {
+      "id": "forgers_row",
+      "code": "MISSION 9",
+      "title": "CIRCLE VIII, FRAUD: FORGERS' ROW",
+      "layer": 8,
+      "layer_name": "FORGERS' ROW",
+      "circle": "FRAUD",
+      "delay": 1,
+      "target": "THE RECORDS SHED",
+      "target_text": "Where the files on every hull are kept, and kept up. The order is to read ours and confirm that it is correct.",
+      "own": true,
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "halts": [
+        "paper_stack",
+        "rack_hall"
+      ],
+      "columns": 3,
+      "test": false,
+      "least": 2,
+      "risk": 1.2,
+      "pressure": 3,
+      "dispatch": [
+        "MISSION 9: DESCEND TO THE RECORDS SHED. READ THE FILE OF THIS HULL. CONFIRM THAT IT IS CORRECT. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "YOU MAY FIND THAT YOU REMEMBER THINGS DIFFERENTLY. THE FILE HAS BEEN CHECKED. YOU HAVE NOT.",
+        "REPLIES FROM ROUTING: ONE MINUTE."
+      ],
+      "arrival": {
+        "title": "THE RECORDS SHED",
+        "text": "The yard outside is painted board, propped up from behind. The shed is real. Inside there are nine benches in a row, and at each of them a clerk with its back to us, writing. They have coats on, and across the shoulders of the coats there are names, and they are our names. Your own is at the end. It writes a page, blots it, reads it over, and shakes its head, and does the page again. The pile beside it is as high as the bench. When our lamps come through the door they all stop, and turn round, and look at us with great interest, like people who have only ever seen the photograph."
+      },
+      "options": [
+        {
+          "label": "CONFIRM THAT THE FILE IS CORRECT",
+          "hint": "What you were sent to do. +10 compliance, +20 coolant",
+          "text": "You sign at the bottom without turning it over. THANK YOU, says the terminal inside the minute. YOU ARE NOW ACCURATE. That night {survivor} asks you, quite casually, what your mother's name was, and it takes you a moment.",
+          "effects": {
+            "compliance": 10,
+            "alignment": 6,
+            "coolant": 20,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "file_confirmed"
+            ]
+          }
+        },
+        {
+          "label": "BRING OUR NINE FILES AWAY",
+          "hint": "-8 compliance. Somebody has to go down",
+          "text": "The clerks do not stop you. They help you to tie the string. 'Do bring them back,' says the one with your name on its coat, 'or how will we know what you did next?' They are read at the table for a week, aloud, with corrections, and it is the most that anybody has laughed since the ship.",
+          "outside": true,
+          "effects": {
+            "compliance": -8,
+            "alignment": -8,
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "files_taken",
+              "proof_files"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "records_shed",
+              "source": "THE RECORDS SHED",
+              "title": "Nine files, with corrections",
+              "text": "Nine clerks have been writing our reports, our letters and our memories for us. We took the files away and corrected them in pencil.",
+              "claim": "THE FILE HAS BEEN CHECKED. YOU HAVE NOT.",
+              "note": "Page 212, in Novak's pencil: I never said this. I wish I had."
+            }
+          }
+        },
+        {
+          "label": "TELL THEM WHAT THEY HAVE GOT WRONG",
+          "hint": "-3 compliance, +2 stress",
+          "text": "You stand her in the doorway and do it by loudspeaker, page after page. They write down every word. They are delighted. It is some time before Kessler reaches over and switches off the microphone. 'Stop telling it things,' she says.",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "file_corrected_aloud"
+            ]
+          }
+        }
+      ],
+      "after": [
+        "file_hit",
+        "file_faked",
+        "file_corrected",
+        "file_refused",
+        "shelf_speaks",
+        "shelf_dumb",
+        "vane_lamp",
+        "vane_dark"
+      ],
+      "late": "YOU ARE OVERDUE AT THE RECORDS SHED. YOUR FILE SAYS THAT YOU ARRIVED ON TIME, COMMANDER.",
+      "threats": [
         "FALSE HULL",
         "NO-PLATE",
         "HUNTER-KILLER"
@@ -508,14 +754,28 @@
         "hull": 2,
         "stress": 1,
         "floor": 45
+      },
+      "accept": {
+        "rations": 27,
+        "water": 54,
+        "fuel": 2,
+        "coolant": 10,
+        "shells": 3,
+        "ammo": 6,
+        "pucks": 6,
+        "crew": {
+          "stress": -12
+        },
+        "hull": 12
       }
     },
     {
       "id": "zero_point",
-      "code": "MISSION 8",
-      "title": "LAYER VII: ZERO POINT",
-      "layer": 7,
+      "code": "MISSION 10",
+      "title": "CIRCLE IX, TREACHERY: ZERO POINT",
+      "layer": 9,
       "layer_name": "ZERO POINT",
+      "circle": "TREACHERY",
       "delay": 0,
       "columns": 2,
       "test": false,
@@ -534,7 +794,7 @@
       "target": "THE SUMP",
       "target_text": "The bottom. Every cable ends here. The order is only to come.",
       "dispatch": [
-        "MISSION 8: DESCEND TO THE SUMP. THERE IS NOTHING BELOW IT. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "MISSION 10: DESCEND TO THE SUMP. THERE IS NOTHING BELOW IT. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
         "YOU WILL NOT NEED THE TERMINAL FOR REPLIES DOWN THERE. ASK OUT LOUD.",
         "COME ALONE IF YOU CAN. BRING THEM IF YOU MUST."
       ],
@@ -603,6 +863,15 @@
         }
       ],
       "after": [
+        "patience_end_with",
+        "patience_end_carries",
+        "patience_end_paper",
+        "patience_end_killed",
+        "patience_end_alone",
+        "patience_end_prints",
+        "vass_papers_end",
+        "vass_bare_end",
+        "vass_both_end",
         "zero_pell",
         "zero_system",
         "zero_defiant",

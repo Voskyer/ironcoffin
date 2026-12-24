@@ -56,13 +56,13 @@ public sealed class March
     public bool Down => Mission is not { Lure.Length: > 0 } m || Used.Contains(m.Lure);
     public float ExtraStress => Escalated * RouteData.Climb("stress");
 
-    /// <summary>How deep she is (v0.29): the mission she is on, else the deepest one done. Standing orders are walked at the depth reached.</summary>
+    /// <summary>How deep she is (v0.29, nine circles since v0.31): the mission she is on, else the deepest one done. Standing orders are walked at the depth reached.</summary>
     public Mission Deepest => Mission is { Layer: > 0 } now && Down ? now : Done.Select(RouteData.Mission).Where(d => d is { Layer: > 0 }).OrderByDescending(d => d.Layer).FirstOrDefault() ?? RouteData.Missions.FirstOrDefault();
     public int Layer => Deepest?.Layer ?? 1;
     /// <summary>Minutes ORTHO takes to answer here. It gets less on the way down.</summary>
     public int Reply => Deepest is { Delay: >= 0 } d ? d.Delay : 11;
-    public static string Roman(int n) => n is >= 1 and <= 7 ? new[] { "I", "II", "III", "IV", "V", "VI", "VII" }[n - 1] : n.ToString();
-    public string Depth => Deepest is { Layer: > 0 } d ? $"LAYER {Roman(d.Layer)}: {d.LayerName}" : "";
+    public static string Roman(int n) => n is >= 1 and <= 9 ? new[] { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX" }[n - 1] : n.ToString();
+    public string Depth => Deepest is { Layer: > 0 } d ? $"CIRCLE {Roman(d.Layer)}: {d.LayerName}" : "";
 
     public bool HasMission => Mission != null;
     public int At => Plan.Count > 0 ? Plan[0] : 0;
@@ -153,12 +153,14 @@ public sealed class March
         NextDay = day + 1;
     }
 
-    /// <summary>The next mission in the book: the first that has not been done, else the standing orders, in turn.</summary>
+    /// <summary>The next mission in the book: the first that has not been done, else the standing orders, in turn. She never climbs back up to a
+    /// circle she has passed: a run saved before the road had nine circles (v0.30) goes on down from where it was.</summary>
     public string Following
     {
         get
         {
-            if (RouteData.Missions.FirstOrDefault(m => !m.Repeat && !Done.Contains(m.Id)) is { } next) return next.Id;
+            int depth = Done.Select(id => RouteData.Mission(id)?.Layer ?? 0).DefaultIfEmpty(0).Max();
+            if (RouteData.Missions.FirstOrDefault(m => !m.Repeat && !Done.Contains(m.Id) && m.Layer >= depth) is { } next) return next.Id;
             var standing = RouteData.Missions.Where(m => m.Repeat).ToList();
             return standing.Count == 0 ? "" : standing[Tour % standing.Count].Id;
         }

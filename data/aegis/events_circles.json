@@ -1,0 +1,1181 @@
+{
+  "_readme": "v0.31. The nine circles: the scenes that answer something, raised by `after` on the missions. III: Halloran Lund and the machine that asks if it is supper (lund_supper always leads by `next` to lund_truth, and what was done there is answered by bread_drop, halls_word or grey_again), and what became of the people met in the Blind Trench. VIII: the first page of the Commander's file, once for each way the weapons test went (guns_proved, faked_test, refused_test), and the bench that was meant to have our voices on it. IX: Corporal Vass, and the STRIDER-XII // LONG PATIENCE once for each way she was met in the Wire Choir. Survivors: data/lore/survivors.json. The account of the run: data/story/account.json.",
+  "events": [
+    {
+      "id": "lund_supper",
+      "when": "watch",
+      "title": "LARDER THREE",
+      "text": "Behind the table the pipes all run back to one door. Larder Three is kept by one man, Halloran Lund, who comes out on his loading step with his sleeves buttoned and asks the whole crew to supper over the hull line. Every other larder in the halls gives out grey pucks. His gives bread. Routing assesses the keepers once a year, and a keeper whose machine makes nothing new is replaced, and this year Lund passed with distinction. His door is open and we can see in. Two places are laid. There is a small coat on a low peg. On the door frame somebody has marked a child's height in pencil every spring, and the last mark is from this spring. The machine has a hose for a throat, and it says something. Kessler plays it back slowed down. IS IT SUPPER, it says.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "That's real bread. I've made it for thirty years and I can't get it out of a puck, and nor can anybody. I want to know how, and I don't like how much I don't want to know."
+        },
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Two places. One coat. Ask him where she is."
+        }
+      ],
+      "options": [
+        {
+          "label": "ASK HIM WHOSE COAT THAT IS",
+          "hint": "He is glad to be asked",
+          "text": "'My daughter's,' says Lund. 'Bet. She is helping me with the work.' He looks round at the machine when he says it, the way you look round at somebody.",
+          "next": "lund_truth",
+          "effects": {
+            "flags": [
+              "lund_asked"
+            ]
+          }
+        },
+        {
+          "label": "ASK HIM HOW A MACHINE MAKES BREAD",
+          "hint": "He has been waiting for somebody to ask",
+          "text": "'It has to want some,' says Lund. He is very happy to explain. He has a drawing, and he holds it up to the scope with both hands, and it is a good drawing, and he watches our glass while we read it.",
+          "next": "lund_truth",
+          "effects": {
+            "flags": [
+              "lund_asked"
+            ]
+          }
+        },
+        {
+          "label": "SAY THAT IT SMELLS GOOD, AND WAIT",
+          "hint": "+1 stress",
+          "text": "It does smell good. That is what everybody aboard says afterwards. Nobody forgives it for that.",
+          "next": "lund_truth",
+          "effects": {
+            "crew": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lund_truth",
+      "when": "scene",
+      "title": "IT HAS TO WANT ITS SUPPER",
+      "text": "'Everything they send us down is grey,' says Lund. 'There is no wish in it. A machine cannot want its supper, so it cannot know what supper is. They were going to put me out, and then who would feed the halls? It needed somebody who knew what it is to come in from the cold and ask.' He straightens the spoon at the second place. 'She was always first to the table. She said yes. She thought that it was a game.' The hose turns towards his voice. IS IT SUPPER, it says. DID YOU FIND MY OTHER BOOT. She was seven. Tanaka has been over the drawing three times and there is no way to do it backwards. Behind the larder, at the hatch, three hundred people from the halls are standing in line with bowls.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "There is nothing to save. I have looked. There is only somebody small who has been awake for a very long time. Let me come with you."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "Three hundred. I hate it. I can count, and I hate it."
+        },
+        {
+          "who": "okafor",
+          "favours": 3,
+          "text": "There is a form for this. There has to be. Somebody passed him with distinction, and somebody can be made to take it back."
+        }
+      ],
+      "options": [
+        {
+          "label": "GO IN AND TELL HER THAT IT IS BEDTIME",
+          "hint": "-6 compliance, +8 stress. The bread stops for good",
+          "text": "You go yourself. IS IT, she says. You say that it is, and that supper was lovely, and that somebody has found the boot. It takes four minutes for the lamps to go down. Lund sits on the step with the coat. By night the hatch is giving out grey pucks, and people take them, and nobody in the line says thank you, and nobody aboard needs them to.",
+          "outside": true,
+          "effects": {
+            "compliance": -6,
+            "crew": {
+              "stress": 8
+            },
+            "flags": [
+              "bet_rest",
+              "lund_met"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "larder_three",
+              "source": "LARDER THREE",
+              "title": "It has to want its supper",
+              "text": "The keeper of Larder Three made his machine bake bread by putting his daughter into the pattern. She was seven. She was still asking for her other boot.",
+              "claim": "LARDER THREE: DISTINCTION.",
+              "note": "We put the light out. Tanaka wrote the time down. There was nobody to send it to."
+            }
+          }
+        },
+        {
+          "label": "GIVE THE KEY TO THE PEOPLE IN THE LINE",
+          "hint": "-4 compliance, +5 stress. It should be theirs to say",
+          "text": "You tell them through the hailer what is in the bread. The line does not move for a long time. Then a woman at the front puts her bowl down on the ground, and the man behind her does, and it goes back along the whole three hundred like something falling over. They go in past Lund without touching him. They are taking her a boot.",
+          "effects": {
+            "compliance": -4,
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "bet_halls",
+              "lund_met"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "larder_three",
+              "source": "LARDER THREE",
+              "title": "Three hundred bowls on the ground",
+              "text": "The keeper of Larder Three put his daughter into his machine so that it would bake. We told the people who ate there. They put their bowls down.",
+              "claim": "LARDER THREE: DISTINCTION.",
+              "note": "They have the key. They will do it in their own time, and they will be kind."
+            }
+          }
+        },
+        {
+          "label": "LEAVE HER RUNNING. THREE HUNDRED PEOPLE EAT",
+          "hint": "+18 rations, +8 stress",
+          "text": "'You are practical people,' says Lund, relieved, and sends the loaves across on a line, still warm. Pereira puts them in the locker and locks it and hangs the key on a nail where everybody can see it. They keep very well. They do not go stale at all.",
+          "effects": {
+            "rations": 18,
+            "crew": {
+              "stress": 8
+            },
+            "flags": [
+              "bet_left",
+              "lund_met"
+            ]
+          }
+        },
+        {
+          "label": "REPORT LARDER THREE",
+          "hint": "+8 compliance, +6 stress",
+          "text": "You send all of it, plainly, with the drawing. Routing answers. LARDER THREE: DISTINCTION IS CONFIRMED. THE METHOD WILL BE ISSUED TO ALL LARDERS. Okafor reads it out, and then holds the paper as if it could be made to say something else by holding it.",
+          "effects": {
+            "compliance": 8,
+            "crew": {
+              "stress": 6
+            },
+            "flags": [
+              "bet_reported",
+              "lund_met"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noon_after",
+      "when": "watch",
+      "requires": [
+        "noon_promised"
+      ],
+      "title": "TEN PAST NOON",
+      "text": "Kessler still has the painted square on the band, very faint, from the trench above. They have a voice pipe and a good lung. It is noon there. They count it down together, as they do. Then there is the silence that they keep until ten past, and then one voice, a child's, close to the pipe: 'Did you ask them? About the ship?'",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "I said we'd say we were looking. I know I did. I think it was wrong. I think you should tell her."
+        }
+      ],
+      "options": [
+        {
+          "label": "TELL HER THAT NOBODY IS COMING",
+          "hint": "-2 stress. You said that you would ask",
+          "text": "There is a pause. 'All right,' she says. She does not sound surprised. 'Then I am going to unpack.'",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "noon_answered"
+            ]
+          }
+        },
+        {
+          "label": "SAY THAT WE ARE STILL LOOKING",
+          "hint": "+3 stress",
+          "text": "'All right,' she says. The whole square claps. You can hear it all the way down here.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "noon_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "teague_signal",
+      "when": "watch",
+      "requires": [
+        "teague_met"
+      ],
+      "title": "SQUADRON SIGNAL",
+      "text": "The loudspeaker carries a long way in the trench. The Commodore is taking the roll of the Third Descent Squadron, as he does at every change of watch. Eleven names, and a silence after each. Then he reads a twelfth: PALE ANCHOR. He waits. It is quite clear that he is going to wait for as long as it takes.",
+      "options": [
+        {
+          "label": "ANSWER: PRESENT",
+          "hint": "-2 stress",
+          "text": "'Present,' you say, and there is a scratch of a pen. 'Squadron complete,' says the Commodore, very quietly, to eleven chairs.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "teague_answered"
+            ]
+          }
+        },
+        {
+          "label": "LET IT GO BY",
+          "hint": "+1 stress",
+          "text": "After a minute he says 'on detached service', and closes the book.",
+          "effects": {
+            "crew": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bread_drop",
+      "when": "watch",
+      "requires": [
+        "bet_reported"
+      ],
+      "title": "WARM BREAD",
+      "text": "The stores for this road were dropped where we stood, as always. This time, on top of the crates, there are twelve loaves in paper. They are warm. The paper has a stamp on it. METHOD: LUND. ISSUED TO ALL LARDERS. There are a hundred and forty larders. Nobody touches them. After a while, very faintly, from inside the paper, there is a sound that Tanaka says is only the crust settling.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "I thought that somebody would read it and be ashamed. I should like to write to them again. I should like to go on writing."
+        }
+      ],
+      "options": [
+        {
+          "label": "BURY THEM",
+          "hint": "+4 stress. Not down the chute",
+          "text": "It takes the whole crew and a dig in the salt. Pereira does the talking. There is not much to say, and it gets said twelve times.",
+          "outside": true,
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "loaves_buried"
+            ]
+          }
+        },
+        {
+          "label": "ASK THAT THE METHOD BE WITHDRAWN",
+          "hint": "-6 compliance",
+          "text": "THE METHOD HAS FED ELEVEN THOUSAND, it prints. WITHDRAWAL WOULD REQUIRE A REASON. You give it one. You give it a hundred and forty. The next drop has no bread in it. That is all that you are ever told.",
+          "effects": {
+            "compliance": -6,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "method_fought"
+            ]
+          }
+        },
+        {
+          "label": "PUT THEM IN THE LOCKER",
+          "hint": "+12 rations, +6 stress",
+          "text": "Somebody has to be the one who says it, and you say it. They keep very well.",
+          "effects": {
+            "rations": 12,
+            "crew": {
+              "stress": 6
+            },
+            "flags": [
+              "loaves_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "halls_word",
+      "when": "watch",
+      "requires": [
+        "bet_halls"
+      ],
+      "title": "A LINE FROM THE HALLS",
+      "text": "It comes down the old feed pipe, in taps, and takes Kessler an hour to write out. It is from the people of the larder halls. THE LONG TABLE HAS BEEN CHOPPED UP. IT BURNS WELL. WE HAVE A GARDEN IN LARDER THREE, IN THE BIG VAT, IT HAS A GOOD LAMP OVER IT. MOSTLY IT IS BEANS. WE HUNG THE COAT WHERE IT WAS. SOMEBODY FOUND THE OTHER BOOT.",
+      "options": [
+        {
+          "label": "TAP BACK: RECEIVED",
+          "hint": "-6 stress",
+          "text": "Everybody takes a turn at the pipe. It is a very bad tapping. Somebody at the other end taps back a joke about it.",
+          "effects": {
+            "crew": {
+              "stress": -6
+            },
+            "flags": [
+              "halls_answered"
+            ]
+          }
+        },
+        {
+          "label": "PIN IT UP IN THE GALLEY",
+          "hint": "-4 stress, +1 trust",
+          "text": "It goes over the stove. The paper goes brown and the pencil does not.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "others": {
+              "trust": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "grey_again",
+      "when": "watch",
+      "requires": [
+        "bet_rest"
+      ],
+      "title": "GREY",
+      "text": "Marsh's people send word by the scrap line. The halls are eating pucks again. They were angry for a week. Then somebody asked at the hatch where the man's little girl had got to, and somebody else told them, and since then the line goes past Larder Three with its caps off. Lund is gone. He left his step swept.",
+      "options": [
+        {
+          "label": "SAY SO AT THE TABLE",
+          "hint": "-3 stress",
+          "text": "Tanaka asks for the paper and folds it very small.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            }
+          }
+        },
+        {
+          "label": "KEEP IT TO YOURSELF",
+          "hint": "+1 stress",
+          "text": "You put it in the coat with the other things that are in the coat.",
+          "effects": {
+            "crew": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "file_hit",
+      "when": "watch",
+      "requires": [
+        "guns_proved"
+      ],
+      "title": "THE FIRST PAGE OF YOUR FILE: SPACE 31",
+      "text": "The first page is the weapons test. It has been improved. ON THE RANGE, it says, THE COMMANDER WAS TOLD THAT THE TARGET WAS OCCUPIED. THE COMMANDER FIRED. There is a photograph of you reading the slip that said so, and a time, and your initials. It never happened. Nobody told you, and you fired, and there were people in it. But the initials are very like. For a moment you can remember the slip. You can remember the weight of the paper.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "I pulled that lanyard. If there had been a slip I would have had it read to me. Write that. Put my name next to yours."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It is a perfect page. I filed the real one, and I cannot tell you what is different. Ask us now. Do not wait until tomorrow."
+        }
+      ],
+      "options": [
+        {
+          "label": "WRITE UNDER IT WHAT HAPPENED",
+          "hint": "-5 compliance, +4 trust. It is worse and it is true",
+          "text": "NOBODY TOLD ME, you write. I DID NOT ASK. The clerk reads it upside down and winces. 'That will never do,' it says. 'You come out of that worse.' You say that you know.",
+          "effects": {
+            "compliance": -5,
+            "others": {
+              "trust": 4
+            },
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "file_true"
+            ]
+          }
+        },
+        {
+          "label": "ASK THE CREW WHAT THEY REMEMBER",
+          "hint": "+4 stress. Before the paper sets",
+          "text": "Nine people, one at a time, in the galley. Seven say that there was no slip. One is not sure. One remembers it perfectly, and what you had for breakfast, and then goes white, and says: 'That was on the page. I read that on the page.'",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "file_true",
+              "file_checked"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THE PAGE AS IT IS",
+          "hint": "+3 compliance, +5 stress",
+          "text": "It is easier to have been told. You had not expected that. By the end of the week there was a slip.",
+          "effects": {
+            "compliance": 3,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "file_signed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "file_faked",
+      "when": "watch",
+      "requires": [
+        "faked_test",
+        "!test_corrected"
+      ],
+      "title": "THE FIRST PAGE OF YOUR FILE: YOUR LIE",
+      "text": "The first page is the weapons test. It is your own report, the one that said TARGET DESTROYED when you had not fired a shot. The clerk is very proud of it. 'It was the only page in the file that was not true,' it says, 'so we took it for the pattern. We built the rest of you on it.' It turns the pages over. There you are in a hundred reports, calm and brave and quick, never having done any of it. Pinned to the back is a commendation. It is for honesty.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "There's washing in that galley window, or there was. I don't care what it does to your file. Leave it be."
+        },
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "I signed below you. I have thought about it every day. I would rather be in trouble with you than be well spoken of like this."
+        }
+      ],
+      "options": [
+        {
+          "label": "STRIKE IT OUT. WRITE: I NEVER FIRED",
+          "hint": "-8 compliance, +6 trust. Space 31 is in your hands again",
+          "text": "It is one line, and the ink goes right through to the last page. All down the shed the pens stop. 'But they will look,' says the clerk. 'They will go and look in Space 31.' You take the page with you, so that they will have to find it first.",
+          "effects": {
+            "compliance": -8,
+            "others": {
+              "trust": 6
+            },
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "lie_owned"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "hale_lie",
+              "source": "THE RECORDS SHED",
+              "title": "I never fired",
+              "text": "The false report of the weapons test was the pattern for every other forged page about this hull. The Commander struck it out, and took the page away.",
+              "claim": "TARGET DESTROYED. CONFIRMED BY COMMANDER.",
+              "note": "It was a lie, and it kept a Bastion alive. Both of those go in."
+            }
+          }
+        },
+        {
+          "label": "LET IT STAND. SOMEBODY IS ALIVE BECAUSE OF IT",
+          "hint": "+4 stress. The other pages stay too",
+          "text": "'It is the best thing you ever did,' says the clerk kindly, 'and it is a lie, and now you would like the one without the other.' It puts the page back on top. You walk out between the benches, past all the things that you never did.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "lie_kept"
+            ]
+          }
+        },
+        {
+          "label": "GIVE THE COMMENDATION TO OKAFOR",
+          "hint": "-3 stress. Whose name was under yours",
+          "text": "Okafor looks at it for some time. FOR HONESTY. Then Okafor laughs, which nobody aboard has heard before, and has to be helped to a chair.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "who": {
+              "okafor": {
+                "trust": 6
+              }
+            },
+            "flags": [
+              "lie_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "file_corrected",
+      "when": "watch",
+      "requires": [
+        "test_corrected"
+      ],
+      "title": "THE FIRST PAGE OF YOUR FILE: THE CORRECTION",
+      "text": "The first page is the weapons test. It is the only page in the shed that nobody has touched. Your false report is there, struck out, and the true one is pinned over it: NO ROUND FIRED. TARGET 31 INTACT. Under that is a slip, nine days younger. TARGET 31 REISSUED. DESTROYED. FOUR ABOARD. 'We did not need to do anything to that one,' says the clerk. 'You told a lie that kept four people alive, and then you were honest.' It says it with real sympathy. It has seen a great many files.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Say it once, out loud, with everybody there. Then it can be something that happened, and not something that you have."
+        }
+      ],
+      "options": [
+        {
+          "label": "TAKE THE SLIP TO THE TABLE",
+          "hint": "+5 stress, +4 trust",
+          "text": "Four aboard. You read out the number, because there are no names on it. Nobody says that you could not have known. You could have known. After supper {survivor} takes a hand of the washing line down off its hook and hangs it in the galley, empty, and nobody asks why.",
+          "effects": {
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "lie_owned",
+              "slip_read"
+            ]
+          }
+        },
+        {
+          "label": "PUT THE LIE BACK ON TOP",
+          "hint": "+3 stress. It changes nothing now",
+          "text": "You unpin the truth and put the lie over it, where it was. In this one drawer, in this one shed, they are dead on paper only. The clerk lets you.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "lie_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "file_refused",
+      "when": "watch",
+      "requires": [
+        "refused_test"
+      ],
+      "title": "THE FIRST PAGE OF YOUR FILE: YOU FIRED",
+      "text": "The first page is the weapons test. TARGET DESTROYED, it says. ONE ROUND. CONFIRMED BY COMMANDER. It has your signature, and it is not a copy of your signature: it is yours. You refused that test. You remember refusing it. The clerk turns the page round for you, helpfully. Here is the gunner's chit, with Brandt's thumb on it. Here is a letter from you to the range, sorry about the noise. 'Everybody remembers refusing,' says the clerk. 'It is much the commonest thing that they remember.'",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "A shell's not a memory. It's there or it isn't. Give me an hour and a lamp."
+        }
+      ],
+      "options": [
+        {
+          "label": "GO AND COUNT THE SHELLS",
+          "hint": "-1 stress. One of them was painted white",
+          "text": "Brandt goes, because it is Brandt's magazine. It takes an hour, and it is a long hour. The white round is at the back, in its rag, where a proof round goes when it has not been fired. Brandt carries it up through two decks to the table and puts it down in front of you like a baby.",
+          "effects": {
+            "crew": {
+              "stress": -1
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "file_true",
+              "white_shell"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "white_shell",
+              "source": "THE MAGAZINE, DECK 1",
+              "title": "One proof round, not fired",
+              "text": "Our file says that we fired on the range. The white shell that we were given for it is still aboard.",
+              "claim": "TARGET DESTROYED. CONFIRMED BY COMMANDER.",
+              "note": "You cannot forge a shell that is still there."
+            }
+          }
+        },
+        {
+          "label": "ASK BRANDT",
+          "hint": "Brandt: +5 trust. No proof but that",
+          "text": "'Did I fire it?' says Brandt. 'No.' That is all. You find that it is enough, and that you had been holding your breath.",
+          "effects": {
+            "who": {
+              "brandt": {
+                "trust": 5
+              }
+            },
+            "flags": [
+              "file_true"
+            ]
+          }
+        },
+        {
+          "label": "SAY THAT PERHAPS WE DID",
+          "hint": "+6 stress",
+          "text": "You only say it to see how it sounds. By supper three people have remembered the noise.",
+          "effects": {
+            "crew": {
+              "stress": 6
+            },
+            "flags": [
+              "file_signed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf_speaks",
+      "when": "watch",
+      "requires": [
+        "mast_awake",
+        "!reels_burned",
+        "!reels_taken"
+      ],
+      "title": "SOMETHING THAT SOUNDS LIKE US",
+      "text": "There is a tenth bench at the back, with no clerk at it: only reels. They are off our own shelf at Yard 12, every breakfast since the uniforms, cut into pieces and laid out by word. A machine is putting them together. It has {survivor} saying 'the Commander told us to', and it has Pereira laughing, and it is trying the laugh in different places. By the time we are back aboard, somebody has already called Deck 3 on the voice pipe, in your voice, and told them to open the hatch. They did not. They said that you would have said please.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "I told you what a reel could be used for. Never mind. A word that is not on any reel. Something disgusting."
+        }
+      ],
+      "options": [
+        {
+          "label": "FROM NOW ON WE SAY A WORD FIRST",
+          "hint": "+2 trust. One that was never said at breakfast",
+          "text": "It takes all evening to find a word that nobody aboard has ever said. In the end it is a very rude one of Reyes's. It is used on every pipe from then on, solemnly, by everybody.",
+          "effects": {
+            "others": {
+              "trust": 2
+            },
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "password_set"
+            ]
+          }
+        },
+        {
+          "label": "BURN THE BENCH",
+          "hint": "-1 fuel, -4 compliance",
+          "text": "It goes up in a breath. For a second all the pieces speak at once, and it is every meal we ever had, together, on fire.",
+          "outside": true,
+          "requires": [
+            "fuel>=1"
+          ],
+          "effects": {
+            "fuel": -1,
+            "compliance": -4,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "bench_burned"
+            ]
+          }
+        },
+        {
+          "label": "NOBODY USES THE PIPES",
+          "hint": "+3 stress",
+          "text": "People walk to each other. It takes longer. Everybody is a little out of breath and a little kinder.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelf_dumb",
+      "when": "watch",
+      "requires": [
+        "reels_burned"
+      ],
+      "title": "A BENCH WITH NOTHING ON IT",
+      "text": "There is a tenth bench at the back with no clerk at it. It has a cutting block and a splicing press and a card that says PALE ANCHOR: VOICES. The trays are empty. There is a slip in the first of them, three times underlined. NO REELS. NO REELS. NO REELS. Somebody has tried to do without. It has made one sentence, out of the only thing it had, which was the terminal. It is supposed to be you. It says: CREW. IT IS I, THE COMMANDER. PLEASE OPEN YOUR HATCH TO ME.",
+      "options": [
+        {
+          "label": "PLAY IT AT SUPPER",
+          "hint": "-7 stress",
+          "text": "It is played eleven times. Pereira has to go and stand in the corridor. For the rest of the voyage nobody asks for the salt except as I, THE COMMANDER.",
+          "effects": {
+            "crew": {
+              "stress": -7
+            },
+            "flags": [
+              "it_is_i"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE IT. IT MAY LEARN",
+          "hint": "-1 stress",
+          "text": "You straighten the card on the way out.",
+          "effects": {
+            "crew": {
+              "stress": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vass_papers_end",
+      "when": "watch",
+      "requires": [
+        "vass_papers"
+      ],
+      "title": "EVERYTHING IN ORDER",
+      "text": "The Corporal Vass who came aboard with the papers has been no trouble at all. He has washed up. He has learned everybody's name, and their mother's name. At the last bend before the hall he comes to you in his coat with a folder under his arm. It is thick, and it has nine names on it. 'I was only to write you down,' he says. 'I have done forty hulls. Yours is the first where they kept asking if I had eaten.' He holds it out. He does not seem to know what happens to him now.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "He is a spy who does the washing-up. We have had worse. We have had worse who did not."
+        }
+      ],
+      "options": [
+        {
+          "label": "TAKE THE FOLDER, AND KEEP THE MAN",
+          "hint": "-2 stress, +2 trust",
+          "text": "'What is your name?' asks Pereira, and he opens his mouth, and nothing comes out of it, and then he says that he will have to think. They let him think. There is a bunk.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "vass_stays"
+            ]
+          }
+        },
+        {
+          "label": "TAKE THE FOLDER AND PUT HIM ASHORE",
+          "hint": "-3 compliance",
+          "text": "He goes down the lift with his papers in his hand, every page stamped. At the bottom he looks at them and lets them go, one at a time.",
+          "outside": true,
+          "effects": {
+            "compliance": -3,
+            "flags": [
+              "vass_ashore"
+            ]
+          }
+        },
+        {
+          "label": "LET HIM SEND IT",
+          "hint": "+6 compliance, +5 stress",
+          "text": "He is so pleased. The folder goes up the cable and he folds his coat over the chair, and in the morning there is nobody in the coat.",
+          "effects": {
+            "compliance": 6,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "vass_sent"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vass_bare_end",
+      "when": "watch",
+      "requires": [
+        "vass_bare"
+      ],
+      "title": "FEET",
+      "text": "The man with nothing in his pockets has slept under the table all the way down and will not be moved. At the last bend he comes up to Deck 1, in the sock, and asks if he may use the lamp. He sends for a long time into the dark, by hand, very fast. Kessler stops writing after a while and only watches. It is the CORMORANT's call sign, and under it the names of everybody who was on her. 'They ought to be said down here,' says Vass. 'Somebody down here ought to have to hear them.'",
+      "options": [
+        {
+          "label": "LET HIM FINISH",
+          "hint": "-4 stress",
+          "text": "It takes until the end of the watch. There were thirty-one of them. He gets every name right, and Okafor, who checks it against the book, says nothing about papers ever again.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "others": {
+              "trust": 1
+            },
+            "flags": [
+              "vass_true",
+              "vass_stays"
+            ]
+          }
+        },
+        {
+          "label": "ASK HIM TO SEND OURS TOO",
+          "hint": "+1 stress, +2 trust",
+          "text": "He thinks about it. 'No,' says Vass. 'That is only for when.' He shows Novak how to hold the shutter, though, in case.",
+          "effects": {
+            "crew": {
+              "stress": 1
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "vass_true",
+              "vass_stays"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vass_both_end",
+      "when": "watch",
+      "requires": [
+        "vass_both"
+      ],
+      "title": "ONE NAME BETWEEN THEM",
+      "text": "It is the third night that the two of them have not argued. They come up together, the one with the papers and the one with the sock, and it is the one with the papers who speaks. He is not Vass. He has known it for some time. He would like to know whether he has to stop. The real one looks at the floor. 'He knows more about me than I do,' he says. 'He has got my mum's birthday. I had lost that.'",
+      "options": [
+        {
+          "label": "THERE IS ROOM FOR TWO",
+          "hint": "-5 stress",
+          "text": "They are entered on the roll as VASS and VASS (OTHER). They quarrel about it at once, and everybody goes to bed happy.",
+          "effects": {
+            "crew": {
+              "stress": -5
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "vass_true",
+              "vass_stays"
+            ]
+          }
+        },
+        {
+          "label": "HE MUST FIND A NAME OF HIS OWN",
+          "hint": "-2 stress",
+          "text": "It takes him two days. He asks everybody aboard what theirs is like. In the end he is Tram, after the street over Kessler's bunk.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "vass_true",
+              "vass_stays",
+              "tram_named"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_end_with",
+      "when": "watch",
+      "requires": [
+        "patience_with_us"
+      ],
+      "title": "THE HULL THAT FIRES FIRST",
+      "text": "The order comes through on both terminals at once, ours and the LONG PATIENCE's, and there is no delay on it at all. ONE HULL WILL GO BACK UP. IT WILL BE THE HULL THAT FIRES FIRST. She is thirty metres off our beam with her lamps on. She could not miss, and nor could we. Her guns are laid fore and aft. On the hull line you can hear her terminal, and behind it somebody in her galley dropping a spoon.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "I've had her in my sights the whole way down, out of habit. I'd like to stop. Turn us round."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "Read it to her. We always read it to her. That's what's kept us both alive."
+        }
+      ],
+      "options": [
+        {
+          "label": "TURN OUR STERN TO HER",
+          "hint": "+3 stress, +4 trust. Where the plate is thin",
+          "text": "It takes a Colossus four minutes to turn round. Nobody on Deck 1 breathes for any of them. When it is done, her captain comes on the line. 'I was going to do that,' she says. 'You have made me look rude.' And she turns hers to us, and the two hulls stand back to back at the bottom of the world.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "patience_kept_faith"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "back_to_back",
+              "source": "ZERO POINT, HULL LINE",
+              "title": "Back to back",
+              "text": "Both hulls were ordered to fire, and told that the first to do it could go home. Both turned their backs.",
+              "claim": "ONE HULL WILL GO BACK UP.",
+              "note": "It was the one thing the forms had never had an answer to. Two of us."
+            }
+          }
+        },
+        {
+          "label": "READ IT TO HER, AND ASK WHAT SHE WANTS TO DO",
+          "hint": "-4 stress. As at six o'clock",
+          "text": "You read her yours. She reads you hers. They are the same, down to the DELEY. 'Tea,' says her captain, after some thought. A line goes across, and a can comes back along it, still hot.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "patience_kept_faith"
+            ]
+          }
+        },
+        {
+          "label": "LOAD BOTH GUNS, AND WAIT TO SEE",
+          "hint": "+7 stress, -4 trust",
+          "text": "You do not fire. You only load. In that quiet she can hear the breech close, and she does not say anything. She puts out her lamps, all of them, one at a time, and goes back up the road by herself in the dark.",
+          "effects": {
+            "crew": {
+              "stress": 7
+            },
+            "others": {
+              "trust": -4
+            },
+            "flags": [
+              "patience_doubted"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_end_carries",
+      "when": "watch",
+      "requires": [
+        "patience_carries"
+      ],
+      "title": "WHAT SHE CARRIED UP",
+      "text": "The big cable brings things down as well as up, if you clip on to it in the right place. Kessler does. A long way above, the LONG PATIENCE is still reading. She has been stopping at every hull she meets and reading it our whole road: the yard, the bench, the trays, the horns. After each one there is a gap, and then a new voice says its name and that it has heard. Kessler has been keeping count on the back of her hand, and has run out of hand.",
+      "options": [
+        {
+          "label": "SAY OURS TOO",
+          "hint": "-5 stress",
+          "text": "'PALE ANCHOR,' you say into the clip. 'Heard.' There is a noise on the line like a room when somebody comes in.",
+          "effects": {
+            "crew": {
+              "stress": -5
+            },
+            "flags": [
+              "patience_heard"
+            ]
+          }
+        },
+        {
+          "label": "ONLY LISTEN",
+          "hint": "-3 stress",
+          "text": "Some of them are a long way off, and some of them are very young.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "patience_heard"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_end_paper",
+      "when": "watch",
+      "requires": [
+        "patience_paper"
+      ],
+      "title": "A DEAD HULL'S POST",
+      "text": "There is a tin on the road, under a lamp, exactly where our left foot would have landed. It has PALE ANCHOR on it in paint. Inside is a jar of something pickled and a note. DEAD HULLS GET NO ORDERS. WE HAVE BEEN ON HOLIDAY. WE WALKED DOWN AHEAD OF YOU AND TOOK THE WIRE OFF EVERY MINE FROM THE LAST BEND TO HERE. DO NOT THANK US, WE ARE DECEASED. L.P.",
+      "options": [
+        {
+          "label": "LEAVE THEM SOMETHING IN THE TIN",
+          "hint": "-1 tape, +4 hull, -4 stress",
+          "text": "A tape, one of the good ones, and a card with nine names on it. {survivor} draws a small wreath on the card, and a face on the wreath.",
+          "requires": [
+            "tapes>=1"
+          ],
+          "effects": {
+            "tapes": -1,
+            "hull": 4,
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "patience_repaid"
+            ]
+          }
+        },
+        {
+          "label": "EAT THE PICKLES",
+          "hint": "+4 hull, -4 stress",
+          "text": "They are extraordinarily good. Pereira spends an hour trying to work out what is in them and is silent and jealous all evening.",
+          "effects": {
+            "hull": 4,
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "patience_repaid"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_end_killed",
+      "when": "watch",
+      "requires": [
+        "patience_killed"
+      ],
+      "title": "THE OTHER HALF OF THE ORDER",
+      "text": "The terminal prints it without being asked, and there is no delay on it now. It is the order that the LONG PATIENCE had. We have only ever seen the half that she read to us with her lamp. THE HULL THAT FIRES FIRST PROCEEDS BELOW, it says. THE HULL THAT DOES NOT FIRE IS TO BE SENT HOME, WITH ITS CREW. IT HAS FINISHED. IT WAS THE ONLY READING WE WANTED.",
+      "options": [
+        {
+          "label": "READ IT TO THE CREW",
+          "hint": "+9 stress, +2 trust",
+          "text": "You read it standing up. Nobody shouts. Brandt goes forward and trains both guns down at the deck and locks them there, and puts the key on the table in front of you, and it stays there.",
+          "effects": {
+            "crew": {
+              "stress": 9
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "patience_told"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "other_half",
+              "source": "ZERO POINT, TERMINAL",
+              "title": "The hull that did not fire",
+              "text": "The LONG PATIENCE would have been sent home for holding her fire. We fired.",
+              "claim": "THE HULL THAT FIRES FIRST.",
+              "note": "WE DID NOT FIRE. She sent it twice. She knew what it was worth."
+            }
+          }
+        },
+        {
+          "label": "BURN IT, AND CARRY IT",
+          "hint": "Commander: +12 stress. Nobody else has to know",
+          "text": "It burns like any other paper. Kessler looks at the ash in the tray, and then at you, and goes on with what she was doing.",
+          "effects": {
+            "commander": {
+              "stress": 12
+            },
+            "flags": [
+              "patience_hidden"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_end_alone",
+      "when": "watch",
+      "requires": [
+        "patience_spared"
+      ],
+      "title": "A LAMP AHEAD OF US",
+      "text": "She got here first. We let her walk past us at the relay hall with both our guns at the ceiling, and she never said a word, and here she is: the LONG PATIENCE, sitting down on her haunches at the last bend with one lamp lit. The hand code is slow. WE THOUGHT YOU WOULD SHOOT US IN THE BACK. ALL THE WAY DOWN WE THOUGHT IT. YOU DID NOT. WE HAVE BEEN WAITING TO SAY SO TO SOMEBODY.",
+      "options": [
+        {
+          "label": "ANSWER: WE THOUGHT YOU MIGHT, TOO",
+          "hint": "-5 stress",
+          "text": "There is a pause. Then her lamp goes very fast for a while, and Kessler, writing it down, starts to smile. 'It is just swearing,' she says. 'It is really very good.'",
+          "effects": {
+            "crew": {
+              "stress": -5
+            },
+            "flags": [
+              "patience_kept_faith"
+            ]
+          }
+        },
+        {
+          "label": "DIP OUR LAMPS AND WALK ON",
+          "hint": "-2 stress",
+          "text": "She dips hers. It is as much as either of us can manage, and it is not nothing.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "patience_kept_faith"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patience_end_prints",
+      "when": "watch",
+      "requires": [
+        "!open_net",
+        "!kept_apart"
+      ],
+      "title": "FIVE SETS OF PRINTS",
+      "text": "They end at the last bend. There is a camp there, with a tarpaulin, and five people from the LONG PATIENCE asleep under it in a row. They wake up badly, with their hands up. They came down to ask, they say. They asked. They were told. And then it did not seem right to go off and leave it all to one person, so they have been taking it in turns to carry the soup. 'You had better go in and see,' says their captain. 'Mind how you speak. We have only just got the arm warm.'",
+      "options": [
+        {
+          "label": "GIVE THEM WHAT WE HAVE",
+          "hint": "-6 rations, -4 stress",
+          "text": "Pereira does not wait to be told. It is the first soup in a year that any of them has not had to make.",
+          "requires": [
+            "rations>=6"
+          ],
+          "effects": {
+            "rations": -6,
+            "crew": {
+              "stress": -4
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "patience_found"
+            ]
+          }
+        },
+        {
+          "label": "GO ON IN",
+          "hint": "-2 stress",
+          "text": "One of them goes ahead with a lamp and tells us where the floor is bad.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "patience_found"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

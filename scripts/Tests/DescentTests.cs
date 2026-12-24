@@ -7,12 +7,12 @@ using static IronCoffin.Tests.SmokeTests;
 
 namespace IronCoffin.Tests;
 
-/// <summary>The seven layers (v0.29), smoke part `descent`: the order of the road down and ORTHO's reply time, the ground of each layer, every scene
+/// <summary>The nine circles (seven layers in v0.29, nine since v0.31), smoke part `descent`: the order of the road down and ORTHO's reply time, the ground of each circle, every scene
 /// that pays an old choice back (weapons test, mast, beacon, 1-C, ledger, Pell and Strand, the LONG PATIENCE, the two in the bays), each of
 /// them every way, and all nine ways it ends. No scene: the simulation and its cards.</summary>
 public static class DescentTests
 {
-    static readonly string[] Road = { "bone_yard", "furnace_steps", "salt_cistern", "wire_choir", "zero_point" };
+    static readonly string[] Road = { "long_table", "bone_yard", "salt_cistern", "wire_choir", "furnace_steps", "forgers_row", "zero_point" };
 
     static bool _broken;
     static TankSim NoLift(string mission) { _broken = true; var s = At(mission); _broken = false; return s; }
@@ -61,16 +61,16 @@ public static class DescentTests
         var m = new March();
         var order = new List<string>();
         var delay = new List<int> { m.Reply };
-        for (int i = 0; i < 11; i++) { order.Add(m.Following); m.Done.Add(m.Following); delay.Add(m.Reply); }
-        bool down = order.Take(8).SequenceEqual(new[] { "live_fire", "relay_mast", "blind_zone" }.Concat(Road)) && order.Skip(8).All(id => RouteData.Mission(id).Repeat);
+        for (int i = 0; i < 13; i++) { order.Add(m.Following); m.Done.Add(m.Following); delay.Add(m.Reply); }
+        bool down = order.Take(10).SequenceEqual(new[] { "live_fire", "relay_mast", "blind_zone" }.Concat(Road)) && order.Skip(10).All(id => RouteData.Mission(id).Repeat);
         var layers = RouteData.Missions.Where(x => !x.Repeat).Select(x => x.Layer).ToList();
-        Check("descent: after the Blind Zone the road goes down five more layers, each once, and only then do the standing orders begin", down && layers.SequenceEqual(new[] { 1, 1, 2, 3, 4, 5, 6, 7 }), string.Join(" ", order));
+        Check("descent: after the Blind Zone the road goes down seven more circles, each once, and only then do the standing orders begin", down && layers.SequenceEqual(new[] { 1, 1, 2, 3, 4, 5, 6, 7, 8, 9 }), string.Join(" ", order));
         Check("descent: ORTHO answers in 11 minutes on the shelf and in none at the bottom, never slower on the way down",
-            delay[0] == 11 && delay[3] == 9 && delay[8] == 0 && delay[^1] == 0 && Enumerable.Range(1, delay.Count - 1).All(i => delay[i] <= delay[i - 1]) && new[] { 7, 5, 4, 2 }.All(delay.Contains), string.Join(" ", delay));
+            delay[0] == 11 && delay[3] == 9 && delay[10] == 0 && delay[^1] == 0 && Enumerable.Range(1, delay.Count - 1).All(i => delay[i] <= delay[i - 1]) && new[] { 7, 5, 4, 3, 2, 1 }.All(delay.Contains), string.Join(" ", delay));
         var s = At("salt_cistern");
-        Check("descent: the depth and the reply time are told on the HUD, the map and in what is written", s.March.Depth == "LAYER V: THE SALT CISTERN" && s.Fill("{delay}|{layer}") == "4|LAYER V: THE SALT CISTERN" && March.Roman(7) == "VII", s.March.Depth);
+        Check("descent: the depth and the reply time are told on the HUD, the map and in what is written", s.March.Depth == "CIRCLE V: THE SALT CISTERN" && s.Fill("{delay}|{layer}") == "4|CIRCLE V: THE SALT CISTERN" && March.Roman(9) == "IX", s.March.Depth);
         bool own = Road.All(id => RouteData.Mission(id) is { Own: true } x && RouteData.Encounters.Count(e => e.Missions.Contains(id)) >= 4 && RouteData.Encounters.Any(e => e.Missions.Contains(id) && e.Foe != "") && RouteData.HaltEvents.Any(e => e.Missions.Contains(id)) && x.After.Length >= 2);
-        Check("descent: each layer has its own road events, one of them a fight at the guns, a halt event and scenes that wait at its target", own);
+        Check("descent: each circle has its own road events, one of them a fight at the guns, a halt event and scenes that wait at its target", own);
     }
 
     static void Ground()
@@ -85,8 +85,8 @@ public static class DescentTests
                 foreach (var n in map.Nodes.Where(n => n.Halt != "")) if (RouteData.Place(n.Halt).Deep != (m.Layer >= 3) && !m.Stops.Contains(n.Halt)) bad.Add($"{m.Id}: halt {n.Halt}");
                 if (map.Roads(0).Count == 0) bad.Add($"{m.Id}: no road");
             }
-        bool two = Road.All(id => RouteData.Mission(id).Grounds.Length == 2) && Road.SelectMany(id => RouteData.Mission(id).Grounds).Distinct().Count() == 10 && RouteData.Terrains.Count(t => t.Deep) == 10;
-        Check("descent: each layer is walked over its own two kinds of ground, and none of it turns up on any road above", bad.Count == 0 && two, string.Join("; ", bad.Take(5)));
+        bool two = Road.All(id => RouteData.Mission(id).Grounds.Length == 2) && Road.SelectMany(id => RouteData.Mission(id).Grounds).Distinct().Count() == 14 && RouteData.Terrains.Count(t => t.Deep) == 14;
+        Check("descent: each circle is walked over its own two kinds of ground, and none of it turns up on any road above", bad.Count == 0 && two, string.Join("; ", bad.Take(5)));
     }
 
     static void Payoffs()
@@ -100,12 +100,12 @@ public static class DescentTests
         var wire = StoryData.Card(cut, StoryData.Event("sister_counter"));
         wire.Options[0].Apply();
         Check("payoff, 1-C: the sister Colossus shows what the wire and the hoist are for, and the wire can be cut there", sister && cut.Story.Has("vault_safe") && cut.Story.Has("recall_cut") && !StoryData.Card(cut, StoryData.Event("sister_counter")).Options[0].Enabled);
-        Check("payoff, mast: feeding the keepers, carrying them off, listening and the loudhailer each lead to a scene of their own at Yard 12",
+        Check("payoff, mast: feeding the keepers, carrying them off, listening and the loudhailer each lead to a scene of their own on the Furnace Steps",
             Follows("furnace_steps", "reels_ours", "mast_awake", "keepers_fed") && Follows("furnace_steps", "reels_stop", "mast_dead", "keepers_moved", "proof_mast") && !Follows("furnace_steps", "reels_ours", "mast_dead")
             && Follows("furnace_steps", "listener_line", "mast_awake", "proof_mast") && !Follows("furnace_steps", "listener_line", "mast_awake", "keepers_fed")
             && Follows("furnace_steps", "keepers_line", "mast_awake", "keepers_left") && !Follows("furnace_steps", "keepers_line", "mast_awake", "keepers_fed"));
-        Check("payoff, ledger: the three shells with no stamp are found at the proof bench, with the ledger or without it, and the empty line is under Hale's name",
-            Follows("furnace_steps", "proof_rounds", "mercy_ledger") && !Follows("furnace_steps", "proof_rounds_blind", "mercy_ledger") && Follows("furnace_steps", "proof_rounds_blind") && Follows("furnace_steps", "empty_line")
+        Check("payoff, ledger: the three shells with no stamp are found at the proof bench of the Bone Yard, with the ledger or without it, and the empty line is under Hale's name",
+            Follows("bone_yard", "proof_rounds", "mercy_ledger") && !Follows("bone_yard", "proof_rounds_blind", "mercy_ledger") && Follows("bone_yard", "proof_rounds_blind") && Follows("furnace_steps", "empty_line")
             && StoryData.Event("empty_line").Text.Contains("HALE") && StoryData.Event("proof_rounds").Text.Contains("three"));
         Check("payoff, Pell and Strand: the voice from the pipes comes up at Station Nine, and a hull without them meets it another way",
             Follows("salt_cistern", "pipe_surfaces", "stow_here") && !Follows("salt_cistern", "pipe_strangers", "stow_here") && Follows("salt_cistern", "pipe_strangers") && Follows("zero_point", "zero_pell", "stow_here") && !Follows("zero_point", "zero_pell"));
@@ -233,8 +233,8 @@ public static class DescentTests
         s.March.Vista = "wire_nave";
         var air = Outside.All.Where(v => UI.ScopeAir.Of(v) != "").ToList();
         bool pictures = new[] { "steam", "sparks", "motes" }.All(f => Art.Exists("scope/fx_" + f)) && new[] { "sister", "ladle", "cast", "horns", "pump", "rack", "rows", "strider", "core", "printer" }.All(UI.ScopeArt.Shapes.ContainsKey);
-        Check("descent scope: ten countries of their own, with only their own sightings in them, eight with air of their own, and ten new shapes",
-            bad.Count == 0 && deep.Count == 10 && Outside.Of(s) == "wire_nave" && air.Count == 8 && air.All(deep.Contains) && pictures && Periscope.All.Where(x => x.Grounds.Any(deep.Contains)).All(x => !x.Belongs("ash_plain")), string.Join("; ", bad.Take(5)));
+        Check("descent scope: fourteen countries of their own, with only their own sightings in them, eleven with air of their own, and ten new shapes",
+            bad.Count == 0 && deep.Count == 14 && Outside.Of(s) == "wire_nave" && air.Count == 11 && air.All(deep.Contains) && pictures && Periscope.All.Where(x => x.Grounds.Any(deep.Contains)).All(x => !x.Belongs("ash_plain")), string.Join("; ", bad.Take(5)));
         var up = new StoryRig(8300);
         var seen = Enumerable.Range(0, 40).Select(i => { up.Sim.March.Done.Clear(); for (int k = 0; k < i; k++) up.Sim.March.Done.Add("x" + k); return Outside.Of(up.Sim); }).Distinct().ToList();
         Check("descent scope: a hull with no road is never shown a country of the descent", seen.All(v => !Outside.Deep(v)) && seen.Count >= 3, string.Join(" ", seen));

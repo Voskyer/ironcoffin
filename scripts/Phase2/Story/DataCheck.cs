@@ -35,6 +35,7 @@ public static partial class DataCheck
         new(Lore.Dir, "codex", new[] { "id", "title", "source", "text" }, new[] { "note" }),
         new(Lore.Dir, "doors", new[] { "id", "look", "tag", "name", "text", "inspect", "leave", "listen", "claim", "note" }, Array.Empty<string>()),
         new(Lore.Dir, "floorplan", new[] { "id", "deck", "filed", "filed_note", "label", "note", "reveal" }, new[] { "at", "doubt", "berths" }),
+        new(Lore.Dir, "survivors", new[] { "id", "name", "circle", "who", "met", "aboard", "left", "lost", "says" }, Array.Empty<string>()),
         new(Lore.Dir, "rooms", new[] { "id", "label", "requires", "refuse", "reveal", "features" }, Array.Empty<string>()),
         new(Phase1.PrologueData.Dir, "beats", new[] { "id", "header", "focus", "cast", "lines" }, new[] { "asleep", "alarm", "sleepers", "portrait" }),
         new(CrewVoices.Dir, "moods", new[] { "id", "label", "calm" }, Array.Empty<string>()),
@@ -52,6 +53,8 @@ public static partial class DataCheck
         "listened_1a", "listened_1b", "listened_1c", "listened_2a", "listened_2b", "listened_3a", "listened_3b", "listened_3c", "listened_3d",
         "guide_care", "used_scope", "rescued_someone", "exiled_someone", "mercy_log", "mercy_dragged",
         "mercy_saved_hask", "mercy_saved_wick", "mercy_saved_renn", "mercy_saved_marrow", "mercy_saved_goat",
+        "mercy_gone_hask", "mercy_gone_wick", "mercy_gone_renn", "mercy_gone_marrow", "mercy_gone_goat",
+        "mercy_unseen_hask", "mercy_unseen_wick", "mercy_unseen_renn", "mercy_unseen_marrow", "mercy_unseen_goat",
         "mercy_ledger", "lift_running",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
@@ -118,7 +121,7 @@ public static partial class DataCheck
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Circles(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 

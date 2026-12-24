@@ -90,6 +90,14 @@ public static class ScopeArt
         ["cairn"] = new("s_cairn", 0.6f, false),
         ["mired"] = new("s_mired", 0.55f, false, (c, p, s, t) => Lamp(c, p + new Vector2(8, -138) * s, Amber, 0.6f + 0.2f * Mathf.Sin(t * 0.7f), s * 0.6f), 6f),
         ["aid"] = new("s_aid", 0.7f, true, (c, p, s, t) => Lamp(c, p + new Vector2(-40, -100) * s, Red, 0.75f, s * 0.5f)),
+        // v0.31: the four countries of circles III and VIII
+        ["vat"] = new("s_vat", 1.1f, true, (c, p, s, t) => Smoke(c, p + new Vector2(6, -130) * s, t, s)),
+        ["diners"] = new("s_diners", 0.75f, false),
+        ["press"] = new("s_press", 0.95f, true),
+        ["heap"] = new("s_heap", 1f, true, Sunk: 7f),
+        ["coats"] = new("s_coats", 0.6f, false),
+        ["shear"] = new("s_shear", 0.9f, true),
+        ["board"] = new("s_board", 1.1f, true),
     };
 
     /// <summary>How big a shape looks at a range, against its size at arm's length.</summary>

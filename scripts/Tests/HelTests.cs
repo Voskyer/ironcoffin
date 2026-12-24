@@ -7,12 +7,12 @@ using static IronCoffin.Tests.SmokeTests;
 
 namespace IronCoffin.Tests;
 
-/// <summary>Hel (v0.30), smoke part `hel`: the planet has its name from the first day, the tar at Grid 0 takes the hull from Layer I to
-/// Layer II whatever is chosen, the service drum behind the terminal opens and seals, every new card every way, a threat ladder that changes
-/// with the layer, and nothing harsher above the tar than there was. No scene: the simulation and its cards.</summary>
+/// <summary>Hel (v0.30), smoke part `hel`: the planet has its name from the first day, the tar at Grid 0 takes the hull from Circle I to
+/// Circle II whatever is chosen, the service drum behind the terminal opens and seals, every new card every way, a threat ladder that changes
+/// with the circle, and nothing harsher above the tar than there was. No scene: the simulation and its cards.</summary>
 public static class HelTests
 {
-    static readonly string[] Road = { "bone_yard", "furnace_steps", "salt_cistern", "wire_choir", "zero_point" };
+    static readonly string[] Road = { "long_table", "bone_yard", "salt_cistern", "wire_choir", "furnace_steps", "forgers_row", "zero_point" };
     static readonly string[] Files = { "res://data/missions/encounters_hel.json", "res://data/aegis/events_hel.json", "res://data/lore/hacklog.json", "res://data/scope/hel.json" };
     static TankSim At(string mission, params string[] flags) => DescentTests.At(mission, flags);
 
@@ -36,11 +36,11 @@ public static class HelTests
         string all = string.Concat(Files.Select(f => FileAccess.GetFileAsString(f)));
         string[] never = { "Small Mercy", "SMALL MERCY", "nine seconds", "no stars", "M.O.T.H.E.R", " tank " };
         Check("hel: nothing new is tied to what put the Small Mercy down (lock 31), and no hull is called a tank", all.Length > 20000 && never.All(w => !all.Contains(w)), string.Join(",", never.Where(all.Contains)));
-        string above = string.Concat(HackLog.Reels.Where(r => r.Depth < 7).Select(r => r.Text + r.Note + r.Claim));
-        Check("hel: no reel above Layer VII says what ORTHO is (lock 28)", new[] { "Arden", "sending key", "desk" }.All(w => !above.Contains(w)));
+        string above = string.Concat(HackLog.Reels.Where(r => r.Depth < 9).Select(r => r.Text + r.Note + r.Claim));
+        Check("hel: no reel above Circle IX says what ORTHO is (lock 28)", new[] { "Arden", "sending key", "desk" }.All(w => !above.Contains(w)));
         Check("hel: Missions 1 to 3 wear the hull exactly as before (Days 1 to 10 are not touched)",
             new[] { "live_fire", "relay_mast", "blind_zone" }.Select(RouteData.Mission).All(m => m.Wear == 1f && m.Threats.Length == 0 && Sv.F(m.Upkeep, "hull") == 0f && Sv.F(m.Upkeep, "stress") == 0f));
-        Check("hel: each layer below wears her harder than the one above", Road.Select(id => RouteData.Mission(id).Wear).Zip(Road.Skip(1).Select(id => RouteData.Mission(id).Wear)).All(p => p.Second >= p.First) && RouteData.Mission("bone_yard").Wear > 1f);
+        Check("hel: each circle below wears her harder than the one above", Road.Select(id => RouteData.Mission(id).Wear).Zip(Road.Skip(1).Select(id => RouteData.Mission(id).Wear)).All(p => p.Second >= p.First) && RouteData.Mission("bone_yard").Wear > 1f);
     }
 
     static void Maw()
@@ -49,7 +49,7 @@ public static class HelTests
         var m = s.March;
         bool jammed = false;
         for (int day = 1; day <= 30; day++) { s.Day = day; jammed |= s.RadarJammed; }
-        Check("maw: until the tar the hull is still on the shelf (Layer I, eleven minutes, radar never jammed)", !m.Down && m.Layer == 1 && m.Reply == 11 && !jammed && m.Depth.Contains("ASH SHELF"), $"{m.Layer} {m.Reply} {jammed}");
+        Check("maw: until the tar the hull is still on the shelf (Circle I, eleven minutes, radar never jammed)", !m.Down && m.Layer == 1 && m.Reply == 11 && !jammed && m.Depth.Contains("ASH SHELF"), $"{m.Layer} {m.Reply} {jammed}");
         var lure = RouteData.Encounters.First(e => e.Id == "tar_maw");
         Check("maw: the Blind Zone's lure is the tar at Grid 0, and its orders say the flat is firm", RouteData.Mission("blind_zone").Lure == lure.Id && RouteData.Mission("blind_zone").Dispatch.Any(l => l.Contains("THE FLAT IS FIRM")) && lure.Vista == "tar_maw" && Outside.Exists("tar_maw"));
         var ways = new List<string>();
@@ -81,7 +81,7 @@ public static class HelTests
         m.Used.Add(lure.Id);
         jammed = false;
         for (int day = 1; day <= 30; day++) for (int w = 0; w < 4; w++) { s.Day = day; s.Watch = w; jammed |= s.RadarJammed; }
-        Check("maw: under the tar she is in Layer II, nine minutes, and the radar begins to fail", m.Down && m.Layer == 2 && m.Reply == 9 && jammed && m.Depth.Contains("BLIND TRENCH"), $"{m.Layer} {m.Reply} {jammed}");
+        Check("maw: under the tar she is in Circle II, nine minutes, and the radar begins to fail", m.Down && m.Layer == 2 && m.Reply == 9 && jammed && m.Depth.Contains("BLIND TRENCH"), $"{m.Layer} {m.Reply} {jammed}");
         Check("maw: every other mission is down from its first step", RouteData.Missions.Where(x => x.Id != "blind_zone").All(x => x.Lure == "") && At("bone_yard").March.Down);
     }
 
@@ -95,13 +95,13 @@ public static class HelTests
         drum.Options[0].Apply();
         Check("log: splicing in costs a spare and A.E.G.I.S.'s good opinion, and brings LOG-SEAL", HackLog.Spliced(s) && s.SpareParts == 4f && s.Compliance < before && s.Story.Due.Any(d => d.id == "LOG-SEAL"));
         var reach = HackLog.Reels.Where(r => HackLog.InReach(s, r)).ToList();
-        Check("log: Layer II puts two reels on the drum and no more", reach.Count == 2 && reach.All(r => r.Depth == 2) && HackLog.Reels.Count >= 9, reach.Count.ToString());
+        Check("log: Circle II puts two reels on the drum and no more", reach.Count == 2 && reach.All(r => r.Depth == 2) && HackLog.Reels.Count >= 9, reach.Count.ToString());
         int pages = s.Story.Dossier.Count;
-        bool pulled = HackLog.Pull(s, reach[0]), twice = HackLog.Pull(s, reach[0]), deep = HackLog.Pull(s, HackLog.Reels.First(r => r.Depth == 7));
+        bool pulled = HackLog.Pull(s, reach[0]), twice = HackLog.Pull(s, reach[0]), deep = HackLog.Pull(s, HackLog.Reels.First(r => r.Depth == 9));
         Check("log: a reel is pulled once, files a page beside A.E.G.I.S.'s claim, and a deeper one stays out of reach",
             pulled && !twice && !deep && s.Story.Dossier.Count == pages + 1 && s.Story.Dossier[^1].Claim != "" && HackLog.Read(s) == 1 && s.Story.Has("log_" + reach[0].Id));
         var low = At("zero_point", "maw_down", "log_open");
-        Check("log: at the bottom every reel can be read, one or more for each layer", HackLog.Reels.All(r => HackLog.InReach(low, r)) && Enumerable.Range(2, 6).All(n => HackLog.Reels.Any(r => r.Depth == n)));
+        Check("log: at the bottom every reel can be read, one or more for each circle", HackLog.Reels.All(r => HackLog.InReach(low, r)) && Enumerable.Range(2, 8).All(n => HackLog.Reels.Any(r => r.Depth == n)));
         foreach (var r in HackLog.Reels) HackLog.Pull(low, r);
         Check("log: reading all of it opens the Unit 01 page and leaves everybody alive", HackLog.Read(low) == HackLog.Reels.Count && Lore.Open(low).Any(p => p.Id == "unit_01") && low.Living.Count() == 9);
         var order = StoryData.Order("LOG-SEAL");
@@ -152,11 +152,11 @@ public static class HelTests
             }
         }
         Check($"hel cards: all {met.Count} things met on the road, every way, and a way on with nothing aboard", bad.Count == 0 && met.Count == 11, string.Join("; ", bad.Take(5)));
-        Check("hel cards: two more things to meet in every layer below the trench", Road.All(id => met.Count(e => e.Missions.Contains(id)) == 2));
+        Check("hel cards: at least four things to meet in every circle below the trench", Road.All(id => RouteData.Encounters.Count(e => e.Missions.Contains(id)) >= 4));
         bool Follows(string mission, string scene, string flag) { var s = At(mission, flag); var c = s.TargetCard(); c.Options[^1].Apply(); return s.Events.Any(e => e.Title == s.Fill(StoryData.Event(scene).Title)); }
-        var hooks = new[] { ("furnace_steps", "four_return", "four_walking"), ("furnace_steps", "four_leave", "four_aboard"), ("salt_cistern", "vane_lamp", "aid_helped"), ("salt_cistern", "vane_dark", "aid_left"), ("salt_cistern", "fisher_asks", "fisher_told"), ("wire_choir", "fisher_goes", "fisher_aboard") };
+        var hooks = new[] { ("furnace_steps", "four_return", "four_walking"), ("furnace_steps", "four_leave", "four_aboard"), ("forgers_row", "vane_lamp", "aid_helped"), ("forgers_row", "vane_dark", "aid_left"), ("salt_cistern", "fisher_asks", "fisher_told"), ("wire_choir", "fisher_goes", "fisher_aboard") };
         var missing = hooks.Where(h => !Follows(h.Item1, h.Item2, h.Item3) || Follows(h.Item1, h.Item2, "nothing_at_all")).Select(h => h.Item2).ToList();
-        Check("hel cards: the people met on the way down come back a layer later, and only if they were met", missing.Count == 0, string.Join(" ", missing));
+        Check("hel cards: the people met on the way down come back further down, and only if they were met", missing.Count == 0, string.Join(" ", missing));
         Check("hel cards: nine more lines for the last card", TankSim.Afterwords.Count(a => a.requires.Any(r => r is "four_stood" or "four_at_yard" or "aid_helped" or "aid_left" or "fisher_stays" or "hollow_stood_down" or "reader_tape" or "log_sealed" or "log_open")) == 9);
     }
 
@@ -176,7 +176,7 @@ public static class HelTests
             seen.Add(kinds[0]);
         }
         Check("ladder: every layer below has contacts of its own, each with a picture and gun numbers", bad.Count == 0, string.Join("; ", bad));
-        Check("ladder: hollow Titans, battery trains, things with no plate, false hulls", seen.SequenceEqual(new[] { "HOLLOW TITAN", "BATTERY TRAIN", "NO-PLATE", "FALSE HULL", "FALSE HULL" }), string.Join(",", seen));
+        Check("ladder: scavengers, hollow Titans, battery trains, things with no plate, false hulls", seen.SequenceEqual(new[] { "SCAVENGER SWARM", "HOLLOW TITAN", "NO-PLATE", "NO-PLATE", "BATTERY TRAIN", "FALSE HULL", "FALSE HULL" }), string.Join(",", seen));
         var dread = ScopeMood.Shapes.Where(d => d.Id is "finger" or "ridge").ToList();
         Check("ladder: the biggest things are only ever bad air, and only from the cistern down or in the tar", dread.Count == 2 && new[] { "ash_plain", "titan_ranks", "foundry_steps", "wire_nave" }.All(g => dread.All(d => !d.Belongs(g))) && dread.All(d => d.Belongs("the_sump"))
             && UI.ScopeArt.Shapes.Values.All(sh => sh.File != "s_dread_finger" && sh.File != "s_dread_ridge"));
