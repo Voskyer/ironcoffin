@@ -22,7 +22,7 @@ public static class DataTests
             radio >= 35 && RadioData.All.All(x => x.Freq >= RadioSet.Min && x.Freq <= RadioSet.Max), $"{radio} written, {RadioData.All.Count} on the band");
         Check("data: events, Steward acts, end states, sightings and hatch openings are all present",
             events >= 60 && acts >= 9 && ends >= 6 && sights >= 20 && opens >= 8 && sounds >= 6, $"{events} events, {acts} acts, {ends} endings, {sights} sightings, {opens} openings");
-        Check("data: nine voices and every breakfast topic", voices == 9 && Briefing.Raised.All(CrewVoices.Topics.ContainsKey), $"{voices} voices, {topics} topics");
+        Check("data: eleven voices and every breakfast topic", voices == 11 && Briefing.Raised.All(CrewVoices.Topics.ContainsKey), $"{voices} voices, {topics} topics");
         Check("data: no M.O.T.H.E.R. anywhere in the writing", !Text().Contains("M.O.T.H.E.R"));
     }
 

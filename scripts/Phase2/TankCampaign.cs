@@ -11,7 +11,7 @@ public partial class TankScene
     static readonly (string who, string station)[] BattlePosts =
     {
         ("hale", "wartable"), ("okafor", "radar"), ("brandt", "cannon"), ("volkova", "cannon2"), ("kessler", "radio"),
-        ("reyes", "reactor"), ("novak", "coolant"), ("tanaka", "medbay"), ("pereira", "magazine"),
+        ("reyes", "reactor"), ("novak", "coolant"), ("tanaka", "medbay"), ("pereira", "magazine"), ("ashdown", Vetting.Rig), ("rook", Lab.Bench),
     };
     /// <summary>Where somebody runs when battle stations are called.</summary>
     public static string BattlePost(string who) => BattlePosts.FirstOrDefault(p => p.who == who).station;
@@ -74,7 +74,7 @@ public partial class TankScene
     /// <summary>The manual is open beside the deck: what it says next depends on what has just happened.</summary>
     void TickGuide(float dt)
     {
-        bool sheet = CareOpen || RadioOpen || DutyOpen || GunsOpen || LogOpen || PlanOpen || RouteOpen || IntercomOpen || ScopeOpen || FileOn != null;
+        bool sheet = CareOpen || RadioOpen || DutyOpen || GunsOpen || LogOpen || PlanOpen || LabOpen || RouteOpen || IntercomOpen || ScopeOpen || FileOn != null;
         Guide.Tick(Sim, Cycle.Phase, sheet || Incoming != null, dt);
         if (GunsOpen) Guide.Done(Sim, "guns");
         if (DutyOpen) Guide.Done(Sim, "duty");

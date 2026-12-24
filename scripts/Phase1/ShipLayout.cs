@@ -31,7 +31,7 @@ public static class ShipLayout
 
     public static readonly Vector2I CommanderSpawn = new(13, 14);
 
-    public static readonly Vector2I[] HatchSlots = { new(27, 7), new(28, 7), new(27, 9), new(28, 9), new(28, 8), new(27, 8), new(26, 7), new(26, 9), new(26, 8) };
+    public static readonly Vector2I[] HatchSlots = { new(27, 7), new(28, 7), new(27, 9), new(28, 9), new(28, 8), new(27, 8), new(26, 7), new(26, 9), new(26, 8), new(25, 8), new(25, 7) };
 
     /// <summary>The names of the rooms, painted on their floors.</summary>
     public static readonly (string label, Vector2 at)[] Rooms =
@@ -81,6 +81,8 @@ public static class ShipLayout
         "pereira" => new(6, 11),
         "novak" => new(24, 13),
         "kessler" => new(16, 3),
+        "ashdown" => new(8, 14),
+        "rook" => new(21, 11),
         _ => new(14, 8),
     };
 }

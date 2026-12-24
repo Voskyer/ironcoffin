@@ -30,10 +30,10 @@ public static class DutyTests
     public static void Pure()
     {
         var s = Quiet(501);
-        Check("crew: nine people aboard, each with a zone, and the three new ones among them", s.Humans.Count == 9 && s.Humans.Select(c => c.Id).Distinct().Count() == 9
+        Check("crew: eleven people aboard, each with a zone, and the three of v0.10 among them", s.Humans.Count == 11 && s.Humans.Select(c => c.Id).Distinct().Count() == 11
             && new[] { "pereira", "novak", "kessler" }.All(id => s.Humans.Any(c => c.Id == id)) && AutoDuty.WorkZones.All(z => s.Humans.Any(c => c.Zone == z)));
         Check("crew: nobody has an empty name, trait, flaw or belief, and no two beliefs are the same",
-            s.Humans.All(c => new[] { c.Name, c.Role, c.Trait, c.Flaw, c.Belief, c.Idle }.All(x => x != null) && c.Belief.Length > 5) && s.Humans.Select(c => c.Belief).Distinct().Count() == 9);
+            s.Humans.All(c => new[] { c.Name, c.Role, c.Trait, c.Flaw, c.Belief, c.Idle }.All(x => x != null) && c.Belief.Length > 5) && s.Humans.Select(c => c.Belief).Distinct().Count() == 11);
         Check("duty: every zone post is a real place on that zone's deck", AutoDuty.WorkZones.All(z =>
             AutoDuty.Jobs[z].All(id => TankLayout.BuildStations().Any(st => st.Id == id && st.Deck == z.Deck()))));
 
@@ -86,7 +86,7 @@ public static class DutyTests
         s.Rations = 24f; s.Pucks = 40f; s.Water = 80f; s.ContactChance = 0f; s.Heat = 35f;
         float hottest = 0f;
         for (int d = 0; d < 7 && !r.Over; d++) { r.Day(_ => OrderReply.Defy); hottest = Mathf.Max(hottest, s.Heat); s.Compliance = 60f; }
-        Check("duty: seven days without a single station order keep the core below the red line and everyone alive", !r.Over && s.Living.Count() == 9 && hottest < 85f && s.Hull > 50f,
+        Check("duty: seven days without a single station order keep the core below the red line and everyone alive", !r.Over && s.Living.Count() == 11 && hottest < 85f && s.Hull > 50f,
             $"alive {s.Living.Count()} hottest {hottest:0} rations {s.Rations:0.#} hull {s.Hull:0} stress {s.Living.Average(h => h.Stress):0} tired {s.Living.Average(h => h.Fatigue):0}");
     }
 

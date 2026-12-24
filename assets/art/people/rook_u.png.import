@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca2pir7jhv1rm"
-path="res://.godot/imported/seat_spare_b.png-0bbfdac54514bb275968449cd03abb44.ctex"
+uid="uid://b54pymkne2g28"
+path="res://.godot/imported/rook_u.png-28652752f57926f138d644af0fd49b39.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/props/seat_spare_b.png"
-dest_files=["res://.godot/imported/seat_spare_b.png-0bbfdac54514bb275968449cd03abb44.ctex"]
+source_file="res://assets/art/people/rook_u.png"
+dest_files=["res://.godot/imported/rook_u.png-28652752f57926f138d644af0fd49b39.ctex"]
 
 [params]
 

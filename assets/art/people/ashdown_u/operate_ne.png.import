@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1u421fwam2q6"
-path="res://.godot/imported/seat_spare_a.png-a6cb2d4f59bb9989483b72e3c698796f.ctex"
+uid="uid://dphvrxllm41v7"
+path="res://.godot/imported/operate_ne.png-2071066035233bb59443dfee637a506e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/props/seat_spare_a.png"
-dest_files=["res://.godot/imported/seat_spare_a.png-a6cb2d4f59bb9989483b72e3c698796f.ctex"]
+source_file="res://assets/art/people/ashdown_u/operate_ne.png"
+dest_files=["res://.godot/imported/operate_ne.png-2071066035233bb59443dfee637a506e.ctex"]
 
 [params]
 

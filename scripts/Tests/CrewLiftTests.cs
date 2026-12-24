@@ -96,14 +96,14 @@ public static class CrewLiftTests
         // everybody at once: four to a car, a queue at the gate, nobody on top of anybody
         bad.Clear();
         var all = t.Crew.Where(p => !p.Inert).ToList();
-        foreach (var p in all) { p.Forced = null; p.Zone = Zone.Engineering; p.Shift = ShiftKind.Day; p.PlaceAt(0, new Vector2I(8 + all.IndexOf(p) % 3, 9 + all.IndexOf(p) / 3)); }
+        foreach (var p in all) { p.Forced = null; p.Zone = Zone.Engineering; p.Shift = ShiftKind.Day; p.PlaceAt(0, new Vector2I(7 + all.IndexOf(p) % 4, 9 + all.IndexOf(p) / 4)); }
         t.Replan();
         int most = 0; bool queued = false;
         for (int i = 0; i < 80 * 30 && (i < 90 || all.Any(p => p.IsMoving || t.Car.Has(p))); i++)
         {
             t.Tick(Dt);
             most = Mathf.Max(most, t.Car.Aboard);
-            var waiting = all.Where(p => p.Deck == 0 && !t.Car.Has(p) && !p.IsMoving == false && p.Pos.DistanceTo(p.Cell) < 0.02f && p.Pos.DistanceTo(front) < 3.5f).ToList();
+            var waiting = all.Where(p => p.Deck == 0 && !t.Car.Has(p) && !p.IsMoving == false && p.Pos.DistanceTo(p.Cell) < 0.02f && p.Pos.DistanceTo(front) < 3.5f && p.Path.Any(n => n.Deck != 0)).ToList();
             queued |= waiting.Count >= 2;
             if (waiting.GroupBy(p => p.Cell).Any(k => k.Count() > 1)) bad.Add("two people wait on one cell");
             if (all.Any(p => CrewLift.Caged(p) && !t.Car.Has(p) && !p.IsMoving)) bad.Add("somebody stands in the shaft");

@@ -40,7 +40,7 @@ public static class TankSigns
         new(0, "mortar", "MORTAR", new(3, 12), Mount.Left, 2f), new(0, "mgport", "PORT\nBOLTER", new(4, 6), Mount.Left, 12f), new(0, "mgstar", "STBD\nBOLTER", new(13, 15), Mount.Left, 13f),
         new(0, SimBay.Id, "DRILL PODS", new(8, 11), Mount.Left, 4f, 2),
         // Deck 2: the counter front, the door of the medicine cupboard, the tiles over the basin
-        new(1, "replicator", "GALLEY", new(12, 9), Mount.Left, 14f), new(1, "medbay", "MEDBAY", new(4, 13), Mount.Left, 18f), new(1, "washroom", "WASH\nROOM", new(0, 8), Mount.Right, 44f),
+        new(1, "replicator", "GALLEY", new(12, 9), Mount.Left, 14f), new(1, "medbay", "MEDBAY", new(4, 13), Mount.Left, 18f), new(1, Lab.Bench, "SCIENCE", new(6, 5), Mount.Left, 10f), new(1, Vetting.Rig, "BRAIN\nSCAN", new(3, 8), Mount.Right, 3f), new(1, "washroom", "WASH\nROOM", new(0, 8), Mount.Right, 44f),
         // Deck 3
         new(2, "reactor", "CORE", new(7, 10), Mount.Left, 17f), new(2, "coolant", "COOLANT", new(13, 8), Mount.Left, 18f), new(2, "torpedo", "TORPEDOES", new(15, 12), Mount.Right, 40f, 2),
         new(2, "mgbelly", "BELLY\nGUN", new(3, 15), Mount.Left, 13f), new(2, "mines", "MINE\nCHUTE", new(2, 11), Mount.Left, 11f), new(2, "cbrn", "SUITS", new(2, 9), Mount.Left, 18f),

@@ -24,7 +24,7 @@ public static class CrewPoses
     public static readonly Dictionary<Vector2I, string> Seats = new()
     {
         [new(7, 8)] = "seat_hale", [new(6, 8)] = "seat_okafor", [new(8, 8)] = "seat_brandt", [new(9, 8)] = "seat_kessler", [new(5, 9)] = "seat_reyes",
-        [new(10, 9)] = "seat_tanaka", [new(6, 10)] = "seat_novak", [new(11, 10)] = "seat_pereira", [new(8, 11)] = "seat_volkova", [new(9, 11)] = "seat_spare_a", [new(7, 11)] = "seat_spare_b",
+        [new(10, 9)] = "seat_tanaka", [new(6, 10)] = "seat_novak", [new(11, 10)] = "seat_pereira", [new(8, 11)] = "seat_volkova", [new(9, 11)] = "seat_ashdown", [new(7, 11)] = "seat_rook",
         [new(12, 13)] = "seat_down_a", [new(12, 14)] = "seat_down_b", [new(12, 15)] = "seat_down_c",
     };
 
@@ -35,7 +35,7 @@ public static class CrewPoses
     };
 
     /// <summary>Access cells in the order the bunks are laid out in TankArt.</summary>
-    static readonly string[] BunkOrder = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "pereira", "novak", "kessler" };
+    static readonly string[] BunkOrder = { "hale", "okafor", "brandt", "reyes", "tanaka", "volkova", "pereira", "novak", "kessler", "ashdown", "rook" };
 
     /// <summary>The place at a station this person goes to first: their own bunk or stool.</summary>
     public static Vector2I? OwnPlace(string id, Station s)

@@ -56,6 +56,7 @@ public static class TravelTests
             ("intercom", () => Press(Key.I), () => _t.IntercomOpen, () => Press(Key.I)),
             ("gunnery log", () => Press(Key.G), () => _t.GunsOpen, () => Press(Key.G)),
             ("hull drawing", () => Press(Key.B), () => _t.PlanOpen, () => Press(Key.B)),
+            ("science sheet", () => { _t.Sim.March.Stations = false; Press(Key.J); }, () => _t.LabOpen, () => { Press(Key.J); _t.Sim.March.Stations = true; }), // shut on Mission 1, which is what this march is
             ("gunnery station", () => Press(Key.V), () => _t.ScopeOpen, () => _t.ToggleScope()),
             ("comms log", () => Press(Key.L), () => _t.RadioOpen && _t.ShowDossier, () => _t.ToggleRadio()),
             ("codex", () => Press(Key.K), () => _t.RadioOpen && _t.ShowCodex, () => _t.ToggleRadio()),
@@ -74,7 +75,7 @@ public static class TravelTests
             shut();
             if (up()) bad.Add($"{name} does not close");
         }
-        Check("travel: she keeps walking, step for step, with every one of eight menus open", bad.Count == 0, string.Join("; ", bad));
+        Check("travel: she keeps walking, step for step, with every one of ten menus open", bad.Count == 0, string.Join("; ", bad));
 
         float was = c.RoadPart;
         int noise = _t.Sim.Sights.Pings;

@@ -1,0 +1,203 @@
+{
+  "_readme": "v0.31 merge. The six people who come to the cargo lift (data/lab/recruits.json), added to the people of survivors.json so that cards may ask `survivor:bram=aboard` and THE ACCOUNT has a line for each one who was met. Read off the flags that Phase2/Lab/Vetting.cs already sets (recruit_<id>_met, _aboard, _left, _betrayed); nothing is stored here. A line says what happened, never what somebody is (lock 53).",
+  "survivors": [
+    {
+      "id": "bram",
+      "name": "Ottilie Bram",
+      "circle": 4,
+      "who": "breaker-yard welder",
+      "met": [
+        [
+          "recruit_bram_met"
+        ]
+      ],
+      "aboard": [
+        [
+          "recruit_bram_aboard",
+          "!recruit_bram_left"
+        ]
+      ],
+      "left": [
+        [
+          "recruit_bram_left"
+        ]
+      ],
+      "lost": [
+        [
+          "recruit_bram_betrayed"
+        ]
+      ],
+      "says": {
+        "met": "Ottilie Bram came up on the cargo lift, and we never said yes or no.",
+        "aboard": "Ottilie Bram is aboard, and eats at our table.",
+        "left": "Ottilie Bram did not stay. Last seen walking, alone.",
+        "lost": "We let Ottilie Bram in, and we were wrong."
+      }
+    },
+    {
+      "id": "wren",
+      "name": "Tobias Wren",
+      "circle": 4,
+      "who": "records clerk",
+      "met": [
+        [
+          "recruit_wren_met"
+        ]
+      ],
+      "aboard": [
+        [
+          "recruit_wren_aboard",
+          "!recruit_wren_left"
+        ]
+      ],
+      "left": [
+        [
+          "recruit_wren_left"
+        ]
+      ],
+      "lost": [
+        [
+          "recruit_wren_betrayed"
+        ]
+      ],
+      "says": {
+        "met": "Tobias Wren came up on the cargo lift, and we never said yes or no.",
+        "aboard": "Tobias Wren is aboard, and eats at our table.",
+        "left": "Tobias Wren did not stay. Last seen walking, alone.",
+        "lost": "We let Tobias Wren in, and we were wrong."
+      }
+    },
+    {
+      "id": "dray",
+      "name": "Casimir Dray",
+      "circle": 5,
+      "who": "pump hand",
+      "met": [
+        [
+          "recruit_dray_met"
+        ]
+      ],
+      "aboard": [
+        [
+          "recruit_dray_aboard",
+          "!recruit_dray_left"
+        ]
+      ],
+      "left": [
+        [
+          "recruit_dray_left"
+        ]
+      ],
+      "lost": [
+        [
+          "recruit_dray_betrayed"
+        ]
+      ],
+      "says": {
+        "met": "Casimir Dray came up on the cargo lift, and we never said yes or no.",
+        "aboard": "Casimir Dray is aboard, and eats at our table.",
+        "left": "Casimir Dray did not stay. Last seen walking, alone.",
+        "lost": "We let Casimir Dray in, and we were wrong."
+      }
+    },
+    {
+      "id": "acker",
+      "name": "Juno Acker",
+      "circle": 6,
+      "who": "radio tuner",
+      "met": [
+        [
+          "recruit_acker_met"
+        ]
+      ],
+      "aboard": [
+        [
+          "recruit_acker_aboard",
+          "!recruit_acker_left"
+        ]
+      ],
+      "left": [
+        [
+          "recruit_acker_left"
+        ]
+      ],
+      "lost": [
+        [
+          "recruit_acker_betrayed"
+        ]
+      ],
+      "says": {
+        "met": "Juno Acker came up on the cargo lift, and we never said yes or no.",
+        "aboard": "Juno Acker is aboard, and eats at our table.",
+        "left": "Juno Acker did not stay. Last seen walking, alone.",
+        "lost": "We let Juno Acker in, and we were wrong."
+      }
+    },
+    {
+      "id": "stroud",
+      "name": "Cpl. Edvin Stroud",
+      "circle": 7,
+      "who": "deserter from the batteries",
+      "met": [
+        [
+          "recruit_stroud_met"
+        ]
+      ],
+      "aboard": [
+        [
+          "recruit_stroud_aboard",
+          "!recruit_stroud_left"
+        ]
+      ],
+      "left": [
+        [
+          "recruit_stroud_left"
+        ]
+      ],
+      "lost": [
+        [
+          "recruit_stroud_betrayed"
+        ]
+      ],
+      "says": {
+        "met": "Cpl. Edvin Stroud came up on the cargo lift, and we never said yes or no.",
+        "aboard": "Cpl. Edvin Stroud is aboard, and eats at our table.",
+        "left": "Cpl. Edvin Stroud did not stay. Last seen walking, alone.",
+        "lost": "We let Cpl. Edvin Stroud in, and we were wrong."
+      }
+    },
+    {
+      "id": "lind",
+      "name": "Pia Lind",
+      "circle": 7,
+      "who": "cook's mate",
+      "met": [
+        [
+          "recruit_lind_met"
+        ]
+      ],
+      "aboard": [
+        [
+          "recruit_lind_aboard",
+          "!recruit_lind_left"
+        ]
+      ],
+      "left": [
+        [
+          "recruit_lind_left"
+        ]
+      ],
+      "lost": [
+        [
+          "recruit_lind_betrayed"
+        ]
+      ],
+      "says": {
+        "met": "Pia Lind came up on the cargo lift, and we never said yes or no.",
+        "aboard": "Pia Lind is aboard, and eats at our table.",
+        "left": "Pia Lind did not stay. Last seen walking, alone.",
+        "lost": "We let Pia Lind in, and we were wrong."
+      }
+    }
+  ]
+}

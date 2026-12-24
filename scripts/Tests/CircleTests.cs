@@ -56,7 +56,7 @@ public static class CircleTests
                 string said = card.Options[pick].Apply();
                 tried++;
                 if (said.Length < 30 || said.Contains('{')) bad.Add($"{e.Id}/{pick}: \"{said}\"");
-                if (s.Living.Count() != 9 || s.Hull <= 0f) bad.Add($"{e.Id}/{pick}: somebody is gone");
+                if (s.Living.Count() != s.Humans.Count || s.Hull <= 0f) bad.Add($"{e.Id}/{pick}: somebody is gone");
             }
         Check($"circles: every option of all {Mine.Count} scenes can be chosen and says something", bad.Count == 0 && Mine.Count >= 20 && tried >= 45, string.Join("; ", bad.Take(5)));
         bad.Clear();
@@ -73,7 +73,7 @@ public static class CircleTests
                 s.Medkits = s.Tapes = 3f;
                 var o = s.EncounterCard(e).Options[pick];
                 bool toGuns = e.Foe != "" && pick == 0; // the way to the gunnery station says nothing of its own
-                if (!o.Enabled || o.Apply() is { } said && (!toGuns && said.Length < 30 || said.Contains('{')) || s.Living.Count() != 9 || s.Hull <= 40f) bad.Add($"{e.Id}/{pick}");
+                if (!o.Enabled || o.Apply() is { } said && (!toGuns && said.Length < 30 || said.Contains('{')) || s.Living.Count() != s.Humans.Count || s.Hull <= 40f) bad.Add($"{e.Id}/{pick}");
             }
         }
         Check($"circles: all {met.Count} things met on the road and at halts, every way, and a way on with nothing aboard", bad.Count == 0 && met.Count >= 24, string.Join("; ", bad.Take(5)));

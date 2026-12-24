@@ -144,7 +144,7 @@ def seat(name, shape, pad, pad_dark):
 for name, shape, pad, dark in [("hale", "stool", "8a7443", "5a4a2c"), ("okafor", "crate", "4b5235", "2f3423"), ("brandt", "drum", "8a4726", "5e2f1c"),
                                ("reyes", "stool", "46586a", "2b3a48"), ("tanaka", "stool", "cdbf9c", "8a7443"), ("volkova", "crate", "666c6a", "363b3d"),
                                ("pereira", "crate", "cdbf9c", "8a7443"), ("novak", "drum", "a86a1c", "6b4414"), ("kessler", "stool", "363b3d", "16181a"),
-                               ("spare_a", "drum", "6f7750", "4b5235"), ("spare_b", "stool", "6e1718", "3a0d0e"),
+                               ("ashdown", "drum", "6f7750", "4b5235"), ("rook", "stool", "6e1718", "3a0d0e"),
                                ("down_a", "drum", "6b4414", "5a4a2c"), ("down_b", "stool", "5e2f1c", "3a1d14"), ("down_c", "crate", "8a7443", "5a4a2c")]:
     seat(name, shape, pad, dark)
 

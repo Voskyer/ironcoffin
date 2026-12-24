@@ -1,5 +1,5 @@
 {
-  "_readme": "v0.31. The account of the run: what is written in the ship's book once the descent has come to one of its ends, and brought up to date after every standing order walked since (Phase2/Route/Account.cs). For each circle whose mission was done the FIRST line of `says` whose `requires` all hold is used, so put the rarest first; the last of each has to be open. `also` adds one more sentence in the same way, or nothing. Then the people of data/lore/survivors.json, and the crew. %DAY%, %TOUR% and %ALIVE% are filled in.",
+  "_readme": "v0.31. The account of the run: what is written in the ship's book once the descent has come to one of its ends, and brought up to date after every standing order walked since (Phase2/Route/Account.cs). For each circle whose mission was done the FIRST line of `says` whose `requires` all hold is used, so put the rarest first; the last of each has to be open. `also` adds one more sentence in the same way, or nothing. Then the people of data/lore/survivors.json, and the crew. %DAY%, %TOUR%, %ALIVE% and %CREW% (everybody who came aboard as crew, the two scientists included) are filled in.",
   "account": {
     "title": "THE ACCOUNT",
     "source": "PALE ANCHOR, SHIP'S BOOK",
@@ -8,7 +8,7 @@
     "note": "There is room at the bottom of the page. That was done on purpose.",
     "walked": "Day %DAY%. Standing orders walked since the bottom: %TOUR%. Still going.",
     "people": "THE PEOPLE",
-    "crew": "Our own: %ALIVE% of 9.",
+    "crew": "Our own: %ALIVE% of %CREW%.",
     "lines": [
       {
         "circle": 1,
@@ -114,7 +114,7 @@
             "requires": [
               "kitchen_written"
             ],
-            "text": "There are nine sheets of paper pinned up on Deck 1, and an empty chair in all of them."
+            "text": "There is a sheet of paper from each of us pinned up on Deck 1, and an empty chair in all of them."
           },
           {
             "requires": [

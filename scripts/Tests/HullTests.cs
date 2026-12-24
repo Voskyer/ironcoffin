@@ -146,7 +146,7 @@ public static class HullTests
                 if (!Art.Exists(face) || Art.Tex(face).GetSize() != new Vector2(128, 128)) bad.Add($"{c.Id}/{m}: no 128px picture");
                 else if (m == CrewMood.Steady != (face == Art.PortraitOf(c))) bad.Add($"{c.Id}/{m}: shows {face}");
             }
-        Check("faces: all nine people have five painted moods beside the approved portrait, which is STEADY", people.Count == 9 && bad.Count == 0, string.Join("; ", bad.Take(4)));
+        Check("faces: all eleven people have five painted moods beside the approved portrait, which is STEADY", people.Count == 11 && bad.Count == 0, string.Join("; ", bad.Take(4)));
         var stranger = new CrewMember { Id = "nobody_yet", Name = "New Hand", Color = Colors.Gray };
         Check("faces: a mood nobody has painted falls back to the person's portrait, never to a blank", moods.All(m => MoodArt.FaceOf(stranger, m) == Art.PortraitOf(stranger))
             && CrewRoster.Stewards().All(u => moods.All(m => MoodArt.FaceOf(u, m) == Art.PortraitOf(u))));

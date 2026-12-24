@@ -76,6 +76,7 @@ public static class TankRenderer
         if (d == CrewPoses.Command) SimBay.Draw(t, people, list);
         TankSigns.Add(t, d, list);
         Passengers.Add(t, d, list);
+        Newcomers.Add(t, d, list);
         CrewLiftArt.Add(t, d, people, list);
         if (Rooms.Is(d)) RoomArt.Live(t, d, list);
         if (d == Outing.Deck) t.Outing?.DrawPeople(t, list);

@@ -15,7 +15,7 @@ public static class AutoDuty
     public static readonly Dictionary<Zone, string[]> Jobs = new()
     {
         [Zone.Command] = new[] { "radar", "scope", "radio", "terminal", "wartable", "cannon", "cannon2", "magazine", "mortar", "mgport", "mgstar" },
-        [Zone.Habitat] = new[] { "replicator", "medbay" },
+        [Zone.Habitat] = new[] { "replicator", "medbay", Lab.Bench, Vetting.Rig },
         [Zone.Engineering] = new[] { "reactor", "coolant", "mgbelly", "torpedo", "mines", "cbrn" },
     };
 
@@ -33,6 +33,7 @@ public static class AutoDuty
         ["hale"] = new[] { "terminal", "wartable", "radio" }, ["okafor"] = new[] { "radar", "radio" }, ["brandt"] = new[] { "cannon", "scope", "cannon2", SimBay.Id },
         ["kessler"] = new[] { "radio", "mgport", "mgstar" }, ["reyes"] = new[] { "reactor", "coolant", "torpedo", CargoLift.Id }, ["novak"] = new[] { "coolant", "reactor", CargoLift.Id, "mgbelly" },
         ["tanaka"] = new[] { "medbay" }, ["volkova"] = new[] { "replicator", "magazine", "cannon2" }, ["pereira"] = new[] { "replicator" },
+        ["ashdown"] = new[] { Vetting.Rig, "medbay" }, ["rook"] = new[] { Lab.Bench, "replicator" },
     };
 
     /// <summary>How well someone fits a post: 3 = their trade, down to 0.</summary>
@@ -67,6 +68,7 @@ public static class AutoDuty
             "magazine" => s.CanPack && s.Shells < 6f ? 42f : fight && !s.SilentRunning && s.Shells >= 1f ? 50f : 0f,
             SimBay.Id => SimBay.Need(s),
             CargoLift.Id => s.Lift.Working && s.Lift.Reached && !fight && !s.SilentRunning ? 63f : 0f,
+            Lab.Bench => s.Lab.Need, Vetting.Rig => s.Vetting.RigNeed,
             "cbrn" => s.SuitDays <= 0 ? 38f : 0f,
             _ => 0f,
         };

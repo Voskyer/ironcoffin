@@ -189,7 +189,7 @@
         {
           "label": "HAVE EVERYBODY WRITE DOWN WHAT THEY SEE",
           "hint": "-1 stress",
-          "text": "Nine sheets of paper, nine kitchens. Okafor pins them up side by side. The only thing that is in all nine is an empty chair, and in every one of them it is the chair nearest the door.",
+          "text": "A sheet of paper each, and no two kitchens alike. Okafor pins them up side by side. The only thing that is in all of them is an empty chair, and in every one of them it is the chair nearest the door.",
           "effects": {
             "crew": {
               "stress": -1
@@ -201,8 +201,8 @@
               "kind": "LOG",
               "id": "lit_kitchen",
               "source": "THE BLIND TRENCH, BY SCOPE",
-              "title": "Nine kitchens",
-              "text": "One lit room on the trench floor. Nine of us looked at it and wrote down nine different rooms. All nine have a chair kept empty by the door.",
+              "title": "A kitchen each",
+              "text": "One lit room on the trench floor. Each of us looked at it and wrote down a different room. Every one has a chair kept empty by the door.",
               "claim": "NOTHING IS BUILT BELOW THE SHELF.",
               "note": "It had everything except whoever the chair was for."
             }
@@ -398,7 +398,7 @@
         {
           "label": "LET IT FINISH, AND LAY THE TABLE FOR FORTY",
           "hint": "-3 pucks, +6 rations, -3 stress",
-          "text": "Nine people sit down among forty plates. It ought to be horrible. {survivor} says a few words to the empty places, mostly about the tea. The machine makes the fortieth, rings its little bell and switches itself off, and has not done it since.",
+          "text": "We sit down among forty plates. It ought to be horrible. {survivor} says a few words to the empty places, mostly about the tea. The machine makes the fortieth, rings its little bell and switches itself off, and has not done it since.",
           "requires": [
             "pucks>=3"
           ],
@@ -827,7 +827,7 @@
               "title": "The memorandum in the out tray",
               "text": "An office with nine desks, shut ten years ago in a hurry. One memorandum was never sent. It says that the thing does what it was asked, and that nobody should have asked it.",
               "claim": "COMMAND IS AWARE OF YOUR POSITION.",
-              "note": "Nine desks. Nine of us. Okafor does not think that is a coincidence, and would like it to be."
+              "note": "Nine desks. Nine names on our crew list. Okafor does not think that is a coincidence, and would like it to be."
             }
           }
         },
@@ -1290,7 +1290,7 @@
         {
           "label": "ASK WHO HAS BOUGHT PAPERS WITH OUR NAMES ON THEM",
           "hint": "-1 fuel. She keeps a book",
-          "text": "She does. There are nine orders in it, one for each of us, all from the same buyer. The buyer paid in shells stamped with our own hull number. 'I thought that it was you,' says Crewe. 'It said it was you. It had a lovely voice.'",
+          "text": "She does. There are nine orders in it, one for each name on our crew list, all from the same buyer. The buyer paid in shells stamped with our own hull number. 'I thought that it was you,' says Crewe. 'It said it was you. It had a lovely voice.'",
           "requires": [
             "fuel>=1"
           ],

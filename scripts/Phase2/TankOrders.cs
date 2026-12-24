@@ -115,7 +115,7 @@ public partial class TankScene
         if (ScopeOpen) { CloseScope(); Sfx?.Play("toggle", -6f); return; }
         if (!AtInstruments) return;
         if (!Scope.Raise()) { Refuse(Scope.Refusal); return; }
-        CareOpen = RadioOpen = DutyOpen = GunsOpen = LogOpen = PlanOpen = RouteOpen = IntercomOpen = false;
+        CareOpen = RadioOpen = DutyOpen = GunsOpen = LogOpen = PlanOpen = LabOpen = RouteOpen = IntercomOpen = false;
         CloseFile();
         ScopeOpen = true;
         Sfx?.Play("servo", -8f, 0.7f);
@@ -128,7 +128,7 @@ public partial class TankScene
     // ---------- Things the Commander does in person (nobody selected, during planning) ----------
     public void Use(Station s)
     {
-        if (s == null || !AtInstruments || !Planning && s.Id is not ("radio" or "scope" or "radar" or "wartable" or "terminal")) return;
+        if (s == null || !AtInstruments || !Planning && s.Id is not (Lab.Bench or Vetting.Rig or "radio" or "scope" or "radar" or "wartable" or "terminal")) return;
         if (Sim.Story.Locked.Contains(s.Id)) { Open("bulkhead_sealed"); return; }
         switch (s.Id)
         {
@@ -137,6 +137,7 @@ public partial class TankScene
             case "terminal" when Sim.OnRange: OpenReport(); break;
             case "terminal" when HackLog.Known(Sim): ToggleLog(); break;
             case "wartable": ToggleRoute(); break;
+            case Lab.Bench or Vetting.Rig: ToggleLab(); break;
             case CargoLift.Id when Sim.AtStations: Refuse(NotYet); break;
             case CargoLift.Id: Interrupt(Sim.Lift.Card()); break;
             case "hullhatch" when Sim.AtStations: Refuse(NotYet); break;
@@ -220,8 +221,9 @@ public partial class TankScene
             .FirstOrDefault(c => (Iso.ToScreen(c.Anim.At) + new Vector2(0, -16 - c.Anim.Lift)).DistanceTo(world) < 22f);
         if (hit is { Deactivated: true }) { if (Planning && !CareOpen) InspectBay(); return; }
         if (hit != null) { Select(hit); return; }
-        if (!AtInstruments || CareOpen || DutyOpen || GunsOpen || LogOpen || PlanOpen || RouteOpen || IntercomOpen) return;
+        if (!AtInstruments || CareOpen || DutyOpen || GunsOpen || LogOpen || PlanOpen || LabOpen || RouteOpen || IntercomOpen) return;
         if (Selected == null && Phase2.Passengers.Under(this, world) is { } guest) { Interrupt(Phase2.Passengers.Card(Sim, guest)); return; }
+        if (Selected == null && Newcomers.Under(this, world) is { } stranger) { Interrupt(Newcomers.Card(Sim, stranger)); return; }
         var cell = Iso.ToCell(world);
         var grid = Decks[CurrentDeck];
         var st = TankLayout.StationAt(Stations, CurrentDeck, cell, grid)

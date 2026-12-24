@@ -58,7 +58,7 @@ public static class MercyBook
     /// <summary>Who the Commander would take along: the ones who can cut, carry and mend first.</summary>
     public static string[] Party(TankSim s)
     {
-        string[] order = { "reyes", "tanaka", "brandt", "novak", "volkova", "kessler", "okafor", "pereira" };
+        string[] order = { "reyes", "tanaka", "brandt", "novak", "volkova", "kessler", "okafor", "pereira", "ashdown", "rook" };
         return order.Where(id => s.Living.Any(c => c.Id == id)).Take(2).ToArray();
     }
 

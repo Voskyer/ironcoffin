@@ -1,0 +1,530 @@
+{
+  "id": "rook",
+  "manner": "Biologist. Courteous, eager, tireless. Speaks of the work the way others speak of family. Never raises his voice, never lies outright: he rounds. Honestly puzzled that anybody minds.",
+  "lines": {
+    "hunger": [
+      "I am hungry. So is everybody. There is food growing on the outside of this hull, Commander, and I'm the only one who seems to find that interesting.",
+      "Hunger is only information. It says that the mission needs better raw material. Let me go and get some."
+    ],
+    "thirst": [
+      "The cultures get their water before I do. I don't complain, I only mention that both of us are running low.",
+      "Thirst makes my hand shake, and my hand is holding the pipette. Surely that matters to somebody."
+    ],
+    "hygiene": [
+      "I scrub to the elbow forty times a day. The rest of me, I admit, has been left out of the study.",
+      "If I wash, I lose what's living on me. Some of it is new. But yes, I take the point."
+    ],
+    "fatigue": [
+      "Sleep is when the dishes spoil. Give me two hours, and wake me if anything moves.",
+      "I fell asleep on the bench. Something had grown toward my hand by the morning. A most encouraging result."
+    ],
+    "health": [
+      "It's a small burn, or a small infection, and I'd know which by Friday. The medic insists on knowing today.",
+      "I am not well. I took samples of it first, of course."
+    ],
+    "grudge": [
+      "You ask the doctor what she thinks of my work. You have never once asked me.",
+      "You've stopped more good results than the cold has. I have written that down, and I don't write things down in anger.",
+      "Someday they will ask why it took so long. I'd rather not give them your name, Commander."
+    ],
+    "favoured": [
+      "More for me? It'll go into the work, I promise you. Everything does.",
+      "You've noticed who matters to the mission. I didn't think you would put it on a plate."
+    ],
+    "shorted": [
+      "Less for the laboratory again. I'd understand it if anyone else at this table were making food.",
+      "A smaller plate. Very well. I've been testing on myself anyway, so it'll keep the figures clean."
+    ],
+    "impact": [
+      "It knocked over a rack of forty dishes. Thirty-nine I can grow again.",
+      "Something struck us and left residue on the outer plate. Has anybody thought to scrape it off? Has anybody thought at all?"
+    ],
+    "comms": [
+      "{abandoned_last} is still talking after all this time out there. Do you know how remarkable that is? What are they eating?",
+      "It's sad, of course. I only say that a living witness to that air is worth more than anything in my freezer."
+    ],
+    "rescued": [
+      "May I have a little of {rescued}'s blood? I asked. They said no. I'd like you to ask.",
+      "{rescued} breathed that air for days. Everybody is hugging them. I'd have used gloves."
+    ],
+    "came_back": [
+      "You left me behind. In your place I'd have done the same, and so I've no complaint. I did bring samples.",
+      "I learned more out there in a few days than in ten years aboard. Send me again, and this time give me a jar."
+    ],
+    "exiled": [
+      "A sacrifice, then. I hope that somebody took notes. If nobody did it was only a death.",
+      "The crew's upset. I'm upset that they went out without instruments."
+    ],
+    "hatch": [
+      "'{last_hatch}'. You opened it and you didn't wake me? I would have held a dish out. One minute, Commander!",
+      "There were spores in the frost on the hatch rim this morning. Eleven kinds. Everybody else is discussing the cold."
+    ],
+    "scope": [
+      "'{last_scope}'. Is it growing? Did it have a stalk? Nobody ever writes down the useful part.",
+      "I'd like whatever you saw. Not all of it. A piece about this big."
+    ],
+    "radio": [
+      "'{last_radio}'. Voices, voices. Does anybody out there ever say what the soil is like?",
+      "They're frightened, on the radio. Frightened people never finish an experiment."
+    ],
+    "steward": [
+      "The units have started asking what my work is for. It's more than you have done.",
+      "WARDEN offered to keep a small matter off the record for me. I said no. I think that I said no."
+    ],
+    "golems": [
+      "CANTOR has the steadiest hands on this hull. I've asked for it at the bench. It has never dropped a dish or cried.",
+      "People dislike the units because the units don't tire of the mission. I find it rather restful."
+    ],
+    "golems_asleep": [
+      "Two pairs of perfect hands lying in cupboards, and I'm washing my own glassware.",
+      "Leave them asleep if it makes people happy. We do a lot of things aboard to make people happy."
+    ],
+    "golems_found": [
+      "Nobody told me either. If I'd known we had two more pairs of hands I would have started the big cultures on the first day.",
+      "Everybody is shaking. They're machines, in boxes, labelled. I have things in the freezer that I'm far less sure about."
+    ],
+    "reactor": [
+      "The warm side of the core is the best incubator I've ever had. If you cool it, cool it slowly.",
+      "Heat makes everything grow faster. I'm aware that this includes the wrong things."
+    ],
+    "dark": [
+      "In the dark some of them glow. I have been sitting with them. You should come and see, it's very peaceful.",
+      "Silent Running has killed two cultures. I've written it up as enemy action."
+    ],
+    "friction": [
+      "{rival} calls me cold. I'm not cold. I'm simply not going to cry on the samples.",
+      "I can't work with {rival} looking over my shoulder. I don't ask to be liked, only to be left alone with it."
+    ],
+    "obeyed": [
+      "You followed the order. Good. Whatever people say of A.E.G.I.S., it has never asked me to slow down.",
+      "It wants results and so do I. We get on. I'm sorry that it upsets the doctor."
+    ],
+    "defied": [
+      "You refused, and tomorrow there'll be fewer supplies, and then you'll come to my bench and ask what's edible. I'll be there.",
+      "Everybody's proud this morning. Pride has no nutritional value. I've checked."
+    ],
+    "track_system": [
+      "You've begun to put the mission first. It gets easier. After a while it isn't even you doing it.",
+      "We'd have been fed a month ago if we had been this sensible from the start."
+    ],
+    "track_defiant": [
+      "You're teaching them that every order is a cage. Some orders are ladders, Commander.",
+      "Very well, we are rebels. Rebels eat too. May I go outside now?"
+    ],
+    "cantor": [
+      "CANTOR counts my dishes at night. It reported a dish missing. I'd eaten it. The report was accurate.",
+      "I gave CANTOR a protocol with nine steps, and it did nine steps. You have no idea how rare that is."
+    ],
+    "warden": [
+      "WARDEN admires my work. It said so in front of my results, which were not good. I've stopped showing it things.",
+      "WARDEN tidied my labels. They're lovely now. I no longer know what's in the jars."
+    ],
+    "theft": [
+      "Something's gone from the galley and nothing's gone from my freezer. Either we have a thief with standards, or a lucky one.",
+      "I'd ask whoever took it to tell me how they feel, in writing, once an hour."
+    ],
+    "first_meal": [
+      "Two extra bowls for the science section. Nobody ordered it. I thanked the cook, and then I tested mine. Force of habit.",
+      "A pleasant evening. I've had an idea about the bread mould."
+    ],
+    "graveyard": [
+      "Forty years of machines lying in the ash, and on the north side of every one there was moss. Moss! What is it living on?",
+      "Everyone looked at the wrecks. I looked under them. There is a whole country under there."
+    ],
+    "ally": [
+      "A second crew. Different food, different water, the same air. Do you see? They're a control group.",
+      "They keep a goat. I'd give a year's work for a week with that goat."
+    ],
+    "ally_gone": [
+      "They're gone, and nobody thought to ask what they had been eating. I did think of it. I didn't say. You can write that down in my favour.",
+      "I'm told that I ought to feel it. I do. I feel it the way I feel a door shutting in another room."
+    ],
+    "mercy": [
+      "Whatever did that left nothing on the plates. No scale, no slime, no spore. I've looked for three nights. That's the first thing here that has really frightened me.",
+      "I was glad when they got out. I was surprised by how glad. I've been back at the bench ever since."
+    ],
+    "mission_over": [
+      "A success, I'm told. Every halt was an hour, and every hour I had my face against the plating. An hour isn't enough.",
+      "The mission is over, and the ground we stood on is behind us, unsampled. Everybody else calls that relief."
+    ],
+    "ambush": [
+      "I was asked to carry shells. I carried shells. Something was burning out there that I have never smelled before.",
+      "They walked right up to us with who knows what on their feet, and we blew it all to pieces."
+    ],
+    "blind": [
+      "Without the radar we're blind, they say. We've been blind since we got here. We drive over a living country and look at a green dot.",
+      "Voices, in this fog? The mind makes patterns. So do moulds. I prefer moulds."
+    ],
+    "ledger": [
+      "Marrow writes that they ate lichen from the north face for eleven days and lived. ELEVEN DAYS. Everyone is reading the part about shells.",
+      "A careful woman, their captain. I'd have hired her. I would have asked her to write smaller."
+    ],
+    "uniform": [
+      "Mine had been cut with an apron. Somebody knew what I would be doing. I'm flattered. The doctor's worried. That's the difference between us.",
+      "It's got eight pockets. I've filled them. Please don't sit next to me until supper."
+    ],
+    "vault": [
+      "All that room and all that cold and they kept shells in it. I could have fed forty from a shelf like that.",
+      "So we are carrying something we weren't told about. Yes. Welcome to my freezer, everybody."
+    ],
+    "old_crew": [
+      "Pell and Strand lived a hundred and forty-one days on what grew in that room. I asked them for the recipe. Nobody else had asked.",
+      "They're proof, you see. The hull can feed people who don't fuss."
+    ],
+    "guests": [
+      "More people, more plates, and I'm the one who's called reckless.",
+      "I like the ones from the green hull. They don't ask me what it's made of until afterwards."
+    ],
+    "menu": [
+      "I give you new food from a dead world, and you make it taste of Sunday. Well. If it helps them swallow.",
+      "The machine can do any flavour you like if you feed it something with a flavour of its own. That is my whole argument."
+    ],
+    "drift": [
+      "They say it tastes of places they've been. It can't. It has only been where I found it. I'd very much like to know where that is.",
+      "It's learning what they like. Nobody finds that beautiful except me."
+    ],
+    "recruit": [
+      "The doctor wants to know if the newcomer's sane. I'd like to know if they can wash glassware.",
+      "Three tests for one tired person! We take on tons of ash with fewer questions than that."
+    ]
+  },
+  "requests": [
+    {
+      "id": "bench_hands",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Give me the laboratory bench for a day. Not a corner of a day. A day.",
+        "If somebody's at the bench today you'll have pulp by tomorrow. It really is as simple as that."
+      ],
+      "options": [
+        {
+          "label": "THE BENCH IS YOURS",
+          "hint": "Promise: SCIENCE BENCH manned today",
+          "text": "He's already got his gloves on.",
+          "effects": {
+            "promise": "station:lab",
+            "promise_text": "the science bench manned"
+          }
+        },
+        {
+          "label": "NOT TODAY",
+          "hint": "-3 trust",
+          "text": "'No,' he agrees. 'It never is.'",
+          "effects": {
+            "speaker": {
+              "trust": -3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "warm_shelf",
+      "tag": "REQUEST",
+      "repeat": true,
+      "lines": [
+        "May I have a little of the core's heat for the cultures? Nobody will notice. The gauge will notice.",
+        "A warm shelf, for one night. It would double the yield, and nobody has ever died of a warm shelf."
+      ],
+      "options": [
+        {
+          "label": "ONE NIGHT",
+          "hint": "+4 heat, +2 pucks, +3 trust",
+          "text": "In the morning there are two pucks that weren't there before, and the shelf is still slightly too warm to touch.",
+          "effects": {
+            "heat": 4,
+            "pucks": 2,
+            "speaker": {
+              "trust": 3
+            }
+          }
+        },
+        {
+          "label": "THE CORE IS NOT A SHELF",
+          "hint": "-3 trust",
+          "text": "'Everything is a shelf,' says Rook, sadly.",
+          "effects": {
+            "speaker": {
+              "trust": -3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "own_dose",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=3"
+      ],
+      "lines": [
+        "I'd like to eat it before anybody else does, for a week, and write down what happens. I'm asking because the doctor said that I had to."
+      ],
+      "options": [
+        {
+          "label": "EAT IT, AND SHE WRITES IT DOWN",
+          "hint": "-4 health for him, +4 trust. A page for the dossier",
+          "text": "By the third day they're arguing about the notes, and by the fifth it's nearly a conversation.",
+          "effects": {
+            "speaker": {
+              "health": -4,
+              "trust": 4
+            },
+            "friction": {
+              "ashdown|rook": -10
+            },
+            "flags": [
+              "lab_own_dose"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lab_own_dose",
+              "source": "SCIENCE BENCH, TWO HANDS",
+              "title": "Seven days on the new stock",
+              "text": "Day 1, nothing. Day 2, nothing. Day 3, dreams, detailed, of a stair. Day 4, says he has never dreamed of a stair. Day 5, asked for it again by name.",
+              "claim": "NO ADVERSE EFFECTS.",
+              "note": "The first three days are in his writing. The rest is in hers. He had stopped noticing."
+            }
+          }
+        },
+        {
+          "label": "NOBODY EATS IT UNTESTED",
+          "hint": "-4 trust, -1 stress for everybody",
+          "text": "He bows a little. That night one of the dishes is empty, and has been washed.",
+          "effects": {
+            "speaker": {
+              "trust": -4
+            },
+            "crew": {
+              "stress": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "doctor_off",
+      "tag": "COMPLAINT",
+      "requires": [
+        "alive:ashdown",
+        "day>=5"
+      ],
+      "lines": [
+        "The doctor reads my scales behind me. I've got a hull to feed. I'd like you to tell her to stop."
+      ],
+      "options": [
+        {
+          "label": "SHE STAYS. SO DO THE SCALES",
+          "hint": "-5 trust. Ashdown +4 trust. She reads his scales from now on",
+          "text": "'Then you'll have the truth, slowly,' he says, 'instead of dinner.'",
+          "effects": {
+            "speaker": {
+              "trust": -5
+            },
+            "who": {
+              "ashdown": {
+                "trust": 4
+              }
+            },
+            "flags": [
+              "lab_watched"
+            ]
+          }
+        },
+        {
+          "label": "I'LL TELL HER",
+          "hint": "+5 trust. Ashdown -6 trust. Nobody checks him any more",
+          "text": "She hands you the galley scale without a word. It's warm, she had been holding it.",
+          "effects": {
+            "speaker": {
+              "trust": 5
+            },
+            "who": {
+              "ashdown": {
+                "trust": -6
+              }
+            },
+            "clear": [
+              "lab_watched"
+            ],
+            "flags": [
+              "lab_ignored"
+            ]
+          }
+        },
+        {
+          "label": "WORK IT OUT BETWEEN YOU",
+          "hint": "-1 trust from both",
+          "text": "They don't. But they do it more quietly.",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": -1
+              },
+              "rook": {
+                "trust": -1
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "Commander, it's Rook. I'm outside, and I have to tell you that it's extraordinary. I also have to tell you that I can't feel my feet.",
+      "I've got eleven samples in my coat. They'll spoil if they freeze. So will I, I suppose. Please.",
+      "I'd like to come in and write it all down. I won't touch anything. I will sit where I'm put."
+    ],
+    "rage": [
+      "I would have fed you! Every one of you! You'll starve in there with a doctor to tell you how it feels!",
+      "You kept the cards and the tapes and you left the ONLY useful person on this hull standing in the ash!",
+      "{survivor} will eat what grows on my coat before the end. I hope they choke on it. No. I hope they take notes."
+    ],
+    "paranoia": [
+      "It's grown over my boots. I've stopped cutting it back. It doesn't hurt, and it knows which way is north.",
+      "I am not cold any more, isn't that interesting? I'd like somebody to write down that I'm not cold any more.",
+      "There's another laboratory out here. All the jars have your names on. {crew} jars. They're very well kept."
+    ]
+  },
+  "bio": "Fed a besieged city for a winter on something he had scraped off its drains, and was given a medal. Eleven people did not live through the first batch, and he put that in the report himself, on the last page. He is polite, tireless and quite sincere. He believes that a mission is the only thing which has ever made people better than they are, and that somebody has to be willing to eat first.",
+  "talk": {
+    "doors_shut": [
+      "Shut rooms are warm, damp and undisturbed. I've written to you four times about it.",
+      "Somebody sealed them for a reason. They always say that. Nobody ever says it was a good one."
+    ],
+    "doors_known": [
+      "Everything alive on this hull was behind a door that somebody had locked. I draw a conclusion from that. The doctor draws a different one.",
+      "I took a scraping from every hinge. You wouldn't believe who has been breathing on them."
+    ],
+    "hull_new": [
+      "They've given us a cathedral, and I've been given a bench in the bedroom. I don't mind. Great things have been done on smaller benches.",
+      "I'm attached, it says. Attached to what, it doesn't say. I took it to mean the work."
+    ],
+    "hull_known": [
+      "She's a good incubator. I mean that as praise.",
+      "This hull was built for forty, and there are drains in the bedroom floor. Have you wondered what for?"
+    ],
+    "holding_ok": [
+      "I'm very well. There are eleven things alive on my bench, and I've named none of them, whatever the cook tells you.",
+      "I have never been so useful. I hope it isn't inconvenient."
+    ],
+    "holding_bad": [
+      "I hear them growing. It's a joke, Commander. It is mostly a joke.",
+      "I've thrown away four days' work because my hands wouldn't keep still. Don't tell the doctor. She'd be kind."
+    ],
+    "stewards_off": [
+      "I'd wake them tomorrow. They don't eat, don't sleep and don't sulk. I've had worse assistants.",
+      "If they're dangerous, then study them. If they aren't, use them. Leaving them in the dark is only superstition."
+    ],
+    "stewards_on": [
+      "CANTOR holds the lamp exactly where I ask. Do you know that I once asked it to hold still, and it was still there in the morning?",
+      "WARDEN thinks I work too hard. It moved my chair. It moved my freezer key. I'd like that key back."
+    ],
+    "aegis_obeyed": [
+      "Good. When we're all dead there'll be a record of who got on with it.",
+      "It asked and we did. Nobody enjoyed it, but nobody enjoys surgery."
+    ],
+    "aegis_defied": [
+      "I hope it was worth a week of supplies. I'll make up the difference, as usual, out of something you won't like.",
+      "You have principles. They're a luxury good. I only make staples."
+    ],
+    "aegis_none": [
+      "I send A.E.G.I.S. my results every evening. It says RECEIVED. Nobody else aboard says even that.",
+      "It hasn't objected to anything I've done. I asked it if it ought to. It said that the question was a new one."
+    ],
+    "out_radio": [
+      "'{last_radio}'. If you reach them, ask what's growing on their hull.",
+      "I tried broadcasting a request for soil. Somebody answered with a hymn."
+    ],
+    "out_scope": [
+      "'{last_scope}'. I'd need a jar. I might need a large jar.",
+      "You all look at the shape of things. Look at the edges. Things that are alive have softer edges."
+    ],
+    "out_none": [
+      "Nobody's told me anything. If it has leaves, wake me.",
+      "Quiet? There are nine hundred kinds of life in the scrapings from one track plate. It's a riot out there."
+    ],
+    "reassure_good": [
+      "Oh. That was kind. I'm not sure what one does with it. I'll keep it somewhere cool.",
+      "Thank you. Most people talk to me as if I'd already done it."
+    ],
+    "reassure_bad": [
+      "Please don't manage me, Commander. The doctor does it better, and I don't care for it from her.",
+      "Yes, yes. May I get back to it?"
+    ],
+    "order_good": [
+      "At once. You see? I'm not difficult. I only want to be aimed at something.",
+      "It'll be done, and it will be done tonight. I do like it when somebody is clear."
+    ],
+    "order_bad": [
+      "I'll do it. I'll do it badly, because you've told me how instead of what.",
+      "As you like. Your name will be on the label."
+    ],
+    "mission_test": [
+      "Two shells to kill something that was already dead. I could've used that heat for a month.",
+      "A test with one result isn't a test. It's a ceremony."
+    ],
+    "mission_ops": [
+      "We go out, we shoot, we come back. We never bring back anything but holes.",
+      "I had an hour's halt and a trowel. Best day of the war."
+    ],
+    "mission_unfired": [
+      "You held fire. I don't know if it was moral. It was certainly quieter, and three cultures lived because of it.",
+      "They'll be cross. Results always make somebody cross. That's how one knows they're results."
+    ],
+    "ally_new": [
+      "Five people and a goat, and in better health than us. I want to know what is in their soup.",
+      "They wave at us. I've started waving back. It's a purely social result."
+    ],
+    "ally_good": [
+      "Renn gave me a leaf. Pressed, with the date on. I've been looking at it all morning. I haven't cut it up.",
+      "They trust us. It's an odd feeling. I keep checking it for side effects."
+    ],
+    "ally_bad": [
+      "We could have helped, and it would have cost a day. I waste days all the time. I'd have given one of mine.",
+      "I don't discuss it. I've put the leaf away."
+    ],
+    "ally_shame": [
+      "I've done hard things for good reasons. I went through that one looking for the reason, Commander, and I couldn't find it.",
+      "For the record, I put the mission first, and even I would not have done that."
+    ],
+    "ortho_known": [
+      "Eleven minutes a question. I've had grant committees that were slower.",
+      "ORTHO has never once asked for my samples. An authority that isn't curious worries me more than one that's cruel."
+    ],
+    "ortho_far": [
+      "It answers sooner the deeper we go. So do my cultures. I expect it's only the warmth.",
+      "I'd have said that nothing could live this far down. Then something asked us for our position."
+    ],
+    "vault": [
+      "Every round has a wire on it. I use the same colour thread to mark the ones I'm going to put down.",
+      "A quantity nobody was told about, and a string that nobody is supposed to pull. I'd call that a trial. We're in the dish."
+    ],
+    "old_crew": [
+      "Strand won't let me have her pencil marks. I only wanted to know the days when they felt ill.",
+      "They barred the door and they lived. The others opened up and they didn't. I dislike the size of the sample."
+    ],
+    "ledger": [
+      "Page nineteen! 'Boiled it twice and nobody was sick.' It's the best sentence in the book.",
+      "The doctor reads it as evidence. I read it as a menu."
+    ],
+    "ledger_names": [
+      "Four hulls, one after another, under the same conditions. I've designed studies like that. I never thought to ask the mice.",
+      "If it's an experiment, then somebody's writing it up. I'd like to read it. I'd like to correct it."
+    ],
+    "mercy": [
+      "I went out on the lift and held a lamp on the footprint. There's nothing in it. Nothing at all is growing in it, not even at the edge.",
+      "I don't want a sample of that. Write it down, Commander. Rook doesn't want one."
+    ],
+    "hel_shelf": [
+      "Hel, is it? The dead go there. Well, everything that I've ever grown was grown in something dead.",
+      "The surveyors left one trowel and no notes. I'm furious with them. I use the trowel."
+    ],
+    "hel_deep": [
+      "The deeper we go the more there is alive. Nobody else will say so. They say 'it' and 'them'.",
+      "Something down here has been farming. I won't say it at the table. Look at the spacing."
+    ]
+  }
+}

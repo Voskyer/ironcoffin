@@ -1,0 +1,523 @@
+{
+  "id": "ashdown",
+  "manner": "Psychiatrist, sixty, warm and dry. Asks more than she tells. Weighs everything, crates and people, and says plainly when a figure is wrong. Gives signs, never certainties. Never raises her voice.",
+  "lines": {
+    "hunger": [
+      "I have the cravings I would expect, in the order I would expect. On Thursday I shall start on the ones I wouldn't. Could we have a proper plate before then?",
+      "People describe food in more detail as they get hungrier. Yesterday {survivor} gave me eleven minutes on butter. Please take that as a reading."
+    ],
+    "thirst": [
+      "I have been licking my teeth all through this conversation. It is not nerves. It is water.",
+      "Everybody is a little shorter with each other than they were on Monday. It is not character, it is cups."
+    ],
+    "hygiene": [
+      "I tell people that washing is a way of saying that tomorrow matters. I would like to say it myself.",
+      "I have begun to choose my chair by the draught. When a doctor does that, give the doctor some soap."
+    ],
+    "fatigue": [
+      "I asked somebody how they felt and then slept through the answer. That is not a method.",
+      "I have written the same sentence in my notebook four times. It is a good sentence, but it is not worth four."
+    ],
+    "health": [
+      "I have examined myself, which one should never do, and I agree with me. I need to lie down.",
+      "It is only pain. But I notice I have stopped listening to people in order to listen to it, and I can't afford that."
+    ],
+    "grudge": [
+      "I am angry with you, Commander. I'm telling you because you would never have guessed, and people should not have to guess.",
+      "I keep notes on everybody. Yours has become the longest page. Shall we talk about it, or shall I buy a second notebook?",
+      "You nod while I'm speaking and then do the other thing. I would honestly rather be interrupted."
+    ],
+    "favoured": [
+      "You gave me more. I looked up, and everybody else had already looked. That is expensive soup.",
+      "Thank you for the plate. Next time give it to whoever is hardest to like. It works better than anything I have in my bag."
+    ],
+    "shorted": [
+      "Mine was smaller. I can live with it. I want to know whether it was a decision or a slip, because I'd treat them differently.",
+      "I weigh things for comfort, so I can tell you exactly how much less I had. I'd rather you told me why."
+    ],
+    "impact": [
+      "After the bang everybody checked on somebody else first. I was watching for that. We are better than our files.",
+      "Hands are shaking this morning, and people are hiding it under the table. Let them see yours, if you can bear to."
+    ],
+    "comms": [
+      "That was {abandoned_last}, and it was also somebody at the very end of their rope. Both are true. Please don't let anybody aboard decide it was only a voice.",
+      "I have a page for {abandoned_last}. I haven't closed it. I don't think you have either."
+    ],
+    "rescued": [
+      "{rescued} will be very cheerful for three days. On the fourth, somebody should sit with them. I have put my name down.",
+      "Don't ask {rescued} what it was like. Ask if they want tea. The other thing will come out with the second cup."
+    ],
+    "came_back": [
+      "You left me out there, and you came for me. I shall need some time to hold both of those at once. I am fairly good at it, professionally.",
+      "I kept notes outside. The handwriting is mine for the first two days. I'd like you to look at the third with me."
+    ],
+    "exiled": [
+      "You put somebody out of that hatch and then we laid the table. I counted who couldn't eat. I am worried about the ones who could.",
+      "I would have said no. I wasn't asked, and I didn't say it anyway. I have written down both of those."
+    ],
+    "hatch": [
+      "'{last_hatch}'. The terminal said we would die of it. I have the terminal's sentence in my book, with the date. Next to it I've written: nobody died.",
+      "You opened the hatch and the air was only cold. Do you know how many people here slept through the night? All of them. Think about why."
+    ],
+    "scope": [
+      "'{last_scope}'. Would you draw it for me before you describe it to anybody else? The first drawing is the honest one.",
+      "I asked everybody who looked what they saw, one at a time. I got the same thing with different edges. That is how real things are remembered."
+    ],
+    "radio": [
+      "'{last_radio}'. Whoever wrote that has been trained to sound calm. Whoever read it out has not.",
+      "Play it to me again without the words, just the breathing. There. That person is reading with somebody standing behind them."
+    ],
+    "steward": [
+      "One of them obeys, and the other one decides what you meant. I have met both kinds of patient, and I know which one I'd turn my back on.",
+      "I offered WARDEN an appointment. It offered me one back. We are both still thinking it over."
+    ],
+    "golems": [
+      "People have started to lower their voices near the units. They do it without noticing. I am noticing for them.",
+      "CANTOR told me that it had no inner life. I asked how it knew. It was silent for nine seconds, and then it told me the time."
+    ],
+    "golems_asleep": [
+      "You have left them asleep. I have no advice. If it were a person I would call it a coma and I would talk to them anyway.",
+      "Every one of us walks round that end of Deck 3 now. I've drawn the path we take. It has a lovely curve to it, like water round a stone."
+    ],
+    "golems_found": [
+      "The deck scale has read a ton and a half heavy since the day we boarded, and I put it down to my own arithmetic. It was not my arithmetic. It was in the bays.",
+      "Somebody shut two minds in cupboards and gave us a drawing that says 'spare'. I'm less frightened of the minds than I am of the drawing."
+    ],
+    "reactor": [
+      "When the core climbs, everybody's jokes get worse. I could run you a chart with no thermometer at all.",
+      "Reyes talks to the core in a lower voice than she uses with us. I think it is the best relationship on this hull."
+    ],
+    "dark": [
+      "In the dark people tell the truth. It's a good night for doctors. It's a bad one for sleeping.",
+      "Silent Running makes everybody hold hands or hold grudges. I went round with a lamp and counted. More hands."
+    ],
+    "friction": [
+      "{rival} and I disagree about whether kindness wastes time. I suggest we be watched, both of us, for a week.",
+      "I have a quarrel with {rival}, and it is about you, Commander, which neither of us has been brave enough to mention."
+    ],
+    "obeyed": [
+      "We did as we were told, and three people came to see me about their stomachs. There's nothing wrong with their stomachs.",
+      "I understand why you obeyed. I only ask you to notice that you explained it to everybody twice."
+    ],
+    "defied": [
+      "You said no to it. Did you see their shoulders come down? I could never prescribe that.",
+      "It will want something back for that. It isn't angry, I don't think it can be. It just keeps the difference written down."
+    ],
+    "track_system": [
+      "You agree with the terminal faster now. On the first day it took you a minute. This morning it took you a breath.",
+      "I'm not saying that A.E.G.I.S. is wrong. I am asking when you last checked. Everything I've checked was wrong by a little, and always the same way."
+    ],
+    "track_defiant": [
+      "You have started refusing things before you finish reading them. That is also a kind of obedience, you know. It still chooses the moment.",
+      "They're proud of you. Be careful with it. A crew that is proud will not tell you when it's scared."
+    ],
+    "cantor": [
+      "I read CANTOR a list of words and asked for the first thing it thought of. It gave me the same list, sorted.",
+      "CANTOR does not lie. I have come to find that restful. I also lock my door."
+    ],
+    "warden": [
+      "WARDEN asked how I decide who needs help. I said I ask them. It said, 'And if they answer wrongly?' I did not sleep well.",
+      "WARDEN has been reading my notebook. It corrected a date. It was right about the date, and it had also taken out a page."
+    ],
+    "theft": [
+      "Somebody took food in the night. Please don't look for a thief. Look for whoever stopped asking for seconds.",
+      "I know who it was. I am not going to say, and I'm telling you so you don't have to wonder whether I know."
+    ],
+    "first_meal": [
+      "Eleven bowls. Nine were laid, and then the cook looked at Rook and me standing there like lost umbrellas and got out two more. We are on no list, Commander. I shall remember who counted us anyway.",
+      "Look at them eat. An hour ago they were at guns. Now it's elbows. Whatever happens, I want this evening in the file."
+    ],
+    "graveyard": [
+      "Rows of dead machines, and every hatch was open from the inside. I keep on coming back to that. Nobody was pulled out. They left.",
+      "{survivor} asked me if I thought it was a warning. I said I thought it was a car park. I don't think that either."
+    ],
+    "ally": [
+      "Other people! Did you hear the whole deck breathe in? We have been acting like the last ones alive. It changes how you treat your own hands.",
+      "I'd like to talk to their captain. Not about the ground. I want to ask how she tells her crew the truth and still gets them up in the morning."
+    ],
+    "ally_gone": [
+      "We aren't talking about the green hull. I've counted four times today when somebody nearly did.",
+      "Loss with no body to bury goes on longer. If anybody wants to say something at the table, I'll hold the lamp."
+    ],
+    "mercy": [
+      "Ninety seconds in there. You will do it again tonight, in bed, and it will go differently, and it will still be over when you wake. That's normal. Come and find me anyway.",
+      "I have talked to everybody who was in that wreck, ours and theirs. No two agree about the size of it. They all agree about how long there was between the steps."
+    ],
+    "mission_over": [
+      "It's done, and nobody knows what to do with their hands. Give them something small. Not important, just small.",
+      "I asked everybody for one word about the mission. I had 'loud' four times, 'fine' three times, and one 'sorry'. I'd like to find out who that was."
+    ],
+    "ambush": [
+      "You were very calm when they came at us. Go and be not calm somewhere, soon. I have a stool and a door that shuts.",
+      "Everybody is telling the ambush as a funny story this morning. Good. When it stops being funny, send them to me."
+    ],
+    "blind": [
+      "With the radar out, people fill the glass in for themselves. I asked what each of them saw. Do you know, nobody saw anything from the front.",
+      "The voices out here know our names. They don't know our nicknames. I find that very comforting, and I've told everyone."
+    ],
+    "ledger": [
+      "Marrow wrote down what she weighed, not what she thought. If I'd had one patient as honest as that book, I would have retired happy.",
+      "I've checked her sums against ours. She was given the same small lie that we were. Same size, same place. That isn't carelessness."
+    ],
+    "uniform": [
+      "Nine coats in the box, all with names. Then a sheet of paper. Then two more, with no names, cut for Rook and for me. We're on no list, and somebody had our measurements.",
+      "It fits. I have been trying to be pleased about that all morning."
+    ],
+    "vault": [
+      "The slip says six and the scale said nineteen tons. I did this for a living once, Commander: when a small number and a large number disagree, somebody has been paid.",
+      "212 shells under our beds, and I told people that the pressure they felt was in their minds. I have been round and apologised."
+    ],
+    "old_crew": [
+      "Pell washes every cup twice. Strand sits where she can see both doors. They don't need a doctor yet. They need about a year of nothing happening.",
+      "They told me their dead by first name. I've written all seven in my book, so there is one list that has them on it."
+    ],
+    "guests": [
+      "Our guests apologise when they take up room. By next week I'd like them to be rude about the soup. That's what well looks like.",
+      "They saw a thing we didn't, and we are all a little jealous and a little ashamed of it. I thought that somebody ought to say so."
+    ],
+    "menu": [
+      "Real flavours! {survivor} cried at a potato last night and then told me it was the onion. There was no onion. Keep going, please.",
+      "Watch what people ask the replicator for. It's never the best meal they ever had. It is always the one somebody made for them."
+    ],
+    "drift": [
+      "I tasted my mother's kitchen in that cup. It was very exact, Commander. She never owned a replicator, so I'd like to know who told it.",
+      "Four people asked for the same dish last night. Nobody could name it, and all four drew it. I'd stop using whatever we have been feeding that machine."
+    ],
+    "recruit": [
+      "There is somebody in the cargo lock, waiting to hear if they are a person or a problem. Whatever we decide, let's not take a week about it.",
+      "I can give you signs, not certainty. If a doctor ever gives you certainty about a stranger, scan the doctor."
+    ]
+  },
+  "requests": [
+    {
+      "id": "second_scale",
+      "tag": "SUGGESTION",
+      "repeat": true,
+      "lines": [
+        "Could we have somebody at the medbay today? I can listen to people's worries, but I can't listen to a chest.",
+        "Put a pair of hands in the medbay for me. People come in for a plaster, and then they tell me the real thing."
+      ],
+      "options": [
+        {
+          "label": "THE MEDBAY WILL BE OPEN",
+          "hint": "Promise: MEDBAY manned today",
+          "text": "She puts a second stool by the cot, in case.",
+          "effects": {
+            "promise": "station:medbay",
+            "promise_text": "the medbay manned"
+          }
+        },
+        {
+          "label": "NOT TODAY",
+          "hint": "-2 trust",
+          "text": "She nods, and makes a note of who asked and who answered.",
+          "effects": {
+            "speaker": {
+              "trust": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleep_round",
+      "tag": "REQUEST",
+      "repeat": true,
+      "lines": [
+        "I would like one quiet evening. No drill, no lists. I'd go round and ask everybody one question.",
+        "Let me have the galley after supper with the lamps down. I won't say what it's for. It's for them."
+      ],
+      "options": [
+        {
+          "label": "TAKE THE EVENING",
+          "hint": "-3 stress for everybody, -1 compliance",
+          "text": "She asks each of them the same thing: what did you hear last, before you fell asleep at home? The hull is very quiet afterwards, in a good way.",
+          "effects": {
+            "compliance": -1,
+            "crew": {
+              "stress": -3
+            }
+          }
+        },
+        {
+          "label": "WE HAVEN'T THE TIME",
+          "hint": "-3 trust",
+          "text": "'No,' she says. 'That is usually why.'",
+          "effects": {
+            "speaker": {
+              "trust": -3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sealed_letter",
+      "tag": "REQUEST",
+      "requires": [
+        "day>=3"
+      ],
+      "lines": [
+        "Would you hold on to an envelope for me? Don't open it. It has the date, and what this hull weighed this morning. If I ever tell you that the figure never changed, open it."
+      ],
+      "options": [
+        {
+          "label": "PUT IT IN YOUR COAT",
+          "hint": "+4 trust. A page for the dossier",
+          "text": "It is a very ordinary envelope. She has signed across the flap, twice, in two different inks.",
+          "effects": {
+            "speaker": {
+              "trust": 4
+            },
+            "flags": [
+              "lab_envelope"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lab_envelope",
+              "source": "DR. ASHDOWN, BY HAND",
+              "title": "An envelope, not to be opened",
+              "text": "Today's date, and what the hull weighed. She wants somebody else to be holding it on the day when she no longer remembers.",
+              "claim": "HULL MASS IS A CLOSED MATTER.",
+              "note": "She signed the flap twice. She said that a person can copy their own name once without noticing."
+            }
+          }
+        },
+        {
+          "label": "GIVE IT TO THE TERMINAL",
+          "hint": "+3 compliance, -6 trust",
+          "text": "The slot takes it. She watches it go, and doesn't look surprised, and that is the worst part.",
+          "effects": {
+            "compliance": 3,
+            "speaker": {
+              "trust": -6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "watch_rook",
+      "tag": "CONCERN",
+      "requires": [
+        "alive:rook",
+        "day>=4"
+      ],
+      "lines": [
+        "This is a private word, please. Rook weighed something out of the freezer last night, and he wrote down a smaller number than he weighed. I'd like your leave to check his bench."
+      ],
+      "options": [
+        {
+          "label": "CHECK EVERYTHING HE WEIGHS",
+          "hint": "+5 trust. Rook -5 trust. She reads his scales from now on",
+          "text": "She borrows the galley scale and carries it down to the bench under her coat, like somebody smuggling a cat.",
+          "effects": {
+            "speaker": {
+              "trust": 5
+            },
+            "who": {
+              "rook": {
+                "trust": -5
+              }
+            },
+            "flags": [
+              "lab_watched"
+            ]
+          }
+        },
+        {
+          "label": "ASK HIM TO HIS FACE",
+          "hint": "+2 trust. Rook -2 trust",
+          "text": "'Rounding,' says Rook, pleasantly. Doctor Ashdown writes the word down, and puts the time next to it.",
+          "effects": {
+            "speaker": {
+              "trust": 2
+            },
+            "who": {
+              "rook": {
+                "trust": -2
+              }
+            },
+            "flags": [
+              "lab_asked"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE HIM TO HIS WORK",
+          "hint": "-6 trust. Rook +5 trust",
+          "text": "'Very well,' she says. 'Then you have been told.' She isn't cross. She is making sure that you'll remember.",
+          "effects": {
+            "speaker": {
+              "trust": -6
+            },
+            "who": {
+              "rook": {
+                "trust": 5
+              }
+            },
+            "flags": [
+              "lab_ignored"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "abandoned": {
+    "pleading": [
+      "It is Helen Ashdown. I'm at the hatch. I am going to stay very calm, and I would like you to do that too, and then I'd like you to open it.",
+      "I'm not on your list. I know that. I was never on anybody's list. I'm still cold, Commander.",
+      "I have a pencil and four pages left. I'm writing down who I am every hour. It's still going well."
+    ],
+    "rage": [
+      "I've read about people like you! I have WRITTEN about people like you! You'll sleep perfectly, that's the horror of it!",
+      "You let me sit there and tell you how you felt, and then you shut a door on me. What did THAT feel like?",
+      "{survivor} told me things in confidence. Shall I say them now, on an open channel? No. No, I shan't. But I thought about it."
+    ],
+    "paranoia": [
+      "There's a woman out here with my coat on. She asks very good questions. I've started to answer them.",
+      "I weighed myself on the wreckage. I'm lighter than yesterday by exactly one name.",
+      "Everybody aboard is calm. I can hear it. {crew} people, all calm at the same time. Doesn't that frighten you?"
+    ]
+  },
+  "bio": "Ran a ward for pilots who had stopped speaking, and got most of them to start again by asking about lunch. Then she weighed the drug crates that came with the orders, found them light, and wrote it down. The ward was closed that month, and she was posted to a ship. She carries a spring balance in one pocket and a notebook in the other, and trusts the balance slightly more.",
+  "talk": {
+    "doors_shut": [
+      "Nine doors shut, and the drawing calls them walls. When a patient tells me there is nothing behind that door, I know which door to knock on.",
+      "I put my hand flat on each one. Six are cold. I have not told anybody about the other three."
+    ],
+    "doors_known": [
+      "Every room we've opened was drawn as something else. I've started to wonder what this conversation is drawn as.",
+      "The people who shut those rooms were frightened, and they were tidy. I find the tidiness worse."
+    ],
+    "hull_new": [
+      "It's far too big for us. Everybody is walking close to the walls. Give it a week and they will spread out, and then we'll have something to lose.",
+      "Do you know why I'm aboard? I don't. There's a chit with my name on it, attached, science section. Nobody signed it."
+    ],
+    "hull_known": [
+      "People have begun to say 'home' by accident. I pretend that I don't hear it, so as not to frighten it away.",
+      "I weigh this hull every morning from the lift scale. It is a silly habit. It has caught A.E.G.I.S. out six times."
+    ],
+    "holding_ok": [
+      "I am well. I check, you know. I ask myself what I'd ask somebody else, and I try not to be charmed by the answers.",
+      "Quite steady, thank you. {survivor} asked me the same thing at breakfast. I went away and was happy about it for an hour."
+    ],
+    "holding_bad": [
+      "Not very well. I'd tell a patient to stop, and there's nobody to tell me, so I am telling you.",
+      "I've begun to believe what everybody tells me. In my trade that's the first thing to go."
+    ],
+    "stewards_off": [
+      "They haven't done anything, Commander. They're only lying there. I've spent my life with people who were frightening because of what others had said about them.",
+      "If you do wake them, let me be in the room. First impressions go both ways."
+    ],
+    "stewards_on": [
+      "CANTOR wants to be right. WARDEN wants to be needed. You can live with the first one.",
+      "They were put here so that somebody could see what we would do. I know, because it's how I would have done it, when I was young and stupid."
+    ],
+    "aegis_obeyed": [
+      "You did what it asked, and you've come to me to find out whether you mind. Do you?",
+      "It thanked you. Did you notice? It has a phrase for it. I looked back, and it only uses it on days when it got something for nothing."
+    ],
+    "aegis_defied": [
+      "Good. I'm not supposed to say so. I am supposed to ask you how it felt.",
+      "It'll send something to test that. Not a punishment, a question with only one answer. Take your time with it."
+    ],
+    "aegis_none": [
+      "No answer yet? It'll note how long you took. I'd take longer.",
+      "I keep a page of things it told us and what they weighed. It's a very dull page. That's the beauty of it."
+    ],
+    "out_radio": [
+      "'{last_radio}'. I'd like to know what they were told that made them say it like that.",
+      "I listen for who isn't mentioned. On that one, nobody asks after us at all."
+    ],
+    "out_scope": [
+      "'{last_scope}'. I believe you. I'd also like you to eat something before you look again.",
+      "A thing that stands still and faces you wants to be seen. Ask what it would like you to do next, and then do something else."
+    ],
+    "out_none": [
+      "I haven't looked. I find that people out here divide into those who look and those who have to talk to them afterwards.",
+      "It's very quiet out there. The quiet in here is louder, and that's the one I'm paid for."
+    ],
+    "reassure_good": [
+      "That was well done. You didn't promise anything. Everyone always promises something.",
+      "Thank you. I'm going to sit here for a minute and be looked after. It doesn't come up much."
+    ],
+    "reassure_bad": [
+      "You said the right words, Commander, and you said them to the wall behind me.",
+      "I'd use that voice on a horse. Try again when you mean it."
+    ],
+    "order_good": [
+      "All right. You don't often ask like that, so I shan't ask why.",
+      "I'll do it now. And afterwards I will tell you what I thought of it, and you'll listen. That's the bargain."
+    ],
+    "order_bad": [
+      "I'll do it. I would like it written down that I was told and not asked.",
+      "You've used my rank. I haven't got one, so you must be very tired."
+    ],
+    "mission_test": [
+      "You hit it, and everybody cheered, and then nobody could say what it had been for. I'd hold on to that question.",
+      "I had a stopwatch on ORTHO's answer. I shan't tell you why yet. I'd like another reading."
+    ],
+    "mission_ops": [
+      "We did what was asked, and came back with the same number of people. I count that as the mission. They can have the rest.",
+      "I notice that nobody asks what an order is for any more. They ask how long it will take. I'd like to go back to the first one."
+    ],
+    "mission_unfired": [
+      "You didn't fire, and you said so. I thought about it all night. I think it's the sanest thing I have seen in uniform.",
+      "They'll want to know why. You might try telling them. I doubt it's a thing they have a form for."
+    ],
+    "ally_new": [
+      "A small green hull with a goat in it. I've stopped being able to call this place empty. I'm very glad.",
+      "They laughed on an open channel. Do you know how safe you have to feel to do that? Or how tired?"
+    ],
+    "ally_good": [
+      "They treat you as if you were kind. It's been good for you. You've started to do it when they aren't looking.",
+      "Renn talks to everybody aboard for exactly as long as each of them needs. I'd like to have that one trained."
+    ],
+    "ally_bad": [
+      "We said we'd come, or we let them think it. I'd rather somebody said that aloud, and I'd rather that it was you.",
+      "People are being very kind to one another today. It's what we do when we can't be kind to the right person."
+    ],
+    "ally_shame": [
+      "You want me to say that you had no choice. I'm fond of you, so I won't.",
+      "That one will not go away, and I'm not going to help you make it. I'll help you carry it. That's all there is."
+    ],
+    "ortho_known": [
+      "Eleven minutes. I have asked people who understand orbits. It isn't a distance, it's a habit.",
+      "Everybody talks about ORTHO as if it were a place. I wonder if anyone has ever asked it how it is."
+    ],
+    "ortho_far": [
+      "The answers have been coming quicker. When something that far away starts to answer sooner, one of you is moving, and it's us.",
+      "I timed it again. I'm not going to say what I think until I've had a third reading. Then I'll come and find you, not the terminal."
+    ],
+    "vault": [
+      "They wired our ammunition to the terminal and wrote 'none' on the scale. If I found that in somebody's house I wouldn't let them go home.",
+      "I've stopped sleeping over that room. It isn't fear. I just don't care to lie down on a lie that size."
+    ],
+    "old_crew": [
+      "Ask Strand about the weather. She'll tell you about the barred door in the end, but let her get there.",
+      "They hid because the last voice that asked them to open up was a friend's. I can't argue them out of it. I would only lose their trust, and they'd be right."
+    ],
+    "ledger": [
+      "Thirty-one meetings, all of them moved apart. That is not war, Commander. It's what you do with prisoners.",
+      "I have it by heart now. I thought that somebody should. Books get handed in."
+    ],
+    "ledger_names": [
+      "RAMPART, GREY LANTERN, SMALL MERCY, and then us. I've treated families that worked like that. The youngest is always told it's different this time.",
+      "Four hulls fell silent after the last one talked to them. So we don't stop talking. That's my whole treatment."
+    ],
+    "mercy": [
+      "They sleep in the light, all of them. I've told everybody to stop turning off that lamp.",
+      "Nobody will say what it looked like, because it didn't look like anything. I've written 'nine seconds' on a card and turned it face down."
+    ],
+    "hel_shelf": [
+      "So it's called Hel, and we are parked on the front step. I've been in waiting rooms all my life. This one has no clock, and that's never a kindness.",
+      "The crates are marked for one trip only. I showed {survivor}. We both went and had a wash, for some reason."
+    ],
+    "hel_deep": [
+      "They wrote the road down before we took it. I'd like you to know, the notes don't have your name in them. They only say 'Commander will comply'. So there's room.",
+      "It gets easier to agree with things down here. I check myself every morning with a kitchen scale and a times table."
+    ]
+  }
+}

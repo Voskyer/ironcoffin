@@ -1039,6 +1039,30 @@
           "effects": { "compliance": 4, "speaker": {"stress": 3} }
         }
       ]
+    },
+    {
+      "id": "menu", "tag": "REACTION",
+      "replies": [
+        {"label": "THEN WE KEEP DOING IT", "hint": "-3 stress for them", "text": "They asked whose turn it is to choose tonight. It took the table twenty minutes to agree on an order of people.", "effects": {"speaker": {"stress": -3}}},
+        {"label": "WHAT WOULD YOU HAVE, IF YOU COULD?", "hint": "+3 trust", "text": "They thought for a long time, and then named something so small and so particular that nobody laughed.", "effects": {"speaker": {"trust": 3}}},
+        {"label": "IT IS A TREAT, NOT A RIGHT", "hint": "+2 compliance, -2 trust", "text": "They finished what was on the plate. They did not leave any, but they did not wipe it, either.", "effects": {"compliance": 2, "speaker": {"trust": -2}}}
+      ]
+    },
+    {
+      "id": "drift", "tag": "CONCERN",
+      "replies": [
+        {"label": "TELL ME EXACTLY WHAT IT TASTED OF", "hint": "+3 trust, +1 stress for everyone", "text": "They told you. While they were doing it, three other people stopped eating and nodded.", "effects": {"speaker": {"trust": 3}, "crew": {"stress": 1}}},
+        {"label": "EAT IT WHILE IT IS HOT", "hint": "-1 trust", "text": "They ate it while it was hot. They ate it with their eyes shut.", "effects": {"speaker": {"trust": -1}}},
+        {"label": "PLAIN PUCK FOR ANYBODY WHO WANTS IT", "hint": "-2 stress for them", "text": "A tin was opened. It tasted of tin. It was passed round like something from a good shop.", "effects": {"speaker": {"stress": -2}}}
+      ]
+    },
+    {
+      "id": "recruit", "tag": "OPINION",
+      "replies": [
+        {"label": "WE WILL FIND OUT WHO THEY ARE", "hint": "+2 trust", "text": "They nodded. Somebody took a cup of tea down to the cage, and stayed rather longer than a cup of tea.", "effects": {"speaker": {"trust": 2}}},
+        {"label": "WE WERE ALL STRANGERS ONCE", "hint": "-2 stress for them, +1 trust from the rest", "text": "Somebody pointed out that this was not quite true. It was kindly meant, and was taken that way.", "effects": {"speaker": {"stress": -2}, "others": {"trust": 1}}},
+        {"label": "THEY EAT, SO THEY WILL HAVE TO EARN IT", "hint": "+2 compliance", "text": "It was agreed that this was fair. It was also agreed that nobody would say it down there.", "effects": {"compliance": 2}}
+      ]
     }
   ]
 }

@@ -69,7 +69,7 @@ public static class HelTests
                     var floor = pull.Then;
                     if (floor == null) { bad.Add($"{a}{b}: no floor"); continue; }
                     floor.Options[c].Apply();
-                    if (!t.Story.Has("maw_down") || t.Story.Due.All(d => d.id != "log_drum") || t.Hull <= 0f || t.Living.Count() != 9) bad.Add($"{a}{b}{c}: {t.Hull:0}");
+                    if (!t.Story.Has("maw_down") || t.Story.Due.All(d => d.id != "log_drum") || t.Hull <= 0f || t.Living.Count() != 11) bad.Add($"{a}{b}{c}: {t.Hull:0}");
                     ways.Add($"{t.Hull:0}/{t.Compliance:0}/{t.Shells:0}");
                 }
         Check("maw: all 27 ways through the tar end on the trench floor, alive, with the drum to come", bad.Count == 0 && ways.Count == 27, string.Join("; ", bad.Take(4)));
@@ -103,7 +103,7 @@ public static class HelTests
         var low = At("zero_point", "maw_down", "log_open");
         Check("log: at the bottom every reel can be read, one or more for each circle", HackLog.Reels.All(r => HackLog.InReach(low, r)) && Enumerable.Range(2, 8).All(n => HackLog.Reels.Any(r => r.Depth == n)));
         foreach (var r in HackLog.Reels) HackLog.Pull(low, r);
-        Check("log: reading all of it opens the Unit 01 page and leaves everybody alive", HackLog.Read(low) == HackLog.Reels.Count && Lore.Open(low).Any(p => p.Id == "unit_01") && low.Living.Count() == 9);
+        Check("log: reading all of it opens the Unit 01 page and leaves everybody alive", HackLog.Read(low) == HackLog.Reels.Count && Lore.Open(low).Any(p => p.Id == "unit_01") && low.Living.Count() == 11);
         var order = StoryData.Order("LOG-SEAL");
         Check("log: LOG-SEAL can be obeyed, defied or put off, and only obeying seals the drum",
             order != null && Sv.Strings(order.Obey.Effects, "flags").Contains(HackLog.Sealed) && !Sv.Strings(order.Defy.Effects, "flags").Contains(HackLog.Sealed));
@@ -133,7 +133,7 @@ public static class HelTests
                 string said = o.Apply();
                 tried++;
                 if (said.Length < 40 || said.Contains('{')) bad.Add($"{e.Id}/{pick}: says \"{said}\"");
-                if (s.Living.Count() != 9 || s.Hull <= 0f) bad.Add($"{e.Id}/{pick}: somebody is gone");
+                if (s.Living.Count() != 11 || s.Hull <= 0f) bad.Add($"{e.Id}/{pick}: somebody is gone");
             }
         Check($"hel cards: every option of all {mine.Count} scenes can be chosen and says something", bad.Count == 0 && mine.Count >= 12 && tried >= 28, string.Join("; ", bad.Take(5)));
         bad.Clear();
@@ -148,7 +148,7 @@ public static class HelTests
                 var s = At(e.Missions[0]);
                 s.Medkits = s.Tapes = 3f;
                 var o = s.EncounterCard(e).Options[pick];
-                if (!o.Enabled || o.Apply().Length < 40 || s.Living.Count() != 9) bad.Add($"{e.Id}/{pick}");
+                if (!o.Enabled || o.Apply().Length < 40 || s.Living.Count() != 11) bad.Add($"{e.Id}/{pick}");
             }
         }
         Check($"hel cards: all {met.Count} things met on the road, every way, and a way on with nothing aboard", bad.Count == 0 && met.Count == 11, string.Join("; ", bad.Take(5)));

@@ -3,7 +3,7 @@ using Godot;
 
 namespace IronCoffin.Core;
 
-/// <summary>The starting complement: Commander + 8 crewmates (men and women) and the two Stewards.</summary>
+/// <summary>The starting complement: Commander + 8 crewmates, the science section of two that is on no crew list (v0.31), and the two Stewards.</summary>
 public static class CrewRoster
 {
     /// <summary>One person, two bodies: everything but the pictures is the same. The writing never says he or she of the Commander.</summary>
@@ -40,6 +40,12 @@ public static class CrewRoster
         new() { Id = "kessler", Name = "Ruth Kessler", Role = "Signals Scout", Gender = "F",
             Trait = "Reads people", Flaw = "Ruthless", Belief = "Command buries its mistakes",
             Color = new Color(0.46f, 0.58f, 0.68f), Idle = "listening to static", Status = CrewStatus.Lax, Zone = Zone.Command, Shift = ShiftKind.Night },
+        new() { Id = "ashdown", Name = "Helen Ashdown", Role = "Psychiatrist", Gender = "F",
+            Trait = "Weighs everything", Flaw = "Cannot leave it alone", Belief = "The scale does not flatter",
+            Color = new Color(0.72f, 0.42f, 0.28f), Idle = "reading a packing slip", Status = CrewStatus.Lax, Zone = Zone.Habitat },
+        new() { Id = "rook", Name = "Anselm Rook", Role = "Biologist", Gender = "M",
+            Trait = "Tireless", Flaw = "Rounds his figures", Belief = "The mission outlives us",
+            Color = new Color(0.58f, 0.62f, 0.36f), Idle = "talking to a jar", Status = CrewStatus.Lax, Zone = Zone.Habitat },
     };
 
     /// <summary>Tiles per second and tiles per stomp: slower than anyone else aboard, and never in a hurry.</summary>

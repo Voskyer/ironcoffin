@@ -107,7 +107,7 @@ public sealed partial class DayCycle
         }
         Phase = DayPhase.Planning;
         PlanningStarted?.Invoke();
-        if ((_sim.Lift.Morning() ?? DoorQuests.Morning(_sim)) is { } talk) _sim.Events.Enqueue(talk); // nobody has left the table yet
+        if ((_sim.Lift.Morning() ?? DoorQuests.Morning(_sim) ?? _sim.Vetting.Morning()) is { } talk) _sim.Events.Enqueue(talk); // nobody has left the table yet
         return true;
     }
 

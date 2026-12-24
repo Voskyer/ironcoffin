@@ -112,6 +112,7 @@ public partial class TankScene : Node2D
         AddChild(new GunneryPanel { Tank = this });
         AddChild(new HackLogPanel { Tank = this });
         AddChild(new FloorLogPanel { Tank = this });
+        AddChild(new LabPanel { Tank = this });
         AddChild(new RoutePanel { Tank = this });
         AddChild(new IntercomPanel { Tank = this });
         AddChild(new GuideCard { Tank = this });
@@ -121,6 +122,7 @@ public partial class TankScene : Node2D
         AddChild(new TerminalOverlay { Tank = this });
         AddChild(new EventModal { Tank = this });
         if (loading) { RestoreFrom(Loaded); return; }
+        Sim.Lab.Trays(); // the first day's, brought aboard
         SetDeck(2);
         Sim.Say(Lore.Hull("welcome"));
         Sim.Say($"Boarded: {humans.Count} crew (incl. Commander). Abandoned at the hatch: {Run.Abandoned.Count()}.");
@@ -251,6 +253,8 @@ public partial class TankScene : Node2D
                 case Key.Enter or Key.KpEnter when LogOpen: LogOpen = false; break;
                 case Key.Enter or Key.KpEnter when PlanOpen: PlanOpen = false; break;
                 case Key.B when AtInstruments: TogglePlan(); break;
+                case Key.Enter or Key.KpEnter when LabOpen: LabOpen = false; break;
+                case Key.J when AtInstruments: ToggleLab(); break;
                 case Key.H when AtInstruments && HackLog.Known(Sim): ToggleLog(); break;
                 case Key.Enter or Key.KpEnter when RouteOpen: CloseRoute(); break;
                 case Key.Enter or Key.KpEnter when IntercomOpen: ToggleIntercom(); break;

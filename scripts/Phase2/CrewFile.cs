@@ -27,7 +27,7 @@ public partial class TankScene
         if (c == null || !Shown(c)) return;
         if (Cycle.Phase is not (DayPhase.Briefing or DayPhase.Planning or DayPhase.Resolving or DayPhase.Action)) { Refuse("The files open once this has been dealt with."); return; }
         if (FileOn == c) return;
-        CareOpen = RadioOpen = DutyOpen = GunsOpen = LogOpen = PlanOpen = RouteOpen = IntercomOpen = false;
+        CareOpen = RadioOpen = DutyOpen = GunsOpen = LogOpen = PlanOpen = LabOpen = RouteOpen = IntercomOpen = false;
         CloseScope();
         Select(c);
         FileOn = c;

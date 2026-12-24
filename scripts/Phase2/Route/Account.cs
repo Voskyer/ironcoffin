@@ -26,7 +26,7 @@ public static class Account
 
     public static string Text(TankSim s)
     {
-        string Count(string key) => Line(key).Replace("%DAY%", s.Day.ToString()).Replace("%TOUR%", s.March.Tour.ToString()).Replace("%ALIVE%", s.Humans.Count(h => h.Health > 0f).ToString());
+        string Count(string key) => Line(key).Replace("%DAY%", s.Day.ToString()).Replace("%TOUR%", s.March.Tour.ToString()).Replace("%CREW%", s.Humans.Count.ToString()).Replace("%ALIVE%", s.Humans.Count(h => h.Health > 0f).ToString());
         return $"{Line("intro")}\n\n{string.Join("\n", Circles(s))}\n\n{Line("people")}\n{Count("crew")}\n{string.Join("\n", People(s))}\n\n{Count("walked")}";
     }
 
