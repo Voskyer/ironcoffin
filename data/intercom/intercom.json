@@ -1352,7 +1352,7 @@
         "!log_sealed"
       ],
       "weight": 5,
-      "text": "Deck 1. The little screen behind the terminal has more on it since we came down a layer. It does not wait to be asked. I thought you should know.",
+      "text": "Deck 1. The little screen behind the terminal has more on it since we came down a circle. It does not wait to be asked. I thought you should know.",
       "reply": "I will come and read it."
     },
     {
@@ -1388,6 +1388,13 @@
       "text": "Engine deck. I have been round her plate with a lamp, the builder's plate. Still there. Still says Yard 12. I only wanted to see it.",
       "reply": "Go and look whenever you like."
     },
+    {"id": "bt_halls_smell", "deck": 2, "kind": "banter", "requires": ["mission:long_table"], "weight": 5, "text": "Galley. The whole hull smells of bread and I have not baked. I have shut every vent. It is coming up the drains.", "reply": "Shut the drains."},
+    {"id": "ck_halls_spoon", "deck": 3, "kind": "checkin", "requires": ["mission:long_table"], "weight": 4, "text": "Engine deck. Nobody is hungry, and everybody has had three breakfasts. I thought you ought to have that from somebody with the mouth empty.", "reply": "Lock the hatch to the stores."},
+    {"id": "bt_yard_scale", "deck": 3, "kind": "banter", "requires": ["mission:bone_yard"], "weight": 4, "text": "Engine deck. Something under the road weighed us again. It said a number and then it said thank you. I did not like the thank you.", "reply": "Keep her moving."},
+    {"id": "ck_steps_hour", "deck": 2, "kind": "checkin", "requires": ["mission:furnace_steps"], "weight": 4, "text": "Medbay. It goes quiet at four. If anybody up there wants to sleep, sleep at four.", "reply": "Pass it round."},
+    {"id": "bt_row_dials", "deck": 3, "kind": "banter", "requires": ["mission:forgers_row"], "weight": 5, "text": "Engine deck. All my gauges agree. I have never in my life had all my gauges agree. I am going round with a thumb.", "reply": "Trust the thumb."},
+    {"id": "ck_row_voice", "deck": 1, "kind": "checkin", "requires": ["mission:forgers_row"], "weight": 4, "text": "Radio. Did you just call me? You did. It was your voice. You asked how many shells we have, and I said none, because you know how many we have.", "reply": "Good answer."},
+    {"id": "bt_row_name", "deck": 0, "kind": "banter", "requires": ["mission:forgers_row"], "weight": 3, "text": "I have written my name on the inside of my boot. Everybody down here is doing it. It is only so as to be able to check.", "reply": "Write mine too."},
     {
       "id": "bt_choir_copy",
       "deck": 1,

@@ -26,7 +26,7 @@ public static class DreadTests
         var levels = new List<float>();
         foreach (string v in Outside.All.Where(v => v != "graveyard")) { s.March.Vista = v; levels.Add(ScopeMood.Interference(s)); }
         s.March.Vista = "";
-        bool fog = !s.Alone && levels.Count(l => l > 0f) == ScopeMood.Fog.Length && ScopeMood.Fog.Length is >= 2 and <= 7 && levels.All(l => l < 0.5f);
+        bool fog = !s.Alone && levels.Count(l => l > 0f) == ScopeMood.Fog.Length && ScopeMood.Fog.Length is >= 2 and <= 9 && levels.All(l => l < 0.5f);
         Check("dread: no interference on Mission 1 or in open country; fog country has a little by nature", alone && fog, $"{alone} {string.Join(" ", levels)}");
 
         var blind = RouteData.Missions.FirstOrDefault(m => m.Blind > 0);
@@ -68,7 +68,7 @@ public static class DreadTests
             }
             if (ScopeArt.Shapes.Values.Any(k => k.File == d.File) || Periscope.All.Concat(Periscope.Targets).Any(k => k.Shape == d.Id)) bad.Add($"{d.Id} is something the radar or the dossier knows");
         }
-        Check("dread: ten shapes, three or more for every country, each only where it belongs, feet in the ground, never one the radar or the dossier knows", ScopeMood.Shapes.Count == 10 && bad.Count == 0, string.Join("; ", bad.Take(5)));
+        Check("dread: eleven shapes, three or more for every country, each only where it belongs, feet in the ground, never one the radar or the dossier knows", ScopeMood.Shapes.Count == 11 && bad.Count == 0, string.Join("; ", bad.Take(5)));
         Check("dread: seldom in fog, often in a jam, and never a blink (each one is there for seconds)", ScopeDread.Every(0.35f) > 30f && ScopeDread.Every(1f) is >= 15f and < 20f && ScopeDread.Every(0.35f) > ScopeDread.Every(0.55f));
 
         // the glass

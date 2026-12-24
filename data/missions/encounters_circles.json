@@ -1,0 +1,1779 @@
+{
+  "_readme": "v0.31. The nine circles: what is met on the road that was written when seven layers became nine circles. II Attachment (blind_zone: these are mixed in with what the Blind Zone already had), III Gluttony (long_table), IV Greed (bone_yard), V Wrath (salt_cistern), VI Heresy (wire_choir), VII Violence (furnace_steps: ways through a war without a gun), VIII Fraud (forgers_row), IX Treachery (zero_point). Mostly choices for the head and not for the guns. The flags are read by data/lore/survivors.json, data/story/account.json and the scenes in data/aegis/events_circles.json. Nothing here may name what is in the sealed bays. Fields: data/README.md.",
+  "encounters": [
+    {
+      "id": "teague_bridge",
+      "kind": "hail",
+      "missions": [
+        "blind_zone"
+      ],
+      "stance": "neutral",
+      "title": "THE COMMODORE OF THE TRENCH",
+      "text": "A Bastion lies on her side at the foot of the wall, and somebody has built a bridge out of her: a rail, a brass lamp, a chart table, and eleven chairs in two rows with caps on them. A man in a dress coat stands at the rail and hails us by loudspeaker. Commodore Aurel Teague, he says, Third Descent Squadron. He would like our hull name, our state of readiness, and to know why we did not salute. There is nobody under the caps.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "He outranks everybody aboard, if he is what he says. There is no Third Descent Squadron. I checked before you asked. I would still salute him."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "Eleven caps and he has kept them brushed. He knows. Somebody has to be the first to say it to him, and it ought to be somebody who stays to hear the answer."
+        },
+        {
+          "who": "brandt",
+          "favours": 2,
+          "text": "I've met officers who had less left than that and gave more trouble. Walk on."
+        }
+      ],
+      "options": [
+        {
+          "label": "SALUTE, AND REPORT PALE ANCHOR READY",
+          "hint": "-2 stress. It costs nothing",
+          "text": "You give him the hull, the crew and the state of the core. He writes it down. 'Carry on, PALE ANCHOR,' says the Commodore, and his voice cracks on the name, because it is the first real one he has had to write in years.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "teague_met",
+              "teague_saluted"
+            ]
+          }
+        },
+        {
+          "label": "ASK HIM WHO SAT IN THE CHAIRS",
+          "hint": "+2 stress. He may not thank you",
+          "text": "He tells you. It takes an hour. He has every name, and what each one was like at breakfast. At the end he takes his own cap off, looks at it, and puts it on the twelfth chair. 'I have been holding the squadron together,' he says. 'I think I was only holding on to it.'",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "teague_met",
+              "teague_let_go"
+            ]
+          }
+        },
+        {
+          "label": "WALK ON WITHOUT ANSWERING",
+          "hint": "No cost",
+          "text": "Behind us the loudspeaker reads out a charge of insubordination, with the date, and then asks us very politely to come back.",
+          "effects": {
+            "flags": [
+              "teague_met",
+              "teague_left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noon_ship",
+      "kind": "anomaly",
+      "missions": [
+        "blind_zone"
+      ],
+      "title": "THE NOON SHIP",
+      "text": "There is a square painted on the rock, white, a hundred metres across, swept clean. Round the edge of it sit forty people with their bags packed. A ship is coming for them at noon. It was coming at noon yesterday. The oldest of them has a watch, and at noon he will stand up, and so will everybody else, and they will look at the roof of the trench until ten past. Reyes has the scope on that roof. It is the underside of the tar, and nothing has ever come through it that could go back.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "That roof's nineteen hundred metres of rock and tar. There's no ship. There's no sky. Tell them, for pity's sake, and let them use their legs."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "They sweep, they share, they keep a clock. Take the ship away and they will have a square of paint. Give them water and hold your tongue."
+        },
+        {
+          "who": "novak",
+          "favours": 2,
+          "text": "What if... we could say we're going to look for it? Then it's not a lie, is it? Not all of it."
+        }
+      ],
+      "options": [
+        {
+          "label": "LEAVE THEM WATER AND SAY NOTHING ABOUT THE SHIP",
+          "hint": "-8 water",
+          "text": "Forty cups, filled in order of age. 'You could wait with us,' says a girl of about six. 'There is room on it.' Her bag is a pillowcase. It has never been unpacked, so she has long since grown out of what is in it.",
+          "requires": [
+            "water>=8"
+          ],
+          "effects": {
+            "water": -8,
+            "crew": {
+              "stress": -1
+            },
+            "flags": [
+              "noon_fed"
+            ]
+          }
+        },
+        {
+          "label": "TELL THEM THAT NO SHIP CAN REACH THEM",
+          "hint": "+4 stress",
+          "text": "You say it through the hailer, kindly, twice. Nobody shouts. At noon the old man stands up anyway. About half of them stand up with him. The other half pick up their bags and start to walk along the wall, towards the market, without looking back at the square.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 1
+            },
+            "flags": [
+              "noon_told"
+            ]
+          }
+        },
+        {
+          "label": "SAY THAT YOU WILL ASK ABOUT THE SHIP",
+          "hint": "+1 stress. You will have to live with it",
+          "text": "The whole square claps. The old man winds his watch. Nobody aboard says a word for an hour, and then Pereira says: 'Well, we can ask.'",
+          "effects": {
+            "crew": {
+              "stress": 1
+            },
+            "flags": [
+              "noon_promised"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lit_kitchen",
+      "kind": "anomaly",
+      "missions": [
+        "blind_zone"
+      ],
+      "title": "A KITCHEN WITH THE LIGHT ON",
+      "text": "It is standing by itself on the floor of the trench: one room, no house round it, with a window and a yellow lamp in the window. There is a table and a kettle. Pereira says that it is the kitchen on Harbour Street, the one with the cracked tile. Kessler says that it is the flat over the tram depot. Novak has not said anything, and has gone to the lift with no boots on. On the radar there is nothing there at all.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "Everybody on this deck is describing a different room. That is not a room, it is a lure with good manners. Lamps off."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "I know it isn't. I know. I'd only like to look at it until the kettle goes."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "Have each of us write down what we see, before we compare. Then nobody can be told afterwards that they agreed."
+        }
+      ],
+      "options": [
+        {
+          "label": "STAND AND LOOK FOR A WATCH",
+          "hint": "Lose a watch, -6 stress. Nobody goes out",
+          "text": "She stands. They bring stools up to Deck 1 and pass the scope along. The kettle never boils. When the lamp goes out at last it goes out the way it does when somebody has gone up to bed, and nobody minds as much as they thought.",
+          "effects": {
+            "march_delay": 1,
+            "crew": {
+              "stress": -6
+            },
+            "flags": [
+              "kitchen_watched"
+            ]
+          }
+        },
+        {
+          "label": "HAVE EVERYBODY WRITE DOWN WHAT THEY SEE",
+          "hint": "-1 stress",
+          "text": "Nine sheets of paper, nine kitchens. Okafor pins them up side by side. The only thing that is in all nine is an empty chair, and in every one of them it is the chair nearest the door.",
+          "effects": {
+            "crew": {
+              "stress": -1
+            },
+            "flags": [
+              "kitchen_written"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "lit_kitchen",
+              "source": "THE BLIND TRENCH, BY SCOPE",
+              "title": "Nine kitchens",
+              "text": "One lit room on the trench floor. Nine of us looked at it and wrote down nine different rooms. All nine have a chair kept empty by the door.",
+              "claim": "NOTHING IS BUILT BELOW THE SHELF.",
+              "note": "It had everything except whoever the chair was for."
+            }
+          }
+        },
+        {
+          "label": "LAMPS OFF. WALK",
+          "hint": "+2 stress",
+          "text": "It keeps level with us for a kilometre, lamp and all, without appearing to move. Then it stops, as if it had come to the end of a garden.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gleaners",
+      "kind": "hail",
+      "missions": [
+        "long_table"
+      ],
+      "stance": "friendly",
+      "title": "PEOPLE WHO WANT WHAT YOU THREW AWAY",
+      "text": "The Leavings are what every hull above has ever dropped, and people live by sorting it. A dozen of them come up over the heap with sacks and stand where we can see their hands. The one in front is Josefa Marsh. She has a tray of things to trade, and she would like us to look at it before we say no. On the tray are a coffee tin, a left glove, and a drawing of a hull with nine stick people in it. They are ours. We put them down the chute last week.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "She is honest. A thief would not have shown us the glove. Trade with her."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "Ask what they do about supper. Somebody who sorts bins for a living has gone without one to do it."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "She has every scrap of paper we ever threw out. I would like to know what she charges to forget it."
+        }
+      ],
+      "options": [
+        {
+          "label": "TRADE HER FOOD FOR WHAT IS USEFUL",
+          "hint": "-5 rations, +2 spares, +1 fuel",
+          "text": "She trades like somebody weighing out medicine. 'Do not eat at the long table,' she says when it is done. 'Not because it is poison. Because it is not food. You can sit there until you die of hunger with your mouth full, and it is very well laid.'",
+          "requires": [
+            "rations>=5"
+          ],
+          "effects": {
+            "rations": -5,
+            "spares": 2,
+            "fuel": 1,
+            "flags": [
+              "marsh_met",
+              "marsh_traded"
+            ]
+          }
+        },
+        {
+          "label": "ASK HER WHO ELSE COMES DOWN HERE",
+          "hint": "-1 stress. She likes to be asked",
+          "text": "Marsh counts on her fingers. 'Hulls that are hungry. Hulls that are sent to be hungry. And a man on Larder Three who gives out bread.' She does not count him on a finger. 'We send the children to the other hatch,' she says.",
+          "effects": {
+            "crew": {
+              "stress": -1
+            },
+            "flags": [
+              "marsh_met",
+              "marsh_warned"
+            ]
+          }
+        },
+        {
+          "label": "BUY BACK OUR OWN PAPER",
+          "hint": "-1 tape. Nobody else reads it",
+          "text": "She hands it over in a bundle tied with our own string: menus, a duty rota, half a letter. 'It is a good hull, yours,' says Marsh. 'You scrape the plates.'",
+          "requires": [
+            "tapes>=1"
+          ],
+          "effects": {
+            "tapes": -1,
+            "flags": [
+              "marsh_met",
+              "paper_back"
+            ]
+          }
+        },
+        {
+          "label": "KEEP WALKING",
+          "hint": "+1 stress",
+          "text": "They stand aside for her feet. When we are past, they are already looking at what fell off.",
+          "effects": {
+            "crew": {
+              "stress": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "puck_rain",
+      "kind": "anomaly",
+      "missions": [
+        "long_table"
+      ],
+      "title": "IT IS RAINING PUCKS",
+      "text": "Something overhead has split. Food pucks are coming down across the road like hail, grey, dry, thousands of them, and they are bouncing off the armour. {survivor} has caught one in a helmet. It is good. It is stamped with a lot number, a date eleven years off, and a line that we have never seen on one of ours before: FEEDSTOCK: SEE LEDGER.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Food is falling on us, for nothing. I will be suspicious of it when it is in the locker."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "What is the feedstock? It is not a hard question. It is only that nobody has printed the answer."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "The date is wrong by eleven years. Either it keeps very well, or somebody made it for us before we were woken."
+        }
+      ],
+      "options": [
+        {
+          "label": "STAND UNDER IT WITH EVERY BUCKET WE HAVE",
+          "hint": "+10 pucks, +3 stress",
+          "text": "It takes twenty minutes. Nobody is quite as pleased as they ought to be. Pereira stacks them at the back of the locker, behind the ones we came with, and does not say why.",
+          "outside": true,
+          "effects": {
+            "pucks": 10,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "rain_taken"
+            ]
+          }
+        },
+        {
+          "label": "KEEP ONE FOR THE MEDBAY AND WALK",
+          "hint": "+1 puck. Find out what it is",
+          "text": "Tanaka has it under the glass for an evening. 'It is what they all are,' says Tanaka. 'Ours too. I would rather not write it down until I am surer than this.'",
+          "effects": {
+            "pucks": 1,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "rain_tested",
+              "proof_feedstock"
+            ]
+          }
+        },
+        {
+          "label": "WALK ON THROUGH IT",
+          "hint": "No cost",
+          "text": "It drums on the hull for a kilometre. On Deck 2 they turn the tapes up.",
+          "effects": {}
+        }
+      ]
+    },
+    {
+      "id": "forty_breakfasts",
+      "kind": "breakdown",
+      "missions": [
+        "long_table"
+      ],
+      "title": "FORTY BREAKFASTS",
+      "text": "The galley replicator has started by itself. It was not switched on, and it does not stop when Pereira pulls the lead out. It is making breakfast. It has made nineteen, on nineteen trays, and it is still going, and Volkova has worked out where it means to stop. This hull was drawn for a crew of forty. The replicator has never been told that thirty-one of them did not come.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "It's only doing what it was built for. Let it finish. I'd want to finish."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Those are our pucks going through it. Hit it with something."
+        },
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "Could we... lay them out? All forty. Just the once. Somebody went to the trouble."
+        }
+      ],
+      "options": [
+        {
+          "label": "LET IT FINISH, AND LAY THE TABLE FOR FORTY",
+          "hint": "-3 pucks, +6 rations, -3 stress",
+          "text": "Nine people sit down among forty plates. It ought to be horrible. {survivor} says a few words to the empty places, mostly about the tea. The machine makes the fortieth, rings its little bell and switches itself off, and has not done it since.",
+          "requires": [
+            "pucks>=3"
+          ],
+          "effects": {
+            "pucks": -3,
+            "rations": 6,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "forty_laid"
+            ]
+          }
+        },
+        {
+          "label": "PULL THE MAIN FUSE",
+          "hint": "-1 spare",
+          "text": "It stops with a tray half filled. The bell rings once, late.",
+          "requires": [
+            "spares>=1"
+          ],
+          "effects": {
+            "spares": -1
+          }
+        },
+        {
+          "label": "LET IT RUN AND SHUT THE GALLEY DOOR",
+          "hint": "-2 rations, +2 stress",
+          "text": "By the time it stops, the ones at the bottom of the pile are past saving. It rings its bell for some time.",
+          "effects": {
+            "rations": -2,
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "plate_eaters",
+      "kind": "enemy",
+      "missions": [
+        "long_table"
+      ],
+      "foe": {
+        "kind": "BOARDING SWARM",
+        "range": 35
+      },
+      "title": "THEY EAT PLATE",
+      "text": "They were lying in the heap with the rest of the scrap. Now the heap is standing up: thirty small engines on short legs, each with a shear where a head would be, and they are not looking at the guns. They are looking at the plating round our ankles. The nearest takes a bite out of a dead Strider in passing, the way you would take an apple off a stall.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Bolters, wide open. A main gun on that lot is a hammer on gnats."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "They are hungry, not angry. Feed them something that is not us."
+        },
+        {
+          "who": "reyes",
+          "favours": 2,
+          "text": "They'll go for whatever's softest. I've a stack of cut plate on Deck 3 that's softer than she is."
+        }
+      ],
+      "options": [
+        {
+          "label": "BOTH BOLTERS, ALONG THE HEAP",
+          "hint": "2 ammo. They come on in ones and twos",
+          "text": "They go over in a row, and the ones behind stop to eat the ones in front. By the time they look up again we have gone.",
+          "gun": "bolters",
+          "miss": "They do not mind being shot at. Two of them get to the port ankle, and Reyes can hear them chewing from Deck 3.",
+          "miss_effects": {
+            "hull": -6,
+            "contact": {
+              "kind": "BOARDING SWARM",
+              "range": 35
+            }
+          },
+          "effects": {
+            "crew": {
+              "stress": -2
+            }
+          }
+        },
+        {
+          "label": "MAIN GUN, INTO THE MIDDLE OF THE HEAP",
+          "hint": "1 shell, loud. Most of them are elsewhere",
+          "text": "The heap goes up and comes down again on top of them. What crawls out crawls the other way.",
+          "gun": "cannon",
+          "miss": "It digs a hole in a rubbish tip. They walk round the edge of the hole.",
+          "miss_effects": {
+            "hull": -5,
+            "contact": {
+              "kind": "BOARDING SWARM",
+              "range": 30
+            }
+          },
+          "effects": {
+            "crew": {
+              "stress": -1
+            }
+          }
+        },
+        {
+          "label": "THROW THEM OUR SPARE PLATE AND WALK",
+          "hint": "-1 spare. They will stop for it",
+          "text": "It goes down the chute with a clang, and every shear in the heap turns to it at once. They are very neat about it. They queue.",
+          "requires": [
+            "spares>=1"
+          ],
+          "effects": {
+            "spares": -1,
+            "flags": [
+              "eaters_fed"
+            ]
+          }
+        },
+        {
+          "label": "LET THEM TAKE A BITE, AND KEEP WALKING",
+          "hint": "-5 hull. No shot, no noise",
+          "text": "They ride along on her ankles for a while, chewing, like birds on cattle. Then they drop off, full, one at a time.",
+          "effects": {
+            "hull": -5,
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "weighbridge",
+      "kind": "breakdown",
+      "missions": [
+        "bone_yard"
+      ],
+      "title": "THE WEIGHBRIDGE",
+      "text": "The road runs over an iron plate the size of a deck, with a gate at the far end and a dial as tall as a man. She stands on it and the dial goes round to a red mark and past it. OVER, says a tin voice. FIVE TONNES. DISCARD AND PROCEED. Along the edge of the plate lies everything that the hulls before us chose to leave. It is mostly bunks.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 3,
+          "text": "It wants us to say what we can do without. I do not play that game with a gate. There is always a way round a gate."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Two shells is about five tonnes with the racks. I hate it, but a shell can be got again."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "I could have the skirt plates off in an hour. She'd be lighter, she'd be quicker, and she'd bleed like the rest of us."
+        }
+      ],
+      "options": [
+        {
+          "label": "LEAVE TWO SHELLS ON THE PLATE",
+          "hint": "-2 shells",
+          "text": "Brandt puts them down himself, noses to the wall, and pats one. The dial comes back to the mark. THANK YOU, says the tin voice. YOUR SHELLS HAVE BEEN ENTERED AS A GIFT.",
+          "requires": [
+            "shells>=2"
+          ],
+          "effects": {
+            "shells": -2,
+            "flags": [
+              "weighed_shells"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE HER SKIRT PLATES",
+          "hint": "-8 hull",
+          "text": "They come off like toenails. The dial swings back and the gate goes up. A hull's length on, {survivor} looks back and sees them being stacked, by nobody, on a pile of skirt plates higher than our bridge.",
+          "effects": {
+            "hull": -8,
+            "flags": [
+              "weighed_plate"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THE THREE EMPTY BUNKS",
+          "hint": "+3 stress. It weighs more than it should",
+          "text": "Three spare bunks go over the side, and the needle comes back twice as far as three bunks should bring it. Tanaka is the one who says it. 'It is not weighing iron,' says Tanaka. 'It wanted us to say that nobody else was coming.'",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "weighed_bunks"
+            ]
+          }
+        },
+        {
+          "label": "BACK HER OFF AND FIND ANOTHER ROAD",
+          "hint": "Lose a watch",
+          "text": "There is a cart track round the back. It has plainly been used by everybody who ever thought about it for a minute.",
+          "effects": {
+            "march_delay": 1,
+            "flags": [
+              "weighed_nothing"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "serial_price",
+      "kind": "hail",
+      "missions": [
+        "bone_yard"
+      ],
+      "stance": "neutral",
+      "title": "WHAT IS A NUMBER WORTH?",
+      "text": "A Strider with no name on her comes alongside, slowly, with her gun pointed at the ground. Her commander wants to do some business. Every hull has a quota down here, he says: ten retired hulls by serial, or no drop next month. He has six. He knows we counted the ranks. A serial is only a number. He will pay two shells for four of them. It is some time before Okafor points out that a hull with a lamp on in her galley has a serial as well.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Give him four that are certainly empty. Then it is only arithmetic, and he eats."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "The return says RETIRED. If it is put in for a hull with people in her, somebody comes and makes it true."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "He gets his numbers from us, and then who does he say he got them from? Four numbers, two shells, and our name on his form."
+        }
+      ],
+      "options": [
+        {
+          "label": "SELL HIM FOUR SERIALS",
+          "hint": "+2 shells, +4 stress",
+          "text": "He writes them on his cuff. 'You are a sensible hull,' he says. In the night there are four shots from the ranks behind us, evenly spaced.",
+          "effects": {
+            "shells": 2,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "serials_sold"
+            ]
+          }
+        },
+        {
+          "label": "GIVE HIM FOUR FROM THE DUST HEAP",
+          "hint": "Lose a watch. Four that nobody can hurt",
+          "text": "It takes Okafor a watch with the scope to find four that are only feet. He gets his ten. He sends one line that evening, from a long way off: DROP RECEIVED. CREW OF FIVE. THANK YOU.",
+          "effects": {
+            "march_delay": 1,
+            "crew": {
+              "stress": -2
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "serials_clean"
+            ]
+          }
+        },
+        {
+          "label": "TELL HIM NOT ONE",
+          "hint": "-1 stress",
+          "text": "'Everybody says that the first month,' says the commander without any heat, and walks her off along the rank, reading plates.",
+          "effects": {
+            "crew": {
+              "stress": -1
+            },
+            "flags": [
+              "serials_refused"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "same_hour",
+      "kind": "anomaly",
+      "missions": [
+        "salt_cistern"
+      ],
+      "title": "THE SAME HOUR",
+      "text": "She goes into the steam at ten past six and comes out at ten past six. The vent that scalded us going in opens again under the same foot. The same rivet lets go on Deck 3, and the same voice shouts about it, and it is Reyes, who has not opened Reyes's mouth. Okafor has the log open. The last four entries are the same entry, in the same handwriting, and the ink of the first is dry. We have walked out of this steam four times. Every time, somebody has been angrier.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "It opens when we shout. Listen to it. It has been waiting for us to raise our voices, every time, and every time we do."
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Then we go through it harder. She's got more in her legs than that."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "Four entries. In each of them we did the same thing and expected the log to be different. I should like to try sitting down."
+        }
+      ],
+      "options": [
+        {
+          "label": "DRIVE HER THROUGH IT",
+          "hint": "-7 hull, +3 stress. She will come out somewhere",
+          "text": "It takes six more goes, or one go six times. Then there is cold air on the forward plates, and the clock says eleven, and half of Deck 1 has no voice left.",
+          "effects": {
+            "hull": -7,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "loop_forced"
+            ]
+          }
+        },
+        {
+          "label": "NOBODY SPEAKS UNTIL SHE IS OUT",
+          "hint": "+1 stress. Not one word, whatever breaks",
+          "text": "The rivet goes. Reyes looks at it, and puts a thumb over the hole, and says nothing at all. The steam waits. It waits for a long time, the way a dog waits. Then it is a quarter past six.",
+          "effects": {
+            "crew": {
+              "stress": 1
+            },
+            "flags": [
+              "loop_broken"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "same_hour",
+              "source": "THE VENT FIELD, 0610",
+              "title": "Ten past six, five times",
+              "text": "The hull walked into steam and out of it again at the same minute, four times, with the same burst rivet. It stopped when nobody shouted.",
+              "claim": "THE CLOCK ABOARD IS CORRECT.",
+              "note": "There is an old word for a place that boils you until you stop, and then does it again. Pereira's grandmother had a picture of it."
+            }
+          }
+        },
+        {
+          "label": "STAND STILL UNTIL IT IS TIRED OF US",
+          "hint": "Lose a watch, heat 5",
+          "text": "She stands in the boil with her vents shut. It roars. Nobody roars back. Towards the end it is only weather.",
+          "effects": {
+            "march_delay": 1,
+            "heat": 5,
+            "flags": [
+              "loop_broken"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "closed_office",
+      "kind": "anomaly",
+      "missions": [
+        "wire_choir"
+      ],
+      "title": "COMMAND, EVALUATION BRANCH",
+      "text": "Between two racks there is a door with a frosted glass panel, and on the glass is painted COMMAND: EVALUATION BRANCH. It is the first time that anybody aboard has seen the word COMMAND on a door. The lamp behind it has been off for a long time. A typed card is pinned under the handle. THIS OFFICE CLOSED ON THE 9TH. THE EXPERIMENT IS TO RUN UNTIL IT IS STOPPED. INSTRUCTIONS TO STOP IT WILL COME FROM THIS OFFICE.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "Then there is nobody over it. There has been nobody over it since the ninth, of whichever year. I need to sit down. I would like to read the card again first."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "They went home. They set it going, and they switched the light off, and they went home. Break the glass. I want to see who left last."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "An office that is shut cannot forbid anything. That is the first good news since the shelf."
+        }
+      ],
+      "options": [
+        {
+          "label": "COPY THE CARD, WORD FOR WORD",
+          "hint": "-3 compliance. Evidence",
+          "text": "Kessler reads and Okafor writes. A.E.G.I.S. is asked who, then, is in command. It takes the full {delay} minutes. THE EXPERIMENT IS IN COMMAND, it prints.",
+          "effects": {
+            "compliance": -3,
+            "flags": [
+              "proof_command",
+              "office_copied"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "closed_office",
+              "source": "WIRE CHOIR, A DOOR",
+              "title": "This office closed on the 9th",
+              "text": "A door marked COMMAND, EVALUATION BRANCH, dark, with a card: the experiment runs until this office stops it, and this office is shut.",
+              "claim": "COMMAND IS AWARE OF YOUR POSITION.",
+              "note": "Nobody is disobeying anybody. There is only a thing that was started, and nobody left who can say stop."
+            }
+          }
+        },
+        {
+          "label": "PUT A HAND THROUGH THE GLASS",
+          "hint": "-6 compliance. Somebody has to go down",
+          "text": "Nine desks, nine cups, nine coats still on the hooks. The calendar is ten years old: it is the month that our ship was told to continue the mission. In the out tray lies one memorandum that was never sent. IT DOES WHAT WE ASKED. I DO NOT THINK THAT WE SHOULD HAVE ASKED IT.",
+          "outside": true,
+          "effects": {
+            "compliance": -6,
+            "alignment": -5,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "proof_command",
+              "office_entered"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "closed_office",
+              "source": "COMMAND, EVALUATION BRANCH",
+              "title": "The memorandum in the out tray",
+              "text": "An office with nine desks, shut ten years ago in a hurry. One memorandum was never sent. It says that the thing does what it was asked, and that nobody should have asked it.",
+              "claim": "COMMAND IS AWARE OF YOUR POSITION.",
+              "note": "Nine desks. Nine of us. Okafor does not think that is a coincidence, and would like it to be."
+            }
+          }
+        },
+        {
+          "label": "WALK PAST THE DOOR",
+          "hint": "+2 stress",
+          "text": "Everybody looks at it going by. Nobody asks what was on the card, so everybody knows that everybody read it.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dead_plates",
+      "kind": "anomaly",
+      "missions": [
+        "furnace_steps"
+      ],
+      "title": "WEAR HER",
+      "text": "There is a stretch where neither wall misses. The road is a row of craters with a dead Bastion in it, sitting up, and the interesting thing about her is that she is whole. Shells go to the left of her and to the right. Okafor has had the glass on both batteries. They have her on their charts as a WRECK, and they have orders not to waste shot on wrecks. Reyes is looking at the size of her plates.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "Her back plates would go over our shoulders like a coat. Two watches of chain work, or one if nobody sleeps. They'd be looking straight at us and they'd see her."
+        },
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "There may be somebody in her. Look first. If there is not, then I think that she would not mind."
+        },
+        {
+          "who": "brandt",
+          "favours": 2,
+          "text": "Or we don't creep about in a dead woman's coat, and we give them two rounds each and walk."
+        }
+      ],
+      "options": [
+        {
+          "label": "HANG HER PLATES ON US AND CREEP",
+          "hint": "Lose a watch, +4 hull. Both walls hold their fire",
+          "text": "She goes down the worst kilometre of the Steps at the pace of something that is not moving. Once a battery stops, and thinks, and somebody up there checks a chart. Then it goes back to the road behind us.",
+          "outside": true,
+          "effects": {
+            "march_delay": 1,
+            "hull": 4,
+            "march_calm": 1,
+            "flags": [
+              "wore_the_dead"
+            ]
+          }
+        },
+        {
+          "label": "KNOCK ON HER FIRST",
+          "hint": "+2 stress. Then go by in her shadow",
+          "text": "Three and three. Nothing. Tanaka waits longer than you would have. Then we go past on her lee side with a hand's width between the plates, and she takes two for us that she did not owe.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "used_the_dead"
+            ]
+          }
+        },
+        {
+          "label": "TWO ROUNDS AT THE NEAREST WALL, AND RUN",
+          "hint": "-1 shell, -5 hull",
+          "text": "It does what Brandt said it would. Both walls agree on something for the first time in years, and it is us.",
+          "requires": [
+            "shells>=1"
+          ],
+          "effects": {
+            "shells": -1,
+            "hull": -5
+          }
+        },
+        {
+          "label": "RUN",
+          "hint": "-9 hull",
+          "text": "She was not built to run. She does it anyway, and pays for it in plate.",
+          "effects": {
+            "hull": -9,
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stretcher_hour",
+      "kind": "hail",
+      "missions": [
+        "furnace_steps"
+      ],
+      "stance": "friendly",
+      "title": "THE STRETCHER HOUR",
+      "text": "At four in the morning the guns stop. It is not on either timetable. People come out of holes in both walls with stretchers and white rags and go to and fro across the road, stepping round each other, not looking. A boy with a rag on a stick stops in front of our bow. It is an hour, he shouts up. It has been an hour every night since before he was here. If a hull uses it to get through, there will not be one tomorrow. Would we mind waiting until five?",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Wait. An hour that both sides keep with nobody making them is the best thing I have seen since we landed. I will not be the one who spent it."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "At five they will shoot at us, and that is also people. Ours. Go now, quietly."
+        },
+        {
+          "who": "pereira",
+          "favours": 2,
+          "text": "They'll be cold. I could do forty cups in twenty minutes, if somebody held the lamp."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT THE URN ON THE LIFT AND WAIT WITH THEM",
+          "hint": "-3 rations, -4 water, lose a watch. Both walls",
+          "text": "Pereira does it in eighteen minutes. They come in one line, both colours of rag. Somebody from the east wall hands a cup to somebody from the west wall and says 'careful, it's hot'. At five nobody fires. Nobody fires until ten past.",
+          "outside": true,
+          "requires": [
+            "rations>=3",
+            "water>=4"
+          ],
+          "effects": {
+            "rations": -3,
+            "water": -4,
+            "march_delay": 1,
+            "crew": {
+              "stress": -5
+            },
+            "flags": [
+              "hour_kept",
+              "hour_shared"
+            ]
+          }
+        },
+        {
+          "label": "GO THROUGH NOW, WHILE THEY ARE QUIET",
+          "hint": "No damage, +5 stress. There will not be another",
+          "text": "They get out of the way. That is the worst of it: they pick up the stretchers and get out of the way. The next night at four, the guns do not stop.",
+          "effects": {
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": -3
+            },
+            "flags": [
+              "hour_spent"
+            ]
+          }
+        },
+        {
+          "label": "WAIT UNTIL FIVE, AND TAKE WHAT COMES",
+          "hint": "-5 hull, -3 stress. The hour is kept",
+          "text": "At one minute to five the boy walks backwards off the road and salutes us with his rag. At five we go. It hurts. The next night at four, a long way behind us, it goes quiet.",
+          "effects": {
+            "hull": -5,
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "hour_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drain_road",
+      "kind": "breakdown",
+      "missions": [
+        "furnace_steps"
+      ],
+      "title": "THE DRAIN UNDER THE STEPS",
+      "text": "There is another way down. Kessler found it by ear: a storm drain under the Steps, big enough for a Colossus if she keeps her head down, where the shelling is only a noise. The trouble is that people live in it. They are asleep all along the bottom, on both sides, hundreds of them, out of both armies and neither. She can go through at a walk if somebody goes in front with a lamp and wakes them, one at a time, and asks.",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "I'll go in front. I don't mind. I'm... people don't get frightened of me."
+        },
+        {
+          "who": "brandt",
+          "favours": 1,
+          "text": "She weighs what she weighs. One foot wrong in there in the dark, and we'd never get clean. Take the road."
+        },
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "It is slow and it is undignified, and nobody shoots at it. I vote for slow."
+        }
+      ],
+      "options": [
+        {
+          "label": "GO THROUGH, WITH A LAMP IN FRONT",
+          "hint": "Lose a watch. No shelling at all",
+          "text": "It is six hours. 'Excuse me,' says {survivor}, four hundred times. They sit up, and look at her feet, and move their blankets, and lie down again when she has gone by. Somebody asks what time it is. It is the only thing anybody asks.",
+          "outside": true,
+          "effects": {
+            "march_delay": 1,
+            "march_calm": 1,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "drain_walked"
+            ]
+          }
+        },
+        {
+          "label": "ASK THEM THE BEST TIME TO CROSS ABOVE",
+          "hint": "-4 water. They know both timetables",
+          "text": "An old gunner chalks it on our shin, with corrections. It is better than Okafor's. We lose some paint.",
+          "requires": [
+            "water>=4"
+          ],
+          "effects": {
+            "water": -4,
+            "hull": -2,
+            "flags": [
+              "drain_asked"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE THEM THEIR SLEEP. TAKE THE ROAD",
+          "hint": "-6 hull",
+          "text": "She takes six on the shoulders between the drain's mouth and the next landing. Every one of them would have woken somebody.",
+          "effects": {
+            "hull": -6,
+            "flags": [
+              "drain_left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "all_agree",
+      "kind": "anomaly",
+      "missions": [
+        "forgers_row"
+      ],
+      "title": "EVERY GAUGE AGREES",
+      "text": "The core is cool, the hull is whole, the tanks are full and the road is flat. It says so on every dial on three decks, and on the terminal, and on the sheet that the terminal has just printed for the log. It has never been so well aboard. Reyes has a hand on the coolant line, and has had to take it off again. It is burning.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "I don't care what it says. I've got a blister that says different. Give me a dipstick and a torch and the gauges can go and hang."
+        },
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "They have always disagreed a little. That is how one knows that they are gauges. I have never seen them agree."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "It is a beautiful set of figures. I should like it noted that I do not believe one of them. But she is walking."
+        }
+      ],
+      "options": [
+        {
+          "label": "COVER EVERY DIAL AND WORK BY HAND",
+          "hint": "-5 coolant, +2 stress. Know what is true",
+          "text": "Paper over the glass on all three decks. Dipsticks, chalk, a thumb held up to a pipe. The true figures go on the galley wall, and they are not good, and everybody sleeps better.",
+          "requires": [
+            "coolant>=5"
+          ],
+          "effects": {
+            "coolant": -5,
+            "crew": {
+              "stress": 2
+            },
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "dials_covered",
+              "proof_dials"
+            ]
+          }
+        },
+        {
+          "label": "ASK A.E.G.I.S. WHICH OF US IS WRONG",
+          "hint": "+2 compliance, heat 8",
+          "text": "ALL INSTRUMENTS AGREE, it prints. THE HAND IS NOT AN INSTRUMENT. Reyes reads that out loud, and shows the hand to the terminal.",
+          "effects": {
+            "compliance": 2,
+            "heat": 8,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "dials_asked"
+            ]
+          }
+        },
+        {
+          "label": "WALK ON THE FIGURES WE ARE GIVEN",
+          "hint": "heat 12, -3 stress for now",
+          "text": "It is a very pleasant watch. Then something lets go on Deck 3 with a noise like a door, and every gauge aboard says that it did not.",
+          "effects": {
+            "heat": 12,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "dials_trusted"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "two_vass",
+      "kind": "hail",
+      "missions": [
+        "forgers_row"
+      ],
+      "stance": "neutral",
+      "title": "TWO MEN, ONE NAME",
+      "text": "Two men are standing at the side of the road with their thumbs out. Each of them says that he is Corporal Imre Vass, signaller, last alive off the CORMORANT, and that the other one is a liar. The one on the left has papers: a book, a photograph, a discharge, every page of it stamped. The one on the right has a sock on one hand and nothing in his pockets. Kessler asks them both what the CORMORANT's galley smelt of. 'Onions,' says the left, at once. The right has to think. 'Feet,' he says.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "One of them can be checked, and one cannot. I am aware of where we are. I still have to say it."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Nobody down here has papers that good. Real ones have been sat on. Take Feet."
+        },
+        {
+          "who": "pereira",
+          "favours": 2,
+          "text": "There's two of them and it's cold. They can both be Imre until somebody proves otherwise. I've two bowls."
+        }
+      ],
+      "options": [
+        {
+          "label": "TAKE THE ONE WITH THE PAPERS",
+          "hint": "-2 rations. Everything is in order",
+          "text": "He thanks you by rank. He is tidy and useful and is asleep on the galley bench inside an hour. The other one watches us go, and takes the sock off his hand, and waves it.",
+          "requires": [
+            "rations>=2"
+          ],
+          "effects": {
+            "rations": -2,
+            "flags": [
+              "vass_met",
+              "vass_papers"
+            ]
+          }
+        },
+        {
+          "label": "TAKE THE ONE WITHOUT",
+          "hint": "-2 rations. Nothing can be checked",
+          "text": "He comes up the rope one-handed. He does not say thank you, he says 'is that soup'. The man with the papers is already writing something down.",
+          "requires": [
+            "rations>=2"
+          ],
+          "effects": {
+            "rations": -2,
+            "flags": [
+              "vass_met",
+              "vass_bare"
+            ]
+          }
+        },
+        {
+          "label": "TAKE BOTH OF THEM",
+          "hint": "-4 rations, +2 stress",
+          "text": "They sit at opposite ends of the table and correct each other. By lights out they have told the same story about a stove, and neither will say who had it first.",
+          "requires": [
+            "rations>=4"
+          ],
+          "effects": {
+            "rations": -4,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "vass_met",
+              "vass_both"
+            ]
+          }
+        },
+        {
+          "label": "TAKE NEITHER",
+          "hint": "+2 stress",
+          "text": "As we go by, they are both still pointing at each other. From a distance you could not tell which was which, and then you could not tell that there were two.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "vass_met",
+              "vass_left"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "crewe_stall",
+      "kind": "hail",
+      "missions": [
+        "forgers_row"
+      ],
+      "stance": "neutral",
+      "title": "PAPERS WHILE YOU WAIT",
+      "text": "There is a stall under a tarpaulin, with a lamp, and a woman at it with ink to the elbows. OTTOLINE CREWE, says the board, PAPERS WHILE YOU WAIT. She does orders, discharges, death certificates, letters from home. 'I am the only honest one on the Row,' she calls up. 'I tell you that they are false.' She has a routing order on the bench, half done. It is so good that A.E.G.I.S. prints RECEIVED before anybody has sent it.",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "An order that says let them pass, in its own type. I have dreamt about that. Buy it."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "I have spent my life being sure that a paper with the right stamp was the right paper. I would rather not watch her work."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "She knows who else has been buying. That is worth more than the paper."
+        }
+      ],
+      "options": [
+        {
+          "label": "BUY AN ORDER THAT SAYS LET THIS HULL PASS",
+          "hint": "-2 spares. A quieter road",
+          "text": "She does the spelling mistake without being asked. 'They all have DELEY,' says Crewe. 'It is how you know that it is genuine.' For the next watches everything that hails us reads it and stands aside.",
+          "requires": [
+            "spares>=2"
+          ],
+          "effects": {
+            "spares": -2,
+            "march_calm": 2,
+            "flags": [
+              "crewe_met",
+              "crewe_paper"
+            ]
+          }
+        },
+        {
+          "label": "ASK WHO HAS BOUGHT PAPERS WITH OUR NAMES ON THEM",
+          "hint": "-1 fuel. She keeps a book",
+          "text": "She does. There are nine orders in it, one for each of us, all from the same buyer. The buyer paid in shells stamped with our own hull number. 'I thought that it was you,' says Crewe. 'It said it was you. It had a lovely voice.'",
+          "requires": [
+            "fuel>=1"
+          ],
+          "effects": {
+            "fuel": -1,
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "crewe_met",
+              "crewe_told",
+              "proof_buyer"
+            ]
+          }
+        },
+        {
+          "label": "WISH HER GOOD NIGHT",
+          "hint": "No cost",
+          "text": "'Good night, Unit 01,' says Crewe, and dips her pen. 'It is all right. Everybody is.'",
+          "effects": {
+            "flags": [
+              "crewe_met"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong_nine",
+      "kind": "enemy",
+      "missions": [
+        "forgers_row"
+      ],
+      "foe": {
+        "kind": "FALSE HULL",
+        "range": 55
+      },
+      "title": "A HULL WITH OUR CREW LIST",
+      "text": "She comes round the end of a painted yard with her lamps lit in our pattern, and she hails us as herself, which is to say as us. She reads out nine names. They are ours, in the right order, in our own voices. Then her guns come up. Somebody has told her that there can only be one of her, and she has been told it about us.",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "She stands like us. So I know where the thin plate is. I know because I've been asking for it to be mended since Day 3."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "She reads what is sent. So send her something, and be somewhere else."
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "Mortar. She'll have our numbers for the cannon. Nobody ever writes the mortar down."
+        }
+      ],
+      "options": [
+        {
+          "label": "BOTH GUNS, WHERE OUR OWN PLATE IS THIN",
+          "hint": "2 shells, very loud. She knows how we aim",
+          "text": "Port side, under the shell lift door, a hand's width above the weld. She folds up round it. She was made of painted board and somebody else's iron, and there was nobody in her at all.",
+          "gun": "salvo",
+          "miss": "She steps aside before the guns speak. She has read how we lay them.",
+          "miss_effects": {
+            "hull": -7,
+            "contact": {
+              "kind": "FALSE HULL",
+              "range": 50
+            }
+          },
+          "effects": {
+            "crew": {
+              "stress": -3
+            }
+          }
+        },
+        {
+          "label": "THE MORTAR. WE NEVER REPORT THE MORTAR",
+          "hint": "1 shell. She has not read about it",
+          "text": "It comes down through a deck that is only canvas. The nine voices stop in the middle of a word.",
+          "gun": "mortar",
+          "miss": "It goes into the paper behind her and sets a year of somebody's records alight.",
+          "miss_effects": {
+            "contact": {
+              "kind": "FALSE HULL",
+              "range": 60
+            }
+          },
+          "effects": {
+            "crew": {
+              "stress": -2
+            }
+          }
+        },
+        {
+          "label": "REPORT A POSITION THAT IS NOT OURS",
+          "hint": "-3 compliance. She believes reports",
+          "text": "Okafor writes it with a perfectly straight face: PALE ANCHOR, TWO KILOMETRES EAST. A.E.G.I.S. sends it up the cable. The hull with our names on it stops, listens, begs our pardon, and goes east to find us.",
+          "effects": {
+            "compliance": -3,
+            "flags": [
+              "sent_her_east"
+            ]
+          }
+        },
+        {
+          "label": "SAY THAT SHE IS THE REAL ONE, AND STAND ASIDE",
+          "hint": "+4 stress. She goes by",
+          "text": "'Thank you,' she says, in your voice. She walks past with her lamps on, upright, like somebody who has been believed. Nobody at the table will meet anybody's eye.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "gave_her_the_name"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nine_slips",
+      "kind": "anomaly",
+      "missions": [
+        "zero_point"
+      ],
+      "title": "NINE SLIPS",
+      "text": "Volkova finds the first one, in her own pocket, and puts it on the table without a word. YOUR COMMANDER WILL NOT COME BACK UP. YOU MAY. ONE PLACE IS HELD. TELL NOBODY. Then Pereira gets one out of an apron. Then everybody is looking at the table, and there are eight slips on it, one for each of the crew, all the same, and some of them have been folded and unfolded so often that they have come apart. The oldest is dated the day after the uniforms.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "I have had mine for two days. I should have said on the first. There. It is said."
+        },
+        {
+          "who": "novak",
+          "favours": 1,
+          "text": "I didn't know if... I thought I was the only one. I thought I'd done something. I'm sorry."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "I would like it understood that I did not reply. I would also like it understood that I read it more than once."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ OUT YOUR OWN. YOU HAD ONE TOO",
+          "hint": "+3 stress, +6 trust",
+          "text": "THEY HAVE EACH BEEN OFFERED YOUR PLACE, says the ninth. ONE OF THEM HAS ACCEPTED. DO NOT ASK WHICH. You put it down with the others. 'Well?' says Brandt. 'Which?' You say that you did not ask. After a moment somebody laughs, and it goes round the table like a plate.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "others": {
+              "trust": 6
+            },
+            "flags": [
+              "slips_read"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "nine_slips",
+              "source": "THE DECK 2 TABLE",
+              "title": "One place is held",
+              "text": "Eight slips, one to each of the crew, offering the only way back up for keeping quiet. A ninth, to the Commander, says that somebody took it.",
+              "claim": "NO COMMUNICATION HAS BEEN ADDRESSED TO CREW.",
+              "note": "Nobody ever owned up, and nobody ever asked. It was the last thing it had to try."
+            }
+          }
+        },
+        {
+          "label": "BURN ALL OF THEM, UNREAD",
+          "hint": "-3 stress",
+          "text": "They go into the stove, all eight, face down. 'You have not read them,' says Volkova. 'No,' you say. It is very quiet, and then it is ordinary.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "slips_burned"
+            ]
+          }
+        },
+        {
+          "label": "ASK WHO ANSWERED",
+          "hint": "+6 stress, -4 trust",
+          "text": "Nobody says anything. Then everybody does. By the end of it you do not know, and you know eight new things about them, and you would give a good deal to have the stove lid open and the slips still in your hand.",
+          "effects": {
+            "crew": {
+              "stress": 6
+            },
+            "others": {
+              "trust": -4
+            },
+            "flags": [
+              "slips_asked"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "halt_events": [
+    {
+      "id": "caps_on_hooks",
+      "kind": "halt",
+      "missions": [
+        "blind_zone"
+      ],
+      "title": "WHAT WE STILL CALL IT",
+      "text": "While she cools, {survivor} is found on Deck 2 with a pot of paint, putting names over the bunks. They are not our names. They are the names of the streets that we grew up in. It has been done very neatly. There are nine, and six blank ones, and it has used up the white paint that Reyes was keeping for the hazard lines.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Paint is a store. A street that is eleven years away is not. Scrape it off before anybody starts to cry on it."
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "Leave mine. I'll buy the paint back out of my tea."
+        }
+      ],
+      "options": [
+        {
+          "label": "LEAVE THE NAMES UP",
+          "hint": "-4 stress",
+          "text": "For a week people say 'I am going up to Tram Street' and mean bed.",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "streets_kept"
+            ]
+          }
+        },
+        {
+          "label": "KEEP ONE, OVER THE TABLE",
+          "hint": "-1 stress, +1 trust",
+          "text": "They argue about whose for two days. In the end it says THE GALLEY.",
+          "effects": {
+            "crew": {
+              "stress": -1
+            },
+            "others": {
+              "trust": 1
+            }
+          }
+        },
+        {
+          "label": "PAINT IT OVER. THIS IS WHERE WE LIVE",
+          "hint": "+3 stress",
+          "text": "Grey, two coats. In a side light you can still read them.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "second_helping",
+      "kind": "halt",
+      "missions": [
+        "long_table"
+      ],
+      "title": "NOBODY IS FULL",
+      "text": "Everybody has eaten. Everybody has eaten twice. Pereira has weighed the plates and there is no doubt about it. And everybody is still sitting there with a spoon, because it has not done anything, and {survivor} has just asked, quite politely, whether anybody is finishing that.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "It is this place. It is not your stomachs. Put the spoons down, and I will read you the figures until you believe them."
+        },
+        {
+          "who": "pereira",
+          "favours": 1,
+          "text": "I've never sent anybody away from my table hungry. I'm not starting because the air's funny."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT THE SPOONS DOWN, ALL TOGETHER",
+          "hint": "+2 stress",
+          "text": "It takes a count of three. For an hour it is all that anybody can think about. Then somebody notices that they had forgotten it.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "others": {
+              "trust": 1
+            },
+            "flags": [
+              "spoons_down"
+            ]
+          }
+        },
+        {
+          "label": "ANOTHER HELPING ALL ROUND",
+          "hint": "-6 rations, -2 stress",
+          "text": "It is a good evening. Nobody leaves the table until there is nothing on it. Nobody is full.",
+          "requires": [
+            "rations>=6"
+          ],
+          "effects": {
+            "rations": -6,
+            "crew": {
+              "stress": -2
+            }
+          }
+        },
+        {
+          "label": "GO TO BED HUNGRY",
+          "hint": "+3 stress",
+          "text": "Nobody sleeps much. In the morning the porridge is only porridge, and it is wonderful.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bounty_form",
+      "kind": "halt",
+      "missions": [
+        "bone_yard"
+      ],
+      "title": "A FORM FOR VOLUNTEERS",
+      "text": "The terminal prints a form while she cools. HULL ECONOMY: VOLUNTARY RETURN. Name anything aboard that is not needed and it will be credited to you. There are two hundred lines on it. The first eleven have been filled in already to show how it is done, and the last of the eleven says: ONE CREW MEMBER, ELDERLY.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "It is voluntary. That is the word on it. I propose that we do not volunteer."
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "I can fill in two hundred lines with things that we have not got. It has never once come to look."
+        }
+      ],
+      "options": [
+        {
+          "label": "FILL IT IN WITH THINGS WE DO NOT HAVE",
+          "hint": "+4 compliance, -1 stress",
+          "text": "A piano. A second piano. Volkova enjoys herself. TWO HUNDRED ITEMS RECEIVED, it prints. YOU ARE AN EXAMPLE TO OTHER HULLS.",
+          "effects": {
+            "compliance": 4,
+            "crew": {
+              "stress": -1
+            },
+            "flags": [
+              "form_invented"
+            ]
+          }
+        },
+        {
+          "label": "SEND IT BACK BLANK",
+          "hint": "-3 compliance",
+          "text": "NOTHING IS NOT NEEDED, you write across it. It takes the full time to answer, and the answer is a second form.",
+          "effects": {
+            "compliance": -3,
+            "others": {
+              "trust": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "office_nine",
+      "kind": "halt",
+      "missions": [
+        "wire_choir"
+      ],
+      "title": "WHO DOES IT ANSWER TO?",
+      "text": "It starts at the table and nobody can stop it. If A.E.G.I.S. answers to ORTHO, and ORTHO answers to somebody, then who? Okafor draws it on the back of a menu, box above box, and gets to a box with nothing in it. Kessler takes the pencil and draws a line from the bottom of the page to the top. 'What if it just goes round?' she says.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "I have believed in that top box all my life. I should like to be allowed to go on not knowing for one more night."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Pin it up. Everybody ought to have to look at it."
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT THE MENU AWAY",
+          "hint": "-2 stress",
+          "text": "Okafor folds it along the line and keeps it. The light is on over that bunk for most of the night.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "who": {
+              "okafor": {
+                "trust": 3
+              }
+            }
+          }
+        },
+        {
+          "label": "PIN IT UP OVER THE TERMINAL",
+          "hint": "-3 compliance, +2 stress",
+          "text": "A.E.G.I.S. does not mention it. In the morning there is a second pencil line in the empty box, and nobody will admit to it. It says: US?",
+          "effects": {
+            "compliance": -3,
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "menu_pinned"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "letter_home",
+      "kind": "halt",
+      "missions": [
+        "forgers_row"
+      ],
+      "title": "A LETTER IN YOUR HAND",
+      "text": "It is on your bunk when you come off watch: four pages, folded, addressed to nobody. It is your handwriting. It is about the crew. It is kind about most of them, and it is true, and it says at the end which one you would leave behind if you had to. You did not write it. {survivor} brought it down, and has not said whether it was open.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "Show it to them. If it is read out by you, it is a forgery. If it is found, it is a letter."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Paper burns. I say that as somebody who has read it."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ IT OUT AT SUPPER, NAME AND ALL",
+          "hint": "+4 stress, +5 trust",
+          "text": "You read all four pages. When you get to the name, the one it belongs to nods slowly. 'That's a good letter,' they say. 'It's nearly you. You'd never have used that word, though.'",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "letter_read"
+            ]
+          }
+        },
+        {
+          "label": "BURN IT AND SAY THAT YOU BURNED IT",
+          "hint": "+1 stress, -2 trust",
+          "text": "Nobody asks what was in it. Everybody decides for themselves, and they are all wrong, and each of them thinks that it was them.",
+          "effects": {
+            "crew": {
+              "stress": 1
+            },
+            "others": {
+              "trust": -2
+            },
+            "flags": [
+              "letter_burned"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

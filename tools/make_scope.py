@@ -39,6 +39,11 @@ STRIPS = {
     "rack_aisles": [("racks", 0, 90), ("racks2", 0, 90), ("racks", 1, 90)],
     "the_sump": [("sump", 0, 90), ("sump2", 0, 90), ("sump", 1, 90)],
     "cable_roots": [("roots", 0, 90), ("roots2", 0, 90), ("roots", 1, 90)],
+    # v0.31, the two new circles: III (the larders, the leavings) and VIII (the false yard, the paper drifts)
+    "larder_halls": [("larder", 0, 40), ("larder2", 0, 60), ("larder", 1, 40)],
+    "the_leavings": [("leavings", 0, 60), ("leavings2", 0, 60), ("leavings", 1, 60)],
+    "false_yard": [("falseyard", 0, 60), ("falseyard2", 0, 70), ("falseyard", 1, 60)],
+    "paper_drifts": [("paper", 0, 50), ("paper2", 0, 60), ("paper", 1, 50)],
     # v0.30: the tar maw at the edge of the Ash Shelf, where the road goes down
     "tar_maw": [("maw", 0, 60), ("maw", 1, 60), ("maw", 0, 60)],
 }
@@ -49,6 +54,7 @@ GROUNDS = {
     "slag_field": ("ground_slag", 0.25), "frozen_sea": ("ground_ice", 0.3), "dead_ground": ("ground_ash", 0.7), "pylon_forest": ("ground_moor", 0.45),
     "titan_ranks": ("ranks", 0.2), "rust_marsh": ("marsh", 0.2), "foundry_steps": ("cinder", 0.5), "cinder_flow": ("cinder", 0.2), "salt_cistern": ("vents", 0.45),
     "vent_field": ("vents", 0.2), "wire_nave": ("nave", 0.25), "rack_aisles": ("nave", 0.5), "the_sump": ("shore", 0.3), "cable_roots": ("shore", 0.45), "tar_maw": ("maw", 0.15),
+    "larder_halls": ("nave", 0.35), "the_leavings": ("marsh", 0.45), "false_yard": ("ground_mud", 0.4), "paper_drifts": ("ground_salt", 0.35),
 }
 QUARTER, LEVEL = WIDE // 4, 160  # LEVEL: from this row down it is ground on every bearing
 
@@ -84,6 +90,12 @@ def fit(name, flip, top):
         im.paste(im.crop((44, 0, 45, H)).resize((44, H)), (0, 0))
     if name == "sump2":  # painted a shade lighter than its neighbours: the join showed as a block
         im = ImageEnhance.Brightness(im).enhance(0.74)
+    if name == "leavings2":  # it came with letters on the board of the counter: only planks are left
+        for x in range(46, 250):
+            for y in range(50, 124):
+                r, g, b = im.getpixel((x, y))
+                if max(r, g, b) < 46 and abs(y - (91 - (x - 40) * 0.17)) < 17:
+                    im.putpixel((x, y), (74, 64, 44) if (x + y // 7) % 9 else (52, 45, 32))
     im = im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
     return ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(0.8)).enhance(0.86)
 
@@ -214,9 +226,15 @@ def silhouette(name):
             for x in range(im.width):
                 if px0[x, y][3] > 127 and ((x - 115) / 50) ** 2 + ((y - 64) / 27) ** 2 < 1:
                     px0[x, y] = (52, 56, 54, 255) if (y + x // 9) % 6 else (20, 22, 22, 255)
+    if name == "s_dread_glut":  # a kneeling man is not what stands there: one belly down to the ground
+        foot = im.getbbox()[3]
+        for y in range(78, foot):
+            for x in range(im.width):
+                if ((x - 100) / 47) ** 2 + ((y - 124) / 48) ** 2 < 1:
+                    im.putpixel((x, y), (30, 30, 31, 255))
     if name == "s_dread_back":  # it brought a hill of its own: the country's ground closes over it instead
         im = im.crop((0, 0, im.width, 156))
-    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face", "s_sister", "s_ladle", "s_cast", "s_horns", "s_pump", "s_rack", "s_units", "s_strider", "s_core", "s_printer", "s_rogue", "s_battery", "s_drowned", "s_copy", "s_cairn", "s_mired", "s_aid") or name.startswith("s_dread_"):
+    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face", "s_sister", "s_ladle", "s_cast", "s_horns", "s_pump", "s_rack", "s_units", "s_strider", "s_core", "s_printer", "s_rogue", "s_battery", "s_drowned", "s_copy", "s_cairn", "s_mired", "s_aid", "s_vat", "s_diners", "s_press", "s_heap", "s_coats", "s_shear", "s_board") or name.startswith("s_dread_"):
         im = largest(im)
     px = im.load()
     for y in range(im.height):
@@ -226,7 +244,7 @@ def silhouette(name):
                 px[x, y] = (0, 0, 0, 0)
                 continue
             l = lum((r, g, b))
-            lamp = max(r, g, b) > 215 and max(r, g, b) - min(r, g, b) > 110 and name in ("s_mass", "s_ladders", "s_siege2", "s_tower", "s_titan", "s_stilt", "s_hunter", "s_dread_tall", "s_dread_gallows", "s_dread_crab", "s_ladle", "s_cast", "s_core", "s_printer", "s_strider", "s_rogue", "s_mired", "s_aid")
+            lamp = max(r, g, b) > 215 and max(r, g, b) - min(r, g, b) > 110 and name in ("s_mass", "s_ladders", "s_siege2", "s_tower", "s_titan", "s_stilt", "s_hunter", "s_dread_tall", "s_dread_gallows", "s_dread_crab", "s_ladle", "s_cast", "s_core", "s_printer", "s_strider", "s_rogue", "s_mired", "s_aid", "s_vat", "s_diners", "s_press")
             if name == "s_guns" and r > 190 and g < 200 and b < 130:  # the muzzle flashes: these guns are long dead
                 px[x, y] = (0, 0, 0, 0)
             elif name == "s_guns" and r > g + 60 and y < 26:

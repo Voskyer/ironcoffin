@@ -1,0 +1,219 @@
+{
+  "_readme": "v0.31. What stands in the scope in the four countries that came with the nine circles: the Larder Halls and the Leavings (III Gluttony), the painted yard and the paper drifts (VIII Fraud). Seven for each circle, and one for the Blind Trench. Fields: data/README.md.",
+  "sightings": [
+    {
+      "id": "larder_vat",
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "shape": "vat",
+      "title": "A vat with a ladder up it",
+      "text": "A replicator vat the size of a Strider, lagged in quilting. There is a ladder up the side, and at the top of the ladder, side by side, a pair of shoes.",
+      "claim": "VATS ARE CLEANED BY MACHINE.",
+      "note": "They were good shoes. They had been polished.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "larder_diners",
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "shape": "diners",
+      "title": "People at a small table",
+      "text": "A side table, with six people at it. They pass each other the dishes with great politeness. Nobody has a mouthful that they have swallowed.",
+      "claim": "THE FOOD IN THE HALLS IS SAFE.",
+      "note": "One of them was holding a place with her elbow for somebody who was late.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "larder_press",
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "shape": "press",
+      "title": "Something that makes things flat",
+      "text": "A press on four legs, going up and down on nothing. The tray under it is full of pucks. The hopper over it has a sleeve hanging out.",
+      "claim": "PUCKS ARE MADE FROM APPROVED MATERIAL.",
+      "note": "It was a uniform sleeve. It might have been only the uniform."
+    },
+    {
+      "id": "larder_heap",
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "shape": "heap",
+      "title": "Hull plates, on a rubbish tip",
+      "text": "A heap with nameplates in it. HONEST something. SMALL something. Somebody has been prising the brass ones off, and stacking them, and has them in alphabetical order.",
+      "claim": "NO HULL HAS BEEN LOST THIS YEAR.",
+      "note": "Kessler read down as far as P and then gave the scope to somebody else.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "larder_sorter",
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "shape": "figure",
+      "title": "A woman going through our bins",
+      "text": "One of Marsh's people, sitting on an upturned crate, with last week's rubbish of ours spread out on a clean cloth. She holds a teaspoon up to the light, and pockets it, and leaves a button in its place.",
+      "claim": "THE LEAVINGS ARE NOT INHABITED.",
+      "note": "It was a good button. Pereira has sewn it on."
+    },
+    {
+      "id": "larder_queue",
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "shape": "crowd",
+      "title": "A line of people with bowls",
+      "text": "Three or four hundred, very quiet, in single file. The line goes round the end of a vat and comes back. As far as anybody can tell from here, it is joined up.",
+      "claim": "HALL POPULATION: NIL.",
+      "note": "They were all being very patient with the person in front.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "larder_lamps",
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ],
+      "shape": "lights",
+      "title": "Kitchen lamps",
+      "text": "A row of low yellow lamps, the kind that hang over a stove. There is a smell in the scope housing. That is not possible, and it is onions.",
+      "claim": "NOTHING IS BUILT BELOW THE SHELF.",
+      "note": "Three of us cried. It was put down to the onions."
+    },
+    {
+      "id": "row_coats",
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "shape": "coats",
+      "title": "Nine coats on a rail",
+      "text": "A rail in the open, with nine coats on it. They have our names across the shoulders. They have been worn: the elbows have gone where our elbows go.",
+      "claim": "UNIFORMS ARE ISSUED ONCE.",
+      "note": "Reyes's had the burn on the cuff. Reyes got that burn on Tuesday.",
+      "effects": {
+        "crew": {
+          "stress": 3
+        }
+      }
+    },
+    {
+      "id": "row_board",
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "shape": "board",
+      "title": "A yard made of board",
+      "text": "A factory front with forty windows, painted on, with painted lamps in them. From the side it is as thick as a hand. There is a person propping it up, and they have been there for a long time.",
+      "claim": "THE YARD IS IN FULL PRODUCTION.",
+      "note": "They changed shoulders as we went by."
+    },
+    {
+      "id": "row_shear",
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "shape": "shear",
+      "title": "The biggest pair of scissors",
+      "text": "A paper shear, the size of a gun, with a drift of offcuts under it. The strips are all the same width. It is the width of a line with a name on it.",
+      "claim": "NO RECORD HAS BEEN ALTERED.",
+      "note": "Kessler caught one on a hook. It said: DID NOT RETURN."
+    },
+    {
+      "id": "row_copy",
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "shape": "copy",
+      "title": "A hull with one side",
+      "text": "One of us, from the left. When we had walked on far enough to see round her, there was no right. She had been told that nobody ever looks at that side.",
+      "claim": "NO UNLISTED HULLS EXIST BELOW THE SHELF.",
+      "note": "Our own right side has a dent in it that is in no report. Reyes is thinking of keeping it.",
+      "effects": {
+        "crew": {
+          "stress": 2
+        }
+      }
+    },
+    {
+      "id": "row_doors",
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "shape": "door",
+      "title": "A door, standing up",
+      "text": "A pressure door in its frame, with no wall. Behind it there is another, and another behind that. The first eight are painted. Somebody has worn a path to the ninth.",
+      "claim": "ALL DOORS ARE DOORS.",
+      "note": "It was ajar. It is the only thing down here that has looked like a mistake."
+    },
+    {
+      "id": "row_reader",
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "shape": "figure",
+      "title": "Somebody reading",
+      "text": "A person sitting in the paper, up to the chest in it, reading a page. They finish it, and put it carefully on their left, and take the next one from their right. The heap on the right has not got any smaller.",
+      "claim": "THE FILES HAVE BEEN CHECKED.",
+      "note": "They laughed once. We would have given a lot to know at what."
+    },
+    {
+      "id": "row_stamps",
+      "grounds": [
+        "false_yard",
+        "paper_drifts"
+      ],
+      "shape": "printer",
+      "title": "A stamp, coming down",
+      "text": "A machine stamping a sheet with nothing on it. TRUE, it says, and again, TRUE. It has been doing it for so long that the word has gone through the paper, and the table, and is some way into the floor.",
+      "claim": "TRUE.",
+      "note": "Okafor asked to be let off the scope early."
+    },
+    {
+      "id": "trench_caps",
+      "grounds": [
+        "frozen_sea",
+        "dead_ground",
+        "canyon"
+      ],
+      "shape": "crosses",
+      "title": "Hats on sticks",
+      "text": "A row of posts, driven in a dead straight line, with a cap on each. The badges have been cleaned. There is a gap in the row, and a bare post in the gap.",
+      "claim": "THE THIRD DESCENT SQUADRON IS ON STATION.",
+      "note": "The bare post had our hull number chalked on it, with a question mark.",
+      "requires": [
+        "layer>=2"
+      ]
+    }
+  ]
+}

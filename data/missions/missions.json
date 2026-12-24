@@ -145,6 +145,7 @@
         }
       },
       "late": "THE TEST WINDOW HAS CLOSED. ORTHO NOTES THE DELAY.",
+      "circle": "LIMBO",
       "layer": 1,
       "layer_name": "THE ASH SHELF",
       "delay": 11
@@ -283,6 +284,7 @@
         }
       ],
       "late": "YOU ARE OVERDUE AT MAST SEVENTEEN. THE MAST IS STILL SILENT. ORTHO HAS LOGGED THAT AGAINST YOU.",
+      "circle": "LIMBO",
       "layer": 1,
       "layer_name": "THE ASH SHELF",
       "delay": 11
@@ -394,6 +396,7 @@
         }
       ],
       "late": "YOU ARE OVERDUE AT BEACON ZERO. DO NOT LISTEN TO THE VOICES ON THE RADIO, COMMANDER.",
+      "circle": "ATTACHMENT",
       "layer": 2,
       "layer_name": "THE BLIND TRENCH",
       "delay": 9,
@@ -686,7 +689,8 @@
     ],
     "finale_title": "THE END OF THE ROAD DOWN",
     "lost_after": "THE DESCENT WAS ALREADY OVER. She reached the bottom on her own legs, and the ending below was hers. This is only where she stopped walking afterwards.",
-    "finale_note": "The descent is over. There are no more layers under this one. She can stop here, or walk on under standing orders for as long as she holds together.",
+    "account_kept": "The account of the run has been brought up to date. Dossier, [L].",
+    "finale_note": "The descent is over. There are no more circles under this one. She can stop here, or walk on under standing orders for as long as she holds together.",
     "finale_leave": "END THE RUN HERE",
     "finale_leave_hint": "Back to the main menu. CONTINUE takes her up again from this morning",
     "finale_stay": "KEEP WALKING",

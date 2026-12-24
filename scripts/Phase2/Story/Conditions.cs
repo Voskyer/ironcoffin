@@ -6,7 +6,7 @@ using IronCoffin.Core;
 namespace IronCoffin.Phase2;
 
 /// <summary>The small language used by every "requires" list in res://data/. All entries of a list must hold.
-/// flag | !flag | number tests such as day>=4 | track:system | alive:okafor | lost:okafor | belief:Orders are sacred | built-in words.
+/// flag | !flag | number tests such as day>=4 | track:system | alive:okafor | lost:okafor | belief:Orders are sacred | survivor:calder=aboard | built-in words.
 /// See data/README.md.</summary>
 public static class Conditions
 {
@@ -16,7 +16,7 @@ public static class Conditions
         { "day", "compliance", "alignment", "hull", "heat", "rations", "water", "crew", "lost", "proof", "friction", "stage", "coolant", "shells", "morale", "deferred", "medkits", "batteries", "tapes", "pucks", "ammo", "spares", "fuel", "noise", "cold", "missions", "tour", "road_left", "halts_made", "layer", "reels" };
     /// <summary>Numbers about whoever is speaking.</summary>
     public static readonly string[] Personal = { "their_trust", "their_resentment", "their_stress", "their_strain", "their_health", "their_stage" };
-    static readonly string[] Prefixes = { "track", "alive", "lost", "belief", "mission", "done" };
+    static readonly string[] Prefixes = { "track", "alive", "lost", "belief", "mission", "done", "survivor" };
 
     public static bool All(IEnumerable<string> requires, TankSim s, CrewMember speaker = null) => requires.All(r => Met(r, s, speaker));
 
@@ -41,6 +41,7 @@ public static class Conditions
                 "belief" => speaker?.Belief == arg,
                 "mission" => s.March.MissionId == arg,
                 "done" => s.March.Done.Contains(arg),
+                "survivor" => Survivors.Is(s, arg),
                 _ => false,
             };
         }
@@ -100,7 +101,7 @@ public static class Conditions
             var crew = CrewRoster.Crewmates().Append(CrewRoster.Commander()).ToList();
             bool ok = head switch
             {
-                "track" => arg is "system" or "defiant" or "undecided", "belief" => crew.Any(k => k.Belief == arg), "mission" or "done" => RouteData.Mission(arg) != null, _ => crew.Any(k => k.Id == arg),
+                "track" => arg is "system" or "defiant" or "undecided", "belief" => crew.Any(k => k.Belief == arg), "mission" or "done" => RouteData.Mission(arg) != null, "survivor" => Survivors.Known(arg), _ => crew.Any(k => k.Id == arg),
             };
             return ok ? null : $"'{arg}' is not a valid {head}";
         }

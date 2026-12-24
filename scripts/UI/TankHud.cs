@@ -95,7 +95,9 @@ public partial class TankHud : CanvasLayer
         log.Pressed += () => Tank.OpenDossier();
         var codex = UiKit.Button("CODEX [K]", 13);
         codex.Pressed += () => Tank.OpenCodex();
-        foreach (var b in new[] { log, codex }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; books.AddChild(b); }
+        var plan = UiKit.Button("PLAN [B]", 13);
+        plan.Pressed += () => Tank.TogglePlan();
+        foreach (var b in new[] { log, codex, plan }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; books.AddChild(b); }
         lv.AddChild(books);
         _silentStripe = UiKit.Chevrons(6f, CrtSkin.Blood2);
         lv.AddChild(_silentStripe);

@@ -299,12 +299,22 @@
     {
       "id": "grid_zero",
       "title": "GRID 0",
-      "source": "SURVEYED FLAT  //  LAYER I TO LAYER II",
+      "source": "SURVEYED FLAT  //  CIRCLE I TO CIRCLE II",
       "requires": [
         "maw_down"
       ],
       "text": "A lake of tar about fifty Titans across, on the shortest road to Beacon Zero. On every map it is a flat, and the survey gives it as firm. A sounding line let down from the bow ran out at four hundred metres without touching anything.\n\nA hull that walks on it goes through it. It comes out underneath, in the Blind Trench, nineteen hundred metres below the shelf, with the lake for a ceiling. Nobody aboard has found the way back up, and no order since has mentioned one.",
       "note": "THE FLAT IS FIRM. It still says so. It said so again the morning after."
+    },
+    {
+      "id": "circles",
+      "title": "THE NINE CIRCLES",
+      "source": "SURVEYORS' NAMES  //  THE WAY DOWN",
+      "requires": [
+        "maw_down"
+      ],
+      "text": "The surveyors who named Hel also numbered it. They counted nine circles, one under the other, and argued about what to call them, because no two of them had been brought up on the same stories. The names that stuck are the ones that crews use.\n\nI LIMBO, the Ash Shelf. II ATTACHMENT, the Blind Trench, for what people will not put down. III GLUTTONY, the Larder Halls, where some said the hungry ghosts eat and are not fed. IV GREED, the Bone Yard, where everything is weighed. V WRATH, the Salt Cistern, which boils you until you stop, and then does it again. VI HERESY, the Wire Choir. VII VIOLENCE, the Furnace Steps, a war that starts again every morning. VIII FRAUD, Forgers' Row, all doors, and most of them painted on. IX TREACHERY. The surveyors gave no other name for that one. They said that it was cold, and that they had not all come back up speaking to each other.",
+      "note": "Tanaka says that every one of those stories has a way out in it. Okafor says that they have to, or nobody would have been left to tell them."
     },
     {
       "id": "unit_01",
@@ -319,11 +329,11 @@
     {
       "id": "below",
       "title": "WHAT IS MET BELOW",
-      "source": "CREW NOTES  //  LAYERS III TO VII",
+      "source": "CREW NOTES  //  CIRCLES III TO IX",
       "requires": [
-        "missions>=4"
+        "missions>=5"
       ],
-      "text": "The surface has machines with crews in them. Further down there are other things, and they come in an order.\n\nHOLLOW TITANS, from the Bone Yard: hulls still walking on the last order their terminal was given, with nobody aboard to tell them it is over. BATTERY TRAINS, on the Furnace Steps: siege guns on rails that have been told the other wall is the enemy. Below the Salt Cistern, things with NO PLATE: built like hulls, by nobody. In the Wire Choir, FALSE HULLS: copies of us, made by something that has read our reports and nothing else.\n\nBelow that the gunnery tables stop. The crew have no name for it. The floor moves.",
+      "text": "The surface has machines with crews in them. Further down there are other things, and they come in an order.\n\nHOLLOW TITANS, from the Bone Yard: hulls still walking on the last order their terminal was given, with nobody aboard to tell them it is over. Below the Salt Cistern, things with NO PLATE: built like hulls, by nobody. BATTERY TRAINS, on the Furnace Steps: siege guns on rails that have been told the other wall is the enemy. On Forgers' Row, FALSE HULLS: copies of us, made by something that has read our reports and nothing else.\n\nBelow that the gunnery tables stop. The crew have no name for it. The floor moves.",
       "note": "Brandt keeps the list on the breech of Cannon I. He has left room at the bottom and has not written anything in it."
     }
   ]

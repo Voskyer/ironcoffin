@@ -1,0 +1,478 @@
+{
+  "_readme": "v0.31. Everybody met on Hel who can turn up again, and what has become of them (Phase2/Story/Survivors.cs). Nothing here is saved or decided: a person's state is read off the flags that the cards already set. States: unmet, met, aboard, left, lost. Each state is a list of cases and a case is a list of tests that all have to hold; the first state that fits counts, looked for in the order lost, aboard, left, met. Any `requires` may ask for one: `survivor:calder=aboard`. `says` is the line for the account of the run (data/story/account.json), one for every state that can be reached. HOOKS: another file in this folder may add people under the same key `survivors`; ids must not clash. The flags `vetted_<id>`, `cleared_<id>` and `doubted_<id>` are kept free for a vetting system: nothing in this file or in the circles sets them. Not the crew, and not what is in the bays.",
+  "survivors": [
+    {
+      "id": "marrow",
+      "name": "Capt. Ilse Marrow",
+      "circle": 1,
+      "who": "Captain of the STRIDER-VII // SMALL MERCY",
+      "met": [],
+      "aboard": [
+        [
+          "mercy_saved_marrow",
+          "mercy_aboard"
+        ]
+      ],
+      "left": [
+        [
+          "mercy_saved_marrow",
+          "!mercy_aboard"
+        ]
+      ],
+      "lost": [
+        [
+          "mercy_gone_marrow"
+        ],
+        [
+          "mercy_unseen_marrow"
+        ]
+      ],
+      "says": {
+        "aboard": "Ilse Marrow is aboard, and takes the late watch without being asked.",
+        "left": "Ilse Marrow walked away from us with her chart. She did not look back, which from her is a compliment.",
+        "lost": "Ilse Marrow did not come out of her hull."
+      }
+    },
+    {
+      "id": "hask",
+      "name": "Tobin Hask",
+      "circle": 1,
+      "who": "Gunner of the SMALL MERCY",
+      "met": [],
+      "aboard": [
+        [
+          "mercy_saved_hask",
+          "mercy_aboard"
+        ]
+      ],
+      "left": [
+        [
+          "mercy_saved_hask",
+          "!mercy_aboard"
+        ]
+      ],
+      "lost": [
+        [
+          "mercy_gone_hask"
+        ],
+        [
+          "mercy_unseen_hask"
+        ]
+      ],
+      "says": {
+        "aboard": "Tobin Hask is aboard, packing shells and complaining about it.",
+        "left": "Tobin Hask went on from here on his own two feet.",
+        "lost": "Tobin Hask did not come out."
+      }
+    },
+    {
+      "id": "wick",
+      "name": "Dov Wick",
+      "circle": 1,
+      "who": "Stoker of the SMALL MERCY",
+      "met": [],
+      "aboard": [
+        [
+          "mercy_saved_wick",
+          "mercy_aboard"
+        ]
+      ],
+      "left": [
+        [
+          "mercy_saved_wick",
+          "!mercy_aboard"
+        ]
+      ],
+      "lost": [
+        [
+          "mercy_gone_wick"
+        ],
+        [
+          "mercy_unseen_wick"
+        ]
+      ],
+      "says": {
+        "aboard": "Dov Wick is aboard, and the core likes him.",
+        "left": "Dov Wick went on from here. He asked us to keep an eye on the pump.",
+        "lost": "Dov Wick did not come out."
+      }
+    },
+    {
+      "id": "renn",
+      "name": "Renn",
+      "circle": 1,
+      "who": "The youngest of the SMALL MERCY",
+      "met": [],
+      "aboard": [
+        [
+          "mercy_saved_renn",
+          "mercy_aboard"
+        ]
+      ],
+      "left": [
+        [
+          "mercy_saved_renn",
+          "!mercy_aboard"
+        ]
+      ],
+      "lost": [
+        [
+          "mercy_gone_renn"
+        ],
+        [
+          "mercy_unseen_renn"
+        ]
+      ],
+      "says": {
+        "aboard": "Renn is aboard, and has a bunk with a name on it.",
+        "left": "Renn went on from here, waving for longer than could be seen.",
+        "lost": "Renn did not come out."
+      }
+    },
+    {
+      "id": "pell",
+      "name": "Amos Pell",
+      "circle": 1,
+      "who": "Last of the crew of the GREY LANTERN",
+      "met": [],
+      "aboard": [
+        [
+          "stow_here"
+        ]
+      ],
+      "left": [
+        [
+          "stow_put_off"
+        ]
+      ],
+      "lost": [
+        [
+          "stow_reported",
+          "!stow_here"
+        ]
+      ],
+      "says": {
+        "aboard": "Amos Pell is aboard. He has mended four things and owned up to three.",
+        "left": "Amos Pell went off across the yard with a sack of our food.",
+        "lost": "Amos Pell was handed over. It was done properly, with a form."
+      }
+    },
+    {
+      "id": "strand",
+      "name": "Ivy Strand",
+      "circle": 1,
+      "who": "Last of the crew of the GREY LANTERN",
+      "met": [],
+      "aboard": [
+        [
+          "stow_here"
+        ]
+      ],
+      "left": [
+        [
+          "stow_put_off"
+        ]
+      ],
+      "lost": [
+        [
+          "stow_reported",
+          "!stow_here"
+        ]
+      ],
+      "says": {
+        "aboard": "Ivy Strand is aboard, and sleeps with her back to the door she barred.",
+        "left": "Ivy Strand went with him. She shut the door behind her out of habit.",
+        "lost": "Ivy Strand was handed over the same morning."
+      }
+    },
+    {
+      "id": "teague",
+      "name": "Commodore Aurel Teague",
+      "circle": 2,
+      "who": "Commander of a squadron of empty chairs",
+      "met": [
+        [
+          "teague_met"
+        ]
+      ],
+      "aboard": [],
+      "left": [
+        [
+          "teague_let_go"
+        ]
+      ],
+      "lost": [],
+      "says": {
+        "met": "Commodore Teague still reads us out at every change of watch.",
+        "left": "Commodore Teague has twelve caps on eleven chairs, and has begun to talk to the living."
+      }
+    },
+    {
+      "id": "marsh",
+      "name": "Josefa Marsh",
+      "circle": 3,
+      "who": "She sorts what the hulls throw away",
+      "met": [
+        [
+          "marsh_met"
+        ]
+      ],
+      "aboard": [],
+      "left": [],
+      "lost": [],
+      "says": {
+        "met": "Josefa Marsh has our left glove, and we have her good opinion."
+      }
+    },
+    {
+      "id": "bet",
+      "name": "Bet",
+      "circle": 3,
+      "who": "She was seven, and she is in the bread",
+      "met": [
+        [
+          "lund_met"
+        ]
+      ],
+      "aboard": [],
+      "left": [
+        [
+          "bet_halls"
+        ]
+      ],
+      "lost": [
+        [
+          "bet_rest"
+        ]
+      ],
+      "says": {
+        "met": "Bet is still asking whether it is supper.",
+        "left": "Bet has the other boot.",
+        "lost": "Bet is asleep."
+      }
+    },
+    {
+      "id": "calder",
+      "name": "Sgt. Ines Calder and three",
+      "circle": 4,
+      "who": "The crew of the BASTION HONEST WEIGHT",
+      "met": [
+        [
+          "four_walking"
+        ]
+      ],
+      "aboard": [
+        [
+          "four_aboard",
+          "!four_at_yard"
+        ]
+      ],
+      "left": [
+        [
+          "four_at_yard"
+        ],
+        [
+          "four_stood"
+        ]
+      ],
+      "lost": [
+        [
+          "four_left"
+        ]
+      ],
+      "says": {
+        "met": "Calder and her three were given a hip pin and walked their own hull away.",
+        "aboard": "Calder and her three are at the Deck 2 table.",
+        "left": "Calder and her three are standing by their own hull, with a fire lit.",
+        "lost": "Calder and her three were left where they were, with the truth or without it."
+      }
+    },
+    {
+      "id": "crane",
+      "name": "Abel Crane",
+      "circle": 5,
+      "who": "A loader who cannot swim",
+      "met": [
+        [
+          "fisher_told"
+        ]
+      ],
+      "aboard": [
+        [
+          "fisher_aboard",
+          "!fisher_left"
+        ]
+      ],
+      "left": [
+        [
+          "fisher_left"
+        ],
+        [
+          "fisher_lit"
+        ]
+      ],
+      "lost": [],
+      "says": {
+        "met": "Abel Crane was fishing when we last saw him.",
+        "aboard": "Abel Crane is aboard, and says that he is only coming as far as the next bit.",
+        "left": "Abel Crane is where the water is, with a lamp or a cup."
+      }
+    },
+    {
+      "id": "roe",
+      "name": "Tamsin Roe",
+      "circle": 6,
+      "who": "She plays the tapes",
+      "met": [
+        [
+          "reader_tape"
+        ],
+        [
+          "reader_asked"
+        ]
+      ],
+      "aboard": [],
+      "left": [],
+      "lost": [],
+      "says": {
+        "met": "Tamsin Roe is listening to somebody's Tuesday, all the way through."
+      }
+    },
+    {
+      "id": "vane",
+      "name": "Sister Oriel Vane",
+      "circle": 7,
+      "who": "She keeps the red lamp on the Furnace Steps",
+      "met": [
+        [
+          "aid_helped"
+        ]
+      ],
+      "aboard": [],
+      "left": [],
+      "lost": [
+        [
+          "aid_left"
+        ]
+      ],
+      "says": {
+        "met": "Oriel Vane's lamp is lit.",
+        "lost": "Nobody has seen Oriel Vane's lamp since we went by it."
+      }
+    },
+    {
+      "id": "vass",
+      "name": "Corporal Imre Vass",
+      "circle": 8,
+      "who": "Signaller of the CORMORANT, or not",
+      "met": [
+        [
+          "vass_met"
+        ]
+      ],
+      "aboard": [
+        [
+          "vass_stays"
+        ],
+        [
+          "vass_papers",
+          "!vass_ashore",
+          "!vass_sent"
+        ],
+        [
+          "vass_bare"
+        ],
+        [
+          "vass_both"
+        ]
+      ],
+      "left": [
+        [
+          "vass_ashore"
+        ],
+        [
+          "vass_left"
+        ]
+      ],
+      "lost": [
+        [
+          "vass_sent"
+        ]
+      ],
+      "says": {
+        "met": "Two men called Vass were pointing at each other.",
+        "aboard": "Vass is aboard. It has been agreed not to ask which.",
+        "left": "Vass was put down, or passed by. There were two of him, so he had company.",
+        "lost": "Vass sent the folder. In the morning there was a coat."
+      }
+    },
+    {
+      "id": "crewe",
+      "name": "Ottoline Crewe",
+      "circle": 8,
+      "who": "The only honest forger on the Row",
+      "met": [
+        [
+          "crewe_met"
+        ]
+      ],
+      "aboard": [],
+      "left": [],
+      "lost": [],
+      "says": {
+        "met": "Ottoline Crewe is still the only honest one on the Row."
+      }
+    },
+    {
+      "id": "patience",
+      "name": "The LONG PATIENCE",
+      "circle": 6,
+      "who": "STRIDER-XII, a crew of five",
+      "met": [
+        [
+          "patience_settled"
+        ],
+        [
+          "open_net"
+        ],
+        [
+          "kept_apart"
+        ]
+      ],
+      "aboard": [
+        [
+          "patience_with_us",
+          "!patience_doubted"
+        ]
+      ],
+      "left": [
+        [
+          "patience_carries"
+        ],
+        [
+          "patience_spared"
+        ],
+        [
+          "patience_paper"
+        ],
+        [
+          "patience_found"
+        ],
+        [
+          "patience_doubted"
+        ]
+      ],
+      "lost": [
+        [
+          "patience_killed"
+        ]
+      ],
+      "says": {
+        "met": "The LONG PATIENCE is somewhere above us, and reads at six.",
+        "aboard": "The LONG PATIENCE is forty metres astern, lamps on.",
+        "left": "The LONG PATIENCE is walking. All five of them.",
+        "lost": "The LONG PATIENCE is lying in the doors of the relay hall. She did not fire."
+      }
+    }
+  ]
+}

@@ -84,11 +84,13 @@ public sealed class Mission
     public string[] First => DataFile.Strings(Data, "first");
     /// <summary>The scene that opens the moment the mission is closed.</summary>
     public string Then => Sv.S(Data, "then");
-    /// <summary>The descent (v0.29). `Layer` 1 to 7 with its name, and how many minutes ORTHO takes to answer there. `Grounds` = the only kinds of
+    /// <summary>The descent (v0.29). `Layer` = the number of the circle, 1 to 9 (v0.31), with its name, and how many minutes ORTHO takes to answer there. `Grounds` = the only kinds of
     /// ground on its map (empty = the ordinary ones). `Own` = only what was written for it is met on the way. `After` = scenes that open once
     /// the target is dealt with, each only if its own tests hold: this is where old choices are paid for.</summary>
     public int Layer => Sv.I(Data, "layer");
     public string LayerName => Sv.S(Data, "layer_name");
+    /// <summary>What the circle is about, in a word (v0.31): LIMBO, ATTACHMENT, GLUTTONY and so on. For the map and the account.</summary>
+    public string Circle => Sv.S(Data, "circle");
     public int Delay => Sv.I(Data, "delay", -1);
     public string[] Grounds => DataFile.Strings(Data, "grounds");
     public bool Own => Sv.B(Data, "own");

@@ -262,6 +262,66 @@
       "look": "masts",
       "hazard": "Cable as thick as a hull leg, lying in coils. It has to be climbed, and some of it is live.",
       "deep": true
+    },
+    {
+      "id": "larder_halls",
+      "name": "LARDER HALLS",
+      "weight": 2,
+      "pace": 12,
+      "risk": 0.2,
+      "wear": 0.6,
+      "heat": 1,
+      "noise": 6,
+      "stress": 1,
+      "rad": false,
+      "look": "blocks",
+      "hazard": "Vats as high as the hull, in rows, all of them warm. The floor is clean. Nobody has been seen cleaning it.",
+      "deep": true
+    },
+    {
+      "id": "the_leavings",
+      "name": "THE LEAVINGS",
+      "weight": 2,
+      "pace": 9,
+      "risk": 0.24,
+      "wear": 1.4,
+      "heat": 0,
+      "noise": 4,
+      "stress": 1,
+      "rad": false,
+      "look": "waves",
+      "hazard": "Everything that was ever thrown away, in hills. It gives underfoot, and some of it was not finished with.",
+      "deep": true
+    },
+    {
+      "id": "false_yard",
+      "name": "PAINTED YARD",
+      "weight": 2,
+      "pace": 12,
+      "risk": 0.26,
+      "wear": 0.6,
+      "heat": 1,
+      "noise": 5,
+      "stress": 2,
+      "rad": false,
+      "look": "cross",
+      "hazard": "Walls made of board, propped from behind. The road signs are painted by somebody who has never been here.",
+      "deep": true
+    },
+    {
+      "id": "paper_drifts",
+      "name": "PAPER DRIFTS",
+      "weight": 2,
+      "pace": 9,
+      "risk": 0.22,
+      "wear": 1.2,
+      "heat": 3,
+      "noise": 3,
+      "stress": 2,
+      "rad": false,
+      "look": "ridges",
+      "hazard": "Records, to the hip joints. It is dry, and it is deep, and our exhaust is hot.",
+      "deep": true
     }
   ],
   "halts": [
@@ -435,6 +495,46 @@
         "THE QUIET SIDE",
         "UNDER THE GALLERY",
         "THE VESTRY"
+      ],
+      "deep": true
+    },
+    {
+      "id": "larder_dock",
+      "name": "A LOADING DOCK",
+      "weight": 2,
+      "text": "A dock with a roof, out of the draught, where the carts used to be filled. The taps work and the water is only water. Nobody has to go any further in than this.",
+      "services": [
+        "fill",
+        "patch",
+        "cool",
+        "rest"
+      ],
+      "places": [
+        "DOCK EIGHT",
+        "THE BACK DOOR",
+        "THE CART SHED",
+        "UNDER THE AWNING",
+        "THE COLD SHELF"
+      ],
+      "deep": true
+    },
+    {
+      "id": "paper_stack",
+      "name": "A DRY STACK",
+      "weight": 2,
+      "text": "Four walls of bound ledgers, stacked like brick by somebody who wanted to be out of the wind. It is the first thing on this road that is what it looks like.",
+      "services": [
+        "patch",
+        "cool",
+        "count",
+        "rest"
+      ],
+      "places": [
+        "LEDGER HOUSE",
+        "THE BOUND WALL",
+        "FOLIO CORNER",
+        "THE BLOTTER",
+        "A TO CORMORANT"
       ],
       "deep": true
     }

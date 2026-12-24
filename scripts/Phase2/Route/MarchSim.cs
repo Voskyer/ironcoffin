@@ -200,6 +200,7 @@ public sealed partial class TankSim
         FileRecord("LOG", "report_" + m.Id + (m.Repeat ? $"_{March.Done.Count}" : ""), m.Target, m.Title, Fill(text));
         March.Finish(Day);
         Overnight.Add("mission");
+        if (m.Repeat && Story.Has(DescentDone)) { Account.Write(this); Say(RouteData.Line("account_kept")); }
         if (m.Then != "") Raise(m.Then);
         foreach (string id in m.After) if (StoryData.Event(id) is { } e && Conditions.All(e.Requires, this)) Raise(id);
         return Fill(text);

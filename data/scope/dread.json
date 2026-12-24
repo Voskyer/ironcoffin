@@ -7,7 +7,9 @@
     "rust_marsh",
     "vent_field",
     "cable_roots",
-    "tar_maw"
+    "tar_maw",
+    "the_leavings",
+    "paper_drifts"
   ],
   "dread": [
     {
@@ -35,7 +37,8 @@
         "rust_marsh",
         "salt_cistern",
         "the_sump",
-        "tar_maw"
+        "tar_maw",
+        "the_leavings"
       ]
     },
     {
@@ -50,7 +53,9 @@
         "dead_ground",
         "titan_ranks",
         "cinder_flow",
-        "foundry_steps"
+        "foundry_steps",
+        "the_leavings",
+        "paper_drifts"
       ]
     },
     {
@@ -63,7 +68,9 @@
         "dead_ground",
         "wire_nave",
         "rack_aisles",
-        "cable_roots"
+        "cable_roots",
+        "false_yard",
+        "larder_halls"
       ]
     },
     {
@@ -77,7 +84,9 @@
         "ash_plain",
         "foundry_steps",
         "titan_ranks",
-        "rack_aisles"
+        "rack_aisles",
+        "false_yard",
+        "the_leavings"
       ]
     },
     {
@@ -94,7 +103,9 @@
         "salt_cistern",
         "the_sump",
         "cinder_flow",
-        "tar_maw"
+        "tar_maw",
+        "paper_drifts",
+        "larder_halls"
       ]
     },
     {
@@ -109,7 +120,8 @@
         "wire_nave",
         "cable_roots",
         "vent_field",
-        "rust_marsh"
+        "rust_marsh",
+        "false_yard"
       ]
     },
     {
@@ -135,6 +147,16 @@
         "rust_marsh",
         "tar_maw"
       ]
+    },
+    {
+      "id": "glut",
+      "file": "s_dread_glut",
+      "scale": 0.5,
+      "sunk": 3,
+      "grounds": [
+        "larder_halls",
+        "the_leavings"
+      ]
     }
   ],
   "air": {
@@ -145,6 +167,9 @@
     "wire_nave": "motes",
     "rack_aisles": "motes",
     "the_sump": "soot",
-    "cable_roots": "soot"
+    "cable_roots": "soot",
+    "larder_halls": "steam",
+    "false_yard": "motes",
+    "paper_drifts": "motes"
   }
 }

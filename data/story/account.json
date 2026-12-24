@@ -1,0 +1,577 @@
+{
+  "_readme": "v0.31. The account of the run: what is written in the ship's book once the descent has come to one of its ends, and brought up to date after every standing order walked since (Phase2/Route/Account.cs). For each circle whose mission was done the FIRST line of `says` whose `requires` all hold is used, so put the rarest first; the last of each has to be open. `also` adds one more sentence in the same way, or nothing. Then the people of data/lore/survivors.json, and the crew. %DAY%, %TOUR% and %ALIVE% are filled in.",
+  "account": {
+    "title": "THE ACCOUNT",
+    "source": "PALE ANCHOR, SHIP'S BOOK",
+    "intro": "Kept in pencil, in whichever hand was nearest. One line for each circle, and then the people.",
+    "claim": "UNIT 01: READINGS COMPLETE. NO FURTHER ENTRY IS REQUIRED.",
+    "note": "There is room at the bottom of the page. That was done on purpose.",
+    "walked": "Day %DAY%. Standing orders walked since the bottom: %TOUR%. Still going.",
+    "people": "THE PEOPLE",
+    "crew": "Our own: %ALIVE% of 9.",
+    "lines": [
+      {
+        "circle": 1,
+        "mission": "relay_mast",
+        "says": [
+          {
+            "requires": [
+              "faked_test"
+            ],
+            "text": "Limbo. We reported a hit on the range and never fired."
+          },
+          {
+            "requires": [
+              "refused_test"
+            ],
+            "text": "Limbo. We were given one shell for the range, and we kept it."
+          },
+          {
+            "requires": [],
+            "text": "Limbo. We hit the target on the range. There were people in it."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "keepers_moved"
+            ],
+            "text": "The keepers of the mast are at a market somewhere, and polish what they lean on."
+          },
+          {
+            "requires": [
+              "keepers_fed"
+            ],
+            "text": "The mast kept its lamp, and fourteen people ate."
+          },
+          {
+            "requires": [
+              "keepers_left"
+            ],
+            "text": "The mast is turning. Nobody asked the keepers."
+          }
+        ]
+      },
+      {
+        "circle": 2,
+        "mission": "blind_zone",
+        "says": [
+          {
+            "requires": [
+              "teague_let_go"
+            ],
+            "text": "Attachment. The Commodore told us eleven names and took his cap off."
+          },
+          {
+            "requires": [
+              "noon_answered"
+            ],
+            "text": "Attachment. A girl on a painted square was told the truth, and unpacked."
+          },
+          {
+            "requires": [
+              "noon_kept"
+            ],
+            "text": "Attachment. Forty people on a painted square think that we are still looking for their ship."
+          },
+          {
+            "requires": [
+              "beacon_cut"
+            ],
+            "text": "Attachment. We put out the lamp at Beacon Zero and heard how many people had been calling."
+          },
+          {
+            "requires": [
+              "beacon_read"
+            ],
+            "text": "Attachment. We took next week's orders off the printer, and they were already ours."
+          },
+          {
+            "requires": [],
+            "text": "Attachment. We reported a lamp lit that had been reported before we got there."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "roll_torn"
+            ],
+            "text": "What the beacon had written for us has a tear across it, at a date we chose."
+          },
+          {
+            "requires": [
+              "band_wide"
+            ],
+            "text": "The band has been full of voices ever since."
+          },
+          {
+            "requires": [
+              "noon_told"
+            ],
+            "text": "Half of the painted square picked up its bags."
+          },
+          {
+            "requires": [
+              "kitchen_written"
+            ],
+            "text": "There are nine sheets of paper pinned up on Deck 1, and an empty chair in all of them."
+          },
+          {
+            "requires": [
+              "streets_kept"
+            ],
+            "text": "The bunks still have street names."
+          }
+        ]
+      },
+      {
+        "circle": 3,
+        "mission": "long_table",
+        "says": [
+          {
+            "requires": [
+              "bet_halls"
+            ],
+            "text": "Gluttony. The people of the halls put down their bowls. There are beans in Larder Three."
+          },
+          {
+            "requires": [
+              "bet_rest"
+            ],
+            "text": "Gluttony. We told Bet that it was bedtime."
+          },
+          {
+            "requires": [
+              "loaves_buried"
+            ],
+            "text": "Gluttony. We reported Larder Three, and it was praised. We buried twelve loaves."
+          },
+          {
+            "requires": [
+              "bet_reported"
+            ],
+            "text": "Gluttony. We reported Larder Three, and it was praised."
+          },
+          {
+            "requires": [
+              "bet_left"
+            ],
+            "text": "Gluttony. Larder Three is still baking. Three hundred people eat, and she asks if it is supper."
+          },
+          {
+            "requires": [],
+            "text": "Gluttony. Nine chairs were pulled out for us at the long table."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "proof_feedstock"
+            ],
+            "text": "We know what a puck is. We still eat them. We say something first."
+          },
+          {
+            "requires": [
+              "forty_laid"
+            ],
+            "text": "We laid the table for forty, once."
+          },
+          {
+            "requires": [
+              "eaters_fed"
+            ],
+            "text": "The plate eaters queue nicely."
+          },
+          {
+            "requires": [
+              "table_pulled"
+            ],
+            "text": "One of them stopped chewing."
+          },
+          {
+            "requires": [
+              "table_refused"
+            ],
+            "text": "We pushed the chairs back in."
+          }
+        ]
+      },
+      {
+        "circle": 4,
+        "mission": "bone_yard",
+        "says": [
+          {
+            "requires": [
+              "recall_cut"
+            ],
+            "text": "Greed. We saw what the wire had done to the LAST ORCHARD, and cut ours."
+          },
+          {
+            "requires": [
+              "yard_opened"
+            ],
+            "text": "Greed. We opened one hatch in the third rank. There were two hundred and six."
+          },
+          {
+            "requires": [
+              "serials_sold"
+            ],
+            "text": "Greed. We sold four numbers for two shells. There were four shots."
+          },
+          {
+            "requires": [
+              "yard_answered"
+            ],
+            "text": "Greed. Somebody in the third rank knocked, and we knocked back."
+          },
+          {
+            "requires": [
+              "yard_counted"
+            ],
+            "text": "Greed. Two hundred and six hulls. It was the right number before we counted."
+          },
+          {
+            "requires": [],
+            "text": "Greed. We walked the ranks and came out with what we went in with."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "test_told_them"
+            ],
+            "text": "We knocked on space 31 and told them what the board said."
+          },
+          {
+            "requires": [
+              "test_kept_lie"
+            ],
+            "text": "The people in space 31 are dead on paper, because we said so."
+          },
+          {
+            "requires": [
+              "test_denied"
+            ],
+            "text": "The Commander said that the target was a derelict. The log has nothing in it."
+          },
+          {
+            "requires": [
+              "test_owned"
+            ],
+            "text": "What the range was got said out loud, at the table."
+          },
+          {
+            "requires": [
+              "weighed_shells"
+            ],
+            "text": "Two of our shells were entered as a gift."
+          }
+        ]
+      },
+      {
+        "circle": 5,
+        "mission": "salt_cistern",
+        "says": [
+          {
+            "requires": [
+              "lena_kept"
+            ],
+            "text": "Wrath. Strand has the reel. The horn does not."
+          },
+          {
+            "requires": [
+              "names_sunk"
+            ],
+            "text": "Wrath. Seven names were read over the water, and the horns went under it."
+          },
+          {
+            "requires": [
+              "loop_broken"
+            ],
+            "text": "Wrath. We came out of the steam when nobody shouted."
+          },
+          {
+            "requires": [
+              "cistern_drowned"
+            ],
+            "text": "Wrath. We let Station Nine drown, and the kettle sounded wrong for a week."
+          },
+          {
+            "requires": [],
+            "text": "Wrath. The horns are out of the water again, and they are still talking."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "drum_taken"
+            ],
+            "text": "There is a drum with our name on it on the war table, and nothing in the drum."
+          },
+          {
+            "requires": [
+              "lena_left"
+            ],
+            "text": "She is still saying it."
+          },
+          {
+            "requires": [
+              "loop_forced"
+            ],
+            "text": "It took six more goes, or one go six times."
+          }
+        ]
+      },
+      {
+        "circle": 6,
+        "mission": "wire_choir",
+        "says": [
+          {
+            "requires": [
+              "patience_killed"
+            ],
+            "text": "Heresy. We fired first. She had not."
+          },
+          {
+            "requires": [
+              "office_entered"
+            ],
+            "text": "Heresy. The office that could have stopped it shut ten years ago. There were nine coats on the hooks."
+          },
+          {
+            "requires": [
+              "office_copied"
+            ],
+            "text": "Heresy. The office that could have stopped it shut ten years ago. We have a copy of the card."
+          },
+          {
+            "requires": [
+              "choir_cut"
+            ],
+            "text": "Heresy. We pulled the cable off its pins, and half the hall went dark."
+          },
+          {
+            "requires": [
+              "choir_counted"
+            ],
+            "text": "Heresy. Four thousand in the racks, and two cradles with our number on them."
+          },
+          {
+            "requires": [],
+            "text": "Heresy. We stood in the doors with our back to the racks, as ordered."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "trial_void"
+            ],
+            "text": "There are eleven results on the board, and a smear."
+          },
+          {
+            "requires": [
+              "patience_heard"
+            ],
+            "text": "Our name has been said on the six o'clock, and heard."
+          },
+          {
+            "requires": [
+              "key_answered"
+            ],
+            "text": "We sent word ahead of us, and the word that came back was GOOD."
+          }
+        ]
+      },
+      {
+        "circle": 7,
+        "mission": "furnace_steps",
+        "says": [
+          {
+            "requires": [
+              "hour_shared"
+            ],
+            "text": "Violence. At four in the morning both walls had tea."
+          },
+          {
+            "requires": [
+              "hour_kept"
+            ],
+            "text": "Violence. We waited until five. They still have their hour."
+          },
+          {
+            "requires": [
+              "hour_spent"
+            ],
+            "text": "Violence. We went through in the stretcher hour. There is not one now."
+          },
+          {
+            "requires": [
+              "drain_walked"
+            ],
+            "text": "Violence. We went under the war and said excuse me four hundred times."
+          },
+          {
+            "requires": [
+              "wore_the_dead"
+            ],
+            "text": "Violence. We went down the Steps in a dead Bastion's coat."
+          },
+          {
+            "requires": [
+              "line_ours"
+            ],
+            "text": "Violence. The third line in the issue book says PALE ANCHOR again."
+          },
+          {
+            "requires": [],
+            "text": "Violence. Both walls are still firing, on the quarter and at ninety seconds after."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "keepers_heard"
+            ],
+            "text": "We listened to fourteen voices, one peg an hour."
+          },
+          {
+            "requires": [
+              "reels_left"
+            ],
+            "text": "The reels of our own table are still on their pegs, and there are more every day."
+          },
+          {
+            "requires": [
+              "drain_asked"
+            ],
+            "text": "An old gunner's sums are still chalked on our shin."
+          },
+          {
+            "requires": [
+              "used_the_dead"
+            ],
+            "text": "She took two shells for us and had been dead a year."
+          }
+        ]
+      },
+      {
+        "circle": 8,
+        "mission": "forgers_row",
+        "says": [
+          {
+            "requires": [
+              "lie_owned"
+            ],
+            "text": "Fraud. The lie about the range was struck out, in ink, by the one who told it."
+          },
+          {
+            "requires": [
+              "white_shell"
+            ],
+            "text": "Fraud. The file said that we fired. The shell was still aboard."
+          },
+          {
+            "requires": [
+              "file_true"
+            ],
+            "text": "Fraud. We corrected our own file. It made us look worse."
+          },
+          {
+            "requires": [
+              "files_taken"
+            ],
+            "text": "Fraud. We took our nine files home and marked them in pencil."
+          },
+          {
+            "requires": [
+              "file_signed"
+            ],
+            "text": "Fraud. By the end of the week we remembered it the way it was written."
+          },
+          {
+            "requires": [
+              "lie_kept"
+            ],
+            "text": "Fraud. The lie about the range is still on top of the file."
+          },
+          {
+            "requires": [],
+            "text": "Fraud. We signed that the file was correct."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "gave_her_the_name"
+            ],
+            "text": "Another hull is walking about under our name, because we gave it to her."
+          },
+          {
+            "requires": [
+              "sent_her_east"
+            ],
+            "text": "Another hull with our name is two kilometres east of anywhere we have been."
+          },
+          {
+            "requires": [
+              "crewe_told"
+            ],
+            "text": "Somebody bought nine orders with our names on them, and paid in our shells."
+          },
+          {
+            "requires": [
+              "password_set"
+            ],
+            "text": "We say a word first now. It is not a nice word."
+          },
+          {
+            "requires": [
+              "dials_covered"
+            ],
+            "text": "The true figures are on the galley wall."
+          }
+        ]
+      },
+      {
+        "circle": 9,
+        "mission": "zero_point",
+        "says": [
+          {
+            "requires": [
+              "patience_kept_faith"
+            ],
+            "text": "Treachery. There were two hulls at the bottom and an order for one of them. Neither fired."
+          },
+          {
+            "requires": [
+              "patience_told"
+            ],
+            "text": "Treachery. We were shown what she would have been given for not firing. We read it out."
+          },
+          {
+            "requires": [
+              "patience_hidden"
+            ],
+            "text": "Treachery. The Commander burned a paper and has not said what was on it."
+          },
+          {
+            "requires": [
+              "slips_read"
+            ],
+            "text": "Treachery. Nine slips on the table, all face up."
+          },
+          {
+            "requires": [
+              "slips_burned"
+            ],
+            "text": "Treachery. Eight slips went into the stove. Nobody was asked."
+          },
+          {
+            "requires": [],
+            "text": "Treachery. The floor was cold, and it moved, and nobody was left on it who came with us."
+          }
+        ]
+      }
+    ]
+  }
+}

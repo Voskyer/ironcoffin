@@ -55,6 +55,7 @@ public static class TravelTests
             ("sector map", () => Press(Key.M), () => _t.RouteOpen, () => Press(Key.M)),
             ("intercom", () => Press(Key.I), () => _t.IntercomOpen, () => Press(Key.I)),
             ("gunnery log", () => Press(Key.G), () => _t.GunsOpen, () => Press(Key.G)),
+            ("hull drawing", () => Press(Key.B), () => _t.PlanOpen, () => Press(Key.B)),
             ("gunnery station", () => Press(Key.V), () => _t.ScopeOpen, () => _t.ToggleScope()),
             ("comms log", () => Press(Key.L), () => _t.RadioOpen && _t.ShowDossier, () => _t.ToggleRadio()),
             ("codex", () => Press(Key.K), () => _t.RadioOpen && _t.ShowCodex, () => _t.ToggleRadio()),
