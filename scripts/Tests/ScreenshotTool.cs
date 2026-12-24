@@ -15,6 +15,7 @@ namespace IronCoffin.Tests;
 /// `--scope-only` is a contact sheet of every shape the scope can show, standing in its country (v0.24).
 /// `--mercy-only` is the Small Mercy's distress call, the 90 seconds inside her and the people aboard afterwards (v0.21).
 /// `--rooms-only` stops after the nine rooms behind the sealed doors (v0.19, 3-D in v0.25).
+/// `--plans-only` stops after the hull drawing and the hacked log (v0.31).
 /// `--polish-only` stops after the plates, drill pods, table and speaking portraits (v0.14).
 /// It hangs off the root window so it survives the menu -> game scene change.</summary>
 public partial class ScreenshotTool : Node
@@ -138,6 +139,7 @@ public partial class ScreenshotTool : Node
         while (t.Cycle.Phase == DayPhase.Event) t.Cycle.Choose(0);
         if (OS.GetCmdlineUserArgs().Contains("--mercy-only")) { await MercyShots.Run(main, t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--rooms-only")) { await RoomShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
+        if (OS.GetCmdlineUserArgs().Contains("--plans-only")) { await PlanShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--polish-only")) { await PolishShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         await HullShots.Run(t, Shot);
         if (OS.GetCmdlineUserArgs().Contains("--zones-only")) { SaveGame.Delete(); App.I.Quit(); return; }

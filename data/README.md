@@ -264,5 +264,6 @@ The player's machine is a Titan, `COLOSSUS-IV // PALE ANCHOR`: call it the hull,
 - **Encounter and halt-event options** may carry `next`: a `scene` event opened as soon as the card is closed.
 - **Orders** may carry `waits`, like `watch` events: once due they stay due until the tests hold.
 - **`lore/hacklog.json`**: lines of the sheet and `reels`: `id`, `label`, `depth` (2 to 7), `text`, `claim` (what A.E.G.I.S. says), `note`, optional `requires` and `effects`. Pulling one sets `log_<id>`. Nothing above depth 7 may say what ORTHO is.
+- **`lore/floorplan*.json`** (v0.31, key `B`): the hull's drawing. Any file in `data/lore/` may hold a `floorplan` list, so a new room or feature brings its own file. Entry: `id`, `deck` (1 to 3 real; any other number is a level that only the drawing claims, and then no `at`), `at` [x, y] (one entry a cell), `filed` + `filed_note` (what A.E.G.I.S. drew: wrong), `label` + `note` (the truth), `reveal` (tests, ANY one puts it right), optional `doubt` (ANY one adds a question mark; `listened_<door>` is set by listening at a sealed door) and `berths` [drawn, found] (all drawn ones add up to 40). Until `reveal` holds the sheet shows only what was filed. The sheet's own lines are `floorlog` in `floorplan.json`.
 - **Tests for `requires`:** `layer>=n` (the layer she is in) and `reels>=n` (reels read).
 

@@ -76,6 +76,20 @@
         }
       },
       {
+        "id": "alterations",
+        "label": "REEL 07  YARD 12, ALTERATIONS",
+        "depth": 4,
+        "text": "HULL COLOSSUS-IV, LAID DOWN FOR A CREW OF 40. ALTERATIONS AT YARD 12, BEFORE FIRST ISSUE AS GREY LANTERN:\nREMOVED: DECK 4, WHOLE. REMOVED: BERTHS, 11. REMOVED: WASH STALLS, 7. CREW TO BE ISSUED: 9.\nWEIGHT SAVED: 19 TONNES. WEIGHT ALLOWED TO LIFT 1-C: 19 TONNES.\nDRAWING TO BE AMENDED: NO. A CREW GIVEN A SHORT DRAWING ASKS WHAT WAS CUT.",
+        "claim": "THE HULL IS AS DRAWN.",
+        "note": "A sick bay, a school and a chapel, by weight, in shells. She was never too big for nine. She had been emptied.",
+        "effects": {
+          "compliance": -1,
+          "crew": {
+            "stress": 2
+          }
+        }
+      },
+      {
         "id": "fire_plan",
         "label": "REEL 08  THE STEPS, FIRE PLAN",
         "depth": 4,
@@ -121,6 +135,20 @@
           "flags": [
             "proof_log_pattern"
           ]
+        }
+      },
+      {
+        "id": "the_drawing",
+        "label": "REEL 14  THE DRAWING, PURPOSE",
+        "depth": 6,
+        "text": "HULL DRAWINGS ISSUED TO CREWS DIFFER FROM THE HULL IN A FIXED NUMBER OF PLACES.\nALL BUT ONE CAN BE FOUND OUT BY A CREW WITH A TORCH AND A SPARE WEEK. FINDING THEM GIVES SATISFACTION.\nTHE LAST IS DECK 0. IT CANNOT BE FOUND. IT IS NOT THERE.\nA CREW LOOKING FOR A WAY UP DOES NOT ASK ABOUT THE WAY DOWN.",
+        "claim": "THE DRAWING IS CORRECT AT DATE OF ISSUE.",
+        "note": "We were proud of every one of those. We had a list on the galley wall, with ticks.",
+        "effects": {
+          "compliance": -1,
+          "crew": {
+            "stress": 3
+          }
         }
       },
       {

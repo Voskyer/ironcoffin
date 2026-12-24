@@ -47,6 +47,7 @@ public static class Bulkheads
     public static GameEvent Card(TankSim s, Bulkhead d) => new GameEvent { Kind = "hatch", Title = d.Name, Body = s.Fill(d.Text) }
         .Add(d.Inspect, () =>
         {
+            s.Story.Flags.Add("listened_" + d.Id); // the drawing of the hull is doubted here (FloorLog)
             string heard = s.Fill(d.Id == Hideout.Door ? Hideout.Listen(s) ?? d.Listen : d.Listen);
             s.Story.File(new Record { Kind = "LOG", Id = "door_" + d.Id, Source = $"DECK {d.Deck + 1}, {d.Tag}", Title = d.Name, Text = heard, Claim = s.Fill(d.Claim), Note = s.Fill(d.Note), Day = s.Day });
             return heard;
