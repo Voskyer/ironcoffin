@@ -109,7 +109,7 @@ public partial class TankScene
     /// <summary>Every sheet and console that can lie over the deck.</summary>
     public void CloseSheets()
     {
-        CareOpen = RadioOpen = DutyOpen = GunsOpen = LogOpen = PlanOpen = IntercomOpen = false;
+        CareOpen = RadioOpen = DutyOpen = GunsOpen = LogOpen = PlanOpen = LabOpen = IntercomOpen = false;
         if (Opening == null) RouteOpen = false;
         CloseFile();
         CloseScope();

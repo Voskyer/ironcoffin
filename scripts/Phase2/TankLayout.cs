@@ -46,7 +46,7 @@ public static class TankLayout
         "  ##.BB.BB.BB.##",
         "  #............#",
         "  #Y...........#",
-        "  #Y......YBB.B#",
+        "  #Y..HHH.YBB.B#",
         "###.......YBB.B###",
         "#S...............#",
         "#S...............#",
@@ -54,8 +54,8 @@ public static class TankLayout
         "#S.....TTTT.....F#",
         "#SS...........FFF#",
         "#k...............#",
-        "###DD........EE###",
-        "  #D....LL...EE#",
+        "###DD.O......EE###",
+        "  #D..O.LL...EE#",
         "  #D..g.LLPP.Ec#",
         "  ##############",
     };
@@ -126,7 +126,7 @@ public static class TankLayout
     /// <summary>Arrival cells on Deck 3 next to the hull hatch, where the boarding party drops in.</summary>
     public static readonly Vector2I[] ArrivalCells =
     {
-        new(7, 2), new(8, 2), new(7, 3), new(8, 3), new(9, 3), new(6, 3), new(7, 4), new(8, 4), new(6, 4),
+        new(7, 2), new(8, 2), new(7, 3), new(8, 3), new(9, 3), new(6, 3), new(7, 4), new(8, 4), new(6, 4), new(9, 4), new(5, 4),
     };
 
     public static Station StationAt(IEnumerable<Station> stations, int deck, Vector2I cell, DeckGrid grid) =>

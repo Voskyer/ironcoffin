@@ -23,7 +23,7 @@ public sealed partial class TankSim
     /// <summary>People aboard who are on no list and hold no post (the two from Yard Access): they eat, and that is all the stores know of them.</summary>
     public int Guests => Story.Has("stow_here") ? 2 : 0;
     /// <summary>What the guests' plates come to, with whoever came off the Small Mercy: full ones at the table, half ones when nobody has been told.</summary>
-    public float GuestPlates => Guests * (Story.Has("stow_hidden") ? 0.5f : 1f) + MercyPlates;
+    public float GuestPlates => Guests * (Story.Has("stow_hidden") ? 0.5f : 1f) + MercyPlates + Vetting.Plates;
     /// <summary>How the last order was answered (set by the terminal), for the people who have opinions about it.</summary>
     public Func<OrderReply?> LastReply;
     /// <summary>Who the Commander has talked to today, and about what.</summary>
@@ -53,7 +53,7 @@ public sealed partial class TankSim
     public static float Lean(string belief) => belief switch
     {
         "Orders are sacred" => 0.6f, "Shoot first" => 0.15f, "Machines don't lie" => 0.1f, "Every life counts" => -0.35f, "Command abandoned us" => -0.6f,
-        "Fair shares for all" => -0.2f, "Somebody must be in charge" => 0.3f, "Command buries its mistakes" => -0.5f, _ => 0f,
+        "Fair shares for all" => -0.2f, "Somebody must be in charge" => 0.3f, "Command buries its mistakes" => -0.5f, "The scale does not flatter" => -0.25f, "The mission outlives us" => 0.45f, _ => 0f,
     };
 
     /// <summary>Move the Trust / Alignment balance. The crew take sides as it moves.</summary>

@@ -67,7 +67,9 @@ public sealed partial class TankSim
         s.Story.AddFriction("brandt", "tanaka", 20f);
         s.Story.AddFriction("pereira", "volkova", 20f);
         s.Story.AddFriction("kessler", "okafor", 22f);
+        s.Story.AddFriction("ashdown", "rook", 34f);
         foreach (var (item, n) in st.Banked) s.Stow(item, n);
+        s.PackScience();
         return s;
     }
 
@@ -125,6 +127,8 @@ public sealed partial class TankSim
         ResolveArmoury();
         DoorQuests.Watch(this);
         Lift.Watch();
+        Lab.Watch();
+        Vetting.Watch();
         ResolveCrew();
         ResolveMarch();
         ResolveStewards();

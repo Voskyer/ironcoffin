@@ -11,6 +11,7 @@ public partial class TankScene
     public bool DutyOpen; // the Duty Board (planning)
     public bool GunsOpen; // the gunnery log (planning)
     public bool PlanOpen; // the hull drawing (v0.31)
+    public bool LabOpen;  // the science sheet (v0.31)
     public bool LogOpen;  // the hacked log behind the terminal (v0.30)
     const float StewardShiftSpeed = 4f;
 
@@ -60,6 +61,17 @@ public partial class TankScene
         bool open = !PlanOpen;
         CloseSheets();
         PlanOpen = open;
+        Sfx?.Play("toggle", -8f);
+    }
+
+    /// <summary>The science section: bench, newcomers, replicator (Phase2/Lab/).</summary>
+    public void ToggleLab()
+    {
+        if (!AtInstruments) return;
+        if (Sim.AtStations) { Refuse(NotYet); return; }
+        bool open = !LabOpen;
+        CloseSheets();
+        LabOpen = open;
         Sfx?.Play("toggle", -8f);
     }
 

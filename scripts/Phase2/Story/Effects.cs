@@ -13,12 +13,12 @@ public static class Effects
     public static readonly string[] Numbers =
     {
         "compliance", "alignment", "steward_pressure", "rations", "water", "pucks", "coolant", "shells", "medkits", "batteries", "tapes", "spares", "fuel", "ammo",
-        "noise", "heat", "hull", "cold", "quota_days", "friction_top", "march_delay", "march_calm", "guests",
+        "noise", "heat", "hull", "cold", "quota_days", "friction_top", "march_delay", "march_calm", "guests", "taint",
     };
     public static readonly string[] Scopes = { "speaker", "commander", "crew", "others", "worst", "random", "expendable", "rivals", "deck3" };
     public static readonly string[] Person = { "trust", "resentment", "stress", "health", "fatigue", "hunger", "thirst", "hygiene", "food", "water_share" };
     public static readonly string[] Other =
-        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping", "detour", "board", "finale" };
+        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping", "detour", "board", "finale", "specimen", "recruit" };
     public static readonly string[] StewardOrders = { "discover", "activate", "sleep", "cut" };
 
     public static void Apply(TankSim s, Dict e, CrewMember speaker = null)
@@ -76,6 +76,9 @@ public static class Effects
         if (Sv.B(e, "rescue") && s.LostOne is { } saved) s.OnRescue?.Invoke(saved);
         if (Sv.B(e, "exile") && s.Expendable is { } gone) s.OnExile?.Invoke(gone);
         if (Sv.B(e, "board")) s.BoardMercy();
+        if (Sv.S(e, "specimen") is { Length: > 0 } sample) s.Lab.Store(sample);
+        if (e.ContainsKey("taint")) s.Galley.Taste(N("taint"));
+        foreach (var (id, where) in Sv.D(e, "recruit")) s.Vetting.Send(id.AsString(), where.AsString());
         if (Sv.S(e, "finale") is { Length: > 0 } end) s.Finale(end);
         if (e.ContainsKey("promise") && speaker != null) s.MakePromise(speaker, Sv.S(e, "promise"), Sv.S(e, "promise_text"));
         if (e.ContainsKey("record"))

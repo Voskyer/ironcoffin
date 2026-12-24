@@ -17,7 +17,7 @@ public static class SimBay
     public static readonly Vector2I[] Cells = Pods.Keys.ToArray();
 
     /// <summary>Drill is for quiet days, once a day, and rather after midday than before: everything that keeps the hull alive comes first.</summary>
-    public static float Need(TankSim s) => s.Threat.Active || s.SilentRunning || s.AtStations ? 0f : s.DrilledDay == s.Day ? 20f : s.Watch % 2 == 1 ? 50f : 34f;
+    public static float Need(TankSim s) => s.Threat.Active || s.SilentRunning || s.AtStations ? 0f : s.Vetting.WantsPod ? 61f : s.DrilledDay == s.Day ? 20f : s.Watch % 2 == 1 ? 50f : 34f;
 
     /// <summary>The pod kicks under whoever is flying it: a pixel up now and then.</summary>
     public static float Buck(TankScene t, Vector2I cell) => Mathf.Sin(t.Anim * 5f + cell.X * 1.7f) + Mathf.Sin(t.Anim * 2.3f + cell.Y) > 0.9f ? 1f : 0f;

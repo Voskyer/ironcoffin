@@ -89,6 +89,9 @@ public partial class TankHud : CanvasLayer
         sights.AddThemeConstantOverride("separation", 5);
         foreach (var b in new[] { _scope, _guns }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; sights.AddChild(b); }
         lv.AddChild(sights);
+        var science = UiKit.Button("SCIENCE [J]", 13);
+        science.TooltipText = "The bench, newcomers, and what the replicator serves";
+        science.Pressed += () => Tank.ToggleLab();
         var books = new HBoxContainer();
         books.AddThemeConstantOverride("separation", 5);
         var log = UiKit.Button("DOSSIER [L]", 13);
@@ -97,8 +100,12 @@ public partial class TankHud : CanvasLayer
         codex.Pressed += () => Tank.OpenCodex();
         var plan = UiKit.Button("PLAN [B]", 13);
         plan.Pressed += () => Tank.TogglePlan();
-        foreach (var b in new[] { log, codex, plan }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; books.AddChild(b); }
+        foreach (var b in new[] { log, codex }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; books.AddChild(b); }
         lv.AddChild(books);
+        var sheets = new HBoxContainer();
+        sheets.AddThemeConstantOverride("separation", 5);
+        foreach (var b in new[] { plan, science }) { b.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; sheets.AddChild(b); }
+        lv.AddChild(sheets);
         _silentStripe = UiKit.Chevrons(6f, CrtSkin.Blood2);
         lv.AddChild(_silentStripe);
         _silent = UiKit.Button("SILENT RUNNING [SPACE]", 13, heavy: true);

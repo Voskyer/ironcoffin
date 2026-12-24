@@ -19,7 +19,7 @@ public partial class MoodPortrait
     static readonly Dictionary<string, (int x0, int x1, int y)> Mouths = new()
     {
         ["hale"] = (75, 90, 73), ["hale_f"] = (76, 89, 72), ["okafor"] = (76, 90, 74), ["brandt"] = (76, 91, 76), ["reyes"] = (75, 89, 74), ["tanaka"] = (77, 91, 74),
-        ["volkova"] = (74, 88, 75), ["pereira"] = (75, 91, 75), ["novak"] = (76, 89, 74), ["kessler"] = (77, 90, 74),
+        ["volkova"] = (74, 88, 75), ["pereira"] = (75, 91, 75), ["novak"] = (76, 89, 74), ["kessler"] = (77, 90, 74), ["ashdown"] = (71, 85, 72), ["rook"] = (72, 86, 60),
     };
     const int LipRows = 5;
     /// <summary>The strip of forehead the brows move in: across, and down.</summary>

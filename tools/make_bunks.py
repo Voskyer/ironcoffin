@@ -223,19 +223,23 @@ def lifting(cell):
     return keep - seen
 
 
-def asleep(who, bed=None):
-    """`bed` = whose blanket, when two looks share one bunk (hale_f sleeps in Hale's)."""
+def sleepers(who, bed=None):
+    """The bed with its owner in it, one 128x84 picture a breath. `bed` = whose blanket, when two looks share one bunk (hale_f sleeps in Hale's)."""
     sheet = Image.open(f"{SRC}sleep_{who}.png").convert("RGBA")
-    out = Image.new("RGBA", sheet.size)
-    n = sheet.width // 128
-    for i in range(n):
+    for i in range(sheet.width // 128):
         cell = sheet.crop((i * 128, 0, i * 128 + 128, 128))
         im = BARE.copy()
         pillow(im, 2.0)
         for x, y in lifting(cell):
             dot(im, x + 16, y - 14, cell.getpixel((x, y)))
         blanket(im, bed or who, 0.60, body=5.0, breath=0.35 * i)
-        over(im)
+        yield over(im)
+
+
+def asleep(who, bed=None):
+    frames = list(sleepers(who, bed))
+    out = Image.new("RGBA", (128 * len(frames), 128))
+    for i, im in enumerate(frames):
         out.alpha_composite(im.crop((16, 0, 128, 84)), (i * 128, 14))
     return out
 
@@ -247,11 +251,15 @@ def post(im, x, y0, y1):
 
 
 def double(low, high, name, ladder):
+    save(tower(beds[low], beds[high], ladder), "props/" + name)
+
+
+def tower(low, high, ladder):
     """Two beds one above the other in a bolted frame. Same two cells on the floor."""
     lift = 40
     im = Image.new("RGBA", (128, 84 + lift))
     post(im, 96, 10, 40 + lift)                              # far corner first, behind everything
-    im.alpha_composite(beds[low], (0, lift))
+    im.alpha_composite(low, (0, lift))
     shade = Image.new("RGBA", im.size)
     for x in range(128):
         for y in range(im.height):
@@ -260,7 +268,7 @@ def double(low, high, name, ladder):
     im.alpha_composite(shade)
     post(im, 34, 40, 66 + lift)
     post(im, 126, 24, 50 + lift)
-    im.alpha_composite(beds[high], (0, 0))
+    im.alpha_composite(high, (0, 0))
     post(im, 64, 58, 83 + lift)
     if ladder:                                               # a ladder up the long side
         for y in range(48, 72 + lift):
@@ -276,7 +284,7 @@ def double(low, high, name, ladder):
             top = 83 - (x - 64) // 2
             for y in range(top, top + 28 + (x % 5 == 2)):
                 dot(im, x, y, INK if x in (66, 97) or y == top else fold[x % 5])
-    save(im, "props/" + name)
+    return im
 
 
 if __name__ == "__main__":

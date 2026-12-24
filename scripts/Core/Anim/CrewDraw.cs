@@ -7,6 +7,9 @@ public static class CrewDraw
 {
     static readonly Color SelectRing = new(1f, 0.8f, 0.2f);
 
+    /// <summary>One frame of a sleeper in a single bed.</summary>
+    const int BunkFrame = 128;
+
     /// <summary>Has this person got real art for an action, or will the fallback be used?</summary>
     public static bool Animated(CrewMember c, CrewAction a, Facing f = Facing.SE) => CrewSheets.Find(c, a, f) != null;
 
@@ -43,6 +46,7 @@ public static class CrewDraw
     {
         int size = s.FrameSize;
         var pivot = s.Clip.Pivot(a.Facing);
+        if (a.Action == CrewAction.Sleep) pivot.Y += size - BunkFrame; // somebody on top of a double bunk: the frame grows upwards
         // pivots are measured on the right-hand sheets; a left-hand sheet drawn for real (not flipped) has them on the other side
         if (s.Clip.Faced && !s.Mirrored && (a.Facing is Facing.SW or Facing.NW)) pivot.X = size - pivot.X;
         int rows = cut > 0 ? Mathf.Clamp((int)pivot.Y - cut, 0, size) : size;

@@ -76,6 +76,7 @@ public static class TankArt
         (1, 5, 1, "+ +"), (1, 5, 2, "bunk_hale bunk_okafor"), (1, 8, 1, "+ +"), (1, 8, 2, "bunk_brandt bunk_reyes"), (1, 11, 1, "+ +"), (1, 11, 2, "bunk_tanaka bunk_volkova"),
         (1, 11, 5, "+ +"), (1, 11, 6, "bunk_pereira bunk_novak"), (1, 14, 5, "+"), (1, 14, 6, "bunk_kessler"),
         (1, 3, 4, "+"), (1, 3, 5, "bunkbed_a"), (1, 10, 5, "+"), (1, 10, 6, "bunkbed_b"),
+        (1, 5, 5, "lab_freezer lab_bench lab_vat"), (1, 6, 13, "lab_couch"), (1, 6, 14, "lab_recorder"),
         (1, 1, 7, "shower_tray"), (1, 1, 8, "basin"), (1, 1, 9, "shower_tray_b"), (1, 1, 10, "sink"), (1, 1, 11, "cab_valves shower_tray_c"), (1, 1, 12, "crate_steel"),
         (1, 12, 9, "counter cab_galley replicator stove pantry"), (1, 16, 10, "sink"), (1, 14, 11, "mess_mugs dining_trays cab_vent"),
         (1, 3, 13, "cab_lamp cab_med"), (1, 3, 14, "cot"), (1, 3, 15, "cot_tools"),

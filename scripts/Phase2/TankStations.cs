@@ -48,10 +48,12 @@ public static class TankStations
         new() { Id = SimBay.Id, Name = "SIMULATOR BAY", Deck = 0, Prop = 'I', Optional = true, Access = SimBay.Cells, Hero = At(7, 11),
             Effect = "Drill pods. A gun drill makes the main guns surer today and tomorrow. Empty while a contact is out there" },
         // ---- Deck 2: habitat & galley ----
-        new() { Id = "bunks", Name = "SLEEPING QUARTERS", Living = true, Deck = 1, Prop = 'B', Access = At(5, 3, 6, 3, 8, 3, 9, 3, 11, 3, 12, 3, 11, 7, 12, 7, 14, 7),
+        new() { Id = "bunks", Name = "SLEEPING QUARTERS", Living = true, Deck = 1, Prop = 'B', Access = At(5, 3, 6, 3, 8, 3, 9, 3, 11, 3, 12, 3, 11, 7, 12, 7, 14, 7, 3, 6, 10, 7),
             Hero = At(9, 1), Effect = "Rest day: fatigue, stress and health recover" },
         new() { Id = "replicator", Name = "KITCHEN / REPLICATOR", Deck = 1, Prop = 'F', Access = At(14, 10, 15, 10), Hero = At(14, 9, 16, 10), Effect = "Unmanned = pucks don't convert to rations" },
         new() { Id = "medbay", Name = "MEDBAY", Deck = 1, Prop = 'D', Access = At(4, 14, 4, 15), Hero = At(3, 14, 3, 15), Effect = "Medic treats whoever is worst off (uses medkits)" },
+        new() { Id = Lab.Bench, Name = "SCIENCE BENCH", Deck = 1, Prop = 'H', Optional = true, Access = At(6, 6, 7, 6), Hero = At(6, 5), Effect = "Turns samples into pucks, slowly or fast [J]" },
+        new() { Id = Vetting.Rig, Name = "BRAIN-SCAN RIG", Deck = 1, Prop = 'O', Optional = true, Access = At(6, 12, 5, 13), Hero = At(6, 13), Effect = "Reads newcomers: signs, never certainty [J]" },
         new() { Id = "entertainment", Name = "DOWNTIME CORNER", Living = true, Deck = 1, Prop = 'E', Access = At(12, 13, 12, 14, 12, 15), Effect = "Tapes: lowers stress, adds noise" },
         new() { Id = "washroom", Name = "SHOWERS / WASHROOM", Deck = 1, Prop = 'S', Living = true, Access = At(2, 7, 2, 9, 3, 11, 2, 8, 2, 10), Hero = At(1, 8, 1, 10),
             Effect = "Three stalls, two basins. Wash: +hygiene, uses 0.5 water each" },

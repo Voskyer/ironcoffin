@@ -31,7 +31,7 @@ public sealed partial class TankSim
     public float FoodIssue => Living.Sum(h => h.Food.Amount()) + GuestPlates;
     public float WaterIssue => Living.Sum(h => h.Water.Amount()) + GuestPlates - MercyPlates + MercyCups;
     public float FoodQuota => Living.Count() * QuotaFactor;
-    public bool OverQuota => QuotaDays > 0 && FoodIssue - (Story.Has("stow_hidden") ? GuestPlates - MercyPlates : 0f) > FoodQuota + 0.01f;
+    public bool OverQuota => QuotaDays > 0 && FoodIssue - (Story.Has("stow_hidden") ? GuestPlates - MercyPlates - Vetting.Plates : 0f) > FoodQuota + 0.01f;
     public bool HasCare(CrewMember c) => Care.Any(c);
 
     // ---------- Shifts ----------
@@ -177,6 +177,9 @@ public sealed partial class TankSim
         }
         Hideout.Night(this);
         Mercy.MercyBook.Night(this);
+        Galley.Night();
+        Lab.Night();
+        Vetting.Night();
         TurnDay();
     }
 
