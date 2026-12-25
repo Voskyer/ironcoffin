@@ -1,0 +1,629 @@
+{
+ "_readme": "v0.34: Medical Post 7 as rooms. The story's own cards (data/aegis/events_ward.json) are met here, each at its own place (`card`), and are answered exactly as on paper: nothing in this file changes what they do. Everything else is small: a look, a lock, a sample, a line on the switchboard. `after` = what follows one answer of one card.",
+ "id": "ward",
+ "kind": "story",
+ "name": "MEDICAL POST 7",
+ "brief": "The lift sets down on the landing between two salvos. Sandbags to the lintel, a red lamp, a door cut into the foundry wall. Inside it is warm.",
+ "auto_text": "",
+ "auto": {},
+ "after": {
+  "ward_jars:1": "breach"
+ },
+ "rooms": [
+  {
+   "id": "front",
+   "name": "THE FRONT WARD",
+   "air": "good",
+   "light": "ffe9c4",
+   "rows": [
+    "############",
+    "#b.B.b...D.#",
+    "#.........m#",
+    "#.t.....c..#",
+    "#.........K#",
+    "#B.b...l...#",
+    "#...s.S....#",
+    "#..........#",
+    "####...#####"
+   ],
+   "floors": [
+    "tank_floor/plain",
+    "tank_floor/bolted",
+    "tank_floor/patched",
+    "tank_floor/olive"
+   ],
+   "walls": [
+    "tank_wall/med_cabinet",
+    "tank_wall/ribbed",
+    "tank_wall/amber_lamp",
+    "tank_wall/lockers",
+    "tank_wall/vents",
+    "tank_wall/conduits",
+    "tank_wall/fire_hose"
+   ],
+   "props": {
+    "b": "away/bed",
+    "B": "away/bed_b",
+    "D": "away/desk",
+    "m": "props/cab_med",
+    "t": "away/table_over",
+    "c": "away/crates",
+    "K": "tank_wall/door_chained",
+    "l": "props/room_lung",
+    "s": "away/sandbags",
+    "S": "away/sandbags_plate"
+   },
+   "cover": {
+    "b": "light",
+    "B": "light",
+    "t": "light",
+    "c": "light",
+    "s": "heavy",
+    "S": "heavy"
+   },
+   "entry": [
+    5,
+    7
+   ],
+   "exit": [
+    9,
+    4
+   ],
+   "nodes": [
+    {
+     "id": "front_beds",
+     "kind": "look",
+     "at": [
+      3,
+      1
+     ],
+     "stand": [
+      2,
+      2
+     ],
+     "auto": true,
+     "title": "THE BEDS",
+     "options": [
+      {
+       "label": "LOOK",
+       "text": "Eleven beds, made. Nine people in them, and every one is mending: a stump that has closed, a chest that rises. Somebody asleep has a book open on the blanket. Nothing in this room is a lie."
+      }
+     ]
+    },
+    {
+     "id": "front_cabinet",
+     "kind": "search",
+     "at": [
+      10,
+      2
+     ],
+     "stand": [
+      9,
+      2
+     ],
+     "title": "HIS DISPENSARY",
+     "text": "A steel cabinet with the doors open and no lock on it. Dressings, morphia, a tray of needles boiled and laid out in a row. He has counted none of it. It is here for whoever comes in bleeding.",
+     "options": [
+      {
+       "label": "TAKE A STRIP OF DRESSINGS",
+       "hint": "+1 medkit. It is his, and his patients'",
+       "text": "{who} takes one strip, and squares up the row afterwards.",
+       "loot": [
+        "medstrip"
+       ],
+       "effects": {
+        "flags": [
+         "ward_took"
+        ],
+        "who": {
+         "ashdown": {
+          "trust": -2
+         }
+        }
+       }
+      },
+      {
+       "label": "LEAVE HIS CABINET ALONE",
+       "text": "Nobody touches it."
+      }
+     ]
+    },
+    {
+     "id": "front_door",
+     "kind": "door",
+     "at": [
+      10,
+      4
+     ],
+     "stand": [
+      9,
+      4
+     ],
+     "title": "NO VISITORS",
+     "text": "The door at the end of the ward. A chain, a padlock, and frost on the handle in a room this warm. {if ward_shown|The surgeon stands beside it with his hands folded, and waits to be asked.}{if !ward_shown|The key is on its nail beside the dispensary, where it has always been.}",
+     "options": [
+      {
+       "label": "SEND THE CRAWLER UNDER THE DOOR FIRST",
+       "hint": "It is read out when it is back on its hook, and not before",
+       "needs": "recon",
+       "mark": "stair_seen",
+       "beats": 2,
+       "text": "{who} goes under the door with its lamp off. It is gone four minutes. It comes back with frost on its lens and nothing to say: what it saw is on the spool.",
+       "spool": "A stair going down. A roof beam, cracked through. Six people standing under the beam with their hands flat on it. None of them looked at the lamp."
+      },
+      {
+       "label": "OPEN IT",
+       "text": "The padlock is oiled. The chain has been taken off and put back a great many times."
+      }
+     ]
+    },
+    {
+     "id": "breach",
+     "kind": "forced",
+     "at": [
+      5,
+      7
+     ],
+     "stand": [
+      5,
+      5
+     ],
+     "title": "THE LAMP IS OUT",
+     "text": "The cold has been off for an hour, and the red lamp over the door went out with it. For twelve years both batteries have shot round a lit lamp. On the landing somebody is counting sandbags out loud, and somebody else has started on the hinge with a cutter. Plate strippers: five, perhaps six. They want his coolant and his copper. In the back ward he is still ringing people, one at a time, and telling them that it is morning.",
+     "options": [
+      {
+       "label": "HOLD THE WARD UNTIL HE HAS RUNG THEM ALL",
+       "hint": "A fight, in turns: four rounds to hold",
+       "fight": "ward_breach",
+       "text": ""
+      },
+      {
+       "label": "ROLL THE COOLANT OUT TO THEM",
+       "hint": "-4 coolant. They take it, and go",
+       "requires": [
+        "coolant>=4"
+       ],
+       "text": "Two drums, rolled out over the sandbags. They are gone with them before the second has stopped rolling. It is what you paid him with, and now it is what you paid them with.",
+       "effects": {
+        "coolant": -4,
+        "flags": [
+         "ward_bought"
+        ]
+       }
+      },
+      {
+       "label": "STAND IN THE DOOR WITH THE LAMP IN YOUR HAND",
+       "hint": "+3 stress. They may not know what a lamp is for any more",
+       "text": "You take the lamp off its hook, find the spare element in the dispensary, and hold it up lit in the doorway with both hands. The cutter stops. Somebody on the landing says a word that is not a word, and they go down the stair backwards.",
+       "effects": {
+        "commander": {
+         "stress": 3
+        },
+        "flags": [
+         "ward_lamp"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "front_debrief",
+     "kind": "card",
+     "card": "ward_debrief",
+     "at": [
+      9,
+      1
+     ],
+     "stand": [
+      8,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stair",
+   "name": "THE BACK STAIR",
+   "air": "bad",
+   "light": "a8c4d8",
+   "rows": [
+    "########",
+    "#..Pp..#",
+    "#......#",
+    "#.j....#",
+    "#......#",
+    "#....r.#",
+    "#......#",
+    "###.####"
+   ],
+   "floors": [
+    "tank_floor/grate",
+    "tank_floor/rust",
+    "tank_floor/tread_plain",
+    "tank_floor/drain"
+   ],
+   "walls": [
+    "tank_wall/ribs_heavy",
+    "tank_wall/coolant_valves",
+    "tank_wall/conduits",
+    "tank_wall/ribbed",
+    "tank_wall/cable_junction"
+   ],
+   "props": {
+    "P": "away/porters", "p": "",
+    "j": "away/jack",
+    "r": "away/rubble"
+   },
+   "cover": {
+    "r": "light"
+   },
+   "entry": [
+    3,
+    6
+   ],
+   "exit": [
+    6,
+    2
+   ],
+   "nodes": [
+    {
+     "id": "stair_jack",
+     "kind": "valve",
+     "at": [
+      2,
+      3
+     ],
+     "stand": [
+      2,
+      4
+     ],
+     "title": "A SCREW JACK",
+     "text": "Under the stair lies a screw jack as long as a person, the kind that holds a mine roof. It is seized solid with twelve years of frost. Somebody carried it this far and no further.",
+     "options": [
+      {
+       "label": "CUT IT FREE AND SET IT UNDER THE BEAM",
+       "hint": "Two beats of air. It will take the weight when somebody lets go",
+       "needs": "torch",
+       "beats": 3,
+       "text": "{who} plays the torch along the thread until it turns. Three of you walk it in under the crack and wind it up until it sings. Nobody under the beam lets go. One of them looks at the jack for a long time.",
+       "effects": {
+        "flags": [
+         "ward_jack"
+        ],
+        "crew": {
+         "stress": -1
+        }
+       }
+      },
+      {
+       "label": "LEAVE IT WHERE IT LIES",
+       "text": "It stays under the stair."
+      }
+     ]
+    },
+    {
+     "id": "stair_porters",
+     "kind": "card",
+     "card": "ward_porters",
+     "at": [
+      3,
+      1
+     ],
+     "stand": [
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jars",
+   "name": "THE BACK WARD",
+   "air": "bad",
+   "light": "9fc0e0",
+   "rows": [
+    "##########",
+    "#J.j.J.jT#",
+    "#........#",
+    "#.....V..#",
+    "#........#",
+    "#j.J.j.J.#",
+    "#........#",
+    "####.#####"
+   ],
+   "floors": [
+    "tank_floor/grate",
+    "tank_floor/plain",
+    "tank_floor/drain",
+    "tank_floor/bolted"
+   ],
+   "walls": [
+    "tank_wall/coolant_valves",
+    "tank_wall/ribs_heavy",
+    "tank_wall/cable_junction",
+    "tank_wall/gauges",
+    "tank_wall/conduits",
+    "tank_wall/fuse_panel"
+   ],
+   "props": {
+    "J": "away/jars",
+    "j": "away/jars_b",
+    "T": "away/switchboard",
+    "V": "away/valve"
+   },
+   "cover": {},
+   "entry": [
+    4,
+    6
+   ],
+   "exit": [
+    4,
+    6
+   ],
+   "nodes": [
+    {
+     "id": "jars_board",
+     "kind": "terminal",
+     "at": [
+      8,
+      1
+     ],
+     "stand": [
+      8,
+      2
+     ],
+     "title": "FORTY LINES",
+     "text": "A telephone switchboard, older than the post. Forty cords, forty small lamps, a name on a strip of tape under each. A headset hangs on its hook. Every lamp is lit.",
+     "options": [
+      {
+       "label": "PUT THE HEADSET ON, AND PLUG INTO ONE",
+       "hint": "+2 stress. You will have heard one of them",
+       "needs": "person",
+       "text": "A click, and then somebody breathing who has no need to. 'Good morning,' says a woman. 'Is it morning? He always says it is.' She asks whether it is still raining on the Steps. It has never rained on the Steps.",
+       "effects": {
+        "flags": [
+         "ward_listened"
+        ],
+        "commander": {
+         "stress": 2
+        }
+       }
+      },
+      {
+       "label": "HAVE THE CRAWLER READ THE TAPES",
+       "hint": "Forty names, on its spool",
+       "needs": "recon",
+       "mark": "board_read",
+       "text": "{who} climbs the cabinet and runs its lens along the strips, one by one.",
+       "spool": "Forty strips of tape under forty lamps. ALDOUS. BRIDE. CASSELL. DUNN, twice. The fortieth strip is newer than the rest, and blank."
+      },
+      {
+       "label": "LEAVE THE HEADSET ON ITS HOOK",
+       "text": "The lamps go on burning."
+      }
+     ]
+    },
+    {
+     "id": "jars_sample",
+     "kind": "sample",
+     "at": [
+      1,
+      1
+     ],
+     "stand": [
+      1,
+      2
+     ],
+     "title": "THE COLD LINE",
+     "requires": [
+      "alive:rook",
+      "!rook_confined",
+      "!rook_turned"
+     ],
+     "text": "A drain cock on the cold pipe, under the first shelf, with a glass under it. Dr. Rook asked for one draw of whatever runs in that pipe, and said that he would not ask what it was for.",
+     "options": [
+      {
+       "label": "DRAW OFF A GLASS FOR DR. ROOK",
+       "hint": "The cock is frozen: a glove may tear on it",
+       "needs": "person",
+       "hazard": true,
+       "beats": 2,
+       "text": "{who} gets the cock a quarter turn round with both hands. A finger of something clear and very cold. The nearest lamp flickers, once, and steadies.",
+       "effects": {
+        "flags": [
+         "ward_sample"
+        ],
+        "who": {
+         "rook": {
+          "trust": 4
+         },
+         "ashdown": {
+          "trust": -3
+         }
+        }
+       }
+      },
+      {
+       "label": "LEAVE THE COCK SHUT",
+       "text": "The glass stays empty."
+      }
+     ]
+    },
+    {
+     "id": "jars_valve",
+     "kind": "card",
+     "card": "ward_jars",
+     "at": [
+      6,
+      3
+     ],
+     "stand": [
+      6,
+      4
+     ]
+    },
+    {
+     "id": "jars_face",
+     "kind": "card",
+     "card": "ward_face",
+     "at": [
+      4,
+      3
+     ],
+     "stand": [
+      4,
+      4
+     ]
+    },
+    {
+     "id": "jars_ask",
+     "kind": "card",
+     "card": "ward_ask",
+     "at": [
+      3,
+      3
+     ],
+     "stand": [
+      3,
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "fights": [
+  {
+   "id": "ward_breach",
+   "room": "front",
+   "title": "THE LAMP IS OUT",
+   "goal": "hold",
+   "rounds": 4,
+   "scouted": "",
+   "intro": "They come in over the sandbags with cutters and a pipe gun apiece. Behind you there are nine people in beds who cannot get up.",
+   "foes": [
+    {
+     "kind": "stripper",
+     "at": [
+      4,
+      8
+     ]
+    },
+    {
+     "kind": "stripper",
+     "at": [
+      6,
+      8
+     ]
+    },
+    {
+     "kind": "stripper",
+     "at": [
+      9,
+      7
+     ]
+    },
+    {
+     "kind": "scavenger",
+     "at": [
+      5,
+      8
+     ]
+    },
+    {
+     "kind": "scavenger",
+     "at": [
+      1,
+      7
+     ]
+    }
+   ],
+   "ours": [
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "exits": [
+    [
+     9,
+     4
+    ]
+   ],
+   "caches": [
+    {
+     "at": [
+      10,
+      2
+     ],
+     "kind": "search",
+     "name": "DISPENSARY",
+     "loot": [
+      "medstrip"
+     ],
+     "text": "Whatever is in it is better in a pocket than under their boots."
+    },
+    {
+     "at": [
+      8,
+      3
+     ],
+     "kind": "salvage",
+     "name": "COOLANT CRATES",
+     "loot": [
+      "coolant"
+     ],
+     "text": "It is what they came for."
+    }
+   ],
+   "won": {
+    "text": "They go back over the sandbags faster than they came, and leave their cutters. Nobody in a bed has been touched. Down the back stair a telephone rings, and is answered, and rings again.",
+    "effects": {
+     "flags": [
+      "ward_held"
+     ],
+     "others": {
+      "trust": 3
+     }
+    }
+   },
+   "held": {
+    "text": "Four salvos from the batteries, and the landing is no place to stand any more: they go. Nobody in a bed has been touched.",
+    "effects": {
+     "flags": [
+      "ward_held"
+     ],
+     "others": {
+      "trust": 2
+     }
+    }
+   },
+   "driven": {
+    "text": "You are pushed back among the beds, and they take the crates and the copper and the cabinet off its wall. They do not touch the people. There is nothing on the people that they want.",
+    "effects": {
+     "flags": [
+      "ward_stripped"
+     ],
+     "crew": {
+      "stress": 4
+     }
+    }
+   }
+  }
+ ]
+}

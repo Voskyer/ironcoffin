@@ -28,7 +28,7 @@ public sealed partial class TankSim
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind, ["scene"] = Threat.Scene }, ["sights"] = Sights.Capture(),
             ["log"] = Sv.Strings(Log), ["report"] = Sv.Strings(DayReport), ["overnight"] = Sv.Strings(Overnight),
             ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care, ["recent"] = Sv.Strings(Recent), ["gunlog"] = Gunlog.Capture(),
-            ["story"] = Story.Capture(), ["rooms"] = Used(), ["doors"] = DoorQuests.Capture(this), ["lift"] = Lift.Capture(), ["march"] = March.Capture(), ["guests"] = CaptureGuests(), ["lab"] = Lab.Capture(), ["shutdown"] = Shutdown.Capture(),
+            ["story"] = Story.Capture(), ["rooms"] = Used(), ["doors"] = DoorQuests.Capture(this), ["lift"] = Lift.Capture(), ["away"] = Away.Capture(), ["march"] = March.Capture(), ["guests"] = CaptureGuests(), ["lab"] = Lab.Capture(), ["shutdown"] = Shutdown.Capture(),
             ["promises"] = new Godot.Collections.Array(Promises.Where(p => p.Rule != "").Select(p =>
                 (Variant)new Dict { ["to"] = p.To.Id, ["text"] = p.Text, ["rule"] = p.Rule })),
         };
@@ -70,6 +70,7 @@ public sealed partial class TankSim
         Hideout.Moved(this);
         RestoreGuests(Sv.D(d, "guests"));
         Lab.Restore(Sv.D(d, "lab"));
+        Away.Restore(Sv.D(d, "away")); // none in a save from before v0.34: nobody is off the hull
         Shutdown.Restore(Sv.D(d, "shutdown"));
         RoomUses.Clear();
         foreach (var (key, day) in Sv.D(d, "rooms")) RoomUses[key.AsString()] = day.AsInt32();
@@ -108,10 +109,19 @@ public sealed partial class AegisTerminal
 public sealed partial class DayCycle
 {
     public static bool Savable(DayPhase p) => p is DayPhase.Morning or DayPhase.Briefing or DayPhase.Planning;
+    /// <summary>A party is off the hull and one of the story's cards is open in front of them, and the day underneath is one that can be saved (v0.34).</summary>
+    bool HeldCard => Phase == DayPhase.Event && Savable(_back) && _sim.Away.Run != null && Current is { Id: not "" };
     /// <summary>Saving is offered at the terminal, at breakfast and while planning; never in the middle of a watch.</summary>
-    public bool CanSave => Savable(Phase);
+    public bool CanSave => Savable(Phase) || HeldCard;
+    /// <summary>The phase a save is written as: a card held open over a party off the hull is saved as the planning it broke into.</summary>
+    public DayPhase SavedPhase => HeldCard ? _back : Phase;
 
-    public Dict Capture() => new() { ["phase"] = Phase.ToString(), ["last_outcome"] = LastOutcome, ["road_part"] = RoadPart, ["briefing"] = Briefing.Capture() };
+    public Dict Capture()
+    {
+        var d = new Dict { ["phase"] = SavedPhase.ToString(), ["last_outcome"] = LastOutcome, ["road_part"] = RoadPart, ["briefing"] = Briefing.Capture() };
+        if (HeldCard) d["card"] = new Dict { ["id"] = Current.Id, ["after"] = Current.After, ["title"] = Current.Title, ["body"] = Current.Body, ["then"] = Current.Then?.Id ?? "" };
+        return d;
+    }
 
     /// <summary>Put the day back where it was saved. No start-of-phase events fire: their effects are already in the save.</summary>
     public void Restore(Dict d, Func<string, CrewMember> who)
@@ -121,6 +131,15 @@ public sealed partial class DayCycle
         RoadPart = Math.Clamp(Sv.F(d, "road_part"), 0f, 1f); // none in a save from before v0.24
         Current = null;
         Briefing.Restore(Sv.D(d, "briefing"), who);
+        // the card that lay open in front of a party off the hull is put back in front of them
+        var c = Sv.D(d, "card");
+        if (c.Count == 0 || _sim.Away.Run == null) return;
+        GameEvent Made(string id) => StoryData.Event(id) is { } e ? StoryData.Card(_sim, e) : null;
+        var card = Sv.B(c, "after")
+            ? new GameEvent { Kind = "story_after", Title = Sv.S(c, "title"), Body = Sv.S(c, "body"), Id = Sv.S(c, "id"), After = true, Then = Made(Sv.S(c, "then")) }.Add("CONTINUE", () => "")
+            : Made(Sv.S(c, "id"));
+        if (card == null) return;
+        Current = card; _back = Phase; Phase = DayPhase.Event;
     }
 }
 

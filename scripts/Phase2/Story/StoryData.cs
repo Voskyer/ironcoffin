@@ -41,11 +41,13 @@ public sealed class StoryOption
     public string Gun = "", MissText = "";
     /// <summary>Somebody has to leave the hull for it: greyed until the cargo lift runs.</summary>
     public bool Outside;
+    /// <summary>A party goes down to this place (data/away/) when the option is picked: played out room by room when there is a screen, settled on paper when there is not.</summary>
+    public string Away = "";
     public string[] Requires = System.Array.Empty<string>();
     public Dict Effects = new(), MissEffects = new();
     public static StoryOption From(Dict d) => new()
     {
-        Label = Sv.S(d, "label"), Hint = Sv.S(d, "hint"), Text = Sv.S(d, "text"), Next = Sv.S(d, "next"), Gun = Sv.S(d, "gun"), MissText = Sv.S(d, "miss"), MissEffects = Sv.D(d, "miss_effects"), Outside = Sv.B(d, "outside"),
+        Label = Sv.S(d, "label"), Hint = Sv.S(d, "hint"), Text = Sv.S(d, "text"), Next = Sv.S(d, "next"), Gun = Sv.S(d, "gun"), MissText = Sv.S(d, "miss"), MissEffects = Sv.D(d, "miss_effects"), Outside = Sv.B(d, "outside"), Away = Sv.S(d, "away"),
         Requires = DataFile.Strings(d, "requires"), Effects = Sv.D(d, "effects"),
     };
 }
@@ -150,7 +152,7 @@ public static class StoryData
     /// <summary>Turn a written event into the decision card the scene shows.</summary>
     public static GameEvent Card(TankSim s, StoryEvent e, string kind = "story", string personal = "")
     {
-        var card = new GameEvent { Kind = e.Drawer > 0 ? "shutdown" : kind, Drawer = e.Drawer, Picture = e.Picture, Title = s.Fill(e.Title), Body = s.Fill(e.Text, null, personal), ShowOutcome = true };
+        var card = new GameEvent { Id = e.Id, Kind = e.Drawer > 0 ? "shutdown" : kind, Drawer = e.Drawer, Picture = e.Picture, Title = s.Fill(e.Title), Body = s.Fill(e.Text, null, personal), ShowOutcome = true };
         foreach (var o in e.Options)
             s.Offer(card, o, () =>
             {

@@ -1,0 +1,439 @@
+{
+ "_readme": "v0.34: a survey post dug into the ground. Reusable site (data/missions/encounters_away.json). The gun over the inner door can be shot, unplugged by the crawler, or fed the hauler.",
+ "id": "bunker",
+ "kind": "bunker",
+ "name": "SURVEY POST, NO NUMBER",
+ "brief": "A concrete collar in the ground with a steel lid thrown back. A stair goes down. There is a lamp burning at the bottom of it that nobody has trimmed in years.",
+ "auto_text": "They are down for most of a watch. Something at the bottom of the stair shot at them, and they came back with what was in the outer lockers and no more: dressings, a can of cutting gas, and a bad word for whoever built the place.",
+ "auto": {
+  "medkits": 1,
+  "fuel": 1,
+  "crew": {
+   "stress": 2
+  }
+ },
+ "rooms": [
+  {
+   "id": "stair",
+   "name": "THE STAIR FOOT",
+   "air": "bad",
+   "light": "d8c8a0",
+   "rows": [
+    "#########",
+    "#m..K...#",
+    "#.......#",
+    "#.s...s.#",
+    "#.......#",
+    "#...c...#",
+    "#.......#",
+    "####.####"
+   ],
+   "floors": [
+    "tank_floor/plain",
+    "tank_floor/drain",
+    "tank_floor/hazard",
+    "tank_floor/bolted"
+   ],
+   "walls": [
+    "tank_wall/gas_masks",
+    "tank_wall/ribbed",
+    "tank_wall/amber_lamp",
+    "tank_wall/gun_port",
+    "tank_wall/fire_hose",
+    "tank_wall/conduits"
+   ],
+   "props": {
+    "m": "props/mask_locker",
+    "K": "tank_wall/door_quarantine",
+    "s": "away/sandbags_plate",
+    "c": "away/crates"
+   },
+   "cover": {
+    "s": "heavy",
+    "c": "light"
+   },
+   "entry": [
+    4,
+    6
+   ],
+   "exit": [
+    4,
+    2
+   ],
+   "nodes": [
+    {
+     "id": "stair_gun",
+     "kind": "ambush",
+     "at": [
+      6,
+      1
+     ],
+     "stand": [
+      3,
+      5
+     ],
+     "title": "IT STILL TRACKS",
+     "text": "There is a gun on a ring mount over the inner door, and a second in the ceiling. Both turn to follow the lamp. Somebody has painted a white line across the floor, and there are things lying on the far side of it that were not carried there.",
+     "options": [
+      {
+       "label": "SEND THE CRAWLER ROUND TO PULL THEIR FUSE",
+       "hint": "Two beats of air. The guns do not see anything that small",
+       "text": "{who} goes up the wall where the guns cannot depress, and along the conduit. A click. Both barrels drop a hand's width and stay there.",
+       "needs": "recon",
+       "beats": 2,
+       "mark": "guns_dead",
+       "spool": "A fuse board behind the ring mount. Two fuses, marked in pencil: DOOR, and NOT THE DOOR."
+      },
+      {
+       "label": "WALK THE HAULER OVER THE LINE, AND GO ROUND WHILE THEY FIRE",
+       "hint": "The hauler does not come back",
+       "text": "{who} crosses the line at its own pace. Both guns turn onto it and stay on it until their belts run out. It does not stop moving until some time after that.",
+       "needs": "salvage",
+       "sacrifice": true,
+       "mark": "guns_dead"
+      },
+      {
+       "label": "GO UNDER THEIR ARC ON YOUR BELLIES, ALONG THE WALL",
+       "hint": "Three beats of air, and a concrete floor: a suit may open on it",
+       "text": "Neither gun can point lower than a knee. It takes a long time, flat, with the barrels following every one of you the whole way and never quite getting there.",
+       "needs": "person",
+       "hazard": true,
+       "beats": 3,
+       "mark": "guns_passed"
+      },
+      {
+       "label": "SHOOT THEM OFF THEIR MOUNTS",
+       "hint": "A fight, in turns. They do not miss much",
+       "text": "",
+       "needs": "gun",
+       "fight": "bunker_fight"
+      },
+      {
+       "label": "LEAVE THEM THEIR DOOR",
+       "text": "Nobody crosses the line.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "stair_locker",
+     "kind": "search",
+     "at": [
+      1,
+      1
+     ],
+     "stand": [
+      2,
+      1
+     ],
+     "title": "THE OUTER LOCKER",
+     "text": "Masks with perished straps, and a tin box with a red cross worn nearly off it.",
+     "options": [
+      {
+       "label": "TAKE THE TIN",
+       "hint": "+1 medkit",
+       "text": "Dressings and a needle case. The morphia has gone to brown glass.",
+       "loot": [
+        "medstrip"
+       ]
+      },
+      {
+       "label": "LEAVE IT",
+       "text": "It stays on its shelf."
+      }
+     ]
+    },
+    {
+     "id": "stair_door",
+     "kind": "door",
+     "at": [
+      4,
+      1
+     ],
+     "stand": [
+      4,
+      2
+     ],
+     "title": "SEALED: SURVEY ONLY",
+     "text": "A wheel door with a wax seal over the spindle and a card wired to it. The card is in a neat hand: IF YOU ARE NOT SURVEY, YOU DO NOT WANT WHAT IS IN HERE.",
+     "options": [
+      {
+       "label": "CUT THE SPINDLE",
+       "hint": "Two beats of air",
+       "text": "{who} takes the wheel off whole. The door comes open on air that has not moved in a long time.",
+       "needs": "door:2",
+       "beats": 2
+      },
+      {
+       "label": "WORK THE WHEEL ROUND BY HAND",
+       "hint": "Three beats of air. It wears a suit",
+       "text": "Four people's worth of turns, done by {who}. The rust on the wheel is like broken glass.",
+       "needs": "person",
+       "seal": 20,
+       "beats": 3
+      },
+      {
+       "label": "TAKE THE CARD AT ITS WORD",
+       "text": "You go back up the stair.",
+       "leave": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maps",
+   "name": "THE MAP ROOM",
+   "air": "toxic",
+   "light": "a8d0a8",
+   "rows": [
+    "########",
+    "#C..d.l#",
+    "#......#",
+    "#.t....#",
+    "#......#",
+    "#....r.#",
+    "###.####"
+   ],
+   "floors": [
+    "tank_floor/olive",
+    "tank_floor/plain",
+    "tank_floor/patched",
+    "tank_floor/carpet"
+   ],
+   "walls": [
+    "tank_wall/crt",
+    "tank_wall/tapes_radio",
+    "tank_wall/ribbed",
+    "tank_wall/lockers",
+    "tank_wall/vents",
+    "tank_wall/gauges"
+   ],
+   "props": {
+    "C": "away/console",
+    "d": "away/desk",
+    "l": "away/locker",
+    "t": "away/tarp",
+    "r": "away/rubble"
+   },
+   "cover": {
+    "r": "light"
+   },
+   "entry": [
+    3,
+    5
+   ],
+   "exit": [
+    3,
+    5
+   ],
+   "nodes": [
+    {
+     "id": "maps_table",
+     "kind": "terminal",
+     "at": [
+      4,
+      1
+     ],
+     "stand": [
+      4,
+      2
+     ],
+     "title": "THE SURVEY, AS FAR AS IT GOT",
+     "text": "A table of sheets under glass, drawn in three colours of ink. The road you are on is there. So are two that are on no map of ours, and a note against one of them: FIRM. WALKED IT.",
+     "options": [
+      {
+       "label": "COPY THE NEXT THREE LEGS",
+       "hint": "Two beats of air. The road ahead is calmer",
+       "text": "{who} traces them through the glass with a grease pencil, on the back of a ration card.",
+       "needs": "person",
+       "beats": 2,
+       "effects": {
+        "march_calm": 3,
+        "flags": [
+         "bunker_survey"
+        ]
+       }
+      },
+      {
+       "label": "LEAVE IT UNDER ITS GLASS",
+       "text": "Somebody drew this very carefully for somebody who was not you."
+      }
+     ]
+    },
+    {
+     "id": "maps_body",
+     "kind": "body",
+     "at": [
+      2,
+      3
+     ],
+     "stand": [
+      3,
+      3
+     ],
+     "title": "THE SURVEYOR",
+     "text": "In a chair pulled up to the wall, under a blanket, with a boot off. A notebook on the knee. A flask on the floor by the hand.",
+     "options": [
+      {
+       "label": "TAKE THE NOTEBOOK",
+       "hint": "Their soundings go in our book",
+       "text": "Soundings, page after page, in the same neat hand as the card on the door. The last one has no figure after it. {who} puts the blanket back.",
+       "needs": "person",
+       "effects": {
+        "flags": [
+         "bunker_notebook"
+        ]
+       }
+      },
+      {
+       "label": "TAKE THE FLASK AND THE POCKETS",
+       "hint": "+6 water, +2 ammo, +1 stress for whoever does it",
+       "text": "Water, a clip, a pencil. {who} does not take the pencil.",
+       "needs": "person",
+       "loot": [
+        "water",
+        "ammo"
+       ],
+       "effects": {
+        "commander": {
+         "stress": 1
+        }
+       }
+      },
+      {
+       "label": "LEAVE THEM SITTING",
+       "text": "The blanket stays where it is."
+      }
+     ]
+    },
+    {
+     "id": "maps_locker",
+     "kind": "search",
+     "at": [
+      6,
+      1
+     ],
+     "stand": [
+      5,
+      1
+     ],
+     "title": "A LOCKER, STILL SHUT",
+     "text": "Survey stores: stencilled, wired shut, and not rusted.",
+     "options": [
+      {
+       "label": "OPEN IT",
+       "hint": "+6 rations, +2 fuel",
+       "text": "Tinned food with the labels still on, and a bottle of cutting gas wrapped in a coat.",
+       "loot": [
+        "ration",
+        "fuel"
+       ]
+      },
+      {
+       "label": "LEAVE IT WIRED",
+       "text": "It was not packed for us."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fights": [
+  {
+   "id": "bunker_fight",
+   "room": "stair",
+   "title": "THE WHITE LINE",
+   "goal": "clear",
+   "rounds": 0,
+   "scouted": "",
+   "intro": "Both guns come round together. They are slow to turn, and they do not get tired.",
+   "foes": [
+    {
+     "kind": "sentry",
+     "at": [
+      6,
+      1
+     ]
+    },
+    {
+     "kind": "sentry",
+     "at": [
+      1,
+      2
+     ]
+    }
+   ],
+   "ours": [
+    [
+     2,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "exits": [
+    [
+     4,
+     6
+    ]
+   ],
+   "caches": [
+    {
+     "at": [
+      1,
+      1
+     ],
+     "kind": "search",
+     "name": "THE OUTER LOCKER",
+     "loot": [
+      "ammo"
+     ],
+     "text": "Belts for the guns, in a box under the masks."
+    }
+   ],
+   "won": {
+    "text": "Both mounts hang off their rings. The lamp at the bottom of the stair is still burning.",
+    "effects": {
+     "flags": [
+      "bunker_fought"
+     ]
+    }
+   },
+   "held": {
+    "text": "The belts run out. The guns go on turning.",
+    "effects": {
+     "flags": [
+      "bunker_fought"
+     ]
+    }
+   },
+   "driven": {
+    "text": "You go back up the stair faster than you came down it. They stop firing when the last of you is over the white line.",
+    "effects": {
+     "flags": [
+      "bunker_fought",
+      "bunker_driven"
+     ],
+     "crew": {
+      "stress": 3
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "_readme": "v0.34: what goes off the hull, and how a fight is counted. Read by scripts/Away/AwayData.cs; checked by Story/DataCheckAway.cs. Every number of an expedition is here: never type one into C#. Sites are the other files in this folder.",
+ "rules": {
+  "party": 3,
+  "robots": 2,
+  "beat_o2": 2,
+  "round_o2": 2,
+  "leak_o2": 4,
+  "low_o2": 25,
+  "choke_health": 8,
+  "patch_seal": 40,
+  "toxic_health": 4,
+  "ap": 2,
+  "flank_bonus": 15,
+  "hunker_bonus": 15,
+  "least_chance": 5,
+  "most_chance": 95,
+  "hp_base": 8,
+  "hp_per_health": 0.1,
+  "wound_health": 2.5,
+  "down_health": 22,
+  "floor_health": 12,
+  "carry": 4,
+  "rout_stress": 6,
+  "win_stress": -3
+ },
+ "cover": [
+  {
+   "id": "exposed",
+   "name": "EXPOSED",
+   "mitigation": 0,
+   "text": "Nothing between you and the muzzle."
+  },
+  {
+   "id": "light",
+   "name": "LIGHT COVER",
+   "mitigation": 25,
+   "text": "A bed, a crate, a cabinet: a quarter of what is fired at you is stopped."
+  },
+  {
+   "id": "heavy",
+   "name": "HEAVY COVER",
+   "mitigation": 50,
+   "text": "Sandbags, a bulkhead frame, poured stone: half of it is stopped."
+  },
+  {
+   "id": "flanked",
+   "name": "FLANKED",
+   "mitigation": -15,
+   "text": "The cover is on the wrong side of you. It stops nothing, and you cannot move for it."
+  }
+ ],
+ "suits": [
+  {
+   "id": "hazmat",
+   "name": "HAZMAT SUIT",
+   "look": "hazmat",
+   "seal": 60,
+   "armour": 0,
+   "move": 5,
+   "breach": 35,
+   "patches": 1,
+   "text": "Rubberised cloth and a hood. Light, quick, and it tears."
+  },
+  {
+   "id": "pressure",
+   "name": "PRESSURE SUIT",
+   "look": "pressure",
+   "seal": 100,
+   "armour": 2,
+   "move": 4,
+   "breach": 12,
+   "patches": 2,
+   "text": "Plate over canvas, and a collar ring. Slow. It takes a hit that would open the other one."
+  }
+ ],
+ "tanks": [
+  {
+   "id": "single",
+   "name": "ONE BOTTLE",
+   "o2": 60,
+   "move": 0,
+   "text": "Sixty breaths of margin. Enough for a look round."
+  },
+  {
+   "id": "twin",
+   "name": "TWIN BOTTLES",
+   "o2": 110,
+   "move": -1,
+   "text": "Nearly twice the air, and a step slower for the weight."
+  }
+ ],
+ "weapons": [
+  {
+   "id": "sidearm",
+   "name": "SIDEARM",
+   "kind": "gun",
+   "aim": 65,
+   "damage": [
+    4,
+    6
+   ],
+   "range": 7,
+   "near": 3,
+   "falloff": 6,
+   "ammo": 0.5,
+   "text": "Service pistol. Good inside a room, poor across one."
+  },
+  {
+   "id": "rifle",
+   "name": "RIFLE",
+   "kind": "gun",
+   "aim": 75,
+   "damage": [
+    6,
+    9
+   ],
+   "range": 12,
+   "near": 6,
+   "falloff": 3,
+   "ammo": 1,
+   "store": "rifles",
+   "text": "One of the rifles from the arms locker. Reaches the far wall."
+  },
+  {
+   "id": "breacher",
+   "name": "BREACHING GUN",
+   "kind": "gun",
+   "aim": 88,
+   "damage": [
+    8,
+    12
+   ],
+   "range": 5,
+   "near": 2,
+   "falloff": 16,
+   "ammo": 1,
+   "pierce": 0.5,
+   "breaks": "light",
+   "door": 2,
+   "text": "A short gun for hinges. Cover stops only half as much of it, light cover does not survive it, and a door does not either."
+  },
+  {
+   "id": "torch",
+   "name": "CUTTING TORCH",
+   "kind": "tool",
+   "aim": 78,
+   "damage": [
+    9,
+    13
+   ],
+   "range": 1,
+   "near": 1,
+   "falloff": 0,
+   "fuel": 0.5,
+   "door": 3,
+   "salvage": 1,
+   "text": "The heavy tool. Opens anything, strips a machine in half the time, and at arm's length it is the worst thing in the room."
+  }
+ ],
+ "melee": [
+  {
+   "id": "wrench",
+   "name": "PIPE WRENCH",
+   "aim": 80,
+   "damage": [
+    4,
+    7
+   ],
+   "text": "Everybody has one."
+  },
+  {
+   "id": "axe",
+   "name": "BOARDING AXE",
+   "aim": 72,
+   "damage": [
+    7,
+    10
+   ],
+   "door": 1,
+   "text": "Off the damage-control board. Slower to land, and it lands harder."
+  }
+ ],
+ "robots": [
+  {
+   "id": "ferret",
+   "name": "CRAWLER",
+   "given": "TILLY",
+   "look": "ferret",
+   "hp": 8,
+   "armour": 1,
+   "move": 7,
+   "carry": 1,
+   "battery": 0.5,
+   "role": "recon",
+   "text": "A six-legged inspection crawler with a lamp and a lens. It goes first, it goes where nobody fits, and what it has seen is on its spool: read out when it is back on its hook, and not before."
+  },
+  {
+   "id": "mule",
+   "name": "HAULER",
+   "given": "DOBBIN",
+   "look": "mule",
+   "hp": 14,
+   "armour": 2,
+   "move": 4,
+   "carry": 8,
+   "battery": 1,
+   "role": "salvage",
+   "melee": [
+    3,
+    5
+   ],
+   "salvage": 1,
+   "text": "A low tracked hauler with a hook arm. It carries what three people carry, strips a machine by itself, and does not mind being shot at first."
+  },
+  {
+   "id": "steward1",
+   "name": "CANTOR",
+   "look": "steward1",
+   "hp": 26,
+   "armour": 3,
+   "move": 3,
+   "carry": 4,
+   "battery": 0,
+   "role": "heavy",
+   "melee": [
+    9,
+    13
+   ],
+   "requires": [
+    "stewards_awake",
+    "!rogue"
+   ],
+   "text": "It will go if it is told to. It will do exactly what it is told."
+  },
+  {
+   "id": "steward2",
+   "name": "WARDEN",
+   "look": "steward2",
+   "hp": 26,
+   "armour": 3,
+   "move": 3,
+   "carry": 4,
+   "battery": 0,
+   "role": "heavy",
+   "melee": [
+    9,
+    13
+   ],
+   "requires": [
+    "stewards_awake",
+    "!rogue"
+   ],
+   "text": "It will go if it is asked. It will do what it thinks was meant."
+  }
+ ],
+ "foes": [
+  {
+   "id": "stripper",
+   "name": "PLATE STRIPPER",
+   "look": "stripper",
+   "hp": 12,
+   "armour": 0,
+   "move": 4,
+   "aim": 62,
+   "damage": [
+    3,
+    6
+   ],
+   "range": 9,
+   "near": 5,
+   "falloff": 4,
+   "melee": [
+    3,
+    5
+   ],
+   "mind": "shooter",
+   "nerve": 0.34
+  },
+  {
+   "id": "scavenger",
+   "name": "SCAVENGER",
+   "look": "scavenger",
+   "hp": 9,
+   "armour": 0,
+   "move": 6,
+   "aim": 0,
+   "damage": [
+    0,
+    0
+   ],
+   "range": 0,
+   "near": 0,
+   "falloff": 0,
+   "melee": [
+    4,
+    8
+   ],
+   "mind": "rusher",
+   "nerve": 0.25
+  },
+  {
+   "id": "keeper",
+   "name": "KEEPER",
+   "look": "keeper",
+   "hp": 14,
+   "armour": 1,
+   "move": 4,
+   "aim": 68,
+   "damage": [
+    4,
+    7
+   ],
+   "range": 10,
+   "near": 5,
+   "falloff": 3,
+   "melee": [
+    3,
+    6
+   ],
+   "mind": "shooter",
+   "nerve": 0.5
+  },
+  {
+   "id": "sentry",
+   "name": "SENTRY GUN",
+   "look": "sentry",
+   "hp": 20,
+   "armour": 3,
+   "move": 0,
+   "aim": 74,
+   "damage": [
+    5,
+    8
+   ],
+   "range": 11,
+   "near": 7,
+   "falloff": 3,
+   "melee": [
+    0,
+    0
+   ],
+   "mind": "post",
+   "nerve": 0
+  }
+ ],
+ "defaults": {
+  "hale": [
+   "pressure",
+   "twin",
+   "sidearm",
+   "wrench"
+  ],
+  "brandt": [
+   "pressure",
+   "twin",
+   "breacher",
+   "axe"
+  ],
+  "reyes": [
+   "hazmat",
+   "twin",
+   "torch",
+   "wrench"
+  ],
+  "novak": [
+   "hazmat",
+   "single",
+   "torch",
+   "wrench"
+  ],
+  "tanaka": [
+   "hazmat",
+   "twin",
+   "sidearm",
+   "wrench"
+  ],
+  "okafor": [
+   "hazmat",
+   "single",
+   "sidearm",
+   "wrench"
+  ],
+  "kessler": [
+   "hazmat",
+   "single",
+   "rifle",
+   "wrench"
+  ],
+  "volkova": [
+   "hazmat",
+   "twin",
+   "rifle",
+   "wrench"
+  ],
+  "pereira": [
+   "hazmat",
+   "single",
+   "sidearm",
+   "axe"
+  ],
+  "ashdown": [
+   "hazmat",
+   "twin",
+   "sidearm",
+   "wrench"
+  ],
+  "rook": [
+   "hazmat",
+   "twin",
+   "sidearm",
+   "wrench"
+  ],
+  "": [
+   "hazmat",
+   "single",
+   "sidearm",
+   "wrench"
+  ]
+ },
+ "order": [
+  "brandt",
+  "reyes",
+  "tanaka",
+  "kessler",
+  "volkova",
+  "novak",
+  "okafor",
+  "pereira",
+  "ashdown",
+  "rook"
+ ],
+ "lines": {
+  "kit_title": "SUIT LOCKERS, CARGO LOCK 3-D",
+  "kit_text": "Who goes down, in what, with what. The sheet is filled in already: press GO DOWN and it stands. Air is counted in breaths. Every room with bad air costs some, a fight costs more, and a torn suit costs most.",
+  "kit_story": "The Commander goes. Two more may.",
+  "kit_wire": "Nobody of ours goes: the machine goes alone on its cable, and what it sees is read off its spool when it is back on its hook.",
+  "low_air": "{who}: AIR AT {o2}. That is the way back and a little over.",
+  "no_air": "{who} is out of air, and is sent up the line with one hand on the next person's belt.",
+  "choking": "{who} is breathing what is left in the hood.",
+  "breach": "{who}: SUIT TORN. The air is going out of it.",
+  "patched": "{who} has a patch over the tear.",
+  "toxic": "What is in this room is getting into {who}'s suit.",
+  "down": "{who} IS DOWN.",
+  "robot_down": "{who} has stopped. The lamp on it is still lit.",
+  "robot_lost": "{who} did not come back. Whatever it saw down there is still on its spool, down there.",
+  "spool": "{who} is back on its hook, and the spool is read out: {what}",
+  "carried": "{who} is carried to the lift.",
+  "back": "BACK ON OUR LIFT. Air used: {used}. Brought up: {loot}.",
+  "nothing": "nothing",
+  "full": "Nobody has a free hand for that.",
+  "air_text": "The way back costs air as well. Whoever runs dry is walked out on somebody else's hose, and is no more use today.",
+  "turn_back": "TURN BACK FOR THE LIFT",
+  "turn_back_hint": "Everybody walks out. What is carried comes home",
+  "go_on": "GO ON",
+  "leave_it": "LEAVE IT",
+  "needs_person": "It needs somebody with hands and a voice",
+  "needs_robot": "It needs a machine to send",
+  "needs_tool": "Nobody has brought the tool for it",
+  "fight_won": "The room is ours.",
+  "fight_held": "They have had enough, and so have we.",
+  "fight_driven": "We are pushed back to the lift, carrying whoever cannot walk.",
+  "auto": "A party went down and came back up.",
+  "stays": "{who} is got upright against a bed frame, and stays."
+ }
+}

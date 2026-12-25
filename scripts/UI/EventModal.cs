@@ -61,7 +61,7 @@ public partial class EventModal : CanvasLayer
 
     public override void _Process(double delta)
     {
-        var ev = Tank.Cycle.Phase == DayPhase.Event && !Tank.TripRunning ? Tank.Cycle.Current : null;
+        var ev = Tank.Cycle.Phase == DayPhase.Event && !Tank.TripRunning && !Tank.AwayBusy ? Tank.Cycle.Current : null;
         if (ev is { Drawer: > 0 }) ev = null; // behind the terminal it is ShutdownView that speaks
         _root.Visible = ev != null;
         if (ev != null) // a tall card slides up rather than cover the crew strip

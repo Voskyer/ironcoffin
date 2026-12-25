@@ -69,6 +69,7 @@ public static class MercyBook
         f.UnionWith(r.Saved.Select(id => "mercy_saved_" + id));
         f.UnionWith(r.Gone.Select(id => "mercy_gone_" + id));
         f.UnionWith(r.Unseen.Except(r.Saved).Select(id => "mercy_unseen_" + id));
+        f.Add(IronCoffin.Away.Expeditions.OpenFlag); // the Commander has been off the hull on foot once: from now on it is a thing that is done
         s.Haul.Clear();
         s.Haul.AddRange(r.Loot);
         foreach (string item in r.Loot) s.Stow(item);

@@ -1,0 +1,64 @@
+{
+ "_readme": "v0.34: what the crew make of the two machines on the hooks in 3-D. They are equipment: nobody calls one by a name unless this card has let them (flags robot_named_ferret, robot_named_mule; the names themselves are only in data/away/kit.json).",
+ "events": [
+  {
+   "id": "away_lockers",
+   "when": "watch",
+   "ambient": true,
+   "weight": 6,
+   "requires": [
+    "away_open",
+    "lift_fixed",
+    "!robot_named_ferret",
+    "!robot_tools"
+   ],
+   "title": "TWO HOOKS BEHIND THE SUITS",
+   "text": "Since the Small Mercy, the suit lockers in the cargo lock have been gone through properly. Behind the last rack there are two hooks, and on them an inspection crawler with a lens and a low tracked hauler with an arm, both under dust sheets, both with a charge lead still plugged in. Novak has been down there every off watch since. Today there is chalk on both of them.",
+   "voices": [
+    {
+     "who": "novak",
+     "favours": 0,
+     "text": "They've each got a way of going about things, Commander. It doesn't seem right to shout 'crawler' at it."
+    },
+    {
+     "who": "reyes",
+     "favours": 1,
+     "text": "It's a winch with legs. You name it, and the day it doesn't come back you've lost somebody. Leave it a winch."
+    }
+   ],
+   "options": [
+    {
+     "label": "LET THE CHALK STAND",
+     "hint": "-2 stress for Novak. They are called by those names from now on",
+     "text": "Novak goes over both names again, larger. By supper everybody is using them, Reyes included, who says it is only quicker.",
+     "effects": {
+      "flags": [
+       "robot_named_ferret",
+       "robot_named_mule"
+      ],
+      "who": {
+       "novak": {
+        "stress": -2
+       }
+      }
+     }
+    },
+    {
+     "label": "THEY ARE TOOLS. RUB IT OFF",
+     "hint": "+1 stress for Novak. They stay the crawler and the hauler",
+     "text": "Novak rubs it off with a sleeve, and hangs the dust sheets back straight.",
+     "effects": {
+      "flags": [
+       "robot_tools"
+      ],
+      "who": {
+       "novak": {
+        "stress": 1
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

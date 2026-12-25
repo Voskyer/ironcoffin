@@ -21,7 +21,7 @@ public static class SaveGame
         var root = new Dictionary
         {
             ["version"] = Version, ["saved"] = Time.GetDatetimeStringFromSystem(), ["day"] = tank.Sim.Day,
-            ["phase"] = tank.Cycle.Phase.ToString(), ["run"] = CaptureRun(tank.Run), ["tank"] = tank.Capture(),
+            ["phase"] = tank.Cycle.SavedPhase.ToString(), ["run"] = CaptureRun(tank.Run), ["tank"] = tank.Capture(),
         };
         string tmp = Path + ".tmp";
         using (var f = FileAccess.Open(tmp, FileAccess.ModeFlags.Write))

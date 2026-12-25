@@ -67,6 +67,7 @@ public partial class TankScene : Node2D
         Sim.OnExile = Exile;
         Sim.DoorOpened = DoorOpened;
         Sim.OnBoard = BoardMercy;
+        HookAway();
         Sim.Lift.WentDown += AskTrip;
         Sim.Lift.Unsealed += () => Rooms.Join(Decks, Sim);
         Rooms.Join(Decks, Sim);
@@ -121,6 +122,7 @@ public partial class TankScene : Node2D
         AddChild(new DossierPanel { Tank = this });
         AddChild(new TerminalOverlay { Tank = this });
         AddChild(new EventModal { Tank = this });
+        AddChild(new KitSheet { Tank = this });
         AddChild(new ShutdownView { Tank = this });
         if (loading) { RestoreFrom(Loaded); return; }
         Sim.Lab.Trays(); // the first day's, brought aboard
@@ -176,7 +178,9 @@ public partial class TankScene : Node2D
         _anim += (float)dt;
         TickMercy();
         if (Away != null) return;
-        if (TickTrip((float)dt)) { Animate((float)dt); return; }
+        bool lockers = TickAway();
+        if (Trek != null) return;
+        if (TickTrip((float)dt) || lockers) { Animate((float)dt); return; }
         Cycle.Tick(dt);
         Car.Tick((float)dt, Crew, c => Pathfinder.FindPath(Decks, c.GridPos, c.Post ?? GridPos.Of(c.Deck, CrewLift.Gate.front)), Heard);
         foreach (var c in Crew)
@@ -231,6 +235,7 @@ public partial class TankScene : Node2D
     public override void _UnhandledInput(InputEvent e)
     {
         if (TripKey(e)) return;
+        if (AwayBusy) return;
         if (_over || Cycle.Phase == DayPhase.Event || Opening is { Step: < OpeningStep.Route }) return; // OpeningView has the keys until the map is up
         var k = e as InputEventKey;
         if (k is { Pressed: true, Echo: false } && (k.PhysicalKeycode is Key.Tab or Key.Backtab || k.Keycode is Key.Tab or Key.Backtab))

@@ -42,7 +42,7 @@ public static partial class DataCheck
         new(CrewVoices.Dir, "causes", new[] { "id", "text" }, Array.Empty<string>()),
         new(CrewVoices.Dir, "requests", new[] { "id", "tag", "lines", "options" }, new[] { "repeat" }),
     };
-    static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next", "outside" };
+    static readonly string[] OptionNeed = { "label", "hint", "text" }, OptionMay = { "requires", "effects", "next", "outside", "away" };
     static readonly string[] Categories = { "rationing", "moral", "war", "reactor", "loyalty", "steward", "hatch" };
     static string[] RadioKinds => Audio.RadioVoices.Kinds;
     /// <summary>Flags the code sets by itself (see data/README.md).</summary>
@@ -92,7 +92,7 @@ public static partial class DataCheck
         var sendable = orders.Concat(events).Select(e => Sv.S(e.entry, "id")).ToHashSet();
 
         // ---- every flag anything can set ----
-        Flags.UnionWith(CodeFlags); Flags.UnionWith(LabFlags);
+        Flags.UnionWith(CodeFlags); Flags.UnionWith(LabFlags); AwayFlags();
         foreach (var (_, o) in orders)
             foreach (string verb in new[] { "obeyed_", "defied_", "deferred_" }) Flags.Add(verb + Sv.S(o, "id").ToLowerInvariant().Replace('-', '_'));
         Flags.UnionWith(Lists["transmissions"].Select(e => "heard_" + Sv.S(e.entry, "id")));
@@ -125,7 +125,7 @@ public static partial class DataCheck
                 }
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Circles(roots); Lab(sendable); Dark(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Circles(roots); Lab(sendable); Dark(roots); Away(sendable); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 

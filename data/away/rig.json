@@ -1,0 +1,455 @@
+{
+ "_readme": "v0.34: a brine pump standing by itself. Reusable site (data/missions/encounters_away.json). The two who keep it can be paid, asked or shot.",
+ "id": "rig",
+ "kind": "rig",
+ "name": "A BRINE PUMP, STILL TURNING",
+ "brief": "A lattice tower on four feet with a beam that nods once a minute. Under it a tin shed, a pipe as thick as a person, and a line of cans that somebody has set out in order of size.",
+ "auto_text": "They are down for most of a watch. Two people keep the pump, and wanted a toll for the water; ours paid it in tins and came back with the cans full.",
+ "auto": {
+  "water": 8,
+  "rations": -1,
+  "crew": {
+   "stress": 1
+  }
+ },
+ "rooms": [
+  {
+   "id": "pump",
+   "name": "THE PUMP FLOOR",
+   "air": "toxic",
+   "light": "c8d4b0",
+   "rows": [
+    "##########",
+    "#V..T.K.c#",
+    "#........#",
+    "#..r...s.#",
+    "#........#",
+    "#.c......#",
+    "#........#",
+    "####.#####"
+   ],
+   "floors": [
+    "tank_floor/rust",
+    "tank_floor/drain",
+    "tank_floor/oil",
+    "tank_floor/grate_amber"
+   ],
+   "walls": [
+    "tank_wall/coolant_valves",
+    "tank_wall/cylinders",
+    "tank_wall/ribs_heavy",
+    "tank_wall/gauges",
+    "tank_wall/conduits",
+    "tank_wall/vents"
+   ],
+   "props": {
+    "V": "away/valve",
+    "T": "away/tank",
+    "c": "away/crates_b",
+    "r": "away/rubble",
+    "s": "away/sandbags",
+    "K": "tank_wall/door_open"
+   },
+   "cover": {
+    "c": "light",
+    "r": "light",
+    "s": "heavy"
+   },
+   "entry": [
+    4,
+    6
+   ],
+   "exit": [
+    6,
+    2
+   ],
+   "nodes": [
+    {
+     "id": "pump_keepers",
+     "kind": "ambush",
+     "at": [
+      6,
+      2
+     ],
+     "stand": [
+      4,
+      5
+     ],
+     "title": "THE TWO WHO KEEP IT",
+     "text": "A man and a woman in oilskins with rags over their mouths, and a third further back who does not come forward. They have pipe guns and hold them like tools. 'It's a tin a can,' the woman says. 'It has always been a tin a can.'",
+     "options": [
+      {
+       "label": "PAY THE TOLL",
+       "hint": "-2 rations. They let you fill",
+       "text": "She counts the tins twice, and then moves the smallest can out of the line for you with her foot.",
+       "requires": [
+        "rations>=2"
+       ],
+       "effects": {
+        "rations": -2,
+        "flags": [
+         "rig_paid"
+        ]
+       }
+      },
+      {
+       "label": "SHOW THEM THE EMPTY SACK, AND ASK",
+       "hint": "+2 stress. They may let one can go for nothing",
+       "text": "She looks at the sack, and at the suits, and at the hull standing over her pump. 'One can,' she says. 'And you tell nobody where.'",
+       "needs": "person",
+       "effects": {
+        "commander": {
+         "stress": 2
+        },
+        "flags": [
+         "rig_asked"
+        ]
+       }
+      },
+      {
+       "label": "TAKE THE PUMP FROM THEM",
+       "hint": "A fight, in turns",
+       "text": "",
+       "needs": "gun",
+       "fight": "rig_fight"
+      },
+      {
+       "label": "LEAVE THEM THEIR WATER",
+       "text": "You go back to the lift with empty cans.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "pump_valve",
+     "kind": "valve",
+     "at": [
+      1,
+      1
+     ],
+     "stand": [
+      1,
+      2
+     ],
+     "title": "THE HEAD VALVE",
+     "text": "A wheel the size of a table, with a smaller cock let into the pipe below it for filling by hand. What comes out of it smokes a little in this air.",
+     "options": [
+      {
+       "label": "LET THE HAULER HOOK THE HOSE",
+       "hint": "+10 water, two beats of air",
+       "text": "{who} holds the hose on the cock with its arm and does not mind the spray.",
+       "needs": "salvage",
+       "beats": 2,
+       "effects": {
+        "water": 10
+       }
+      },
+      {
+       "label": "FILL THE CANS BY HAND",
+       "hint": "+10 water, two beats of air. The spray may get into a suit",
+       "text": "{who} fills them one after another, with the spray coming back off the pipe.",
+       "needs": "person",
+       "hazard": true,
+       "beats": 2,
+       "effects": {
+        "water": 10
+       }
+      },
+      {
+       "label": "LEAVE THE COCK SHUT",
+       "text": "The cans go back empty."
+      }
+     ]
+    },
+    {
+     "id": "pump_door",
+     "kind": "door",
+     "at": [
+      6,
+      1
+     ],
+     "stand": [
+      6,
+      2
+     ],
+     "title": "THE SHED",
+     "text": "A tin door on a wire hinge, standing open. A lamp inside, and the sound of a set that has been left on.",
+     "options": [
+      {
+       "label": "GO IN",
+       "text": "It is warmer inside, and smells of people."
+      },
+      {
+       "label": "THAT IS THEIR HOUSE. GO BACK UP",
+       "text": "Nobody goes in.",
+       "leave": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cab",
+   "name": "THE CONTROL SHED",
+   "air": "bad",
+   "light": "e8c890",
+   "rows": [
+    "########",
+    "#C..R.l#",
+    "#......#",
+    "#..b...#",
+    "#......#",
+    "###.####"
+   ],
+   "floors": [
+    "tank_floor/carpet",
+    "tank_floor/patched",
+    "tank_floor/plain",
+    "tank_floor/olive"
+   ],
+   "walls": [
+    "tank_wall/gauges",
+    "tank_wall/tapes_radio",
+    "tank_wall/bunks_olive",
+    "tank_wall/galley",
+    "tank_wall/amber_lamp",
+    "tank_wall/ribbed"
+   ],
+   "props": {
+    "C": "away/console",
+    "R": "away/radio",
+    "l": "away/locker_b",
+    "b": "away/bed_over"
+   },
+   "cover": {
+    "b": "light"
+   },
+   "entry": [
+    3,
+    4
+   ],
+   "exit": [
+    3,
+    4
+   ],
+   "nodes": [
+    {
+     "id": "cab_console",
+     "kind": "terminal",
+     "at": [
+      1,
+      1
+     ],
+     "stand": [
+      1,
+      2
+     ],
+     "title": "THE DEPTH BOOK",
+     "text": "A board of three dials and a ledger chained to it. A line a day, in several hands, for longer than the ledger has pages: they have pasted more in. DEPTH OF DRAW, every day, a little more than the day before.",
+     "options": [
+      {
+       "label": "COPY OUT THE LAST PAGE",
+       "hint": "Their figures go in our book",
+       "text": "{who} writes down thirty lines of figures. The pump is drawing from further down each week, and somebody here has been keeping count of it without knowing who for.",
+       "needs": "person",
+       "effects": {
+        "flags": [
+         "rig_depth"
+        ]
+       }
+      },
+      {
+       "label": "LEAVE THEIR BOOK ALONE",
+       "text": "It is the only thing in the shed that is clean."
+      }
+     ]
+    },
+    {
+     "id": "cab_radio",
+     "kind": "terminal",
+     "at": [
+      4,
+      1
+     ],
+     "stand": [
+      4,
+      2
+     ],
+     "title": "A SET, STILL WARM",
+     "text": "Home-built, on a plank. It is tuned to nothing and they leave it on for the noise. Two of its valves are the same make as the ones in our radar.",
+     "options": [
+      {
+       "label": "TAKE THE TWO VALVES",
+       "hint": "+1 spare. Their set goes dead",
+       "text": "{who} eases them out. The hiss stops. In the quiet you can hear the beam outside, nodding.",
+       "loot": [
+        "radarcoil"
+       ],
+       "effects": {
+        "flags": [
+         "rig_robbed"
+        ]
+       }
+      },
+      {
+       "label": "LEAVE THEM THEIR NOISE",
+       "text": "The hiss goes on."
+      }
+     ]
+    },
+    {
+     "id": "cab_locker",
+     "kind": "search",
+     "at": [
+      6,
+      1
+     ],
+     "stand": [
+      5,
+      1
+     ],
+     "title": "A TOOL LOCKER",
+     "text": "Spanners hung in order of size, like the cans. A bottle of cutting gas with a rag stopper.",
+     "options": [
+      {
+       "label": "TAKE THE GAS",
+       "hint": "+2 fuel",
+       "text": "{who} takes the bottle and leaves the spanners.",
+       "loot": [
+        "fuel"
+       ]
+      },
+      {
+       "label": "LEAVE IT",
+       "text": "They will need it to keep the beam up."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fights": [
+  {
+   "id": "rig_fight",
+   "room": "pump",
+   "title": "THE PUMP FLOOR",
+   "goal": "clear",
+   "rounds": 0,
+   "scouted": "",
+   "intro": "The cans go over. The woman is behind the sandbags before the first of them has stopped rolling.",
+   "foes": [
+    {
+     "kind": "keeper",
+     "at": [
+      7,
+      2
+     ]
+    },
+    {
+     "kind": "keeper",
+     "at": [
+      5,
+      1
+     ]
+    },
+    {
+     "kind": "stripper",
+     "at": [
+      8,
+      4
+     ]
+    }
+   ],
+   "ours": [
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "exits": [
+    [
+     4,
+     6
+    ]
+   ],
+   "caches": [
+    {
+     "at": [
+      8,
+      1
+     ],
+     "kind": "search",
+     "name": "THEIR STORES",
+     "loot": [
+      "ration"
+     ],
+     "text": "The tolls of a good many years, stacked by date."
+    },
+    {
+     "at": [
+      4,
+      1
+     ],
+     "kind": "salvage",
+     "name": "SETTLING TANK",
+     "loot": [
+      "water"
+     ],
+     "text": "Sweet water, already drawn."
+    }
+   ],
+   "won": {
+    "text": "The beam goes on nodding. There is nobody left to count the cans.",
+    "effects": {
+     "flags": [
+      "rig_fought",
+      "rig_taken"
+     ],
+     "crew": {
+      "stress": 3
+     }
+    }
+   },
+   "held": {
+    "text": "They go out through the back of the shed, and do not come back while you are there.",
+    "effects": {
+     "flags": [
+      "rig_fought",
+      "rig_taken"
+     ],
+     "crew": {
+      "stress": 2
+     }
+    }
+   },
+   "driven": {
+    "text": "They know every pipe on this floor and you know none. You go back to the lift with the cans empty.",
+    "effects": {
+     "flags": [
+      "rig_fought",
+      "rig_driven"
+     ],
+     "crew": {
+      "stress": 3
+     }
+    }
+   }
+  }
+ ]
+}

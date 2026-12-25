@@ -131,6 +131,6 @@ public sealed partial class TankSim
     {
         bool barred = o.Outside && !Lift.Fixed;
         bool mute = Dark && Silence.Speaks(Fill(o.Label)); // nobody can ask or tell a terminal that is out
-        return card.Add(Fill(o.Label), () => { if (o.Outside) Lift.Ride(); return apply(); }, mute ? Shutdown.Line("nobody_to_ask") : barred ? CargoLift.Blocked : hint ?? Fill(o.Hint), !mute && !barred && Conditions.All(o.Requires, this));
+        return card.Add(Fill(o.Label), () => { if (o.Outside) Lift.Ride(); string said = apply(); return o.Away != "" ? said + Away.Ask(o.Away) : said; }, mute ? Shutdown.Line("nobody_to_ask") : barred ? CargoLift.Blocked : hint ?? Fill(o.Hint), !mute && !barred && Conditions.All(o.Requires, this));
     }
 }

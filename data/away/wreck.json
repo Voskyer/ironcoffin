@@ -1,0 +1,490 @@
+{
+ "_readme": "v0.34: a dead Strider on its side. A site that any road can lead to (data/missions/encounters_away.json). Rooms are walked in order; the last option of every stop is the harmless one; the fight has a way past with no gun. `auto` is what a party brings back when nobody watches them go.",
+ "id": "wreck",
+ "kind": "wreck",
+ "name": "A STRIDER ON ITS SIDE",
+ "brief": "A Tier I hull, down on its port side with one leg folded under it. The belly lock is uppermost and stands open a hand's width. No lamp, no hum.",
+ "auto_text": "They are down for most of a watch. They come back grey to the knees with a tray of spares, a few litres of coolant from her drain, and a name off a tag that nobody aboard knows.",
+ "auto": {
+  "spares": 2,
+  "coolant": 6,
+  "crew": {
+   "stress": 1
+  },
+  "flags": [
+   "wreck_tag"
+  ]
+ },
+ "rooms": [
+  {
+   "id": "belly",
+   "name": "THE BELLY LOCK",
+   "air": "bad",
+   "light": "b8c8d8",
+   "rows": [
+    "#########",
+    "#l.....K#",
+    "#.......#",
+    "#..c....#",
+    "#.......#",
+    "#t...r..#",
+    "#.......#",
+    "####.####"
+   ],
+   "floors": [
+    "tank_floor/grate",
+    "tank_floor/rust",
+    "tank_floor/plain",
+    "tank_floor/patched"
+   ],
+   "walls": [
+    "tank_wall/ribs_heavy",
+    "tank_wall/conduits",
+    "tank_wall/vents",
+    "tank_wall/ribbed",
+    "tank_wall/fuse_panel",
+    "tank_wall/cable_junction"
+   ],
+   "props": {
+    "l": "away/locker",
+    "K": "tank_wall/door_welded",
+    "c": "away/crates",
+    "t": "away/tarp",
+    "r": "away/rubble"
+   },
+   "cover": {
+    "c": "light",
+    "r": "light"
+   },
+   "entry": [
+    4,
+    6
+   ],
+   "exit": [
+    6,
+    1
+   ],
+   "nodes": [
+    {
+     "id": "belly_body",
+     "kind": "body",
+     "at": [
+      1,
+      5
+     ],
+     "stand": [
+      2,
+      5
+     ],
+     "title": "SOMEBODY UNDER A TARP",
+     "text": "One of her crew, laid straight by somebody else and covered. Boots together. Whoever did it had time, and then did not come back for them.",
+     "options": [
+      {
+       "label": "GO THROUGH THE POCKETS",
+       "hint": "+2 ammo, +1 stress for whoever does it. A beat of air",
+       "text": "{who} does it quickly and does not look up. Two clips, and a letter that goes back where it was.",
+       "needs": "person",
+       "loot": [
+        "ammo"
+       ],
+       "effects": {
+        "commander": {
+         "stress": 1
+        }
+       }
+      },
+      {
+       "label": "READ THE TAG, AND COVER THEM AGAIN",
+       "hint": "Their name goes in our book",
+       "text": "A name, a number, a blood group. {who} says the name once, out loud, into a hood that nobody else can hear through.",
+       "needs": "person",
+       "effects": {
+        "flags": [
+         "wreck_tag"
+        ]
+       }
+      },
+      {
+       "label": "WALK PAST",
+       "text": "The tarp stays as it was folded."
+      }
+     ]
+    },
+    {
+     "id": "belly_locker",
+     "kind": "search",
+     "at": [
+      1,
+      1
+     ],
+     "stand": [
+      2,
+      1
+     ],
+     "title": "A DAMAGE-CONTROL LOCKER",
+     "text": "Sprung open when she fell. Most of it is on the deck: clamps, a coil of hose, a tray that has kept its lid.",
+     "options": [
+      {
+       "label": "TAKE THE TRAY",
+       "hint": "+2 spares",
+       "text": "Fuses and unions, greased and counted. Somebody kept this locker properly.",
+       "loot": [
+        "spares"
+       ]
+      },
+      {
+       "label": "LEAVE IT",
+       "text": "It is her kit."
+      }
+     ]
+    },
+    {
+     "id": "belly_door",
+     "kind": "door",
+     "at": [
+      7,
+      1
+     ],
+     "stand": [
+      6,
+      1
+     ],
+     "title": "WELDED FROM THIS SIDE",
+     "text": "The inner door has a bead of weld round three sides of it, laid from out here. Whoever did it was shutting something in, or keeping the lock for themselves.",
+     "options": [
+      {
+       "label": "SEND THE CRAWLER THROUGH THE VENT FIRST",
+       "hint": "It is read out when it is back on its hook, and not before",
+       "text": "{who} folds its legs and goes in through the louvre. It is back in three minutes with soot on it.",
+       "needs": "recon",
+       "mark": "wreck_seen",
+       "beats": 2,
+       "spool": "A crew deck on its side. Three people with their backs to the lens, taking the shield off a core with a hand saw. One pipe gun, leaned on a seat."
+      },
+      {
+       "label": "CUT THE WELD",
+       "hint": "Two beats of air",
+       "text": "{who} takes the bead off in one long pass. The door falls outward under its own weight, and rings.",
+       "needs": "door:2",
+       "beats": 2
+      },
+      {
+       "label": "BREAK IT WITH A BAR AND A SHOULDER",
+       "hint": "Three beats of air, and torn plate: a suit may open on it",
+       "text": "{who} gets it open a body's width, along an edge like a saw.",
+       "needs": "person",
+       "hazard": true,
+       "beats": 3
+      },
+      {
+       "label": "LEAVE HER SHUT, AND GO BACK UP",
+       "text": "Nobody goes further in.",
+       "leave": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deck",
+   "name": "THE CREW DECK",
+   "air": "bad",
+   "light": "c4b8a0",
+   "rows": [
+    "##########",
+    "#R..c...T#",
+    "#........#",
+    "#..s..c..#",
+    "#........#",
+    "#.c....l.#",
+    "#........#",
+    "####.#####"
+   ],
+   "floors": [
+    "tank_floor/rust",
+    "tank_floor/plain",
+    "tank_floor/patched",
+    "tank_floor/tread_scuffed"
+   ],
+   "walls": [
+    "tank_wall/bunks_grey",
+    "tank_wall/ribbed",
+    "tank_wall/gauges",
+    "tank_wall/speaking_tubes",
+    "tank_wall/lockers",
+    "tank_wall/crt",
+    "tank_wall/vents"
+   ],
+   "props": {
+    "R": "away/radio",
+    "c": "away/crates_b",
+    "T": "away/tank",
+    "s": "away/sandbags",
+    "l": "away/locker_b"
+   },
+   "cover": {
+    "c": "light",
+    "s": "heavy"
+   },
+   "entry": [
+    4,
+    6
+   ],
+   "exit": [
+    4,
+    6
+   ],
+   "nodes": [
+    {
+     "id": "deck_people",
+     "kind": "ambush",
+     "at": [
+      5,
+      2
+     ],
+     "stand": [
+      4,
+      5
+     ],
+     "title": "THEY WERE HERE FIRST",
+     "text": "Three people in patched suits have the shield off her core and are sawing it into pieces that one person can carry. They stop. One of them picks a pipe gun up off a seat, slowly, as if it were somebody else's.",
+     "options": [
+      {
+       "label": "SHOOT BEFORE THEY DO",
+       "hint": "A fight, in turns",
+       "text": "",
+       "needs": "gun",
+       "fight": "wreck_fight"
+      },
+      {
+       "label": "PUT TWO RATION TINS ON THE DECK AND STEP BACK",
+       "hint": "-2 rations. They take the tins and go",
+       "text": "They look at the tins for a long time. Then the saw goes into a sack, and they go out past you sideways, one at a time, with the gun pointed at the deck.",
+       "requires": [
+        "rations>=2"
+       ],
+       "effects": {
+        "rations": -2,
+        "flags": [
+         "wreck_shared"
+        ]
+       }
+      },
+      {
+       "label": "HOLD THE LAMP ON YOUR OWN FACE, AND WAIT",
+       "hint": "+2 stress. They may only want to leave",
+       "text": "Nobody moves for a minute. Then the one with the gun says a word you do not know to the others, and they take what they have cut and leave the rest. They do not turn their backs until they are in the lock.",
+       "needs": "person",
+       "effects": {
+        "commander": {
+         "stress": 2
+        },
+        "flags": [
+         "wreck_stood"
+        ]
+       }
+      },
+      {
+       "label": "BACK OUT THE WAY YOU CAME",
+       "text": "You go out backwards. The sawing starts again before you reach the lift.",
+       "leave": true
+      }
+     ]
+    },
+    {
+     "id": "deck_radio",
+     "kind": "terminal",
+     "at": [
+      1,
+      1
+     ],
+     "stand": [
+      2,
+      1
+     ],
+     "title": "HER LOG BOX",
+     "text": "The set is dead. The recorder under it has a reel on it, a third run.",
+     "options": [
+      {
+       "label": "TAKE THE REEL",
+       "hint": "+1 tape. Her last calls go in our book",
+       "text": "{who} winds it back by hand and pockets it. Okafor will want to hear who they called last.",
+       "loot": [
+        "tape"
+       ],
+       "effects": {
+        "flags": [
+         "wreck_log"
+        ]
+       }
+      },
+      {
+       "label": "LEAVE IT ON THE SPINDLE",
+       "text": "It is not ours to play."
+      }
+     ]
+    },
+    {
+     "id": "deck_tank",
+     "kind": "valve",
+     "at": [
+      8,
+      1
+     ],
+     "stand": [
+      7,
+      1
+     ],
+     "title": "THE COOLANT HEADER",
+     "text": "A header tank, lying on what was its side. The drain cock is under it now, and furred with frost.",
+     "options": [
+      {
+       "label": "HAVE THE HAULER DRAIN IT",
+       "hint": "+8 coolant, two beats of air",
+       "text": "{who} gets its hook round the cock and backs off until it gives. Not a drop on the deck.",
+       "needs": "salvage",
+       "beats": 2,
+       "effects": {
+        "coolant": 8
+       }
+      },
+      {
+       "label": "CRACK THE DRAIN BY HAND",
+       "hint": "+8 coolant, two beats of air. A glove may tear on it",
+       "text": "{who} lies down under it with a can. It comes out in a rush, and very cold.",
+       "needs": "person",
+       "hazard": true,
+       "beats": 2,
+       "effects": {
+        "coolant": 8
+       }
+      },
+      {
+       "label": "LEAVE IT FULL",
+       "text": "Somebody else will find it."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "fights": [
+  {
+   "id": "wreck_fight",
+   "room": "deck",
+   "title": "THE CREW DECK",
+   "goal": "clear",
+   "rounds": 0,
+   "scouted": "wreck_seen",
+   "intro": "The pipe gun comes up. The other two drop the saw and come at you along the tilted deck with what they have in their hands.",
+   "foes": [
+    {
+     "kind": "stripper",
+     "at": [
+      6,
+      2
+     ]
+    },
+    {
+     "kind": "scavenger",
+     "at": [
+      3,
+      2
+     ]
+    },
+    {
+     "kind": "scavenger",
+     "at": [
+      7,
+      4
+     ]
+    }
+   ],
+   "ours": [
+    [
+     3,
+     6
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "exits": [
+    [
+     4,
+     6
+    ]
+   ],
+   "caches": [
+    {
+     "at": [
+      7,
+      5
+     ],
+     "kind": "search",
+     "name": "A CREW LOCKER",
+     "loot": [
+      "medstrip"
+     ],
+     "text": "Dressings, still in their paper."
+    },
+    {
+     "at": [
+      8,
+      1
+     ],
+     "kind": "salvage",
+     "name": "COOLANT HEADER",
+     "loot": [
+      "fuel"
+     ],
+     "text": "There is a bottle of cutting gas chained beside it."
+    }
+   ],
+   "won": {
+    "text": "They are down, or gone out through the lock. The saw is still in the cut. Nobody says anything for a while.",
+    "effects": {
+     "flags": [
+      "wreck_fought"
+     ],
+     "crew": {
+      "stress": 2
+     }
+    }
+   },
+   "held": {
+    "text": "They break for the lock and are gone.",
+    "effects": {
+     "flags": [
+      "wreck_fought"
+     ]
+    }
+   },
+   "driven": {
+    "text": "You are pushed back into the lock, and they pull the door to behind you. Whatever was in there is theirs.",
+    "effects": {
+     "flags": [
+      "wreck_fought",
+      "wreck_driven"
+     ],
+     "crew": {
+      "stress": 3
+     }
+    }
+   }
+  }
+ ]
+}

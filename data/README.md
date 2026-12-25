@@ -270,6 +270,15 @@ A page with `requires` stays out of the list until they hold once. Then it is op
 - `recruits.json`: who comes to the cargo lift, on which `mission`, what they may turn out to be (`truths`: `sane fractured liability saboteur`; naming one twice makes it likelier) and what each test shows. Every truth needs an event `rec_<id>_<truth>` in `aegis/events_recruits.json`, raised three nights after they are let in, and it should have an option that needs `doubted_<id>`.
 - Never let a line on the sheet say what somebody is. Flags are listed in CLAUDE.md, "The science section".
 
+## Expeditions on foot (`away/`, v0.34)
+- `away/kit.json`: `rules` (party size, air per stop and per round, leak, patch, chance limits, health floor), `cover` (four tiers with `mitigation` in percent), `suits`, `tanks`, `weapons`, `melee`, `robots` (`given` is the chalk name and is printed only with `robot_named_<id>`: never write it anywhere else), `foes`, `lines`. Every number of an expedition is here.
+- A place is one file: `id`, `name`, `kind` (`story` or a template), `air` (`good`, `foul`, `none`), `rooms`, `fights`, `auto` (effects when nobody watches) and `auto_text`. A room has `rows` (`#` wall, `.` floor, letters = props), `entry`, `exit` and `nodes`.
+- A node (a stop): `id`, `kind` (`door valve terminal search body sample ambush look forced`), `at` (the thing), `stand` (a free floor cell beside it), `title`, `text`, `options`. Or `card`: the id of an event in `aegis/`, shown and answered as that card. `after` on the place maps `"<card>:<option>"` to a forced node.
+- An option: `label`, `hint`, `needs` (a weapon, `robot:<id>`, `door:<n>`), `requires`, `effects`, `text`, and one of `fight`, `retreat`, `next`. **The last option of a node does nothing, and a node with a `fight` has another option that needs no gun.**
+- A fight: `id`, `room`, `title`, `text`, `foes` (`kind`, `at`), `ours` (start cells), `caches` (`at`, `kind` `search` or `salvage`, `name`, `effects`), `rounds` (0 = until one side is done), `win` / `lose` effects and words.
+- To send a party from a card: `"outside": true, "away": "<place id>"` on an option, and one option without. Road cards are in `missions/encounters_away.json`.
+- Flags: `away_open`, `away_been_<site>`, `fight_<fight id>_<result>`, `spool_<site>`, `robot_named_<id>`, `robot_tools`, `robot_lost_<id>`; `robot_shipmate_<id>` is kept free. Tokens `{crawler}` and `{hauler}` print the plain name, or the chalk name once it is allowed.
+
 ## Words that are retired
 
 The player's machine is a Titan, `COLOSSUS-IV // PALE ANCHOR`: call it the hull, the Pale Anchor, the Colossus or the Titan, never a tank (the check fails on "tank" unless the same line is about water or coolant). The orders come from ORTHO, in orbit; A.E.G.I.S. is the terminal aboard that prints them. `M.O.T.H.E.R.` and `AEROS` are not used. Nothing in `lore/` or `prologue/` may mention the Stewards: both can be read before they are found.

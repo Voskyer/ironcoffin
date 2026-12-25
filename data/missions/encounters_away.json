@@ -1,0 +1,156 @@
+{
+ "_readme": "v0.34: places a party can be sent into on foot (data/away/). Only met once the Commander has been inside the Small Mercy (flag away_open). The first option of each carries \"away\": the place is then walked room by room, or settled on paper when nobody watches. The last option is always to walk on.",
+ "encounters": [
+  {
+   "id": "away_wreck",
+   "kind": "anomaly",
+   "stance": "unknown",
+   "title": "A STRIDER ON ITS SIDE",
+   "text": "A Tier I hull is lying across the road on its port side, one leg folded under it. It has been there long enough for the ash to drift against it, and not long enough to be stripped. The belly lock is open a hand's width. Nothing answers on any band.",
+   "missions": [
+    "relay_mast",
+    "blind_zone",
+    "bone_yard",
+    "long_patrol",
+    "salvage_claim",
+    "interception"
+   ],
+   "requires": [
+    "away_open"
+   ],
+   "voices": [
+    {
+     "who": "reyes",
+     "favours": 0,
+     "text": "That's a whole drive train lying there, Commander. Give me two hours and a torch."
+    },
+    {
+     "who": "okafor",
+     "favours": 2,
+     "text": "A lock that is open one hand is a lock that somebody is using."
+    }
+   ],
+   "options": [
+    {
+     "outside": true,
+     "away": "wreck",
+     "label": "SEND A PARTY INTO HER",
+     "hint": "The suit lockers first. They go down in turns, and you go with them or you do not",
+     "text": "The cargo lift goes down beside her belly lock."
+    },
+    {
+     "label": "SOUND THE HORN, AND WAIT A MINUTE",
+     "hint": "+6 noise. If anybody is alive in her, they will know they were seen",
+     "text": "One long note. Nothing comes out of the lock. Something inside stops making a noise that you had not noticed until it stopped.",
+     "effects": {
+      "noise": 6
+     }
+    },
+    {
+     "label": "STEP OVER HER AND WALK ON",
+     "hint": "Free",
+     "text": "She goes by under the port leg. Novak counts her rivets until she is out of sight."
+    }
+   ]
+  },
+  {
+   "id": "away_bunker",
+   "kind": "anomaly",
+   "stance": "unknown",
+   "title": "A LID IN THE GROUND",
+   "text": "The port foot comes down beside a concrete collar with a steel lid thrown back, and a stair going down into it. Painted on the lid, in survey yellow, is a grid number with a line through it. There is a light at the bottom of the stair.",
+   "missions": [
+    "blind_zone",
+    "wire_choir",
+    "long_patrol",
+    "salvage_claim",
+    "interception"
+   ],
+   "requires": [
+    "away_open"
+   ],
+   "voices": [
+    {
+     "who": "kessler",
+     "favours": 0,
+     "text": "Survey kept maps that Command never got. I'd like to see what they thought was worth a lid."
+    },
+    {
+     "who": "brandt",
+     "favours": 2,
+     "text": "Somebody left a light on for ten years. I'm not going to be the one who asks why."
+    }
+   ],
+   "options": [
+    {
+     "outside": true,
+     "away": "bunker",
+     "label": "SEND A PARTY DOWN THE STAIR",
+     "hint": "The suit lockers first. They go down in turns, and you go with them or you do not",
+     "text": "The cargo lift goes down beside the collar."
+    },
+    {
+     "label": "DROP A LAMP DOWN ON A LINE, AND LOOK",
+     "hint": "Free. You will know a little",
+     "text": "The lamp turns on its line. A white stripe across a floor. Something on the far side of the stripe turns too, to keep facing it."
+    },
+    {
+     "label": "WALK ON",
+     "hint": "Free",
+     "text": "The lid is still open when it goes out of sight."
+    }
+   ]
+  },
+  {
+   "id": "away_rig",
+   "kind": "anomaly",
+   "stance": "unknown",
+   "title": "A BEAM, NODDING",
+   "text": "Off the road stands a lattice tower with a beam on top of it that nods, once a minute, by itself. A pump. There is a tin shed under it with a lamp in it, and a row of cans set out in order of size.",
+   "missions": [
+    "blind_zone",
+    "salt_cistern",
+    "long_patrol",
+    "salvage_claim",
+    "interception"
+   ],
+   "requires": [
+    "away_open"
+   ],
+   "voices": [
+    {
+     "who": "volkova",
+     "favours": 0,
+     "text": "That is sweet water or it would not be worth a shed. Take cans. Take something to pay with, too."
+    },
+    {
+     "who": "tanaka",
+     "favours": 0,
+     "text": "Hoods shut down there. Look at the colour of that pipe."
+    }
+   ],
+   "options": [
+    {
+     "outside": true,
+     "away": "rig",
+     "label": "SEND A PARTY DOWN WITH THE CANS",
+     "hint": "The suit lockers first. They go down in turns, and you go with them or you do not",
+     "text": "The cargo lift goes down a hundred paces short of the cans, so that whoever is in the shed can see it coming."
+    },
+    {
+     "label": "HAIL THE SHED ON THE LOUD-HAILER",
+     "hint": "+4 noise. Somebody may answer",
+     "text": "A woman comes to the door of the shed with a rag over her mouth, looks up at the hull for some time, and holds up one finger, and then a tin.",
+     "effects": {
+      "noise": 4
+     }
+    },
+    {
+     "label": "WALK ON",
+     "hint": "Free",
+     "text": "The beam goes on nodding behind you."
+    }
+   ]
+  }
+ ]
+}

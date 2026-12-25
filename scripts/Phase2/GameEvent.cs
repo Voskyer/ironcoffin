@@ -15,6 +15,9 @@ public sealed class EventOption
 public sealed class GameEvent
 {
     public string Kind, Title, Body;
+    /// <summary>The id of the written event this card was made from ("" for anything else). An outcome card keeps it, with <see cref="After"/> set.</summary>
+    public string Id = "";
+    public bool After;
     /// <summary>A painting shown over the text ("" = none), under assets/art/. / Which drawer of the terminal this is (1-8): shown by ShutdownView instead of on a card.</summary>
     public string Picture = "";
     public int Drawer;
@@ -41,5 +44,5 @@ public sealed class GameEvent
     }
 
     public static GameEvent Outcome(GameEvent of, string text) =>
-        new GameEvent { Kind = of.Kind == "impact" ? "story" : of.Kind + "_after", Title = of.Title, Body = text, Then = of.Then, Drawer = of.Drawer }.Add("CONTINUE", () => "");
+        new GameEvent { Kind = of.Kind == "impact" ? "story" : of.Kind + "_after", Title = of.Title, Body = text, Then = of.Then, Drawer = of.Drawer, Id = of.Id, After = true }.Add("CONTINUE", () => "");
 }
