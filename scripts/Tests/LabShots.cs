@@ -58,6 +58,16 @@ public static class LabShots
         s.Vetting.Decide("clear");
         Look(Newcomers.Deck, LabData.Person("wren").Cell, 2.5f); await Snap("lab_12_let_in");
         c.Interrupt(StoryData.Card(s, StoryData.Event("ash_warns"))); await Snap("lab_13_warning");
+        while (c.Phase == DayPhase.Event) c.Choose(c.Current.Options.Count - 1);
+        // v0.35: the science section further down, and the pouring floor, which has the most to choose from of any halt
+        foreach (string id in new[] { "samp_mother_vat", "lab_hundred", "samp_print_mould", "lab_spring_balance", "slips_two" })
+        {
+            c.Interrupt(StoryData.Card(s, StoryData.Event(id))); await Snap("hook_" + id);
+            while (c.Phase == DayPhase.Event) c.Choose(c.Current.Options.Count - 1);
+        }
+        s.March.Done.AddRange(new[] { "blind_zone", "long_table" }); s.March.Give("bone_yard", s.Day);
+        s.Ammo = 72f; s.Fuel = 6f; s.Shells = 1f; s.Rations = s.Water = 200f;
+        c.Interrupt(s.HaltCard(new Phase2.RouteNode(0, 0, 0, 0f, 0f, "THE LEE OF A HULK", "hulk_lee"), new())); await Snap("hook_halt");
         while (c.Phase == DayPhase.Event) c.Choose(0);
         t.OpenFile(t.Crew.First(p => p.Id == "ashdown")); await Snap("lab_14_file_ashdown");
         t.OpenFile(t.Crew.First(p => p.Id == "rook")); await Snap("lab_15_file_rook");

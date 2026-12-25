@@ -190,6 +190,28 @@
       "bad": "It has grown towards the terminal. The jar was facing the other way."
     },
     {
+      "id": "mother_vat",
+      "name": "The mother",
+      "kind": "FLORA",
+      "mass": 14.0,
+      "yield": 1.2,
+      "taint": 30,
+      "look": "A grey dough with a skin on it. It rises when the room is warm and somebody is in it.",
+      "clean": "It is a puck that has not been pressed yet. We have been eating it for ten years.",
+      "bad": "It is a puck that has not been pressed yet, and it has a hair in it. Nobody aboard has hair that colour."
+    },
+    {
+      "id": "print_mould",
+      "name": "Print mould",
+      "kind": "FLORA",
+      "mass": 6.0,
+      "yield": 1.0,
+      "taint": 60,
+      "look": "Black fur on paper. Lay a page on it and by the morning it has grown the page.",
+      "clean": "Soot and starch. It has stopped copying things. The last thing it copied was the lid.",
+      "bad": "The sample in the jar is print mould. So is the label, and so is half of this report."
+    },
+    {
       "id": "loaf_cap",
       "name": "Loaf cap, Strain 12",
       "kind": "FLORA",

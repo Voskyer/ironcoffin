@@ -3,8 +3,8 @@
  "rules": {
   "party": 3,
   "robots": 2,
-  "beat_o2": 2,
-  "round_o2": 2,
+  "beat_o2": 4,
+  "round_o2": 4,
   "leak_o2": 4,
   "low_o2": 25,
   "choke_health": 8,

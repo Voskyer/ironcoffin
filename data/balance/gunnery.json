@@ -135,6 +135,8 @@
   ],
   "stores": {
     "ammo_per_packed_shell": 4,
+    "ammo_deep": 60,
+    "packed_when_deep": 3,
     "filter_days": 3
   }
 }

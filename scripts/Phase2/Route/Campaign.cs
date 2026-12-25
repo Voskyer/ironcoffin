@@ -110,7 +110,7 @@ public sealed partial class TankSim
             {
                 string said = Fill(o.Text);
                 Effects.Apply(this, o.Effects);
-                if (StoryData.Event(o.Next) is { } next) card.Then = StoryData.Card(this, next); // v0.30: a road event may lead straight into a written scene
+                if (StoryData.Next(this, o) is { } next) card.Then = StoryData.Card(this, next); // v0.30: a road event may lead straight into a written scene
                 return said;
             });
         // a voice for one of the guns is a voice for the fight

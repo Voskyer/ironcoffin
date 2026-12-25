@@ -31,6 +31,22 @@ public sealed class SoakLog
     public int Stalled;
     public string StalledAt = "";
 
+    /// <summary>Every party that went off the hull on foot.</summary>
+    public readonly List<Dict> Trips = new();
+    /// <summary>The plan of a big-soak run, and what really came of the things it was about.</summary>
+    public Dict Plan = new();
+
+    public void Close(TankSim s, SoakCase plan)
+    {
+        var f = s.Story;
+        Plan = new Dict
+        {
+            ["index"] = plan.Index, ["crew"] = plan.Crew, ["hale"] = plan.Female ? "F" : "M", ["shut"] = plan.Shut, ["loaf"] = plan.Loaf.ToString(),
+            ["dark"] = s.Dark ? s.Shutdown.How.ToString() : "", ["dark_day"] = s.Shutdown.Day, ["growing"] = f.Has("rig_spawn"), ["burned"] = f.Has("rig_trays_burned"), ["boarded"] = f.Has("rig_boarded"),
+            ["ward"] = Ward.End(s).ToString(), ["recruits"] = s.Vetting.Aboard.Count(),
+        };
+    }
+
     public void Add(string key, int n = 1) => Count[key] = Count.GetValueOrDefault(key) + n;
     public void Reach(string key, int day) => Reached.TryAdd(key, day);
 
@@ -46,6 +62,7 @@ public sealed class SoakLog
             ["compliance"] = s.Compliance, ["alignment"] = s.Story.Alignment, ["morale"] = s.Morale, ["hunger"] = Max(c => c.Hunger), ["thirst"] = Max(c => c.Thirst),
             ["resent"] = Max(c => c.Resentment), ["health"] = alive.Count == 0 ? 0f : alive.Min(c => c.Health), ["stage"] = (int)s.Story.Stage,
             ["guests"] = s.Passengers.Count() + s.Guests, ["story"] = story,
+            ["mouths"] = Supply.Mouths(s), ["issue"] = s.FoodIssue, ["layer"] = s.March.Layer, ["crop"] = s.Lab.Crop, ["batteries"] = s.Batteries,
         });
     }
 
@@ -59,7 +76,7 @@ public sealed class SoakLog
         return new Dict
         {
             ["seed"] = Seed, ["tier"] = Tier.ToString(), ["stance"] = Stance.ToString(), ["end"] = End, ["why"] = Why, ["ending"] = Ending, ["ending_hull"] = EndingHull, ["days"] = Days, ["stalled"] = Stalled, ["stalled_at"] = StalledAt,
-            ["reached"] = reached, ["count"] = count, ["deaths"] = new Godot.Collections.Array(Deaths.Select(d => (Variant)d)), ["rescue"] = Rescue, ["daily"] = new Godot.Collections.Array(Daily.Select(d => (Variant)d)),
+            ["reached"] = reached, ["count"] = count, ["deaths"] = new Godot.Collections.Array(Deaths.Select(d => (Variant)d)), ["rescue"] = Rescue, ["plan"] = Plan, ["trips"] = new Godot.Collections.Array(Trips.Select(d => (Variant)d)), ["daily"] = new Godot.Collections.Array(Daily.Select(d => (Variant)d)),
         };
     }
 }

@@ -160,9 +160,9 @@ public sealed class Lab
     public void Trays() { _s.Rations += OwnPlates + Crop; _s.Water += OwnPlates; }
 
     /// <summary>The loaf from the SECOND SPRING (v0.32): what the trays give in a night, for everybody who eats aboard, however many that is.
-    /// It is a good half of what they need; the rest still has to be found.</summary>
+    /// It is a good half of what they need; the rest still has to be found. Nobody cuts it while the shelves are full (v0.35): it keeps better growing.</summary>
     public const float CropShare = 0.55f;
-    public float Crop => _s.Story.Has("rig_spawn") ? Mathf.Round(CropShare * (_s.Living.Count() + _s.GuestPlates) * 2f) / 2f : 0f;
+    public float Crop => _s.Story.Has("rig_spawn") ? Mathf.Min(Supply.Room(_s), Mathf.Round(CropShare * (_s.Living.Count() + _s.GuestPlates) * 2f) / 2f) : 0f;
     /// <summary>Rook has read out every gram he kept back: he holds nothing back and signs for nothing alone.</summary>
     bool Turned => _s.Story.Has("rook_turned");
 

@@ -17,6 +17,8 @@ public sealed partial class TankSim
     public static float MineTo => N("mines", "range_max");
     public static float AmmoPerMine => N("mines", "ammo");
     public static float AmmoPerShell => GunTable.Stores("ammo_per_packed_shell");
+    /// <summary>With this much loose ammo under the bunks a loader packs several shells in the same watch (v0.35): late in a run small rounds pile up and shells do not.</summary>
+    static int Packs(float ammo) => ammo >= GunTable.Stores("ammo_deep") ? (int)GunTable.Stores("packed_when_deep") : 1;
     public static int FilterDays => (int)GunTable.Stores("filter_days");
     /// <summary>Days of clean filters left on the masks and suits.</summary>
     public int SuitDays = FilterDays;
@@ -207,10 +209,11 @@ public sealed partial class TankSim
     {
         if (Staffed("magazine") && CanPack)
         {
-            Ammo -= AmmoPerShell;
-            Shells += 1f;
+            int made = Packs(Ammo);
+            Ammo -= AmmoPerShell * made;
+            Shells += made;
             PackedDay = Day;
-            Say($"MAGAZINE: {AmmoPerShell:0} ammo hand-packed into a shell. {Shells:0} ready.");
+            Say($"MAGAZINE: {AmmoPerShell * made:0} ammo hand-packed into {(made == 1 ? "a shell" : made + " shells")}. {Shells:0} ready.");
         }
         if (Staffed(SimBay.Id) && !SilentRunning)
         {

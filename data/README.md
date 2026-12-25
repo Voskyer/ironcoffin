@@ -229,6 +229,7 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
 | `same_as` | Borrow every number from another weapon (the second cannon) |
 | `hull.impact_damage`, `hull.impact_damage_defended` | Hull lost to something on the plating, without and with a gunner on it |
 | `stores.ammo_per_packed_shell`, `stores.filter_days` | The loader's exchange rate; how long suit filters last |
+| `stores.ammo_deep`, `stores.packed_when_deep` | From this much ammo on, the loader packs this many shells a day instead of one (v0.35) |
 
 ## Missions and the route map (`missions/`)
 
@@ -238,6 +239,7 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
   - `brisk`: a march of one day: every leg fits in one watch, every place on it is a stop, work at a stop costs no time. `halts` limits the kinds of stopping place.
   - `escalation`: what each finished sector operation adds to `risk`, `wear` and `stress`, up to `cap` of them.
 - **`terrain.json`**: each ground has `pace` (km a watch), `risk` (chance of an encounter each watch, 0 to 1), `wear`, `heat`, `noise`, `stress` a watch, `rad`, a map sign `look` and a one-line `hazard`. Difficulty and the risk word are worked out from these. `halts` are kinds of stopping place with the `services` they offer; each service is one button with ordinary `requires` and `effects`, costs a watch, and has an `advocate` who asks for it with `say` when `when` holds.
+  - What a service or a mission's drop gives is written for eleven people and grows with the head count; from Circle III down it is cut to what fits on the shelves (`Supply.cs`). Write the hint with the figure for eleven (`+6 rations`): the game puts the real one in. A service with a negative store is a swap and is never changed.
 - **`encounters.json`**: `kind` is `enemy`, `hail` (with a `stance`), `anomaly` or `breakdown`; `ground` limits it to some terrains. `voices` are the team: who speaks, which option they are for (`favours`, counted from 0) and their words. Two or three of those aboard are heard. The last option must always be open. Going with somebody pleases them, going against them does not.
   - `missions` limits an encounter to some missions; `day_from`, `weight` and `requires` work as in events. A `peaceful` mission only draws encounters that name it, and none of those may be `enemy`.
   - `vista` puts a picture of its own in the scope (`graveyard`).
@@ -285,7 +287,7 @@ The player's machine is a Titan, `COLOSSUS-IV // PALE ANCHOR`: call it the hull,
 
 ## Hel (v0.30)
 - **Missions** may carry `lure` (the id of an encounter of that mission: it is always the first thing met, and until it is met the hull still counts as the layer above), `threats` (the kinds of contact met there instead of the four of the surface; each needs a target in `scope/targets.json` and, if new, a class in `balance/gunnery.json`), `wear` (0.5 to 3, multiplies the wear of the ground) and in `upkeep` also `hull` and `stress` a watch, with `floor` (the hull below which `hull` is no longer taken).
-- **Encounter and halt-event options** may carry `next`: a `scene` event opened as soon as the card is closed.
+- **Encounter and halt-event options** may carry `next`: a `scene` event opened as soon as the card is closed. If that scene has `requires` and they do not hold, it is left out (v0.35).
 - **Orders** may carry `waits`, like `watch` events: once due they stay due until the tests hold.
 - **`lore/hacklog.json`**: lines of the sheet and `reels`: `id`, `label`, `depth` (2 to 7), `text`, `claim` (what A.E.G.I.S. says), `note`, optional `requires` and `effects`. Pulling one sets `log_<id>`. Nothing above depth 7 may say what ORTHO is.
 - **`lore/floorplan*.json`** (v0.31, key `B`): the hull's drawing. Any file in `data/lore/` may hold a `floorplan` list, so a new room or feature brings its own file. Entry: `id`, `deck` (1 to 3 real; any other number is a level that only the drawing claims, and then no `at`), `at` [x, y] (one entry a cell), `filed` + `filed_note` (what A.E.G.I.S. drew: wrong), `label` + `note` (the truth), `reveal` (tests, ANY one puts it right), optional `doubt` (ANY one adds a question mark; `listened_<door>` is set by listening at a sealed door) and `berths` [drawn, found] (all drawn ones add up to 40). Until `reveal` holds the sheet shows only what was filed. The sheet's own lines are `floorlog` in `floorplan.json`.

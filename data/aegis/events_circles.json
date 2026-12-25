@@ -890,6 +890,87 @@
       ]
     },
     {
+      "id": "slips_two",
+      "when": "watch",
+      "requires": [
+        "alive:ashdown",
+        "alive:rook"
+      ],
+      "title": "TWO PEOPLE WITH NOTHING IN THEIR POCKETS",
+      "text": "When the table has been cleared there are still two people sitting at it. Dr. Ashdown has turned out her bag, and Dr. Rook has turned out all eleven of his pockets, twice. Neither of them had a slip. They are on no list. Nobody has offered them your place, or a way up, or anything at all. 'It is quite a compliment,' says Dr. Ashdown. 'Nobody thought that we could be bought.' {if rook_turned|'Nobody thought that we were here,' says Rook. He is not hurt. He seems to be weighing it.}{if !rook_turned|'They must have run out of paper,' says Rook. He has written their reports for them every evening for as long as he has been aboard. He looks in his top pocket again.}",
+      "options": [
+        {
+          "label": "WRITE THEM ONE EACH, BY HAND",
+          "hint": "Ashdown and Rook +8 trust, -3 stress for the crew",
+          "text": "You write it on the back of a ration card, twice. A PLACE IS HELD. IT IS AT THIS TABLE. TELL ANYBODY YOU LIKE. Dr. Ashdown puts hers in her notebook. Dr. Rook reads his, and rounds the corner down very exactly with his thumb, and does not say anything for the rest of the watch.",
+          "effects": {
+            "who": {
+              "ashdown": {
+                "trust": 8
+              },
+              "rook": {
+                "trust": 8
+              }
+            },
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "slips_eleven"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "slips_eleven",
+              "source": "THE DECK 2 TABLE",
+              "title": "Two more places",
+              "text": "The two who are on no list were sent nothing. The Commander wrote them a slip each, by hand.",
+              "claim": "CREW ISSUED: 9.",
+              "note": "There are eleven of us. It is written down somewhere now."
+            }
+          }
+        },
+        {
+          "label": "THEN YOU ARE THE ONLY TWO I CAN BE SURE OF",
+          "hint": "Ashdown and Rook +4 trust, -2 trust from the others",
+          "text": "You meant it kindly. Dr. Ashdown shuts her eyes for a second. Eight people have just heard it, and every one of them had put a slip on that table.",
+          "effects": {
+            "others": {
+              "trust": -2
+            },
+            "who": {
+              "ashdown": {
+                "trust": 6
+              },
+              "rook": {
+                "trust": 6
+              }
+            },
+            "flags": [
+              "slips_sure"
+            ]
+          }
+        },
+        {
+          "label": "ASK THEM WHAT THEY WOULD HAVE DONE WITH ONE",
+          "hint": "+2 stress for you, Ashdown +3 trust",
+          "text": "'Read it to you,' says Dr. Ashdown at once. Dr. Rook takes longer. 'I would have asked what the place was for,' he says. 'And then I'd have read it to you. I think. I am rounding.' It is the first time that anybody has heard him say so.",
+          "effects": {
+            "commander": {
+              "stress": 2
+            },
+            "who": {
+              "ashdown": {
+                "trust": 3
+              }
+            },
+            "flags": [
+              "slips_wondered"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "patience_end_with",
       "when": "watch",
       "requires": [

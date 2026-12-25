@@ -3,6 +3,7 @@
    python3 tools/soak_report.py runs.jsonl > report.md"""
 import json, sys, statistics as st
 from collections import Counter, defaultdict
+from soak_crews import crews
 
 runs = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
 runs.sort(key=lambda r: r["seed"])
@@ -52,6 +53,7 @@ for s in ["Mixed", "Loyal", "Defiant"]:
     if g: print(f"- {s}: lost before an ending {share(sum(r['end']=='lost' and not r.get('ending') for r in g), len(g))}, final compliance {band([r['daily'][-1]['compliance'] for r in g])}, final alignment {band([r['daily'][-1]['alignment'] for r in g])}")
 print()
 
+crews(runs)
 print("## The day each thing is reached\n")
 keys = ["mission_1", "door_3d", "lift", "mission_2", "rescue", "mission_3", "mission_4", "mission_5", "mission_6", "mission_7", "mission_8", "mission_9", "mission_10", "ending", "stewards", "interfering", "rogue"] + ["door_" + d for d in ["1c", "3c", "1a", "2b", "3a", "1b", "2a", "3b"]]
 rows = []

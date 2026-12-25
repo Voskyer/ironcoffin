@@ -15,7 +15,7 @@ public static class DescentTests
     static readonly string[] Road = { "long_table", "bone_yard", "salt_cistern", "wire_choir", "furnace_steps", "forgers_row", "zero_point" };
 
     static bool _broken;
-    static TankSim NoLift(string mission) { _broken = true; var s = At(mission); _broken = false; return s; }
+    internal static TankSim NoLift(string mission) { _broken = true; var s = At(mission); _broken = false; return s; }
 
     /// <summary>A hull that has done everything above the given mission, with stores for any choice, the lift running and these flags set.</summary>
     internal static TankSim At(string mission, params string[] flags)

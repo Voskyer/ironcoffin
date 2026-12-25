@@ -26,8 +26,10 @@ public sealed partial class TankSim
     {
         March.Give(id, Day);
         var m = March.Mission;
+        bool left = Supply.Left(this, m.D("accept"));
         Effects.Apply(this, Supply.For(this, m.D("accept")));
-        if (Supply.Factor(this) > 1f && Sv.F(m.D("accept"), "rations") > 0f) Say(RouteData.Line(Dark ? "supply_more_dark" : "supply_more").Replace("%MOUTHS%", $"{Supply.Mouths(this):0.#}"));
+        if (left) Say(RouteData.Line("supply_left"));
+        else if (Supply.Factor(this) > 1f && Sv.F(m.D("accept"), "rations") > 0f) Say(RouteData.Line(Dark ? "supply_more_dark" : "supply_more").Replace("%MOUTHS%", $"{Supply.Mouths(this):0.#}"));
         FileRecord("ORDER", "mission_" + m.Id + (m.Repeat ? $"_{March.Done.Count}" : ""), Dark ? Shutdown.Line("log_source") : Lore.Authority, $"{m.Code}: {m.Title}", string.Join("\n", Dispatch(m)), "", m.S("target_text"));
     }
     /// <summary>The order as it was sent, or what the crew wrote on the back of it when nobody sends orders any more.</summary>

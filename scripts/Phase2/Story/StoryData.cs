@@ -137,6 +137,9 @@ public static class StoryData
     public static Directive Order(string id) => Orders.FirstOrDefault(o => o.Id == id);
     public static StoryEvent Event(string id) => Events.FirstOrDefault(e => e.Id == id);
 
+    /// <summary>The scene an answer leads straight into, if there is one and it still holds (v0.35): nobody turns out a pocket who is not aboard.</summary>
+    public static StoryEvent Next(TankSim s, StoryOption o) => Event(o.Next) is { } next && Conditions.All(next.Requires, s) ? next : null;
+
     /// <summary>Weighted draw with the run's own dice.</summary>
     public static T Pick<T>(TankSim s, IEnumerable<T> from) where T : StoryEntry
     {
@@ -158,7 +161,7 @@ public static class StoryData
             {
                 string said = s.Fill(o.Text);
                 Phase2.Effects.Apply(s, o.Effects);
-                if (Event(o.Next) is { } next) card.Then = Card(s, next, kind);
+                if (Next(s, o) is { } next) card.Then = Card(s, next, kind);
                 return said;
             });
         // at the ballot everybody has a voice, and it is their own vote

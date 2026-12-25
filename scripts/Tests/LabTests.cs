@@ -66,7 +66,7 @@ public static class LabTests
             }
             if (slow.Pucks >= fast.Pucks && k.Mass > 4f || slow.Taint >= fast.Taint && k.Taint > 0f || slow.Worked != Lab.SlowWatches || fast.Worked != Lab.FastWatches) bad.Add($"{k.Id}: slow {slow.Pucks}/{slow.Taint}, fast {fast.Pucks}/{fast.Taint}");
         }
-        Check("lab: what goes on the scale comes off it, and slow is cleaner while fast is more, for all of it that grows", bad.Count == 0 && LabData.AllSpecies.Count == 9, string.Join("; ", bad.Take(4)));
+        Check("lab: what goes on the scale comes off it, and slow is cleaner while fast is more, for all of it that grows", bad.Count == 0 && LabData.AllSpecies.Count == 11, string.Join("; ", bad.Take(4)));
 
         var hull = At();
         bool scraped = hull.Lab.Scrape() && hull.Lab.Freezer.Single().id == "plate_moss" && !hull.Lab.Scrape();

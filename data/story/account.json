@@ -166,6 +166,12 @@
         "also": [
           {
             "requires": [
+              "hundred_kept"
+            ],
+            "text": "Three of us know what a puck is. The page is in the Commander's coat."
+          },
+          {
+            "requires": [
               "proof_feedstock"
             ],
             "text": "We know what a puck is. We still eat them. We say something first."
@@ -564,6 +570,18 @@
         "also": [
           {
             "requires": [
+              "spring_used"
+            ],
+            "text": "The true weights are in chalk, inside the galley door."
+          },
+          {
+            "requires": [
+              "spring_hidden"
+            ],
+            "text": "Dr. Ashdown still weighs us on the hull's scale, and thanks it."
+          },
+          {
+            "requires": [
               "gave_her_the_name"
             ],
             "text": "Another hull is walking about under our name, because we gave it to her."
@@ -631,6 +649,20 @@
           {
             "requires": [],
             "text": "Treachery. The floor was cold, and it moved, and nobody was left on it who came with us."
+          }
+        ],
+        "also": [
+          {
+            "requires": [
+              "slips_eleven"
+            ],
+            "text": "Two more were written by hand, for the two who were sent nothing."
+          },
+          {
+            "requires": [
+              "slips_sure"
+            ],
+            "text": "The Commander said out loud who could be trusted. It was two names long."
           }
         ]
       }

@@ -425,9 +425,9 @@
       "text": "A retired Colossus with room under her belly for another. Her legs are locked and her plates still turn the wind. Nobody looks up at her hatches for long.",
       "services": [
         "patch",
-        "cool",
         "rest",
-        "salvage"
+        "salvage",
+        "recast"
       ],
       "places": [
         "THE LEE OF NUMBER NINE",
@@ -446,7 +446,7 @@
       "services": [
         "patch",
         "cool",
-        "count",
+        "recast",
         "rest"
       ],
       "places": [
@@ -691,6 +691,29 @@
       "say": "I can do something with those beans. I can do nothing with nothing.",
       "when": [
         "rations<14"
+      ]
+    },
+    {
+      "id": "recast",
+      "outside": true,
+      "label": "POUR SMALL ROUNDS INTO BIG ONES",
+      "hint": "-20 ammo, -2 cutting fuel, +3 shells",
+      "text": "Brandt breaks the small rounds down on a blanket, brass to the left and lead to the right, and Reyes holds the torch under a ladle nobody has warmed in years. Three shells come out of the moulds. They are ugly, and they fit.",
+      "requires": [
+        "ammo>=40",
+        "fuel>=4"
+      ],
+      "effects": {
+        "ammo": -20,
+        "fuel": -2,
+        "shells": 3
+      },
+      "advocate": "brandt",
+      "say": "We have small rounds under the bunks and nothing for the big guns. There are moulds here. Give me the torch.",
+      "when": [
+        "shells<4",
+        "ammo>=40",
+        "fuel>=4"
       ]
     },
     {

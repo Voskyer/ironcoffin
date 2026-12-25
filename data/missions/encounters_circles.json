@@ -1438,6 +1438,7 @@
       ],
       "options": [
         {
+          "next": "slips_two",
           "label": "READ OUT YOUR OWN. YOU HAD ONE TOO",
           "hint": "+3 stress, +6 trust",
           "text": "THEY HAVE EACH BEEN OFFERED YOUR PLACE, says the ninth. ONE OF THEM HAS ACCEPTED. DO NOT ASK WHICH. You put it down with the others. 'Well?' says Brandt. 'Which?' You say that you did not ask. After a moment somebody laughs, and it goes round the table like a plate.",
@@ -1463,6 +1464,7 @@
           }
         },
         {
+          "next": "slips_two",
           "label": "BURN ALL OF THEM, UNREAD",
           "hint": "-3 stress",
           "text": "They go into the stove, all eight, face down. 'You have not read them,' says Volkova. 'No,' you say. It is very quiet, and then it is ordinary.",
@@ -1479,6 +1481,7 @@
           }
         },
         {
+          "next": "slips_two",
           "label": "ASK WHO ANSWERED",
           "hint": "+6 stress, -4 trust",
           "text": "Nobody says anything. Then everybody does. By the end of it you do not know, and you know eight new things about them, and you would give a good deal to have the stove lid open and the slips still in your hand.",

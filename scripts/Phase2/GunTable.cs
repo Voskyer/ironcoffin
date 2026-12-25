@@ -75,7 +75,7 @@ public static class GunTable
             if (Sv.S(g, "same_as") is { Length: > 0 } other && (other == id || !Guns.ContainsKey(other))) bad.Add($"gunnery: {id} borrows from '{other}', which is not another weapon");
         }
         foreach (string key in new[] { "impact_damage", "impact_damage_defended" }) if (Hull(key) <= 0f) bad.Add($"gunnery: hull.{key} must be above 0");
-        foreach (string key in new[] { "ammo_per_packed_shell", "filter_days" }) if (Stores(key) < 1f) bad.Add($"gunnery: stores.{key} must be 1 or more");
+        foreach (string key in new[] { "ammo_per_packed_shell", "ammo_deep", "packed_when_deep", "filter_days" }) if (Stores(key) < 1f) bad.Add($"gunnery: stores.{key} must be 1 or more");
         foreach (string key in new[] { "mines_chance", "scramble_penalty" }) if (Ambush(key) is <= 0f or > 1f) bad.Add($"gunnery: ambush.{key} must be between 0 and 1");
         foreach (string id in new[] { "cannon", "mortar" })
             if (!(N(id, "aim_blind") < N(id, "aim_radar") && N(id, "aim_radar") < N(id, "aim_marked"))) bad.Add($"gunnery: {id} must shoot worst blind, better on one instrument and best on both (aim_blind < aim_radar < aim_marked)");

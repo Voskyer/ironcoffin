@@ -27,6 +27,8 @@ public sealed class SoakPilot
     GameEvent _seen;
     int _day, _story, _idleDays;
     string _progress = "";
+    /// <summary>What this run is meant to try (the big soak), or null: then every card is answered as it always was.</summary>
+    SoakCase _plan;
 
     public SoakPilot(TankScene t, int seed, Tier tier, Stance stance)
     {
@@ -48,6 +50,15 @@ public sealed class SoakPilot
         if (line.StartsWith("CONTAINMENT BREACH")) Log.Add("breach");
         if (line.Contains("forced the galley")) Log.Add("theft");
         if (line.Contains("OVER QUOTA")) Log.Add("over_quota");
+    }
+
+    /// <summary>A run of the big soak: the bench, the cage, the menu and the parties on foot are played as well, and the plan answers the cards it is about.</summary>
+    public void Fly(SoakCase plan, int days, int tours)
+    {
+        _plan = plan;
+        SoakTrips.Hook(_s);
+        Fly(days, tours);
+        Log.Close(_s, plan);
     }
 
     public void Fly(int days, int tours)
@@ -93,6 +104,7 @@ public sealed class SoakPilot
 
     void Step()
     {
+        if (_plan != null) SoakTrips.Settle(_s, _tier, Log);
         if (_s.SilentRunning && !_s.Threat.Active && _c.Phase is DayPhase.Planning or DayPhase.Resolving) _s.SetSilentRunning(false); // nothing to hide from: walk
         switch (_c.Phase)
         {
@@ -155,7 +167,9 @@ public sealed class SoakPilot
             return true;
         }
         if (_s.AtStations) return false;
+        if (_plan != null && Once("plates")) Plates();
         if (Once("zones")) Staff();
+        if (_plan != null && Once("science")) SoakScience.Day(_s, _tier, Log);
         foreach (var d in TankLayout.Doors)
             if (DoorQuests.Stage(_s, d.id) == DoorStage.Ready && Once("door_" + d.id) && _c.Interrupt(Bulkheads.Card(_s, Bulkheads.All.First(b => b.Id == d.id)))) { _c.Choose(1); return true; }
         if (_s.Lift is { Reached: true, Fixed: false, Working: false } && Once("lift") && _c.Interrupt(_s.Lift.Card())) return true;
@@ -174,6 +188,17 @@ public sealed class SoakPilot
         foreach (string id in _s.Passengers)
             if (Once("sit_" + id) && _c.Interrupt(Passengers.Card(_s, id))) { _c.Choose(_c.Current.Options[0].Enabled ? 0 : 1); return true; }
         return false;
+    }
+
+    /// <summary>A normal plate only just keeps up, so whoever went short stays hungry until somebody notices the bar: a bigger plate while the shelves can bear it.</summary>
+    void Plates()
+    {
+        bool food = _s.Rations >= _s.FoodIssue * 2f, water = _s.Water >= _s.WaterIssue * 2f;
+        foreach (var c in _s.Humans.Where(c => !c.IsDead))
+        {
+            c.Food = food && c.Hunger >= 45f ? Core.Share.Extra : Core.Share.Normal;
+            c.Water = water && c.Thirst >= 45f ? Core.Share.Extra : Core.Share.Normal;
+        }
     }
 
     /// <summary>The Duty Board says when a zone is empty: move somebody over from the fullest one. Engineering wants two.</summary>
@@ -195,13 +220,25 @@ public sealed class SoakPilot
     {
         var open = Enumerable.Range(0, card.Options.Count).Where(i => card.Options[i].Enabled).ToList();
         if (open.Count == 0) { Log.Add("dead_card"); Log.Why = "no option open: " + card.Title; return 0; }
+        if (_plan != null && Finale(card) is { } wish) return open[wish % open.Count];
+        if (_plan?.Pick(card) is >= 0 and var meant) return meant;
         int Find(params string[] starts) => starts.Select(w => open.Where(i => card.Options[i].Label.StartsWith(w)).DefaultIfEmpty(-1).First()).FirstOrDefault(i => i >= 0, -1);
         if (card.Options[^1].Label == "PUSH ON") return Halt(card, Find);
         if (card.Title.EndsWith("WHAT DO WE REPORT?")) return open[0];
+        if (_plan != null && Find("KEEP WALKING") is >= 0 and var on) return on; // the other choice is the menu
         if (card.Kind == "target" && _stance == Stance.Loyal && open.FirstOrDefault(i => card.Options[i].Hint.StartsWith("What you were sent"), -1) is >= 0 and var told) return told;
         if (card.Kind == "reactor") return open[0];
         // somebody new to it presses whatever looks right at the time
         return _tier == Tier.Novice && card.Kind is "story" or "hail" or "anomaly" or "breakdown" or "halt" ? open[_whim.Next(open.Count)] : open[0];
+    }
+
+    /// <summary>One of the last cards: write down which ways out were open, and take them in turn, so that the soak says what a player could have had and not what stands first.</summary>
+    int? Finale(GameEvent card)
+    {
+        if (card.After || card.Id is not ("zero_system" or "zero_defiant" or "zero_between")) return null;
+        foreach (var o in card.Options.Where(o => o.Enabled)) Log.Add("way: " + o.Label);
+        Log.Add("bottom: " + card.Id);
+        return _plan.Index / 9 + _plan.Index;
     }
 
     int Halt(GameEvent card, Func<string[], int> find)
@@ -213,7 +250,7 @@ public sealed class SoakPilot
         if (_tier != Tier.Novice)
             want.AddRange(new[]
             {
-                _s.Shells < 3f && _s.Rations >= _s.Living.Count() * 2f ? "TRADE FOOD FOR ROUNDS" : "-", _s.Rations < _s.Living.Count() * 1.5f && _s.Water >= 20f ? "SELL WATER" : "-",
+                _s.Shells < 4f ? "POUR SMALL" : "-", _s.Shells < 3f && _s.Rations >= _s.Living.Count() * 2f ? "TRADE FOOD FOR ROUNDS" : "-", _s.Rations < _s.Living.Count() * 1.5f && _s.Water >= 20f ? "SELL WATER" : "-",
                 "STRIP A DEAD", "SEARCH THE POST", _s.Coolant < 30f ? "TRADE A TAPE" : "-", _s.Hull < 85f ? "PATCH" : "-", _s.Morale < 55f ? "STAND THE CREW" : "-", "FILL",
             });
         want.Add("PUSH ON");

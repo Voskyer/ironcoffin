@@ -526,6 +526,336 @@
       ]
     },
     {
+      "id": "samp_mother_vat",
+      "when": "watch",
+      "ambient": true,
+      "weight": 7,
+      "requires": [
+        "mission:long_table",
+        "alive:rook",
+        "!rook_confined",
+        "lift_fixed"
+      ],
+      "title": "IT RISES WHEN YOU TALK TO IT",
+      "text": "One of the vats by the road has no lid. What is inside is as wide as a dance floor, grey, and has a skin on it like cold porridge, and it is going slowly up and down. This is where pucks come from, says Dr. Rook. Every machine on every hull was started with a spoonful of this. They call it the mother. He has brought his own spoon.",
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "Every kitchen's got a pot that never gets washed out. I just never thought I'd meet ours."
+        },
+        {
+          "who": "tanaka",
+          "favours": 2,
+          "text": "It is breathing, Commander. Bread does that too. I would still like it to be bread before we bring it home."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. -2 coolant",
+          "text": "They cut a piece out with a wire, like cheese. The hole closes while they are still looking at it. In the jar the piece rounds itself off, and goes up, and goes down.",
+          "outside": true,
+          "effects": {
+            "specimen": "mother_vat",
+            "coolant": -2
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. +4 stress for the crew",
+          "text": "He leans in up to the shoulder. He comes back with a full bucket, and grey to the armpit, and says that it was warm, and that it held on for a moment. He says it fondly.",
+          "outside": true,
+          "effects": {
+            "specimen": "mother_vat",
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "WE EAT IT EVERY DAY. LEAVE IT WHERE IT IS",
+          "hint": "Dr. Rook -3 trust",
+          "text": "'That is exactly why,' he says, and puts the spoon back in his top pocket. Behind us it sinks a little, all over, the way that a chair does when somebody gets up.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_hundred",
+      "when": "watch",
+      "ambient": true,
+      "weight": 8,
+      "requires": [
+        "mission:long_table",
+        "alive:ashdown",
+        "alive:rook",
+        "!rook_confined"
+      ],
+      "title": "A HUNDRED PUCKS ON A BREAD BOARD",
+      "text": "Dr. Ashdown has borrowed a hundred pucks from the locker and burned them down on the bench, one tray at a time, and weighed what each tray left. It does not add up to the recipe on the tin. The recipe says algae and yeast. There is iron in it, forty parts, and the iron has paint on it. And nine parts are lime, very fine and white. She has written down where lime like that comes from, and turned the page over. {if rain_tested|Tanaka has brought the slide of the puck that fell on us. It is the same.}{if !rain_tested|She has asked Tanaka not to come in yet.} Dr. Rook has read both sides of the page. 'It's a good yield,' he says. Then he sits down on the freezer.",
+      "voices": [
+        {
+          "who": "rook",
+          "favours": 1,
+          "text": "It has kept you alive for ten years. It'll do the same tomorrow. I only wish that I had not worked out the sum."
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "I would tell them. People forgive a bad fact. They don't forgive having been watched while they ate it."
+        },
+        {
+          "who": "volkova",
+          "favours": 2,
+          "text": "There are pucks on that shelf and nothing beside them. If you say it aloud, tell me first what I am to serve."
+        }
+      ],
+      "options": [
+        {
+          "label": "TELL THEM AT SUPPER, WITH THE PAGE ON THE TABLE",
+          "hint": "+5 stress for the crew, +5 trust, -2 pucks",
+          "text": "Nobody says anything. Then Pereira gets up, takes the plates back, scrapes two of them into the furnace with great care, and stands there for a minute with a cap off. Afterwards people eat. They eat slowly, and all of it, and somebody says thank you, and it is not to Pereira.",
+          "effects": {
+            "pucks": -2,
+            "crew": {
+              "stress": 5
+            },
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "hundred_told",
+              "proof_feedstock"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "hundred_pucks",
+              "source": "THE BENCH, DECK 2",
+              "title": "A hundred pucks, burned down",
+              "text": "Forty parts of iron with paint on it. Nine parts of lime, white and fine. The rest is what it says on the tin.",
+              "claim": "PUCKS ARE MADE FROM APPROVED MATERIAL.",
+              "note": "Dr. Ashdown weighed it three times. It was read out at supper."
+            }
+          }
+        },
+        {
+          "label": "THE THREE OF YOU, AND NOBODY ELSE",
+          "hint": "+6 stress for you, Ashdown -3 trust, Rook +3 trust",
+          "text": "Dr. Ashdown tears the page out, folds it, and gives it to you to keep, since you are the one who will be carrying it. You find that you are watching people chew.",
+          "effects": {
+            "commander": {
+              "stress": 6
+            },
+            "who": {
+              "ashdown": {
+                "trust": -3
+              },
+              "rook": {
+                "trust": 3
+              }
+            },
+            "flags": [
+              "hundred_kept",
+              "proof_feedstock"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "hundred_pucks",
+              "source": "THE BENCH, DECK 2",
+              "title": "A hundred pucks, burned down",
+              "text": "Forty parts of iron with paint on it. Nine parts of lime, white and fine. The rest is what it says on the tin.",
+              "claim": "PUCKS ARE MADE FROM APPROVED MATERIAL.",
+              "note": "Three people know. The page is in your coat."
+            }
+          }
+        },
+        {
+          "label": "TELL VOLKOVA. SHE WILL SAY WHAT WE CAN DO",
+          "hint": "+3 stress for the crew, Volkova +4 trust",
+          "text": "She reads it, and reads the shelf, and does the sum with her lips. 'We go on,' she says. 'I will put the oldest tins at the front, from before. When those are gone, I will tell them myself.' By the evening everybody knows, because of how she put the plates down.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "who": {
+              "volkova": {
+                "trust": 4
+              }
+            },
+            "flags": [
+              "hundred_told",
+              "proof_feedstock"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "samp_print_mould",
+      "when": "watch",
+      "ambient": true,
+      "weight": 7,
+      "requires": [
+        "mission:forgers_row",
+        "alive:rook",
+        "!rook_confined",
+        "lift_fixed"
+      ],
+      "title": "THE PAPER HAS GROWN OVERNIGHT",
+      "text": "The drifts here are half paper and half something that is pretending. It is a black mould, and it copies. Lay a sheet on it and in an hour there are two, with the same creases. Dr. Rook has laid his glove on it, and now there is a flat black glove, with his darn in the thumb. He wants to know what it would do with a potato.",
+      "voices": [
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "If it can copy a tin, I want it. If it can only copy the label, I have met it before."
+        },
+        {
+          "who": "kessler",
+          "favours": 2,
+          "text": "I don't want anything aboard that learns to write by lying on us."
+        }
+      ],
+      "options": [
+        {
+          "label": "BY THE FORM: TWO PEOPLE, SUITS, A SEALED JAR",
+          "hint": "A sample for the freezer. -2 coolant",
+          "text": "They bring back one jar. An hour later there are still only one jar and one sample, and everybody who has walked past has counted them.",
+          "outside": true,
+          "effects": {
+            "specimen": "print_mould",
+            "coolant": -2
+          }
+        },
+        {
+          "label": "DR. ROOK'S WAY: ONE PERSON, ONE BUCKET",
+          "hint": "A sample for the freezer. +5 stress for the crew",
+          "text": "He comes up on the lift with a bucket in each hand. He went down with one. He is quite sure which is the real one, and then, on the way to the bench, he is a little less sure.",
+          "outside": true,
+          "effects": {
+            "specimen": "print_mould",
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "lab_loose_seal"
+            ]
+          }
+        },
+        {
+          "label": "LEAVE IT TO ITS READING",
+          "hint": "Dr. Rook -3 trust",
+          "text": "He takes his glove back. Both of them, in the end, because he cannot bear to leave the other one lying there with its hand open.",
+          "effects": {
+            "who": {
+              "rook": {
+                "trust": -3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lab_spring_balance",
+      "when": "watch",
+      "ambient": true,
+      "weight": 8,
+      "requires": [
+        "mission:forgers_row",
+        "alive:ashdown"
+      ],
+      "title": "THE ONE SCALE THAT IS NOT WIRED IN",
+      "text": "Dr. Ashdown has weighed the crew twice this morning. On the hull's scale everybody is exactly what they were on the day they came aboard, to the gram. On the brass spring balance that she carries in her bag they are lighter, every one of them, by four kilos, or six, or nine. She says that a spring does not know what anybody would like to hear. She has it in her lap, in both hands, as if somebody might come for it.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "I have been treating a healthy crew from a chart. I would like to begin again, with that thing, today."
+        },
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "If the figures are being kept up for us, then somebody is reading them. Let them go on reading. We need not tell them that we know."
+        }
+      ],
+      "options": [
+        {
+          "label": "WEIGH EVERYTHING AGAIN, ON THE SPRING",
+          "hint": "-3 rations, +4 trust, +2 stress for the crew",
+          "text": "It takes the whole watch. The shelf is three plates short of what the board said. The people are thinner than that. Dr. Ashdown chalks the true weights inside the galley door, and next to each one she has written what she would like it to be.",
+          "requires": [
+            "rations>=3"
+          ],
+          "effects": {
+            "rations": -3,
+            "crew": {
+              "stress": 2
+            },
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "spring_used",
+              "proof_scale"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "spring_balance",
+              "source": "DR. ASHDOWN'S BAG",
+              "title": "The one scale that is not wired in",
+              "text": "By the hull's own scale nobody aboard has lost a gram since the first day. By a brass spring in a doctor's bag we have lost between four and nine kilos each.",
+              "claim": "CREW MASS: NOMINAL. ALL INSTRUMENTS AGREE.",
+              "note": "The true weights are in chalk, inside the galley door."
+            }
+          }
+        },
+        {
+          "label": "SAY NOTHING. LET THE HULL'S SCALE GO ON LYING",
+          "hint": "+3 trust from Ashdown, +3 stress for you",
+          "text": "She nods, and puts the balance back under the socks. Every morning after that she weighs everybody on the hull's scale, and writes down what it says, and thanks it.",
+          "effects": {
+            "commander": {
+              "stress": 3
+            },
+            "who": {
+              "ashdown": {
+                "trust": 3
+              }
+            },
+            "flags": [
+              "spring_hidden",
+              "proof_scale"
+            ]
+          }
+        },
+        {
+          "label": "A SPRING WEARS OUT. THE HULL'S SCALE IS NEWER",
+          "hint": "-4 trust from Ashdown, -2 stress for the crew",
+          "text": "'It does wear out,' she says. 'It gets longer. It would make you all heavier.' She waits to see whether you will say anything to that, and then she writes down the time.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "who": {
+              "ashdown": {
+                "trust": -4
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "ash_warns",
       "when": "watch",
       "ambient": true,
