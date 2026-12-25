@@ -294,6 +294,31 @@
     },
     {
       "requires": [
+        "ward_ended"
+      ],
+      "text": "Some mornings, at ten past four, somebody says a name aloud that nobody aboard has ever met. There are forty-one of them. They are getting through the list."
+    },
+    {
+      "requires": [
+        "ward_freed"
+      ],
+      "text": "Once a month a wire rings, and an old man reads out his work, and somebody aboard checks it."
+    },
+    {
+      "requires": [
+        "ward_kept",
+        "!ward_cut"
+      ],
+      "text": "At four in the morning the telephone rings, and he counts them. They are all very well."
+    },
+    {
+      "requires": [
+        "ward_spoiled"
+      ],
+      "text": "On the Furnace Steps, behind a door with frost on it, a small lamp is going: three short, three long, three short."
+    },
+    {
+      "requires": [
         "rig_spawn",
         "!rig_trays_burned"
       ],

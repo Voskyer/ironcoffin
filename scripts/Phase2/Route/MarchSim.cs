@@ -26,7 +26,8 @@ public sealed partial class TankSim
     {
         March.Give(id, Day);
         var m = March.Mission;
-        Effects.Apply(this, m.D("accept"));
+        Effects.Apply(this, Supply.For(this, m.D("accept")));
+        if (Supply.Factor(this) > 1f && Sv.F(m.D("accept"), "rations") > 0f) Say(RouteData.Line(Dark ? "supply_more_dark" : "supply_more").Replace("%MOUTHS%", $"{Supply.Mouths(this):0.#}"));
         FileRecord("ORDER", "mission_" + m.Id + (m.Repeat ? $"_{March.Done.Count}" : ""), Dark ? Shutdown.Line("log_source") : Lore.Authority, $"{m.Code}: {m.Title}", string.Join("\n", Dispatch(m)), "", m.S("target_text"));
     }
     /// <summary>The order as it was sent, or what the crew wrote on the back of it when nobody sends orders any more.</summary>
@@ -91,7 +92,7 @@ public sealed partial class TankSim
         Coolant = Mathf.Max(0f, Coolant - Sv.F(m.Mission.Upkeep, "coolant"));
         // what a layer takes from her every watch stops at its floor (v0.30): it brings a sound hull down to a worn one, and never finishes a failing one
         float worn = Hull > Sv.F(m.Mission.Upkeep, "floor") ? Sv.F(m.Mission.Upkeep, "hull") : 0f;
-        Hull = Mathf.Max(0f, Hull - ground.Wear * m.WearFactor - worn);
+        Hull = Mathf.Max(0f, Hull - ground.Wear * m.WearFactor * Ward.Wear(this) - worn);
         foreach (var h in Living)
         {
             h.Stress += ground.Stress + m.ExtraStress + Sv.F(m.Mission.Upkeep, "stress");
@@ -173,11 +174,11 @@ public sealed partial class TankSim
                 if (x.Say != "" && (!x.Option.Outside || Lift.Fixed) && Conditions.All(x.When, this)) voices.Add(new RoadVoice(x.Advocate, x.Say, card.Options.Count, System.Array.Empty<string>()));
                 Offer(card, x.Option, () =>
                 {
-                    Effects.Apply(this, x.Option.Effects);
+                    Effects.Apply(this, Supply.For(this, x.Option.Effects));
                     if (!brisk) m.Delay++;
                     card.Then = HaltCard(node, new HashSet<string>(done) { x.Id });
                     return Fill(x.Option.Text);
-                }, x.Option.Hint + (brisk ? ". There is time for one job" : ". Takes a watch"));
+                }, Supply.Hint(this, x.Option.Effects, x.Option.Hint) + (brisk ? ". There is time for one job" : ". Takes a watch"));
             }
         card.Add("STAY HERE FOR NOW", () => { m.Underway = false; return "The hull stays where it is until you set it walking again at the map."; }, "Walk on later, or change the road");
         card.Add("PUSH ON", () => "", m.Delay > 0 ? $"The hull walks again in {m.Delay} watch{(m.Delay == 1 ? "" : "es")}" : "The hull walks at the next watch");

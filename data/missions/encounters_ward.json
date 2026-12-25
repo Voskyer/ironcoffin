@@ -1,0 +1,120 @@
+{
+ "_readme": "v0.33: Medical Post 7 on the Furnace Steps (Circle VII). The first thing met there. What follows is in data/aegis/events_ward.json; what it does to the road and the crew every night is Phase2/Ward.cs.",
+ "encounters": [
+  {
+   "id": "ward_call",
+   "kind": "hail",
+   "missions": [
+    "furnace_steps"
+   ],
+   "stance": "friendly",
+   "title": "MEDICAL POST 7",
+   "text": "Somebody is ringing a hand bell between two salvos. On the first landing a door has been cut into the foundry wall and sandbagged up to the lintel, with a red lamp over it. The shells from both walls come down on either side of that lamp, and never on it. An old man in a grey gown is standing outside with no helmet on.{if !aegis_dark| A.E.G.I.S. prints that there is no medical post on this road.}{if aegis_dark| Nothing aboard tells us any more whether a man is on a list. We have to look at him.}\n\n'Lascelles,' he shouts up. 'Surgeon-Major. Two hundred beds. My current drops on the quarter and I have a man open on the table. Have you coolant? Have you cable? Can you stand in front of my door for one hour? I'll see to every one of yours. I am very good. I say so because there isn't time for you to find out.'",
+   "picture": "ward/post",
+   "voices": [
+    {
+     "who": "tanaka",
+     "favours": 0,
+     "text": "Look at the dressings on the ones outside. That's proper work. I have two hands and a sewing kit, Commander. Send ours down."
+    },
+    {
+     "who": "rook",
+     "favours": 0,
+     "text": "Two hundred beds, on a foundry stair, under fire, with a red lamp that both sides miss. I should very much like to see how that's done.",
+     "requires": [
+      "!rook_confined"
+     ]
+    },
+    {
+     "who": "brandt",
+     "favours": 1,
+     "text": "He's got no helmet on. Park us in front of him. We've got a helmet. We're standing in it."
+    },
+    {
+     "who": "volkova",
+     "favours": 2,
+     "text": "Six coolant for a man that we met one minute ago. I've written it down. I haven't written down yes."
+    }
+   ],
+   "options": [
+    {
+     "label": "SEND DOWN COOLANT AND CABLE, AND OUR WORST WITH THEM",
+     "hint": "-6 coolant, -1 spare, +2 medkits, everybody hurt is treated, -3 stress. Lose a watch",
+     "text": "He works for five hours. He hums. He takes a splinter out of a lung by lamplight and draws it in a book before he drops it in the dish, and every one of ours walks back to the lift. 'Mind that stitch,' he tells each of them, by name. He has not asked for one thing for himself. He sends his admissions book across as well, so that we can see what he has given ours, and he has a telephone wire run up to us, in case anybody turns feverish in the night.",
+     "outside": true,
+     "requires": [
+      "coolant>=6",
+      "spares>=1"
+     ],
+     "effects": {
+      "coolant": -6,
+      "spares": -1,
+      "medkits": 2,
+      "worst": {
+       "health": 45
+      },
+      "crew": {
+       "health": 12,
+       "stress": -3
+      },
+      "march_delay": 1,
+      "flags": [
+       "ward_met",
+       "ward_trade"
+      ],
+      "schedule": [
+       {
+        "id": "ward_books",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "STAND THE HULL BETWEEN HIS DOOR AND THE GUNS",
+     "hint": "-6 hull, +1 medkit, the worst hurt is treated, +2 stress",
+     "text": "Three shells that were meant for the stair hit us instead. In between, a tall man in a gown comes over the rubble with a bag, walking as if it were not happening, and holds it up for our hook. There is a note in it with instructions, in a lovely hand. By morning the fever is down. He sends his admissions book across as well, so that we can see what he has given ours, and he has a telephone wire run up to us, in case anybody turns feverish in the night.",
+     "effects": {
+      "hull": -6,
+      "medkits": 1,
+      "worst": {
+       "health": 25
+      },
+      "crew": {
+       "stress": 2
+      },
+      "flags": [
+       "ward_met",
+       "ward_guard"
+      ],
+      "schedule": [
+       {
+        "id": "ward_books",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "WALK ON",
+     "hint": "+3 stress. He may ring again",
+     "text": "He nods as if he had expected it, and turns the bell over in his hand, and starts ringing it at the wall across the road instead.",
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "flags": [
+       "ward_passed"
+      ],
+      "schedule": [
+       {
+        "id": "ward_again",
+        "days": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

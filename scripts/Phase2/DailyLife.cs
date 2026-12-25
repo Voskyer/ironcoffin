@@ -180,6 +180,7 @@ public sealed partial class TankSim
         Galley.Night();
         Lab.Night();
         Vetting.Night();
+        Ward.Night(this);
         TurnDay();
     }
 

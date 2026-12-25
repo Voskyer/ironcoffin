@@ -1,0 +1,1310 @@
+{
+ "_readme": "v0.33: what comes after data/missions/encounters_ward.json. ward_books (the first warning) -> ward_bells -> ward_back -> ward_porters -> ward_jars -> one outcome: ward_kept, ward_ended, ward_freed or ward_spoiled (both through ward_face), or ward_left (nothing done). ward_last_door is for a hull that reached Yard 12 before the rest could happen. ward_done is set with every outcome. Text that needs a terminal stands inside {if !aegis_dark|..}.",
+ "events": [
+  {
+   "id": "ward_again",
+   "when": "watch",
+   "title": "THE SAME BELL",
+   "text": "It is another landing, further down, and it is the same door. The same red lamp, the same sandbags, the same old man. The hospital goes down beside the stair, he shouts. It has been dug a little deeper every year. 'You were in a hurry,' he says. 'I haven't moved. I still have the man on the table. Are any of yours worse?'",
+   "picture": "ward/post",
+   "requires": [
+    "mission:furnace_steps",
+    "!ward_met"
+   ],
+   "voices": [
+    {
+     "who": "tanaka",
+     "favours": 0,
+     "text": "Yes. Some of ours are worse. Please."
+    }
+   ],
+   "options": [
+    {
+     "label": "SEND DOWN COOLANT AND CABLE, AND OUR WORST WITH THEM",
+     "hint": "-6 coolant, -1 spare, +2 medkits, everybody hurt is treated, -3 stress. Lose a watch",
+     "text": "He works for five hours and he hums. Every one of ours walks back to the lift, and he tells each of them, by name, to mind that stitch. He sends his admissions book across as well, so that we can see what he has given ours, and he has a telephone wire run up to us, in case anybody turns feverish in the night.",
+     "outside": true,
+     "requires": [
+      "coolant>=6",
+      "spares>=1"
+     ],
+     "effects": {
+      "coolant": -6,
+      "spares": -1,
+      "medkits": 2,
+      "worst": {
+       "health": 45
+      },
+      "crew": {
+       "health": 12,
+       "stress": -3
+      },
+      "march_delay": 1,
+      "flags": [
+       "ward_met",
+       "ward_trade"
+      ],
+      "schedule": [
+       {
+        "id": "ward_books",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "STAND THE HULL BETWEEN HIS DOOR AND THE GUNS",
+     "hint": "-6 hull, +1 medkit, the worst hurt is treated, +2 stress",
+     "text": "Three shells hit us that were meant for the stair. In between, a tall man in a gown comes across the rubble with a bag, not hurrying, and holds it up for our hook. He sends his admissions book across as well, so that we can see what he has given ours, and he has a telephone wire run up to us, in case anybody turns feverish in the night.",
+     "effects": {
+      "hull": -6,
+      "medkits": 1,
+      "worst": {
+       "health": 25
+      },
+      "crew": {
+       "stress": 2
+      },
+      "flags": [
+       "ward_met",
+       "ward_guard"
+      ],
+      "schedule": [
+       {
+        "id": "ward_books",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "KEEP WALKING",
+     "hint": "+3 stress. He will not ring for us again",
+     "text": "The bell goes on for a long time behind us. It is not angry. It is only a bell.",
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "flags": [
+       "ward_refused"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_books",
+   "when": "watch",
+   "title": "THE OTHER BOOK",
+   "picture": "ward/ward",
+   "text": "{if alive:ashdown|Dr. Ashdown waits until everybody has left the medbay, and then shuts the door. She has the surgeon's admissions book on her knees.}{if !alive:ashdown&alive:tanaka|Tanaka waits until everybody has left the medbay, and then shuts the door. The surgeon's admissions book is open on the bed.}{if !alive:ashdown&!alive:tanaka|The surgeon's admissions book has been lying in the medbay since he sent it. Tonight you read it to the end by yourself.}\n\nNineteen thousand names in twelve years, and every wound drawn. It is beautiful. There is no book of people who went home. There is no page for the dead, because nobody has died there. He is proud of it. It is on the cover.\n\n{if alive:ashdown|'So I asked him over the wire where they are,' she says. 'He said: resting. Commander, he has two hundred beds, and I have had a meter put on his cable. What he draws would run two thousand. And there is a ward at the back that he doesn't mention. He left the line open last night when he went to wash. I listened. A great many people were trying to say something quietly, and not one of them was breathing.'}{if !alive:ashdown|He was asked over the wire where they all are. He said: resting. He has two hundred beds, and there is a meter on his cable now. What he draws would run two thousand. Last night he left the line open when he went to wash. A great many people were trying to say something quietly on it, and not one of them was breathing.}",
+   "requires": [
+    "mission:furnace_steps",
+    "ward_met",
+    "!ward_done"
+   ],
+   "voices": [
+    {
+     "who": "ashdown",
+     "favours": 0,
+     "text": "I'm not telling you what to do. I am telling you that I've stopped sending him people until somebody has opened that door."
+    },
+    {
+     "who": "rook",
+     "favours": 2,
+     "text": "He has kept nerve tissue awake for twelve years, and we can't keep a potato. I don't say that it's pretty. Go on trading. Give me one night with those rigs, and the mission need never lose anybody again.",
+     "requires": [
+      "!rook_confined",
+      "!rook_turned"
+     ]
+    },
+    {
+     "who": "rook",
+     "favours": 0,
+     "text": "A month ago I'd have told you to go on trading, and signed a card to say that it was fine. I want to see those rigs so badly that I don't think I should be let in alone.",
+     "requires": [
+      "!rook_confined",
+      "rook_turned"
+     ]
+    },
+    {
+     "who": "tanaka",
+     "favours": 1,
+     "text": "He saved a lung that I'd have lost. I know what you're saying. I'm saying it was a lung, with somebody round it."
+    }
+   ],
+   "options": [
+    {
+     "label": "ASK HIM WHERE THE BACK WARD IS",
+     "hint": "+3 stress. No more of ours go down to him",
+     "text": "You ask him yourself. There is a pause on the wire. 'It's the quiet ward,' says Lascelles. 'They need quiet.' Then, politely: 'There are no visitors, Commander. There never have been. Who would come?'",
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "who": {
+       "ashdown": {
+        "trust": 6,
+        "stress": -4
+       }
+      },
+      "flags": [
+       "ward_books",
+       "ward_heeded"
+      ],
+      "schedule": [
+       {
+        "id": "ward_bells",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "NOT WHILE HE HAS OURS ON HIS TABLE",
+     "hint": "+1 medkit. It waits a day",
+     "text": "It is not a no, and it is not taken as one. The book goes into the medbay drawer. That evening the tall man brings another bag, and stands at the foot of the hull for some time after we have hooked it in, looking at the lamp in the hatch.",
+     "effects": {
+      "medkits": 1,
+      "who": {
+       "ashdown": {
+        "trust": -3
+       }
+      },
+      "flags": [
+       "ward_books",
+       "ward_putoff"
+      ],
+      "schedule": [
+       {
+        "id": "ward_bells",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "HE KEEPS PEOPLE ALIVE. LET HIM WORK",
+     "hint": "+2 medkits, the worst hurt is treated again, +2 stress",
+     "text": "'Yes,' somebody says after a while. 'That is what it says on the cover.' Another one of ours goes down to him that night, and comes back up well, and humming.",
+     "effects": {
+      "medkits": 2,
+      "worst": {
+       "health": 20
+      },
+      "crew": {
+       "stress": 2
+      },
+      "who": {
+       "ashdown": {
+        "trust": -8,
+        "resentment": 8
+       }
+      },
+      "friction": {
+       "ashdown|rook": 10
+      },
+      "flags": [
+       "ward_books",
+       "ward_overruled"
+      ],
+      "schedule": [
+       {
+        "id": "ward_bells",
+        "days": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_bells",
+   "when": "watch",
+   "title": "FOUR IN THE MORNING",
+   "text": "At four in the morning the surgeon's telephone rings on Deck 2. {survivor} lifts the receiver, and it goes on ringing. It is not ours. It is coming up through the stair: one bell under the floor, then the next, all the way along, as if somebody were walking down a row and ringing at every door. We count forty.{if aegis_dark| With nothing printing on Deck 1 you can hear each one of them through the plates.}{if !aegis_dark| A.E.G.I.S. prints that there is no traffic on that line.}\n\nAt each one the surgeon's voice says something short and kind, and waits, and goes on to the next. After the fortieth he hangs up. Our receiver is still off its hook, and the line is still open, and the other forty have not hung up.",
+   "requires": [
+    "mission:furnace_steps",
+    "ward_met",
+    "!ward_done"
+   ],
+   "voices": [
+    {
+     "who": "okafor",
+     "favours": 0,
+     "text": "I have been on lines all my life. There are forty people on that one, and they are all waiting for somebody else to speak first."
+    },
+    {
+     "who": "rook",
+     "favours": 1,
+     "text": "You don't put a telephone on something that's asleep.",
+     "requires": [
+      "!rook_confined"
+     ]
+    },
+    {
+     "who": "ashdown",
+     "favours": 0,
+     "text": "I'll sit with whoever does it."
+    }
+   ],
+   "options": [
+    {
+     "label": "ASK WHO IS THERE",
+     "hint": "+5 stress",
+     "text": "'Is it morning?' says the line. It is a voice with no breath in it. 'He said in the morning.' Then another says it, and another, all down the row. You ask them whether they are in pain. For a long time there is only the noise of forty small pumps.\n\n'He tells us that we aren't,' it says.",
+     "next": "ward_back",
+     "effects": {
+      "crew": {
+       "stress": 5
+      },
+      "flags": [
+       "ward_line"
+      ]
+     }
+    },
+    {
+     "label": "WAKE DR. ROOK, AND ASK WHAT NEEDS FORTY LINES",
+     "hint": "+3 stress. He has to be free to come",
+     "text": "He works it out in chalk on the galley wall. So much coolant. So much current. One pair of wires in, and one pair out. 'Forty,' he says. 'They're not stored. He's told us that they are stored. You see, he rings them to hear that they are there. They can hear it. They can hear all of it.' He looks at the sum for a while, and then he sits down on the floor under it.",
+     "requires": [
+      "alive:rook",
+      "!rook_confined"
+     ],
+     "next": "ward_back",
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "who": {
+       "rook": {
+        "stress": 6
+       }
+      },
+      "flags": [
+       "ward_rigs"
+      ]
+     }
+    },
+    {
+     "label": "HANG IT UP",
+     "hint": "+2 stress",
+     "text": "{survivor} puts the receiver back, softly, with both hands. It does not help much, now that everybody knows how many there are.",
+     "next": "ward_back",
+     "effects": {
+      "crew": {
+       "stress": 2
+      },
+      "flags": [
+       "ward_hung_up"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_back",
+   "when": "scene",
+   "title": "NO VISITORS",
+   "picture": "ward/ward",
+   "text": "By daylight the hospital is at our side again, a landing lower down. In the front ward the beds are made and the lamps are lit, and people are really getting better in them. At the far end is a steel door with frost on it and a chain across. Fat coolant pipes go in through the wall above it. So do the telephone wires.\n\nThe surgeon is operating. He will be an hour. The key to the chain is hanging on a nail beside it, where anybody could have taken it down, in twelve years.",
+   "voices": [
+    {
+     "who": "ashdown",
+     "favours": 0,
+     "text": "He hasn't hidden it. I think that he would have liked somebody to ask."
+    },
+    {
+     "who": "novak",
+     "favours": 3,
+     "text": "Can we not? I know that's not an answer. Can we just not, though?"
+    },
+    {
+     "who": "rook",
+     "favours": 2,
+     "text": "If you open it, you'll have to do something about it. That's all I'm saying. If it stays shut, he's a very good surgeon.",
+     "requires": [
+      "!rook_confined",
+      "!rook_turned"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "label": "TAKE THE KEY DOWN",
+     "hint": "+3 stress. The cargo lift goes down",
+     "text": "The chain is so cold that it sticks to the glove. Behind you a boy in the last bed on the left says: 'Is it visiting?' and sits up, and tries to tidy his hair.",
+     "outside": true,
+     "next": "ward_porters",
+     "effects": {
+      "crew": {
+       "stress": 3
+      }
+     }
+    },
+    {
+     "label": "WAIT FOR HIM, AND ASK HIM TO SHOW YOU",
+     "hint": "Lose a watch. The cargo lift goes down",
+     "text": "He washes his hands for a long time. Then he takes the key down himself. He is not angry, and he is not afraid. He looks like a man who has kept a good garden behind a wall, and has at last been asked about it. 'You'll be quiet, won't you?' he says.",
+     "outside": true,
+     "next": "ward_porters",
+     "effects": {
+      "march_delay": 1,
+      "flags": [
+       "ward_shown"
+      ]
+     }
+    },
+    {
+     "label": "LEAVE THE KEY WHERE IT IS, AND GO ON TRADING",
+     "hint": "+3 medkits, the worst hurt is treated, +4 stress",
+     "text": "He comes out at noon, wiping his hands, and sees that the key has not moved. Something in his face shuts, quietly, like a drawer. 'Good,' he says. 'Thank you. That's much the best.' He fills the bag himself. From now on he will look after us.",
+     "effects": {
+      "medkits": 3,
+      "worst": {
+       "health": 30
+      },
+      "crew": {
+       "health": 10,
+       "stress": 4
+      },
+      "who": {
+       "ashdown": {
+        "trust": -10,
+        "resentment": 12
+       }
+      },
+      "flags": [
+       "ward_kept",
+       "ward_unseen",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ],
+      "schedule": [
+       {
+        "id": "ward_rounds",
+        "days": 1
+       },
+       {
+        "id": "ward_new_bed",
+        "days": 3
+       }
+      ]
+     }
+    },
+    {
+     "label": "WALK ON, AND TAKE THE WIRE OFF",
+     "hint": "+8 stress. It is over, and nothing has changed",
+     "text": "{survivor} unhooks the telephone wire from the hull and lays it on the sandbags. Nobody comes out. We are two landings down before anybody says anything at all, and then it is only the time. It is nearly four.",
+     "effects": {
+      "crew": {
+       "stress": 8
+      },
+      "others": {
+       "trust": -3
+      },
+      "flags": [
+       "ward_left",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_last_door",
+   "when": "scene",
+   "title": "THE LAST DOOR",
+   "picture": "ward/ward",
+   "text": "The stair ends at Yard 12, and so does the hospital. Its last door is at the bottom, across the road from the foundry. It stands open. The surgeon is operating. In the front ward the beds are made, and people are really getting better in them. At the far end is a steel door with frost on it and a chain across. Fat coolant pipes go in through the wall above it, and so do forty telephone wires.\n\n{if !ward_books|His admissions book has nineteen thousand names in it. It says on the cover that nobody has died here in twelve years. There is no book for the people who went home. }We are leaving in the morning. Nobody else will be coming this way. The key is on a nail beside the chain.",
+   "requires": [
+    "ward_met",
+    "!ward_done"
+   ],
+   "voices": [
+    {
+     "who": "ashdown",
+     "favours": 0,
+     "text": "I should have said this sooner, so I'm saying it now. Nobody died, and nobody went home. Then where are they?"
+    },
+    {
+     "who": "tanaka",
+     "favours": 1,
+     "text": "I'd take the bag, Commander. I would hate myself, and I would take it. Look at who's in my beds."
+    }
+   ],
+   "options": [
+    {
+     "label": "TAKE THE KEY DOWN",
+     "hint": "+3 stress. The cargo lift goes down",
+     "text": "The chain is so cold that it sticks to the glove. Behind you a boy in the last bed on the left says: 'Is it visiting?' and sits up, and tries to tidy his hair.",
+     "outside": true,
+     "next": "ward_porters",
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "flags": [
+       "ward_books"
+      ]
+     }
+    },
+    {
+     "label": "LEAVE THE KEY WHERE IT IS, AND TAKE HIS BAG",
+     "hint": "+3 medkits, the worst hurt is treated, +4 stress",
+     "text": "He sees that the key has not moved. 'Good,' he says. 'Thank you. That's much the best.' He fills the bag himself, and gives us four miles of telephone wire on a drum, so that he can go on looking after us.",
+     "effects": {
+      "medkits": 3,
+      "worst": {
+       "health": 30
+      },
+      "crew": {
+       "health": 10,
+       "stress": 4
+      },
+      "who": {
+       "ashdown": {
+        "trust": -10,
+        "resentment": 12
+       }
+      },
+      "flags": [
+       "ward_kept",
+       "ward_unseen",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ],
+      "schedule": [
+       {
+        "id": "ward_rounds",
+        "days": 1
+       },
+       {
+        "id": "ward_new_bed",
+        "days": 3
+       }
+      ]
+     }
+    },
+    {
+     "label": "WALK ON, AND TAKE THE WIRE OFF",
+     "hint": "+8 stress. It is over, and nothing has changed",
+     "text": "{survivor} unhooks the telephone wire from the hull and lays it on the sandbags. Nobody comes out.",
+     "effects": {
+      "crew": {
+       "stress": 8
+      },
+      "others": {
+       "trust": -3
+      },
+      "flags": [
+       "ward_left",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_porters",
+   "when": "scene",
+   "title": "THE ONES WHO HOLD IT UP",
+   "picture": "ward/porters",
+   "text": "There is no ward behind the door. There is a stair going down, and a roof beam with a crack in it as wide as a hand, and there are people holding up the beam.\n\nThey are in hospital gowns. Their arms are iron from the shoulder, and bolted to the beam at the wrist. A cable runs out of each back and into the wall. Their eyes are bandaged, and they are quite clean. Everything that is above them, the beds and the lamps and the stair that our hull is standing on, is standing on them. Each has a label tied to the gown with a wound, a date, and one word in that lovely hand: IMPROVED. The oldest is dated eleven years ago.\n\nOne of them shifts a foot, half a step, to let you by.",
+   "voices": [
+    {
+     "who": "reyes",
+     "favours": 0,
+     "text": "Those are hip rams off a Strider. Good ones. Somebody's greased them this week. I don't know what to do with my face, Commander."
+    },
+    {
+     "who": "brandt",
+     "favours": 1,
+     "text": "The lad on the end was in the artillery. It's inked on his neck. He'd have been on one of those walls. I don't know which. I don't think he does."
+    }
+   ],
+   "options": [
+    {
+     "label": "READ THE LABELS",
+     "hint": "+3 stress",
+     "text": "Six labels, six names. Then there is a seventh that is not on anybody. It hangs on the last nail, over the stair, where he must pass it every night, and it is worn soft with handling.\n\nPTE. WHITLOCK, J. DEAD, 0410. I. LASCELLES. Under it, in the same hand but shaking: Found at first light, outside, with the others. He had sat up. He had got his gloves on.",
+     "next": "ward_jars",
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "flags": [
+       "ward_tag",
+       "proof_ward"
+      ],
+      "record": {
+       "kind": "LOG",
+       "id": "ward_paper",
+       "source": "MEDICAL POST 7, THE BACK WARD",
+       "title": "Do not discharge",
+       "text": "Pinned over the switchboard, from Command, twelve years old: POST 7 REPORTS NO DEATHS. THIS IS THE FIGURE THAT WE WANT. CONTINUE. DO NOT DISCHARGE. Below it are forty telephone numbers, and a name beside each.",
+       "claim": "THERE IS NO MEDICAL POST ON THE FURNACE STEPS. NOBODY THERE IS ON ANY LIST.",
+       "note": "It has a number, so somebody gave it one."
+      }
+     }
+    },
+    {
+     "label": "ASK THEM IF THEY CAN PUT IT DOWN",
+     "hint": "+4 stress",
+     "text": "The bandaged heads all turn a little, towards the voice. You think that nothing is going to happen. Then the one on the end moves his head, slowly, once to the left and once to the right. Something runs out from under the bandage. He does not let go of the beam.",
+     "next": "ward_jars",
+     "effects": {
+      "crew": {
+       "stress": 4
+      },
+      "others": {
+       "trust": 2
+      },
+      "flags": [
+       "ward_porter_asked",
+       "proof_ward"
+      ],
+      "record": {
+       "kind": "LOG",
+       "id": "ward_paper",
+       "source": "MEDICAL POST 7, THE BACK WARD",
+       "title": "Do not discharge",
+       "text": "Pinned over the switchboard, from Command, twelve years old: POST 7 REPORTS NO DEATHS. THIS IS THE FIGURE THAT WE WANT. CONTINUE. DO NOT DISCHARGE. Below it are forty telephone numbers, and a name beside each.",
+       "claim": "THERE IS NO MEDICAL POST ON THE FURNACE STEPS. NOBODY THERE IS ON ANY LIST.",
+       "note": "It has a number, so somebody gave it one."
+      }
+     }
+    },
+    {
+     "label": "GO PAST THEM",
+     "hint": "+2 stress",
+     "text": "You say excuse me. It is a very small thing to say. There are nine more steps down, and each one is colder.",
+     "next": "ward_jars",
+     "effects": {
+      "crew": {
+       "stress": 2
+      },
+      "flags": [
+       "proof_ward"
+      ],
+      "record": {
+       "kind": "LOG",
+       "id": "ward_paper",
+       "source": "MEDICAL POST 7, THE BACK WARD",
+       "title": "Do not discharge",
+       "text": "Pinned over the switchboard, from Command, twelve years old: POST 7 REPORTS NO DEATHS. THIS IS THE FIGURE THAT WE WANT. CONTINUE. DO NOT DISCHARGE. Below it are forty telephone numbers, and a name beside each.",
+       "claim": "THERE IS NO MEDICAL POST ON THE FURNACE STEPS. NOBODY THERE IS ON ANY LIST.",
+       "note": "It has a number, so somebody gave it one."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_jars",
+   "when": "scene",
+   "title": "FORTY LINES",
+   "picture": "ward/jars",
+   "text": "There are three shelves on either side, and forty jars. In each jar is what was left. Each one has a pipe for the cold and a pair of wires for the current, and a second pair that goes to a switchboard at the end of the room, where there is one wooden chair, with the seat worn hollow. Over the board is a paper from Command. It says that no deaths is the figure they want, and to continue.\n\n{if ward_shown|'They were all going to die,' says the surgeon beside you, quite low, so as not to wake anybody.}{if !ward_shown|'They were all going to die,' says the surgeon. He has come down behind you in his socks, so as not to wake anybody.} 'Every one of these. I wouldn't have it. They aren't in any pain. I ask them every night.' He touches a jar as you would touch a child's forehead. All along both shelves the little lamps begin to flicker, fast, all at once. They have heard that somebody is here.",
+   "voices": [
+    {
+     "who": "ashdown",
+     "favours": 1,
+     "text": "They're awake. They have been awake for twelve years, in the dark, being told that it doesn't hurt. I'll do it, if you can't. I would like somebody to hold the lamp."
+    },
+    {
+     "who": "rook",
+     "favours": 0,
+     "text": "The method, Commander. You needn't like him. If any of us is ever on that table, you'll want it to exist.",
+     "requires": [
+      "!rook_confined",
+      "!rook_turned"
+     ]
+    },
+    {
+     "who": "rook",
+     "favours": 2,
+     "text": "I've been him. Not with jars. Somebody put a notebook in front of me and made me read it out. Talk to him.",
+     "requires": [
+      "!rook_confined",
+      "rook_turned"
+     ]
+    },
+    {
+     "who": "tanaka",
+     "favours": 2,
+     "text": "I've lost four on my own table, in all this time. I say their names when I wash. I don't think that he can say one."
+    }
+   ],
+   "options": [
+    {
+     "label": "SHUT THE DOOR AGAIN. WE NEED HIM",
+     "hint": "+4 medkits, everybody hurt is treated, +8 stress. He looks after us from now on",
+     "text": "'Thank you,' he says, and he means it. The lamps go on flickering. You can still see it with your eyes shut, on the lift, and at supper. That night everybody aboard who was ill gets better.",
+     "effects": {
+      "medkits": 4,
+      "worst": {
+       "health": 40
+      },
+      "crew": {
+       "health": 15,
+       "stress": 8
+      },
+      "others": {
+       "trust": -5
+      },
+      "who": {
+       "ashdown": {
+        "trust": -15,
+        "resentment": 20,
+        "stress": 10
+       },
+       "rook": {
+        "trust": 4
+       }
+      },
+      "friction": {
+       "ashdown|rook": 25
+      },
+      "flags": [
+       "ward_kept",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ],
+      "schedule": [
+       {
+        "id": "ward_rounds",
+        "days": 1
+       },
+       {
+        "id": "ward_new_bed",
+        "days": 3
+       }
+      ]
+     }
+    },
+    {
+     "label": "TURN THE COLD OFF, AND STAY UNTIL IT IS DONE",
+     "hint": "-6 hull, +10 stress, lose a watch. No more help from him, and nobody holds the stair up",
+     "text": "He does not try to stop you. He looks at your hand on the valve, and all the blood goes out of his face. Then he sits down in the chair at the board, and puts on the headset, and puts the first plug in. 'Corporal Aldous,' he says. 'It's morning.'",
+     "next": "ward_debrief",
+     "effects": {
+      "hull": -6,
+      "march_delay": 1,
+      "crew": {
+       "stress": 10
+      },
+      "who": {
+       "ashdown": {
+        "trust": 8
+       }
+      },
+      "flags": [
+       "ward_ended",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ]
+     }
+    },
+    {
+     "label": "LEAVE THE VALVE ALONE, AND TALK TO HIM",
+     "hint": "It depends on what you know about him",
+     "text": "He gives you the chair, because you are a guest. He stands. He waits for you to begin, with his hands folded in his sleeves, like a boy who has done well.",
+     "next": "ward_face",
+     "effects": {}
+    },
+    {
+     "label": "GO BACK UP, AND SAY NOTHING",
+     "hint": "+8 stress. It is over, and nothing has changed",
+     "text": "You go up past the six of them. The one on the end moves his foot again to let you by. {survivor} unhooks his telephone wire from the hull, and nobody asks what was down there, and by that they all know.",
+     "effects": {
+      "crew": {
+       "stress": 8
+      },
+      "others": {
+       "trust": -3
+      },
+      "flags": [
+       "ward_left",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_face",
+   "when": "scene",
+   "title": "WHAT DO YOU SAY TO HIM?",
+   "picture": "ward/surgeon",
+   "text": "'You'll have seen the front ward,' says Lascelles. 'You've seen that I can do it. So you know that these are not a failure. I haven't had one failure since the first winter.' He straightens a wire that is already straight. 'People come down here, not often, and they get upset, and they say something, and then I've had to have them shown out. I would rather not. You've been very decent about the coolant.'\n\nSomewhere on the left a lamp is going on and off, slowly: three short, three long, three short. He does not seem to have noticed it.",
+   "voices": [
+    {
+     "who": "tanaka",
+     "favours": 1,
+     "text": "He said 'since the first winter'. He goes past that every time. Ask him about the winter."
+    },
+    {
+     "who": "ashdown",
+     "favours": 2,
+     "text": "Don't tell him. He has been told. Let him hear it, from them."
+    }
+   ],
+   "options": [
+    {
+     "label": "TELL HIM WHAT HE HAS DONE TO THESE PEOPLE",
+     "hint": "He has been told before",
+     "text": "He does not shout. He puts out his hand and presses one key on the board, and on the stair six pairs of iron arms come down off the beam. They pick us up as you would pick up children. They are very gentle. They carry us out through the ward and set us down on the landing, and somebody dusts off {survivor}'s sleeve. Then the door shuts, and nobody is holding the stair up. A piece of it the size of the galley comes down across our shoulder. The bag that he had packed for us is still inside.",
+     "effects": {
+      "medkits": -2,
+      "spares": -2,
+      "hull": -8,
+      "crew": {
+       "stress": 8
+      },
+      "flags": [
+       "ward_spoiled",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ],
+      "schedule": [
+       {
+        "id": "ward_blowback",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "ASK HIM WHO WHITLOCK WAS",
+     "hint": "Only if you have read the labels",
+     "text": "He says nothing for so long that you think he has not heard. 'He'd got his gloves on,' he says. 'I'd signed for him. It was ten past four, and I was tired, and I had them put him outside with the rest. He'd sat up in the snow and put his gloves on, and waited for somebody to come.' His hands have come out of his sleeves. 'So I go round now. At four. I ring every one of them, so that nobody's out there.'",
+     "requires": [
+      "ward_tag"
+     ],
+     "next": "ward_ask",
+     "effects": {
+      "flags": [
+       "ward_whitlock"
+      ]
+     }
+    },
+    {
+     "label": "PUT THE HEADSET ON HIM, AND ASK THEM IF IT HURTS",
+     "hint": "Only if you have heard the line for yourself",
+     "text": "'They always say no,' he tells you, and puts it on to please you. You don't let him ask. You ask, into the mouthpiece, as you did that night. You see him listen. He listens to all forty of them. 'But I tell them,' he says. 'I tell them every night that it doesn't.' And then, a good while later: 'Oh. I tell them.'",
+     "requires": [
+      "ward_line"
+     ],
+     "next": "ward_ask",
+     "effects": {
+      "flags": [
+       "ward_heard"
+      ]
+     }
+    },
+    {
+     "label": "READ HIM DR. ROOK'S SUM, LINE BY LINE",
+     "hint": "Only if Dr. Rook has worked it out",
+     "text": "It is only figures, and he likes figures. He nods at each one. So much cold, to keep them. So much current, to keep them awake. 'Yes,' he says, 'yes, quite right,' and gets to the last line before he has seen where it was going. He reads it again. 'Nobody has ever checked my work,' he says. 'I did ask for somebody.'",
+     "requires": [
+      "ward_rigs"
+     ],
+     "next": "ward_ask",
+     "effects": {
+      "flags": [
+       "ward_checked"
+      ]
+     }
+    },
+    {
+     "label": "SAY THAT IT IS LATE, AND GO",
+     "hint": "+8 stress. It is over, and nothing has changed",
+     "text": "'Of course,' he says. 'You've had a long day.' He sees you to the foot of the stair with the lamp. Behind him the one on the left is still going. Three short, three long, three short.",
+     "effects": {
+      "crew": {
+       "stress": 8
+      },
+      "others": {
+       "trust": -3
+      },
+      "flags": [
+       "ward_left",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_ask",
+   "when": "scene",
+   "title": "IF I LET ONE GO",
+   "picture": "ward/surgeon",
+   "text": "He has sat down on the floor between the shelves, an old man in his socks. All forty lamps are lit, and quite steady. They are listening.\n\n'If I let one go,' says Lascelles, 'then I've put him out in the snow. You do see that? I would be putting him out there again. How am I to know? That's all that I want to be told. How would I know that he was ready?'",
+   "options": [
+    {
+     "label": "'YOU DID NOTHING WRONG. COMMAND TOLD YOU TO'",
+     "hint": "There is a paper on the wall that says so",
+     "text": "You watch it work, and it is the worst thing that you have seen today. He looks up at the paper over the board. 'That's so,' he says. 'I was told to continue.' He gets up, and dusts his knees, and he is the Surgeon-Major again. 'I think it's time that you were all in bed.' He does not shout. He puts out his hand and presses one key on the board, and on the stair six pairs of iron arms come down off the beam. They pick us up as you would pick up children. They are very gentle. They carry us out through the ward and set us down on the landing, and somebody dusts off {survivor}'s sleeve. Then the door shuts, and nobody is holding the stair up. A piece of it the size of the galley comes down across our shoulder. The bag that he had packed for us is still inside.",
+     "effects": {
+      "medkits": -2,
+      "spares": -2,
+      "hull": -8,
+      "crew": {
+       "stress": 8
+      },
+      "flags": [
+       "ward_spoiled",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ],
+      "schedule": [
+       {
+        "id": "ward_blowback",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "'ASK THEM. THEN DO WHAT THEY TELL YOU'",
+     "hint": "It is the one thing he has never done",
+     "text": "It takes until the next night. He puts the plugs in one at a time and asks, and does not tell them the answer. He gets the first question wrong twice. Thirty-one of them say yes. He says each name, and does the valve himself, and stays on the line until it is quiet. Nine say not yet. They would like to know who wins.\n\nThen he goes up the stair with a spanner to see about the beam, and asks Reyes, very politely, how one props a roof with timber.",
+     "effects": {
+      "medkits": 2,
+      "worst": {
+       "health": 25
+      },
+      "march_delay": 1,
+      "crew": {
+       "stress": -6
+      },
+      "others": {
+       "trust": 5
+      },
+      "who": {
+       "ashdown": {
+        "trust": 6
+       }
+      },
+      "flags": [
+       "ward_freed",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ],
+      "schedule": [
+       {
+        "id": "ward_letter",
+        "days": 2
+       }
+      ],
+      "record": {
+       "kind": "LOG",
+       "id": "ward_method",
+       "source": "MEDICAL POST 7, THE BACK WARD",
+       "title": "The surgeon's method, with corrections",
+       "text": "His own notes, given to us by himself. How to keep a hand, a lung, a leg. How to keep a mind awake without anything round it, crossed out from the first line to the last. In the margin: NOT TO BE DONE AGAIN. ASK THEM. I.L.",
+       "claim": "THERE IS NO MEDICAL POST ON THE FURNACE STEPS. NOBODY THERE IS ON ANY LIST.",
+       "note": "Tanaka has the lung pages. Nobody has asked for the others, and Rook gave them back."
+      }
+     }
+    },
+    {
+     "label": "'WE WILL KNOW FOR YOU. STAND BACK'",
+     "hint": "He would have nothing to do with it",
+     "text": "'No,' he says at once, and he is on his feet. 'No, that's what I said. That is just what I said to the orderlies. I'll know for him, take him out.' He does not shout. He puts out his hand and presses one key on the board, and on the stair six pairs of iron arms come down off the beam. They pick us up as you would pick up children. They are very gentle. They carry us out through the ward and set us down on the landing, and somebody dusts off {survivor}'s sleeve. Then the door shuts, and nobody is holding the stair up. A piece of it the size of the galley comes down across our shoulder. The bag that he had packed for us is still inside.",
+     "effects": {
+      "medkits": -2,
+      "spares": -2,
+      "hull": -8,
+      "crew": {
+       "stress": 8
+      },
+      "flags": [
+       "ward_spoiled",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ],
+      "schedule": [
+       {
+        "id": "ward_blowback",
+        "days": 1
+       }
+      ]
+     }
+    },
+    {
+     "label": "'I DO NOT KNOW EITHER.' LEAVE HIM THERE",
+     "hint": "+8 stress. It is over, and nothing has changed",
+     "text": "It is true, and it is no use to him. You go up past the six of them, and when you look back he is still sitting on the floor, with all the lamps on him, like a man at a very quiet party.",
+     "effects": {
+      "crew": {
+       "stress": 8
+      },
+      "others": {
+       "trust": -3
+      },
+      "flags": [
+       "ward_left",
+       "ward_done"
+      ],
+      "overnight": [
+       "ward"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_debrief",
+   "when": "scene",
+   "title": "DEBRIEF: MEDICAL POST 7",
+   "picture": "ward/dark",
+   "text": "FORTY. It took from noon until ten past four.\n\nHe rang each of them first and said the name, and told them it was morning, and then one of us turned the valve. Some of them said thank you. One asked for the football score, and {survivor} made one up. Nobody said no. When the last lamp was out he hung up the headset and squared it with the edge of the board.\n\nThen the six on the stair put their arms down. They had been waiting to. They sat down all together, very slowly, in a row, and the roof came down behind them a little at a time. He would not come out with us. He said that he had two hundred in the front ward, and no more current, and he had better get on. We carried up those who could be carried. They are lying in both walls' trenches now, and both sides know who turned the hospital off.",
+   "voices": [
+    {
+     "who": "ashdown",
+     "favours": 0,
+     "text": "It was right. I would like that written down, because tonight I'm not going to be able to say it."
+    },
+    {
+     "who": "tanaka",
+     "favours": 1,
+     "text": "There were two hundred in front who only had broken legs. Write that down as well. Write them both down."
+    }
+   ],
+   "options": [
+    {
+     "label": "READ THE FORTY NAMES OUT TO ALL DECKS",
+     "hint": "+3 stress, +5 trust from everybody",
+     "text": "It takes eight minutes. Nobody does anything else while you do it. At the end somebody on Deck 3 knocks on a pipe, once, and then for a long time there is only the hull.",
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "others": {
+       "trust": 5
+      },
+      "flags": [
+       "ward_named"
+      ],
+      "record": {
+       "kind": "LOG",
+       "id": "ward_names",
+       "source": "MEDICAL POST 7, THE BACK WARD",
+       "title": "Forty",
+       "text": "ALDOUS. BRIDE. CASSELL. DUNN, and DUNN, who were brothers. It goes on to the foot of the page, and WHITLOCK, J., is added at the end, although he had died before the rest of them came.",
+       "claim": "MEDICAL POST 7 HAS REPORTED NO DEATHS.",
+       "note": "Forty-one, then."
+      }
+     }
+    },
+    {
+     "label": "WRITE BOTH NUMBERS IN THE SHIP'S BOOK",
+     "hint": "-2 stress. Forty, and two hundred",
+     "text": "You write 40, and then you write 200, and you leave the space between them empty. Volkova looks at it, and does not ask for it to be added up.",
+     "effects": {
+      "crew": {
+       "stress": -2
+      },
+      "flags": [
+       "ward_booked"
+      ]
+     }
+    },
+    {
+     "label": "SAY THAT THE POST IS CLOSED, AND NO MORE",
+     "hint": "-4 trust from everybody",
+     "text": "'Closed,' says {survivor}. 'Right.' It goes round the hull in an hour anyway, and by the time that it has reached Deck 1 it is a great deal worse than what you did. Or it is not. Nobody can tell from your face.",
+     "effects": {
+      "others": {
+       "trust": -4
+      },
+      "flags": [
+       "ward_hushed"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_rounds",
+   "when": "watch",
+   "title": "HE IS COUNTING US",
+   "text": "At four in the morning the surgeon's telephone rings, and this time it is for us. He sounds rested. 'Good morning. All well? I would just like to hear each of them,' he says. 'It needn't be a word. Hold the receiver by the bunk.' He knows how many we are. He knows who coughs.\n\nThe tall man has walked down after us all night, with a parcel. There is a shoulder brace in it, made to measure, with small bright bolts, and a card: MISS REYES. IT WILL NOT ACHE. {if alive:ashdown|Dr. Ashdown has seen the bolts. They are not for fixing it to the coat.}",
+   "requires": [
+    "ward_kept",
+    "!ward_cut"
+   ],
+   "voices": [
+    {
+     "who": "reyes",
+     "favours": 1,
+     "text": "It does ache. It's ached since the ship. I'm only saying that it does."
+    },
+    {
+     "who": "ashdown",
+     "favours": 2,
+     "text": "This is how it starts, Commander. Not with a jar. With somebody very kind, at four in the morning, who has noticed your shoulder."
+    },
+    {
+     "who": "kessler",
+     "favours": 2,
+     "text": "He knows who coughs. I have not told him who coughs."
+    }
+   ],
+   "options": [
+    {
+     "label": "LET HIM RING EVERY BUNK",
+     "hint": "+2 medkits, everybody hurt is treated, +5 stress",
+     "text": "It takes him ten minutes. He says good morning to each of them, and waits until he has heard them breathe. Afterwards nobody can get back to sleep, although everybody lies quite still, in case he rings again.",
+     "effects": {
+      "medkits": 2,
+      "crew": {
+       "health": 10,
+       "stress": 5
+      },
+      "flags": [
+       "ward_lines"
+      ]
+     }
+    },
+    {
+     "label": "LET REYES HAVE THE BRACE",
+     "hint": "+3 stress. She will not tire as she did",
+     "text": "It goes in, rather than on. She does not make a sound, and then she lifts the anvil off the bench with one hand and holds it out, and looks at it, and looks at it. 'It doesn't ache,' says Reyes. She sounds like somebody reading it off a label.",
+     "requires": [
+      "alive:reyes"
+     ],
+     "effects": {
+      "crew": {
+       "stress": 3
+      },
+      "who": {
+       "reyes": {
+        "health": 50,
+        "fatigue": -50
+       },
+       "ashdown": {
+        "trust": -6
+       }
+      },
+      "flags": [
+       "ward_brace"
+      ]
+     }
+    },
+    {
+     "label": "CUT THE WIRE",
+     "hint": "-4 stress. No more help from him",
+     "text": "It is only a wire. {survivor} does it with the galley scissors. For some time the cut end goes on making a very small noise, a voice, asking somebody whether they are all right. Then it is out of reach.",
+     "effects": {
+      "crew": {
+       "stress": -4
+      },
+      "who": {
+       "ashdown": {
+        "trust": 10,
+        "resentment": -15
+       }
+      },
+      "flags": [
+       "ward_cut"
+      ],
+      "cancel": [
+       "ward_new_bed"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_new_bed",
+   "when": "watch",
+   "title": "FORTY-ONE",
+   "picture": "ward/jars",
+   "text": "The tall man is standing beside the hull again. He has not brought a bag. He holds up a luggage label for our hook, and when it comes in through the lock it is still cold.\n\nIt says 41 on one side. On the other side, in that lovely hand, with a small drawing of a heart valve and what is wrong with it, it says: HALE. The date has been left open. Under it is a line in pencil. 'Nothing to worry about. You work too hard. I have made up a place, for when it is wanted. I won't let you go, Commander. I. L.'",
+   "requires": [
+    "ward_kept",
+    "!ward_cut"
+   ],
+   "voices": [
+    {
+     "who": "ashdown",
+     "favours": 0,
+     "text": "He's right about the valve. I heard it a week ago. I was choosing my moment. This isn't how I would have told you."
+    },
+    {
+     "who": "brandt",
+     "favours": 0,
+     "text": "I'd like to go back there and give him his label. I'd like to give it to him quite hard."
+    }
+   ],
+   "options": [
+    {
+     "label": "CUT THE WIRE, AND BURN THE LABEL",
+     "hint": "-6 stress, +4 trust from everybody. No more help from him",
+     "text": "It takes some time to catch, because of the cold in it. The tall man watches the smoke come out of the vent. Then he does something that nobody expected. He turns round to face the way he came, and sits down on the road, and puts his iron hands in his lap, like somebody whose shift is over.",
+     "effects": {
+      "crew": {
+       "stress": -6
+      },
+      "others": {
+       "trust": 4
+      },
+      "who": {
+       "ashdown": {
+        "trust": 10,
+        "resentment": -15
+       }
+      },
+      "flags": [
+       "ward_cut",
+       "ward_label_burned"
+      ]
+     }
+    },
+    {
+     "label": "KEEP IT IN YOUR COAT",
+     "hint": "+3 medkits, +5 stress. He goes on looking after us",
+     "text": "The next bag is a very good one. You find that you have got into the way of putting your hand in that pocket. It never quite gets warm.",
+     "effects": {
+      "medkits": 3,
+      "crew": {
+       "stress": 5
+      },
+      "commander": {
+       "stress": 6
+      },
+      "flags": [
+       "ward_label"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_letter",
+   "when": "watch",
+   "title": "A SECOND BOOK",
+   "text": "The surgeon's wire has been paying out behind us all this way, and tonight it rings, once, at a decent hour. He would like somebody to take something down.\n\nHe has started a second book, he says. DISCHARGED. He reads us the first page. There are thirty-one names, and after them the six from the stair, who have been let sit down. Two of the six have said a word. One of the words was 'no'. He was delighted. Then come fourteen from the front ward, who have simply gone home, on their own legs, and he had to be told by a nurse that this was usual.\n\nAt four he does still go round. But now he only listens at the doors.",
+   "requires": [
+    "ward_freed"
+   ],
+   "options": [
+    {
+     "label": "ASK HIM WHAT HE NEEDS",
+     "hint": "-3 coolant, +1 medkit, +3 trust from everybody",
+     "text": "'Timber,' he says at once. 'And somebody to check my work. Would once a month be a great trouble?' Our coolant goes back up the wall by whoever is going that way, and a bag comes down the same way. Inside the bag there is a receipt.",
+     "requires": [
+      "coolant>=3"
+     ],
+     "effects": {
+      "coolant": -3,
+      "medkits": 1,
+      "others": {
+       "trust": 3
+      },
+      "flags": [
+       "ward_second_book",
+       "ward_checked_monthly"
+      ]
+     }
+    },
+    {
+     "label": "READ IT OUT AT SUPPER",
+     "hint": "-6 stress",
+     "text": "At the word 'usual' Tanaka's place is empty, or somebody has got something in their eye, or both. Pereira asks for the bit about 'no' again. It gets a round of applause.",
+     "effects": {
+      "crew": {
+       "stress": -6
+      },
+      "flags": [
+       "ward_second_book"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ward_blowback",
+   "when": "watch",
+   "title": "BOTH WALLS HAVE BEEN TOLD",
+   "text": "He has a wire to both batteries. He has mended people on both walls for twelve years, and they think the world of him. Last night he rang them up, one after the other, and told them that a hull has been upsetting his patients.\n\nHe did not ask them to do anything. They have thought of it by themselves. The first ranging shot comes down a hull's length ahead of us, and the second a hull's length behind.",
+   "requires": [
+    "ward_spoiled"
+   ],
+   "voices": [
+    {
+     "who": "okafor",
+     "favours": 0,
+     "text": "I can put us on his line. He will pick up. He always picks up."
+    },
+    {
+     "who": "brandt",
+     "favours": 1,
+     "text": "They're only gunners. They're aiming where they've been told somebody rude is. Let me walk her sideways."
+    }
+   ],
+   "options": [
+    {
+     "label": "RING HIM, AND SAY THAT YOU ARE SORRY",
+     "hint": "-4 coolant, +2 stress",
+     "text": "'It's quite all right,' he says. 'Everybody finds it upsetting, the first time. They're all asleep now.' The guns stop within a minute. Behind his voice, before he hangs up, there are forty people who are not asleep at all.",
+     "requires": [
+      "coolant>=4"
+     ],
+     "effects": {
+      "coolant": -4,
+      "crew": {
+       "stress": 2
+      },
+      "flags": [
+       "ward_sorry"
+      ]
+     }
+    },
+    {
+     "label": "TAKE IT, AND WALK",
+     "hint": "-5 hull",
+     "text": "Three hits, all on the side that was towards the hospital. Nobody shoots back. It would be difficult to say at whom.",
+     "effects": {
+      "hull": -5,
+      "flags": [
+       "ward_shelled"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

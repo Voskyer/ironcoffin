@@ -1513,6 +1513,74 @@
       "reply": "I'll send Ashdown, with her scale."
     },
     {
+      "id": "bt_ward_kept",
+      "deck": 2,
+      "kind": "banter",
+      "requires": [
+        "ward_kept",
+        "!ward_cut"
+      ],
+      "weight": 5,
+      "text": "Medbay. The surgeon has rung again. He says good morning, and he would like to know if we are all still here. What do I tell him?",
+      "reply": "Tell him yes. Every time."
+    },
+    {
+      "id": "bt_ward_brace",
+      "deck": 3,
+      "kind": "banter",
+      "who": "reyes",
+      "requires": [
+        "ward_brace"
+      ],
+      "weight": 4,
+      "text": "Reyes. I've done the port rams, and the starboard rams, and then I did the port ones again. I'm not tired. Should I be tired?",
+      "reply": "Sit down anyway. That's an order."
+    },
+    {
+      "id": "bt_ward_cut",
+      "deck": 2,
+      "kind": "banter",
+      "requires": [
+        "ward_cut"
+      ],
+      "weight": 3,
+      "text": "Deck 2. It's gone four and nothing's rung. We were all awake for it. We thought that you should know that nothing rang.",
+      "reply": "Good. Go to sleep, all of you."
+    },
+    {
+      "id": "bt_ward_ended",
+      "deck": 3,
+      "kind": "banter",
+      "requires": [
+        "ward_ended"
+      ],
+      "weight": 4,
+      "text": "Deck 3. We've been saying one of the names each morning. Just one. We've got as far as the brothers. Is that all right?",
+      "reply": "Yes. Say them both on the same day."
+    },
+    {
+      "id": "bt_ward_freed",
+      "deck": 2,
+      "kind": "banter",
+      "requires": [
+        "ward_freed"
+      ],
+      "weight": 4,
+      "text": "Medbay. The surgeon wants to know who is winning. The nine of them have asked him again. He says that he can't very well make it up.",
+      "reply": "Tell them: nobody. They'll have guessed."
+    },
+    {
+      "id": "bt_ward_spoiled",
+      "deck": 1,
+      "kind": "banter",
+      "requires": [
+        "ward_spoiled"
+      ],
+      "weight": 4,
+      "text": "Deck 1, at the radio. There's a small signal on the surgeon's wire. Three short, three long, three short. It has been going since we left. Do I log it?",
+      "reply": "Log it. Every time you hear it."
+    },
+    {
       "id": "bt_dark_knock",
       "deck": 1,
       "kind": "banter",

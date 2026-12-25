@@ -143,6 +143,7 @@ public partial class ScreenshotTool : Node
         if (OS.GetCmdlineUserArgs().Contains("--mercy-only")) { await MercyShots.Run(main, t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--rooms-only")) { await RoomShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--plans-only")) { await PlanShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
+        if (OS.GetCmdlineUserArgs().Contains("--ward-only")) { await WardShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--dark-only")) { await DarkShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (DarkShots.Full) { await DarkShots.Cap(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
         if (OS.GetCmdlineUserArgs().Contains("--map-only")) { await MapShots.Run(t, Shot); SaveGame.Delete(); App.I.Quit(); return; }
@@ -244,7 +245,7 @@ public partial class ScreenshotTool : Node
     {
         // a walk through one thing alone does not wait for the pictures of everything on the way to it
         if (OS.GetCmdlineUserArgs().Contains("--map-only") && !name.StartsWith("map_")) return;
-        if (OS.GetCmdlineUserArgs().Contains("--dark-only") && !name.StartsWith("dark_") || DarkShots.Full && !name.StartsWith("cap_")) return;
+        if (OS.GetCmdlineUserArgs().Contains("--ward-only") && !name.StartsWith("ward_") || OS.GetCmdlineUserArgs().Contains("--dark-only") && !name.StartsWith("dark_") || DarkShots.Full && !name.StartsWith("cap_")) return;
         if (OS.GetCmdlineUserArgs().Contains("--rooms-only") && !name.StartsWith("room")) return;
         if (OS.GetCmdlineUserArgs().Contains("--gunnery-only") && !name.StartsWith("gun_")) return;
         if (OS.GetCmdlineUserArgs().Contains("--mercy-only") && !name.StartsWith("mercy_")) return;

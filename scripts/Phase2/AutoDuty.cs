@@ -53,7 +53,7 @@ public static class AutoDuty
             "radio" => s.SilentRunning ? 0f : 45f,
             "terminal" => s.Dark ? 62f : 40f, // with A.E.G.I.S. out, whoever sits here is what keeps the log and trims the core
             "wartable" => fight ? 70f : 30f,
-            "replicator" => s.SilentRunning || s.AtStations || s.Pucks < 1f ? 0f : s.Rations < s.Living.Count() * 2f ? 85f : s.Rations < s.Living.Count() * 4f ? 50f : 0f,
+            "replicator" => s.SilentRunning || s.AtStations || s.Pucks < 1f ? 0f : s.Rations < Supply.Table(s) * 2f ? 85f : s.Rations < Supply.Table(s) * 4f ? 50f : 0f,
             "medbay" => s.AtStations ? Mathf.Max(60f, Medical(s)) : Medical(s),
             "reactor" => s.GaugeHeat >= CrisisHeat ? 100f : s.GaugeHeat >= ManHeat ? 40f + s.GaugeHeat / 2f : 0f,
             "coolant" => s.Coolant <= 0f || s.GaugeHeat < CoolantHeat ? 0f : s.GaugeHeat >= CrisisHeat ? 98f : 60f,

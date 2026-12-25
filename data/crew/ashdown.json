@@ -191,6 +191,10 @@
       "Seven parts in ten. I had worked it out as seven point one, from the balance and the belts. I am not pleased to have been right.",
       "Dr. Rook has given me his notebook. All of it. The figures are quite accurate. They always were, he only kept them to himself. We are both rather lost for something to argue about."
     ],
+    "ward": [
+      "{if ward_ended|I have been over it a dozen times, and it was right each time. I had hoped that it would get to be less often.}{if ward_freed|You let him find it by himself. I have been thirty years at my trade, Commander, and I've seen that done properly perhaps twice.}{if ward_kept|I shall go on doing my work. I would like you to know that I look at that cupboard, whenever I open it, and that I'm going to go on looking.}{if ward_spoiled|I would have said the same to him. I'd have said it louder. It is a pity that being right isn't any use to them.}{if ward_left|I don't need you to have done something, Commander. I need you not to tell me that there was nothing there.}",
+      "He isn't mad. I keep being asked. He made one mistake, when he was tired, and then he built a hospital round it so that he would never have to look at it. I've treated a great many people for less."
+    ],
     "silence": [
       "I slept without putting the chair against the door. I noticed that only this morning.",
       "Everybody is talking a little too loudly. It will pass. They are finding out how big the room is."

@@ -634,6 +634,7 @@
         }
       ],
       "after": [
+        "ward_last_door",
         "empty_line",
         "reels_ours",
         "reels_stop",
@@ -653,6 +654,9 @@
         "The roll says YARD 12, and that we are not to go home to it.",
         "So we are going to go and look. That is all. It is where she was built. The drop came at the usual hour.",
         "Nobody has given us a date to be there by. It has been put to the table, and the table says: soon."
+      ],
+      "first": [
+        "ward_call"
       ]
     },
     {

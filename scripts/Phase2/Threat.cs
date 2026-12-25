@@ -30,7 +30,7 @@ public sealed partial class TankSim
         {
             if (_hushed == Watch) { _hushed = -1; return; }
             if (AtStations || StandingDown || March.Mission is { Peaceful: true }) return; // nothing hunts them yet
-            if (Roll() >= ContactChance * March.RiskFactor) return;
+            if (Roll() >= ContactChance * March.RiskFactor * Ward.Risk(this)) return;
             t.Active = true;
             t.Distance = 80f + (float)Roll() * 20f;
             t.Bearing = (float)(Roll() * 360.0);

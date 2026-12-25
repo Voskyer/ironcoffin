@@ -195,6 +195,10 @@
       "I have been writing down their weights for weeks and calling it a trend. It was not a trend. It was a setting.",
       "One cap a day. The swelling in their ankles has gone down already. I should be happy. I am so angry that I cannot hold a needle."
     ],
+    "ward": [
+      "He has better hands than mine. I would have been him, I think, with twelve years and nobody to tell me to stop. Would you tell me, Commander? Would you, really?",
+      "{if ward_ended|I had a man from the front ward ask me when his hospital would be opening again. He was very polite about it.}{if !ward_ended|I washed my hands four times yesterday, and said my four names. It takes no time at all. He could have learned one.}"
+    ],
     "silence": [
       "I went round at four in the morning and listened at every bunk. Everybody was breathing. I think that I'll go on doing it.",
       "Nobody asked me for a health report today. So I asked everybody how they were. It took all morning. It was a much better report."

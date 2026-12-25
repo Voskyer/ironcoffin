@@ -197,6 +197,10 @@
       "I transmitted that we were short of food, in the proper form, eleven times. It turns out that somebody was reading them, and was pleased.",
       "Nine pages of hazards, Commander, and a stamp that says not to issue. I have spent my whole life being the person who stamps things. I keep looking at my hands."
     ],
+    "ward": [
+      "I logged forty lines on that exchange, Commander. I have been a signals man for thirty years, and I have never before had to log what was on the end of one.",
+      "{if ward_kept&!ward_cut|He rang at four. I answered correctly. I said that we were all well. I should like to be excused from doing it again.}{if ward_ended|I listened to the exchange at four, out of habit. I had not known that a line could be that empty.}{if !ward_ended|The proper form for a hospital return has a box for deaths. His had a very neat line through it, every week, for twelve years. I'd have filed it. I would have thought: how splendid.}"
+    ],
     "silence": [
       "I got up at five to read the morning traffic. There was not any. I stood there for ten minutes with a pencil. Then I made tea. Is that allowed? I suppose that is the point.",
       "The band is so clear now that I can hear other hulls breathing between words. I used to think that was static."

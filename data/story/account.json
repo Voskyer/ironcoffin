@@ -455,6 +455,43 @@
         "also": [
           {
             "requires": [
+              "ward_ended"
+            ],
+            "text": "We turned forty people off at Medical Post 7, by name. There were two hundred more in the front ward."
+          },
+          {
+            "requires": [
+              "ward_freed"
+            ],
+            "text": "At Medical Post 7 the surgeon asked forty people what they wanted, and did it."
+          },
+          {
+            "requires": [
+              "ward_kept",
+              "ward_cut"
+            ],
+            "text": "We took the surgeon's medicine for a while, and then we cut his wire. The forty are where they were."
+          },
+          {
+            "requires": [
+              "ward_kept"
+            ],
+            "text": "We took the surgeon's medicine, and shut the door on forty people who were awake."
+          },
+          {
+            "requires": [
+              "ward_spoiled"
+            ],
+            "text": "We told the surgeon what he was. It did not help the forty."
+          },
+          {
+            "requires": [
+              "ward_left"
+            ],
+            "text": "There is a door with frost on it on the Steps. We know what is behind it, or could have."
+          },
+          {
+            "requires": [
               "keepers_heard"
             ],
             "text": "We listened to fourteen voices, one peg an hour."

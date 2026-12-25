@@ -193,6 +193,10 @@
       "I thought I was just always hungry because I'm young. Everybody told me that. It was nice to have a reason.",
       "If they knew about the tar. If it was on page one. Then we didn't fall in, did we? We were dropped."
     ],
+    "ward": [
+      "He asked them every night if it hurt, and then he told them that it didn't. My mum used to do that with splinters. That's what I can't get round. It's what you do.",
+      "{if ward_ended|I've started waking up at four. It's dead quiet. I lie there and I listen to it being quiet.}{if !ward_ended|I've started waking up at four. I lie there and I count us. I get the right number every time, and then I do it again.}"
+    ],
     "silence": [
       "Nobody said good morning to me on the slip. So I said it to Reyes. Reyes said it back. That's, um. That's all. I just wanted to tell somebody.",
       "I read the needle myself now. Every hour. I write it on the wall. I'm really good at it, Commander."

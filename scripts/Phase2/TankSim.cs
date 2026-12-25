@@ -165,9 +165,10 @@ public sealed partial class TankSim
     {
         if (Staffed("replicator") && !SilentRunning && Pucks >= 1f)
         {
-            Pucks -= 1f;
-            Rations += 2f;
-            Water += 1f; // the condenser runs off the same heat
+            float fed = Mathf.Floor(Supply.Hopper(this)); // the second hopper, when there are enough of them to need it
+            Pucks -= fed;
+            Rations += 2f * fed;
+            Water += fed; // the condenser runs off the same heat
         }
         if (Staffed("hullhatch") && Hull < 100f) Hull = Mathf.Min(100f, Hull + 5f);
     }

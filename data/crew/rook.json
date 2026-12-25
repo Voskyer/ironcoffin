@@ -191,6 +191,10 @@
       "I have looked at that card with my name on it every hour since. The ink is a rather nice blue.",
       "I weighed everything today, in front of Dr. Ashdown, and said each number out loud. It is astonishing how much there is, when nobody puts any of it in his pocket."
     ],
+    "ward": [
+      "{if rook_turned|I wanted those notes. I stood there and I wanted them. I only mention it because somebody ought to keep an eye on me this week.}{if !rook_turned|It works, you know. Everybody keeps leaving that out. It is an abomination, and it works, and in a hundred years somebody will find it out again without us.}",
+      "Nobody checked his work. That's what he said. I had a scale beside me with Dr. Ashdown's eye on it, and I resented every gram. I don't believe that I shall any more."
+    ],
     "silence": [
       "I had a finding this morning, and nobody to file it with. So I told the galley. Pereira asked a better question than the Office of Provision ever has.",
       "I always thought of it as the mission having a voice. It was only a voice. The mission was in the trays."

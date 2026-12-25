@@ -49,6 +49,9 @@ public static class SaveSoakTests
         if (s.Vetting.Waiting == null) s.Vetting.Meet(LabData.Person("dray")).Options[0].Apply();
         s.Vetting.Begin(Probe.Notes); s.Vetting.Begin(Probe.Scan);
         string lab = Json.Stringify(s.Lab.Capture());
+        // and the surgeon's wire is up (v0.33): kept, his brace in Reyes's shoulder, a bed being made
+        s.Story.Flags.UnionWith(new[] { "ward_met", "ward_kept", "ward_done", "ward_brace" });
+        s.Story.Schedule("ward_new_bed", s.Day + 1);
         Check($"saves ({who}): written", SaveGame.Write(t), SaveGame.LastError);
         string first = Text();
         var disk = SaveGame.Read();
@@ -71,6 +74,7 @@ public static class SaveSoakTests
             string.Join(",", s2.Passengers.OrderBy(x => x)) == guests && string.Join(",", s2.Passengers.OrderBy(x => x).Select(x => $"{s2.SpiritOf(x):0.##}")) == spirits
             && s2.GuestFood == s.GuestFood && s2.GuestWater == s.GuestWater, $"{guests} / {spirits}");
         Check($"saves ({who}): bench, freezer, menu, taste and the person in the cage are as they were", Json.Stringify(s2.Lab.Capture()) == lab && s2.Lab.OnBench != null && s2.Vetting.Waiting != null && s2.Vetting.Running == Probe.Scan, lab);
+        Check($"saves ({who}): the arrangement with the surgeon stands, and what is still to come of it", Ward.End(s2) == WardEnd.Kept && s2.Story.Has("ward_brace") && s2.Story.Due.Any(d => d.id == "ward_new_bed"));
         Check($"saves ({who}): the same doors are open", string.Join(",", TankLayout.Doors.Where(d => Rooms.Open(s2, d.id)).Select(d => d.id)) == doors, doors);
 
         Check($"saves ({who}): saved again", SaveGame.Write(t2), SaveGame.LastError);

@@ -77,7 +77,7 @@ public sealed partial class TankSim
         var m = March;
         int owed = m.Mission.Least - m.Met;
         bool sure = owed > 0 && m.WatchesLeft <= owed + 1 || !m.Down; // what takes her down does not wait for the dice
-        if (Roll() >= ground.Risk * m.RiskFactor * (m.Calm > 0 ? 0.35f : 1f) && !sure) return;
+        if (Roll() >= ground.Risk * m.RiskFactor * Ward.Risk(this) * (m.Calm > 0 ? 0.35f : 1f) && !sure) return;
         var met = RouteData.Encounters.FirstOrDefault(e => !m.Down && e.Id == m.Mission.Lure) ?? m.Mission.First.Where(id => !m.Used.Contains(id)).Select(id => RouteData.Encounters.First(e => e.Id == id)).FirstOrDefault()
             ?? StoryData.Pick(this, RouteData.Encounters.Where(e => Belongs(e) && !m.Used.Contains(e.Id) && (e.Ground.Length == 0 || e.Ground.Contains(ground.Id)) && !(e.Kind == "enemy" && Threat.Active) && e.Fits(this)));
         if (met == null) return;

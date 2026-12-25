@@ -197,6 +197,10 @@
       "I've been patching this hull on two hundred grams a day, and there was a bakery on tracks going round and round the dry shelf. Give me a minute. Give me an hour.",
       "Whoever built that rig oiled everything twice. Twenty years with nobody on her, and she's still in gear. I'd have liked to meet them."
     ],
+    "ward": [
+      "Those arms were good work. I hate that. I want the person who made them to be bad at it.",
+      "{if ward_brace|It doesn't ache. I keep waiting for it to ache. Last night I poked it, to see.}{if !ward_brace|I went over our own props last night, every one, with a lamp. They're steel. I knew that they were steel. I just wanted to look.}"
+    ],
     "silence": [
       "I do the pumps by hand at six, noon and six. My arm hurts. It's my arm, though.",
       "You can hear her now. The hull, I mean. There was always a hum on top. She creaks like an old boat."

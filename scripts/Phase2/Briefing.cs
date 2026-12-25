@@ -24,7 +24,7 @@ public sealed partial class Briefing
     {
         "hunger", "thirst", "hygiene", "fatigue", "health", "grudge", "favoured", "shorted", "impact", "comms", "rescued", "came_back", "exiled", "hatch",
         "scope", "radio", "steward", "golems", "golems_asleep", "golems_found", "reactor", "dark", "friction", "obeyed", "defied", "track_system", "track_defiant",
-        "cantor", "warden", "theft", "first_meal", "graveyard", "ally", "ally_gone", "mission_over", "ambush", "blind", "ledger", "uniform", "vault", "old_crew", "guests", "menu", "drift", "recruit", "rig", "silence",
+        "cantor", "warden", "theft", "first_meal", "graveyard", "ally", "ally_gone", "mission_over", "ambush", "blind", "ledger", "uniform", "vault", "old_crew", "guests", "menu", "drift", "recruit", "rig", "ward", "silence",
     };
     public readonly List<BriefingLine> Lines = new();
     /// <summary>What the Commander is thinking while the others talk.</summary>
@@ -94,6 +94,7 @@ public sealed partial class Briefing
         if (night.Contains("guests")) yield return ("guests", 81f + Cares("Every life counts", "Fair shares for all"));
         if (night.Contains("drift")) yield return ("drift", 79f + Cares("The scale does not flatter", "The mission outlives us", "Fair shares for all"));
         if (night.Contains("rig")) yield return ("rig", 83f + Cares("Fair shares for all", "Every life counts", "The scale does not flatter"));
+        if (night.Contains("ward")) yield return ("ward", 87f + Cares("Every life counts", "The scale does not flatter", "The mission outlives us", "Command buries its mistakes"));
         if (night.Contains("silence")) yield return ("silence", 88f + Cares("Orders are sacred", "Machines don't lie", "Command abandoned us"));
         if (night.Contains("menu")) yield return ("menu", 58f + Cares("Fair shares for all"));
         if (_sim.Vetting.Waiting != null) yield return ("recruit", 72f + Cares("The scale does not flatter", "Every life counts"));

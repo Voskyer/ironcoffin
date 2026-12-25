@@ -1,0 +1,32 @@
+{
+ "_readme": "v0.33. The surgeon of Medical Post 7, for `survivor:lascelles=..` and THE ACCOUNT.",
+ "survivors": [
+  {
+   "id": "lascelles",
+   "name": "Surgeon-Major Ivo Lascelles",
+   "circle": 7,
+   "who": "The surgeon of Medical Post 7",
+   "met": [
+    [
+     "ward_met"
+    ]
+   ],
+   "aboard": [],
+   "left": [
+    [
+     "ward_freed"
+    ]
+   ],
+   "lost": [
+    [
+     "ward_ended"
+    ]
+   ],
+   "says": {
+    "met": "Ivo Lascelles still rings all of them at four in the morning.",
+    "left": "Ivo Lascelles keeps two books now, and somebody checks his work.",
+    "lost": "Ivo Lascelles went back to his front ward with no current. Nobody has seen the red lamp since."
+   }
+  }
+ ]
+}
