@@ -190,6 +190,14 @@
     "recruit": [
       "That's one plate and one cup a day, starting from now. I'm not saying no. I'm saying that somebody has to say the number.",
       "I went through their pockets while they slept. String, a button, half a biscuit. They had saved half a biscuit. All right."
+    ],
+    "rig": [
+      "I keep the stores book. For all this time I have divided too little by too many, and lain awake over the remainder. Somebody had written the remainder down for me before we were born.",
+      "Forty-one kilos off one rack. I weighed it three times. Then I locked it up, and then I unlocked it again, and I felt foolish."
+    ],
+    "silence": [
+      "No audit this morning. I did one anyway. It balances. It has never balanced before.",
+      "I had a whole speech ready about the quota. There is no quota. I said it to the flour."
     ]
   },
   "requests": [
@@ -568,6 +576,10 @@
     "hel_deep": [
       "They dropped the stores before we fell. Enough for the trench, to the tin. Somebody packed for where we are now.",
       "I counted us in and I am counting us down. So far the number is the same. I intend to keep it so."
+    ],
+    "silence": [
+      "I was the quartermaster of somebody else's lie. Now I am only a quartermaster. It is a smaller job. I like it more.",
+      "People take what they need, and they write it down. I thought that there would be thieves. There was one spoon."
     ]
   }
 }

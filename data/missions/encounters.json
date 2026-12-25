@@ -295,7 +295,7 @@
       "text": "Compass, gyro, depth and three gauges that have nothing to do with direction all swing the same way and stay there. They are pointing at the lift shaft.",
       "voices": [
         { "who": "reyes", "favours": 0, "text": "It is a stray field. It is a stray field because I say it is. Let me earth the shaft." },
-        { "who": "kessler", "favours": 1, "text": "Log it, walk out of it, and do not tell the terminal which way they pointed." },
+        { "who": "kessler", "favours": 1, "text": "Log it, walk out of it, and do not put in any report which way they pointed." },
         { "who": "novak", "favours": 0, "text": "I am not going in the lift until somebody does something about the lift." }
       ],
       "options": [

@@ -13,7 +13,7 @@ public partial class RoutePanel : CanvasLayer
     UiRoot _root;
     public RouteView View { get; private set; }
     public PanelContainer Sheet { get; private set; }
-    Label _title, _status, _legs, _sum, _tip, _crewHead;
+    Label _title, _under, _status, _legs, _sum, _tip, _crewHead;
     VBoxContainer _crew;
     Button _safe, _short, _commit, _close;
     string _heard = "";
@@ -43,7 +43,7 @@ public partial class RoutePanel : CanvasLayer
         _status.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         head.AddChild(_title); head.AddChild(UiKit.Spacer()); head.AddChild(_status);
         v.AddChild(head);
-        v.AddChild(UiKit.Label(RouteData.Line("map"), 11, UiKit.PhosphorDim));
+        v.AddChild(_under = UiKit.Label("", 12, UiKit.AmberDim));
         v.AddChild(UiKit.Chevrons(6f));
 
         var body = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -102,8 +102,11 @@ public partial class RoutePanel : CanvasLayer
         var m = s.March;
         if (m.Map is not { } map) return;
         View.March = m;
+        View.Beside ??= () => Rig;
         (View.Motion, View.Into, View.Walk) = (Tank.Motion, Tank.Cycle.RoadPart, Tank.Walk);
-        _title.Text = $"{m.Mission.Code}: {m.Mission.Title}{(m.Mission.Layer > 0 ? $"   {m.Depth}   ORTHO REPLY {m.Reply} MIN" : "")}";
+        _title.Text = $"{m.Mission.Code}: {m.Mission.Title}";
+        // the depth and the reply have a line of their own: beside a long title they pushed FOLD THE MAP off the screen
+        _under.Text = $"{(m.Mission.Layer > 0 ? $"{m.Depth}  //  {(s.Dark ? Shutdown.Line("hud_link") : $"ORTHO REPLY {m.Reply} MIN")}  //  " : "")}{RouteData.Line("map")}";
         bool held = HullMotion.HeldSilent(s);
         _status.Text = held ? $"SILENT RUNNING: HULL HELD STILL{(Tank.Planning ? "  [SPACE] RESTORES POWER" : "")}" : $"{m.Status(s, HullMotion.Force(Tank.Motion) > 0f)}   {m.Km} KM WALKED";
         _status.AddThemeColorOverride("font_color", held ? UiKit.Alarm : UiKit.Phosphor);
@@ -121,6 +124,9 @@ public partial class RoutePanel : CanvasLayer
         _close.Text = opening ? "DECIDE LATER [ENTER]" : "[ENTER] FOLD THE MAP";
         _tip.Text = live ? RouteData.Line("live") : Tip(m, map);
     }
+
+    /// <summary>The old science rig, still crawling along beside the first road of the Salt Cistern once she has been seen (v0.32).</summary>
+    (float, string, string)? Rig => Tank.Sim.Story.Has("rig_seen") && Tank.Sim.March.MissionId == "salt_cistern" ? (0.62f, "map/rig", "SD-4") : null;
 
     /// <summary>What is known about the place under the pointer, or how to use the map.</summary>
     string Tip(March m, RouteMap map)

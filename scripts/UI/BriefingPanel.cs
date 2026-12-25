@@ -35,7 +35,10 @@ public partial class BriefingPanel : CanvasLayer
         v.AddChild(UiKit.Chevrons(6f));
         _cards = new VBoxContainer();
         _cards.AddThemeConstantOverride("separation", 5);
-        v.AddChild(_cards);
+        _cards.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        _list = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        _list.AddChild(_cards);
+        v.AddChild(_list);
         _prompt = UiKit.Label("", 13, UiKit.PhosphorDim);
         v.AddChild(_prompt);
         _replies = new VBoxContainer();
@@ -48,6 +51,9 @@ public partial class BriefingPanel : CanvasLayer
         v.AddChild(_done);
     }
 
+    ScrollContainer _list;
+    Control _front, _seen;
+
     BriefingLine Active => _picked is { Answered: false } ? _picked : Tank.Cycle.Briefing.Current;
 
     public override void _Process(double delta)
@@ -56,6 +62,7 @@ public partial class BriefingPanel : CanvasLayer
         _root.Visible = show;
         if (!show) { _shownKey = ""; _picked = _heard = null; return; }
         if (_words != null && IsInstanceValid(_words)) _words.VisibleCharacters = _heard != null && Tank.VoiceOf(_heard.Who) is { On: true } voice ? voice.Said + 1 : -1;
+        FitList();
         var b = Tank.Cycle.Briefing;
         string key = $"{Tank.Sim.Day}/{b.Unanswered}/{b.Lines.IndexOf(Active)}";
         if (key == _shownKey) return;
@@ -65,13 +72,27 @@ public partial class BriefingPanel : CanvasLayer
         Rebuild(b);
     }
 
+    /// <summary>The list is as tall as it needs to be, up to what the answers leave free; with a full house it scrolls and stays on whoever is speaking.</summary>
+    void FitList()
+    {
+        float need = _cards.GetCombinedMinimumSize().Y, free = _list.GetParent<Control>().Size.Y - _replies.GetCombinedMinimumSize().Y - 150f;
+        _list.CustomMinimumSize = new Vector2(0, Mathf.Clamp(need, 60f, Mathf.Max(120f, free)));
+        if (_front != null && IsInstanceValid(_front) && _front != _seen && _front.Size.Y > 0f) { _list.EnsureControlVisible(_front); _seen = _front; }
+    }
+
     void Rebuild(Briefing b)
     {
         _title.Text = Tank.Sim.StandingDown ? $"{Tank.Sim.DayLabel}  -  STAND-DOWN AT THE GALLEY TABLE" : $"{Tank.Sim.DayLabel}  0630  -  BREAKFAST IN THE GALLEY";
         foreach (var c in _cards.GetChildren().Concat(_replies.GetChildren())) c.QueueFree();
         var active = Active;
         if (b.Thought != "") _cards.AddChild(Wrapped($"(You, over the rim of the mug: {b.Thought})", 12, UiKit.AmberDim, Width - 60));
-        foreach (var line in b.Lines) _cards.AddChild(Card(line, line == active));
+        _front = null;
+        foreach (var line in b.Lines)
+        {
+            var card = Card(line, line == active);
+            _cards.AddChild(card);
+            if (line == active) _front = card;
+        }
         if (b.Lines.Count == 0)
             _cards.AddChild(Wrapped("You pour one coffee and sit down at a table built for ten. Nobody else made it aboard.", 14, UiKit.Phosphor));
 

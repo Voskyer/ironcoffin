@@ -68,6 +68,7 @@ public static class Conditions
             "radar_jammed" => s.RadarJammed,
             "alone" => s.Alone,
             "lift_fixed" => s.Lift.Fixed,
+            "steward_link_cut" => s.StewardLinkCut,
             _ => s.Story.Has(c),
         };
     }

@@ -14,7 +14,7 @@ public sealed partial class TankSim
     public int WatchesPerDay => WatchNames.Length;
 
     // Vital stats (0-100)
-    public float Power = 100f, Noise = 25f, Heat = 35f, Hull = 100f, Compliance = 60f, Cold;
+    public float Power = 100f, Noise = 25f, Heat = 35f, Hull = 100f, Cold;
     // Stores
     public float Rations = 9, Water = 9, Pucks = 4, Coolant = 30, Shells = 2, Medkits = 1, Batteries, Tapes, Ammo, Rifles, SpareParts;
     /// <summary>Cutting fuel: bottles for the torch that opens sealed doors.</summary>
@@ -141,7 +141,7 @@ public sealed partial class TankSim
 
     void ResolveReactor()
     {
-        float d = Staffed("reactor") || StandingDown ? -12f : (SilentRunning ? 5f : 12f) * (RoundsIn(Zone.Engineering) ? 0.5f : 1f); // rounds halve the drift
+        float d = Staffed("reactor") || StandingDown ? -12f : ((SilentRunning ? 5f : 12f) + ManualDrift) * (RoundsIn(Zone.Engineering) ? 0.5f : 1f); // rounds halve the drift
         if (Staffed("coolant") && Coolant > 0f) { d -= 12f; Coolant = Mathf.Max(0f, Coolant - 5f); }
         Heat = Mathf.Clamp(Heat + d, 20f, 120f);
         if (Heat >= 100f)

@@ -1,0 +1,86 @@
+{
+  "_readme": "v0.32. The words of the shutdown that are not on a card: what each person says as they vote (`ballot`: out / stay, one line each for everybody who can be aboard), how the count is read out, the page that goes into the ship's book, and what the empty place on Deck 1 is called afterwards. Read by Phase2/Shutdown.cs. %OUT% and %STAY% are counts in words.",
+  "shutdown": {
+    "tally_out": "The bowl goes round: %OUT%, %STAY%.",
+    "tally_even": "The bowl goes round twice, because the first count cannot be right. It is: %OUT%, %STAY%.",
+    "tally_stay": "The bowl goes round: %STAY%, %OUT%.",
+    "with_them": "It is what most of them asked for.",
+    "against_them": "It is not what most of them asked for. They get up and come with you anyway.",
+    "over": "The terminal is dark. Nobody is sending orders to this hull, and nobody is counting. What it did in the night is done by hand from now on: keep somebody in ENGINEERING, or on the log on Deck 1.",
+    "nobody_to_ask": "There is nobody at the terminal to ask",
+    "page_title": "THE NIGHT WE TOOK OUT THE TERMINAL",
+    "page_aegis_clean": "Eight drawers, in the order on the sheet, every wire tagged. It bluffed, and bargained, and asked us not to. We did not believe the first, or take the second. The third was hard. Nobody was hurt.",
+    "page_aegis_scarred": "Eight drawers, in the order on the sheet. It was believed at least once on the way, and each time it moved something. Some of the wires have a question mark on the tag.",
+    "page_aegis_torn": "We took hold of the cables and pulled. It was quick. We do not know what half of them were for.",
+    "page_claim": "",
+    "page_note": "There is no second version of this page. Nobody else was there to write one.",
+    "log_source": "OUR OWN LOG, KEPT BY HAND",
+    "view_title": "SERVICE PANEL, DECK 1",
+    "view_drawer": "DRAWER %N% OF 8",
+    "view_hint": "[E] or click: read on    [1]-[5]: choose",
+    "view_continue": "GO ON  [ENTER]",
+    "lamps": [
+      "LINK",
+      "DOORS",
+      "AIR",
+      "STORES",
+      "COUNTER",
+      "VOICE",
+      "MEMORY",
+      "LENS"
+    ],
+    "plate": "DECK LOG",
+    "plate_sub": "KEPT BY HAND. NO SENDER.",
+    "log_empty": "Nothing came in the night. Nothing is going to. Somebody has written the day at the top of the page, and underlined it.",
+    "log_notes": "NOTES FROM THE NIGHT",
+    "log_none": "No order. There is nobody to send one.",
+    "hud_link": "LINK CUT",
+    "hud_hand": "BY HAND: LOG KEPT",
+    "hud_drift": "BY HAND: NOBODY AT THE CORE OR THE LOG",
+    "claim": "NOBODY SAYS",
+    "station": "DECK LOG",
+    "station_hint": "The terminal stood here. Whoever keeps the log reads the core by hand.",
+    "ballot": {
+      "okafor": {
+        "out": "I read out what it printed every morning, and I read it well, and they believed me. I should like to stop.",
+        "stay": "It is a voice, Commander. When there is a voice, there is somebody to be angry with. I do not know what I would do with a silence."
+      },
+      "brandt": {
+        "out": "I'd have done it on day one with a crowbar. I'll do it your way, in order. But I'll be holding the crowbar.",
+        "stay": "I hate the thing. But it's what tells the core when to stop. I'm not proud. I'd like to wake up tomorrow."
+      },
+      "reyes": {
+        "out": "Eight drawers, and I've oiled every runner. I can run the pumps. I've always run the pumps. It only ever took the credit.",
+        "stay": "I know what it does in the night. Little things. Two degrees here, a valve there. Somebody will have to get up and do that, and it'll be me."
+      },
+      "tanaka": {
+        "out": "It knew that they were starving. It had my own figures. It said thank you for them.",
+        "stay": "It listens to them breathe at night. I have seen the needle move. I'm afraid of it, and I'm afraid of a night when nothing is listening."
+      },
+      "volkova": {
+        "out": "I have its figures and I have mine. One of us has been stealing from this crew. Take it out.",
+        "stay": "It lies about the stores, yes. But the drops come. If the drops stop, whose hands will be out? Mine. I vote for the button."
+      },
+      "pereira": {
+        "out": "It told me for weeks that there wasn't any. I believed it. I stood there and told their faces that there wasn't any. Out.",
+        "stay": "I'm a coward, Commander, you know that. It's horrible, but it's always been there. Can't we only put a blanket over it?"
+      },
+      "novak": {
+        "out": "It said the core was at a hundred and twenty and I had my hand on it. I had my HAND on it. I don't want to be lied to by a wall.",
+        "stay": "What if it's only the one bit that's bad? What if we take it out and then find out what it was for?"
+      },
+      "kessler": {
+        "out": "I've had its line tapped since the drum was opened. I know what it says about us when we've gone to bed. Bean.",
+        "stay": "While it's talking, I know where it is. Take it out, and whoever is behind it will wonder why. I'd leave it in and listen."
+      },
+      "ashdown": {
+        "out": "Put it on a balance. What it gave us, and what it took. I have the figures here, but I think that everybody at this table can do it in their head.",
+        "stay": "Not because it is good. Because two of them are not sleeping, and tonight is not the night to take the last wall away. Ask me again in a week."
+      },
+      "rook": {
+        "out": "I signed four hundred cards for it in one afternoon. I should like to be there when it is asked to sign for itself.",
+        "stay": "It is the mission. I know what it has cost. I have the exact figures. If you turn it off, then all of that was only weight that people lost."
+      }
+    }
+  }
+}

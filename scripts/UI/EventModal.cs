@@ -12,6 +12,7 @@ public partial class EventModal : CanvasLayer
     PanelContainer _card;
     const float StripRoom = 172f;
     Label _title, _body, _watch;
+    TextureRect _picture;
     VBoxContainer _options, _voices;
     GameEvent _shown;
 
@@ -41,12 +42,14 @@ public partial class EventModal : CanvasLayer
         v.AddChild(UiKit.Chevrons(8f, CrtSkin.Blood2));
         _voices = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         _voices.AddThemeConstantOverride("separation", 4);
-        v.AddChild(_watch); v.AddChild(_title); v.AddChild(_body); v.AddChild(_voices); v.AddChild(_options);
+        _picture = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, CustomMinimumSize = new Vector2(620, 0), TextureFilter = CanvasItem.TextureFilterEnum.Nearest, MouseFilter = Control.MouseFilterEnum.Ignore };
+        v.AddChild(_watch); v.AddChild(_title); v.AddChild(_picture); v.AddChild(_body); v.AddChild(_voices); v.AddChild(_options);
     }
 
     public override void _Process(double delta)
     {
         var ev = Tank.Cycle.Phase == DayPhase.Event && !Tank.TripRunning ? Tank.Cycle.Current : null;
+        if (ev is { Drawer: > 0 }) ev = null; // behind the terminal it is ShutdownView that speaks
         _root.Visible = ev != null;
         if (ev != null) // a tall card slides up rather than cover the crew strip
         {
@@ -60,6 +63,8 @@ public partial class EventModal : CanvasLayer
         _watch.Text = $"{Tank.Sim.DayLabel}  //  {Tank.Cycle.WatchLabel}  //  THE DAY WAITS FOR YOU";
         _title.Text = ev.Title.ToUpper();
         _body.Text = ev.Body;
+        _picture.Visible = ev.Picture != "";
+        if (ev.Picture != "") { _picture.Texture = Core.Art.Tex(ev.Picture); _picture.CustomMinimumSize = new Vector2(620, 200); }
         foreach (var child in _options.GetChildren().Concat(_voices.GetChildren())) { child.GetParent().RemoveChild(child); child.QueueFree(); }
         _voices.Visible = ev.Voices.Count > 0;
         foreach (var said in ev.Voices) _voices.AddChild(VoiceRow(Tank.Sim, said, 620, said.Favours >= 0 ? $"WANTS {said.Favours + 1}" : "", UiKit.Amber));

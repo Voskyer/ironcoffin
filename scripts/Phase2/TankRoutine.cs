@@ -122,7 +122,9 @@ public partial class TankScene
         var station = StationById(id);
         var spots = station.Access.Concat(StationById("dining").Access).Select(p => GridPos.Of(Habitat, p)).ToList();
         if (CrewPoses.OwnPlace(c.Id, station) is { } own && !taken.Contains(GridPos.Of(Habitat, own))) return GridPos.Of(Habitat, own);
-        return spots.FirstOrDefault(p => !taken.Contains(p), spots[0]);
+        foreach (var p in spots) if (!taken.Contains(p)) return p;
+        // more people than beds and stools (up to CrewRoster.MaxAboard): a bedroll on the floor by the bunks, a mug held standing at the table
+        return GridPos.Of(Habitat, Decks[Habitat].Nearest(station.Access, p => taken.Contains(GridPos.Of(Habitat, p))));
     }
 
     /// <summary>Move every animation on by one tick (drawing only).</summary>

@@ -214,6 +214,21 @@
       "requires": [
         "layer>=2"
       ]
+    },
+    {
+      "id": "rig_far",
+      "grounds": [
+        "salt_cistern",
+        "vent_field"
+      ],
+      "shape": "rig",
+      "requires": [
+        "rig_seen"
+      ],
+      "title": "Something on tracks, with a garden on it",
+      "text": "A long low hull on four sets of tracks, axle deep in salt, with a crane folded over her back like an arm. Things are growing out of her roof lights. There is a number on her side, SD-4, and nobody has painted over it.",
+      "claim": "NO CREWED LABORATORY HAS EVER BEEN SENT TO HEL.",
+      "note": "Volkova says you could keep a family in the greenhouse. Then she says it again, more quietly."
     }
   ]
 }

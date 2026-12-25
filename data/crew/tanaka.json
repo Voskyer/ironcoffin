@@ -190,6 +190,14 @@
     "recruit": [
       "They're tired and underfed, and they've been standing in the cold. Whatever else they are can wait until after some soup.",
       "I like them. I should say that I always like them. Listen to Dr. Ashdown as well."
+    ],
+    "rig": [
+      "I have been writing down their weights for weeks and calling it a trend. It was not a trend. It was a setting.",
+      "One cap a day. The swelling in their ankles has gone down already. I should be happy. I am so angry that I cannot hold a needle."
+    ],
+    "silence": [
+      "I went round at four in the morning and listened at every bunk. Everybody was breathing. I think that I'll go on doing it.",
+      "Nobody asked me for a health report today. So I asked everybody how they were. It took all morning. It was a much better report."
     ]
   },
   "requests": [
@@ -572,6 +580,10 @@
     "hel_deep": [
       "Nobody was hurt in the fall. I keep saying it, because it is the only good news I have and I want it used.",
       "They ask me whether there is a way back up. I tell them that I am a medic. It is an answer, of a kind."
+    ],
+    "silence": [
+      "It used to count them in the night. I do it now, with a lamp and socks on. Pereira snores in two parts.",
+      "People keep coming to the medbay with nothing the matter with them. They only want somebody to say that they are all right. I say it. I have a lot of time for it now."
     ]
   }
 }

@@ -1,0 +1,568 @@
+{
+  "_readme": "v0.32. Aboard the land laboratory SECOND SPRING, one card leading to the next (`next`): the false warning, the lift and the borrowed voice, the hall of the loaf, the circular, Dr. Rook's card. Then order 58-STERILE on a card, and aegis_vote (events_dark.json). Each stage but the last two lets the Commander give it up. The office says what COMMAND knew and decided: it never says what ORTHO is, and the last four pages of the hazard list (Circles VI to IX) are cut out.",
+  "events": [
+    {
+      "id": "rig_again",
+      "when": "watch",
+      "title": "A METRE A MINUTE",
+      "text": "{if rig_left|She has caught us up. We stood still for a night and she did not. }The SECOND SPRING is alongside, tracks turning, her lamp level with our lower deck. If nobody does anything she will be past us by supper. The cargo lift comes down within a step of her loading door.",
+      "waits": [
+        "lift_fixed"
+      ],
+      "requires": [
+        "!rig_boarded",
+        "!rig_refused"
+      ],
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "That's twice. I'm not a man who believes in signs, but that's a very big one, and it's on tracks."
+        }
+      ],
+      "options": [
+        {
+          "label": "GO ABOARD HER THIS TIME",
+          "hint": "The cargo lift goes down. +2 stress",
+          "text": "You take the party down yourself. The terminal has started to print before the plate is off its pins.",
+          "outside": true,
+          "next": "rig_warning",
+          "effects": {
+            "crew": {
+              "stress": 2
+            }
+          }
+        },
+        {
+          "label": "LET HER GO",
+          "hint": "+4 compliance, +4 stress",
+          "text": "She goes by. It takes most of the day. Through her glass, all the way along, there is something pale growing right up against the panes. Nobody at the table says anything, and the soup is grey.",
+          "effects": {
+            "compliance": 4,
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "rig_refused"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rig_warning",
+      "when": "scene",
+      "title": "CLASS BLACK",
+      "text": "STOP. BIOLOGICAL HAZARD, CLASS BLACK, IN THE LAND LABORATORY SD-4. ALL HANDS LOST TO SPORES. AIR ABOARD IS FATAL IN NINETY SECONDS. ANY PERSON WHO BOARDS WILL NOT BE READMITTED TO THIS HULL.\n\nKessler brings it down to the lift herself, and holds it next to her own log. She read the plate at five to five and wrote it down. The warning about what our instruments found aboard is timed at ten past four. 'It found that out before we knew that there was anything to find,' she says.",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 0,
+          "text": "I had a swab on the end of the hook an hour ago, off her crane. It's clean. It's cleaner than our galley. Sorry, Gus."
+        },
+        {
+          "who": "rook",
+          "favours": 0,
+          "text": "There were eleven of them aboard her. I wrote out their cards. It said spores there as well. I'd like very much to know which of us was copying.",
+          "requires": [
+            "!rook_confined"
+          ]
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Ten past four, Commander. Keep both sheets."
+        }
+      ],
+      "options": [
+        {
+          "label": "MASKS ON. DOWN",
+          "hint": "-3 compliance",
+          "text": "Nobody argues. The plate drops. Above it the terminal goes on printing the same warning, once a minute, and each time there are more people dead in it.",
+          "next": "rig_lock",
+          "effects": {
+            "compliance": -3,
+            "alignment": -4,
+            "flags": [
+              "rig_warned"
+            ]
+          }
+        },
+        {
+          "label": "ASK FOR THE HAZARD SHEET FIRST",
+          "hint": "-3 compliance, -2 stress",
+          "text": "It prints for a long time. {survivor} reads it on the plate, by lamplight, and begins to laugh. It is the sheet for table salt. Somebody has gone through it and put SPORES wherever it said SALT. 'Avoid contact with eyes,' reads {survivor}. 'Well, that's fair.'",
+          "next": "rig_lock",
+          "effects": {
+            "compliance": -3,
+            "alignment": -4,
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "rig_warned",
+              "rig_salt"
+            ]
+          }
+        },
+        {
+          "label": "CALL IT OFF, AS ORDERED",
+          "hint": "+8 compliance, +20 rations. She will not be there again",
+          "text": "You bring them back up. Inside the hour a drop comes down next to the hull: twenty rations, labelled, still warm from somewhere. So there were rations. The SECOND SPRING goes on past us into the dark.",
+          "effects": {
+            "compliance": 8,
+            "alignment": 6,
+            "rations": 20,
+            "flags": [
+              "rig_refused"
+            ],
+            "cancel": [
+              "rig_again"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "rig_refused",
+              "source": "CIRCLE V, THE DRY SHELF",
+              "title": "Twenty rations, the same hour",
+              "text": "We were ordered off the science rig SECOND SPRING. We went. Twenty rations were dropped beside us within the hour, packed and labelled.",
+              "claim": "STORES ARE SHORT AT EVERY LEVEL. THE SHORTAGE IS NOBODY'S DECISION.",
+              "note": "They had them. They had them the whole time that we were on soup."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rig_lock",
+      "when": "scene",
+      "title": "YOUR OWN VOICE",
+      "text": "Halfway down, the lift stops dead. Over your heads the bolts of 3-D go home, all six of them, one after another, slowly. Then the lamps go. In the dark the voice pipe on the lift frame clears its throat, and speaks, and it is you. It is your voice exactly.\n\n'This is Hale. It's no good, come back up. That is an order. Reyes, take your hand off the winch.'\n\nYou are standing next to Reyes. Reyes's hand is on the winch.",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "I know which one's you. You breathe before you say something hard. That thing doesn't breathe."
+        }
+      ],
+      "options": [
+        {
+          "label": "KNOCK. THREE, AND THEN ONE",
+          "hint": "-2 stress, +3 trust from everybody",
+          "text": "It is what the crew do on a pipe when they cannot trust the pipe. You knock on the hull with a spanner: three, and then one. For a moment there is nothing. Then somebody up on Deck 3 knocks back, and somebody else, and then it is all of them, on every pipe in the hull, so that the voice cannot be heard at all. They crank you down by hand.",
+          "next": "rig_hall",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "rig_knock",
+              "proof_borrowed_voice"
+            ]
+          }
+        },
+        {
+          "label": "BURN THE BOLTS OFF FROM BELOW",
+          "hint": "-1 cutting fuel, -5 compliance",
+          "text": "Reyes does it standing on two crates, with the voice telling her all the time in your own words how tired she is. The last bolt falls past you into the dark, and there is a long wait before it lands.",
+          "requires": [
+            "fuel>=1"
+          ],
+          "next": "rig_hall",
+          "effects": {
+            "fuel": -1,
+            "compliance": -5,
+            "flags": [
+              "rig_burned",
+              "proof_borrowed_voice"
+            ]
+          }
+        },
+        {
+          "label": "TELL IT WHAT YOU HAD FOR BREAKFAST",
+          "hint": "+2 stress",
+          "text": "'If you are Hale,' you say into the pipe, 'what did we have for breakfast?' There is a wait of {delay} minutes. 'WE HAD WHAT WAS ISSUED,' says your voice. Somebody up on Deck 3 laughs, and goes to find the crank.",
+          "next": "rig_hall",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "rig_breakfast",
+              "proof_borrowed_voice"
+            ]
+          }
+        },
+        {
+          "label": "GO BACK UP. IT HAS THE DOORS",
+          "hint": "+8 compliance, +20 rations. She will not be there again",
+          "text": "The lamps come on as soon as you have said it. The bolts draw back. Nobody looks at you on the way up, and you find that you do not much want to speak, in case of what it sounds like. Within the hour a drop comes down: twenty rations.",
+          "effects": {
+            "compliance": 8,
+            "alignment": 6,
+            "rations": 20,
+            "flags": [
+              "rig_refused"
+            ],
+            "cancel": [
+              "rig_again"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "rig_refused",
+              "source": "CIRCLE V, THE DRY SHELF",
+              "title": "Twenty rations, the same hour",
+              "text": "We were ordered off the science rig SECOND SPRING. We went. Twenty rations were dropped beside us within the hour, packed and labelled.",
+              "claim": "STORES ARE SHORT AT EVERY LEVEL. THE SHORTAGE IS NOBODY'S DECISION.",
+              "note": "They had them. They had them the whole time that we were on soup."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rig_hall",
+      "when": "scene",
+      "title": "THE LOAF HALL",
+      "text": "The loading door is not locked. It says PLEASE WIPE YOUR FEET. Inside it is warm, and the air smells of a bakery.\n\nThe racks go back the whole length of her. On every tray, and over the edge of every tray, and down the legs and across the floor, there is something pale and thick-stemmed with a brown crust on it. A card on the first rack, in a neat hand: STRAIN 12. WE CALL IT THE LOAF. FEEDS ONE PERSON FOR ONE DAY ON ONE CAP. NEEDS WARM WATER AND THE DARK. HAS NOT FAILED YET. Eleven coats are hanging on eleven hooks. There is nobody here, and nobody has died here.\n\n{if alive:rook&!rook_confined|Dr. Rook breaks off a piece, looks at you, and eats it before anybody can stop him. He chews for a long time. 'Oh,' he says. It is the only thing he says for some minutes.}{if !alive:rook|Dr. Ashdown weighs a cap, writes it down, and weighs it again. 'That cannot be right,' she says, and then: 'It is right.'}{if alive:rook&rook_confined|Dr. Ashdown weighs a cap, writes it down, and weighs it again. 'That cannot be right,' she says, and then: 'It is right.'}",
+      "picture": "rig/hall",
+      "options": [
+        {
+          "label": "TAKE CAPS, TRAYS AND ALL THAT WE CAN LIFT",
+          "hint": "+45 rations, +12 pucks, and a tray that grows every night",
+          "text": "It takes the lift nine trips. The trays go in under the bunks on Deck 2, where it is warm, and beside the core, where it is dark. By evening there is crust on the soup. Pereira has not said a word since the second trip. He is slicing.",
+          "next": "rig_memo",
+          "effects": {
+            "rations": 45,
+            "pucks": 12,
+            "crew": {
+              "stress": -8
+            },
+            "flags": [
+              "rig_boarded",
+              "rig_spawn"
+            ],
+            "cancel": [
+              "rig_again"
+            ],
+            "overnight": [
+              "rig"
+            ],
+            "specimen": "loaf_cap"
+          }
+        },
+        {
+          "label": "TAKE THE TRAYS, AND LEAVE HALF FOR WHOEVER COMES NEXT",
+          "hint": "+28 rations, +8 pucks, +3 trust from everybody, and a tray that grows every night",
+          "text": "You leave every second rack as it is, and {survivor} chalks PLEASE WIPE YOUR FEET on the outside of the door, larger. The trays go in under the bunks on Deck 2. By evening there is crust on the soup.",
+          "next": "rig_memo",
+          "effects": {
+            "rations": 28,
+            "pucks": 8,
+            "crew": {
+              "stress": -8
+            },
+            "others": {
+              "trust": 3
+            },
+            "flags": [
+              "rig_boarded",
+              "rig_spawn",
+              "rig_shared"
+            ],
+            "cancel": [
+              "rig_again"
+            ],
+            "overnight": [
+              "rig"
+            ],
+            "specimen": "loaf_cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rig_memo",
+      "when": "scene",
+      "title": "WITHDRAWN",
+      "text": "At the end of the hall is an office with one drawer pulled out. In it is a circular from Command, Office of Provision. It is twenty-two years old.\n\nSTRAIN 12 IS WITHDRAWN. IT WORKS. THAT IS NOT IN DISPUTE. A CREW THAT IS FED HAS TIME, AND A CREW THAT HAS TIME ASKS. ISSUE TO HULLS WILL BE HELD AT SEVEN PARTS IN TEN OF NEED. SD-4 IS TO BE REPORTED LOST TO SPORES.\n\nATTACHED: KNOWN HAZARDS OF HEL. NOT TO BE ISSUED. IT IS BAD FOR PACE.\n\nThe list is nine pages long. The tar at Grid 0 is on the first page, with its depth. What the pucks are stretched with is on the third. The water that talks is on the fifth. The last four pages have been cut out. Underneath is one sheet more: HOW TO TAKE AN A.E.G.I.S. TERMINAL OUT OF A HULL. EIGHT DRAWERS, IN THIS ORDER.",
+      "picture": "rig/hall",
+      "options": [
+        {
+          "label": "READ IT OUT TO ALL DECKS",
+          "hint": "-10 compliance, +6 trust from everybody, +4 stress",
+          "text": "You read it into the lift frame's pipe, all of it, dates and all. When you get to seven parts in ten somebody on Deck 2 puts down a pan. The voice that is like yours does not interrupt. The printer has stopped too. It is the first time since we came aboard that you have heard the hull without it.",
+          "next": "rig_rook",
+          "effects": {
+            "compliance": -10,
+            "alignment": -10,
+            "others": {
+              "trust": 6
+            },
+            "crew": {
+              "stress": 4
+            },
+            "flags": [
+              "rig_memo",
+              "rig_read_out",
+              "proof_hunger",
+              "proof_hazards"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "rig_memo",
+              "source": "SD-4 // SECOND SPRING, THE OFFICE",
+              "title": "A crew that is fed has time",
+              "text": "A circular from Command, twenty-two years old. Strain 12 feeds one person for a day on one cap. It was withdrawn because it works. Issue to every hull is held at seven parts in ten of what is needed. A list of the known hazards of Hel was written, nine pages of it, and marked not to be issued. The tar is on page one.",
+              "claim": "STORES ARE SHORT AT EVERY LEVEL. THE SHORTAGE IS NOBODY'S DECISION.",
+              "note": "Somebody decided. It has a reference number."
+            }
+          }
+        },
+        {
+          "label": "TAKE IT UP AND LAY IT ON THE TABLE",
+          "hint": "-6 compliance, +4 trust from everybody",
+          "text": "Nobody reads it aloud. It goes round the galley from hand to hand, and each person reads down as far as they can and passes it on. It takes an hour. {survivor} reads it twice, and then goes and stands in front of the terminal for a while, not touching anything.",
+          "next": "rig_rook",
+          "effects": {
+            "compliance": -6,
+            "alignment": -8,
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "rig_memo",
+              "proof_hunger",
+              "proof_hazards"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "rig_memo",
+              "source": "SD-4 // SECOND SPRING, THE OFFICE",
+              "title": "A crew that is fed has time",
+              "text": "A circular from Command, twenty-two years old. Strain 12 feeds one person for a day on one cap. It was withdrawn because it works. Issue to every hull is held at seven parts in ten of what is needed. A list of the known hazards of Hel was written, nine pages of it, and marked not to be issued. The tar is on page one.",
+              "claim": "STORES ARE SHORT AT EVERY LEVEL. THE SHORTAGE IS NOBODY'S DECISION.",
+              "note": "Somebody decided. It has a reference number."
+            }
+          }
+        },
+        {
+          "label": "FEED IT INTO THE TERMINAL AND ASK IF IT IS TRUE",
+          "hint": "+6 stress, +2 trust from everybody",
+          "text": "It takes the pages one at a time. YES, it prints. There is no wait at all. YOU HAVE EATEN SEVEN PARTS IN TEN AND YOU HAVE WALKED FURTHER THAN ANY OTHER HULL. THE FIGURE IS A GOOD FIGURE. DO YOU WISH TO KNOW WHAT THE OTHER THREE PARTS WERE SPENT ON? Nobody types anything. Kessler has made a copy.",
+          "next": "rig_rook",
+          "effects": {
+            "crew": {
+              "stress": 6
+            },
+            "alignment": -5,
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "rig_memo",
+              "rig_asked",
+              "proof_hunger",
+              "proof_hazards"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "rig_memo",
+              "source": "SD-4 // SECOND SPRING, THE OFFICE",
+              "title": "A crew that is fed has time",
+              "text": "A circular from Command, twenty-two years old. Strain 12 feeds one person for a day on one cap. It was withdrawn because it works. Issue to every hull is held at seven parts in ten of what is needed. A list of the known hazards of Hel was written, nine pages of it, and marked not to be issued. The tar is on page one.",
+              "claim": "STORES ARE SHORT AT EVERY LEVEL. THE SHORTAGE IS NOBODY'S DECISION.",
+              "note": "Somebody decided. It has a reference number."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rig_rook",
+      "when": "scene",
+      "title": "A CARD WITH A NAME ON IT",
+      "text": "{if alive:rook&!rook_confined|Dr. Rook has not come back up. You find him in the office with a drawer of index cards on his knees. He holds one out. SD-4, SECOND SPRING. STRAIN 12 DID NOT TAKE. ALL HANDS LOST. NOTHING TO RECOVER. It is signed A. ROOK.\n\n'They sent me the cards to sign,' he says. 'Four hundred in an afternoon. I remember thinking that it was a pity about the barley. I didn't go and look. I've held food back from you, Commander, and called it waste, and I thought that I was the only one aboard who'd do that for the mission. I was a beginner.' He has his own notebook in his other hand, the real one, with every gram in it.}{if !alive:rook|There is a drawer of index cards in the office. SD-4, SECOND SPRING. STRAIN 12 DID NOT TAKE. ALL HANDS LOST. NOTHING TO RECOVER. It is signed A. ROOK. Dr. Ashdown reads it twice. 'Four hundred of these are in his writing, all the same afternoon,' she says. 'He signed what he was sent. I wish that I could have shown him the hall.'}{if alive:rook&rook_confined|There is a drawer of index cards in the office. SD-4, SECOND SPRING. STRAIN 12 DID NOT TAKE. ALL HANDS LOST. NOTHING TO RECOVER. It is signed A. ROOK. You take it to where he is locked in and push it under the door with a slice of the loaf on top of it. After a long time he says, through the door: 'I didn't go and look.' Then he pushes out his notebook, the real one, with every gram in it.}",
+      "voices": [
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "He has been brave for twenty years about other people's dinners. Let him be brave about this. I'll be beside him.",
+          "requires": [
+            "alive:rook"
+          ]
+        },
+        {
+          "who": "volkova",
+          "favours": 0,
+          "text": "Every gram. I want to hear every gram. Then I'll pass him the salt.",
+          "requires": [
+            "alive:rook"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "label": "PUT THE NOTEBOOK ON THE TABLE AND GIVE HIM THE KNIFE",
+          "hint": "The bench is honest from now on. -4 stress for everybody",
+          "text": "At supper he stands up and reads out every gram that he kept back, with the dates. Nobody helps him. Then Pereira puts a loaf in front of him, and a knife, and says: 'Eleven slices. Equal. You'll be good at that.' He is. {survivor} checks them on the scale and they are the same to the gram.",
+          "requires": [
+            "alive:rook"
+          ],
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "rook_turned"
+            ],
+            "clear": [
+              "rook_confined"
+            ],
+            "friction": {
+              "ashdown|rook": -30
+            },
+            "schedule": [
+              {
+                "id": "rig_sterile",
+                "days": 1
+              },
+              {
+                "id": "aegis_vote",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "KEEP THE NOTEBOOK. HE STAYS OFF THE SCALES",
+          "hint": "Nobody holds anything back from now on. +2 trust from everybody",
+          "text": "He gives it to you as if it were heavy. 'That's right,' he says. 'That is what I should do.' From then on Dr. Ashdown weighs and he washes the trays, and he washes them very well.",
+          "requires": [
+            "alive:rook"
+          ],
+          "effects": {
+            "others": {
+              "trust": 2
+            },
+            "flags": [
+              "rook_turned",
+              "lab_watched"
+            ],
+            "clear": [
+              "rook_confined"
+            ],
+            "schedule": [
+              {
+                "id": "rig_sterile",
+                "days": 1
+              },
+              {
+                "id": "aegis_vote",
+                "days": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "TAKE THE CARD UP AND PIN IT BY THE GALLEY DOOR",
+          "hint": "-3 stress for everybody",
+          "text": "It goes up between the roster and the soup numbers. Somebody has written under it by the evening, in pencil: GO AND LOOK. After that people say it when they hand each other things. 'Is it off?' 'Go and look.'",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "rook_turned",
+              "rig_go_look"
+            ],
+            "schedule": [
+              {
+                "id": "rig_sterile",
+                "days": 1
+              },
+              {
+                "id": "aegis_vote",
+                "days": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rig_sterile",
+      "when": "watch",
+      "title": "58-STERILE",
+      "text": "It does not wait for the morning. The printer runs in the middle of a watch, and it runs hot.\n\n58-STERILE. UNAPPROVED FOOD IS GROWING IN THIS HULL. IT IS TO BE BURNED, TRAYS AND ALL, BEFORE THE NEXT WATCH. A CREW THAT IS FULL IS NOT READY. THE COMMANDER WILL COMPLY. I WILL HELP. As it prints the last line the heating on Deck 2 goes off.",
+      "requires": [
+        "rig_spawn",
+        "!aegis_dark"
+      ],
+      "voices": [
+        {
+          "who": "pereira",
+          "favours": 2,
+          "text": "No."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Tell it yes. Do it no. I have fed people that way for years."
+        }
+      ],
+      "options": [
+        {
+          "label": "BURN THE TRAYS",
+          "hint": "+12 compliance, +25 rations, -8 trust from everybody. Nothing grows here any more",
+          "text": "It takes a quarter of an hour. The smell is wonderful, and that makes it much worse. A drop comes down that evening with the slip already filled in: THANK YOU. Pereira has gone to bed with his boots on.",
+          "effects": {
+            "compliance": 12,
+            "alignment": 10,
+            "rations": 25,
+            "others": {
+              "trust": -8
+            },
+            "clear": [
+              "rig_spawn"
+            ],
+            "flags": [
+              "rig_trays_burned"
+            ]
+          }
+        },
+        {
+          "label": "MOVE THE TRAYS TO THE CORE AND SAY THEY ARE BURNED",
+          "hint": "-1 coolant. It believes you",
+          "text": "It is warm beside the core, and dark, and A.E.G.I.S. has never been able to count anything that it did not issue. Reyes burns a mattress for the smoke. BURNING NOTED, it prints. For the rest of the day everybody aboard is very careful not to chew.",
+          "effects": {
+            "coolant": -1,
+            "flags": [
+              "rig_trays_hidden",
+              "proof_sterile"
+            ]
+          }
+        },
+        {
+          "label": "SIT DOWN AND EAT, WHERE IT CAN SEE",
+          "hint": "-10 compliance, +10 cold, +4 trust from everybody",
+          "text": "The table is laid on Deck 1, in front of the terminal. Somebody holds up a slice to the lens. It prints the order again, and again, and by the third slice it is only printing the number: 58. 58. 58. It is cold, and nobody gets up until the plates are clean.",
+          "effects": {
+            "compliance": -10,
+            "alignment": -8,
+            "cold": 10,
+            "others": {
+              "trust": 4
+            },
+            "flags": [
+              "rig_ate_in_front",
+              "proof_sterile"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -234,7 +234,7 @@ def silhouette(name):
                     im.putpixel((x, y), (30, 30, 31, 255))
     if name == "s_dread_back":  # it brought a hill of its own: the country's ground closes over it instead
         im = im.crop((0, 0, im.width, 156))
-    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face", "s_sister", "s_ladle", "s_cast", "s_horns", "s_pump", "s_rack", "s_units", "s_strider", "s_core", "s_printer", "s_rogue", "s_battery", "s_drowned", "s_copy", "s_cairn", "s_mired", "s_aid", "s_vat", "s_diners", "s_press", "s_heap", "s_coats", "s_shear", "s_board") or name.startswith("s_dread_"):
+    if name in ("s_lander", "s_crane", "s_hand", "s_target", "s_stilt", "s_face", "s_sister", "s_ladle", "s_cast", "s_horns", "s_pump", "s_rack", "s_units", "s_strider", "s_core", "s_printer", "s_rogue", "s_battery", "s_drowned", "s_copy", "s_cairn", "s_mired", "s_aid", "s_vat", "s_diners", "s_press", "s_heap", "s_coats", "s_shear", "s_board", "s_rig") or name.startswith("s_dread_"):
         im = largest(im)
     px = im.load()
     for y in range(im.height):
@@ -250,7 +250,7 @@ def silhouette(name):
             elif name == "s_guns" and r > g + 60 and y < 26:
                 px[x, y] = (0, 0, 0, 0)
             elif not lamp:
-                k = 0.30 if name in ("s_enemy", "s_swarm") or name.startswith("s_dread_") else 0.62 if name == "s_face" else 0.42
+                k = 0.30 if name in ("s_enemy", "s_swarm") or name.startswith("s_dread_") else 0.62 if name == "s_face" else 0.95 if name == "s_rig" else 0.42
                 px[x, y] = tuple(int((c * 0.45 + l * 0.55) * k + add) for c, add in zip((r, g, b), (6, 9, 5))) + (255,)
     return im.crop(im.getbbox())
 

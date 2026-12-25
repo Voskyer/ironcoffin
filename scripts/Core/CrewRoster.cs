@@ -14,7 +14,19 @@ public static class CrewRoster
         Color = new Color(0.86f, 0.70f, 0.28f), Status = CrewStatus.Commander, Speed = 5.6f, Stress = 15f, Zone = Zone.Command,
     };
 
-    public static List<CrewMember> Crewmates() => new()
+    /// <summary>The most people the hull has to be able to hold: beds, table, strip and sheets are checked against this many (`cap20`), the Commander included.</summary>
+    public const int MaxAboard = 20;
+    /// <summary>More people than the ten who are written. Nothing in the game sets this yet; the tests do.</summary>
+    public static System.Func<IEnumerable<CrewMember>> More;
+
+    public static List<CrewMember> Crewmates()
+    {
+        var all = Written();
+        if (More != null) all.AddRange(More());
+        return all;
+    }
+
+    static List<CrewMember> Written() => new()
     {
         new() { Id = "okafor", Name = "Ines Okafor", Role = "Radar Operator", Gender = "F",
             Trait = "Sharp ears", Flaw = "Insomniac", Belief = "Orders are sacred",

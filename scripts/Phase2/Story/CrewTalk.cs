@@ -60,7 +60,7 @@ public sealed class TalkBook
     {
         if (Silent(s, c) != null || CrewTalk.For(s, c).FirstOrDefault(t => t.Id == subject) is not { } t || Spent(s, c, t)) return null;
         if (t.Variants.FirstOrDefault(v => Conditions.All(v.Requires, s, c)) is not { } way) return null;
-        var pool = CrewTalk.Lines(c, way.Say);
+        var pool = Silence.Spoken(s, CrewTalk.Lines(c, way.Say), CrewTalk.Lines(c, "silence"));
         if (pool.Length == 0) return null;
         _day[$"{c.Id}/{t.Group}"] = s.Day;
         string key = $"{c.Id}/{way.Say}";

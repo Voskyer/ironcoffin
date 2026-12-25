@@ -896,7 +896,7 @@
         "patience_with_us"
       ],
       "title": "THE HULL THAT FIRES FIRST",
-      "text": "The order comes through on both terminals at once, ours and the LONG PATIENCE's, and there is no delay on it at all. ONE HULL WILL GO BACK UP. IT WILL BE THE HULL THAT FIRES FIRST. She is thirty metres off our beam with her lamps on. She could not miss, and nor could we. Her guns are laid fore and aft. On the hull line you can hear her terminal, and behind it somebody in her galley dropping a spoon.",
+      "text": "{if aegis_dark|The order comes through on the LONG PATIENCE's terminal, and there is no delay on it at all. Ours is a dark glass, so her captain reads it to us.}{if !aegis_dark|The order comes through on both terminals at once, ours and the LONG PATIENCE's, and there is no delay on it at all.} ONE HULL WILL GO BACK UP. IT WILL BE THE HULL THAT FIRES FIRST. She is thirty metres off our beam with her lamps on. She could not miss, and nor could we. Her guns are laid fore and aft. On the hull line you can hear her terminal, and behind it somebody in her galley dropping a spoon.",
       "voices": [
         {
           "who": "brandt",
@@ -1053,7 +1053,7 @@
         "patience_killed"
       ],
       "title": "THE OTHER HALF OF THE ORDER",
-      "text": "The terminal prints it without being asked, and there is no delay on it now. It is the order that the LONG PATIENCE had. We have only ever seen the half that she read to us with her lamp. THE HULL THAT FIRES FIRST PROCEEDS BELOW, it says. THE HULL THAT DOES NOT FIRE IS TO BE SENT HOME, WITH ITS CREW. IT HAS FINISHED. IT WAS THE ONLY READING WE WANTED.",
+      "text": "{if aegis_dark|It is chalked on the wall of the last bend, in letters as high as a man. Somebody had to do it by hand, because we have nothing left that it could be sent to.}{if !aegis_dark|The terminal prints it without being asked, and there is no delay on it now.} It is the order that the LONG PATIENCE had. We have only ever seen the half that she read to us with her lamp. THE HULL THAT FIRES FIRST PROCEEDS BELOW, it says. THE HULL THAT DOES NOT FIRE IS TO BE SENT HOME, WITH ITS CREW. IT HAS FINISHED. IT WAS THE ONLY READING WE WANTED.",
       "options": [
         {
           "label": "READ IT TO THE CREW",

@@ -41,7 +41,7 @@ public sealed class Encounter : StoryEntry
 {
     public string Kind = "", Stance = "";
     /// <summary>What the scope shows while the hull stands here ("" = the ground it is walking on), and for a fight: who it is and how far off.</summary>
-    public string Vista = "", Foe = "";
+    public string Vista = "", Foe = "", Picture = "";
     public float FoeRange;
     /// <summary>Kinds of ground it can happen on / missions it belongs to / stopping places it can happen at. Empty = any.</summary>
     public string[] Ground = System.Array.Empty<string>(), Missions = System.Array.Empty<string>(), Places = System.Array.Empty<string>();
@@ -51,8 +51,9 @@ public sealed class Encounter : StoryEntry
     {
         Kind = Sv.S(d, "kind"), Stance = Sv.S(d, "stance"), Vista = Sv.S(d, "vista"), Foe = Sv.S(Sv.D(d, "foe"), "kind"), FoeRange = Sv.F(Sv.D(d, "foe"), "range"),
         Ground = DataFile.Strings(d, "ground"), Missions = DataFile.Strings(d, "missions"), Places = DataFile.Strings(d, "places"), Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(),
-        Voices = RoadVoice.List(d),
+        Voices = RoadVoice.List(d), Picture = Sv.S(d, "picture"),
     }.Read<Encounter>(file, d);
+    protected override IEnumerable<StoryOption> Ways => Options;
 }
 
 /// <summary>What somebody says about a road with a certain quality.</summary>

@@ -16,7 +16,7 @@ public sealed partial class TankSim
     public static readonly string[] Lockable = { "radar", "radio", "replicator", "medbay", "coolant" };
 
     public bool StewardsKnown => Story.Has("stewards_discovered");
-    public bool StewardLinkCut => Story.Has("steward_link_cut");
+    public bool StewardLinkCut => Story.Has("steward_link_cut") || Dark; // with the terminal out there is nothing at the other end of the cable
     public string StewardState => Story.Stage switch
     {
         StewardStage.Offline => "OFFLINE", StewardStage.Docile => "DOCILE", StewardStage.Logging => "WATCHFUL",

@@ -108,7 +108,7 @@ public sealed class Intercom
         var fits = new List<(IntercomCall line, CrewMember who)>();
         foreach (var line in All.Where(l => l.Kind == kind && (l.Deck == 0 || l.Deck == deck + 1)))
             foreach (var c in On(deck).Where(c => line.Who == "" || line.Who == c.Id))
-                if (_sim.Day >= line.DayFrom && _sim.Day <= line.DayTo && Conditions.All(line.Requires, _sim, c)) fits.Add((line, c));
+                if (_sim.Day >= line.DayFrom && _sim.Day <= line.DayTo && Conditions.All(line.Requires, _sim, c) && !line.Muted(_sim)) fits.Add((line, c));
         if (fits.Count == 0) return null;
         if (fits.All(f => _said.Contains(f.line.Id))) foreach (var f in fits) _said.Remove(f.line.Id);
         fits = fits.Where(f => !_said.Contains(f.line.Id)).ToList();

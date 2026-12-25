@@ -106,7 +106,7 @@ public static class TankSigns
     {
         var (_, lamp, tape) = State(t, t.StationById(s.Of));
         bool swap = tape != null && Mathf.PosMod(t.Anim, 2.4f) > 1.2f;
-        Plate(t, Plane(s), Wide(s), High(s.Lines), swap ? new[] { tape } : s.Lines, s.Span, lamp, swap || s.Of == "hullhatch" ? Bad : new Color("cdbf9c"));
+        Plate(t, Plane(s), Wide(s), High(s.Lines), swap ? new[] { tape } : s.Of == "terminal" && t.Sim.Dark ? new[] { Shutdown.Line("station") } : s.Lines, s.Span, lamp, swap || s.Of == "hullhatch" ? Bad : new Color("cdbf9c"));
     }
 
     /// <summary>One plate in its plane: ink edge, dull steel, a rivet at each end, stamped letters, a lamp.</summary>

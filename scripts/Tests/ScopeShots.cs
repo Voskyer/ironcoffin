@@ -67,7 +67,7 @@ public static partial class ScopeShots
         // v0.30: Hel. The tar at Grid 0, what stands in it, the four new kinds of contact where they are met, and the two plates of the hacked log.
         var hel = new Control { Scale = Vector2.One * 1.15f };
         layer.AddChild(hel);
-        var tiles = new[] { ("mired", "tar_maw", 40f, 62f), ("cairn", "tar_maw", 200f, 30f), ("cairn", "ash_plain", 90f, 35f), ("rogue", "titan_ranks", 120f, 45f), ("battery", "foundry_steps", 60f, 50f), ("aid", "cinder_flow", 150f, 40f),
+        var tiles = new[] { ("rig", "salt_cistern", 90f, 40f), ("mired", "tar_maw", 40f, 62f), ("cairn", "tar_maw", 200f, 30f), ("cairn", "ash_plain", 90f, 35f), ("rogue", "titan_ranks", 120f, 45f), ("battery", "foundry_steps", 60f, 50f), ("aid", "cinder_flow", 150f, 40f),
             ("drowned", "salt_cistern", 30f, 48f), ("copy", "rack_aisles", 80f, 42f), ("copy", "the_sump", 210f, 60f), ("rogue", "rust_marsh", 300f, 55f) };
         for (int n = 0; n < tiles.Length; n++)
             hel.AddChild(new Tile { Position = new Vector2(n % across * 232, n / across * 232), Size = new Vector2(230, 230), Shape = tiles[n].Item1, Vista = tiles[n].Item2, Bearing = tiles[n].Item3, Range = tiles[n].Item4 });

@@ -192,6 +192,14 @@
     "recruit": [
       "So who's the one in the cage? I took them down a smoke. They said thanks. That's one point.",
       "Tell the doctor to do her tests. Then let me play them at cards. I'll know in three hands."
+    ],
+    "rig": [
+      "Thirty kilos I've lost. I thought I was getting old. Turns out I was getting managed.",
+      "That loaf's good. I had three slices, and then I had to go and stand in the shell room by myself for a bit."
+    ],
+    "silence": [
+      "Slept like a stone. First time in years nobody was counting me.",
+      "So who tells us when to shoot now? You? Right. Good. I'd sooner it was somebody who has to look at it after."
     ]
   },
   "requests": [
@@ -580,6 +588,10 @@
     "hel_deep": [
       "We fell through the floor of the world and the terminal says we took the road. I'd like to meet the road.",
       "I used to wonder how deep you'd have to go to get away from orders. Turns out they're stacked down here waiting."
+    ],
+    "silence": [
+      "Loaded both guns on my own say-so yesterday. Then I unloaded them on my own say-so. I'm getting the hang of it.",
+      "It's quiet. I keep the bolter clean, I listen, I hear a kettle. It's a good sound, a kettle."
     ]
   }
 }

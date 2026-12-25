@@ -94,6 +94,7 @@ public static class ScopeArt
         ["vat"] = new("s_vat", 1.1f, true, (c, p, s, t) => Smoke(c, p + new Vector2(6, -130) * s, t, s)),
         ["diners"] = new("s_diners", 0.75f, false),
         ["press"] = new("s_press", 0.95f, true),
+        ["rig"] = new("s_rig", 0.8f, true, Sunk: 4f),
         ["heap"] = new("s_heap", 1f, true, Sunk: 7f),
         ["coats"] = new("s_coats", 0.6f, false),
         ["shear"] = new("s_shear", 0.9f, true),

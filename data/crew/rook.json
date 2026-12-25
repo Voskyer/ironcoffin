@@ -186,6 +186,14 @@
     "recruit": [
       "The doctor wants to know if the newcomer's sane. I'd like to know if they can wash glassware.",
       "Three tests for one tired person! We take on tons of ash with fewer questions than that."
+    ],
+    "rig": [
+      "I have looked at that card with my name on it every hour since. The ink is a rather nice blue.",
+      "I weighed everything today, in front of Dr. Ashdown, and said each number out loud. It is astonishing how much there is, when nobody puts any of it in his pocket."
+    ],
+    "silence": [
+      "I had a finding this morning, and nobody to file it with. So I told the galley. Pereira asked a better question than the Office of Provision ever has.",
+      "I always thought of it as the mission having a voice. It was only a voice. The mission was in the trays."
     ]
   },
   "requests": [
@@ -525,6 +533,10 @@
     "hel_deep": [
       "The deeper we go the more there is alive. Nobody else will say so. They say 'it' and 'them'.",
       "Something down here has been farming. I won't say it at the table. Look at the spacing."
+    ],
+    "silence": [
+      "I was very good at it, you know. Being sent things to sign. One gets into a rhythm. I go and look now. I go and look at everything. It takes all day.",
+      "Strain 12 wants warm water and the dark, and to be left alone. We have a great deal of the last two, now. I talk to it a little. It is a habit that I have to put somewhere."
     ]
   }
 }

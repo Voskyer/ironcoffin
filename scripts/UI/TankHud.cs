@@ -191,7 +191,7 @@ public partial class TankHud : CanvasLayer
         };
         _phase.Text = $"{Lore.Designation}  |  {s.DayLabel}  |  {phase}  |  {(s.SilentRunning ? HullMotion.HeldSilent(s) ? "SILENT RUNNING, HULL HELD STILL" : "SILENT RUNNING" : s.March.HasMission || s.March.Detour > 0 ? s.March.Status(s, HullMotion.Force(Tank.Motion) > 0f) : "ENGINES ONLINE")}  |  STANDING: {s.Story.TrackLabel}{(s.StewardsKnown ? "  |  STEWARDS: " + s.StewardState : "")}";
         _vitals.Text = $"POWER {s.Power:0}%   NOISE {s.Noise:0}   REACTOR HEAT {s.GaugeHeat:0}  STABILITY {s.ReactorStability:0}%   " +
-                       $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
+                       $"HULL {s.Hull:0}%   COLD {s.Cold:0}   MORALE {s.Morale:0}{(s.Dark ? "" : $"   COMPLIANCE {s.Compliance:0}")}   ALIGNMENT {s.Story.Alignment:+0;-0;0}";
         _stores.Text = $"RATIONS {s.Rations:0.#}  WATER {s.Water:0.#}  PUCKS {s.Pucks:0}  COOLANT {s.Coolant:0}  SHELLS {s.Shells:0}  " +
                        $"MEDKITS {s.Medkits:0.#}  {(s.StewardsKnown ? "STEWARD BATT" : "S-CELLS")} {s.Batteries:0}  AMMO {s.Ammo:0}  RIFLES {s.Rifles:0}  TAPES {s.Tapes:0}  SPARES {s.SpareParts:0}  FUEL {s.Fuel:0}{(s.Passengers.Any() ? $"  |  ROLL CALL {s.Living.Count()} + {s.Passengers.Count()} OFF THE SMALL MERCY" : "")}";
         _vitals.AddThemeColorOverride("font_color", s.GaugeHeat >= 85f || s.Hull < 30f ? UiKit.Alarm : UiKit.Phosphor);
@@ -228,7 +228,8 @@ public partial class TankHud : CanvasLayer
             : "";
 
         var p = Tank.Aegis.Pending;
-        _aegis.Text = $"{Lore.Tier}\nROUTED BY {Lore.Authority}: REPLY {s.March.Reply} MIN\n{s.March.Depth}\n{AegisTerminal.Name}  OBEYED {Tank.Aegis.Obeyed}  DEFIED {Tank.Aegis.Defied}  DEFERRED {Tank.Aegis.Deferred}" +
+        if (s.Dark) _aegis.Text = $"{Lore.Tier}\n{Shutdown.Line("hud_link")}\n{s.March.Depth}\n{Shutdown.Line(s.LogKept ? "hud_hand" : "hud_drift")}";
+        else _aegis.Text = $"{Lore.Tier}\nROUTED BY {Lore.Authority}: REPLY {s.March.Reply} MIN\n{s.March.Depth}\n{AegisTerminal.Name}  OBEYED {Tank.Aegis.Obeyed}  DEFIED {Tank.Aegis.Defied}  DEFERRED {Tank.Aegis.Deferred}" +
                       (p != null ? $"\nOPEN ORDER: {p.Code}" : "");
         _log.Text = string.Join("\n", s.Log.Skip(Mathf.Max(0, s.Log.Count - 7)).Select(l => "> " + l));
         Silent.Refresh();

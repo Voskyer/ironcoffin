@@ -192,6 +192,14 @@
     "recruit": [
       "Scan them, shake them, whatever you like. Just nobody lets them near a dial until I've seen them hold a spanner.",
       "People lie. Put them in the pod. The pod doesn't care if they've got nice eyes."
+    ],
+    "rig": [
+      "I've been patching this hull on two hundred grams a day, and there was a bakery on tracks going round and round the dry shelf. Give me a minute. Give me an hour.",
+      "Whoever built that rig oiled everything twice. Twenty years with nobody on her, and she's still in gear. I'd have liked to meet them."
+    ],
+    "silence": [
+      "I do the pumps by hand at six, noon and six. My arm hurts. It's my arm, though.",
+      "You can hear her now. The hull, I mean. There was always a hum on top. She creaks like an old boat."
     ]
   },
   "requests": [
@@ -549,6 +557,10 @@
     "hel_deep": [
       "Nineteen hundred metres through tar and not a seal wept. I could kiss her. She was built for this, you know. That's the bit that bothers me.",
       "Nobody builds a hull that can ride a tar pit by accident. Somebody drew that. Somebody tested it."
+    ],
+    "silence": [
+      "I've put labels on everything. In words. PULL THIS IF IT GETS HOT. You'd be amazed what was written there before.",
+      "If the core gets left alone she creeps up on you now. Nobody's trimming it in the night. Keep somebody on Deck 3, or somebody on the log, and she's sweet as anything."
     ]
   }
 }

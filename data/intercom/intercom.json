@@ -1149,7 +1149,8 @@
       "deck": 1,
       "kind": "banter",
       "requires": [
-        "vault_safe"
+        "vault_safe",
+        "vault_found"
       ],
       "weight": 6,
       "text": "I hung my washing in 1-C. It's the driest room we've got, and it isn't connected to anything any more. I thought that somebody should do something ordinary in there.",
@@ -1388,13 +1389,83 @@
       "text": "Engine deck. I have been round her plate with a lamp, the builder's plate. Still there. Still says Yard 12. I only wanted to see it.",
       "reply": "Go and look whenever you like."
     },
-    {"id": "bt_halls_smell", "deck": 2, "kind": "banter", "requires": ["mission:long_table"], "weight": 5, "text": "Galley. The whole hull smells of bread and I have not baked. I have shut every vent. It is coming up the drains.", "reply": "Shut the drains."},
-    {"id": "ck_halls_spoon", "deck": 3, "kind": "checkin", "requires": ["mission:long_table"], "weight": 4, "text": "Engine deck. Nobody is hungry, and everybody has had three breakfasts. I thought you ought to have that from somebody with the mouth empty.", "reply": "Lock the hatch to the stores."},
-    {"id": "bt_yard_scale", "deck": 3, "kind": "banter", "requires": ["mission:bone_yard"], "weight": 4, "text": "Engine deck. Something under the road weighed us again. It said a number and then it said thank you. I did not like the thank you.", "reply": "Keep her moving."},
-    {"id": "ck_steps_hour", "deck": 2, "kind": "checkin", "requires": ["mission:furnace_steps"], "weight": 4, "text": "Medbay. It goes quiet at four. If anybody up there wants to sleep, sleep at four.", "reply": "Pass it round."},
-    {"id": "bt_row_dials", "deck": 3, "kind": "banter", "requires": ["mission:forgers_row"], "weight": 5, "text": "Engine deck. All my gauges agree. I have never in my life had all my gauges agree. I am going round with a thumb.", "reply": "Trust the thumb."},
-    {"id": "ck_row_voice", "deck": 1, "kind": "checkin", "requires": ["mission:forgers_row"], "weight": 4, "text": "Radio. Did you just call me? You did. It was your voice. You asked how many shells we have, and I said none, because you know how many we have.", "reply": "Good answer."},
-    {"id": "bt_row_name", "deck": 0, "kind": "banter", "requires": ["mission:forgers_row"], "weight": 3, "text": "I have written my name on the inside of my boot. Everybody down here is doing it. It is only so as to be able to check.", "reply": "Write mine too."},
+    {
+      "id": "bt_halls_smell",
+      "deck": 2,
+      "kind": "banter",
+      "requires": [
+        "mission:long_table"
+      ],
+      "weight": 5,
+      "text": "Galley. The whole hull smells of bread and I have not baked. I have shut every vent. It is coming up the drains.",
+      "reply": "Shut the drains."
+    },
+    {
+      "id": "ck_halls_spoon",
+      "deck": 3,
+      "kind": "checkin",
+      "requires": [
+        "mission:long_table"
+      ],
+      "weight": 4,
+      "text": "Engine deck. Nobody is hungry, and everybody has had three breakfasts. I thought you ought to have that from somebody with the mouth empty.",
+      "reply": "Lock the hatch to the stores."
+    },
+    {
+      "id": "bt_yard_scale",
+      "deck": 3,
+      "kind": "banter",
+      "requires": [
+        "mission:bone_yard"
+      ],
+      "weight": 4,
+      "text": "Engine deck. Something under the road weighed us again. It said a number and then it said thank you. I did not like the thank you.",
+      "reply": "Keep her moving."
+    },
+    {
+      "id": "ck_steps_hour",
+      "deck": 2,
+      "kind": "checkin",
+      "requires": [
+        "mission:furnace_steps"
+      ],
+      "weight": 4,
+      "text": "Medbay. It goes quiet at four. If anybody up there wants to sleep, sleep at four.",
+      "reply": "Pass it round."
+    },
+    {
+      "id": "bt_row_dials",
+      "deck": 3,
+      "kind": "banter",
+      "requires": [
+        "mission:forgers_row"
+      ],
+      "weight": 5,
+      "text": "Engine deck. All my gauges agree. I have never in my life had all my gauges agree. I am going round with a thumb.",
+      "reply": "Trust the thumb."
+    },
+    {
+      "id": "ck_row_voice",
+      "deck": 1,
+      "kind": "checkin",
+      "requires": [
+        "mission:forgers_row"
+      ],
+      "weight": 4,
+      "text": "Radio. Did you just call me? You did. It was your voice. You asked how many shells we have, and I said none, because you know how many we have.",
+      "reply": "Good answer."
+    },
+    {
+      "id": "bt_row_name",
+      "deck": 0,
+      "kind": "banter",
+      "requires": [
+        "mission:forgers_row"
+      ],
+      "weight": 3,
+      "text": "I have written my name on the inside of my boot. Everybody down here is doing it. It is only so as to be able to check.",
+      "reply": "Write mine too."
+    },
     {
       "id": "bt_choir_copy",
       "deck": 1,
@@ -1416,6 +1487,52 @@
       "weight": 5,
       "text": "Galley. The soup is going up and down again. Four minutes, like a clock. I have put a lid on it. It does not help me, but it helps the soup.",
       "reply": "Keep the lid on."
+    },
+    {
+      "id": "bt_rig_garden",
+      "deck": 2,
+      "kind": "banter",
+      "requires": [
+        "rig_spawn",
+        "!rig_trays_burned"
+      ],
+      "weight": 4,
+      "text": "Galley. The loaf has pushed the lid off again. I am not complaining. I have spent ten years cutting a puck into eleven, and I am not complaining.",
+      "reply": "Put a bigger lid on it."
+    },
+    {
+      "id": "bt_rig_rook",
+      "deck": 2,
+      "kind": "banter",
+      "who": "rook",
+      "requires": [
+        "rook_turned"
+      ],
+      "weight": 3,
+      "text": "Rook, at the bench. I have written the true weight of everything on the wall, in ink. I would like somebody to come and check it. Every day, if they can.",
+      "reply": "I'll send Ashdown, with her scale."
+    },
+    {
+      "id": "bt_dark_knock",
+      "deck": 1,
+      "kind": "banter",
+      "requires": [
+        "aegis_dark"
+      ],
+      "weight": 4,
+      "text": "Deck 1. I said good morning to the wall where it was. I just wanted somebody to know, in case I do it again.",
+      "reply": "Good morning, Deck 1."
+    },
+    {
+      "id": "bt_dark_pumps",
+      "deck": 3,
+      "kind": "banter",
+      "requires": [
+        "aegis_dark"
+      ],
+      "weight": 4,
+      "text": "Engineering. The pumps want turning every hour, by hand, and I never knew that, because something else was always doing it. I have a chair here now.",
+      "reply": "I'll send somebody down with a cup."
     }
   ]
 }

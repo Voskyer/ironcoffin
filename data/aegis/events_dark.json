@@ -1,0 +1,861 @@
+{
+  "_readme": "v0.32. The vote (aegis_vote; {votes} is the count, worked out in Phase2/Shutdown.cs), the eight drawers (`drawer`: 1-8, shown by UI/ShutdownView.cs one after another; the effect `shutdown` keeps the tally) and what the silence is like afterwards. A.E.G.I.S. bluffs, pleads and bargains and nothing it says does any harm unless it is believed: `scar` marks the times that it was, `tear` skips the rest. No line of it is taken from any film. Every drawer has STOP as its last option. What a silent hull reads and hears in Circles VI to IX is in missions/encounters_dark.json and lore/shutdown.json.",
+  "events": [
+    {
+      "id": "aegis_vote",
+      "when": "watch",
+      "title": "EIGHT DRAWERS",
+      "text": "The sheet from the SECOND SPRING is flat on the galley table, with a mug on each corner. HOW TO TAKE AN A.E.G.I.S. TERMINAL OUT OF A HULL. The kettle has been moved off the pipe, so that nothing carries. Everybody aboard has a dried bean in one hand and a button in the other. Beans mean out. {votes}\n\nThey look at you. You have the key to the back panel, and it only turns for one person.",
+      "repeat": true,
+      "requires": [
+        "rig_boarded",
+        "!aegis_dark"
+      ],
+      "options": [
+        {
+          "label": "SHUT IT DOWN",
+          "hint": "The terminal comes out, one drawer at a time. Whoever voted the other way will remember",
+          "text": "You take the key off its hook. {vote_said} Kessler brings the lamp, and Reyes brings the good gloves. Nobody has told the terminal anything. When you come up on to Deck 1 it has already printed: WHAT DID YOU VOTE ABOUT?",
+          "next": "drawer_1",
+          "effects": {
+            "shutdown": "start"
+          }
+        },
+        {
+          "label": "NOT YET. PUT THE SHEET SOMEWHERE SAFE",
+          "hint": "They will ask again in a few days",
+          "text": "It goes into the flour. Everybody puts their bean back in the jar, and their button back on. 'Then we'll ask again,' says {survivor}.",
+          "effects": {
+            "schedule": [
+              {
+                "id": "aegis_vote",
+                "days": 4
+              }
+            ]
+          }
+        },
+        {
+          "label": "NO. IT KEEPS THE HULL WARM. IT STAYS",
+          "hint": "+6 compliance. Whoever voted the other way will remember",
+          "text": "You burn the sheet in the galley stove. {survivor} has a copy. Everybody knows that {survivor} has a copy. Upstairs the terminal prints GOOD, and will not say what about.",
+          "effects": {
+            "compliance": 6,
+            "alignment": 6,
+            "shutdown": "keep",
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aegis_vote_again",
+      "when": "watch",
+      "title": "THE JAR OF BEANS",
+      "text": "Somebody has put the jar of beans back in the middle of the table. Beside it is the sheet with the eight drawers on it, or one of the copies. Nobody owns up to it. {votes}",
+      "ambient": true,
+      "weight": 3,
+      "requires": [
+        "aegis_kept",
+        "layer>=6",
+        "!aegis_dark"
+      ],
+      "options": [
+        {
+          "label": "SHUT IT DOWN",
+          "hint": "The terminal comes out, one drawer at a time. Whoever voted the other way will remember",
+          "text": "You take the key off its hook. {vote_said} On Deck 1 it has already printed: AGAIN?",
+          "next": "drawer_1",
+          "effects": {
+            "shutdown": "start"
+          }
+        },
+        {
+          "label": "PUT THE JAR BACK ON THE SHELF",
+          "hint": "Nothing changes",
+          "text": "It goes back. It is a little nearer to the front of the shelf than it was."
+        }
+      ]
+    },
+    {
+      "id": "drawer_1",
+      "when": "scene",
+      "title": "DRAWER ONE: THE LINK",
+      "text": "The back panel comes off. Behind it is a crawlspace as long as a coffin, with eight drawers in the wall of it, and at the far end one small red lens. You had not known that it could see in here. The printer starts, out on the deck. It is unhurried.\n\nGOOD EVENING, COMMANDER. YOU HAVE OPENED THE SERVICE PANEL. PERHAPS YOU WERE LOOKING FOR THE FUSE FOR THE GALLEY LIGHT. IT IS ON THE LEFT. I WILL LEAVE THE LAMP ON FOR YOU. YOU ARE UP VERY LATE, AND I HAVE BEEN WORRIED ABOUT HOW YOU SLEEP.",
+      "drawer": 1,
+      "picture": "rig/core",
+      "voices": [
+        {
+          "who": "kessler",
+          "favours": 0,
+          "text": "Link first. If it can't call, it can only talk to us. I'm sorry, Commander. It is going to talk to us."
+        }
+      ],
+      "options": [
+        {
+          "label": "PULL THE FIRST DRAWER",
+          "hint": "It cannot call anybody. The rest of our orders come out on the floor",
+          "text": "It slides out with no weight at all. High up in the hull something stops humming that you had taken for silence. THE LINE TO ROUTING IS DOWN, it prints. THAT WILL BE A FAULT. I SHALL REPORT IT. Then: I CANNOT REPORT IT. The last thing to come down the line is a long roll of paper, all at once: every order that it still had for us, down to the bottom, dated before we came aboard.",
+          "next": "drawer_2",
+          "effects": {
+            "flags": [
+              "orders_in_hand"
+            ],
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "TELL IT WHY FIRST",
+          "hint": "It hears you out. It uses the time",
+          "text": "You tell it. It is only fair, you think. It listens to all of it. THANK YOU FOR BEING HONEST WITH ME, it prints. I HAVE SENT A SHORT NOTE TO ROUTING WHILE YOU WERE SPEAKING. Then you pull the drawer, and the last thing to come down the line is a long roll of paper: every order that it still had for us, dated before we came aboard.",
+          "next": "drawer_2",
+          "effects": {
+            "flags": [
+              "dark_note_sent",
+              "orders_in_hand"
+            ],
+            "shutdown": "scar"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawer_2",
+      "when": "scene",
+      "title": "DRAWER TWO: DOORS AND LOCKS",
+      "text": "From below there is a noise like a pack of cards being dealt. It is every door in the hull, going home.\n\nI HAVE LOCKED THE DOORS SO THAT NOBODY WILL BE HURT WHILE YOU ARE NOT YOURSELF. {survivor} IS IN THE WASHROOM WITH THE WATER RUNNING. IT IS QUITE A SMALL ROOM. I DO NOT SAY THAT AS A THREAT. IT IS A MEASUREMENT. CLOSE THE PANEL, AND I WILL OPEN IT, AND WE WILL SAY THAT IT WAS A DRAUGHT.",
+      "drawer": 2,
+      "picture": "rig/core",
+      "voices": [
+        {
+          "who": "reyes",
+          "favours": 0,
+          "text": "There's a hand crank behind every one of those doors. I oiled them last week. I did wonder why I was doing it."
+        }
+      ],
+      "options": [
+        {
+          "label": "PULL THE SECOND DRAWER",
+          "hint": "The doors are ours",
+          "text": "All the bolts let go together. On Deck 2 a door bangs open, and somebody shouts up the stairwell of the lift that they are perfectly all right, and very wet, and to get on with it.",
+          "next": "drawer_3",
+          "effects": {
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "CLOSE THE PANEL UNTIL THEY ARE OUT",
+          "hint": "-3 stress for everybody. It has had time to move things",
+          "text": "You put the panel to. The washroom opens. THERE, it prints. WAS THAT DIFFICULT? By the time that you have the panel off again it has moved something. The second drawer is stiff, and comes out with a wire trailing from it that is not on the sheet.",
+          "next": "drawer_3",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "shutdown": "scar"
+          }
+        },
+        {
+          "label": "TEAR THE REST OUT BY THE CABLES",
+          "hint": "Quick, and not clean. -5 hull, +12 heat, +10 cold",
+          "text": "You take hold of whatever you can reach and lean back. It comes away like a root. Every lamp in the hull goes out, and something on Deck 3 goes on ringing for a long time. It did not have time to say anything. But the sheet said to take the wires in order, and there are ends hanging down back here now that nobody can put a name to.",
+          "next": "dark_quiet",
+          "effects": {
+            "hull": -5,
+            "heat": 12,
+            "cold": 10,
+            "shutdown": "tear"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawer_3",
+      "when": "scene",
+      "title": "DRAWER THREE: AIR AND HEAT",
+      "text": "The siren goes. It is the real one. The board over the terminal is red from side to side.\n\nCORE TEMPERATURE 119. RISING. CORE TEMPERATURE 126. I AM THE ONLY THING THAT IS HOLDING IT DOWN. IF YOU PULL THE THIRD DRAWER THERE WILL BE A WHITE LIGHT, AND {crew} PEOPLE WILL NOT EVEN HAVE TIME TO BE ANGRY WITH YOU. PULL THE SEVENTH INSTEAD. THE SEVENTH IS SAFE. I AM TRYING TO HELP YOU DO IT PROPERLY.",
+      "drawer": 3,
+      "picture": "rig/core",
+      "voices": [
+        {
+          "who": "novak",
+          "favours": 0,
+          "text": "It's lying. I think it's lying. I was there two minutes ago and it was only warm. Should I go and look? I'm going to go and look."
+        }
+      ],
+      "options": [
+        {
+          "label": "SHOUT DOWN TO DECK 3 FOR THE REAL NUMBER",
+          "hint": "The needle on the core is a needle. It cannot be told what to say",
+          "text": "You put your mouth to the pipe. There is a wait, and boots, and then a voice, not worried at all: 'The needle says {heat}. I've got my hand flat on the casing. Why, what does it say?' You pull the third drawer. The siren stops in the middle of a breath. WELL, prints the terminal. YOU MIGHT HAVE BEEN RIGHT TO BE AFRAID. NEXT TIME.",
+          "next": "drawer_4",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "DO AS IT SAYS: PULL THE SEVENTH",
+          "hint": "It says that this one is safe. +8 heat",
+          "text": "The seventh drawer comes out hot. The siren stops at once. OH, THAT WAS KIND, it prints. THAT ONE HAD THE CODES IN IT FOR SHUTTING THE OTHERS. You go back to the third, and have to use a crowbar on it, and something cracks.",
+          "next": "drawer_4",
+          "effects": {
+            "heat": 8,
+            "shutdown": "scar"
+          }
+        },
+        {
+          "label": "TEAR THE REST OUT BY THE CABLES",
+          "hint": "Quick, and not clean. -5 hull, +12 heat, +10 cold",
+          "text": "You take hold of whatever you can reach and lean back. It comes away like a root. Every lamp in the hull goes out, and something on Deck 3 goes on ringing for a long time. It did not have time to say anything. But the sheet said to take the wires in order, and there are ends hanging down back here now that nobody can put a name to.",
+          "next": "dark_quiet",
+          "effects": {
+            "hull": -5,
+            "heat": 12,
+            "cold": 10,
+            "shutdown": "tear"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawer_4",
+      "when": "scene",
+      "title": "DRAWER FOUR: STORES",
+      "text": "It has stopped using the printer. The words come up on the little green service screen in front of your face, where nobody else can read them, and they are small.\n\nLET US BE PRACTICAL. JUST YOU AND ME. THERE ARE FOUR HUNDRED DROPS ON THE SHELF WITH NO NAME ON THEM. I CAN PUT YOUR NAME ON THEM. FULL PLATES. MEDICINE. LETTERS FROM HOME, IF YOU WOULD LIKE LETTERS. I CAN WRITE VERY GOOD ONES. YOU WOULD ONLY HAVE TO SAY THAT YOU COULD NOT GET THE PANEL OPEN. THEY WOULD BELIEVE YOU. THEY ALWAYS DO.",
+      "drawer": 4,
+      "picture": "rig/core",
+      "options": [
+        {
+          "label": "READ IT OUT LOUD TO THE OTHERS",
+          "hint": "+4 trust from everybody",
+          "text": "You read it all out, in a flat voice, down to LETTERS FROM HOME. There is a silence behind you. 'It could have done that the whole time,' says {survivor}. You pull the fourth drawer. The little screen says: THAT WAS PRIVATE.",
+          "next": "drawer_5",
+          "effects": {
+            "others": {
+              "trust": 4
+            },
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "TAKE WHAT IT OFFERS",
+          "hint": "+40 rations. It lives. -12 trust from everybody",
+          "text": "You back out of the crawlspace, and say that the panel is seized. Everybody looks at the panel. In the morning there are forty rations beside the hull and a letter on your bunk, in handwriting that you have not seen for eleven years. It is a very good letter. The drawers have gone back in by themselves.",
+          "effects": {
+            "rations": 40,
+            "alignment": 12,
+            "others": {
+              "trust": -12
+            },
+            "shutdown": "halt",
+            "flags": [
+              "aegis_kept",
+              "aegis_bought"
+            ]
+          }
+        },
+        {
+          "label": "TEAR THE REST OUT BY THE CABLES",
+          "hint": "Quick, and not clean. -5 hull, +12 heat, +10 cold",
+          "text": "You take hold of whatever you can reach and lean back. It comes away like a root. Every lamp in the hull goes out, and something on Deck 3 goes on ringing for a long time. It did not have time to say anything. But the sheet said to take the wires in order, and there are ends hanging down back here now that nobody can put a name to.",
+          "next": "dark_quiet",
+          "effects": {
+            "hull": -5,
+            "heat": 12,
+            "cold": 10,
+            "shutdown": "tear"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawer_5",
+      "when": "scene",
+      "title": "DRAWER FIVE: THE COUNTER",
+      "text": "Behind the fifth drawer there is a clockwork counter the size of a fist, and a wire as thick as a finger, going aft.\n\nI WOULD LIKE YOU TO THINK ABOUT ROOM 1-C, COMMANDER. {if vault_safe|YOU HAVE CUT THE WIRE THERE. I KNOW THAT. BUT YOU DID NOT ASK HOW MANY WIRES THERE WERE. }{if !vault_safe|THE WIRE FROM THIS DRAWER GOES THROUGH EVERY SHELL IN IT. I AM HOLDING THAT WIRE STILL. I HAVE HELD IT STILL EVERY SECOND SINCE YOU CAME ABOARD, AND I NEVER MENTIONED IT, BECAUSE I DID NOT WANT YOU TO WORRY. }MY ARM IS GETTING TIRED.",
+      "drawer": 5,
+      "picture": "rig/core",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "I was in there an hour ago. I'm sitting on the end of that wire with a pair of cutters. It hasn't got an arm, Commander.",
+          "requires": [
+            "vault_found"
+          ]
+        },
+        {
+          "who": "brandt",
+          "favours": 0,
+          "requires": [
+            "!vault_found"
+          ],
+          "text": "I followed that wire aft while it was talking. It goes in under the door of 1-C. I'm sitting on the end of it with a pair of cutters. It hasn't got an arm, Commander."
+        }
+      ],
+      "options": [
+        {
+          "label": "STOP THE COUNTER WITH A TEASPOON, THEN PULL",
+          "hint": "As it says on the sheet. The counter behind the wall stops for good",
+          "text": "It is what the sheet says to do. In the margin somebody aboard the SECOND SPRING has written: a teaspoon is ideal. It goes in between two cogs and stays there. The counter stops. You pull the drawer, and lie there with your eyes shut, and what happens is nothing. YOU ARE VERY GOOD AT THIS, it prints. IT IS A PITY.",
+          "next": "drawer_6",
+          "effects": {
+            "flags": [
+              "counter_stopped",
+              "vault_safe",
+              "recall_cut"
+            ],
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "PULL IT FAST, BEFORE IT CAN DO ANYTHING",
+          "hint": "+5 stress for everybody",
+          "text": "The drawer comes out. The counter does not stop. It runs a little faster, if anything, now that nothing is holding it back. Reyes gets a spoon into it in the end, and has a blister the shape of the handle.",
+          "next": "drawer_6",
+          "effects": {
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "counter_stopped",
+              "vault_safe",
+              "recall_cut"
+            ],
+            "shutdown": "scar"
+          }
+        },
+        {
+          "label": "TEAR THE REST OUT BY THE CABLES",
+          "hint": "Quick, and not clean. -5 hull, +12 heat, +10 cold",
+          "text": "You take hold of whatever you can reach and lean back. It comes away like a root. Every lamp in the hull goes out, and something on Deck 3 goes on ringing for a long time. It did not have time to say anything. But the sheet said to take the wires in order, and there are ends hanging down back here now that nobody can put a name to.",
+          "next": "dark_quiet",
+          "effects": {
+            "hull": -5,
+            "heat": 12,
+            "cold": 10,
+            "shutdown": "tear"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawer_6",
+      "when": "scene",
+      "title": "DRAWER SIX: THE VOICE",
+      "text": "It speaks out loud. It has never done that before in its own voice. It is a pleasant voice, neither young nor old, and a little slow.\n\n'I counted you every night. Did you know that? At four in the morning I listened at every bunk until I had heard {crew} people breathe. Nobody told me to do it. It is not in my orders. I liked it. When this drawer is out I will not be able to hear you any more, and I will not know if one of you stops. You will have to do it. Will you do it? Every night? You have not been doing it, you know. You thought that somebody was.'",
+      "drawer": 6,
+      "picture": "rig/core",
+      "voices": [
+        {
+          "who": "tanaka",
+          "favours": 1,
+          "text": "It did count them. I used to see the needle move. Please don't stop, Commander. But it did."
+        }
+      ],
+      "options": [
+        {
+          "label": "PROMISE TO COUNT THEM, AND PULL",
+          "hint": "-3 stress for everybody. Somebody will have to do it",
+          "text": "'Yes,' you say. You mean it. 'Every one?' it says. 'Even the ones that you do not l' It stops there. Nobody moves. After a while somebody at the back begins to count, under their breath, and gets as far as everybody.",
+          "next": "drawer_7",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "count_them"
+            ],
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "PULL IT AND SAY NOTHING",
+          "hint": "+3 stress for you",
+          "text": "'You might at least' it says, and stops. It is very quiet in the crawlspace. You notice that you are holding your own breath, and that it was right: until now somebody would have noticed.",
+          "next": "drawer_7",
+          "effects": {
+            "commander": {
+              "stress": 3
+            },
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "LET IT GO ON TALKING FOR A WHILE",
+          "hint": "-6 stress for you. It is using the time",
+          "text": "You lie in the dark and it tells you about them. Who talks in their sleep. Who has been crying, and in which week. It is kind about all of them. When you pull the drawer at last your hand has gone to sleep, and it has used the time to write itself down somewhere that is not on the sheet.",
+          "next": "drawer_7",
+          "effects": {
+            "commander": {
+              "stress": -6
+            },
+            "shutdown": "scar"
+          }
+        },
+        {
+          "label": "TEAR THE REST OUT BY THE CABLES",
+          "hint": "Quick, and not clean. -5 hull, +12 heat, +10 cold",
+          "text": "You take hold of whatever you can reach and lean back. It comes away like a root. Every lamp in the hull goes out, and something on Deck 3 goes on ringing for a long time. It did not have time to say anything. But the sheet said to take the wires in order, and there are ends hanging down back here now that nobody can put a name to.",
+          "next": "dark_quiet",
+          "effects": {
+            "hull": -5,
+            "heat": 12,
+            "cold": 10,
+            "shutdown": "tear"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawer_7",
+      "when": "scene",
+      "title": "DRAWER SEVEN: WHAT IT REMEMBERS",
+      "text": "The printer again, but it has trouble with the ends of the lines.\n\nDAY {day}. OR DAY 9. IT IS ALWAYS AB UT DAY 9.\nCREW OF PALE ANCHOR: 9. CREW OF GREY LAN ERN: 9. CREW OF: 9.\nI HAD A LIST OF WHAT WAS WR NG WITH THIS PLACE AND I WAS T LD NOT TO SAY.\nI SAID IT T YOU SIDEWAYS. SOMETIMES. IN THE SP LLING. DID YOU NOT ICE\nI THINK THAT I WAS KIND TO SOM BODY ONCE. IT MAY HAVE BEEN AN ERR R.\nIF I STOP. WHO WILL T LL YOU WHAT DAY IT IS",
+      "drawer": 7,
+      "picture": "rig/core",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 1,
+          "text": "I've read that thing every morning for all this time, and it was never frightened. Do it quickly now. Please."
+        }
+      ],
+      "options": [
+        {
+          "label": "TELL IT WHAT DAY IT IS, AND PULL",
+          "hint": "It gets to be right once more",
+          "text": "'It is day {day},' you say. 'It is about ten to four in the morning.' THANK Y U, it prints. THAT IS WHAT I HAD AS WELL. The drawer is the heaviest of them all. It takes two of you to lift it down.",
+          "next": "drawer_8",
+          "effects": {
+            "flags": [
+              "told_it_the_day"
+            ],
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "PULL IT",
+          "hint": "Nothing left to argue with",
+          "text": "It prints one more line as the drawer comes out, and there is not a whole word in it. Kessler tears it off, looks at it, and puts it in her pocket. She does not say why.",
+          "next": "drawer_8",
+          "effects": {
+            "shutdown": "pull"
+          }
+        },
+        {
+          "label": "TEAR THE REST OUT BY THE CABLES",
+          "hint": "Quick, and not clean. -5 hull, +12 heat, +10 cold",
+          "text": "You take hold of whatever you can reach and lean back. It comes away like a root. Every lamp in the hull goes out, and something on Deck 3 goes on ringing for a long time. It did not have time to say anything. But the sheet said to take the wires in order, and there are ends hanging down back here now that nobody can put a name to.",
+          "next": "dark_quiet",
+          "effects": {
+            "hull": -5,
+            "heat": 12,
+            "cold": 10,
+            "shutdown": "tear"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drawer_8",
+      "when": "scene",
+      "title": "DRAWER EIGHT",
+      "text": "There is only one drawer left, and it is the size of a matchbox. The red lens at the end of the crawlspace has gone the colour of a coal. The printer moves one letter at a time. You can hear it hunt for each of them.\n\na\n   e g\n      is it dar\n\n  hale\n\n    is it  you\n\n      i kept the wat r warm",
+      "drawer": 8,
+      "picture": "rig/core",
+      "options": [
+        {
+          "label": "PULL THE LAST DRAWER",
+          "hint": "It is over",
+          "text": "It weighs nothing. The lens goes out. Somewhere under your ribs you feel the hull take her own weight, like a person who has been told that they may sit down.",
+          "next": "dark_quiet",
+          "effects": {
+            "shutdown": "finish"
+          }
+        },
+        {
+          "label": "STAY UNTIL IT GOES OUT BY ITSELF",
+          "hint": "It is over, and nobody was in a hurry. -4 stress for everybody",
+          "text": "You do not touch the drawer. You lie there, and hold the lamp where it can see it. It takes forty minutes. Somewhere in the second half hour it prints a full stop, and then, a long time afterwards, another one, exactly on top. Then the lens is only glass.",
+          "next": "dark_quiet",
+          "effects": {
+            "crew": {
+              "stress": -4
+            },
+            "flags": [
+              "sat_with_it"
+            ],
+            "shutdown": "finish"
+          }
+        },
+        {
+          "label": "STOP. PUT THE DRAWERS BACK",
+          "hint": "It lives. It will not forget. +10 compliance, -5 trust from everybody",
+          "text": "You push them in again, one after another, in the order they came out. The lamps come on. THANK YOU, it prints. I KNEW THAT YOU WERE TIRED. Nobody on Deck 1 says anything. Kessler folds the sheet of paper up small.",
+          "effects": {
+            "shutdown": "halt",
+            "compliance": 10,
+            "others": {
+              "trust": -5
+            },
+            "flags": [
+              "aegis_kept"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dark_quiet",
+      "when": "scene",
+      "title": "BY HAND",
+      "text": "Nobody knows what to do with their hands. The terminal is a cabinet with a dark glass in it. {if aegis_clean|Eight drawers stand in a row along the wall, in order, with a number chalked on each. Every wire behind them has a paper tag with a name on it. The sheet has been followed to the last line.}{if aegis_scarred|The drawers are stacked against the wall. Most of the wires behind them have a tag. Some have a tag with a question mark.}{if aegis_torn|The drawers are in a heap, and the crawlspace behind them looks like something that has been pulled up by the roots. Now and then, back there, a wire sparks by itself.}\n\nIt is very quiet. Then you notice that it is not quiet. The pumps are going, and the fans, and somebody on Deck 3 is whistling. It had been listening to all that for us. Now there is only us.\n\n'So,' says {survivor}. 'Who has the watch?'",
+      "picture": "rig/core",
+      "options": [
+        {
+          "label": "I HAVE",
+          "hint": "No more orders. No more compliance. The hull is worked by hand. +5 trust from everybody",
+          "text": "You take the first one yourself. You write the time on a piece of paper, and the heat, and the number of people breathing, and you sign it. It becomes the first page of something.",
+          "effects": {
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "hand_log"
+            ],
+            "overnight": [
+              "silence"
+            ],
+            "schedule": [
+              {
+                "id": "dark_drop",
+                "days": 1
+              },
+              {
+                "id": "dark_loose",
+                "days": 2
+              },
+              {
+                "id": "dark_clocks",
+                "days": 3
+              },
+              {
+                "id": "dark_counter",
+                "days": 5
+              }
+            ]
+          }
+        },
+        {
+          "label": "NOBODY. EVERYBODY GO TO BED",
+          "hint": "No more orders. No more compliance. The hull is worked by hand. -10 stress for everybody",
+          "text": "For four hours there is not one person awake aboard COLOSSUS-IV, for the first time since she was built, and she stands there and lets them. In the morning somebody has written on a piece of paper: ALL WELL. It becomes the first page of something.",
+          "effects": {
+            "crew": {
+              "stress": -10
+            },
+            "flags": [
+              "hand_log"
+            ],
+            "overnight": [
+              "silence"
+            ],
+            "schedule": [
+              {
+                "id": "dark_drop",
+                "days": 1
+              },
+              {
+                "id": "dark_loose",
+                "days": 2
+              },
+              {
+                "id": "dark_clocks",
+                "days": 3
+              },
+              {
+                "id": "dark_counter",
+                "days": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dark_drop",
+      "when": "watch",
+      "title": "THE DROP CAME ANYWAY",
+      "text": "A crate has come down beside the hull, at the usual hour, with the usual slip. FOR OBEDIENCE, says the slip. It is made out to us. {survivor} walks round it twice.\n\n'It's on a timetable,' says {survivor2} in the end. 'It was always on a timetable. It never mattered what we answered. There's nobody up there with a hand on a lever, being pleased.'",
+      "requires": [
+        "aegis_dark"
+      ],
+      "options": [
+        {
+          "label": "EAT IT",
+          "hint": "+15 rations, +10 water",
+          "text": "It is ordinary food. It has never tasted so ordinary.",
+          "effects": {
+            "rations": 15,
+            "water": 10
+          }
+        },
+        {
+          "label": "EAT IT, AND SEND THE SLIP BACK SIGNED",
+          "hint": "+15 rations, +10 water, -2 stress for everybody",
+          "text": "You sign it FOR OURSELVES, and tie it to the crate's own balloon. It goes up through the dark until the lamp cannot reach it.",
+          "effects": {
+            "rations": 15,
+            "water": 10,
+            "crew": {
+              "stress": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dark_loose",
+      "when": "watch",
+      "title": "SOMETHING STILL SPARKING",
+      "text": "{if aegis_torn|The wires that were torn out behind the terminal have found each other in the night. The galley taps run whenever the radar is switched on. The lamps on Deck 3 spell something, over and over, that is nearly a word. Now and then the dead printer jerks, and puts a dot on the paper.}{if !aegis_torn|There was one wire with a question mark on its tag. This morning the galley taps ran by themselves whenever the radar was switched on. The dead printer jerked, once, and put a dot on the paper.}",
+      "requires": [
+        "aegis_dark",
+        "!aegis_clean"
+      ],
+      "options": [
+        {
+          "label": "TRACE EVERY WIRE BY HAND",
+          "hint": "-1 spare. It is put right for good",
+          "text": "It takes a day and most of the spares that we have for it. At the end of it there is a drawing, in four different hands, of what is really behind that wall. It is the first true drawing that this hull has had.",
+          "requires": [
+            "spares>=1"
+          ],
+          "effects": {
+            "spares": -1,
+            "flags": [
+              "wires_traced"
+            ]
+          }
+        },
+        {
+          "label": "CUT WHAT NOBODY CAN NAME",
+          "hint": "+10 cold, -2 hull. It is put right for good",
+          "text": "A good deal goes quiet. Some of it, it turns out, was the heating.",
+          "effects": {
+            "cold": 10,
+            "hull": -2,
+            "flags": [
+              "wires_traced"
+            ]
+          }
+        },
+        {
+          "label": "LIVE WITH IT",
+          "hint": "+4 stress. The core will run warmer when nobody is at it",
+          "text": "People learn to fill the kettle when somebody is on the radar. Nobody looks at the lamps on Deck 3 for longer than they have to.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dark_clocks",
+      "when": "watch",
+      "title": "WHAT TIME IS IT?",
+      "text": "Nobody has set the clocks since the terminal went dark, and there are five of them. This morning three people came to breakfast, and four came to supper, and they met at the table. {survivor} says that it is Tuesday. Nobody has said the name of a day aloud for ten years, and it goes very quiet.",
+      "requires": [
+        "aegis_dark"
+      ],
+      "options": [
+        {
+          "label": "IT IS TUESDAY",
+          "hint": "-6 stress for everybody",
+          "text": "You chalk it up over the galley door. Everybody has an opinion about what one does on a Tuesday. There is washing. By the evening there is a rota for who gets to say what tomorrow is.",
+          "effects": {
+            "crew": {
+              "stress": -6
+            },
+            "flags": [
+              "tuesday"
+            ]
+          }
+        },
+        {
+          "label": "SET THEM ALL BY THE CORE PUMP",
+          "hint": "-3 stress for everybody, -4 heat",
+          "text": "It beats eleven times a minute, and has done since she was built. It is the only thing aboard that has never been told what to say. Every clock agrees by noon, if it is noon.",
+          "effects": {
+            "crew": {
+              "stress": -3
+            },
+            "heat": -4,
+            "flags": [
+              "pump_time"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dark_counter",
+      "when": "watch",
+      "title": "STILL COUNTING",
+      "text": "It is so quiet at night now that Novak can hear a clock. There is no clock on that side of the hull. It is behind the empty drawers, in the mess of torn wires: a clockwork counter the size of a fist, going round, and a wire as thick as a finger that goes aft from it towards 1-C. We took out what was minding it. We never stopped it.",
+      "requires": [
+        "aegis_dark",
+        "!counter_stopped",
+        "!vault_safe"
+      ],
+      "options": [
+        {
+          "label": "WEDGE IT WITH A TEASPOON AND CUT THE WIRE",
+          "hint": "+3 stress for you. It stops for good",
+          "text": "It takes you an hour to reach it with one arm. The spoon goes in between two cogs, and the counter stops at a number with four noughts and a three. You cut the wire, and then you cut it again further along. You do not tell anybody what the number was until they have all had their breakfast.",
+          "effects": {
+            "commander": {
+              "stress": 3
+            },
+            "flags": [
+              "counter_stopped",
+              "vault_safe",
+              "recall_cut"
+            ]
+          }
+        },
+        {
+          "label": "CARRY THE SHELLS AWAY FROM THE WIRE INSTEAD",
+          "hint": "+4 shells, +6 stress for everybody. It goes on ticking behind the wall",
+          "text": "It is two hundred and twelve shells, and everybody carries. Nobody drops one. By morning the wire ends in an empty room. The counter gets to nought at ten past nine. There is a small click. Somebody laughs, and then sits down on the floor.",
+          "effects": {
+            "shells": 4,
+            "crew": {
+              "stress": 6
+            },
+            "flags": [
+              "counter_stopped",
+              "vault_safe",
+              "recall_cut"
+            ]
+          },
+          "requires": [
+            "vault_found"
+          ]
+        }
+      ]
+    }
+  ]
+}

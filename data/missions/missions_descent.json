@@ -289,18 +289,21 @@
       "target": "STATION NINE",
       "target_text": "A listening station in a flooded cavern. Its pumps have stopped. The order is to start them.",
       "dispatch": [
-        "MISSION 6: DESCEND TO THE CISTERN AND RESTART THE PUMPS AT LISTENING STATION NINE. STORES AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "MISSION 6: DESCEND TO THE CISTERN AND RESTART THE PUMPS AT LISTENING STATION NINE. WATER AND HULL PLATE HAVE BEEN DROPPED WHERE YOU STAND.",
+        "SALT STEAM HAS ENTERED YOUR DRY STORE. THE FANS WERE OFF TO SAVE POWER. WHAT IS SOFT HAS BEEN WRITTEN OFF. DO NOT EAT IT.",
+        "THE FOOD DROP IS SHORT. STORES ARE SHORT AT EVERY LEVEL. THE SHORTAGE IS NOBODY'S DECISION.",
         "YOU WILL HEAR VOICES IN THE WATER. SOUND CARRIES IN A CISTERN. THE VOICES ARE YOUR OWN.",
         "REPLIES FROM ROUTING: FOUR MINUTES."
       ],
       "accept": {
-        "rations": 27,
+        "spoil": 2,
+        "rations": 8,
         "water": 54,
         "fuel": 2,
         "coolant": 10,
         "shells": 3,
         "ammo": 6,
-        "pucks": 6,
+        "pucks": 2,
         "crew": {
           "stress": -12
         },
@@ -378,7 +381,10 @@
         "hull": 1,
         "stress": 0.5,
         "floor": 45
-      }
+      },
+      "first": [
+        "rig_sighting"
+      ]
     },
     {
       "id": "wire_choir",
@@ -506,7 +512,12 @@
         "hull": 1.25,
         "stress": 0.5,
         "floor": 45
-      }
+      },
+      "dispatch_dark": [
+        "There is no order for this. There is the roll that came out with the first drawer, and the next line on it says RELAY HALL.",
+        "Everything that ever told us what to do came through that hall. We would like to see it. Another hull is on her way there too.",
+        "Stores and plate came down in the night, on the timetable, as they would have for anybody."
+      ]
     },
     {
       "id": "furnace_steps",
@@ -637,7 +648,12 @@
         "HOLLOW TITAN",
         "SCAVENGER SWARM"
       ],
-      "wear": 1.7
+      "wear": 1.7,
+      "dispatch_dark": [
+        "The roll says YARD 12, and that we are not to go home to it.",
+        "So we are going to go and look. That is all. It is where she was built. The drop came at the usual hour.",
+        "Nobody has given us a date to be there by. It has been put to the table, and the table says: soon."
+      ]
     },
     {
       "id": "forgers_row",
@@ -676,7 +692,7 @@
         {
           "label": "CONFIRM THAT THE FILE IS CORRECT",
           "hint": "What you were sent to do. +10 compliance, +20 coolant",
-          "text": "You sign at the bottom without turning it over. THANK YOU, says the terminal inside the minute. YOU ARE NOW ACCURATE. That night {survivor} asks you, quite casually, what your mother's name was, and it takes you a moment.",
+          "text": "You sign at the bottom without turning it over. {if aegis_dark|The clerk stamps it. THANK YOU, says the stamp. YOU ARE NOW ACCURATE.}{if !aegis_dark|THANK YOU, says the terminal inside the minute. YOU ARE NOW ACCURATE.} That night {survivor} asks you, quite casually, what your mother's name was, and it takes you a moment.",
           "effects": {
             "compliance": 10,
             "alignment": 6,
@@ -767,7 +783,12 @@
           "stress": -12
         },
         "hull": 12
-      }
+      },
+      "dispatch_dark": [
+        "Next on the roll: a RECORDS SHED, and a file with our name on it that we are to say is correct.",
+        "We have a log of our own now. We will take it along and compare.",
+        "The drop came. {survivor} has stopped looking up when it does."
+      ]
     },
     {
       "id": "zero_point",
@@ -888,7 +909,12 @@
         "hull": 2.5,
         "stress": 1,
         "floor": 45
-      }
+      },
+      "dispatch_dark": [
+        "The last line on the roll is one word: SUMP. There is nothing written under it.",
+        "Nobody has to go. It was said out loud at the table, and everybody was asked, one at a time. Nobody has got off.",
+        "Whoever has been writing to us is down there. We have some questions, and we will be asking them in person."
+      ]
     }
   ]
 }

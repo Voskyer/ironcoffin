@@ -121,7 +121,7 @@ public partial class HackLogPanel : CanvasLayer
             key.Disabled = !read && !(reach && HackLog.Spliced(s));
             UiKit.Lit(key, _shown == reel);
         }
-        if (_shown != null) _text.Text = $"{_shown.Text}\n\nA.E.G.I.S. SAYS: {_shown.Claim}\n{_shown.Note}";
+        if (_shown != null) _text.Text = $"{_shown.Text}{(Tank.Sim.Dark ? "" : "\n\nA.E.G.I.S. SAYS: " + _shown.Claim)}\n\n{_shown.Note}";
         else if (_text.Text == "") _text.Text = HackLog.Line("hint");
     }
 }

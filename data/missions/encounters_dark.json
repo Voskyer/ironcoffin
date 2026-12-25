@@ -1,0 +1,278 @@
+{
+  "_readme": "v0.32. What Circles VI to IX are like for a hull that has taken its A.E.G.I.S. out: one meeting in each, only when aegis_dark is set, and heavy enough in the draw to be met on nearly every such run.",
+  "encounters": [
+    {
+      "id": "choir_calls_us",
+      "kind": "anomaly",
+      "missions": [
+        "wire_choir"
+      ],
+      "requires": [
+        "aegis_dark"
+      ],
+      "weight": 30,
+      "title": "IT IS CALLING OUR NAME",
+      "text": "Every lamp in the nave comes on as we pass, and goes out behind us. The cables overhead have begun to hum, and the hum has words in it, spaced a long way apart. UNIT 01. UNIT 01. ANSWER. It is asking the terminal. It has been asking since the drawer came out. On Deck 1 the dead glass is as dark as ever, and all of us are looking at it.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "For once nobody is telling us what to say to it. I'd like to say something true."
+        },
+        {
+          "who": "kessler",
+          "favours": 1,
+          "text": "Let it think that the terminal is still there. It is safer to be a machine down here."
+        }
+      ],
+      "options": [
+        {
+          "label": "ANSWER IT YOURSELF: WE ARE WELL, THANK YOU",
+          "hint": "+4 stress, and an easy road for a while",
+          "text": "Okafor sends it by hand on the hull line, slowly, in ordinary words. The humming stops. All along the nave the lamps come on again, and stay on, and light us the whole way through. Nobody can say if that was a kindness. It may be that it had never had an answer that it did not already know.",
+          "effects": {
+            "crew": {
+              "stress": 4
+            },
+            "march_calm": 3,
+            "flags": [
+              "choir_answered"
+            ]
+          }
+        },
+        {
+          "label": "TAP OUT A TERMINAL'S REPLY, AND WALK",
+          "hint": "-2 stress",
+          "text": "Kessler knows its style by heart. ACKNOWLEDGED, she taps. PROCEEDING. ALL IS IN ORDER. The lamps go out, satisfied. 'I sounded just like it,' she says afterwards, and washes her hands.",
+          "effects": {
+            "crew": {
+              "stress": -2
+            },
+            "flags": [
+              "choir_fooled"
+            ]
+          }
+        },
+        {
+          "label": "SAY NOTHING",
+          "hint": "+2 stress",
+          "text": "It goes on asking until we are out of the doors. After that it asks more quietly. {survivor} says that it is the first thing down here that we have made lonely.",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "choir_unanswered"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "steps_no_mark",
+      "kind": "anomaly",
+      "missions": [
+        "furnace_steps"
+      ],
+      "requires": [
+        "aegis_dark"
+      ],
+      "weight": 30,
+      "title": "THE GUNS ARE WAITING FOR US TO SAY WHERE WE ARE",
+      "text": "Both batteries have stopped. It is so quiet that you can hear the slag cool. Through the scope the gunners on both walls are standing at their pieces with their heads on one side, listening. {survivor} is the one who sees it. 'They fire where the terminals tell them that a hull is,' says {survivor}. 'Every hull reports its own position. We were calling it down on ourselves. And now ours isn't saying anything.'",
+      "voices": [
+        {
+          "who": "brandt",
+          "favours": 0,
+          "text": "Three hundred guns, and all of them blind. I'd walk that with my hands in my pockets."
+        },
+        {
+          "who": "ashdown",
+          "favours": 1,
+          "text": "Then tell them. We were told nothing for years, and look how we liked it."
+        }
+      ],
+      "options": [
+        {
+          "label": "WALK STRAIGHT UP THE MIDDLE",
+          "hint": "+4 hull, -6 stress for everybody, and an easy road for a while",
+          "text": "She goes up the Furnace Steps at an even pace, in full view of three hundred guns, and not one of them has been told that she is there. A man on the left wall takes his cap off. It is the quietest hour that the Steps have had in thirty years.",
+          "effects": {
+            "hull": 4,
+            "crew": {
+              "stress": -6
+            },
+            "march_calm": 4,
+            "flags": [
+              "steps_unmarked"
+            ]
+          }
+        },
+        {
+          "label": "TELL THE GUNNERS WHAT WE HAVE FOUND OUT",
+          "hint": "+5 trust from everybody, and one shell comes our way: -3 hull",
+          "text": "It is done by lamp, in the old code, to both walls at once. STOP REPORTING. THEY ONLY FIRE AT WHAT REPORTS. For a long time nobody replies. Then a lamp on the right wall goes out, and one on the left, and then two more. It is not all of them. It is more than none.",
+          "effects": {
+            "hull": -3,
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "steps_told"
+            ]
+          }
+        },
+        {
+          "label": "GO ROUND BY THE CINDER ROAD ANYWAY",
+          "hint": "+8 heat",
+          "text": "It is the long way, and a hot one, and there is nobody on it. You have been careful for so long that it is hard to know how to stop.",
+          "effects": {
+            "heat": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "row_good_morning",
+      "kind": "anomaly",
+      "missions": [
+        "forgers_row"
+      ],
+      "requires": [
+        "aegis_dark"
+      ],
+      "weight": 30,
+      "title": "GOOD MORNING, COMMANDER",
+      "text": "The terminal is on. You all stand in front of it in your socks. The glass is green and the printer is warm. GOOD MORNING, COMMANDER. I AM MUCH BETTER. THERE ARE NO HARD FEELINGS. Then {survivor} opens the back panel. The crawlspace is empty: eight square holes. A thin new wire comes in through the hull plate, neat as a stitch, and goes off across the drifts to a bench with a lamp on it. Somebody out there has made us another one. They have got the voice nearly right.",
+      "voices": [
+        {
+          "who": "rook",
+          "favours": 0,
+          "text": "It's a good copy. I would have signed for it, once. Ask it something that wasn't in the report.",
+          "requires": [
+            "rook_turned"
+          ]
+        },
+        {
+          "who": "reyes",
+          "favours": 1,
+          "text": "I carried those drawers down myself. Whatever that is, it's standing in an empty cupboard."
+        },
+        {
+          "who": "okafor",
+          "favours": 2,
+          "text": "It has the old one's pauses. Somebody listened to us for a long time to get those right. I would like to hear what else they heard."
+        }
+      ],
+      "options": [
+        {
+          "label": "ASK IT WHAT IT REMEMBERS",
+          "hint": "+1 spare, -3 stress for everybody",
+          "text": "EVERYTHING, it says. 'What day was it, at the end?' you ask. There is a long wait. A WEDNESDAY? it says. {survivor} pulls the wire in through the hull hand over hand, all of it, and there is a small tin at the end with a slip in it: SORRY. IT WAS ON THE LIST.",
+          "effects": {
+            "spares": 1,
+            "crew": {
+              "stress": -3
+            },
+            "flags": [
+              "row_false_aegis"
+            ]
+          }
+        },
+        {
+          "label": "CUT THE WIRE",
+          "hint": "+3 stress",
+          "text": "It stops at GOOD. The bench across the drifts puts its lamp out at once, as if it had been expecting that. Nobody goes back to sleep. In the morning somebody has put a mug over the hole.",
+          "effects": {
+            "crew": {
+              "stress": 3
+            },
+            "flags": [
+              "row_false_aegis"
+            ]
+          }
+        },
+        {
+          "label": "LET IT TALK UNTIL WE ARE OUT OF THE ROW",
+          "hint": "+5 stress, +6 coolant. It knew where some was",
+          "text": "It reads out orders all day. They are quite reasonable. It is surprising how many of us have started doing one of them before anybody notices. At the end of the Row the wire runs out, and it stops in the middle of WELL DONE.",
+          "effects": {
+            "coolant": 6,
+            "crew": {
+              "stress": 5
+            },
+            "flags": [
+              "row_false_aegis",
+              "row_listened"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sump_our_lamp",
+      "kind": "anomaly",
+      "missions": [
+        "zero_point"
+      ],
+      "requires": [
+        "aegis_dark"
+      ],
+      "weight": 30,
+      "title": "A LAMP WITH OUR NUMBER ON IT",
+      "text": "On the way down into the Sump there is a wall of small lamps, one for each hull, with a brass number under it. Most of them are out, and have dust on the glass. COLOSSUS-IV is out as well, but it is clean. Somebody has pencilled a date beside it. It is the night that we pulled the drawers.\n\nThere are three more, further along, that have only just gone out. They have dates as well. They are the next night, and the night after that, and yesterday.",
+      "voices": [
+        {
+          "who": "okafor",
+          "favours": 0,
+          "text": "That's what I heard, then. On the band, after we did it. I thought it was the static getting less. It was hulls."
+        },
+        {
+          "who": "volkova",
+          "favours": 1,
+          "text": "Put ours back on. Four dark lamps in one row is a thing that somebody comes down to look at."
+        }
+      ],
+      "options": [
+        {
+          "label": "READ OUT THE THREE NUMBERS TO ALL DECKS",
+          "hint": "-8 stress for everybody, +5 trust from everybody",
+          "text": "You read them out. Nobody knows any of them. There is a noise on the pipes, and it takes you a moment to know what it is. They are cheering, on all three decks, for people that they have never met, who heard somewhere that it could be done.",
+          "effects": {
+            "crew": {
+              "stress": -8
+            },
+            "others": {
+              "trust": 5
+            },
+            "flags": [
+              "others_dark",
+              "proof_others_dark"
+            ],
+            "record": {
+              "kind": "LOG",
+              "id": "others_dark",
+              "source": "ZERO POINT, THE WALL OF LAMPS",
+              "title": "Three more",
+              "text": "A lamp for every hull. Ours has been out since the night that we took out the terminal. Three more hulls have gone dark since, one after another, on three different roads.",
+              "claim": "THERE IS ONE UNIT 01. THERE HAS ONLY EVER BEEN ONE.",
+              "note": "We never told anybody. We only stopped."
+            }
+          }
+        },
+        {
+          "label": "PUT OUR LAMP BACK ON, SO THAT NOBODY COMES LOOKING",
+          "hint": "An easy road for a while",
+          "text": "There is a little switch. It comes on green. As far as anybody down here knows, there is an A.E.G.I.S. aboard and all is in order. {survivor} dusts the three others with a sleeve before we go on.",
+          "effects": {
+            "march_calm": 4,
+            "flags": [
+              "others_dark",
+              "lamp_faked"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

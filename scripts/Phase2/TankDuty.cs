@@ -118,7 +118,7 @@ public partial class TankScene
     string Unfit(CrewMember c) =>
         c.IsDead ? $"{c.Name} is dead."
         : c.Deactivated ? $"{c.Name} is switched off. Click its bay on Deck 3."
-        : c.IsSteward && !Sim.ObeysCommander(c) ? $"{c.Name}: '{StewardData.Of(c.Id)?.Refusal ?? "NO."}'  [COMMANDER AUTHORITY REVOKED BY A.E.G.I.S.]"
+        : c.IsSteward && !Sim.ObeysCommander(c) ? $"{c.Name}: '{StewardData.Of(c.Id)?.Refusal ?? "NO."}'  {(Sim.Dark ? "" : "[COMMANDER AUTHORITY REVOKED BY A.E.G.I.S.]")}"
         : c.Dormant ? $"{c.Name} is dormant. Swap in a battery." : null;
 
     /// <summary>The zone a click means: living spaces are for resting, a bay is for docking, anything else is that deck's work.</summary>

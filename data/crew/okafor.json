@@ -192,6 +192,14 @@
     "recruit": [
       "There is a person in the cargo lock with no papers. I would be easier if somebody aboard had signed for them, even in pencil.",
       "They stood up when I came in. Either that's manners, or somebody has trained them. I did both myself, so I ought to be able to tell."
+    ],
+    "rig": [
+      "I transmitted that we were short of food, in the proper form, eleven times. It turns out that somebody was reading them, and was pleased.",
+      "Nine pages of hazards, Commander, and a stamp that says not to issue. I have spent my whole life being the person who stamps things. I keep looking at my hands."
+    ],
+    "silence": [
+      "I got up at five to read the morning traffic. There was not any. I stood there for ten minutes with a pencil. Then I made tea. Is that allowed? I suppose that is the point.",
+      "The band is so clear now that I can hear other hulls breathing between words. I used to think that was static."
     ]
   },
   "requests": [
@@ -584,6 +592,10 @@
     "hel_deep": [
       "I advised you to cross that flat. I should like that entered against me, not against you.",
       "The survey said firm. I have read a great many surveys. I am reading them differently now."
+    ],
+    "silence": [
+      "I have started a log of my own. Day, weather, who laughed. Nobody has asked for it. I find that I write more carefully.",
+      "I believed in it, Commander. I would like that to be remembered as well. It was a comfort, and it was lying, and I do not know where to put those two things down."
     ]
   }
 }

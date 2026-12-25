@@ -135,7 +135,7 @@ public sealed partial class TankSim
     {
         var m = March.Mission;
         return new GameEvent { Kind = "target", Title = $"{m.Code}: WHAT DO WE REPORT?", Body = Fill(m.S("report")), ShowOutcome = true }
-            .Add("REPORT A HIT WITHOUT FIRING", () => Ending("faked"), "Keep the shells. A.E.G.I.S. may check")
+            .Add("REPORT A HIT WITHOUT FIRING", () => Ending("faked"), "Keep the shells. Somebody may check")
             .Add("LEAVE IT ALONE", () => Ending("refused"), "Refuse the test. ORTHO will want a reason")
             .Add("NOTHING YET", () => "", "The guns are still waiting");
     }

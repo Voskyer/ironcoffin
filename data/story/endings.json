@@ -285,11 +285,50 @@
     }
   ],
   "afterwords": [
-    {"requires": ["bet_halls"], "text": "In Larder Three there is a pot of beans on, and somebody small is asking whether it is supper."},
-    {"requires": ["hour_shared"], "text": "At four in the morning, on the Furnace Steps, both sides put the kettle on."},
-    {"requires": ["survivor:vass=aboard"], "text": "Vass held the shutter for them all the way down, whichever Vass it was."},
-    {"requires": ["teague_let_go"], "text": "On a bridge in the Blind Trench there is an old officer who has taken his cap off."},
-    {"requires": ["patience_kept_faith"], "text": "Two hulls had been sent there with an order for one of them. Both of them were still standing."},
+    {
+      "requires": [
+        "aegis_clean",
+        "aegis_dark"
+      ],
+      "text": "At four in the morning somebody walks the bunks and counts the breathing. They take it in turns. Nobody drew up a list."
+    },
+    {
+      "requires": [
+        "rig_spawn",
+        "!rig_trays_burned"
+      ],
+      "text": "There is a tray of the loaf in the warm behind the core. It has not failed yet."
+    },
+    {
+      "requires": [
+        "bet_halls"
+      ],
+      "text": "In Larder Three there is a pot of beans on, and somebody small is asking whether it is supper."
+    },
+    {
+      "requires": [
+        "hour_shared"
+      ],
+      "text": "At four in the morning, on the Furnace Steps, both sides put the kettle on."
+    },
+    {
+      "requires": [
+        "survivor:vass=aboard"
+      ],
+      "text": "Vass held the shutter for them all the way down, whichever Vass it was."
+    },
+    {
+      "requires": [
+        "teague_let_go"
+      ],
+      "text": "On a bridge in the Blind Trench there is an old officer who has taken his cap off."
+    },
+    {
+      "requires": [
+        "patience_kept_faith"
+      ],
+      "text": "Two hulls had been sent there with an order for one of them. Both of them were still standing."
+    },
     {
       "requires": [
         "arden_met"

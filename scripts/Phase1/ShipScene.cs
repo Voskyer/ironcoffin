@@ -45,6 +45,7 @@ public partial class ShipScene : Node2D
     ShipHud _hud;
     float _pulseTimer, _anim;
     int _hatchSlot;
+    readonly HashSet<Vector2I> _slots = new();
 
     public override void _Ready()
     {
@@ -202,7 +203,8 @@ public partial class ShipScene : Node2D
 
     void SendToHatch(CrewMember c)
     {
-        var slot = ShipLayout.HatchSlots[_hatchSlot++ % ShipLayout.HatchSlots.Length];
+        var slot = _hatchSlot < ShipLayout.HatchSlots.Length ? ShipLayout.HatchSlots[_hatchSlot] : _decks[0].Nearest(ShipLayout.HatchSlots, _slots.Contains);
+        _hatchSlot++; _slots.Add(slot);
         var path = Pathfinder.FindPath(_decks, c.GridPos, GridPos.Of(0, slot));
         c.SetPath(path);
         c.Status = CrewStatus.Running;

@@ -1683,7 +1683,7 @@
       "id": "beacon_said",
       "when": "watch",
       "title": "THE COMMANDER WILL REPORT THE LAMP",
-      "text": "At Beacon Zero you reported the lamp, and the printer had your report on paper before you made it. Under the choir loft is the roll that it came off. It is a drum of paper taller than a man, and it is your whole command: every order, and after every order the answer that you gave, printed in advance. Okafor reads back along it. It is right. Every time, from the first day to this one. Then Okafor reads forward, one line, before you can say not to. 'It has tomorrow on it,' says Okafor. 'It says that we go down.'",
+      "text": "{if aegis_dark|At Beacon Zero you reported the lamp, back when there was something to report to, and your report was on paper before you made it.}{if !aegis_dark|At Beacon Zero you reported the lamp, and the printer had your report on paper before you made it.} Under the choir loft is the roll that it came off. It is a drum of paper taller than a man, and it is your whole command: every order, and after every order the answer that you gave, printed in advance. Okafor reads back along it. It is right. Every time, from the first day to this one. Then Okafor reads forward, one line, before you can say not to. 'It has tomorrow on it,' says Okafor. 'It says that we go down.'",
       "requires": [
         "beacon_lit"
       ],
@@ -1981,7 +1981,7 @@
         {
           "label": "BREAK THE KEY, WIRE OR NO WIRE",
           "hint": "Our own wire is not cut. Thirty days to cut it, and to reach the others",
-          "text": "You lift it off its pins and break it across the edge of the desk. Up in the hull, behind the terminal, something the size of a fist begins to tick. Reyes hears it from the lift, and is running before you have turned round.",
+          "text": "You lift it off its pins and break it across the edge of the desk. {if aegis_dark|Up in the hull, behind the empty drawers, something the size of a fist begins to tick.}{if !aegis_dark|Up in the hull, behind the terminal, something the size of a fist begins to tick.} Reyes hears it from the lift, and is running before you have turned round.",
           "outside": true,
           "requires": [
             "!vault_safe"

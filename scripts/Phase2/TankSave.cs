@@ -28,7 +28,7 @@ public sealed partial class TankSim
             ["threat"] = new Dict { ["active"] = Threat.Active, ["distance"] = Threat.Distance, ["bearing"] = Threat.Bearing, ["kind"] = Threat.Kind, ["scene"] = Threat.Scene }, ["sights"] = Sights.Capture(),
             ["log"] = Sv.Strings(Log), ["report"] = Sv.Strings(DayReport), ["overnight"] = Sv.Strings(Overnight),
             ["staffed_today"] = Sv.Strings(StaffedToday), ["care"] = care, ["recent"] = Sv.Strings(Recent), ["gunlog"] = Gunlog.Capture(),
-            ["story"] = Story.Capture(), ["rooms"] = Used(), ["doors"] = DoorQuests.Capture(this), ["lift"] = Lift.Capture(), ["march"] = March.Capture(), ["guests"] = CaptureGuests(), ["lab"] = Lab.Capture(),
+            ["story"] = Story.Capture(), ["rooms"] = Used(), ["doors"] = DoorQuests.Capture(this), ["lift"] = Lift.Capture(), ["march"] = March.Capture(), ["guests"] = CaptureGuests(), ["lab"] = Lab.Capture(), ["shutdown"] = Shutdown.Capture(),
             ["promises"] = new Godot.Collections.Array(Promises.Where(p => p.Rule != "").Select(p =>
                 (Variant)new Dict { ["to"] = p.To.Id, ["text"] = p.Text, ["rule"] = p.Rule })),
         };
@@ -46,7 +46,7 @@ public sealed partial class TankSim
         Reseed(Sv.I(d, "seed", 1337));
         Day = Sv.I(d, "day", 1); Watch = Sv.I(d, "watch"); SilentRunning = Sv.B(d, "silent"); _sabotagedToday = Sv.B(d, "sabotaged");
         Power = Sv.F(d, "power"); Noise = Sv.F(d, "noise"); Heat = Sv.F(d, "heat"); Hull = Sv.F(d, "hull");
-        Compliance = Sv.F(d, "compliance"); Cold = Sv.F(d, "cold"); NoiseSpike = Sv.F(d, "noise_spike"); QuotaDays = Sv.I(d, "quota_days");
+        _compliance = Sv.F(d, "compliance"); Cold = Sv.F(d, "cold"); NoiseSpike = Sv.F(d, "noise_spike"); QuotaDays = Sv.I(d, "quota_days");
         SuitDays = Sv.I(d, "suit_days"); PackedDay = Sv.I(d, "packed_day"); DrilledDay = Sv.I(d, "drilled_day"); Talks.Restore(Sv.D(d, "talks"));
         Rations = Sv.F(d, "rations"); Water = Sv.F(d, "water"); Pucks = Sv.F(d, "pucks"); Coolant = Sv.F(d, "coolant");
         Shells = Sv.F(d, "shells"); Medkits = Sv.F(d, "medkits"); Batteries = Sv.F(d, "batteries"); Tapes = Sv.F(d, "tapes");
@@ -70,6 +70,7 @@ public sealed partial class TankSim
         Hideout.Moved(this);
         RestoreGuests(Sv.D(d, "guests"));
         Lab.Restore(Sv.D(d, "lab"));
+        Shutdown.Restore(Sv.D(d, "shutdown"));
         RoomUses.Clear();
         foreach (var (key, day) in Sv.D(d, "rooms")) RoomUses[key.AsString()] = day.AsInt32();
         Promises.Clear();

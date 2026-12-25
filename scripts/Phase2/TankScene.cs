@@ -121,6 +121,7 @@ public partial class TankScene : Node2D
         AddChild(new DossierPanel { Tank = this });
         AddChild(new TerminalOverlay { Tank = this });
         AddChild(new EventModal { Tank = this });
+        AddChild(new ShutdownView { Tank = this });
         if (loading) { RestoreFrom(Loaded); return; }
         Sim.Lab.Trays(); // the first day's, brought aboard
         SetDeck(2);
@@ -134,7 +135,7 @@ public partial class TankScene : Node2D
     {
         for (int i = 0; i < humans.Count; i++)
         {
-            humans[i].PlaceAt(2, TankLayout.ArrivalCells[i % TankLayout.ArrivalCells.Length]);
+            humans[i].PlaceAt(2, i < TankLayout.ArrivalCells.Length ? TankLayout.ArrivalCells[i] : Decks[2].Nearest(TankLayout.ArrivalCells, p => humans.Take(i).Any(h => h.Cell == p)));
             humans[i].AssignedStation = null;
             humans[i].OnStation = false;
         }
@@ -153,6 +154,7 @@ public partial class TankScene : Node2D
 
     public override void _Process(double delta)
     {
+        Silence.Relabel(Sim, Stations);
         if (Paced) Cycle.RoadDelay = Settings.WatchSeconds;
         Tick(delta);
         var move = new Vector2(KeyAxis(Key.D) - KeyAxis(Key.A), KeyAxis(Key.S) - KeyAxis(Key.W));

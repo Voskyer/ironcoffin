@@ -186,6 +186,14 @@
     "recruit": [
       "There is somebody in the cargo lock, waiting to hear if they are a person or a problem. Whatever we decide, let's not take a week about it.",
       "I can give you signs, not certainty. If a doctor ever gives you certainty about a stranger, scan the doctor."
+    ],
+    "rig": [
+      "Seven parts in ten. I had worked it out as seven point one, from the balance and the belts. I am not pleased to have been right.",
+      "Dr. Rook has given me his notebook. All of it. The figures are quite accurate. They always were, he only kept them to himself. We are both rather lost for something to argue about."
+    ],
+    "silence": [
+      "I slept without putting the chair against the door. I noticed that only this morning.",
+      "Everybody is talking a little too loudly. It will pass. They are finding out how big the room is."
     ]
   },
   "requests": [
@@ -518,6 +526,10 @@
     "hel_deep": [
       "They wrote the road down before we took it. I'd like you to know, the notes don't have your name in them. They only say 'Commander will comply'. So there's room.",
       "It gets easier to agree with things down here. I check myself every morning with a kitchen scale and a times table."
+    ],
+    "silence": [
+      "You are looking for somebody to report to, Commander. I have seen you turn towards that wall four times since breakfast. It gets less.",
+      "I have told you a good many times that you should worry. I would like to say, once, that you did something difficult and did it properly, and that I have it in writing."
     ]
   }
 }

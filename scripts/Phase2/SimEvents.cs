@@ -23,7 +23,7 @@ public sealed partial class TankSim
         Kind = "steward", Title = "STEWARD ANOMALY",
         Body = s.Dormant
             ? $"{s.Name} froze mid-step and went DORMANT. Battery flat.\nThe crew won't go near it."
-            : $"{s.Name} is stuttering. Battery {s.Battery:0}%, oil {s.Oil:0}%.\nIt keeps repeating: 'A.E.G.I.S. IS LAW. A.E.G.I.S. IS LAW.'",
+            : $"{s.Name} is stuttering. Battery {s.Battery:0}%, oil {s.Oil:0}%.\nIt keeps repeating: '{(Dark ? "NO DIRECTIVE. NO DIRECTIVE." : "A.E.G.I.S. IS LAW. A.E.G.I.S. IS LAW.")}'",
     }
     .Add("SWAP BATTERY", () => SwapStewardBattery(s) ? $"{s.Name} restored." : "No battery.", $"Spare batteries: {Batteries:0}", Batteries >= 1f)
     .Add("SEND IT TO DOCK", () => { s.AssignedStation = s.Forced = null; s.Zone = Zone.OffDuty; return $"{s.Name} flagged for its bay."; }, "Post it to a zone again once it has charged.")

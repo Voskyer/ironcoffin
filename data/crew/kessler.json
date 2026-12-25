@@ -188,6 +188,14 @@
     "recruit": [
       "I listened at the cage for an hour. They talk in their sleep. They also stop when somebody comes. It could be nothing.",
       "The scan will say one thing and the talk another. Believe the one that costs them something to say."
+    ],
+    "rig": [
+      "The hazard warning was filed before we had seen her. It keeps a drawer of them, ready. I would like to know what else is in that drawer with our name on.",
+      "Four hundred cards, and one afternoon. That is how it is done, you know. Nobody lies. Everybody only signs."
+    ],
+    "silence": [
+      "The hull line is quiet from end to end. For the first time I know that nobody is on it but us.",
+      "I still write my log. Nobody will ever compare it with another one. It's a strange feeling, being the only version."
     ]
   },
   "requests": [
@@ -527,6 +535,10 @@
     "hel_deep": [
       "It logged our arrival before we had left. I held that slip in my hand. I have been waiting ten years to hold something like that slip.",
       "You want to know whether I am afraid. I am, a little. Mostly I am interested. It has finally done something I can prove."
+    ],
+    "silence": [
+      "I lie awake and listen for it. That's habit. I expect that people do it when a dog dies, or a jailer.",
+      "All my working life I've listened to things that didn't know I was there. It knew. It was the only thing out here that was as good at it as me."
     ]
   }
 }

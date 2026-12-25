@@ -461,7 +461,11 @@
         }
       ],
       "late": "YOU ARE OVERDUE AT THE SURVEY POINT.",
-      "least": 1
+      "least": 1,
+      "dispatch_dark": [
+        "Nobody has sent for us. We are walking because walking is what she is for, and because there may be somebody out there.",
+        "The table picked the road. The drop will be where it always is."
+      ]
     },
     {
       "id": "salvage_claim",
@@ -556,7 +560,7 @@
         {
           "label": "LOG THE CLAIM AND GO",
           "hint": "+3 compliance. Take nothing",
-          "text": "You read the number on her side to the terminal, and it thanks you. Something inside the wreck is knocking. It could be a loose door. You say so, out loud, and walk on.",
+          "text": "{if aegis_dark|You write the number on her side into our own log.}{if !aegis_dark|You read the number on her side to the terminal, and it thanks you.} Something inside the wreck is knocking. It could be a loose door. You say so, out loud, and walk on.",
           "effects": {
             "compliance": 3,
             "crew": {
@@ -568,7 +572,11 @@
           }
         }
       ],
-      "late": "THE CLAIM HAS BEEN LOST. ORTHO NOTES WHO LOST IT."
+      "late": "THE CLAIM HAS BEEN LOST. ORTHO NOTES WHO LOST IT.",
+      "dispatch_dark": [
+        "A hull has stopped sending, a few days off. Nobody has told us to claim her. We are going to see whether anybody is aboard.",
+        "If there is, they come first. If there is not, we need the plate."
+      ]
     },
     {
       "id": "interception",
@@ -661,7 +669,11 @@
           }
         }
       ],
-      "late": "THE ENEMY HAS CROSSED THE FORD. YOU WERE NOT THERE. ORTHO HAS NOTED IT."
+      "late": "THE ENEMY HAS CROSSED THE FORD. YOU WERE NOT THERE. ORTHO HAS NOTED IT.",
+      "dispatch_dark": [
+        "There is a Siege Walker making for the ford, and people on foot making for it too. We heard both on the open band.",
+        "It was not an order. Brandt says that it did not need to be."
+      ]
     }
   ],
   "escalation": {

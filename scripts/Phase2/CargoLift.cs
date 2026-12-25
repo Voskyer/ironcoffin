@@ -130,6 +130,7 @@ public sealed partial class TankSim
     internal GameEvent Offer(GameEvent card, StoryOption o, System.Func<string> apply, string hint = null)
     {
         bool barred = o.Outside && !Lift.Fixed;
-        return card.Add(Fill(o.Label), () => { if (o.Outside) Lift.Ride(); return apply(); }, barred ? CargoLift.Blocked : hint ?? Fill(o.Hint), !barred && Conditions.All(o.Requires, this));
+        bool mute = Dark && Silence.Speaks(Fill(o.Label)); // nobody can ask or tell a terminal that is out
+        return card.Add(Fill(o.Label), () => { if (o.Outside) Lift.Ride(); return apply(); }, mute ? Shutdown.Line("nobody_to_ask") : barred ? CargoLift.Blocked : hint ?? Fill(o.Hint), !mute && !barred && Conditions.All(o.Requires, this));
     }
 }

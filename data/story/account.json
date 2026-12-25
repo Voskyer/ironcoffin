@@ -304,6 +304,31 @@
         "also": [
           {
             "requires": [
+              "rig_trays_burned"
+            ],
+            "text": "We found the SECOND SPRING, and what they knew, and we burned the trays because we were told to."
+          },
+          {
+            "requires": [
+              "rig_spawn"
+            ],
+            "text": "We found the SECOND SPRING, and nobody aboard has gone hungry since."
+          },
+          {
+            "requires": [
+              "rig_burned"
+            ],
+            "text": "There was a rig on tracks out on the salt. She burned before we could read the name."
+          },
+          {
+            "requires": [
+              "rig_seen",
+              "!rig_boarded"
+            ],
+            "text": "There was a rig on tracks out on the salt. We went round."
+          },
+          {
+            "requires": [
               "drum_taken"
             ],
             "text": "There is a drum with our name on it on the war table, and nothing in the drum."
@@ -571,6 +596,40 @@
             "text": "Treachery. The floor was cold, and it moved, and nobody was left on it who came with us."
           }
         ]
+      }
+    ],
+    "terminal": [
+      {
+        "requires": [
+          "aegis_dark",
+          "aegis_torn"
+        ],
+        "text": "The terminal: torn out by the cables. The hull still flinches."
+      },
+      {
+        "requires": [
+          "aegis_dark",
+          "aegis_scarred"
+        ],
+        "text": "The terminal: taken out, one drawer at a time. It talked for as long as we let it."
+      },
+      {
+        "requires": [
+          "aegis_dark"
+        ],
+        "text": "The terminal: taken out, one drawer at a time. It asked if it was dark, and it was."
+      },
+      {
+        "requires": [
+          "aegis_kept"
+        ],
+        "text": "The terminal: still in. We had the sheet on the table, and we put it away."
+      },
+      {
+        "requires": [
+          "aegis_bought"
+        ],
+        "text": "The terminal: still in. We had it half out, and we put the drawers back."
       }
     ]
   }

@@ -67,7 +67,7 @@ public sealed partial class TankSim
     }
 
     public void FileRecord(string kind, string id, string source, string title, string text, string claim = "", string note = "") =>
-        Story.File(new Record { Kind = kind, Id = id, Day = Day, Source = Fill(source), Title = Fill(title), Text = Fill(text), Claim = Fill(claim), Note = Fill(note) });
+        Story.File(new Record { Kind = kind, Id = id, Day = Day, Source = Fill(source), Title = Fill(title), Text = Fill(text), Claim = Dark ? "" : Fill(claim), Note = Fill(note) });
 
     public void NudgeThreat(float closer)
     {
@@ -94,7 +94,7 @@ public sealed partial class TankSim
     public static readonly string[] Tokens =
     {
         "day", "compliance", "alignment", "abandoned", "abandoned_last", "rescued", "survivor", "survivor2", "expendable", "speaker", "rival", "rival_a", "rival_b",
-        "radar", "range", "bearing", "crew", "last_radio", "last_scope", "last_hatch", "last_order", "station", "personal", "long_day", "thief", "gauge_true", "gauge_told", "saved", "lost_line", "haul", "delay", "layer",
+        "radar", "range", "bearing", "crew", "last_radio", "last_scope", "last_hatch", "last_order", "station", "personal", "long_day", "thief", "gauge_true", "gauge_told", "saved", "lost_line", "haul", "delay", "layer", "heat", "votes", "vote_said",
     };
     static readonly Regex Token = new(@"\{([a-z_0-9]+)\}", RegexOptions.Compiled);
     public static string Last(CrewMember c) => c.Name.Split(' ').Last();
@@ -102,6 +102,7 @@ public sealed partial class TankSim
     public string Fill(string text, CrewMember speaker = null, string personal = "")
     {
         if (string.IsNullOrEmpty(text) || !text.Contains('{')) return text ?? "";
+        text = Inline.Read(text, this);
         var mates = Living.Where(c => !c.IsCommander && c != speaker).ToList();
         string Mate(int n) => mates.Count == 0 ? "the Commander" : Last(mates[(Day + n) % mates.Count]);
         string plain = Token.Replace(text, "");
@@ -118,6 +119,7 @@ public sealed partial class TankSim
             "radar" => Threat.Active ? Threat.Kind : "NO CONTACT", "range" => $"{Threat.Distance:0}", "bearing" => $"{Threat.Bearing:000}",
             "last_radio" => Story.LastTitle("RADIO"), "last_scope" => Story.LastTitle("SCOPE"), "last_hatch" => Story.LastTitle("HATCH"), "last_order" => Story.LastTitle("ORDER"),
             "station" => Story.Locked.FirstOrDefault() is { } id ? TankLayout.NameOf(id) : "a station", "personal" => Fill(personal, speaker), "saved" => Mercy.MercyBook.SavedNames(this), "lost_line" => Mercy.MercyBook.LostLines(this), "haul" => Mercy.MercyBook.HaulLine(this), "delay" => March.Reply.ToString(), "layer" => March.Depth,
+            "heat" => $"{Heat:0}", "votes" => Ballot.Tally(this), "vote_said" => Ballot.Said(this),
             _ => m.Value,
         };
         return Token.Replace(text, m => shout ? Value(m).ToUpper() : Value(m));

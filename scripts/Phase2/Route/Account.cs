@@ -24,10 +24,13 @@ public static class Account
     /// <summary>One line for everybody who was met.</summary>
     public static List<string> People(TankSim s) => Survivors.All.Select(p => Sv.S(p.Says, Survivors.State(s, p))).Where(t => t != "").ToList();
 
+    /// <summary>What became of the terminal (v0.32), if it was ever put to a vote.</summary>
+    static string Terminal(TankSim s) => First(s, Root, "terminal") is { } said ? said + "\n\n" : "";
+
     public static string Text(TankSim s)
     {
         string Count(string key) => Line(key).Replace("%DAY%", s.Day.ToString()).Replace("%TOUR%", s.March.Tour.ToString()).Replace("%CREW%", s.Humans.Count.ToString()).Replace("%ALIVE%", s.Humans.Count(h => h.Health > 0f).ToString());
-        return $"{Line("intro")}\n\n{string.Join("\n", Circles(s))}\n\n{Line("people")}\n{Count("crew")}\n{string.Join("\n", People(s))}\n\n{Count("walked")}";
+        return $"{Line("intro")}\n\n{string.Join("\n", Circles(s))}\n\n{Terminal(s)}{Line("people")}\n{Count("crew")}\n{string.Join("\n", People(s))}\n\n{Count("walked")}";
     }
 
     /// <summary>Write the page, over the one from last time if there is one.</summary>

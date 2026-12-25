@@ -19,7 +19,11 @@ public abstract class StoryEntry
     public string[] Waits = System.Array.Empty<string>();
     public Dict Effects = new();
 
-    public bool Fits(TankSim s) => s.Day >= DayFrom && s.Day <= DayTo && Conditions.All(Requires, s);
+    /// <summary>What it can be answered with, for those that are cards.</summary>
+    protected virtual IEnumerable<StoryOption> Ways => null;
+    /// <summary>Written for a hull with a terminal in it, and the terminal is out.</summary>
+    public bool Muted(TankSim s) => Silence.Mutes(s, this, Ways);
+    public bool Fits(TankSim s) => !Muted(s) && s.Day >= DayFrom && s.Day <= DayTo && Conditions.All(Requires, s);
 
     protected T Read<T>(string file, Dict d) where T : StoryEntry
     {
@@ -81,11 +85,15 @@ public sealed class StoryEvent : StoryEntry
     public List<StoryOption> Options = new();
     /// <summary>What the crew say about it before the Commander decides.</summary>
     public List<RoadVoice> Voices = new();
+    /// <summary>A painting for the card / one of the eight drawers of the terminal (UI/ShutdownView.cs).</summary>
+    public string Picture = "";
+    public int Drawer;
 
+    protected override IEnumerable<StoryOption> Ways => Options.Count > 0 ? Options : null;
     public static StoryEvent From(string file, Dict d) => new StoryEvent
     {
         When = Sv.S(d, "when", "morning"), Ambient = Sv.B(d, "ambient"), Repeat = Sv.B(d, "repeat"),
-        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(), Voices = RoadVoice.List(d),
+        Options = DataFile.Objects(d, "options").Select(StoryOption.From).ToList(), Voices = RoadVoice.List(d), Picture = Sv.S(d, "picture"), Drawer = Sv.I(d, "drawer"),
     }.Read<StoryEvent>(file, d);
 }
 
@@ -142,7 +150,7 @@ public static class StoryData
     /// <summary>Turn a written event into the decision card the scene shows.</summary>
     public static GameEvent Card(TankSim s, StoryEvent e, string kind = "story", string personal = "")
     {
-        var card = new GameEvent { Kind = kind, Title = s.Fill(e.Title), Body = s.Fill(e.Text, null, personal), ShowOutcome = true };
+        var card = new GameEvent { Kind = e.Drawer > 0 ? "shutdown" : kind, Drawer = e.Drawer, Picture = e.Picture, Title = s.Fill(e.Title), Body = s.Fill(e.Text, null, personal), ShowOutcome = true };
         foreach (var o in e.Options)
             s.Offer(card, o, () =>
             {
@@ -151,6 +159,9 @@ public static class StoryData
                 if (Event(o.Next) is { } next) card.Then = Card(s, next, kind);
                 return said;
             });
+        // at the ballot everybody has a voice, and it is their own vote
+        int shut = e.Options.FindIndex(o => Sv.S(o.Effects, "shutdown") == "start");
+        if (shut >= 0) card.Voices.AddRange(Ballot.Loudest(s, shut, e.Options.Count - 1));
         return e.Voices.Count > 0 ? Council.Weigh(s, card, e.Voices) : card;
     }
 }

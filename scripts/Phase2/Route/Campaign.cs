@@ -102,7 +102,7 @@ public sealed partial class TankSim
     public GameEvent EncounterCard(Encounter e)
     {
         bool fight = e.Foe != "";
-        var card = new GameEvent { Kind = e.Kind == "enemy" ? "ambush" : e.Kind, Title = Fill(e.Title), Body = Fill(e.Text), ShowOutcome = !fight };
+        var card = new GameEvent { Kind = e.Kind == "enemy" ? "ambush" : e.Kind, Title = Fill(e.Title), Body = Fill(e.Text), Picture = e.Picture, ShowOutcome = !fight };
         if (fight) card.Add(RouteData.Line("fight"), () => { SpawnContact(e.Foe, e.FoeRange, e.Id); return ""; }, RouteData.Line("fight_hint"));
         var kept = e.Options.Where(o => o.Gun == "").ToList();
         foreach (var o in kept)

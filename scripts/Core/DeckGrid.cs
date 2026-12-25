@@ -17,6 +17,22 @@ public sealed class DeckGrid
     /// <summary>May somebody step between these two cells? Only a lift cage with a gate says no.</summary>
     public bool Passable(Vector2I a, Vector2I b) => Gate is not { } g || At(a) == 'L' == (At(b) == 'L') || (a, b) == g || (b, a) == g;
 
+    /// <summary>The nearest free bit of floor to stand on when every proper place is taken: spreads out from the given cells, one person to a cell.
+    /// Never in the lift or its gateway, never on a machine's own seat. Falls back to the first cell given.</summary>
+    public Vector2I Nearest(System.Collections.Generic.IReadOnlyList<Vector2I> from, System.Func<Vector2I, bool> taken)
+    {
+        var seen = new System.Collections.Generic.HashSet<Vector2I>(from);
+        var next = new System.Collections.Generic.Queue<Vector2I>(from);
+        while (next.Count > 0)
+        {
+            var c = next.Dequeue();
+            if (!taken(c) && At(c) != 'L' && c != Gate?.front && !Reserved.Contains(c)) return c;
+            foreach (var d in new Vector2I[] { new(1, 0), new(0, 1), new(-1, 0), new(0, -1) })
+                if (Walkable(c + d) && Passable(c, c + d) && seen.Add(c + d)) next.Enqueue(c + d);
+        }
+        return from[0];
+    }
+
     /// <summary>Which of the stacked decks this plan is on.</summary>
     public int Level;
     /// <summary>Open doors: stepping off this cell leads to a cell of another plan (Phase2/Rooms.cs).</summary>

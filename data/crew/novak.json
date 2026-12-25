@@ -188,6 +188,14 @@
     "recruit": [
       "They've got nobody in there with them. I sat by the bars for a bit. I didn't say anything useful.",
       "What if they're nice? And what if they're nice and they're not? How do you do it? How do you decide?"
+    ],
+    "rig": [
+      "I thought I was just always hungry because I'm young. Everybody told me that. It was nice to have a reason.",
+      "If they knew about the tar. If it was on page one. Then we didn't fall in, did we? We were dropped."
+    ],
+    "silence": [
+      "Nobody said good morning to me on the slip. So I said it to Reyes. Reyes said it back. That's, um. That's all. I just wanted to tell somebody.",
+      "I read the needle myself now. Every hour. I write it on the wall. I'm really good at it, Commander."
     ]
   },
   "requests": [
@@ -521,6 +529,10 @@
     "hel_deep": [
       "I can hear the tar. Up there. It moves. It's all right, it's slow. Sorry. I'm just telling you it moves.",
       "Somebody is in charge of this. They knew about the hole. That's... that's nearly a comfort? Is that wrong?"
+    ],
+    "silence": [
+      "I had a dream that it was back, and it wasn't cross. I woke up and I missed it. Is that bad?",
+      "I'm the one who knows what the core's doing now. Me. If I'm asleep, nobody knows. So I've taught three people. Pereira hums at it."
     ]
   }
 }

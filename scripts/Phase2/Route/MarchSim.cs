@@ -27,8 +27,10 @@ public sealed partial class TankSim
         March.Give(id, Day);
         var m = March.Mission;
         Effects.Apply(this, m.D("accept"));
-        FileRecord("ORDER", "mission_" + m.Id + (m.Repeat ? $"_{March.Done.Count}" : ""), Lore.Authority, $"{m.Code}: {m.Title}", string.Join("\n", m.Dispatch), "", m.S("target_text"));
+        FileRecord("ORDER", "mission_" + m.Id + (m.Repeat ? $"_{March.Done.Count}" : ""), Dark ? Shutdown.Line("log_source") : Lore.Authority, $"{m.Code}: {m.Title}", string.Join("\n", Dispatch(m)), "", m.S("target_text"));
     }
+    /// <summary>The order as it was sent, or what the crew wrote on the back of it when nobody sends orders any more.</summary>
+    public string[] Dispatch(Mission m) => Dark && DataFile.Strings(m.Data, "dispatch_dark") is { Length: > 0 } own ? own : m.Dispatch;
 
     /// <summary>Hale has spoken to all decks. Small and short: the strain drops, and bites a fifth less until tomorrow night.</summary>
     public void Steel()
@@ -55,14 +57,14 @@ public sealed partial class TankSim
     public string MissionMorning()
     {
         var m = March;
-        if (m.Underway && m.Down && m.Mission is { Pressure: > 0f } hard) Story.Pressure += hard.Pressure;
+        if (!Dark && m.Underway && m.Down && m.Mission is { Pressure: > 0f } hard) Story.Pressure += hard.Pressure;
         if (!m.HasMission)
         {
             if (m.NextDay == 0 || Day < m.NextDay || m.Following == "") return "";
             GiveMission(m.Following);
-            return string.Join(" ", m.Mission.Dispatch) + (m.Escalated > 0 ? $" SECTOR RATING {m.Escalated + 1}. EXPECT MORE OF EVERYTHING." : "") + " SET THE ROAD AT THE WAR TABLE OR WITH [M].";
+            return string.Join(" ", Dispatch(m.Mission)) + (Dark ? "" : m.Escalated > 0 ? $" SECTOR RATING {m.Escalated + 1}. EXPECT MORE OF EVERYTHING." : "") + (Dark ? " Set the road at the war table or with [M]." : " SET THE ROAD AT THE WAR TABLE OR WITH [M].");
         }
-        if (m.Late || Day - m.GivenDay < LateAfter) return "";
+        if (Dark || m.Late || Day - m.GivenDay < LateAfter) return "";
         m.Late = true;
         Compliance = Mathf.Max(0f, Compliance - 5f);
         return m.Mission.S("late");

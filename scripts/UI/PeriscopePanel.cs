@@ -164,11 +164,14 @@ public partial class PeriscopePanel : CanvasLayer
         _focus.Value = Scope.Focus * 100f;
         bool sharp = fix != null && Scope.Focus >= 1f;
         if (sharp && !Periscope.Targets.Contains(fix.What)) _last = s.Story.Dossier.Find(r => r.Kind == "SCOPE" && r.Id == fix.What.Id);
-        if (!sharp) (_claim.Text, _seen.Text) = (fix != null ? "" : "A.E.G.I.S. SAYS: NOTHING TO REPORT ON THIS BEARING.", fix != null ? "Something. Hold it in the ring." : "Ash. Fog. The edge of the lens.");
-        else if (Periscope.Targets.Contains(fix.What)) (_claim.Text, _seen.Text) = ("A.E.G.I.S. SAYS: " + s.Fill(fix.What.Claim), $"{fix.What.Title.ToUpper()}. {s.Fill(fix.What.Text)}");
-        else if (_last != null) (_claim.Text, _seen.Text) = ("A.E.G.I.S. SAYS: " + _last.Claim, $"{_last.Title.ToUpper()}. {_last.Text}");
+        if (!sharp) (_claim.Text, _seen.Text) = (fix != null ? "" : Says("NOTHING TO REPORT ON THIS BEARING."), fix != null ? "Something. Hold it in the ring." : "Ash. Fog. The edge of the lens.");
+        else if (Periscope.Targets.Contains(fix.What)) (_claim.Text, _seen.Text) = (Says(s.Fill(fix.What.Claim)), $"{fix.What.Title.ToUpper()}. {s.Fill(fix.What.Text)}");
+        else if (_last != null) (_claim.Text, _seen.Text) = (Says(_last.Claim), $"{_last.Title.ToUpper()}. {_last.Text}");
         _seen.TooltipText = _seen.Text;
     }
+
+    /// <summary>What A.E.G.I.S. makes of it. In a hull without one there is only what was seen.</summary>
+    string Says(string claim) => Tank.Sim.Dark || claim == "" ? "" : "A.E.G.I.S. SAYS: " + claim;
 
     void ShowInstruments()
     {

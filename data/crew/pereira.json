@@ -186,6 +186,14 @@
     "recruit": [
       "I've set an extra place. It's only a plate, it doesn't mean anything. But it's set.",
       "You can tell a lot from how somebody eats. This one eats as if there might be somebody behind them."
+    ],
+    "rig": [
+      "I sliced it, Commander. SLICED. It has a crust. I had to leave the galley, and then I had to come back, because it was me that was cooking.",
+      "You know what I kept saying? I kept saying that a good cook can do something with nothing. And somebody up there was thinking: good, then give him nothing."
+    ],
+    "silence": [
+      "I made breakfast at the wrong time. Nobody told me. Everybody came anyway. It's the right time now, I suppose.",
+      "I sang. In the galley. I got to the end of the song and nothing had asked me to stop, so I did the other one."
     ]
   },
   "requests": [
@@ -528,6 +536,10 @@
     "hel_deep": [
       "I had a pan on when she went under. Didn't spill. I'm prouder of that than I ought to be.",
       "It's quiet down here. It was never quiet on the shelf, there was the wind. I've started humming so the soup has company."
+    ],
+    "silence": [
+      "I used to cook for a number. Nine at so many grams. Now I ask who's hungry. It's a wonderful question. You should see their faces.",
+      "I leave a cup out at night on the shelf by the dead glass. I don't know why. It's not for it. It's for me, I think."
     ]
   }
 }

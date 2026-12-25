@@ -107,7 +107,7 @@ public sealed class Lab
     void Weigh(Batch b)
     {
         var k = b.Kind;
-        b.Missing = b.ByRook && !Watched ? Snap(b.In * HiddenShare) : 0f;
+        b.Missing = b.ByRook && !Watched && !Turned ? Snap(b.In * HiddenShare) : 0f;
         b.Pucks = Mathf.Floor((b.In - b.Missing) * k.Yield * (b.Fast ? 1f : SlowShare));
         b.Waste = b.In - b.Missing - b.Pucks * PuckMass;
         b.Taint = k.Taint * (b.Fast ? 1f : SlowTaint);
@@ -119,7 +119,7 @@ public sealed class Lab
         Watched || b.Tested ? (b.In, b.Pucks * PuckMass, b.Waste, b.Missing) : (b.In, b.Pucks * PuckMass, b.Waste + b.Missing, 0f);
 
     /// <summary>What the bench says about it. Rook's own finding is always that it is clean.</summary>
-    public string Finding(Batch b) => b.Tested ? (b.Taint >= 20f ? b.Kind.Bad : b.Kind.Clean) : LabData.Line(b.ByRook && !Watched ? "rook_says" : "untested");
+    public string Finding(Batch b) => b.Tested ? (b.Taint >= 20f ? b.Kind.Bad : b.Kind.Clean) : LabData.Line(b.ByRook && !Watched && !Turned ? "rook_says" : "untested");
 
     // ---------- on hold ----------
     public void Release(string line = "released")
@@ -157,13 +157,20 @@ public sealed class Lab
     /// so that the first ten days are no hungrier for having them aboard (lock 45). A Rook who is locked out of the bench eats out of the stores.</summary>
     public int OwnPlates => (Alive("ashdown") != null ? 1 : 0) + (RookAboard ? 1 : 0);
 
-    public void Trays() { _s.Rations += OwnPlates; _s.Water += OwnPlates; }
+    public void Trays() { _s.Rations += OwnPlates + Crop; _s.Water += OwnPlates; }
+
+    /// <summary>The loaf from the SECOND SPRING (v0.32): what the trays give in a night, for everybody who eats aboard, however many that is.
+    /// It is a good half of what they need; the rest still has to be found.</summary>
+    public const float CropShare = 0.55f;
+    public float Crop => _s.Story.Has("rig_spawn") ? Mathf.Round(CropShare * (_s.Living.Count() + _s.GuestPlates) * 2f) / 2f : 0f;
+    /// <summary>Rook has read out every gram he kept back: he holds nothing back and signs for nothing alone.</summary>
+    bool Turned => _s.Story.Has("rook_turned");
 
     /// <summary>Lights out: the section's own trays; and a held batch that nobody is watching may be in the hopper by the morning.</summary>
     public void Night()
     {
         Trays();
-        if (OnHold == null || Watched || _s.Roll() >= SignsAlone) return;
+        if (OnHold == null || Watched || Turned || _s.Roll() >= SignsAlone) return;
         _s.Story.Flags.Add("lab_signed_alone");
         Release("signed_alone");
     }

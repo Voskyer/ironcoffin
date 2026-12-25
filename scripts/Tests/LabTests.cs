@@ -64,9 +64,9 @@ public static class LabTests
                 var (input, output, waste, missing) = s.Lab.Balance(b);
                 if (Mathf.Abs(output + waste + missing - input) > 0.001f) bad.Add(k.Id + ": the sheet does not add up");
             }
-            if (slow.Pucks >= fast.Pucks && k.Mass > 4f || slow.Taint >= fast.Taint || slow.Worked != Lab.SlowWatches || fast.Worked != Lab.FastWatches) bad.Add($"{k.Id}: slow {slow.Pucks}/{slow.Taint}, fast {fast.Pucks}/{fast.Taint}");
+            if (slow.Pucks >= fast.Pucks && k.Mass > 4f || slow.Taint >= fast.Taint && k.Taint > 0f || slow.Worked != Lab.SlowWatches || fast.Worked != Lab.FastWatches) bad.Add($"{k.Id}: slow {slow.Pucks}/{slow.Taint}, fast {fast.Pucks}/{fast.Taint}");
         }
-        Check("lab: what goes on the scale comes off it, and slow is cleaner while fast is more, for all of it that grows", bad.Count == 0 && LabData.AllSpecies.Count == 8, string.Join("; ", bad.Take(4)));
+        Check("lab: what goes on the scale comes off it, and slow is cleaner while fast is more, for all of it that grows", bad.Count == 0 && LabData.AllSpecies.Count == 9, string.Join("; ", bad.Take(4)));
 
         var hull = At();
         bool scraped = hull.Lab.Scrape() && hull.Lab.Freezer.Single().id == "plate_moss" && !hull.Lab.Scrape();

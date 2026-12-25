@@ -52,7 +52,7 @@ public sealed partial class HullHatch
                    (Welded ? "\n\nYour own weld runs all the way round the ring. It would have to be cut." : "") + (why != "" ? "\n\n" + why : ""),
         }
         .Add("LISTEN AT THE HATCH", Listen, "Put an ear to the steel. Costs nothing. Probably.")
-        .Add("CRACK THE HATCH", () => "", "FORBIDDEN BY A.E.G.I.S. You will be asked to confirm.", why == "")
+        .Add("CRACK THE HATCH", () => "", _sim.Dark ? "You will be asked to confirm." : "FORBIDDEN BY A.E.G.I.S. You will be asked to confirm.", why == "")
         .With(1, card => card.Then = Confirm())
         .Add("STEP AWAY", () => "", "Leave it sealed.");
     }
@@ -70,8 +70,8 @@ public sealed partial class HullHatch
     public GameEvent Confirm() => new GameEvent
     {
         Kind = "hatch", Title = "ARE YOU CERTAIN, COMMANDER?",
-        Body = $"A.E.G.I.S. forbids this. It will know at once.\n\nTHE PRICE:  cold +{ColdCost:0}   hull -{(Welded ? WeldedHullCost : HullCost):0}%   noise +{NoiseCost:0}   " +
-               $"compliance -{ComplianceCost:0}\nThe Stewards will grow more hostile. Everyone aboard will feel the pressure drop.\n\nWhat is out there could be proof, salvage, or neither. Nobody can climb out this way: it is nine metres to the ground.",
+        Body = $"{(_sim.Dark ? "Nobody forbids it any more. That does not make it warmer out there." : "A.E.G.I.S. forbids this. It will know at once.")}\n\nTHE PRICE:  cold +{ColdCost:0}   hull -{(Welded ? WeldedHullCost : HullCost):0}%   noise +{NoiseCost:0}   " +
+               $"{(_sim.Dark ? "" : $"compliance -{ComplianceCost:0}\nThe Stewards will grow more hostile.")} Everyone aboard will feel the pressure drop.\n\nWhat is out there could be proof, salvage, or neither. Nobody can climb out this way: it is nine metres to the ground.",
     }
     .Add("TURN THE WHEEL", () => "", "Break the seal. This cannot be taken back.")
     .With(0, card => card.Then = Open())
@@ -85,14 +85,14 @@ public sealed partial class HullHatch
         _sim.Hull = Mathf.Max(5f, _sim.Hull - (Welded ? WeldedHullCost : HullCost));
         _sim.NoiseSpike += NoiseCost;
         _sim.Compliance = Mathf.Max(0f, _sim.Compliance - ComplianceCost);
-        _sim.Story.Pressure += PressureCost;
+        if (!_sim.Dark) _sim.Story.Pressure += PressureCost;
         _sim.ShiftAlignment(-AlignmentCost);
         foreach (var h in _sim.Living) TankSim.Mood(h, stress: 4f);
         _sim.Story.Flags.Remove("hatch_welded");
         _sim.Story.Flags.Add("hatch_opened");
         _sim.Overnight.Add("hatch");
-        _sim.Story.Schedule("44-BREACH", _sim.Day + 1);
-        _sim.Say("HATCH SEAL BROKEN. A.E.G.I.S. has logged the time and your name.");
+        if (!_sim.Dark) _sim.Story.Schedule("44-BREACH", _sim.Day + 1);
+        _sim.Say(_sim.Dark ? "HATCH SEAL BROKEN. Somebody has written down the time." : "HATCH SEAL BROKEN. A.E.G.I.S. has logged the time and your name.");
 
         if (_sim.Lost.ToList() is { Count: > 0 } lost) _sim.Story.LostId = lost[(int)(_sim.Roll() * lost.Count) % lost.Count].Id;
         var fit = Openings.Where(o => o.Fits(_sim) && (o.Repeat || !_used.Contains(o.Id))).ToList();

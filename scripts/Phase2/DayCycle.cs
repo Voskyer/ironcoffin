@@ -210,7 +210,7 @@ public sealed partial class DayCycle
     bool CheckLoss()
     {
         string why = _sim.Hull <= 0f ? Lore.Hull("lost")
-            : _sim.Humans.Count > 0 && _sim.Humans.All(h => h.Health <= 0f) ? "NO ONE IS LEFT BREATHING.\nA.E.G.I.S. marks the crew as expended."
+            : _sim.Humans.Count > 0 && _sim.Humans.All(h => h.Health <= 0f) ? _sim.Dark ? "NO ONE IS LEFT BREATHING.\nNobody is left to write it down." : "NO ONE IS LEFT BREATHING.\nA.E.G.I.S. marks the crew as expended."
             : null;
         if (why == null) return false;
         Phase = DayPhase.GameOver;

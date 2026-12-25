@@ -15,7 +15,7 @@ public partial class TerminalOverlay : CanvasLayer
     public TankScene Tank;
     Control _root;
     CrtBezel _bezel;
-    Label _head, _clock;
+    Label _head, _clock, _sender;
     RichTextLabel _print;
     Button _obey, _defy, _defer, _close;
     string _plain = "";
@@ -33,7 +33,7 @@ public partial class TerminalOverlay : CanvasLayer
 
         _bezel = new CrtBezel { Nameplate = "A.E.G.I.S.  COMMAND TERMINAL  //  UNIT 01", Rim = 40f, Lip = 62f };
         _bezel.Leds.Add(("PWR", CrtSkin.Crt3, () => 1));
-        _bezel.Leds.Add(("LINK", CrtSkin.Amber3, () => Printing ? 2 : 1));
+        _bezel.Leds.Add(("LINK", CrtSkin.Amber3, () => Tank.Sim.Dark ? 0 : Printing ? 2 : 1));
         _bezel.Leds.Add(("ORDER", CrtSkin.BloodLit, () => Tank.Aegis.AwaitingReply ? 2 : 0));
         _bezel.Leds.Add(("AUX", CrtSkin.Crt3, () => !Tank.Sim.StewardsKnown ? 0 : Tank.Sim.StewardsCalm ? 1 : 2));
         _bezel.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -49,7 +49,7 @@ public partial class TerminalOverlay : CanvasLayer
         _clock = UiKit.Label("", 22, UiKit.Phosphor);
         top.AddChild(_head); top.AddChild(UiKit.Spacer()); top.AddChild(_clock);
         v.AddChild(top);
-        v.AddChild(UiKit.Label(Lore.Hull("terminal"), 12, UiKit.AmberDim)); // who sends the orders, and to which hull
+        v.AddChild(_sender = UiKit.Label("", 12, UiKit.AmberDim)); // who sends the orders, and to which hull
         v.AddChild(new HSeparator { MouseFilter = Control.MouseFilterEnum.Ignore });
 
         _print = new RichTextLabel
@@ -97,6 +97,12 @@ public partial class TerminalOverlay : CanvasLayer
         var a = Tank.Aegis;
         _clock.Text = $"{s.DayLabel}  0600 {(Mathf.PosMod(Tank.Anim, 1f) < 0.5f ? "_" : " ")}";
 
+        // with the terminal out, the same desk holds a log that the crew keep by hand: nobody sends it, and nothing in it is an order
+        bool dark = s.Dark;
+        _bezel.Nameplate = dark ? Shutdown.Line("plate") : "A.E.G.I.S.  COMMAND TERMINAL  //  UNIT 01";
+        _head.Text = dark ? Shutdown.Line("plate") : $"{AegisTerminal.Name} // COMMAND TERMINAL";
+        _sender.Text = dark ? Shutdown.Line("plate_sub") : Lore.Hull("terminal");
+
         var bb = new StringBuilder();
         var plain = new StringBuilder();
         void Line(string text, Color c, int size = 15)
@@ -106,15 +112,15 @@ public partial class TerminalOverlay : CanvasLayer
         }
         Line($"HULL {s.Hull:0}%   REACTOR {s.Heat:0} (STABILITY {s.ReactorStability:0}%)   POWER {s.Power:0}%   NOISE {s.Noise:0}   COLD {s.Cold:0}", UiKit.Phosphor, 16);
         Line($"RATIONS {s.Rations:0.#}   WATER {s.Water:0.#}   PUCKS {s.Pucks:0}   COOLANT {s.Coolant:0}   SHELLS {s.Shells:0}   {(s.StewardsKnown ? "STEWARD BATT" : "S-CELLS")} {s.Batteries:0}", UiKit.Phosphor, 16);
-        Line($"CREW {s.Living.Count()}   MORALE {s.Morale:0}   COMPLIANCE {s.Compliance:0}{(s.StewardsKnown ? "   STEWARDS " + s.StewardState : "")}   ABANDONED {Tank.Run.Abandoned.Count()}", UiKit.Phosphor, 16);
+        Line($"CREW {s.Living.Count()}   MORALE {s.Morale:0}{(dark ? "" : $"   COMPLIANCE {s.Compliance:0}")}{(s.StewardsKnown ? "   STEWARDS " + s.StewardState : "")}   ABANDONED {Tank.Run.Abandoned.Count()}", UiKit.Phosphor, 16);
         Line("", UiKit.Phosphor, 6);
         Line("OVERNIGHT LOG " + new string('-', 60), UiKit.PhosphorDim, 13);
-        var lines = s.DayReport.Count == 0 ? new[] { "Quiet night. Nothing on the hull." } : s.DayReport.TakeLast(7).ToArray();
+        var lines = s.DayReport.Count == 0 ? new[] { dark ? Shutdown.Line("log_empty") : "Quiet night. Nothing on the hull." } : s.DayReport.TakeLast(7).ToArray();
         foreach (var l in lines) Line("> " + l, UiKit.Phosphor, 14);
         if (a.Traffic.Count > 0)
         {
             Line("", UiKit.Phosphor, 6);
-            Line("COMMAND TRAFFIC " + new string('-', 58), UiKit.PhosphorDim, 13);
+            Line((dark ? Shutdown.Line("log_notes") : "COMMAND TRAFFIC") + " " + new string('-', 58), UiKit.PhosphorDim, 13);
             foreach (var l in a.Traffic) Line("> " + l, UiKit.Amber, 14);
         }
         if (a.MorningComms != "")
@@ -124,10 +130,11 @@ public partial class TerminalOverlay : CanvasLayer
             Line(a.MorningComms, UiKit.Alarm);
         }
         Line("", UiKit.Phosphor, 6);
-        Line("COMMAND DIRECTIVE " + new string('-', 56), UiKit.PhosphorDim, 13);
+        if (!dark) Line("COMMAND DIRECTIVE " + new string('-', 56), UiKit.PhosphorDim, 13);
         var p = a.Pending;
         bool awaiting = a.AwaitingReply;
-        if (p == null) Line("> NO NEW DIRECTIVES. CARRY ON, COMMANDER.", UiKit.Amber, 19);
+        if (dark) Line("> " + Shutdown.Line("log_none"), UiKit.Amber, 17);
+        else if (p == null) Line("> NO NEW DIRECTIVES. CARRY ON, COMMANDER.", UiKit.Amber, 19);
         else if (awaiting) { Line($"> ORDER {p.Code}{(a.Deferrals > 0 ? "  [RE-TRANSMITTED]" : "")}  //  {s.Fill(p.Title).ToUpper()}", UiKit.Amber, 18); Line("> " + s.Fill(p.Body), UiKit.Amber, 17); }
         else Line($"> ORDER {p.Code} DEFERRED UNTIL TOMORROW.", UiKit.Amber, 19);
 

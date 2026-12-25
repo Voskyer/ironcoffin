@@ -80,6 +80,8 @@ Flags set by the game itself: `obeyed_<id>`, `defied_<id>`, `deferred_<id>` (ord
 - `rescue` brings the abandoned crewmate aboard, `exile` puts the least trusting crewmate out, `ghost` puts a false contact on the radar for the day, `threat` moves the real contact closer, `unlock` reopens stations a Steward sealed.
 - `march_delay` keeps the hull standing for that many watches, `march_calm` makes encounters rarer for that many, `contact` puts a new contact on the radar at that range (nothing happens if there already is one). A `kind` listed under `classes` in `balance/gunnery.json` is harder or easier to hit and hits harder or softer.
 - `guests` lifts or lowers the spirits of everybody from the Small Mercy who is aboard (nothing happens if nobody is).
+- `spoil` (v0.32) leaves this many days of food for everybody aboard in the store, and half as much again in pucks; the rest is lost. Nobody who has less than that loses anything. Counted before `rations` and `pucks` of the same effects.
+- `shutdown` (v0.32) is a step of taking the terminal out: `start pull scar tear finish halt keep` (`Phase2/Shutdown.cs`).
 - `taint` puts a foreign taste in the replicator (minus cleans it), `specimen` puts one sample of a species from `lab/lab.json` in the freezer, `recruit` says where a newcomer is now: `aboard`, `left` or `betrayed` (v0.31).
 - `ping` shows an unknown blip on the radar that is no enemy, `mission` gives a mission by id (`next` = the one that follows), `overnight` marks something for the crew to talk about at the next meal.
 - `detour` takes the hull off its road for `watches` watches, flat out, and raises the event `then` when she gets there; the mission's road waits where it was left. `board` starts the 90 seconds inside the Small Mercy as soon as the card is closed (words for it: `lore/mercy.json`). Never show or describe what brought her down (CLAUDE.md lock 31).
@@ -90,7 +92,11 @@ Station ids: `wartable radar scope terminal radio bunks replicator medbay entert
 
 ## Tokens in text
 
-`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}` `{thief}` (whoever robbed the locker last night). After the rescue: `{saved}` (the names of those brought out of the Small Mercy), `{lost_line}` (a sentence for each one who was not) and `{haul}` (what of her stores was carried out). A text written all in capitals gets its names in capitals too.
+`{day}` `{long_day}` (days since launch, "3,662") `{compliance}` `{alignment}` `{crew}` `{abandoned}` `{abandoned_last}` `{rescued}` `{survivor}` `{survivor2}` `{expendable}` `{speaker}` `{rival}` `{rival_a}` `{rival_b}` `{radar}` `{range}` `{bearing}` `{last_radio}` `{last_scope}` `{last_hatch}` `{last_order}` `{station}` `{personal}` `{thief}` (whoever robbed the locker last night). After the rescue: `{saved}` (the names of those brought out of the Small Mercy), `{lost_line}` (a sentence for each one who was not) and `{haul}` (what of her stores was carried out). In the vote on the terminal: `{votes}` (the count, out loud) and `{vote_said}` (what the room thinks of the Commander's choice). `{heat}` is the true heat of the core.
+
+**A sentence that is only true sometimes (v0.32):** `{if aegis_dark&!vault_safe|text}` is printed when every test holds (the same tests as `requires`) and vanishes when one does not. Use it for one sentence in a card that is otherwise the same; write a card of its own for anything longer. From Circle VI on nothing may have the terminal speak without `{if !aegis_dark|..}` round it or `!aegis_dark` in `requires` (`DataCheckDark`).
+
+A text written all in capitals gets its names in capitals too.
 
 ## Orders (`aegis/orders_*.json`)
 
@@ -119,6 +125,8 @@ Categories: `rationing moral war reactor loyalty steward hatch`. `fixed_day` sen
 ```
 
 `when`: `morning` (printed on the terminal, effects applied, no options), `watch` (a decision card during the day), `broadcast` (an abandoned crewmate breaks in), `scene` (opened by code: the bay doors, a sealed bulkhead, what is found in Yard Access and in the ammunition vault). `ambient: true` events are drawn at random (about 45% of days); the rest happen only when scheduled. A card needs two or more options and at least one with no `requires`. **A hint that names a number of a store (`+8 water`, `-6 compliance`) must be what the option's `effects` really do** (v0.28, `DataCheckHints`); options with a `gun` are exempt.
+
+**`"picture": "rig/hall"`** shows a plate from `assets/art/` on the card. **`"drawer": 1` to `8`** makes a `scene` one of the eight drawers of the terminal: it gets the shutdown screen instead of a card, and must have an option that stops (v0.32; words in `lore/shutdown.json`).
 
 **`"outside": true` on an option** (events, encounters, halt events, services, missions) = somebody has to leave the hull for it. It is greyed with the reason until the cargo lift is mended, and takes the lift down and up when chosen. Every card needs one option without it. **`"waits": [..]` on a `watch` event** = once it is due it stays due, however late, until these hold (`requires` would drop it). Use it with `missions>=2` for something that must not come before a certain mission. **Story threads (v0.27):** `aegis/events_apart|seals|lantern|guests|units.json`; anything that needs Pell and Strand aboard must be in the `cancel` list of every answer that clears `stow_here`.
 
@@ -225,6 +233,7 @@ One object per weapon in `weapons` (ids are fixed: `cannon cannon2 salvo mortar 
 ## Missions and the route map (`missions/`)
 
 - **`missions.json`**: given in file order, `repeat: true` ones for ever after. `columns` = rows of stopping places between here and the target, `test: true` = the target has to be shot (at the gunnery station; write `report` for the terminal's question, and `success`, `miss`, `miss_both`, `faked`, `refused`), otherwise write `options` for the arrival. `accept` = effects when it is given. `stations`, `boost`, `boost_text`, `steel_days` belong to the opening of Mission 1 (an empty `who` is a caption). `late` = what A.E.G.I.S. says when it is taking too long.
+  - `dispatch_dark` (v0.32) is the dispatch a hull without a terminal gets: what the crew work out for themselves. Every mission from Circle VI down needs one, and so do the standing orders.
   - What makes a mission feel different: `peaceful` (no ambush, no contact: Mission 1 only), `least` (at least this many encounters on the road), `first` (encounters that must come, in this order), `then` (the event raised the moment the mission is done), `risk` (multiplies the ground's risk), `blind` (percent of watches in which the radar is jammed), `pressure` (Steward pressure a day), `upkeep` (extra `heat` and `coolant` a watch).
   - `brisk`: a march of one day: every leg fits in one watch, every place on it is a stop, work at a stop costs no time. `halts` limits the kinds of stopping place.
   - `escalation`: what each finished sector operation adds to `risk`, `wear` and `stress`, up to `cap` of them.
@@ -254,7 +263,7 @@ A page with `requires` stays out of the list until they hold once. Then it is op
 
 ## Endings (`story/endings.json`)
 
-`{ "id", "title", "requires", "text", "claim", "note", "epilogue" }`. An ending never stops the game. The first time its `requires` hold it sets `end_<id>` and files a dossier page; when the run is finally lost, the last one reached is how the story is told.
+`{ "id", "title", "requires", "text", "claim", "note", "epilogue" }`. In `account.json`, `terminal` is one line on what became of the terminal (first that fits). An ending never stops the game. The first time its `requires` hold it sets `end_<id>` and files a dossier page; when the run is finally lost, the last one reached is how the story is told.
 
 ## The science section (`lab/`, v0.31)
 - `lab.json`: `lines` (every word on the science sheet), `species` (kilos in one sample, how much of it is food, taint, what a test finds) and `dishes` (price, stress, who loves it; `drink` for the cup).

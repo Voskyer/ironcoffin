@@ -15,6 +15,9 @@ public sealed class EventOption
 public sealed class GameEvent
 {
     public string Kind, Title, Body;
+    /// <summary>A painting shown over the text ("" = none), under assets/art/. / Which drawer of the terminal this is (1-8): shown by ShutdownView instead of on a card.</summary>
+    public string Picture = "";
+    public int Drawer;
     public readonly List<EventOption> Options = new();
     /// <summary>What the crew have to say about it before the Commander decides.</summary>
     public readonly List<Counsel> Voices = new();
@@ -38,5 +41,5 @@ public sealed class GameEvent
     }
 
     public static GameEvent Outcome(GameEvent of, string text) =>
-        new GameEvent { Kind = of.Kind == "impact" ? "story" : of.Kind + "_after", Title = of.Title, Body = text, Then = of.Then }.Add("CONTINUE", () => "");
+        new GameEvent { Kind = of.Kind == "impact" ? "story" : of.Kind + "_after", Title = of.Title, Body = text, Then = of.Then, Drawer = of.Drawer }.Add("CONTINUE", () => "");
 }

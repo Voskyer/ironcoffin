@@ -1,0 +1,103 @@
+{
+  "_readme": "v0.32. The old science rig on the dry shelf of Circle V. rig_sighting is the first thing met on the salt_cistern mission (`first`). Aboard her leads on through the scenes in aegis/events_rig.json (rig_warning, rig_lock, rig_hall, rig_memo, rig_rook). If she is left standing she comes along behind us, and rig_again offers it once more when the cargo lift runs.",
+  "encounters": [
+    {
+      "id": "rig_sighting",
+      "kind": "anomaly",
+      "missions": [
+        "salt_cistern"
+      ],
+      "title": "SOMETHING ON TRACKS",
+      "text": "Pereira has put the numbers on the galley door: soup on two days out of three, and the third day he does not talk about. The last drop was a third of what the slip said.\n\nThere is a lamp ahead, down on the dry shelf over the water, and it is moving. It is not a Titan. It is a building the length of a street, lying on tracks, with greenhouse glass along its roof and a crane bent over its back. Nobody has walked in front of it for a very long time. Its tracks are still turning. They carry it forward about a metre a minute, and there are more than twenty years of ruts behind it. The plate says SD-4 // SECOND SPRING.",
+      "voices": [
+        {
+          "who": "rook",
+          "favours": 0,
+          "text": "SECOND SPRING. I know that name. I sorted the Science Division's crates when they shut it. She's a land laboratory. She grew things. The card said lost with all hands, nothing recovered.",
+          "requires": [
+            "!rook_confined"
+          ]
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "It's in the old Division lists: SD-4, land laboratory, food crops. It was closed so quickly that nobody filed the scales. Somebody should go and look at the scales.",
+          "requires": [
+            "rook_confined"
+          ]
+        },
+        {
+          "who": "ashdown",
+          "favours": 0,
+          "text": "It's in the old Division lists: SD-4, land laboratory, food crops. It was closed so quickly that nobody filed the scales.",
+          "requires": [
+            "!alive:rook"
+          ]
+        },
+        {
+          "who": "pereira",
+          "favours": 0,
+          "text": "Twenty years ago somebody was growing dinner in there. I only want to see the kitchen."
+        },
+        {
+          "who": "brandt",
+          "favours": 2,
+          "text": "It's been walking for twenty years with nobody at the wheel. I don't like a thing that doesn't know when it's finished."
+        }
+      ],
+      "options": [
+        {
+          "label": "GO ABOARD HER",
+          "hint": "The cargo lift goes down. +2 stress",
+          "text": "The party is Reyes, whoever can carry most, and somebody who can read a label. You are standing on the lift plate with them when the terminal starts to print.",
+          "outside": true,
+          "next": "rig_warning",
+          "effects": {
+            "crew": {
+              "stress": 2
+            },
+            "flags": [
+              "rig_seen"
+            ]
+          }
+        },
+        {
+          "label": "HOOK IN WHAT HANGS ON HER CRANE",
+          "hint": "+9 rations. She stays where she is, more or less",
+          "text": "There is a net on the crane, and in the net are sacks. We take it off with our own hook from the hull. It is seed barley, twenty years old and dry as a bone. It makes a grey soup. All night the lamp comes on behind us, a metre a minute.",
+          "effects": {
+            "rations": 9,
+            "flags": [
+              "rig_seen",
+              "rig_left"
+            ],
+            "schedule": [
+              {
+                "id": "rig_again",
+                "days": 1
+              }
+            ]
+          }
+        },
+        {
+          "label": "WALK ROUND HER",
+          "hint": "+3 compliance",
+          "text": "You give her a wide berth. A.E.G.I.S. prints CORRECT without having been asked anything. All night the lamp comes on behind us, a metre a minute.",
+          "effects": {
+            "compliance": 3,
+            "flags": [
+              "rig_seen",
+              "rig_left"
+            ],
+            "schedule": [
+              {
+                "id": "rig_again",
+                "days": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

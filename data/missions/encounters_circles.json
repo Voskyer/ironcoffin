@@ -787,7 +787,7 @@
         {
           "label": "COPY THE CARD, WORD FOR WORD",
           "hint": "-3 compliance. Evidence",
-          "text": "Kessler reads and Okafor writes. A.E.G.I.S. is asked who, then, is in command. It takes the full {delay} minutes. THE EXPERIMENT IS IN COMMAND, it prints.",
+          "text": "Kessler reads and Okafor writes. {if aegis_dark|Nobody aboard asks who, then, is in command. There is nobody to ask, and we have begun to know the answer.}{if !aegis_dark|A.E.G.I.S. is asked who, then, is in command. It takes the full {delay} minutes. THE EXPERIMENT IS IN COMMAND, it prints.}",
           "effects": {
             "compliance": -3,
             "flags": [
@@ -1388,7 +1388,7 @@
         {
           "label": "REPORT A POSITION THAT IS NOT OURS",
           "hint": "-3 compliance. She believes reports",
-          "text": "Okafor writes it with a perfectly straight face: PALE ANCHOR, TWO KILOMETRES EAST. A.E.G.I.S. sends it up the cable. The hull with our names on it stops, listens, begs our pardon, and goes east to find us.",
+          "text": "Okafor writes it with a perfectly straight face: PALE ANCHOR, TWO KILOMETRES EAST. {if aegis_dark|Kessler puts it on the cable by hand, in a dead machine's style.}{if !aegis_dark|A.E.G.I.S. sends it up the cable.} The hull with our names on it stops, listens, begs our pardon, and goes east to find us.",
           "effects": {
             "compliance": -3,
             "flags": [

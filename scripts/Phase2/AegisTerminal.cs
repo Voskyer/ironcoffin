@@ -40,6 +40,7 @@ public sealed partial class AegisTerminal
         LastReply = null;
         Traffic.Clear();
         if (Live) DeliverDue();
+        if (_sim.Dark) Pending = null;
         Traffic.AddRange(_sim.StewardMorning());
         if (Live) CheckEndings();
         if (_sim.MissionMorning() is { Length: > 0 } mission) Traffic.Add(mission);
@@ -62,7 +63,7 @@ public sealed partial class AegisTerminal
         {
             _sim.Story.Due.Remove(due);
             var e = StoryData.Event(due.id);
-            if (!Conditions.All(e.Requires, _sim)) continue;
+            if (!Conditions.All(e.Requires, _sim) || e.Muted(_sim) || _sim.Dark && Silence.Printed(e.Text)) continue;
             Traffic.Add($"{_sim.Fill(e.Title)}: {_sim.Fill(e.Text)}");
             _used.Add(e.Id);
             Effects.Apply(_sim, e.Effects);
@@ -81,6 +82,7 @@ public sealed partial class AegisTerminal
 
     Directive Next()
     {
+        if (_sim.Dark) return null;
         while (Script.Count > 0) if (Take(StoryData.Order(Script.Dequeue())) is { } scripted) return scripted;
         if (!Live) return null;
         foreach (var due in _sim.Story.Due.Where(d => d.day <= _sim.Day && StoryData.Order(d.id) is { } o && Conditions.All(o.Waits, _sim)).OrderBy(d => d.day).ToList())
@@ -153,7 +155,7 @@ public sealed partial class AegisTerminal
             _sim.Story.Due.Remove(due);
             var e = StoryData.Event(due.id);
             _used.Add(e.Id);
-            if (Conditions.All(e.Requires, _sim)) return StoryData.Card(_sim, e);
+            if (Conditions.All(e.Requires, _sim) && !e.Muted(_sim)) return StoryData.Card(_sim, e);
         }
         if (_sim.Roll() >= chance) return null;
         var pick = StoryData.Pick(_sim, StoryData.Events.Where(e => e.Ambient && e.When == "watch" && !_used.Contains(e.Id) && e.Fits(_sim)));

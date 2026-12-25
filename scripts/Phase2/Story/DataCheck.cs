@@ -19,7 +19,7 @@ public static partial class DataCheck
     static readonly Kind[] Kinds =
     {
         new(StoryData.AegisDir, "orders", new[] { "id", "category", "title", "text", "obey", "defy", "defer" }, new[] { "fixed_day", "follow_up", "repeat", "waits" }),
-        new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices", "waits" }),
+        new(StoryData.AegisDir, "events", new[] { "id", "when", "title", "text" }, new[] { "ambient", "repeat", "options", "voices", "waits", "picture", "drawer" }),
         new(StoryData.AegisDir, "steward_acts", new[] { "id", "stage", "text", "effects" }, Array.Empty<string>()),
         new(StoryData.StoryDir, "endings", new[] { "id", "title", "requires", "text", "claim", "note", "epilogue" }, new[] { "final" }),
         new(Periscope.Dir, "sightings", new[] { "id", "shape", "title", "text", "claim", "note" }, new[] { "contact", "ghost", "alone", "grounds", "far" }),
@@ -55,7 +55,7 @@ public static partial class DataCheck
         "mercy_saved_hask", "mercy_saved_wick", "mercy_saved_renn", "mercy_saved_marrow", "mercy_saved_goat",
         "mercy_gone_hask", "mercy_gone_wick", "mercy_gone_renn", "mercy_gone_marrow", "mercy_gone_goat",
         "mercy_unseen_hask", "mercy_unseen_wick", "mercy_unseen_renn", "mercy_unseen_marrow", "mercy_unseen_goat",
-        "mercy_ledger", "lift_running",
+        "mercy_ledger", "lift_running", "aegis_dark", "aegis_clean", "aegis_scarred", "aegis_torn",
     };
     /// <summary>Orders and events that the code sends by itself, so nothing in the data has to schedule them.</summary>
     static readonly string[] SentByCode = { "44-BREACH", "bay_discovery", "bay_inspect", "bulkhead_sealed", "hide_people", "hide_nest", "hide_hound", "vault_open", "mercy_after_all", "mercy_after_some", "mercy_after_none", "ledger_read", "uniform_issue", TankSim.UnitsBegin };
@@ -116,12 +116,16 @@ public static partial class DataCheck
                 else if (key is "requires" or "needs" or "waits" or "reveal" or "doubt" && v.VariantType == Variant.Type.Array) foreach (var c in v.AsGodotArray()) if (Conditions.Problem(c.AsString(), Flags) is { } why) Bad(file, $"requires \"{c}\": {why}");
                 if (key == "voices" && v.VariantType == Variant.Type.Array) // whoever speaks up on a card has to be somebody who can be aboard
                     foreach (string who in v.AsGodotArray().Where(x => x.VariantType == Variant.Type.Dictionary).Select(x => Sv.S(x.AsGodotDictionary(), "who")).Where(w => !Crew.Contains(w))) Bad(file, $"voices: no crewmate '{who}'");
+                if (key == "picture" && !Core.Art.Exists(v.AsString())) Bad(file, $"no picture '{v}'");
                 if (v.VariantType == Variant.Type.String)
-                    foreach (Match m in Token.Matches(v.AsString()))
+                {
+                    foreach (string c in Inline.Asked(v.AsString())) if (Conditions.Problem(c, Flags) is { } why) Bad(file, $"{{if {c}}}: {why}");
+                    foreach (Match m in Token.Matches(Inline.Open(v.AsString())))
                         if (!TankSim.Tokens.Contains(m.Groups[1].Value)) Bad(file, $"unknown token {m.Value} in \"{key}\"");
+                }
             });
 
-        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Circles(roots); Lab(sendable); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
+        Orders(orders); Events(events, sendable); Stewards(); Units(roots); Outside(); Radio(); Voices(roots); Talk(roots); Titan(roots); Doors(roots, sendable); Lift(roots); Hel(roots); Floor(roots); Circles(roots); Lab(sendable); Dark(roots); Moods(); Road(roots); Hints(roots); _bad.AddRange(GunTable.Check());
         return _bad;
     }
 
@@ -294,6 +298,7 @@ public static partial class DataCheck
             if (pair.AsString().Split('|') is not { Length: 2 } two || two.Any(x => x != "speaker" && !Crew.Contains(x))) Bad(file, $"friction: bad pair '{pair}'");
         Detour(file, e, sendable); LabEffect(file, e);
         if (e.ContainsKey("finale") && !StoryData.Endings.Any(x => x.Final && x.Id == Sv.S(e, "finale"))) Bad(file, $"finale: no final ending '{Sv.S(e, "finale")}'");
+        if (e.ContainsKey("shutdown") && !Shutdown.Steps.Contains(Sv.S(e, "shutdown"))) Bad(file, $"shutdown: unknown step '{Sv.S(e, "shutdown")}'");
         if (e.ContainsKey("stewards") && !Effects.StewardOrders.Contains(Sv.S(e, "stewards"))) Bad(file, $"stewards: unknown order '{Sv.S(e, "stewards")}'");
         if (e.ContainsKey("promise"))
         {

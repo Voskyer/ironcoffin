@@ -97,6 +97,29 @@
             }
           }
         }
+      ],
+      "requires": [
+        "!aegis_dark"
+      ]
+    },
+    {
+      "id": "silence",
+      "for": "crew",
+      "label": "NOW THAT IT IS QUIET",
+      "hint": "Ask how they are getting on without it.",
+      "requires": [
+        "aegis_dark"
+      ],
+      "variants": [
+        {
+          "say": "silence",
+          "effects": {
+            "speaker": {
+              "trust": 1,
+              "stress": -2
+            }
+          }
+        }
       ]
     },
     {

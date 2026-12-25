@@ -13,12 +13,12 @@ public static class Effects
     public static readonly string[] Numbers =
     {
         "compliance", "alignment", "steward_pressure", "rations", "water", "pucks", "coolant", "shells", "medkits", "batteries", "tapes", "spares", "fuel", "ammo",
-        "noise", "heat", "hull", "cold", "quota_days", "friction_top", "march_delay", "march_calm", "guests", "taint",
+        "noise", "heat", "hull", "cold", "quota_days", "friction_top", "march_delay", "march_calm", "guests", "taint", "spoil",
     };
     public static readonly string[] Scopes = { "speaker", "commander", "crew", "others", "worst", "random", "expendable", "rivals", "deck3" };
     public static readonly string[] Person = { "trust", "resentment", "stress", "health", "fatigue", "hunger", "thirst", "hygiene", "food", "water_share" };
     public static readonly string[] Other =
-        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping", "detour", "board", "finale", "specimen", "recruit" };
+        { "who", "belief", "flags", "clear", "schedule", "cancel", "friction", "silent", "stewards", "rescue", "exile", "ghost", "threat", "promise", "promise_text", "record", "unlock", "contact", "mission", "overnight", "ping", "detour", "board", "finale", "specimen", "recruit", "shutdown" };
     public static readonly string[] StewardOrders = { "discover", "activate", "sleep", "cut" };
 
     public static void Apply(TankSim s, Dict e, CrewMember speaker = null)
@@ -33,6 +33,12 @@ public static class Effects
         s.Compliance = Mathf.Clamp(s.Compliance + N("compliance"), 0f, 100f);
         s.ShiftAlignment(N("alignment"));
         s.Story.Pressure = Mathf.Max(0f, s.Story.Pressure + N("steward_pressure"));
+        if (e.ContainsKey("spoil")) // the dry store is lost but for this many days of food; whoever has less than that loses nothing
+        {
+            float day = s.Living.Count() + s.MercyPlates, plates = Mathf.Min(s.Rations, day * N("spoil")), pucks = Mathf.Min(s.Pucks, Mathf.Ceil(day * N("spoil") / 4f));
+            if (s.Rations - plates + s.Pucks - pucks >= 1f) s.Say($"DAMP IN THE DRY STORE: {s.Rations - plates:0} rations and {s.Pucks - pucks:0} pucks have gone over the side.");
+            (s.Rations, s.Pucks) = (plates, pucks);
+        }
         s.Rations = Store(s.Rations, N("rations")); s.Water = Store(s.Water, N("water")); s.Pucks = Store(s.Pucks, N("pucks"));
         s.Coolant = Store(s.Coolant, N("coolant")); s.Shells = Store(s.Shells, N("shells")); s.Medkits = Store(s.Medkits, N("medkits"));
         s.Batteries = Store(s.Batteries, N("batteries")); s.Tapes = Store(s.Tapes, N("tapes")); s.SpareParts = Store(s.SpareParts, N("spares")); s.Ammo = Store(s.Ammo, N("ammo")); s.Fuel = Store(s.Fuel, N("fuel"));
@@ -79,6 +85,7 @@ public static class Effects
         if (Sv.S(e, "specimen") is { Length: > 0 } sample) s.Lab.Store(sample);
         if (e.ContainsKey("taint")) s.Galley.Taste(N("taint"));
         foreach (var (id, where) in Sv.D(e, "recruit")) s.Vetting.Send(id.AsString(), where.AsString());
+        if (Sv.S(e, "shutdown") is { Length: > 0 } step) s.Shutdown.Do(step);
         if (Sv.S(e, "finale") is { Length: > 0 } end) s.Finale(end);
         if (e.ContainsKey("promise") && speaker != null) s.MakePromise(speaker, Sv.S(e, "promise"), Sv.S(e, "promise_text"));
         if (e.ContainsKey("record"))

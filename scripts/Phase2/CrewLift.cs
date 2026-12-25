@@ -80,8 +80,8 @@ public sealed class CrewLift
     bool Ahead(CrewMember q, CrewMember c, GridPos next)
     {
         if (q == c || q.Deck != next.Deck || q.Inert || Has(q) || !q.Path.Any(Shaft) || Shaft(q.GridPos)) return false;
-        if (q.Cell == next.Cell) return true;
-        if (Next(q) is not { } goal || goal.Cell != next.Cell) return false;
+        // both a hair short of the same cell: the nearer one goes, or each would wait for the other for ever (seen with twenty aboard)
+        if (Next(q) is not { } goal || goal.Cell != next.Cell) return q.Cell == next.Cell;
         float mine = c.Pos.DistanceTo(next.Cell), theirs = q.Pos.DistanceTo(next.Cell);
         return theirs < mine - 0.01f || Mathf.Abs(theirs - mine) <= 0.01f && _crew.IndexOf(q) < _crew.IndexOf(c);
     }

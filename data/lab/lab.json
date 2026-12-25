@@ -188,6 +188,17 @@
       "look": "White threads in a bundle, laid as neatly as wire.",
       "clean": "Clean for the second time of asking. The first time it had filled in the form.",
       "bad": "It has grown towards the terminal. The jar was facing the other way."
+    },
+    {
+      "id": "loaf_cap",
+      "name": "Loaf cap, Strain 12",
+      "kind": "FLORA",
+      "mass": 8.0,
+      "yield": 1.8,
+      "taint": 0,
+      "look": "Pale and thick in the stem, with a brown crust. It smells of a bakery with the door open.",
+      "clean": "There is nothing wrong with it at all. {survivor} asked twice, and then had to sit down.",
+      "bad": "There is nothing wrong with it at all. Somebody has cut a slice out of the sample, very neatly."
     }
   ],
   "dishes": [
